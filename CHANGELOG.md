@@ -173,6 +173,14 @@
   Storm and Hatred name no defense and list their targets unjudged. Battle Strike, Convection and
   Sarlacc Sweep add to the character's own attacks and roll nothing on the card. A Force Point
   reroll re-judges the targets, and a damage card already rolled follows.
+- Force power damage for the ten powers that give their dice in the text instead of DC bands, at
+  any result: Combustion (Fortitude, 4d6 Fire), Force Lightning (Reflex, 8d6 Force, half on a
+  miss), Force Slam (Fortitude with the size bonus, 4d6 Force, half on a miss), Lightning Burst
+  (Reflex, 3d6 Force, half on a miss), Rend (Reflex, 3d6; a natural 20 on the check doubles it),
+  Stagger (Fortitude, 2d6 Force), Thought Bomb (Will, 2d6 Force) and Wound (Fortitude with the size
+  bonus, 4d6 Force). Force Thrust and Repulse offer their 1d6 for a push into a larger object,
+  unjudged: the opposed Strength check is the table's. Pass the Blade and Rising Whirlwind are
+  Lightsaber attacks and roll nothing on the card.
 - First Aid from someone else: a "Healed by someone" card in the sidebar (mockup 1). Heal asks how
   far the healer's Treat Injury check beat DC 20, or DC 30 while Dying, and heals this character's
   healing (Hit Die + CON + level + healing received) plus that amount, up to the maximum; a Dying

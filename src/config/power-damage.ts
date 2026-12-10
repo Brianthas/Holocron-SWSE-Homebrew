@@ -1,13 +1,15 @@
 /**
  * Force powers whose card rolls damage, read from each power's converted text (packs/_source/
- * force-powers). The dice come from the highest DC band reached (rules/power-damage.ts parses them);
- * this table says what the check is compared to and what a failure against it does. Every damaging
- * power adds the casting modifier (rulings.md, The Force).
+ * force-powers). The dice come from the highest DC band reached (rules/power-damage.ts parses them),
+ * or for a power with no bands from `dice`, the text's own; this table says what the check is
+ * compared to and what a failure against it does. Every damaging power adds the casting modifier
+ * (rulings.md, The Force).
  *
  * Left out, because their dice add to the character's own attacks rather than rolling on the card:
  * Battle Strike ("deal an additional 1d6 points of damage if the attack hits"), Convection ("all your
- * Unarmed melee attacks deal +1d6 points of fire damage") and Sarlacc Sweep ("You can make a single
- * melee attack with a Lightsaber"). Move Object's damage is set by the size moved (its own card).
+ * Unarmed melee attacks deal +1d6 points of fire damage"), and the Lightsaber Form powers Sarlacc
+ * Sweep, Pass the Blade and Rising Whirlwind ("You can make a single melee attack with a Lightsaber").
+ * Move Object's damage is set by the size moved (its own card).
  */
 
 export type PowerDefense = "reflex" | "fortitude" | "will";
@@ -21,10 +23,15 @@ export interface PowerDamage {
   halfOnMiss: boolean;
   /** The damage type the text names; blank for plain "damage". */
   type: string;
+  /** For a power with no DC bands: the dice its text gives, at any result. */
+  dice?: string;
+  /** Rend: "If your Use the Force check is a Natural 20 ... the target takes double damage." */
+  critOnNatural20?: boolean;
 }
 
-const judged = (defense: PowerDefense, type: string, sizeBonus = false, halfOnMiss = false): PowerDamage => ({ defense, sizeBonus, halfOnMiss, type });
-const unjudged = (type: string): PowerDamage => ({ defense: null, sizeBonus: false, halfOnMiss: false, type });
+const judged = (defense: PowerDefense, type: string, sizeBonus = false, halfOnMiss = false, dice?: string): PowerDamage =>
+  ({ defense, sizeBonus, halfOnMiss, type, ...(dice ? { dice } : {}) });
+const unjudged = (type: string, dice?: string): PowerDamage => ({ defense: null, sizeBonus: false, halfOnMiss: false, type, ...(dice ? { dice } : {}) });
 
 export const POWER_DAMAGE: Record<string, PowerDamage> = {
   // "Compare the result to the target's Fortitude Defense ... The target adds a size modifier"
@@ -51,4 +58,26 @@ export const POWER_DAMAGE: Record<string, PowerDamage> = {
   "Force Storm": unjudged("Acid"),
   // "any creature that starts its turn within 6 squares of you takes 1d6 points of Force damage"
   "Hatred": unjudged("Force"),
+
+  // Powers with no DC bands: the dice their text gives.
+  // "If the check result equals or exceeds a target's Fortitude Defense, the target takes 4d6 points of Fire damage"
+  "Combustion": judged("fortitude", "Fire", false, false, "4d6"),
+  // "If your Use the Force check equals or exceeds the target's Reflex Defense, the target takes 8d6 points of Force damage ... Otherwise, the target takes half damage"
+  "Force Lightning": judged("reflex", "Force", false, true, "8d6"),
+  // "If the result equals or exceeds a target's Fortitude Defense, it takes 4d6 points of Force damage ... If the result is less ... it takes half damage"; "Targets larger than Medium add a size modifier"
+  "Force Slam": judged("fortitude", "Force", true, true, "4d6"),
+  // "Compare the result to each target's Reflex Defense. If the attack hits, the target takes 3d6 points of Force damage ... If the attack misses, the target takes half damage"
+  "Lightning Burst": judged("reflex", "Force", false, true, "3d6"),
+  // "If the check equals or exceeds the target's Reflex Defense, the target takes 3d6 points of damage. If your Use the Force check is a Natural 20 ... double damage."
+  "Rend": { ...judged("reflex", "", false, false, "3d6"), critOnNatural20: true },
+  // "If the check result equals or exceeds the target's Fortitude Defense, the target takes 2d6 points of Force damage"
+  "Stagger": judged("fortitude", "Force", false, false, "2d6"),
+  // "If the result equals or exceeds the target's Will Defense, the target takes 2d6 points of Force damage"
+  "Thought Bomb": judged("will", "Force", false, false, "2d6"),
+  // "If the result equals or exceeds the target's Fortitude Defense, the target receives 4d6 points of Force damage. The target adds a size modifier"
+  "Wound": judged("fortitude", "Force", true, false, "4d6"),
+  // "If you push the target into a larger object, the target takes 1d6 points of damage." The opposed
+  // Strength check is the table's; the damage is rolled when the push lands.
+  "Force Thrust": unjudged("", "1d6"),
+  "Repulse": unjudged("", "1d6"),
 };

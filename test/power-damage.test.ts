@@ -9,23 +9,31 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g,
 const DEFENSE_WORDS = { reflex: "Reflex Defense", fortitude: "Fortitude Defense", will: "Will Defense" } as const;
 
 describe("Force power damage table, against the converted powers", () => {
-  it("names twelve powers, each in the pack, with dice in every DC band", () => {
-    expect(Object.keys(POWER_DAMAGE)).toHaveLength(12);
-    for (const name of Object.keys(POWER_DAMAGE)) {
+  it("names 22 powers, each in the pack: dice in every DC band, or fixed dice its text states", () => {
+    expect(Object.keys(POWER_DAMAGE)).toHaveLength(22);
+    for (const [name, spec] of Object.entries(POWER_DAMAGE)) {
       const power = powers.find((p) => p.name === name);
       expect(power, name).toBeDefined();
-      expect(power!.system.bands.length, name).toBeGreaterThan(0);
-      for (const band of power!.system.bands) expect(bandDice(band.text), `${name} DC ${band.dc}`).not.toBeNull();
+      if (spec.dice) {
+        expect(power!.system.bands, name).toHaveLength(0);
+        expect(plain(power!.system.description), name).toContain(`${spec.dice} points of`);
+      } else {
+        expect(power!.system.bands.length, name).toBeGreaterThan(0);
+        for (const band of power!.system.bands) expect(bandDice(band.text), `${name} DC ${band.dc}`).not.toBeNull();
+      }
     }
   });
-  it("each judged power's text names the defense the table gives it, and only Force Grip deals half on a failure", () => {
+  it("each judged power's text names the defense the table gives it; half on a failure only where the text says so", () => {
     for (const [name, d] of Object.entries(POWER_DAMAGE)) {
       const text = plain(powers.find((p) => p.name === name)!.system.description);
       if (d.defense) expect(text, name).toContain(DEFENSE_WORDS[d.defense]);
       if (d.sizeBonus) expect(text, name).toMatch(/size modifier/i);
       if (d.type) expect(text.toLowerCase(), name).toContain(`${d.type.toLowerCase()} damage`);
     }
-    expect(Object.entries(POWER_DAMAGE).filter(([, d]) => d.halfOnMiss).map(([n]) => n)).toEqual(["Force Grip"]);
+    const half = Object.entries(POWER_DAMAGE).filter(([, d]) => d.halfOnMiss).map(([n]) => n);
+    expect(half).toEqual(["Force Grip", "Force Lightning", "Force Slam", "Lightning Burst"]);
+    for (const name of half) expect(plain(powers.find((p) => p.name === name)!.system.description), name).toContain("half damage");
+    expect(Object.entries(POWER_DAMAGE).filter(([, d]) => d.critOnNatural20).map(([n]) => n)).toEqual(["Rend"]);
   });
   it("reads a band's dice, the Fortitude size bonus at each size, and meet-or-beat", () => {
     expect(bandDice("The Force Blast deals 3d6 points of damage to the target.")).toBe("3d6");

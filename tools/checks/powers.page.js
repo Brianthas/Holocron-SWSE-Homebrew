@@ -24,13 +24,13 @@ if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
 
 const pack = game.packs.get("holocron.force-powers");
-const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike"];
+const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust"];
 const sources = [];
 for (const name of POWERS) {
   const id = pack.index.find((e) => e.name === name)?._id;
   sources.push(id ? (await pack.getDocument(id)).toObject() : null);
 }
-check("the five powers load from the compendium", sources.every(Boolean), { found: sources.map((s) => s?.name ?? null) });
+check("the eight powers load from the compendium", sources.every(Boolean), { found: sources.map((s) => s?.name ?? null) });
 
 const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
   const classId = foundry.utils.randomID();
@@ -181,6 +181,34 @@ try {
   target(near);
   const weak = await cast("Force Blast", 1);
   check("a Force Blast below DC 15 offers no Roll damage", weak.message && !damageButton(weak.el), { total: weak.message?.rolls[0].total });
+
+  // Powers with no bands: the text's own dice at any result.
+  // Force Lightning meets Near's Reflex exactly and misses Far's: 8d6 (24) + 2, half (13) for the miss.
+  target(near, far);
+  const lightning = await cast("Force Lightning", def(near, "reflex") - utf);
+  const ld = await rollDamage(lightning.el, 6, 3, 3, 3, 3, 3, 3, 3, 3);
+  const ldRows = rows(ld.el);
+  check(`Force Lightning at ${def(near, "reflex")}: Near Hit takes 26, Far Miss takes half (13); the button names 8d6`,
+    damageButton(lightning.el)?.textContent.trim() === "Roll damage (8d6 + casting modifier)" && rows(lightning.el)[0]?.result === "Hit" && rows(lightning.el)[1]?.result === "Miss"
+    && ld.message?.rolls[0].total === 26 && ldRows[0]?.n === "26" && ldRows[1]?.n === "13" && ldRows[1].chips.includes("Miss: half (26 to 13)"),
+    { power: rows(lightning.el), formula: ld.message?.rolls[0].formula, damage: ldRows });
+
+  // Rend: a natural 20 doubles the whole result; a hit without one does not.
+  target(near);
+  const rend20 = await cast("Rend", 20);
+  const r20 = await rollDamage(rend20.el, 6, 2, 2, 2);
+  const rendLow = await cast("Rend", 15);
+  const rLow = await rollDamage(rendLow.el, 6, 2, 2, 2);
+  check("Rend on a natural 20 deals double, (3d6 + 2) x 2 = 16, tagged Critical; on a 15 it deals 8",
+    r20.message?.rolls[0].total === 16 && [...r20.el.querySelectorAll(".card-title .tag")].some((t) => t.textContent.trim() === "Critical") && rLow.message?.rolls[0].total === 8,
+    { crit: r20.message?.rolls[0].formula, critTotal: r20.message?.rolls[0].total, plain: rLow.message?.rolls[0].total });
+
+  // Force Thrust: the 1d6 for a push into a larger object, unjudged, offered at any result.
+  const thrust = await cast("Force Thrust", 2);
+  const td = await rollDamage(thrust.el, 6, 5);
+  check("Force Thrust offers 1d6 + casting modifier at any result, its target unjudged: 7",
+    damageButton(thrust.el)?.textContent.trim() === "Roll damage (1d6 + casting modifier)" && rows(thrust.el)[0]?.result === "Targeted" && td.message?.rolls[0].total === 7 && rows(td.el)[0]?.n === "7",
+    { power: rows(thrust.el), total: td.message?.rolls[0].total });
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
   game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));

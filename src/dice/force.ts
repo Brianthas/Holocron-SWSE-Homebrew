@@ -66,9 +66,15 @@ export function judgeTargets(name: string, total: number): PowerTarget[] | undef
 export const rejudge = (targets: PowerTarget[], name: string, total: number): PowerTarget[] =>
   POWER_DAMAGE[name]?.defense ? targets.map((t) => ({ ...t, outcome: powerOutcome(total, t.defense) })) : targets;
 
-/** A power card that can roll damage: a damaging power whose check reached a band with dice. */
+/**
+ * The dice a power card rolls: a power with no DC bands has its text's fixed dice at any result;
+ * otherwise the highest band reached, and none below the first band.
+ */
 export function powerDamageDice(power: Item.Implementation, flag: PowerFlag): string | null {
-  if (!POWER_DAMAGE[flag.name] || !flag.reached.length) return null;
+  const spec = POWER_DAMAGE[flag.name];
+  if (!spec) return null;
+  if (spec.dice) return spec.dice;
+  if (!flag.reached.length) return null;
   const band = (power.system as unknown as PowerData).bands[Math.max(...flag.reached)];
   return band ? bandDice(band.text) : null;
 }
@@ -76,8 +82,8 @@ export function powerDamageDice(power: Item.Implementation, flag: PowerFlag): st
 /**
  * A damaging power's damage: the dice of the highest band its check reached, plus the casting
  * modifier, the modifier of the ability Use the Force uses; no half level (rulings.md, The Force).
- * Rows follow the card's judged targets; a target the check did not meet takes half for Force Grip
- * and nothing otherwise.
+ * Rows follow the card's judged targets; a target the check did not meet takes half where the text
+ * says so and nothing otherwise. Rend's natural 20 doubles the whole result.
  */
 export async function rollPowerDamage(actor: Actor.Implementation, power: Item.Implementation, message: ChatMessage.Implementation): Promise<ChatMessage.Implementation | null> {
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
@@ -87,8 +93,9 @@ export async function rollPowerDamage(actor: Actor.Implementation, power: Item.I
   const ability = SKILLS.useTheForce.ability;
   const mod = (actor.system as CharacterModel).scores[ability].mod;
   const formula = `${dice}${mod ? ` ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}[${ABILITY_LABELS[ability]}]` : ""}`;
+  const crit = spec.critOnNatural20 === true && message.rolls[0]?.dice[0]?.total === 20;
   return postDamage(actor, {
-    name: flag.name, formula, modifier: mod, crit: false, type: spec.type, group: "", halfOnMiss: spec.halfOnMiss, attackId: message.id ?? null,
+    name: flag.name, formula, modifier: mod, crit, type: spec.type, group: "", halfOnMiss: spec.halfOnMiss, attackId: message.id ?? null,
     ...(flag.targets ? { targets: flag.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })) } : {}),
   });
 }
