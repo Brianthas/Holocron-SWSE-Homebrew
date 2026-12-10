@@ -2,7 +2,7 @@ import { accentOf, applyAccent } from "../appearance.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
 import { groupLabel, rollDamage, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
-import { outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
+import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
 import { canReroll, forcePointReroll, REROLL_LABEL } from "./reroll.ts";
 
 /**
@@ -160,15 +160,19 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
   const action = button.dataset["hc"] ?? "";
   const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
   const damage = message.getFlag("holocron", "damage") as DamageFlag | undefined;
+  const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   if (attack && action === "damage") {
     const actor = message.speakerActor as Actor.Implementation | null;
-    const weapon = actor?.items.get(attack.weaponId);
-    if (!actor || !weapon) {
-      ui.notifications?.warn(`${attack.weapon} is no longer on ${actor?.name ?? "the character"}.`);
+    // A redirected bolt's weapon, and its damage, belong to the character who fired it.
+    const owner = attack.redirectFrom ? (fromUuidSync(attack.redirectFrom) as Actor.Implementation | null) : actor;
+    const weapon = owner?.items.get(attack.weaponId);
+    if (!actor || !owner || !weapon) {
+      ui.notifications?.warn(`${attack.weapon} is no longer on ${owner?.name ?? "the character"}.`);
       return;
     }
-    await rollDamage(actor, weapon as Item.Implementation, { crit: attack.crit, attack: message });
-  } else if (damage) await onDamageAction(message, damage, action, button);
+    await rollDamage(actor, weapon as Item.Implementation, { crit: attack.crit, attack: message, ...(attack.redirectFrom ? { damageFrom: owner } : {}) });
+  } else if (reaction) await onCounterAction(message, reaction, action);
+  else if (damage) await onDamageAction(message, damage, action, button);
 }
 
 /** The speaker's token image in the card head (mockup 2), from the speaking token, else the actor's prototype. */
@@ -190,7 +194,16 @@ function addTokenImage(message: ChatMessage.Implementation, html: HTMLElement): 
 function reactionLive(flag: ReactionFlag): string {
   const done = flag.kind === "Block" ? "Blocked" : "Deflected";
   const text = flag.success ? `${done}: attack negated` : `Not ${done.toLowerCase()}`;
-  return `<div class="targets"><div class="target"><span>DC ${flag.dc}: ${text}</span><span class="result ${flag.success ? "negated" : "miss"}">${flag.success ? "Success" : "Failed"}</span></div></div>`;
+  const row = `<div class="targets"><div class="target"><span>DC ${flag.dc}: ${text}</span><span class="result ${flag.success ? "negated" : "miss"}">${flag.success ? "Success" : "Failed"}</span></div></div>`;
+  // Redirection Stance's counter-attack, for the defender's owners while this turn's is unused.
+  const counter = counterActor(flag) ? counterFor(flag) : null;
+  if (counter === "redirect") return `${row}<div class="btns"><button type="button" class="btn primary" data-hc="counter">Redirection Stance: send the bolt back</button></div><div class="hint">Once per turn. Target another creature first: your ranged attack roll; a hit deals the bolt's weapon damage.</div>`;
+  if (counter === "riposte") return `${row}<div class="btns"><button type="button" class="btn primary" data-hc="counter">Redirection Stance: Riposte</button></div><div class="hint">Once per turn: a Lightsaber attack against the attacker.</div>`;
+  return row;
+}
+
+async function onCounterAction(message: ChatMessage.Implementation, reaction: ReactionFlag, action: string): Promise<void> {
+  if (action === "counter") await counterAttack(message, reaction);
 }
 
 /**

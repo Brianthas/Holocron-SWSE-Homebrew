@@ -21,6 +21,11 @@ export interface AttackFlag {
   formula: string;
   /** What Dueling Stance answers this attack with, or null for none (rules/dueling.ts). */
   reaction: ReactionKind | null;
+  /** The weapon's category and damage type, which Redirection Stance reads. */
+  category: string;
+  type: string;
+  /** Redirect Shot: the actor whose deflected bolt this is; its weapon is `weaponId`. */
+  redirectFrom?: string;
 }
 
 /** One row of a damage card: a target and how the card treats it. */
@@ -73,40 +78,54 @@ export const cardHtml = async (title: string, tags: string[], roll: Roll, extra 
     <div class="hc-live"></div>
   </div>`;
 
+/** The current user's targets, as token documents. */
+const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets].map((t) => t.document as TokenDocument.Implementation);
+
 /**
- * Rolls a weapon attack against each targeted token's Reflex Defense (rules/damage.ts
- * attackOutcome). A target with no Holocron statblock gets no verdict.
+ * Rolls a weapon attack against each target's Reflex Defense (rules/damage.ts attackOutcome): the
+ * user's targets, or `targets` (Riposte's attacker). A target with no Holocron statblock gets no
+ * verdict. `redirectFrom` makes it Redirect Shot: the weapon is the deflected bolt's, owned by that
+ * actor; the roll is this character's own ranged attack (no weapon-group bonus applies, it wields no
+ * such weapon), and the damage card takes the bolt's damage from its owner (rulings.md,
+ * Redirection Stance).
  */
-export async function rollAttack(actor: Actor.Implementation, weapon: Item.Implementation): Promise<ChatMessage.Implementation | null> {
+export async function rollAttack(
+  actor: Actor.Implementation, weapon: Item.Implementation,
+  { targets: chosen, redirectFrom }: { targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation } = {},
+): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string };
-  const parts = system.attackFor(data);
+  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage }) : system.attackFor(data);
+  const title = redirectFrom ? `Redirected ${weapon.name} bolt` : weapon.name;
   const formula = labelledFormula("1d20", parts);
-  const entry = rollsAtTable(actor) ? await askCheckEntry(`${weapon.name}: attack`, false, parts.total) : "foundry";
+  const entry = rollsAtTable(actor) ? await askCheckEntry(`${title}: attack`, false, parts.total) : "foundry";
   if (!entry) return null;
   const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
   const natural = roll.dice[0]?.total ?? 0;
   const total = roll.total ?? 0;
 
-  const targets: AttackTarget[] = [...game.user.targets].flatMap((token) => {
+  const targets: AttackTarget[] = (chosen ?? userTargets()).flatMap((token) => {
     const target = token.actor;
     if (!target) return [];
     const reflex = (target.system as CharacterModel | undefined)?.defenses?.reflex?.total ?? null;
     const outcome = attackOutcome(natural, total, reflex);
-    return [{ name: token.name ?? target.name, uuid: token.document.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit" }];
+    return [{ name: token.name ?? target.name, uuid: token.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit" }];
   });
 
   const type = damageTypeOf(data);
   const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
-  const flag: AttackFlag = { weapon: weapon.name, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction };
+  const flag: AttackFlag = {
+    weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction,
+    category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}),
+  };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
-    flavor: `${escape(weapon.name)} attack`,
+    flavor: `${escape(title)} attack`,
     // Core shows a roll only when the content has no elements of its own (chat-message.mjs
     // #renderRollContent), so the card carries the roll's HTML itself.
-    content: await cardHtml(weapon.name, [data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(entry === "foundry" ? [] : [TABLE_TAG])], roll),
+    content: await cardHtml(title, [data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(entry === "foundry" ? [] : [TABLE_TAG])], roll),
     flags: { holocron: { attack: flag } },
   } as never);
   return (message as ChatMessage.Implementation | undefined) ?? null;
@@ -132,13 +151,14 @@ export async function askCritical(name: string): Promise<boolean | null> {
 /**
  * Rolls a weapon's damage: weapon dice + the damage ability + half heroic level + bonuses, the whole
  * result doubled on a critical (rulings.md, Combat). From an attack card the rows follow that card's
- * results; otherwise they are the current targets, at full damage.
+ * results; otherwise they are the current targets, at full damage. `damageFrom` computes the damage
+ * from another character: a redirected bolt deals its shooter's damage, dice and modifiers.
  */
 export async function rollDamage(
   actor: Actor.Implementation, weapon: Item.Implementation,
-  { crit = false, attack = null }: { crit?: boolean; attack?: ChatMessage.Implementation | null } = {},
+  { crit = false, attack = null, damageFrom }: { crit?: boolean; attack?: ChatMessage.Implementation | null; damageFrom?: Actor.Implementation } = {},
 ): Promise<ChatMessage.Implementation | null> {
-  const system = actor.system as CharacterModel;
+  const system = (damageFrom ?? actor).system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string; halfOnMiss?: boolean };
   const damage = system.damageFor(data);
   let formula = damage.formula;
@@ -160,7 +180,7 @@ export async function rollDamage(
   const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
   const targets: DamageTarget[] = attackFlag
     ? attackFlag.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome }))
-    : [...game.user.targets].flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.document.uuid ?? "", outcome: "untargeted" as const }] : []));
+    : userTargets().flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.uuid ?? "", outcome: "untargeted" as const }] : []));
   const type = damageTypeOf(data);
   const flag: DamageFlag = {
     weapon: weapon.name, type, group: data.group, halfOnMiss: data.halfOnMiss === true, total: roll.total ?? 0, crit,

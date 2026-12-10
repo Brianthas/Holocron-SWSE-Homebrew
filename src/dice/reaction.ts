@@ -1,6 +1,6 @@
 import type { CharacterModel } from "../data/actor/character.ts";
 import { duelingPenalty, negates, type ReactionKind } from "../rules/dueling.ts";
-import type { AttackFlag, AttackTarget } from "./attack.ts";
+import { rollAttack, type AttackFlag, type AttackTarget } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 import { soresuReroll } from "./reroll.ts";
 
@@ -25,8 +25,10 @@ export interface ReactionFlag {
   soresuUsed: boolean;
 }
 
-/** Uses since the start of the defender's last turn. */
-interface DuelingState { uses: number }
+/** Uses since the start of the defender's last turn, and Redirection Stance's counter-attack, used. */
+interface DuelingState { uses?: number; counter?: boolean }
+
+const stateOf = (actor: Actor.Implementation): DuelingState | undefined => actor.getFlag("holocron", "dueling") as DuelingState | undefined;
 
 const hasTalent = (actor: Actor.Implementation, name: string) => actor.items.some((i) => i.type === "talent" && i.name === name);
 
@@ -35,8 +37,7 @@ export const wieldsLightsaber = (actor: Actor.Implementation): boolean => actor.
   return i.type === "weapon" && s.group === "lightsabers" && s.carry === "hands";
 });
 
-export const usesOf = (actor: Actor.Implementation): number =>
-  (actor.getFlag("holocron", "dueling") as DuelingState | undefined)?.uses ?? 0;
+export const usesOf = (actor: Actor.Implementation): number => stateOf(actor)?.uses ?? 0;
 
 function actorOf(uuid: string): Actor.Implementation | null {
   const doc = fromUuidSync(uuid) as unknown;
@@ -143,9 +144,76 @@ export async function react(message: ChatMessage.Implementation, flag: AttackFla
 export async function onTurnChange(combat: Combat.Implementation, _previous: unknown, current: { combatantId?: string | null }): Promise<void> {
   if (!game.user.isActiveGM || !current.combatantId) return;
   const actor = combat.combatants.get(current.combatantId)?.actor as Actor.Implementation | null | undefined;
-  if (actor && usesOf(actor)) await actor.unsetFlag("holocron", "dueling");
+  if (actor && stateOf(actor)) await actor.unsetFlag("holocron", "dueling");
 }
 
 export async function resetDueling(actors: Iterable<Actor.Implementation>): Promise<void> {
-  for (const actor of actors) if (usesOf(actor)) await actor.unsetFlag("holocron", "dueling");
+  for (const actor of actors) if (stateOf(actor)) await actor.unsetFlag("holocron", "dueling");
+}
+
+/** What a Deflect can send back: a single blaster bolt (Redirection Stance), here a ranged Energy, Stun or Ion attack. */
+const BOLT_TYPES = ["Energy", "Stun", "Ion"];
+
+export type Counter = "redirect" | "riposte";
+
+/**
+ * The counter-attack a successful reaction allows (Redirection Stance: "one free counter-attack per
+ * turn, assuming you manage to negate the attack"): Redirect Shot after deflecting a single blaster
+ * bolt, Riposte after blocking a non-area melee attack. Null once this turn's is used.
+ */
+export function counterFor(reaction: ReactionFlag): Counter | null {
+  if (!reaction.success) return null;
+  const actor = actorOf(reaction.target);
+  if (!actor || !hasTalent(actor, "Redirection Stance") || stateOf(actor)?.counter) return null;
+  const attack = game.messages?.get(reaction.attackId)?.getFlag("holocron", "attack") as AttackFlag | undefined;
+  if (!attack) return null;
+  if (reaction.kind === "Deflect") return attack.category === "ranged" && BOLT_TYPES.includes(attack.type) ? "redirect" : null;
+  return "riposte";
+}
+
+/** The defender, when this user may make its counter-attack. */
+export const counterActor = (reaction: ReactionFlag): Actor.Implementation | null => {
+  const actor = actorOf(reaction.target);
+  return actor?.isOwner && counterFor(reaction) ? actor : null;
+};
+
+/**
+ * Makes the counter-attack. Redirect Shot: this character's ranged attack against the creatures the
+ * user has targeted (not the defender), and a hit deals the bolt's weapon damage. Riposte: an attack
+ * with the lightsaber in hands against the attacker's token. Marks this turn's counter used.
+ */
+export async function counterAttack(reactionMessage: ChatMessage.Implementation, reaction: ReactionFlag): Promise<ChatMessage.Implementation | null> {
+  const which = counterFor(reaction);
+  const actor = counterActor(reaction);
+  const attackMessage = game.messages?.get(reaction.attackId);
+  const attack = attackMessage?.getFlag("holocron", "attack") as AttackFlag | undefined;
+  if (!which || !actor || !attackMessage || !attack) return null;
+  let card: ChatMessage.Implementation | null;
+  if (which === "redirect") {
+    const shooter = attackMessage.speakerActor as Actor.Implementation | null;
+    const weapon = shooter?.items.get(attack.weaponId);
+    const targets = [...game.user.targets].map((t) => t.document as TokenDocument.Implementation).filter((t) => t.uuid !== reaction.target);
+    if (!shooter || !weapon) {
+      ui.notifications?.warn("The deflected bolt's weapon is gone.");
+      return null;
+    }
+    if (!targets.length) {
+      ui.notifications?.warn("Target the creature to send the bolt at, then press again.");
+      return null;
+    }
+    card = await rollAttack(actor, weapon as Item.Implementation, { targets, redirectFrom: shooter });
+  } else {
+    const saber = actor.items.find((i) => i.type === "weapon" && (i.system as { group?: string; carry?: string }).group === "lightsabers" && (i.system as { carry?: string }).carry === "hands");
+    const { scene, token } = attackMessage.speaker;
+    const attacker = scene && token ? (game.scenes?.get(scene)?.tokens.get(token) as TokenDocument.Implementation | undefined) : undefined;
+    if (!saber || !attacker) {
+      ui.notifications?.warn(saber ? "The attacker has no token to riposte against." : "Riposte needs a lightsaber in hands.");
+      return null;
+    }
+    card = await rollAttack(actor, saber as Item.Implementation, { targets: [attacker] });
+  }
+  if (!card) return null;
+  await actor.setFlag("holocron", "dueling", { counter: true });
+  void ui.chat?.updateMessage(reactionMessage);
+  return card;
 }

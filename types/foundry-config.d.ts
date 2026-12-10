@@ -65,7 +65,7 @@ declare module "fvtt-types/configuration" {
     Actor: {
       holocron: {
         /** Dueling Stance uses since the start of the character's last turn (src/dice/reaction.ts). */
-        dueling?: { uses: number };
+        dueling?: { uses?: number; counter?: boolean };
       };
     };
     ActiveEffect: {

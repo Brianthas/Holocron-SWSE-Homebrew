@@ -163,6 +163,13 @@
   reroll that turns the check around changes the attack and damage cards with it. The count starts
   again at the start of the character's turn in combat, and when the combat ends. Awareness and
   flat-footed are the player's call: "Don't react" closes the prompt.
+- Redirection Stance: after a successful Block or Deflect, the reaction card offers the one free
+  counter-attack per turn to the character's owners. Redirect Shot, after deflecting a single
+  blaster bolt (a ranged Energy, Stun or Ion attack): the character's own ranged attack (base
+  attack and DEX, no weapon-group bonus) against the creatures the player targets, and its damage
+  card deals the bolt's damage, the shooter's dice and modifiers. Riposte, after a Block: an attack
+  with the lightsaber in hands against the attacker. The counter is spent for the turn and comes
+  back with the Dueling Stance count.
 - Check and power cards share the attack card's layout: a title (the skill, or the power), tags (a
   Force Point spent before the roll, a power's descriptors and action), the roll, and a power's
   target line and DC bands.

@@ -42,7 +42,8 @@ const attacker = await character("Cards Attacker", {
       bands: [{ dc: 15, text: "Medium" }, { dc: 20, text: "Large" }, { dc: 25, text: "Huge" }] } },
     { name: "Lightsaber", type: "weapon", system: { category: "melee", group: "lightsabers", damage: "3d8", damageTypes: ["Energy"] } },
     { name: "Blaster Pistol", type: "weapon", system: { category: "ranged", group: "pistols", damage: "3d6", damageTypes: ["Energy", "Stun"] } },
-    { name: "Frag Grenade", type: "weapon", system: { category: "ranged", group: "simple", damage: "4d6", damageTypes: ["Stun"], halfOnMiss: true, thrown: true } }],
+    { name: "Frag Grenade", type: "weapon", system: { category: "ranged", group: "simple", damage: "4d6", damageTypes: ["Stun"], halfOnMiss: true, thrown: true } },
+    { name: "Bow", type: "weapon", system: { category: "ranged", group: "simple", damage: "2d8", damageTypes: ["Physical"] } }],
 });
 // Battle Armor as the house table has it: Reflex 4 in place of DEX, DR 2/Lightsabers.
 const trooper = await character("Cards Trooper", {
@@ -294,10 +295,23 @@ try {
   // 11. Force Point reroll, from the chat log's right-click menu. The menu builds its items before
   // its open animation, so they are found by polling, then clicked.
   const REROLL = "Spend a Force Point: take a new roll";
+  // A closed menu stays in the DOM until its close animation ends, and a new one replaces it only after
+  // an await (core context-menu.mjs close, render), so the item must come from a menu that was not
+  // there before this right-click: an old one belongs to another card.
+  // The card is found by its message id at the moment of the right-click, and right-clicked again if
+  // a re-render has replaced it: a detached element's event never reaches the chat log's listener.
   const menuEntry = async (card) => {
-    card.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
-    for (let i = 0; i < 20; i++) {
-      const item = [...document.querySelectorAll("#context-menu .context-item")].find((li) => li.textContent.trim() === REROLL);
+    const id = card.dataset.messageId;
+    const before = new Set(document.querySelectorAll("#context-menu"));
+    let clicked = null;
+    // Bounded by time, not ticks: a hidden tab throttles timers, so twenty ticks can end too soon.
+    for (const end = Date.now() + 10000; Date.now() < end;) {
+      if (!clicked?.isConnected) {
+        clicked = ui.chat.element.querySelector(`.message[data-message-id="${id}"]`);
+        clicked?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
+      }
+      const menu = [...document.querySelectorAll("#context-menu")].find((m) => !before.has(m));
+      const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === REROLL);
       if (item) return item;
       await new Promise((r) => setTimeout(r, 0));
     }
@@ -433,14 +447,17 @@ try {
   // A Force Point reroll of the failed Block to a natural 20 negates the attack after all.
   const jediFp = jedi.system.forcePoints.value;
   entry = await menuEntry(await shown(r2));
-  force(20, 20);
-  const k2Updated = Promise.all([waitHook("updateChatMessage", (m) => m.id === r2.id), waitHook("updateActor", (a) => a.id === jedi.id)]);
-  entry?.click();
-  await k2Updated;
+  // Forced only once the entry is found, so a missing menu cannot leave a die for a later roll.
+  if (entry) {
+    force(20, 20);
+    const k2Updated = Promise.all([waitHook("updateChatMessage", (m) => m.id === r2.id), waitHook("updateActor", (a) => a.id === jedi.id)]);
+    entry.click();
+    await k2Updated;
+  }
   k2Card = await shown(k2.message);
   check("a Force Point reroll of the Block to a natural 20 turns the attack card's row to Blocked and spends the Jedi's Force Point",
-    r2.getFlag("holocron", "reaction")?.success === true && rows(k2Card)[0]?.result === "Blocked" && jedi.system.forcePoints.value === jediFp - 1,
-    { reaction: r2.getFlag("holocron", "reaction"), row: rows(k2Card)[0], fp: [jediFp, jedi.system.forcePoints.value] });
+    entry && r2.getFlag("holocron", "reaction")?.success === true && rows(k2Card)[0]?.result === "Blocked" && jedi.system.forcePoints.value === jediFp - 1,
+    { entry: Boolean(entry), reaction: r2.getFlag("holocron", "reaction"), row: rows(k2Card)[0], fp: [jediFp, jedi.system.forcePoints.value] });
 
   // Soresu: the failed Deflect is rerolled once, for free.
   await jedi.createEmbeddedDocuments("Item", [{ name: "Soresu", type: "talent", system: {} }]);
@@ -498,6 +515,62 @@ try {
   check("in combat the count survives the attacker's turn and starts again at the Jedi's", firstUp === "Cards Attacker" && usesOnAttackerTurn === 4 && combat.combatant?.actor?.id === jedi.id && usesOf() === 0,
     { firstUp, usesOnAttackerTurn, now: combat.combatant?.actor?.name, uses: usesOf() });
   await combat.delete();
+
+  // Redirection Stance: one free counter-attack per turn after a negated attack.
+  await jedi.createEmbeddedDocuments("Item", [{ name: "Redirection Stance", type: "talent", system: {} }]);
+  const counterButton = (card) => card?.querySelector('button[data-hc="counter"]')?.textContent.trim() ?? null;
+  const k6 = await duelAttack("Blaster Pistol", 1);
+  const re6 = await answer(k6.prompt, "react", 20);
+  let re6Card = await shown(re6);
+  const offered6 = counterButton(re6Card);
+  // Redirect Shot at the trooper: the Jedi's own ranged attack, BAB + DEX, no weapon-group bonus.
+  target(trooper);
+  force(20, 15);
+  const redirected = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+  re6Card.querySelector('button[data-hc="counter"]')?.click();
+  const rd = await redirected;
+  const rdFlag = rd?.getFlag("holocron", "attack");
+  const jediRanged = jedi.system.bab + jedi.system.scores.dex.mod;
+  await waitHook("updateActor", (a) => a.id === jedi.id, 3000);
+  re6Card = await shown(re6);
+  check(`a deflected pistol bolt offers "send the bolt back"; it is the Jedi's ranged attack (+${jediRanged}) at the trooper, and the counter is then used`,
+    offered6 === "Redirection Stance: send the bolt back" && rd?.speaker.actor === jedi.id && rdFlag?.weapon === "Redirected Blaster Pistol bolt" && rdFlag.bonus === jediRanged
+    && rdFlag.targets[0]?.name === "Cards Trooper" && rdFlag.redirectFrom === attacker.uuid && counterButton(re6Card) === null && jedi.getFlag("holocron", "dueling")?.counter === true,
+    { offered: offered6, flag: rdFlag && { weapon: rdFlag.weapon, bonus: rdFlag.bonus, target: rdFlag.targets[0]?.name, from: rdFlag.redirectFrom }, jediRanged, after: counterButton(re6Card) });
+  // Its damage is the bolt's: the attacker's pistol damage, dice and modifiers.
+  const pistolFlat = Number(weaponRow("Blaster Pistol").querySelectorAll(".meta b")[1].textContent.split("+")[1] ?? 0);
+  force(6, 4, 4, 4);
+  const rdDamage = await press(await shown(rd), 'button[data-hc="damage"]', "createChatMessage");
+  check(`the redirected bolt's damage is the attacker's pistol damage: 12 + ${pistolFlat}, posted by the Jedi`,
+    rdDamage?.rolls[0].total === 12 + pistolFlat && rdDamage.speaker.actor === jedi.id, { total: rdDamage?.rolls[0].total, formula: rdDamage?.rolls[0].formula });
+
+  // The same turn, a second Deflect offers no counter.
+  const k7 = await duelAttack("Blaster Pistol", 1);
+  const re7 = await answer(k7.prompt, "react", 20);
+  check("a second deflect in the same turn offers no counter-attack", re7?.getFlag("holocron", "reaction")?.success && counterButton(await shown(re7)) === null, { button: counterButton(await shown(re7)) });
+
+  // A new turn (the reset is tested above; here it is set by hand): a Block offers Riposte at the attacker.
+  await jedi.unsetFlag("holocron", "dueling");
+  const k8 = await duelAttack("Lightsaber", 1);
+  const re8 = await answer(k8.prompt, "react", 20);
+  const re8Card = await shown(re8);
+  const offered8 = counterButton(re8Card);
+  force(20, 15);
+  const riposted = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+  // The counter is marked used after the attack card exists; the next step's reset must come after it.
+  const ripostedUsed = waitHook("updateActor", (a) => a.id === jedi.id && a.getFlag("holocron", "dueling")?.counter === true);
+  re8Card.querySelector('button[data-hc="counter"]')?.click();
+  const [rp] = await Promise.all([riposted, ripostedUsed]);
+  const rpFlag = rp?.getFlag("holocron", "attack");
+  check("a successful Block offers Riposte: the Jedi's lightsaber attack against the attacker",
+    offered8 === "Redirection Stance: Riposte" && rp?.speaker.actor === jedi.id && rpFlag?.weapon === "Lightsaber" && rpFlag.targets[0]?.name === "Cards Attacker" && !rpFlag.redirectFrom,
+    { offered: offered8, flag: rpFlag && { weapon: rpFlag.weapon, target: rpFlag.targets[0]?.name } });
+
+  // An arrow is not a blaster bolt: deflected, but nothing to send back.
+  await jedi.unsetFlag("holocron", "dueling");
+  const k9 = await duelAttack("Bow", 1);
+  const re9 = await answer(k9.prompt, "react", 20);
+  check("a deflected arrow offers no Redirect Shot", re9?.getFlag("holocron", "reaction")?.success && counterButton(await shown(re9)) === null, { button: counterButton(await shown(re9)) });
 
   // 12. The sheet's settings gear (mockup 1): accent, portrait shape, dice at the table.
   const gear = sheet.element.querySelector('.window-header [data-action="sheetSettings"]');
