@@ -1,4 +1,4 @@
-/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Hooks, MouseEvent, document, setTimeout */
+/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Hooks, MouseEvent, document, setTimeout, MessageChannel */
 // Force power damage (rulings.md, The Force; config/power-damage.ts), evaluated inside the running
 // client by tools/checks/run.ts. The powers are the converted compendium documents. Dice are forced
 // through CONFIG.Dice.randomUniform (core maps u to the face ceil((1 - u) * faces), dice.mjs:366) and
@@ -65,6 +65,14 @@ const target = (...actors) => {
 const forced = [];
 const force = (die, ...faces) => forced.push(...faces.map((f) => 1 - (f - 0.5) / die));
 CONFIG.Dice.randomUniform = () => (forced.length ? forced.shift() : realUniform());
+// One yield to the page's event loop. A MessageChannel message, not setTimeout: the Foundry tab is
+// usually hidden, where Chrome throttles timers so hard that one setTimeout(0) can outlast a ten-
+// second poll (standing rule 20).
+const tick = () => new Promise((resolve) => {
+  const channel = new MessageChannel();
+  channel.port1.onmessage = () => resolve();
+  channel.port2.postMessage(0);
+});
 const waitHook = (name, test = () => true, ms = 20000) => new Promise((resolve) => {
   const id = Hooks.on(name, (doc, ...rest) => { if (!test(doc, ...rest)) return; Hooks.off(name, id); resolve(doc); });
   setTimeout(() => { Hooks.off(name, id); resolve(null); }, ms);
@@ -114,7 +122,7 @@ try {
   // A Force Point reroll of the Blast to a natural 20 re-judges Far, and the damage card follows.
   const menuEntry = async (card) => {
     const id = card.dataset.messageId;
-    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await new Promise((r) => setTimeout(r, 0));
+    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
     const before = new Set(document.querySelectorAll("#context-menu"));
     let clicked = null;
     let sent = 0;
@@ -128,7 +136,7 @@ try {
       const menu = [...document.querySelectorAll("#context-menu")].find((m) => !before.has(m));
       const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === "Spend a Force Point: take a new roll");
       if (item) return item;
-      await new Promise((r) => setTimeout(r, 0));
+      await tick();
     }
     return null;
   };

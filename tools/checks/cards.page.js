@@ -1,4 +1,4 @@
-/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Combat, Hooks, MouseEvent, Event, document, setTimeout, getComputedStyle */
+/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Combat, Hooks, MouseEvent, Event, document, setTimeout, MessageChannel, getComputedStyle */
 // Attack and damage cards (mockup 2), evaluated inside the running client by tools/checks/run.ts.
 // The dice are forced through CONFIG.Dice.randomUniform (core maps a value u to the face
 // ceil((1 - u) * faces), dice.mjs:366) and put back afterwards. Every result is read off the chat
@@ -96,6 +96,14 @@ CONFIG.Dice.randomUniform = () => (forced.length ? forced.shift() : realUniform(
 // Waits for a hook whose first argument passes the test, or gives up after 20 seconds and resolves
 // null, so a missing update fails its check instead of hanging the run (a timed-out eval keeps
 // running in the page, with the dice still forced).
+// One yield to the page's event loop. A MessageChannel message, not setTimeout: the Foundry tab is
+// usually hidden, where Chrome throttles timers so hard that one setTimeout(0) can outlast a ten-
+// second poll (standing rule 20).
+const tick = () => new Promise((resolve) => {
+  const channel = new MessageChannel();
+  channel.port1.onmessage = () => resolve();
+  channel.port2.postMessage(0);
+});
 const waitHook = (name, test = () => true, ms = 20000) => new Promise((resolve) => {
   const id = Hooks.on(name, (doc, ...rest) => {
     if (!test(doc, ...rest)) return;
@@ -305,7 +313,7 @@ try {
   // _close). So wait for the old one to go, and right-click again if no menu has appeared.
   const menuEntry = async (card) => {
     const id = card.dataset.messageId;
-    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await new Promise((r) => setTimeout(r, 0));
+    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
     const before = new Set(document.querySelectorAll("#context-menu"));
     let clicked = null;
     let sent = 0;
@@ -320,7 +328,7 @@ try {
       const menu = [...document.querySelectorAll("#context-menu")].find((m) => !before.has(m));
       const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === REROLL);
       if (item) return item;
-      await new Promise((r) => setTimeout(r, 0));
+      await tick();
     }
     return null;
   };
@@ -397,8 +405,11 @@ try {
   entry = await menuEntry(cel);
   force(20, 1);
   entry?.click();
-  for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0));
-  check("with no Force Points the reroll changes nothing", entry && c4.rolls[0].total === c1 + 10 && forced.length === 1 && fp() === 0, { total: c4.rolls[0].total, unusedDice: forced.length });
+  // The warning is the sign the click was handled; only after it is "nothing changed" a finding.
+  const warned = () => document.querySelector("#notifications")?.textContent.includes("has no Force Points left");
+  for (const end = Date.now() + 3000; !warned() && Date.now() < end;) await tick();
+  check("with no Force Points the reroll warns and changes nothing", entry && warned() && c4.rolls[0].total === c1 + 10 && forced.length === 1 && fp() === 0,
+    { warned: warned(), total: c4.rolls[0].total, unusedDice: forced.length });
   forced.length = 0;
 
   // 11b. Dueling Stance (mockup 2, item 4). The GM owns the Jedi, so the prompt opens on this client.
@@ -726,10 +737,10 @@ try {
   // Level up in Edit mode with a rolled hit die: the face is entered.
   // Waits for the control the last click should bring up: a render hook can be one queued earlier.
   const appears = async (selector) => {
-    for (let i = 0; i < 40; i++) {
+    for (const end = Date.now() + 10000; Date.now() < end;) {
       const found = sheet.element.querySelector(selector);
       if (found) return found;
-      await new Promise((r) => setTimeout(r, 0));
+      await tick();
     }
     return null;
   };
