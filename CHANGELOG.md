@@ -209,6 +209,17 @@
   target line and DC bands.
 - Force Grip's target line reads 6 squares, as its description already did (core errata, p97).
   The errata applied to the description only, so the power card printed 12.
+- Force techniques that change a power's range apply when it is used, and the card's target line
+  names them: Extended Blind, Force Disarm, Force Grip, Force Thrust and Move Object (18 squares;
+  Force Grip too, over the errata's 6), Improved Rend (12 squares), Improved Vital Transfer (6
+  squares).
+- Range Force secrets are spent from the power card: a button per point, for the caster's owners,
+  offered when the card's target line has the shape the secret needs, once per use. Distant Power
+  (a range: ×10, or anywhere in the star system), Enlarged Power (a radius, cone or line: ×2 or
+  ×5), Remote Power (a radius, cone or line starts within 6 squares, or anywhere in sight), Shaped
+  Power (a cone: a line 5 times its length, or targets of choice). The point is spent and the line
+  rewritten with the secret named; several secrets stack on one use, with no limit per round. A
+  reroll keeps the line.
 
 ## 0.0.1 - 2026-11-01
 

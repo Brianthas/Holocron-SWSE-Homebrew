@@ -176,6 +176,15 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   **Hurled at a target that it hits, both take the damage** (Bryan, 2026-12-09: "Both would take
   damage at that point"). Hurled and missing, it takes the damage as any thrown creature does (my
   reading of the ruling above, not yet confirmed).
+- **Force techniques are always on; Force secrets are a cost spent when the power is used**
+  (Bryan, 2026-12-09: "techniques should be always on, secrets are a cost that you can spend when
+  you use the ability").
+- **No limit on Force Points or Destiny Points spent per round** (Bryan, 2026-12-09: "no limit on
+  force and destiny points per round"). The Force Unleashed Campaign Guide's "the normal limits on
+  spending Force Points and Destiny Points during a round apply" (Force Secrets) does not apply.
+- **Extended Force Grip: 18 squares** (Bryan, 2026-12-09: "force grip is 18 squares with the
+  technique"). The errata cuts Force Grip's base range to 6 squares; the technique's printed 18
+  stands.
 
 ## Tokens
 

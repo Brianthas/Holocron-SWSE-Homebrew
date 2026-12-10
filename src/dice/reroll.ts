@@ -55,7 +55,8 @@ async function rerollCard(
     const item = actor.items.get(power.itemId);
     const extra = card.querySelector(".hc-extra");
     if (item && extra) {
-      const bands = powerBands(item as Item.Implementation, total);
+      // The line the card shows stays: techniques and secrets spent are not undone by a new roll.
+      const bands = powerBands(item as Item.Implementation, total, power.target === undefined ? undefined : { target: power.target, notes: power.notes ?? [] });
       extra.innerHTML = bands.html;
       update["flags.holocron.power.reached"] = bands.reached;
     }

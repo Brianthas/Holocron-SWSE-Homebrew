@@ -5,7 +5,8 @@ import { groupLabel, rollDamage, type Applied, type AttackFlag, type DamageFlag 
 import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
 import { canReroll, forcePointReroll, REROLL_LABEL, toggleWilling } from "./reroll.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
-import { powerDamageDice, rollPowerDamage, type PowerFlag } from "./force.ts";
+import { RANGE_SECRETS } from "../rules/force-range.ts";
+import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
 
 /**
  * Attack and damage cards (mockup 2). The stored content holds the title, tags and roll; the part
@@ -177,6 +178,7 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
   } else if (reaction) await onCounterAction(message, reaction, action);
   else if (damage) await onDamageAction(message, damage, action, button);
   else if (action === "willing") await toggleWilling(message);
+  else if (action === "secret") await spendSecret(message, button.dataset["secret"] ?? "", button.dataset["point"] === "destiny" ? "destiny" : "force");
   else if (action === "power-damage") {
     const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
     const actor = message.speakerActor as Actor.Implementation | null;
@@ -203,12 +205,14 @@ function addTokenImage(message: ChatMessage.Implementation, html: HTMLElement): 
 const DEFENSE_NAMES = { reflex: "Reflex", fortitude: "Fortitude", will: "Will" } as const;
 
 /**
- * A damaging power's card: each target judged against the defense its text names (the GM sees the
+ * A power card's live part: the range secrets the caster can still spend, for any power. For a
+ * damaging power, also each target judged against the defense its text names (the GM sees the
  * margin, and Fortitude's size bonus), and Roll damage for the owner while a band with dice is reached.
  */
 function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string {
   const spec = POWER_DAMAGE[flag.name];
-  if (!spec) return "";
+  const secrets = secretButtons(message, flag);
+  if (!spec) return secrets;
   const total = message.rolls[0]?.total ?? 0;
   const gm = game.user.isGM;
   const canEdit = message.canUserModify(game.user, "update");
@@ -232,7 +236,18 @@ function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string
   const button = actor?.isOwner && dice ? `<div class="btns"><button type="button" class="btn primary" data-hc="power-damage">${label}</button></div>` : "";
   // Move Object: which token is which, and the one call the card cannot make (a willing creature).
   const hint = spec.bySize ? '<div class="hint">The first target is the one moved, against its Will Defense; marked willing, it does not resist, and takes no damage unless it is hurled at something. The others are what it is hurled at, against Reflex. A hurled creature takes the damage even when it misses.</div>' : "";
-  return `${rows ? `<div class="targets">${rows}</div>` : ""}${button}${hint}`;
+  return `${rows ? `<div class="targets">${rows}</div>` : ""}${secrets}${button}${hint}`;
+}
+
+/**
+ * The range secrets the caster can still spend on this use, a button per point, for the caster's
+ * owners (rulings.md, The Force). Each spends the point and rewrites the card's target line.
+ */
+function secretButtons(message: ChatMessage.Implementation, flag: PowerFlag): string {
+  if (!message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return "";
+  const buttons = secretsOffered(message, flag).flatMap((name) => (["force", "destiny"] as const).map((point) =>
+    `<button type="button" class="btn" data-hc="secret" data-secret="${escape(name)}" data-point="${point}">${escape(name)}: ${RANGE_SECRETS[name]![point]}, ${point === "force" ? "Force Point" : "Destiny Point"}</button>`)).join("");
+  return buttons ? `<div class="btns hc-secrets">${buttons}</div>` : "";
 }
 
 /** A Block or Deflect card's result against the attack total (mockup 2). */

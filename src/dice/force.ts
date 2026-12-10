@@ -5,6 +5,7 @@ import { SKILL_KEYS, SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
+import { applySecret, applyTechniques, type SecretPoint } from "../rules/force-range.ts";
 import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
@@ -25,10 +26,14 @@ export const actionTag = (action: string): string => action.replace(/\s*\(.*\)$/
 export async function rollPower(actor: Actor.Implementation, power: Item.Implementation, options: { advantage: boolean; other: number }): Promise<ChatMessage.Implementation | null> {
   const data = power.system as unknown as PowerData;
   const skill = (SKILL_KEYS as readonly string[]).includes(data.skill) ? (data.skill as SkillKey) : "useTheForce";
+  const techniques = actor.items.filter((i) => i.type === "feature")
+    .filter((i) => { const s = i.system as unknown as { category?: string; power?: string }; return s.category === "forceTechnique" && s.power === power.name; })
+    .map((i) => i.name ?? "");
+  const { line: target, used: notes } = applyTechniques(data.target, power.name ?? "", techniques);
   return rollCheck(actor, skill, options, (total) => {
-    const { html, reached } = powerBands(power, total);
+    const { html, reached } = powerBands(power, total, { target, notes });
     const targets = judgeTargets(power.name ?? "", total);
-    const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, ...(targets ? { targets } : {}) };
+    const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, target, notes, ...(targets ? { targets } : {}) };
     return {
       title: power.name ?? "",
       tags: [...data.descriptors.map((d) => FORCE_DESCRIPTORS[d]), actionTag(data.action)].filter(Boolean),
@@ -62,8 +67,15 @@ function judgeMoved(targets: PowerTarget[], total: number, willing = false): Pow
   const moved = firstOutcome !== "miss";
   return targets.map((t, i) => ({ ...t, outcome: i === 0 ? firstOutcome! : moved ? powerOutcome(total, t.defense) : "miss" }));
 }
-/** `willing`: Move Object's moved creature was marked willing on the card. */
-export interface PowerFlag { itemId: string; name: string; reached: number[]; targets?: PowerTarget[]; willing?: boolean }
+/**
+ * `willing`: Move Object's moved creature was marked willing on the card. `target`: the target line
+ * the card shows, after the caster's range techniques and the secrets spent; `notes` names each
+ * (rules/force-range.ts). Cards from before these were stored print the power's own line.
+ */
+export interface PowerFlag {
+  itemId: string; name: string; reached: number[]; targets?: PowerTarget[]; willing?: boolean;
+  target?: string; notes?: string[]; secrets?: { name: string; point: SecretPoint }[];
+}
 
 /**
  * The user's targets, judged for a power that deals damage (config/power-damage.ts): against the
@@ -167,16 +179,72 @@ export async function rollPowerDamage(actor: Actor.Implementation, power: Item.I
   });
 }
 
-/** The power's target line and its DC bands for a total, the reached ones highlighted. */
-export function powerBands(power: Item.Implementation, total: number): { html: string; reached: number[] } {
+/** The target line as the card prints it: the line, then what changed it. */
+export function targetLineHtml(target: string, notes: readonly string[]): string {
+  if (!target) return "";
+  return `<p class="hint hc-target">${escape(target)}${notes.length ? ` <span class="hc-why">(${escape(notes.join("; "))})</span>` : ""}</p>`;
+}
+
+/**
+ * The power's target line and its DC bands for a total, the reached ones highlighted. `line` is the
+ * line the card shows (techniques and secrets applied); the power's own line without it.
+ */
+export function powerBands(power: Item.Implementation, total: number, line?: { target: string; notes: readonly string[] }): { html: string; reached: number[] } {
   const data = power.system as unknown as PowerData;
   const reached = bandsReached(data.bands, total, data.cumulative);
   const rows = data.bands.map((b, i) => {
     const cls = reached.includes(i) ? "reached" : total >= b.dc ? "cleared" : "dim";
     return `<tr class="${cls}"><td>DC ${b.dc}</td><td>${escape(b.text)}</td></tr>`;
   }).join("");
-  const html = `<div class="holocron-power">${data.target ? `<p class="hint">${escape(data.target)}</p>` : ""}${rows ? `<table class="bands"><tbody>${rows}</tbody></table>` : ""}</div>`;
+  const html = `<div class="holocron-power">${targetLineHtml(line?.target ?? data.target, line?.notes ?? [])}${rows ? `<table class="bands"><tbody>${rows}</tbody></table>` : ""}</div>`;
   return { html, reached };
+}
+
+const POINT_NAMES = { force: "Force Point", destiny: "Destiny Point" } as const;
+const POOLS = { force: "forcePoints", destiny: "destiny" } as const;
+
+/**
+ * The range secrets the speaker owns that the card's current line can take, each not yet spent on
+ * this use. Empty for a card from before the line was stored.
+ */
+export function secretsOffered(message: ChatMessage.Implementation, flag: PowerFlag): string[] {
+  const actor = message.speakerActor;
+  if (!actor || flag.target === undefined) return [];
+  const spent = new Set((flag.secrets ?? []).map((s) => s.name));
+  return actor.items
+    .filter((i) => i.type === "feature" && (i.system as unknown as { category?: string }).category === "forceSecret")
+    .map((i) => i.name ?? "")
+    .filter((name) => !spent.has(name) && applySecret(flag.target!, name, "force") !== null)
+    .sort();
+}
+
+/**
+ * Spends a Force secret on a power card (rulings.md, The Force: "a cost that you can spend when you
+ * use the ability"): the card's target line changes and names the secret, then the point is spent.
+ * No limit per round (Bryan, 2026-12-09). Warns and changes nothing when the pool is empty.
+ */
+export async function spendSecret(message: ChatMessage.Implementation, secret: string, point: SecretPoint): Promise<boolean> {
+  const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
+  const actor = message.speakerActor as Actor.Implementation | null;
+  if (!flag || !actor || flag.target === undefined || !secretsOffered(message, flag).includes(secret)) return false;
+  const pool = POOLS[point];
+  const left = (actor.system as CharacterModel)[pool].value;
+  if (left < 1) {
+    ui.notifications?.warn(`${actor.name} has no ${POINT_NAMES[point]}s left.`);
+    return false;
+  }
+  const target = applySecret(flag.target, secret, point)!;
+  const notes = [...(flag.notes ?? []), `${secret}, ${POINT_NAMES[point]}`];
+  const card = document.createElement("div");
+  card.innerHTML = message.content ?? "";
+  card.querySelector(".hc-target")?.replaceWith(foundry.utils.parseHTML(targetLineHtml(target, notes)) as HTMLElement);
+  await message.update({
+    content: card.innerHTML,
+    "flags.holocron.power.target": target, "flags.holocron.power.notes": notes,
+    "flags.holocron.power.secrets": [...(flag.secrets ?? []), { name: secret, point }],
+  } as never);
+  await actor.update({ system: { [pool]: { value: left - 1 } } } as never);
+  return true;
 }
 
 /**

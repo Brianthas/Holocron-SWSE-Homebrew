@@ -24,13 +24,19 @@ if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
 
 const pack = game.packs.get("holocron.force-powers");
-const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object"];
+const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object", "Force Slam"];
+const fromPack = async (collection, name) => {
+  const p = game.packs.get(collection);
+  const id = p.index.find((e) => e.name === name)?._id;
+  return id ? (await p.getDocument(id)).toObject() : null;
+};
 const sources = [];
-for (const name of POWERS) {
-  const id = pack.index.find((e) => e.name === name)?._id;
-  sources.push(id ? (await pack.getDocument(id)).toObject() : null);
-}
-check("the nine powers load from the compendium", sources.every(Boolean), { found: sources.map((s) => s?.name ?? null) });
+for (const name of POWERS) sources.push(await fromPack("holocron.force-powers", name));
+// The adept's range technique and secrets (rulings.md, The Force), from their compendiums.
+const adeptItems = [await fromPack("holocron.force-techniques", "Extended Force Grip"),
+  ...await Promise.all(["Distant Power", "Enlarged Power", "Remote Power", "Shaped Power"].map((n) => fromPack("holocron.force-secrets", n)))];
+check("the ten powers, Extended Force Grip and four secrets load from the compendiums", [...sources, ...adeptItems].every(Boolean),
+  { found: [...sources, ...adeptItems].map((s) => s?.name ?? null) });
 
 const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
   const classId = foundry.utils.randomID();
@@ -47,6 +53,9 @@ const near = await character("Powers Near", { items: [human], system: { hp: { va
 // Far's Reflex and Will are both high: it dodges and, thrown by Move Object, resists.
 const far = await character("Powers Far", { abilities: { dex: { base: 18 }, wis: { base: 18 } }, items: [human], system: { hp: { value: 40, temp: 0 }, defensePoints: { reflex: 2, will: 2 } } });
 const big = await character("Powers Large", { items: [{ name: "Powers Large Kind", type: "species", system: { size: "large" } }], system: { hp: { value: 40, temp: 0 } } });
+// The adept has Extended Force Grip and the range secrets; the caster, neither (the control).
+const adept = await character("Powers Adept", { abilities: { wis: { base: 14 } }, items: [human, ...sources.filter((s) => ["Force Grip", "Hatred", "Force Slam"].includes(s.name)), ...adeptItems],
+  system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 4 }, destiny: { value: 0 } } });
 const droid = await character("Powers Droid", { items: [{ name: "Powers Droid Model", type: "species", system: { size: "medium", droid: true } }], system: { hp: { value: 40, temp: 0 } } });
 const utf = caster.system.skillTotals.useTheForce.total;
 const def = (a, d) => a.system.defenses[d].total;
@@ -88,10 +97,11 @@ const rows = (el) => [...(el?.querySelectorAll(".dmg-row:not(.sel-row), .hc-live
 }));
 const sheet = caster.sheet;
 await sheet.render({ force: true });
-const cast = async (name, face) => {
+const cast = async (name, face, who = caster) => {
   force(20, face);
   const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "power")));
-  sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${caster.items.getName(name).id}"]`)
+  if (!who.sheet.rendered) await who.sheet.render({ force: true });
+  who.sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${who.items.getName(name).id}"]`)
     ?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
   const message = await made;
   return { message, el: message ? await shown(message) : null };
@@ -312,11 +322,104 @@ try {
   check("Force Thrust offers 1d6 + casting modifier at any result, its target unjudged: 7",
     damageButton(thrust.el)?.textContent.trim() === "Roll damage (1d6 + casting modifier)" && rows(thrust.el)[0]?.result === "Targeted" && td.message?.rolls[0].total === 7 && rows(td.el)[0]?.n === "7",
     { power: rows(thrust.el), total: td.message?.rolls[0].total });
+
+  // Range (rulings.md, The Force): techniques always on; secrets spent from the card, no limit per round.
+  // Its own block: the names below are reused from the steps above.
+  {
+  game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));
+  const line = (el) => el?.querySelector(".hc-target")?.textContent.trim();
+  const offered = (el) => [...(el?.querySelectorAll('button[data-hc="secret"]') ?? [])].map((b) => b.textContent.trim());
+  const pts = () => ({ fp: adept.system.forcePoints.value, dp: adept.system.destiny.value });
+  // Clicks a secret button, found again by message id each time; waits for the card and the actor.
+  const spend = async (message, label) => {
+    const both = Promise.all([waitHook("updateChatMessage", (m) => m.id === message.id), waitHook("updateActor", (a) => a.id === adept.id)]);
+    const button = [...(await shown(message)).querySelectorAll('button[data-hc="secret"]')].find((b) => b.textContent.trim() === label);
+    button?.click();
+    await both;
+    return { clicked: Boolean(button), el: await shown(message) };
+  };
+  const warned = (text) => document.querySelector("#notifications")?.textContent.includes(text);
+  const waitWarned = async (text) => { for (const end = Date.now() + 3000; !warned(text) && Date.now() < end;) await tick(); return warned(text); };
+
+  const plainGrip = await cast("Force Grip", 10);
+  check("without the technique Force Grip reads the errata's 6 squares, and no secret is offered",
+    line(plainGrip.el) === "One target within 6 squares and within Line of Sight." && offered(plainGrip.el).length === 0,
+    { line: line(plainGrip.el), offered: offered(plainGrip.el) });
+  const grip = await cast("Force Grip", 10, adept);
+  check("with Extended Force Grip it reads 18 squares and names the technique; only Distant Power is offered, for each point",
+    line(grip.el) === "One target within 18 squares and within Line of Sight. (Extended Force Grip)"
+    && JSON.stringify(offered(grip.el)) === JSON.stringify(["Distant Power: range ×10, Force Point", "Distant Power: anywhere in the star system, Destiny Point"]),
+    { line: line(grip.el), offered: offered(grip.el) });
+  const before = pts();
+  const distant = await spend(grip.message, "Distant Power: range ×10, Force Point");
+  check("Distant Power for a Force Point: 180 squares, named on the line, one Force Point spent, and not offered again",
+    distant.clicked && line(distant.el) === "One target within 180 squares and within Line of Sight. (Extended Force Grip; Distant Power, Force Point)"
+    && pts().fp === before.fp - 1 && offered(distant.el).length === 0 && grip.message.getFlag("holocron", "power")?.secrets?.[0]?.point === "force",
+    { line: line(distant.el), before, after: pts(), offered: offered(distant.el) });
+
+  // A reroll redraws the bands and keeps the line.
+  const REROLL = "Spend a Force Point: take a new roll";
+  const menuEntry = async (card) => {
+    const id = card.dataset.messageId;
+    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
+    const seen = new Set(document.querySelectorAll("#context-menu"));
+    let clicked = null;
+    let sent = 0;
+    for (const end = Date.now() + 10000; Date.now() < end;) {
+      const open = [...document.querySelectorAll("#context-menu")].some((m) => !seen.has(m));
+      if (!clicked?.isConnected || (!open && Date.now() - sent > 1500)) {
+        clicked = ui.chat.element.querySelector(`.message[data-message-id="${id}"]`);
+        clicked?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
+        sent = Date.now();
+      }
+      const menu = [...document.querySelectorAll("#context-menu")].find((m) => !seen.has(m));
+      const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === REROLL);
+      if (item) return item;
+      await tick();
+    }
+    return null;
+  };
+  const entry = await menuEntry(await shown(grip.message));
+  force(20, 12);
+  const rerolled = Promise.all([waitHook("updateChatMessage", (m) => m.id === grip.message.id), waitHook("updateActor", (a) => a.id === adept.id)]);
+  entry?.click();
+  await rerolled;
+  const afterReroll = await shown(grip.message);
+  check("a Force Point reroll keeps the line and its notes", entry && line(afterReroll) === line(distant.el) && afterReroll.querySelector(".tags")?.textContent.includes("Rerolled"),
+    { line: line(afterReroll) });
+
+  const hatred = await cast("Hatred", 10, adept);
+  check("Hatred, a radius on the user: Enlarged and Remote Power are offered, not Distant",
+    JSON.stringify(offered(hatred.el).map((o) => o.split(":")[0])) === JSON.stringify(["Enlarged Power", "Enlarged Power", "Remote Power", "Remote Power"]),
+    { line: line(hatred.el), offered: offered(hatred.el) });
+  const noDestiny = [...hatred.el.querySelectorAll('button[data-hc="secret"]')].find((b) => b.textContent.trim() === "Enlarged Power: area ×5, Destiny Point");
+  const flagBefore = JSON.stringify(hatred.message.getFlag("holocron", "power"));
+  noDestiny?.click();
+  check("with no Destiny Points, Enlarged Power for one warns and changes nothing",
+    noDestiny && await waitWarned("has no Destiny Points left") && JSON.stringify(hatred.message.getFlag("holocron", "power")) === flagBefore && pts().dp === 0,
+    { line: line(await shown(hatred.message)), dp: pts().dp });
+
+  const slam = await cast("Force Slam", 10, adept);
+  const shaped = await spend(slam.message, "Shaped Power: cone to a line, Force Point");
+  check("Force Slam, Shaped Power for a Force Point: a line 30 squares long; then Enlarged and Remote are offered, not Shaped again",
+    shaped.clicked && line(shaped.el) === "All targets in a line 1 square wide and 30 squares long and within line of sight. (Shaped Power, Force Point)"
+    && JSON.stringify([...new Set(offered(shaped.el).map((o) => o.split(":")[0]))]) === JSON.stringify(["Enlarged Power", "Remote Power"]),
+    { line: line(shaped.el), offered: offered(shaped.el) });
+  const enlarged = await spend(slam.message, "Enlarged Power: area ×2, Force Point");
+  check("then Enlarged Power on the same use doubles the line to 60 squares; both secrets named, two more Force Points spent (no limit per round)",
+    line(enlarged.el) === "All targets in a line 1 square wide and 60 squares long and within line of sight. (Shaped Power, Force Point; Enlarged Power, Force Point)" && pts().fp === 0,
+    { line: line(enlarged.el), points: pts() });
+  const remote = [...enlarged.el.querySelectorAll('button[data-hc="secret"]')].find((b) => b.textContent.trim() === "Remote Power: from a square within 6, Force Point");
+  remote?.click();
+  check("with no Force Points left, Remote Power warns and the line stays",
+    remote && await waitWarned("has no Force Points left") && line(await shown(slam.message)) === line(enlarged.el) && pts().fp === 0, { points: pts() });
+  }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
   game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));
 }
 check("every forced die was used", forced.length === 0, { left: forced.length });
 await sheet.close();
+await adept.sheet.close();
 return JSON.stringify({ world: game.world.id, build: globalThis.CONFIG?.HOLOCRON?.buildId, results });
 })();
