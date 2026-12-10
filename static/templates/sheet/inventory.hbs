@@ -15,6 +15,7 @@
         {{#if (and @root.editMode (eq ../kind "equipment"))}}<button type="button" class="tag size-cycle" data-action="cycleSize" data-item-id="{{id}}" data-tooltip="Size: none, Light, Kit">{{#if size}}{{size}}{{else}}No size{{/if}}</button>
         {{else}}{{#if size}}<span class="tag">{{size}}</span>{{/if}}{{/if}}{{#if integrated}}<span class="tag">Integrated</span>{{/if}}{{#if quantity}}<span class="meta">x{{quantity}}</span>{{/if}}</div>
       <div class="end">
+        {{#if gloves}}<button type="button" class="btn{{#if worn}} primary{{/if}}" data-action="toggleWorn" data-item-id="{{id}}" aria-pressed="{{#if worn}}true{{else}}false{{/if}}" data-tooltip="Worn gloves add a die to unarmed attacks and set their damage type; hands stay free" {{#unless @root.editable}}disabled{{/unless}}>{{#if worn}}Worn{{else}}Not worn{{/if}}</button>{{/if}}
         <button type="button" class="btn carry {{carry}}" data-action="cycleCarry" data-item-id="{{id}}" {{#unless @root.editable}}disabled{{/unless}}>{{carryLabel}}</button>
         {{#if @root.editMode}}<button type="button" class="btn remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
       </div>

@@ -1,0 +1,26 @@
+{
+  "_id": "0uQtMXxGjxz9Twzw",
+  "_key": "!items!0uQtMXxGjxz9Twzw",
+  "name": "Power Gloves",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Adds one die to your unarmed damage.</p>",
+    "quantity": 1,
+    "cost": 0,
+    "slot": "light",
+    "carry": "carried",
+    "integrated": false,
+    "unarmed": "Energy",
+    "worn": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "E6aWh0VYeDRv3SzM",
+      "sourceBook": "",
+      "category": "Unarmed Gear"
+    }
+  }
+}

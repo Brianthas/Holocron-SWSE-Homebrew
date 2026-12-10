@@ -1,0 +1,26 @@
+{
+  "_id": "QTrJZMHV5jdzQCUm",
+  "_key": "!items!QTrJZMHV5jdzQCUm",
+  "name": "Shock Gloves",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Adds one die to your unarmed damage.</p>",
+    "quantity": 1,
+    "cost": 0,
+    "slot": "light",
+    "carry": "carried",
+    "integrated": false,
+    "unarmed": "Stun",
+    "worn": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "0AsjznwlQnUPO3KE",
+      "sourceBook": "",
+      "category": "Unarmed Gear"
+    }
+  }
+}

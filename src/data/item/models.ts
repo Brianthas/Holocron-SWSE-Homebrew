@@ -177,6 +177,8 @@ function weaponSchema() {
      */
     halfOnMiss: new fields.BooleanField({ initial: false }),
     area: new fields.BooleanField({ initial: false }),
+    /** The character's unarmed attack, which the sheet builds and never stores (src/dice/unarmed.ts). */
+    unarmed: new fields.BooleanField({ initial: false }),
     slot: slot(),
     carry: carry(),
   };
@@ -222,6 +224,13 @@ function equipmentSchema() {
     carry: carry(),
     /** "Integrated Equipment takes up twice as many slots" (episode-vii, Equipment). */
     integrated: new fields.BooleanField({ initial: false }),
+    /**
+     * Gloves: the damage type they give unarmed attacks while worn, with one more die (episode-vii
+     * weapon table: "+1 Die Unarmed Physical", Energy, Stun). Blank for other equipment.
+     */
+    unarmed: text(),
+    /** Gloves only: worn. Worn gloves leave the hands free (Bryan, 2026-12-10); carry still sets their slot. */
+    worn: new fields.BooleanField({ initial: false }),
   };
 }
 export class EquipmentModel extends foundry.abstract.TypeDataModel<ReturnType<typeof equipmentSchema>, Item.Implementation> {

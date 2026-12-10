@@ -123,6 +123,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Martial Arts I, II and III give no dodge bonus** (Bryan, from tovec, 2026-11-01): each only adds
   one die to unarmed damage ("increases the number of dice by one per feat", episode-vii, Feats).
   Martial Arts I still keeps unarmed attacks from provoking attacks of opportunity.
+- **Unarmed attacks are light Simple melee weapons** (Core errata, p. 120: "Unarmed attacks and
+  natural weapons are considered light simple weapons in which all characters are proficient").
+  The die is episode-vii's Species table, UNARMED DMG: Small d4, Medium d6, Large d8. Teräs Käsi
+  Basics adds a die ("You deal an additional die of damage with your Unarmed attacks"); with it,
+  Teräs Käsi Training makes the character "one size category larger when determining the damage of
+  your Unarmed Attacks".
 
 ## Character creation
 
@@ -218,6 +224,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 ## Equipment
 
 - Only the weapons in the Episode VII weapon tables exist.
+- **Gloves are worn, not held** (Bryan, 2026-12-10: "gloves don't count as in hands while equipped.
+  you can hold things while you have gloves on. thats the part that matters."). Combat, Power and
+  Shock Gloves give "+1 Die Unarmed" Physical, Energy and Stun (episode-vii weapon table): worn,
+  they add a die to unarmed attacks and set the damage type. One pair counts.
 - **Translator Unit** (Bryan, 2026-11-01: "use the house translator unit"): one droid system, not
   the book's four DC variants. 5000 credits and 50-credit translation packs per `episode-vii`; the
   droids page's 10 000 and 100 lose (General). +4 INT for languages while installed.

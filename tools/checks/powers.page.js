@@ -418,17 +418,18 @@ try {
     remote && await waitWarned("has no Force Points left") && line(await shown(slam.message)) === line(enlarged.el) && pts().fp === 0, { points: pts() });
 
   // Dark Rage (rulings.md, The Force): a rage bonus on every melee attack and damage roll until the
-  // end of the caster's turn, or the encounter for a Force Point. Both weapons deal 3d6, forced to 3.
+  // end of the caster's turn, or the encounter for a Force Point. Both weapons deal 3d6 and the unarmed
+  // attack 1d6, every die forced to 1.
   const rages =() => rager.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Dark Rage");
   const rageNow = () => rages().map((e) => ({ name: e.name, expiry: e.duration.expiry, values: e.system.changes.map((c) => `${c.key} ${c.value} ${c.bonusType}`) }));
   await rager.sheet.render({ force: true });
-  const row = (name) => rager.sheet.element.querySelector(`.list-row[data-item-id="${rager.items.getName(name).id}"]`);
-  const swing = async (name) => {
+  const row = (name) => rager.sheet.element.querySelector(`.list-row[data-item-id="${name === "Unarmed" ? "holocronUnarmed0" : rager.items.getName(name).id}"]`);
+  const swing = async (name, dice = 3) => {
     force(20, 10);
     const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
     row(name).querySelector('[data-action="attack"]').click();
     const a = await made;
-    force(6, 1, 1, 1);
+    force(6, ...Array(dice).fill(1));
     const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
     (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
     const d = await dealt;
@@ -437,14 +438,17 @@ try {
   game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));
   const staff0 = await swing("Electrostaff");
   const pistol0 = await swing("Blaster Pistol");
+  const fist0 = await swing("Unarmed", 1);
   const rage20 = await cast("Dark Rage", 20 - utf, rager);
   await until(() => rages().length === 1);
   const staff4 = await swing("Electrostaff");
   const pistol4 = await swing("Blaster Pistol");
-  check("Dark Rage at 20: one effect, a +4 rage bonus on melee attack and damage; the Electrostaff gains 4 on both, the Blaster Pistol nothing",
+  const fist4 = await swing("Unarmed", 1);
+  check("Dark Rage at 20: one effect, a +4 rage bonus on melee attack and damage; the Electrostaff and the unarmed attack gain 4 on both, the Blaster Pistol nothing",
     JSON.stringify(rageNow()) === JSON.stringify([{ name: "Dark Rage +4", expiry: "turnEnd", values: ["attack.melee 4 rage", "damage.melee 4 rage"] }])
-    && staff4.attack === staff0.attack + 4 && staff4.damage === staff0.damage + 4 && pistol4.attack === pistol0.attack && pistol4.damage === pistol0.damage,
-    { rage: rageNow(), staff0, staff4, pistol0, pistol4 });
+    && staff4.attack === staff0.attack + 4 && staff4.damage === staff0.damage + 4 && pistol4.attack === pistol0.attack && pistol4.damage === pistol0.damage
+    && fist4.attack === fist0.attack + 4 && fist4.damage === fist0.damage + 4,
+    { rage: rageNow(), staff0, staff4, pistol0, pistol4, fist0, fist4 });
   const rerollRage = async (message, face) => {
     const item = await menuEntry(await shown(message));
     force(20, face);
@@ -796,6 +800,100 @@ try {
   await trance.delete();
   await striker.sheet.close();
   await entranced.sheet.close();
+  }
+
+  {
+  // Unarmed attacks (rules/unarmed.ts, dice/unarmed.ts): the sheet's Unarmed row, Martial Arts dice,
+  // worn gloves and Teräs Käsi. Every damage die is forced to 1, so a total is its dice count plus its
+  // flat terms. Gloves are worn with the inventory's Worn button, as a player does.
+  const UNARMED = "holocronUnarmed0";
+  const brawler = await character("Powers Brawler", { abilities: { str: { base: 14 } }, items: [human] });
+  await brawler.sheet.render({ force: true });
+  const rowOf = (who) => who.sheet.element?.querySelector(`.list-row[data-item-id="${UNARMED}"]`);
+  const shownRow = (who) => { const r = rowOf(who); return r ? { name: r.querySelector(".nm")?.textContent.trim(), type: r.querySelector(".tag")?.textContent.trim(), damage: r.querySelectorAll(".meta b")[1]?.textContent.trim() } : null; };
+  const punch = async (dice, click = () => rowOf(brawler)?.querySelector('[data-action="attack"]')?.click()) => {
+    force(20, 10);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+    click();
+    const a = await made;
+    if (!a) return null;
+    force(6, ...Array(dice).fill(1));
+    const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+    (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
+    const d = await dealt;
+    return { title: (await shown(a)).querySelector(".card-title h4")?.textContent.trim(), weaponId: a.getFlag("holocron", "attack").weaponId, bonus: a.getFlag("holocron", "attack").bonus,
+      formula: d?.rolls[0].formula, total: d?.rolls[0].total, weapon: d?.getFlag("holocron", "damage").weapon, tags: d ? [...(await shown(d)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()) : [] };
+  };
+  const wear = async (name) => {
+    const id = brawler.items.getName(name).id;
+    const before = brawler.items.get(id).system.worn;
+    brawler.sheet.element.querySelector(`[data-action="toggleWorn"][data-item-id="${id}"]`)?.click();
+    await until(() => brawler.items.get(id).system.worn !== before);
+    await until(() => brawler.sheet.element.querySelector(`[data-action="toggleWorn"][data-item-id="${id}"]`)?.getAttribute("aria-pressed") === String(!before));
+  };
+  const problems = () => [...(brawler.sheet.element.querySelectorAll(".hc-problems li") ?? [])].map((li) => li.textContent.trim());
+  target(near);
+
+  const row0 = shownRow(brawler);
+  const p0 = await punch(1);
+  check("a Medium character's Unarmed row: 1d6 Physical; its attack card and damage card come from the sheet's buttons",
+    row0?.name === "Unarmed" && row0.type === "Physical" && row0.damage?.startsWith("1d6") && p0?.weaponId === UNARMED && p0.formula?.startsWith("1d6") && p0.weapon === "Unarmed",
+    { row0, p0 });
+
+  await brawler.createEmbeddedDocuments("Item", [await fromPack("holocron.feats", "Martial Arts I"), await fromPack("holocron.feats", "Martial Arts II")]);
+  await until(() => shownRow(brawler)?.damage?.startsWith("3d6"));
+  const p2 = await punch(3);
+  check("Martial Arts I and II from the compendium: a die each, 3d6 (2 more with every die a 1)",
+    shownRow(brawler)?.damage?.startsWith("3d6") && p2?.formula?.startsWith("3d6") && p2.total === p0.total + 2 && p2.bonus === p0.bonus, { row: shownRow(brawler), p2 });
+
+  await brawler.createEmbeddedDocuments("Item", [await fromPack("holocron.equipment", "Combat Gloves"), await fromPack("holocron.equipment", "Shock Gloves")]);
+  await until(() => brawler.items.getName("Shock Gloves") && brawler.sheet.element.querySelectorAll('[data-action="toggleWorn"]').length === 2);
+  const unworn = shownRow(brawler);
+  await wear("Combat Gloves");
+  await until(() => shownRow(brawler)?.name === "Unarmed (Combat Gloves)");
+  const gloved = shownRow(brawler);
+  const p3 = await punch(4);
+  const combatGloves = brawler.items.getName("Combat Gloves");
+  check("carried gloves add nothing; Combat Gloves worn from the inventory: the row names them, one more die (4d6), Physical, and they stay Carried, not In hands",
+    unworn?.name === "Unarmed" && unworn.damage?.startsWith("3d6") && gloved?.damage?.startsWith("4d6") && gloved.type === "Physical"
+    && p3?.formula?.startsWith("4d6") && p3.total === p0.total + 3 && p3.title === "Unarmed (Combat Gloves)" && p3.weapon === "Unarmed (Combat Gloves)" && combatGloves.system.worn === true && combatGloves.system.carry === "carried",
+    { unworn, gloved, p3, carry: combatGloves.system.carry });
+
+  await wear("Shock Gloves");
+  await until(() => problems().some((p) => p.includes("one pair of gloves counts")));
+  const both = { row: shownRow(brawler), problems: problems() };
+  await wear("Combat Gloves");
+  await until(() => shownRow(brawler)?.name === "Unarmed (Shock Gloves)");
+  const shock = { row: shownRow(brawler), problems: problems() };
+  const p4 = await punch(4);
+  check("two worn pairs: the sheet lists the problem and one pair counts; taking off the Combat Gloves leaves the Shock Gloves, Stun, and the problem goes",
+    both.row?.name === "Unarmed (Combat Gloves)" && both.row.damage?.startsWith("4d6") && both.problems.includes("Combat Gloves, Shock Gloves are all worn; one pair of gloves counts (Combat Gloves).")
+    && shock.row?.type === "Stun" && shock.row.damage?.startsWith("4d6") && !shock.problems.some((p) => p.includes("gloves")) && p4?.formula?.startsWith("4d6"),
+    { both, shock, p4 });
+
+  rowOf(brawler)?.querySelector('[data-action="togglePin"]')?.click();
+  await until(() => brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`));
+  const chip = brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`)?.textContent.trim();
+  const pinned = await punch(4, () => brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`)?.click());
+  check("the Unarmed row pins under the row's name; its chip makes the same attack", chip === "Unarmed (Shock Gloves)" && pinned?.weaponId === UNARMED && pinned.title === "Unarmed (Shock Gloves)"
+    && pinned.formula?.startsWith("4d6"), { chip, pinned });
+
+  const fighter = await character("Powers Teras Kasi", { items: [human, await fromPack("holocron.talents", "Teräs Käsi Basics")] });
+  await fighter.sheet.render({ force: true });
+  await until(() => shownRow(fighter));
+  const basics = shownRow(fighter);
+  await fighter.createEmbeddedDocuments("Item", [await fromPack("holocron.feats", "Teräs Käsi Training")]);
+  await until(() => shownRow(fighter)?.damage?.startsWith("2d8"));
+  const trained = shownRow(fighter);
+  const small = await character("Powers Small", { items: [{ name: "Powers Small Kind", type: "species", system: { size: "small" } }] });
+  await small.sheet.render({ force: true });
+  await until(() => shownRow(small));
+  const smallRow = shownRow(small);
+  check("Teräs Käsi Basics adds a die (2d6); with Teräs Käsi Training the die is a size larger (2d8); a Small character's is 1d4",
+    basics?.damage?.startsWith("2d6") && trained?.damage?.startsWith("2d8") && smallRow?.damage?.startsWith("1d4"), { basics, trained, smallRow });
+  await brawler.sheet.close();
+  await fighter.sheet.close();
+  await small.sheet.close();
   }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;

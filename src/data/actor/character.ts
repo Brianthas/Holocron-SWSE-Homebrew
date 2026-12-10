@@ -15,9 +15,10 @@ import {
   POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
 import { skill } from "../../rules/skills.ts";
+import { unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
-/** The weapon fields an attack reads. */
-export interface WeaponData { category: string; group: string; damage: string; twoHanded?: boolean }
+/** The weapon fields an attack reads. `unarmed`: the unarmed attack, which takes `*.unarmed` changes too. */
+export interface WeaponData { category: string; group: string; damage: string; twoHanded?: boolean; unarmed?: boolean }
 
 const fields = foundry.data.fields;
 const int = (initial: number, min?: number) =>
@@ -131,6 +132,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare slots: ReturnType<typeof carrySlots>;
   /** Light and Kit slots the carried weapons and equipment use (src/rules/inventory.ts). */
   declare slotsUsed: { light: number; kit: number };
+  /** The unarmed attack (rules/unarmed.ts) with the gloves it counts, or null for a size with no unarmed die. */
+  declare unarmed: (ReturnType<typeof unarmedWeapon> & { glove: string | null }) | null;
   /** Problems derivation found in the data, e.g. a progression entry naming a class item that is gone. */
   declare problems: string[];
 
@@ -161,16 +164,19 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     };
   }
 
-  /** The bonuses an attack or damage roll with this weapon collects: all, melee or ranged, its group. */
-  weaponModifiers(roll: "attack" | "damage", weapon: { category: string; group: string }): Modifier[] {
-    return [`${roll}.all`, `${roll}.${weapon.category}`, ...(weapon.group ? [`${roll}.group.${weapon.group}`] : [])]
-      .flatMap((selector) => this.modifiers[selector] ?? []);
+  /** The selectors a roll with this weapon collects: all, melee or ranged, its group, and unarmed for the unarmed attack. */
+  private weaponSelectors(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }): string[] {
+    return [`${roll}.all`, `${roll}.${weapon.category}`, ...(weapon.group ? [`${roll}.group.${weapon.group}`] : []), ...(weapon.unarmed ? [`${roll}.unarmed`] : [])];
   }
 
-  /** Extra damage dice of the weapon's size, from damage.* dice changes. */
-  weaponExtraDice(weapon: { category: string; group: string }): number {
-    return ["damage.all", `damage.${weapon.category}`, ...(weapon.group ? [`damage.group.${weapon.group}`] : [])]
-      .flatMap((selector) => this.dice[selector] ?? []).reduce((n, d) => n + d.value, 0);
+  /** The bonuses an attack or damage roll with this weapon collects (weaponSelectors). */
+  weaponModifiers(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }): Modifier[] {
+    return this.weaponSelectors(roll, weapon).flatMap((selector) => this.modifiers[selector] ?? []);
+  }
+
+  /** Extra damage dice of the weapon's size, from damage.* dice changes (weaponSelectors). */
+  weaponExtraDice(weapon: { category: string; group: string; unarmed?: boolean }): number {
+    return this.weaponSelectors("damage", weapon).flatMap((selector) => this.dice[selector] ?? []).reduce((n, d) => n + d.value, 0);
   }
 
   /** Ranged weapons use DEX; melee weapons STR until the per-weapon ability choice exists (src/rules/attacks.ts). */
@@ -324,5 +330,16 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       kitBonuses: this.modifiers["slots.kit"] ?? [],
     });
     this.slotsUsed = slotsUsed(items.filter((i) => i.type === "weapon" || i.type === "equipment").map((i) => i.system as unknown as CarriedItem));
+
+    // Unarmed: worn gloves count, one pair, the first worn (rulings.md, Equipment).
+    const gloves = items.filter((i) => {
+      const data = i.system as { unarmed?: string; worn?: boolean };
+      return i.type === "equipment" && Boolean(data.unarmed) && data.worn === true;
+    });
+    const glove = gloves[0];
+    if (gloves.length > 1) this.problems.push(`${gloves.map((g) => g.name).join(", ")} are all worn; one pair of gloves counts (${glove?.name}).`);
+    const larger = items.some((i) => i.type === "feat" && i.name === "Teräs Käsi Training") && items.some((i) => i.type === "talent" && i.name === "Teräs Käsi Basics");
+    const die = unarmedDie(this.size, larger);
+    this.unarmed = die ? { ...unarmedWeapon(die, glove ? { type: (glove.system as { unarmed: string }).unarmed } : null), glove: glove?.name ?? null } : null;
   }
 }

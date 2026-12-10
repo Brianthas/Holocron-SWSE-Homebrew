@@ -6,6 +6,7 @@ import { askCritical, damageTypeOf, rollAttack, rollDamage } from "../dice/attac
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { actionTag, readyAllPowers, rollPower } from "../dice/force.ts";
 import { postItem } from "../dice/item-card.ts";
+import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem } from "./add-item.ts";
 import { askChoice, choiceListOf, nameWithChoice } from "./choice.ts";
 import { CompendiumBrowser, type BrowseTarget } from "../apps/browser.ts";
@@ -161,14 +162,17 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       forcePointsTooltip: breakdownHtml("Force Points per day", s.forcePointsPerDay),
       quickRolls: QUICK_ROLLS.map(skill),
       skills: SKILL_KEYS.map(skill),
-      attacks: actor.items.filter((i) => i.type === "weapon").map((w) => {
-        const data = w.system as WeaponData & { damageTypes?: string[]; damageType?: string };
+      // Weapons, then the unarmed attack (dice/unarmed.ts), which every character has.
+      attacks: [
+        ...actor.items.filter((i) => i.type === "weapon").map((w) => ({ id: w.id ?? "", name: w.name, data: w.system as WeaponData & { damageTypes?: string[]; damageType?: string } })),
+        ...(s.unarmed ? [{ id: UNARMED_ID, name: unarmedName(s.unarmed), data: s.unarmed }] : []),
+      ].map(({ id, name, data }) => {
         const attack = s.attackFor(data);
         const type = damageTypeOf(data);
         const types = data.damageTypes ?? [];
         return {
-          id: w.id, name: w.name, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: s.damageFor(data).formula,
-          type, typeClass: type.toLowerCase(), switchable: types.length > 1, types: types.join(", "), pinned: pins.has(w.id ?? ""),
+          id, name, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: s.damageFor(data).formula,
+          type, typeClass: type.toLowerCase(), switchable: types.length > 1, types: types.join(", "), pinned: pins.has(id),
         };
       }),
       editMode,
@@ -291,16 +295,16 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   static async #attack(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    const weapon = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (weapon) await rollAttack(this.actor as Actor.Implementation, weapon as Item.Implementation);
+    const weapon = weaponOf(this.actor as Actor.Implementation, target.dataset["itemId"] ?? "");
+    if (weapon) await rollAttack(this.actor as Actor.Implementation, weapon);
   }
 
   /** Damage with no attack card: the sheet cannot know whether it was a critical, so it asks (mockup 2). */
   static async #damage(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    const weapon = this.actor.items.get(target.dataset["itemId"] ?? "");
+    const weapon = weaponOf(this.actor as Actor.Implementation, target.dataset["itemId"] ?? "");
     if (!weapon) return;
     const crit = await askCritical(weapon.name);
-    if (crit !== null) await rollDamage(this.actor as Actor.Implementation, weapon as Item.Implementation, { crit });
+    if (crit !== null) await rollDamage(this.actor as Actor.Implementation, weapon, { crit });
   }
 
   /** The Play tab's damage-type tag steps through the weapon's types (mockup 1: the blaster's Energy / Stun). */
@@ -321,8 +325,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
     const of = (type: string) => this.actor.items.filter((i) => i.type === type).sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
     const carried = (i: Item.Implementation) => {
-      const sys = i.system as { slot?: SlotSize; carry?: Carry; quantity?: number; integrated?: boolean };
-      return { id: i.id, name: i.name, size: SLOT_LABELS[sys.slot ?? "light"], quantity: sys.quantity, integrated: sys.integrated === true, carry: sys.carry ?? "carried", carryLabel: CARRY_LABELS[sys.carry ?? "carried"] };
+      const sys = i.system as { slot?: SlotSize; carry?: Carry; quantity?: number; integrated?: boolean; unarmed?: string; worn?: boolean };
+      return { id: i.id, name: i.name, gloves: Boolean(sys.unarmed), worn: sys.worn === true, size: SLOT_LABELS[sys.slot ?? "light"], quantity: sys.quantity, integrated: sys.integrated === true, carry: sys.carry ?? "carried", carryLabel: CARRY_LABELS[sys.carry ?? "carried"] };
     };
     return {
       light: bar(s.slotsUsed.light, s.slots.light, "Light slots"),
@@ -470,7 +474,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const s = this.actor.system as CharacterModel;
     return s.pins.flatMap((id) => {
       if (id === "stance") return [{ id, name: "Defensive Stance", hint: "Enter or leave the stance" }];
-      const item = this.actor.items.get(id);
+      const item = weaponOf(this.actor as Actor.Implementation, id);
       if (!item || !(item.type in PIN_HINTS)) return [];
       return [{ id, name: item.name, hint: PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
     });
@@ -703,7 +707,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   static async #toggleWorn(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (item?.type === "armor") await item.update({ "system.worn": !(item.system as { worn?: boolean }).worn } as never);
+    const gloves = item?.type === "equipment" && Boolean((item.system as { unarmed?: string }).unarmed);
+    if (item?.type === "armor" || gloves) await item?.update({ "system.worn": !(item.system as { worn?: boolean }).worn } as never);
   }
 
   static async #toggleInstalled(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
@@ -819,7 +824,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #usePin(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const id = target.dataset["pinId"] ?? "";
     if (id === "stance") return CharacterSheet.#toggleStance.call(this);
-    const item = this.actor.items.get(id);
+    const item = weaponOf(this.actor as Actor.Implementation, id);
     if (!item) return;
     const actor = this.actor as Actor.Implementation;
     if (item.type === "weapon") await rollAttack(actor, item as Item.Implementation);

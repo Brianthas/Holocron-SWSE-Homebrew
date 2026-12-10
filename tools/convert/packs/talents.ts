@@ -44,8 +44,12 @@ const groupBonus = (selector: "attack" | "damage", amount: number, source: strin
 
 const STR_SKILLS = Object.entries(SKILLS).filter(([, s]) => s.ability === "str").map(([key]) => key);
 
-/** Changes the house rules give a talent that the fork's data does not. */
+/** Changes the house rules or a talent's own text give it that the fork's data does not. */
 export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: string }> = {
+  "Teräs Käsi Basics": {
+    changes: [dice("damage.unarmed", 1)],
+    source: 'its text: "You deal an additional die of damage with your Unarmed attacks."',
+  },
   "Murderous Arts": {
     changes: [dice("damage.all", 1)],
     source: 'episode-vii, New Prestige Classes: "Murderous Arts, which has no prerequisites, has the effect of +1 die, unless you have Mark in which case it is +2 dice." (the Mark half is not applied)',

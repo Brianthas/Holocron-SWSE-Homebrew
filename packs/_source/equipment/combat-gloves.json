@@ -1,0 +1,26 @@
+{
+  "_id": "kIyaZhAaxbFu0XYB",
+  "_key": "!items!kIyaZhAaxbFu0XYB",
+  "name": "Combat Gloves",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Adds one die to your unarmed damage.</p>",
+    "quantity": 1,
+    "cost": 0,
+    "slot": "light",
+    "carry": "carried",
+    "integrated": false,
+    "unarmed": "Physical",
+    "worn": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "HdKJOGPTL0n793Uo",
+      "sourceBook": "",
+      "category": "Unarmed Gear"
+    }
+  }
+}

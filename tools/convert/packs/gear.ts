@@ -1,7 +1,7 @@
 // Weapons and armor. The fork's 34 weapons and 4 armors are the house tables' items; each value is
 // checked against the table cells read from the episode-vii snapshot (lib/rules-tables.ts), and the
 // table wins where the two differ. The three gloves are unarmed gear ("+1 Die Unarmed"), not
-// weapons: they wait until the sheet tracks what is worn and applies one pair.
+// weapons: they convert to equipment (convertGloves).
 
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { bonus, attachEffect, type ChangeOut } from "../lib/changes.ts";
@@ -41,7 +41,7 @@ export function convertWeapons(report: Report): OutputDoc[] {
     const row = table.get(doc.name);
     if (!row) { report.problem(PACK, doc, "not in the house weapon table"); continue; }
     seen.add(doc.name);
-    if (GLOVES.has(doc.name)) { report.exclude(PACK, doc, "held: unarmed gear, applied with worn gear and the one-pair rule (M1)"); continue; }
+    if (GLOVES.has(doc.name)) continue; // equipment, from convertGloves
     const fail = (message: string) => report.problem(PACK, doc, message);
     // kitSlotCost and lightSlotCost repeat the table's size; size is the item's own size category.
     checkKeys(PACK, { ...doc, effects: [] }, {
@@ -90,6 +90,34 @@ export function convertWeapons(report: Report): OutputDoc[] {
     }, doc, { sourceBook }));
   }
   for (const name of table.keys()) if (!seen.has(name)) report.problems.push({ pack: PACK, name, message: "in the house weapon table but not in the fork" });
+  return out;
+}
+
+/**
+ * The three gloves, from the fork's weapon pack, as equipment: while worn they give unarmed
+ * attacks one more die and the table's damage type ("+1 Die Unarmed Physical", Energy, Stun;
+ * src/rules/unarmed.ts). Each is checked against its table row and the fork's two changes.
+ */
+export function convertGloves(report: Report): OutputDoc[] {
+  const PACK = "weapon";
+  const table = new Map(weaponTable().map((row) => [row.name, row]));
+  const out: OutputDoc[] = [];
+  for (const doc of readPack(PACK)) {
+    if (!GLOVES.has(doc.name)) continue;
+    const fail = (message: string) => report.problem(PACK, doc, message);
+    const row = table.get(doc.name);
+    const type = /^\+1 Die Unarmed (Physical|Energy|Stun)$/.exec(row?.damage ?? "")?.[1];
+    if (!row || !type) { fail(`table damage "${row?.damage ?? "(no row)"}"`); continue; }
+    if (row.size !== "Light") { fail(`table size ${row.size}`); continue; }
+    checkKeys(PACK, { ...doc, effects: [] }, { mapped: ["description", "changes", "subtype", "lightSlotCost", "size"], constant: { cost: "0", quantity: 1 } }, report);
+    const changes = changesOf(doc);
+    const fork = { dice: changes.find((c) => c.key === "unarmedGearDamageDieCount")?.value, type: changes.find((c) => c.key === "unarmedDamageType")?.value };
+    if (Number(fork.dice) !== 1 || fork.type !== type || changes.length !== 2) { fail(`fork changes ${JSON.stringify(changes)}, table "${row.damage}"`); continue; }
+    const { html, sourceBook } = describe(doc, row.special, report, PACK);
+    out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "equipment", {
+      description: html, quantity: 1, cost: 0, slot: "light", carry: "carried", integrated: false, unarmed: type, worn: false,
+    }, doc, { sourceBook, category: "Unarmed Gear" }));
+  }
   return out;
 }
 
@@ -146,7 +174,7 @@ export function convertEquipment(report: Report): OutputDoc[] {
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "equipment", {
-      description: cleaned.html, quantity: 1, cost, slot, carry: "carried", integrated: false,
+      description: cleaned.html, quantity: 1, cost, slot, carry: "carried", integrated: false, unarmed: "", worn: false,
     }, doc, { sourceBook: String(doc.system["source"] ?? "") || cleaned.sourceBook, category: subtype }));
   }
   return out;

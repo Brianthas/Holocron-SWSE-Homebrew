@@ -9,7 +9,9 @@
     "cost": 1250,
     "slot": "none",
     "carry": "carried",
-    "integrated": false
+    "integrated": false,
+    "unarmed": "",
+    "worn": false
   },
   "effects": [],
   "folder": null,

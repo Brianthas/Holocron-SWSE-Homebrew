@@ -8,6 +8,7 @@ import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
 import { buffOption, extendBuff } from "./buffs.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
+import { weaponOf } from "./unarmed.ts";
 import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
 
 /**
@@ -171,7 +172,7 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
     const actor = message.speakerActor as Actor.Implementation | null;
     // A redirected bolt's weapon, and its damage, belong to the character who fired it.
     const owner = attack.redirectFrom ? (fromUuidSync(attack.redirectFrom) as Actor.Implementation | null) : actor;
-    const weapon = owner?.items.get(attack.weaponId);
+    const weapon = weaponOf(owner, attack.weaponId);
     if (!actor || !owner || !weapon) {
       ui.notifications?.warn(`${attack.weapon} is no longer on ${owner?.name ?? "the character"}.`);
       return;

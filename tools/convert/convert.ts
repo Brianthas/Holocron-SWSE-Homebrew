@@ -13,7 +13,7 @@ import { fileName, Report, type OutputDoc } from "./lib/pack.ts";
 import { convertClasses } from "./packs/classes.ts";
 import { convertDroidSystems } from "./packs/droid-systems.ts";
 import { convertFeats } from "./packs/feats.ts";
-import { convertArmor, convertEquipment, convertWeapons } from "./packs/gear.ts";
+import { convertArmor, convertEquipment, convertGloves, convertWeapons } from "./packs/gear.ts";
 import { convertForceFeatures } from "./packs/force-features.ts";
 import { convertForcePowers } from "./packs/force-powers.ts";
 import { convertSpecies } from "./packs/species.ts";
@@ -28,7 +28,7 @@ const powers = convertForcePowers(report);
 const packs = new Map<string, OutputDoc[]>([
   ["force-powers", powers], ...convertForceFeatures(powers.map((p) => p.name), report), ["feats", convertFeats(report)],
   ["talents", convertTalents(report)], ["species", convertSpecies(report)], ["classes", convertClasses(report)],
-  ["weapons", convertWeapons(report)], ["armor", convertArmor(report)], ["equipment", convertEquipment(report)],
+  ["weapons", convertWeapons(report)], ["armor", convertArmor(report)], ["equipment", [...convertEquipment(report), ...convertGloves(report)]],
   ["droid-systems", convertDroidSystems(report)],
 ]);
 applyErrata(packs, report);

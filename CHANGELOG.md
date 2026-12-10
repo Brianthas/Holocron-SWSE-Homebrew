@@ -248,6 +248,13 @@
   ends it; the dice are used once.
 - Shatterpoint and Improved Shatterpoint are left out of the compendiums: the power lowers Damage
   Threshold, which does nothing here, and the technique works on the Condition Track.
+- Every character has an Unarmed attack on the Play tab, after the weapons: a light Simple melee
+  weapon, Physical, one die by size (Small d4, Medium d6, Large d8). Martial Arts I to III and
+  Teräs Käsi Basics add a die each; Teräs Käsi Training with Basics makes the die a size larger.
+  Melee buffs such as Dark Rage apply. It can be pinned.
+- Combat, Power and Shock Gloves are equipment, with a Worn button in the inventory. Worn gloves
+  add a die to the Unarmed attack and set its type (Physical, Energy, Stun), and the row and its
+  cards name them; the hands stay free. One pair counts, and the Build tab reports two worn.
 
 ## 0.0.1 - 2026-11-01
 
