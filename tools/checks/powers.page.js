@@ -24,13 +24,13 @@ if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
 
 const pack = game.packs.get("holocron.force-powers");
-const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust"];
+const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object"];
 const sources = [];
 for (const name of POWERS) {
   const id = pack.index.find((e) => e.name === name)?._id;
   sources.push(id ? (await pack.getDocument(id)).toObject() : null);
 }
-check("the eight powers load from the compendium", sources.every(Boolean), { found: sources.map((s) => s?.name ?? null) });
+check("the nine powers load from the compendium", sources.every(Boolean), { found: sources.map((s) => s?.name ?? null) });
 
 const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
   const classId = foundry.utils.randomID();
@@ -202,6 +202,31 @@ try {
   check("Rend on a natural 20 deals double, (3d6 + 2) x 2 = 16, tagged Critical; on a 15 it deals 8",
     r20.message?.rolls[0].total === 16 && [...r20.el.querySelectorAll(".card-title .tag")].some((t) => t.textContent.trim() === "Critical") && rLow.message?.rolls[0].total === 8,
     { crit: r20.message?.rolls[0].formula, critTotal: r20.message?.rolls[0].total, plain: rLow.message?.rolls[0].total });
+
+  // Move Object at 22 lifts up to Large; the damage is the band of the size moved, asked for.
+  target(big);
+  const move = await cast("Move Object", 22 - utf);
+  const moveDamage = async (pick, die, ...faces) => {
+    const asked = waitHook("renderDialogV2", (app) => app.options.classes?.includes("hc-table"));
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+    // Found by id each time: the first damage roll re-renders the card, detaching the old element.
+    damageButton(await shown(move.message))?.click();
+    const app = await asked;
+    const select = app?.element.querySelector('select[name="size"]');
+    const offered = [...(select?.options ?? [])].map((o) => o.textContent);
+    const preset = select?.selectedOptions[0]?.textContent;
+    if (pick && select) select.value = [...select.options].find((o) => o.textContent.startsWith(pick)).value;
+    force(die, ...faces);
+    app?.element.querySelector('button[data-action="roll"]').click();
+    return { offered, preset, message: await made };
+  };
+  const m1 = await moveDamage(null, 6, 2, 2, 2, 2);
+  const m2 = await moveDamage("Medium", 6, 3, 3);
+  check("Move Object at 22: the dialog offers Medium and Large, presets the Large target's size; Large rolls 4d6 + 2 (10), Medium 2d6 + 2 (8); the card says how the two defenses work",
+    damageButton(move.el)?.textContent.trim() === "Roll damage (by size moved)" && move.el.querySelector(".hc-live .hint")?.textContent.includes("Will Defense")
+    && m1.offered.join() === "Medium (2d6),Large (4d6)" && m1.preset === "Large (4d6)" && m1.message?.rolls[0].formula === "4d6 + 2[WIS]" && m1.message.rolls[0].total === 10
+    && m2.message?.rolls[0].formula === "2d6 + 2[WIS]" && m2.message.rolls[0].total === 8,
+    { offered: m1.offered, preset: m1.preset, large: m1.message?.rolls[0].total, medium: m2.message?.rolls[0].total });
 
   // Force Thrust: the 1d6 for a push into a larger object, unjudged, offered at any result.
   const thrust = await cast("Force Thrust", 2);

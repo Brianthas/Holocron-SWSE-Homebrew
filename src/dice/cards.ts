@@ -219,8 +219,11 @@ function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string
   const actor = message.speakerActor as Actor.Implementation | null;
   const item = actor?.items.get(flag.itemId);
   const dice = item ? powerDamageDice(item as Item.Implementation, flag) : null;
-  const button = actor?.isOwner && dice ? `<div class="btns"><button type="button" class="btn primary" data-hc="power-damage">Roll damage (${dice} + casting modifier)</button></div>` : "";
-  return `${rows ? `<div class="targets">${rows}</div>` : ""}${button}`;
+  const label = spec.bySize ? "Roll damage (by size moved)" : `Roll damage (${dice} + casting modifier)`;
+  const button = actor?.isOwner && dice ? `<div class="btns"><button type="button" class="btn primary" data-hc="power-damage">${label}</button></div>` : "";
+  // Move Object's two checks the card cannot make: which token resists, which one is hurled at (mockup 2).
+  const hint = spec.bySize ? '<div class="hint">A creature that resists: the check must also meet its Will Defense. A target it is hurled at: the check must meet its Reflex Defense, and both take the damage.</div>' : "";
+  return `${rows ? `<div class="targets">${rows}</div>` : ""}${button}${hint}`;
 }
 
 /** A Block or Deflect card's result against the attack total (mockup 2). */

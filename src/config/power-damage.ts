@@ -9,7 +9,6 @@
  * Battle Strike ("deal an additional 1d6 points of damage if the attack hits"), Convection ("all your
  * Unarmed melee attacks deal +1d6 points of fire damage"), and the Lightsaber Form powers Sarlacc
  * Sweep, Pass the Blade and Rising Whirlwind ("You can make a single melee attack with a Lightsaber").
- * Move Object's damage is set by the size moved (its own card).
  */
 
 export type PowerDefense = "reflex" | "fortitude" | "will";
@@ -27,6 +26,11 @@ export interface PowerDamage {
   dice?: string;
   /** Rend: "If your Use the Force check is a Natural 20 ... the target takes double damage." */
   critOnNatural20?: boolean;
+  /**
+   * Move Object: the check sets the largest size that can be lifted, and the damage is the band of
+   * the size actually moved (rulings.md, The Force), asked for when damage is rolled.
+   */
+  bySize?: boolean;
 }
 
 const judged = (defense: PowerDefense, type: string, sizeBonus = false, halfOnMiss = false, dice?: string): PowerDamage =>
@@ -58,6 +62,11 @@ export const POWER_DAMAGE: Record<string, PowerDamage> = {
   "Force Storm": unjudged("Acid"),
   // "any creature that starts its turn within 6 squares of you takes 1d6 points of Force damage"
   "Hatred": unjudged("Force"),
+
+  // "Can move object up to Medium size (deals 2d6 points of damage)"; "Damage dealt is always capped to
+  // the size of the object or target actually being moved". The Will check against a resisting
+  // creature and the Reflex check against a hurled-at target need the GM to say which token is which.
+  "Move Object": { ...unjudged(""), bySize: true },
 
   // Powers with no DC bands: the dice their text gives.
   // "If the check result equals or exceeds a target's Fortitude Defense, the target takes 4d6 points of Fire damage"

@@ -181,6 +181,11 @@
   bonus, 4d6 Force). Force Thrust and Repulse offer their 1d6 for a push into a larger object,
   unjudged: the opposed Strength check is the table's. Pass the Blade and Rising Whirlwind are
   Lightsaber attacks and roll nothing on the card.
+- Move Object's damage (mockup 2): the check sets the largest size it lifts, and Roll damage asks
+  what size is moved, from the sizes reached, defaulting to the first targeted creature's size; the
+  damage is that size's band (Medium 2d6 to Colossal 10d6) plus the casting modifier (rulings.md,
+  The Force). The card reminds that a resisting creature's Will Defense and a hurled-at target's
+  Reflex Defense must also be met.
 - First Aid from someone else: a "Healed by someone" card in the sidebar (mockup 1). Heal asks how
   far the healer's Treat Injury check beat DC 20, or DC 30 while Dying, and heals this character's
   healing (Hit Die + CON + level + healing received) plus that amount, up to the maximum; a Dying

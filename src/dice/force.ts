@@ -5,7 +5,7 @@ import { SKILL_KEYS, SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
-import { bandDice, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
+import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 
@@ -80,6 +80,35 @@ export function powerDamageDice(power: Item.Implementation, flag: PowerFlag): st
 }
 
 /**
+ * Move Object: asks the size of what is moved, from the sizes the check can lift (each band names
+ * one), defaulting to the first targeted creature's size, and returns that band's dice. Null when
+ * closed.
+ */
+async function askSizeMoved(power: Item.Implementation, flag: PowerFlag): Promise<string | null> {
+  const bands = (power.system as unknown as PowerData).bands.slice(0, Math.max(...flag.reached) + 1);
+  const choices = bands.flatMap((b, i) => {
+    const size = bandSize(b.text);
+    const dice = bandDice(b.text);
+    return size && dice ? [{ i, size, dice }] : [];
+  });
+  const first = flag.targets?.[0] ? (fromUuidSync(flag.targets[0].uuid) as { actor?: { system?: { size?: string } } } | null)?.actor?.system?.size : undefined;
+  const preset = choices.find((c) => c.size.toLowerCase() === first)?.i ?? choices[0]?.i;
+  const options = choices.map((c) => `<option value="${c.i}" ${c.i === preset ? "selected" : ""}>${c.size} (${c.dice})</option>`).join("");
+  const picked = await foundry.applications.api.DialogV2.wait({
+    classes: ["holocron", "hc-table"],
+    window: { title: `${flag.name}: what is moved?` },
+    content: `<div class="hc-first-aid"><p>Damage is set by the size of what is moved, not by the check. The check lifts up to ${choices.at(-1)?.size ?? "nothing"}.</p><label>Size moved <select name="size">${options}</select></label></div>`,
+    buttons: [
+      { action: "cancel", label: "Cancel" },
+      { action: "roll", label: "Roll damage", default: true, callback: (_e: Event, b: HTMLButtonElement) => (b.form?.elements.namedItem("size") as HTMLSelectElement | null)?.value ?? "" },
+    ],
+    rejectClose: false,
+  } as never) as unknown;
+  const chosen = choices.find((c) => String(c.i) === picked);
+  return chosen?.dice ?? null;
+}
+
+/**
  * A damaging power's damage: the dice of the highest band its check reached, plus the casting
  * modifier, the modifier of the ability Use the Force uses; no half level (rulings.md, The Force).
  * Rows follow the card's judged targets; a target the check did not meet takes half where the text
@@ -88,8 +117,12 @@ export function powerDamageDice(power: Item.Implementation, flag: PowerFlag): st
 export async function rollPowerDamage(actor: Actor.Implementation, power: Item.Implementation, message: ChatMessage.Implementation): Promise<ChatMessage.Implementation | null> {
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
   const spec = flag ? POWER_DAMAGE[flag.name] : undefined;
-  const dice = flag ? powerDamageDice(power, flag) : null;
+  let dice = flag ? powerDamageDice(power, flag) : null;
   if (!flag || !spec || !dice) return null;
+  if (spec.bySize) {
+    dice = await askSizeMoved(power, flag);
+    if (!dice) return null;
+  }
   const ability = SKILLS.useTheForce.ability;
   const mod = (actor.system as CharacterModel).scores[ability].mod;
   const formula = `${dice}${mod ? ` ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}[${ABILITY_LABELS[ability]}]` : ""}`;
