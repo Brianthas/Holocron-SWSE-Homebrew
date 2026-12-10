@@ -1,4 +1,4 @@
-/* global game, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, __PACK_DOCS__ */
+/* global game, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
 // The character sheet (mockup 1, first slice), driven through its own controls on the rendered DOM.
 // pack-docs: species/bothan, species/jawa, classes/jedi, weapons/blaster-pistol
 //
@@ -40,6 +40,18 @@ let wait = rendered();
 await sheet.render({ force: true });
 await wait;
 const el = () => sheet.element;
+// One yield to the page's event loop; a MessageChannel, not setTimeout, which a hidden tab throttles.
+const tick = () => new Promise((resolve) => { const c = new MessageChannel(); c.port1.onmessage = () => resolve(); c.port2.postMessage(0); });
+// Clicks a primary tab and waits, bounded by time, for its section to show. On core 14.371 a click
+// right after a render is handled at once but shows a moment later, so a read on the next line saw
+// the old tab.
+const showTab = async (tab) => {
+  el().querySelector(`nav.sheet-tabs [data-tab="${tab}"]`).click();
+  for (const end = Date.now() + 3000; Date.now() < end; await tick()) {
+    if (el().querySelector(`section.tab[data-group="primary"][data-tab="${tab}"]`)?.classList.contains("active")) return true;
+  }
+  return false;
+};
 const text = (sel) => el().querySelector(sel)?.textContent.trim().replace(/\s+/g, " ");
 /** Puts the sheet in Play or Edit mode through the padlock, whatever mode the last step left. */
 const ensureMode = async (mode) => {
@@ -111,14 +123,14 @@ check("pooled Force: 3 pips; the third empty pip restores one, to 1", pooledPips
 // Tabs.
 const active = () => [...el().querySelectorAll("section.tab[data-group='primary']")].filter((s) => s.classList.contains("active")).map((s) => s.dataset.tab);
 const startTabs = active();
-el().querySelector('nav.sheet-tabs [data-tab="build"]').click();
+await showTab("build");
 const buildTabs = active();
 const wis = el().querySelector('[data-ability="wis"] .total')?.textContent.trim();
 const understands = text('[data-resource="understands"] .total');
-el().querySelector('nav.sheet-tabs [data-tab="notes"]').click();
+await showTab("notes");
 const notesTabs = active();
 const proseMirror = Boolean(el().querySelector('prose-mirror[name="system.details.biography"]'));
-el().querySelector('nav.sheet-tabs [data-tab="play"]').click();
+await showTab("play");
 check("tabs: Play first; Build shows WIS 10 and the language tier; Notes holds the biography editor", JSON.stringify(startTabs) === '["play"]' && JSON.stringify(buildTabs) === '["build"]'
   // INT 10 understands "Galactic Basic, Huttese, or Ryl" (episode-vii, Languages table, the INT 10 row).
   && wis === "10" && understands === "Galactic Basic, Huttese, or Ryl" && JSON.stringify(notesTabs) === '["notes"]' && proseMirror, { startTabs, buildTabs, wis, understands, notesTabs, proseMirror });
@@ -148,7 +160,7 @@ const playHasSteppers = Boolean(el().querySelector('[data-action="abilityStep"]'
 wait = rendered();
 el().querySelector('[data-action="toggleMode"]').click();
 await wait;
-el().querySelector('nav.sheet-tabs [data-tab="build"]').click();
+await showTab("build");
 check("the padlock opens Edit mode: steppers and the name field appear, none in Play", !playHasSteppers && el().dataset.mode === "edit"
   && Boolean(el().querySelector('[data-action="abilityStep"]')) && Boolean(el().querySelector('.hc-band input[name="name"]')), { playHasSteppers, mode: el().dataset.mode });
 
@@ -208,7 +220,7 @@ check("Defense points: Reflex stops at 2, Fortitude stops when 4 are spent; Refl
   { reflexThird, fortAtFour, points: actor._source.system.defensePoints, sidebarReflex });
 
 // Trained skills: Jedi 4 + INT 0 = 4 for a Bothan (no Bonus Trained Skill trait, not Primitive).
-el().querySelector('nav.sheet-tabs [data-tab="play"]').click();
+await showTab("play");
 for (const k of ["stealth", "perception", "pilot", "mechanics"]) await act(`[data-action="toggleTrained"][data-skill="${k}"]`);
 const atFour = { count: text(".trained-count b"), over: el().querySelector(".trained-count").classList.contains("over"), stealth: text('[data-skill="stealth"] .total') };
 await act('[data-action="toggleTrained"][data-skill="survival"]');
@@ -227,7 +239,7 @@ check("trained: 4 / 4 is not over and Stealth reads +6; a fifth gives 5 / 4, ove
   await updated;
   await wait;
 }
-el().querySelector('nav.sheet-tabs [data-tab="build"]').click();
+await showTab("build");
 {
   const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
   wait = rendered();
@@ -246,7 +258,7 @@ await write({ name: "Sheet Probe" });
 
 // Levels. Average hit points: floor(die / 2) + 1 (rulings.md, Hit points and healing): d10 gives 6.
 await ensureMode("edit");
-el().querySelector('nav.sheet-tabs [data-tab="build"]').click();
+await showTab("build");
 // The sheet's own state (the level-up row, the increase picks) is set before the action's first await.
 const clickAndRender = async (selector) => {
   el().querySelector(selector).click();
@@ -335,7 +347,7 @@ const drop = async (uuid) => {
   await sheet.render();
   return item;
 };
-el().querySelector('nav.sheet-tabs [data-tab="inventory"]').click();
+await showTab("inventory");
 const cap = () => ({ light: text('[data-capacity="light"] .total'), kit: text('[data-capacity="kit"] .total'), kitOver: el().querySelector('[data-capacity="kit"]').classList.contains("over") });
 const capStart = cap();
 const glow = await drop(uuidOf("equipment", "Glow Rod"));
@@ -362,7 +374,7 @@ check("Power Armor worn: STR 12 (its +2), so 12 Light and 2 Kit slots; droid sys
 
 // Sizes and removal are Edit mode controls.
 await ensureMode("edit");
-el().querySelector('nav.sheet-tabs [data-tab="inventory"]').click();
+await showTab("inventory");
 const medpac = await drop(uuidOf("equipment", "Medpac"));
 const sizeStart = el().querySelector(`[data-action="cycleSize"][data-item-id="${medpac.id}"]`)?.textContent.trim();
 await act(`[data-action="cycleSize"][data-item-id="${medpac.id}"]`, "updateItem");
@@ -380,9 +392,9 @@ check("Remove asks Foundry's confirmation, then deletes the Glow Rod (Light 2 / 
 
 const toughness = await drop(uuidOf("feats", "Toughness"));
 const stance = await drop(uuidOf("talents", "Dueling Stance"));
-el().querySelector('nav.sheet-tabs [data-tab="build"]').click();
+await showTab("build");
 const featListed = Boolean(el().querySelector(`[data-list="feats"] [data-item-id="${toughness.id}"]`));
-el().querySelector('nav.sheet-tabs [data-tab="play"]').click();
+await showTab("play");
 const talentRow = el().querySelector(`[data-list="talents"] [data-item-id="${stance.id}"]`)?.textContent.replace(/\s+/g, " ").trim();
 check("a dropped feat is listed on Build, a dropped talent on Play with its action and tree", featListed && talentRow?.startsWith("Dueling Stance") && talentRow.includes("Lightsaber Combat"), { featListed, talentRow });
 
@@ -398,7 +410,7 @@ await replaced;
 
 // Rolls. Expected totals are read off the roll and the character's own skill totals.
 await ensureMode("play");
-el().querySelector('nav.sheet-tabs [data-tab="play"]').click();
+await showTab("play");
 const nextMessage = () => new Promise((resolve) => Hooks.once("createChatMessage", resolve));
 {
   const message = nextMessage();
@@ -486,7 +498,7 @@ await write({ system: { hp: { value: 30 } } });
 // Core p85). WIS sets the Dark Side maximum, half the score rounded up.
 await ensureMode("play");
 await write({ system: { abilities: { int: { base: 14 } } } });
-el().querySelector('nav.sheet-tabs [data-tab="force"]').click();
+await showTab("force");
 const powerHint = () => text('[data-tab="force"] .section-head h3 .hint');
 const forceStart = { tab: active(), known: powerHint(), pending: Boolean(el().querySelector(".inc-pending")) };
 await drop(uuidOf("feats", "Force Training"));
@@ -579,7 +591,7 @@ check(`Dark Side: ${dsMax + 1} pips (0 to half WIS rounded up); 3 is not Fallen,
 
 // Edit mode: the minus removes a copy; the last copy asks Foundry's confirmation and removes the power.
 await ensureMode("edit");
-el().querySelector('nav.sheet-tabs [data-tab="force"]').click();
+await showTab("force");
 await act(`[data-action="removeCopy"][data-item-id="${moveObject.id}"]`, "updateItem");
 const oneCopy = { copies: moveObject.system.copies, ready: moveObject.system.ready, pips: powerRow().querySelectorAll(".pip").length };
 {
@@ -595,7 +607,7 @@ check("Edit mode's minus: 2 copies to 1 (ready 1), then the last copy deletes Mo
 
 // Techniques: Jedi Knight's even levels give one each (its techniqueLevels).
 await ensureMode("play");
-el().querySelector('nav.sheet-tabs [data-tab="force"]').click();
+await showTab("force");
 const featureHint = (key) => el().querySelector(`[data-list="${key}"]`).previousElementSibling.querySelector(".hint").textContent.trim();
 const techStart = featureHint("techniques");
 const knight = (await actor.createEmbeddedDocuments("Item", [(await fromUuid(uuidOf("classes", "Jedi Knight"))).toObject()]))[0];
@@ -628,11 +640,11 @@ check("Jedi Knight 2 gives 0 / 1 techniques and names it in the pending line; Ex
     && opened.banner?.startsWith(`Adding to ${actor.name}'s Force secrets`), opened);
   await app.close();
 }
-el().querySelector('nav.sheet-tabs [data-tab="play"]').click();
+await showTab("play");
 
 // Effects tab. Defensive Stance: +5 to Reflex, Fortitude and Will (episode-vii, Combat), and DT+5
 // with Fortitude.
-el().querySelector('nav.sheet-tabs [data-tab="effects"]').click();
+await showTab("effects");
 const sidebarDefense = (key) => Number(text(`.hc-sidebar [data-defense="${key}"] .total`));
 const defensesNow = () => ({ reflex: sidebarDefense("reflex"), fortitude: sidebarDefense("fortitude"), will: sidebarDefense("will"), maneuver: sidebarDefense("maneuver"), button: text('[data-tab="effects"] [data-action="toggleStance"]') });
 const stanceOff = defensesNow();
@@ -648,9 +660,9 @@ const conditions = text('[data-list="conditions"] .list-row .nm');
 const toughnessText = effectRow("item-effects", "Toughness")?.querySelector(".meta").textContent.trim();
 const armorRow = () => effectRow("item-effects", "Power Armor");
 const armorWorn = { text: armorRow()?.querySelector(".meta").textContent.trim(), inactive: armorRow()?.classList.contains("inactive"), str: actor.system.scores.str.value };
-el().querySelector('nav.sheet-tabs [data-tab="inventory"]').click();
+await showTab("inventory");
 await act('[data-action="toggleWorn"]', "updateItem");
-el().querySelector('nav.sheet-tabs [data-tab="effects"]').click();
+await showTab("effects");
 const armorOff = { inactive: armorRow()?.classList.contains("inactive"), note: armorRow()?.querySelector(".end").textContent.trim(), str: actor.system.scores.str.value };
 // Toughness's +5 is typed "toughness" in the converted feat; the others are untyped.
 check("item effects: Toughness '+1 HP per level; +5 toughness bonus to HP; +1 healing received', Power Armor '+2 STR' while worn, dimmed, 'Not in use' and 2 STR less when not; the HP state under Conditions",
@@ -664,7 +676,7 @@ const [timed] = await actor.createEmbeddedDocuments("ActiveEffect", [{ name: "Un
 await sheet.render();
 const timedRow = { text: effectRow("timed", "Until Rest Probe")?.querySelector(".meta").textContent.trim(), left: effectRow("timed", "Until Rest Probe")?.querySelector(".uses").textContent.trim() };
 await ensureMode("edit");
-el().querySelector('nav.sheet-tabs [data-tab="effects"]').click();
+await showTab("effects");
 {
   const deleted = new Promise((resolve) => Hooks.once("deleteActiveEffect", resolve));
   const dialogShown = new Promise((resolve) => Hooks.once("renderDialogV2", (app) => resolve(app)));
@@ -676,7 +688,7 @@ el().querySelector('nav.sheet-tabs [data-tab="effects"]').click();
 check("a timed effect lists '+2 insight bonus to Perception' and 'Until Long rest'; Edit mode removes it after confirmation", timedRow.text === "+2 insight bonus to Perception"
   && timedRow.left === "Until Long rest" && !actor.effects.get(timed.id) && !effectRow("timed", "Until Rest Probe"), timedRow);
 await ensureMode("play");
-el().querySelector('nav.sheet-tabs [data-tab="play"]').click();
+await showTab("play");
 
 // Pins: the toggle on a row, a right-click on a row, chips in pin order at the top of Play, and a
 // chip doing what its row's main button does.
@@ -692,10 +704,10 @@ await act(`[data-action="togglePin"][data-pin-id="${pistol.id}"]`);
   await updated;
   await sheet.render();
 }
-el().querySelector('nav.sheet-tabs [data-tab="force"]').click();
+await showTab("force");
 await act(`[data-action="togglePin"][data-pin-id="${assuredStrike.id}"]`);
 const forcePressed = el().querySelector(`[data-action="togglePin"][data-pin-id="${assuredStrike.id}"]`).getAttribute("aria-pressed");
-el().querySelector('nav.sheet-tabs [data-tab="play"]').click();
+await showTab("play");
 const pinned = { chips: chips(), pins: [...actor._source.system.pins], pistolPressed: el().querySelector(`[data-action="togglePin"][data-pin-id="${pistol.id}"]`).getAttribute("aria-pressed"), forcePressed };
 check("pinning: the Blaster Pistol's pin, a right-click on Defensive Stance, and Assured Strike's pin on Force make three chips in that order",
   chipsStart.length === 0 && JSON.stringify(pinned.chips) === '["Blaster Pistol","Defensive Stance","Assured Strike"]'
