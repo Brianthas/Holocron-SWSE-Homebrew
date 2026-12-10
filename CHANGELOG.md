@@ -223,6 +223,11 @@
 - Verified on Foundry 14.371: every live check passes.
 - Ballistakinesis rolls its 3d8 on the card, against each target's Reflex Defense, nothing on a
   miss. Its Force Point option (half damage on a miss) is not offered yet.
+- Dark Rage puts its Rage bonus on the caster as an effect, "Dark Rage +N", on every melee attack
+  and damage roll, from the highest DC band the check reached (+2, +4, +6). It switches off at the
+  end of the caster's turn and stays on the Effects tab until the next cast replaces it. The card's
+  Force Point button extends it to the end of the encounter. A reroll recalculates it; a total
+  below the first band removes it. Unarmed attacks are not rollable yet.
 
 ## 0.0.1 - 2026-11-01
 

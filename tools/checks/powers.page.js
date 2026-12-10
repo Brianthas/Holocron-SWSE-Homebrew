@@ -1,4 +1,4 @@
-/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Hooks, MouseEvent, document, setTimeout, MessageChannel */
+/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Combat, Hooks, MouseEvent, document, setTimeout, MessageChannel */
 // Force power damage (rulings.md, The Force; config/power-damage.ts), evaluated inside the running
 // client by tools/checks/run.ts. The powers are the converted compendium documents. Dice are forced
 // through CONFIG.Dice.randomUniform (core maps u to the face ceil((1 - u) * faces), dice.mjs:366) and
@@ -20,6 +20,9 @@ const FLAG = { holocron: { powersFixture: true } };
 const oldActors = game.actors.filter((a) => a.getFlag("holocron", "powersFixture")).map((a) => a.id);
 const oldScenes = game.scenes.filter((s) => s.getFlag("holocron", "powersFixture")).map((s) => s.id);
 if (oldActors.length) await Actor.deleteDocuments(oldActors);
+// A run that failed mid-combat leaves its combat; it carries the same fixture flag.
+const oldCombats = game.combats.filter((c) => c.getFlag("holocron", "powersFixture")).map((c) => c.id);
+if (oldCombats.length) await Combat.deleteDocuments(oldCombats);
 if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
 
@@ -53,6 +56,13 @@ const near = await character("Powers Near", { items: [human], system: { hp: { va
 const far = await character("Powers Far", { abilities: { dex: { base: 18 }, wis: { base: 18 } }, items: [human], system: { hp: { value: 40, temp: 0 }, defensePoints: { reflex: 2, will: 2 } } });
 const big = await character("Powers Large", { items: [{ name: "Powers Large Kind", type: "species", system: { size: "large" } }], system: { hp: { value: 40, temp: 0 } } });
 // The adept has Extended Force Grip and the range secrets; the caster, neither (the control).
+// The rager casts Dark Rage and holds a melee and a ranged weapon, both from the compendium.
+const held = async (name) => { const w = await fromPack("holocron.weapons", name); w.system.carry = "hands"; return w; };
+const rager = await character("Powers Rager", { abilities: { wis: { base: 14 } },
+  items: [human, await fromPack("holocron.force-powers", "Dark Rage"), await held("Electrostaff"), await held("Blaster Pistol")],
+  system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 4 } } });
+check("the rager's Dark Rage, Electrostaff and Blaster Pistol load from the compendiums",
+  ["Dark Rage", "Electrostaff", "Blaster Pistol"].every((n) => rager.items.getName(n)), { items: rager.items.map((i) => i.name) });
 const adept = await character("Powers Adept", { abilities: { wis: { base: 14 } }, items: [human, ...sources.filter((s) => ["Force Grip", "Hatred", "Force Slam"].includes(s.name)), ...adeptItems],
   system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 4 }, destiny: { value: 0 } } });
 const droid = await character("Powers Droid", { items: [{ name: "Powers Droid Model", type: "species", system: { size: "medium", droid: true } }], system: { hp: { value: 40, temp: 0 } } });
@@ -423,6 +433,94 @@ try {
   remote?.click();
   check("with no Force Points left, Remote Power warns and the line stays",
     remote && await waitWarned("has no Force Points left") && line(await shown(slam.message)) === line(enlarged.el) && pts().fp === 0, { points: pts() });
+
+  // Dark Rage (rulings.md, The Force): a rage bonus on every melee attack and damage roll until the
+  // end of the caster's turn, or the encounter for a Force Point. Both weapons deal 3d6, forced to 3.
+  const until = async (test) => { for (const end = Date.now() + 5000; !test() && Date.now() < end;) await tick(); return test(); };
+  const rages = () => rager.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Dark Rage");
+  const rageNow = () => rages().map((e) => ({ name: e.name, expiry: e.duration.expiry, values: e.system.changes.map((c) => `${c.key} ${c.value} ${c.bonusType}`) }));
+  await rager.sheet.render({ force: true });
+  const row = (name) => rager.sheet.element.querySelector(`.list-row[data-item-id="${rager.items.getName(name).id}"]`);
+  const swing = async (name) => {
+    force(20, 10);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+    row(name).querySelector('[data-action="attack"]').click();
+    const a = await made;
+    force(6, 1, 1, 1);
+    const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+    (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
+    const d = await dealt;
+    return { attack: a?.getFlag("holocron", "attack")?.bonus, damage: d?.rolls[0].total };
+  };
+  game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));
+  const staff0 = await swing("Electrostaff");
+  const pistol0 = await swing("Blaster Pistol");
+  const rage20 = await cast("Dark Rage", 20 - utf, rager);
+  await until(() => rages().length === 1);
+  const staff4 = await swing("Electrostaff");
+  const pistol4 = await swing("Blaster Pistol");
+  check("Dark Rage at 20: one effect, a +4 rage bonus on melee attack and damage; the Electrostaff gains 4 on both, the Blaster Pistol nothing",
+    JSON.stringify(rageNow()) === JSON.stringify([{ name: "Dark Rage +4", expiry: "turnEnd", values: ["attack.melee 4 rage", "damage.melee 4 rage"] }])
+    && staff4.attack === staff0.attack + 4 && staff4.damage === staff0.damage + 4 && pistol4.attack === pistol0.attack && pistol4.damage === pistol0.damage,
+    { rage: rageNow(), staff0, staff4, pistol0, pistol4 });
+  const rerollRage = async (message, face) => {
+    const item = await menuEntry(await shown(message));
+    force(20, face);
+    const done = Promise.all([waitHook("updateChatMessage", (m) => m.id === message.id), waitHook("updateActor", (a) => a.id === rager.id)]);
+    item?.click();
+    await done;
+    return Boolean(item);
+  };
+  const up = await rerollRage(rage20.message, 25 - utf);
+  await until(() => rages()[0]?.name === "Dark Rage +6");
+  check("a Force Point reroll to 25 changes the same effect to +6", up && JSON.stringify(rageNow().map((r) => r.name)) === '["Dark Rage +6"]', { rage: rageNow() });
+  const down = await rerollRage(rage20.message, 10 - utf);
+  await until(() => rages().length === 0);
+  check("a reroll to 10, below the first band, ends it", down && rages().length === 0 && !rage20.message.getFlag("holocron", "power").reached.length, { rage: rageNow() });
+
+  // In combat: the caster's turn end ends it; the Force Point extension lasts until the combat ends.
+  const [ragerToken] = await scene.createEmbeddedDocuments("Token", [{ ...(await rager.getTokenDocument({ x: 100, y: 550 })).toObject(), actorLink: true }]);
+  const nearToken = tokens.find((t) => t.actorId === near.id);
+  const combat = await Combat.create({ scene: scene.id, active: true, flags: FLAG });
+  await combat.createEmbeddedDocuments("Combatant", [
+    { tokenId: ragerToken.id, sceneId: scene.id, actorId: rager.id, initiative: 20 },
+    { tokenId: nearToken.id, sceneId: scene.id, actorId: near.id, initiative: 10 },
+  ]);
+  const turn = async (step) => { const changed = waitHook("combatTurnChange", () => true, 5000); await step(); return Boolean(await changed); };
+  // Core's expiry action here is "update": an expired effect stays, switched off (expired, inactive).
+  const ofCard = (message) => rages().find((e) => e.getFlag("holocron", "powerBuff")?.message === message.id);
+  const state = (e) => (e ? { name: e.name, expiry: e.duration.expiry, active: e.active } : null);
+  const started = await turn(() => combat.startCombat());
+  const rage15 = await cast("Dark Rage", 15 - utf, rager);
+  await until(() => ofCard(rage15.message)?.active);
+  const onTurn = state(ofCard(rage15.message));
+  const staffOn = await swing("Electrostaff");
+  const ended = await turn(() => combat.nextTurn());
+  await until(() => ofCard(rage15.message) && !ofCard(rage15.message).active);
+  const staffOff = await swing("Electrostaff");
+  check("in combat, Dark Rage at 15 (+2) on the caster's turn: the Electrostaff gains 2; the turn's end switches it off and the bonus goes",
+    started && combat.round === 1 && JSON.stringify(onTurn) === '{"name":"Dark Rage +2","expiry":"turnEnd","active":true}' && staffOn.attack === staff0.attack + 2
+    && ended && ofCard(rage15.message)?.active === false && staffOff.attack === staff0.attack && staffOff.damage === staff0.damage,
+    { onTurn, after: state(ofCard(rage15.message)), staffOn, staffOff, round: combat.round, turn: combat.turn });
+  const back = await turn(() => combat.nextTurn());
+  const fpBefore = rager.system.forcePoints.value;
+  const rageX = await cast("Dark Rage", 20 - utf, rager);
+  await until(() => ofCard(rageX.message)?.active);
+  const replaced = rages().length === 1;
+  const extendLabel = (await shown(rageX.message)).querySelector('button[data-hc="extend"]')?.textContent.trim();
+  const extended = Promise.all([waitHook("updateChatMessage", (m) => m.id === rageX.message.id), waitHook("updateActor", (a) => a.id === rager.id)]);
+  (await shown(rageX.message)).querySelector('button[data-hc="extend"]')?.click();
+  await extended;
+  await until(() => ofCard(rageX.message)?.duration.expiry === "combatEnd");
+  const afterExtend = { rage: state(ofCard(rageX.message)), fp: rager.system.forcePoints.value, button: (await shown(rageX.message)).querySelectorAll('button[data-hc="extend"]').length };
+  const passed = await turn(() => combat.nextTurn());
+  const survived = state(ofCard(rageX.message));
+  await combat.delete();
+  await until(() => !ofCard(rageX.message)?.active);
+  check("a new cast replaces the expired effect; the extension, offered on the card, spends a Force Point, lasts past the caster's turn end, and ends with the combat",
+    back && replaced && extendLabel === "Dark Rage: until the end of the encounter, Force Point" && afterExtend.fp === fpBefore - 1
+    && afterExtend.rage?.expiry === "combatEnd" && afterExtend.button === 0 && passed && survived?.active === true && ofCard(rageX.message)?.active === false,
+    { replaced, extendLabel, afterExtend, survived, after: state(ofCard(rageX.message)) });
   }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
@@ -431,5 +529,6 @@ try {
 check("every forced die was used", forced.length === 0, { left: forced.length });
 await sheet.close();
 await adept.sheet.close();
+await rager.sheet.close();
 return JSON.stringify({ world: game.world.id, build: globalThis.CONFIG?.HOLOCRON?.buildId, results });
 })();

@@ -3,6 +3,7 @@ import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { negates } from "../rules/dueling.ts";
 import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { setInitiative, type CheckFlag } from "./check.ts";
+import { syncBuff } from "./buffs.ts";
 import { powerBands, rejudge, type PowerFlag } from "./force.ts";
 import type { ReactionFlag } from "./reaction.ts";
 import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
@@ -80,6 +81,8 @@ async function rerollCard(
   await message.update({ content: card.innerHTML, rolls: [roll], ...update } as never);
   // The cost is paid as soon as the card shows the new roll, before anything follows it.
   await afterCard();
+  // A buff power's bonus follows the new band, or ends below the first.
+  if (power) await syncBuff(actor, message);
   if (check?.skill === "initiative") await setInitiative(actor, total);
   if (followed) await followDamage(message.id ?? "", followed);
   return true;

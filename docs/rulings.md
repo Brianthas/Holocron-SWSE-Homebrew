@@ -188,6 +188,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   and Remote Power, not Distant. Any other "within N squares", areas placed at range included: Distant
   Power. A cone: Enlarged, Remote and Shaped Power. No distance in squares (adjacent, within reach,
   Self): none.
+- **Dark Rage is a buff on every melee attack, unarmed included** (Bryan, 2026-12-09: "Dark rage
+  applies to all melee attacks, unarmed included"), as its text says: "a +2 Rage bonus on melee
+  attack rolls and melee damage rolls until the end of your turn".
 - **Extended Force Grip: 18 squares** (Bryan, 2026-12-09: "force grip is 18 squares with the
   technique"). The errata cuts Force Grip's base range to 6 squares; the technique's printed 18
   stands.

@@ -6,6 +6,7 @@ import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reaction
 import { canReroll, forcePointReroll, REROLL_LABEL, toggleWilling } from "./reroll.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
+import { extendBuff, offersExtend } from "./buffs.ts";
 import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
 
 /**
@@ -178,6 +179,7 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
   } else if (reaction) await onCounterAction(message, reaction, action);
   else if (damage) await onDamageAction(message, damage, action, button);
   else if (action === "willing") await toggleWilling(message);
+  else if (action === "extend") await extendBuff(message);
   else if (action === "secret") await spendSecret(message, button.dataset["secret"] ?? "", button.dataset["point"] === "destiny" ? "destiny" : "force");
   else if (action === "power-damage") {
     const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
@@ -211,7 +213,7 @@ const DEFENSE_NAMES = { reflex: "Reflex", fortitude: "Fortitude", will: "Will" }
  */
 function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string {
   const spec = POWER_DAMAGE[flag.name];
-  const secrets = secretButtons(message, flag);
+  const secrets = secretButtons(message, flag) + extendButton(message, flag);
   if (!spec) return secrets;
   const total = message.rolls[0]?.total ?? 0;
   const gm = game.user.isGM;
@@ -248,6 +250,12 @@ function secretButtons(message: ChatMessage.Implementation, flag: PowerFlag): st
   const buttons = secretsOffered(message, flag).flatMap((name) => (["force", "destiny"] as const).map((point) =>
     `<button type="button" class="btn" data-hc="secret" data-secret="${escape(name)}" data-point="${point}">${escape(name)}: ${RANGE_SECRETS[name]![point]}, ${point === "force" ? "Force Point" : "Destiny Point"}</button>`)).join("");
   return buttons ? `<div class="btns hc-secrets">${buttons}</div>` : "";
+}
+
+/** A buff power's Force Point extension to the end of the encounter, for the caster's owners (dice/buffs.ts). */
+function extendButton(message: ChatMessage.Implementation, flag: PowerFlag): string {
+  if (!offersExtend(flag) || !message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return "";
+  return `<div class="btns"><button type="button" class="btn" data-hc="extend">${escape(flag.name)}: until the end of the encounter, Force Point</button></div>`;
 }
 
 /** A Block or Deflect card's result against the attack total (mockup 2). */

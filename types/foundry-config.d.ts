@@ -12,6 +12,7 @@ import type {
   ArmorModel, ClassModel, DroidSystemModel, EquipmentModel, FeatModel, FeatureModel, ForcePowerModel, SpeciesModel, TalentModel, WeaponModel,
 } from "../src/data/item/models.ts";
 import type { HolocronEffectModel } from "../src/effects/model.ts";
+import type { BuffFlag } from "../src/dice/buffs.ts";
 
 declare module "fvtt-types/configuration" {
   interface AssumeHookRan {
@@ -73,6 +74,8 @@ declare module "fvtt-types/configuration" {
       holocron: {
         /** Marks the Defensive Stance effect (src/effects/stance.ts). */
         stance?: boolean;
+        /** A buff power's effect: the card that made it and the power (src/dice/buffs.ts). */
+        powerBuff?: BuffFlag;
       };
     };
     Item: {

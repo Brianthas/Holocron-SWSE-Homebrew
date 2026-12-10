@@ -6,6 +6,7 @@ import type { CharacterModel } from "../data/actor/character.ts";
 import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
 import { applySecret, applyTechniques, type SecretPoint } from "../rules/force-range.ts";
+import { syncBuff } from "./buffs.ts";
 import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
@@ -30,7 +31,7 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
     .filter((i) => { const s = i.system as unknown as { category?: string; power?: string }; return s.category === "forceTechnique" && s.power === power.name; })
     .map((i) => i.name ?? "");
   const { line: target, used: notes } = applyTechniques(data.target, power.name ?? "", techniques);
-  return rollCheck(actor, skill, options, (total) => {
+  const message = await rollCheck(actor, skill, options, (total) => {
     const { html, reached } = powerBands(power, total, { target, notes });
     const targets = judgeTargets(power.name ?? "", total);
     const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, target, notes, ...(targets ? { targets } : {}) };
@@ -42,6 +43,9 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
       flags: { power: flag },
     };
   });
+  // A buff power (Dark Rage) puts its bonus on the caster at the band reached.
+  if (message) await syncBuff(actor, message);
+  return message;
 }
 
 /**
@@ -75,6 +79,8 @@ function judgeMoved(targets: PowerTarget[], total: number, willing = false): Pow
 export interface PowerFlag {
   itemId: string; name: string; reached: number[]; targets?: PowerTarget[]; willing?: boolean;
   target?: string; notes?: string[]; secrets?: { name: string; point: SecretPoint }[];
+  /** A buff power's Force Point extension was spent (dice/buffs.ts). */
+  extended?: boolean;
 }
 
 /**
