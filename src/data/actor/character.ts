@@ -179,17 +179,19 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
   }
 
-  attackFor(weapon: WeaponData): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.weaponAbility(weapon), bonuses: this.weaponModifiers("attack", weapon) });
+  /** `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). */
+  attackFor(weapon: WeaponData, extra: readonly Modifier[] = []): Breakdown {
+    return weaponAttack({ bab: this.bab, ability: this.weaponAbility(weapon), bonuses: [...this.weaponModifiers("attack", weapon), ...extra] });
   }
 
-  damageFor(weapon: WeaponData): { flat: Breakdown; formula: string } {
+  /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
+  damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number } = {}): { flat: Breakdown; formula: string } {
     return weaponDamage({
       dice: weapon.damage,
       ability: this.weaponAbility(weapon),
       heroicLevel: this.heroicLevel,
-      bonuses: this.weaponModifiers("damage", weapon),
-      extraDice: this.weaponExtraDice(weapon),
+      bonuses: [...this.weaponModifiers("damage", weapon), ...(extra.bonuses ?? [])],
+      extraDice: this.weaponExtraDice(weapon) + (extra.dice ?? 0),
       twoHanded: weapon.twoHanded === true && weapon.category === "melee",
     });
   }

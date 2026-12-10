@@ -188,6 +188,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   and Remote Power, not Distant. Any other "within N squares", areas placed at range included: Distant
   Power. A cone: Enlarged, Remote and Shaped Power. No distance in squares (adjacent, within reach,
   Self): none.
+- A power that makes a Lightsaber attack rolls it from the power card with a Lightsaber in hands, at
+  the band reached (my reading; Bryan, 2026-12-09, asked whether to build it this way: "Go ahead").
+  Fluid Riposte and Makashi Riposte have no bands: their attack follows the comparison with the
+  incoming attack with no condition of its own ("You can then immediately move ... and make a single
+  melee attack"; "Additionally, you can make a single melee attack"), so it is offered on any result.
+  Contentious Opportunity's dice go on the Attack of Opportunity it is used with.
 - **Dark Rage is a buff on every melee attack, unarmed included** (Bryan, 2026-12-09: "Dark rage
   applies to all melee attacks, unarmed included"), as its text says: "a +2 Rage bonus on melee
   attack rolls and melee damage rolls until the end of your turn".

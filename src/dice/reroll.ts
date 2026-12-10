@@ -40,7 +40,7 @@ async function rerollCard(
   const formula = check?.formula ?? attack?.formula ?? old.formula;
   const atTable = rollsAtTable(actor) && check?.skill !== "initiative";
   const title = card.querySelector(".card-title h4")?.textContent?.trim() ?? "Roll";
-  const entry = atTable ? await askCheckEntry(`${title}: ${why}`, check?.advantage === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
+  const entry = atTable ? await askCheckEntry(`${title}: ${why}`, check?.advantage === true || attack?.strike?.keepHigher === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
   if (!entry) return false;
   const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
   const total = roll.total ?? 0;

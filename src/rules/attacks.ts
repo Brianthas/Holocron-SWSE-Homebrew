@@ -33,6 +33,19 @@ export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDi
   return { flat, formula: `${addDice(dice, extraDice)}${terms.join("")}` };
 }
 
+/**
+ * A damage formula with another weapon's dice added (Twin Strike: "add the base damage of your other
+ * Lightsaber"): dice of the same size join the leading term ("2d8 + 3" with "2d8" is "4d8 + 3"), so
+ * the table enters one total; other dice follow it ("2d8 + 3" with "2d6" is "2d8 + 2d6 + 3").
+ */
+export function withDice(formula: string, dice: string): string {
+  const lead = /^(\d+)d(\d+)/.exec(formula.trim());
+  const add = /^(\d+)d(\d+)$/.exec(dice.trim());
+  if (!lead || !add) throw new Error(`cannot add "${dice}" to "${formula}"`);
+  const rest = formula.trim().slice(lead[0].length);
+  return lead[2] === add[2] ? `${Number(lead[1]) + Number(add[1])}d${lead[2]}${rest}` : `${lead[0]} + ${add[0]}${rest}`;
+}
+
 /** "3d6" with one extra die is "4d6". A die expression that is not "NdM" cannot take extra dice. */
 export function addDice(dice: string, extra: number): string {
   if (!extra) return dice;

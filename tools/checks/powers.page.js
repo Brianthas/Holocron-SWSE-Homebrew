@@ -104,6 +104,30 @@ const rows = (el) => [...(el?.querySelectorAll(".dmg-row:not(.sel-row), .hc-live
   text: r.querySelector("div > div, span")?.textContent.trim(), result: r.querySelector(".result")?.textContent.trim(),
   n: r.querySelector(".dmg-final")?.textContent.trim(), chips: [...r.querySelectorAll(".dchip")].map((c) => c.textContent.trim()),
 }));
+const until = async (test) => { for (const end = Date.now() + 5000; !test() && Date.now() < end;) await tick(); return test(); };
+// A card's Force Point reroll entry, from its right-click menu. The click is sent again while no new
+// menu shows: a card drawn again after the click loses it.
+const REROLL = "Spend a Force Point: take a new roll";
+const menuEntry = async (card) => {
+  const id = card.dataset.messageId;
+  for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
+  const seen = new Set(document.querySelectorAll("#context-menu"));
+  let clicked = null;
+  let sent = 0;
+  for (const end = Date.now() + 10000; Date.now() < end;) {
+    const open = [...document.querySelectorAll("#context-menu")].some((m) => !seen.has(m));
+    if (!clicked?.isConnected || (!open && Date.now() - sent > 1500)) {
+      clicked = ui.chat.element.querySelector(`.message[data-message-id="${id}"]`);
+      clicked?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
+      sent = Date.now();
+    }
+    const menu = [...document.querySelectorAll("#context-menu")].find((m) => !seen.has(m));
+    const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === REROLL);
+    if (item) return item;
+    await tick();
+  }
+  return null;
+};
 const sheet = caster.sheet;
 await sheet.render({ force: true });
 const cast = async (name, face, who = caster) => {
@@ -140,26 +164,6 @@ try {
     { formula: bd.message?.rolls[0].formula, total: bd.message?.rolls[0].total, rows: bdRows });
 
   // A Force Point reroll of the Blast to a natural 20 re-judges Far, and the damage card follows.
-  const menuEntry = async (card) => {
-    const id = card.dataset.messageId;
-    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
-    const before = new Set(document.querySelectorAll("#context-menu"));
-    let clicked = null;
-    let sent = 0;
-    for (const end = Date.now() + 10000; Date.now() < end;) {
-      const open = [...document.querySelectorAll("#context-menu")].some((m) => !before.has(m));
-      if (!clicked?.isConnected || (!open && Date.now() - sent > 1500)) {
-        clicked = ui.chat.element.querySelector(`.message[data-message-id="${id}"]`);
-        clicked?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
-        sent = Date.now();
-      }
-      const menu = [...document.querySelectorAll("#context-menu")].find((m) => !before.has(m));
-      const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === "Spend a Force Point: take a new roll");
-      if (item) return item;
-      await tick();
-    }
-    return null;
-  };
   const entry = await menuEntry(blast.el);
   if (entry) {
     force(20, 20);
@@ -378,27 +382,6 @@ try {
     { line: line(distant.el), before, after: pts(), offered: offered(distant.el) });
 
   // A reroll redraws the bands and keeps the line.
-  const REROLL = "Spend a Force Point: take a new roll";
-  const menuEntry = async (card) => {
-    const id = card.dataset.messageId;
-    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
-    const seen = new Set(document.querySelectorAll("#context-menu"));
-    let clicked = null;
-    let sent = 0;
-    for (const end = Date.now() + 10000; Date.now() < end;) {
-      const open = [...document.querySelectorAll("#context-menu")].some((m) => !seen.has(m));
-      if (!clicked?.isConnected || (!open && Date.now() - sent > 1500)) {
-        clicked = ui.chat.element.querySelector(`.message[data-message-id="${id}"]`);
-        clicked?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
-        sent = Date.now();
-      }
-      const menu = [...document.querySelectorAll("#context-menu")].find((m) => !seen.has(m));
-      const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === REROLL);
-      if (item) return item;
-      await tick();
-    }
-    return null;
-  };
   const entry = await menuEntry(await shown(grip.message));
   force(20, 12);
   const rerolled = Promise.all([waitHook("updateChatMessage", (m) => m.id === grip.message.id), waitHook("updateActor", (a) => a.id === adept.id)]);
@@ -436,8 +419,7 @@ try {
 
   // Dark Rage (rulings.md, The Force): a rage bonus on every melee attack and damage roll until the
   // end of the caster's turn, or the encounter for a Force Point. Both weapons deal 3d6, forced to 3.
-  const until = async (test) => { for (const end = Date.now() + 5000; !test() && Date.now() < end;) await tick(); return test(); };
-  const rages = () => rager.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Dark Rage");
+  const rages =() => rager.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Dark Rage");
   const rageNow = () => rages().map((e) => ({ name: e.name, expiry: e.duration.expiry, values: e.system.changes.map((c) => `${c.key} ${c.value} ${c.bonusType}`) }));
   await rager.sheet.render({ force: true });
   const row = (name) => rager.sheet.element.querySelector(`.list-row[data-item-id="${rager.items.getName(name).id}"]`);
@@ -521,6 +503,145 @@ try {
     back && replaced && extendLabel === "Dark Rage: until the end of the encounter, Force Point" && afterExtend.fp === fpBefore - 1
     && afterExtend.rage?.expiry === "combatEnd" && afterExtend.button === 0 && passed && survived?.active === true && ofCard(rageX.message)?.active === false,
     { replaced, extendLabel, afterExtend, survived, after: state(ofCard(rageX.message)) });
+  }
+
+  {
+  // Lightsaber attacks from the power card (config/power-strikes.ts). The duelist holds a Lightsaber
+  // (3d8) and an Electrostaff; the Shotosaber (3d6) starts carried, not in hands.
+  const shotoSource = await fromPack("holocron.weapons", "Shotosaber");
+  shotoSource.system.carry = "carried";
+  const duelist = await character("Powers Duelist", { abilities: { wis: { base: 14 } },
+    items: [human, ...await Promise.all(["Vornskr's Ferocity", "Twin Strike", "Saber Swarm", "Assured Strike", "Makashi Riposte"].map((n) => fromPack("holocron.force-powers", n))),
+      await held("Lightsaber"), shotoSource, await held("Electrostaff")],
+    system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 2 } } });
+  check("the duelist's five powers, Lightsaber, Shotosaber and Electrostaff load from the compendiums",
+    ["Vornskr's Ferocity", "Twin Strike", "Saber Swarm", "Assured Strike", "Makashi Riposte", "Lightsaber", "Shotosaber", "Electrostaff"].every((n) => duelist.items.getName(n)),
+    { items: duelist.items.map((i) => i.name) });
+  const dutf = duelist.system.skillTotals.useTheForce.total;
+  const saber = duelist.items.getName("Lightsaber");
+  const shoto = duelist.items.getName("Shotosaber");
+  await duelist.sheet.render({ force: true });
+  target(near);
+  const strikeButtons = (el) => [...(el?.querySelectorAll('button[data-hc="strike"]') ?? [])];
+  const labels = async (message) => strikeButtons(await shown(message)).map((b) => b.textContent.trim()).sort();
+  const hints = async (message) => [...((await shown(message))?.querySelectorAll(".hc-live .hint") ?? [])].map((h) => h.textContent.trim());
+  // The attack card's damage, every die forced to 1, so a damage total is its dice count plus its flat terms.
+  const damageOf = async (attack, dice) => {
+    force(8, ...Array(dice).fill(1));
+    const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+    (await shown(attack)).querySelector('button[data-hc="damage"]')?.click();
+    const d = await dealt;
+    return d ? { formula: d.rolls[0].formula, total: d.rolls[0].total, flag: d.getFlag("holocron", "damage"), tags: [...(await shown(d)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()) } : null;
+  };
+  const read = async (a, dice) => (a ? {
+    title: (await shown(a)).querySelector(".card-title h4")?.textContent.trim(), bonus: a.getFlag("holocron", "attack").bonus, natural: a.getFlag("holocron", "attack").natural,
+    formula: a.rolls[0].formula, tags: [...(await shown(a)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()), damage: await damageOf(a, dice), message: a,
+  } : null);
+  const swing = async (weapon, dice) => {
+    force(20, 10);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+    duelist.sheet.element.querySelector(`.list-row[data-item-id="${weapon.id}"] [data-action="attack"]`)?.click();
+    return read(await made, dice);
+  };
+  const strike = async (power, weapon, d20s, dice) => {
+    force(20, ...d20s);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+    const counted = waitHook("updateChatMessage", (m) => m.id === power.id);
+    const button = strikeButtons(await shown(power)).find((b) => b.dataset.weapon === weapon.id);
+    if (!button) { forced.length -= d20s.length; return null; }
+    button.click();
+    const a = await made;
+    await counted;
+    return read(a, dice);
+  };
+
+  const plain = await swing(saber, 3);
+  const lone = await cast("Twin Strike", 30 - dutf, duelist);
+  check("Twin Strike with one Lightsaber in hands: no attack offered, and the card says it needs two",
+    (await labels(lone.message)).length === 0 && (await hints(lone.message)).includes("Twin Strike needs two Lightsabers in hands."), { hints: await hints(lone.message) });
+  const low = await cast("Vornskr's Ferocity", 15 - dutf, duelist);
+  check("Vornskr's Ferocity at 15, below its first band (DC 20): no attack offered", (await labels(low.message)).length === 0, { labels: await labels(low.message) });
+  const vornskr = await cast("Vornskr's Ferocity", 25 - dutf, duelist);
+  const offeredV = await labels(vornskr.message);
+  const v = await strike(vornskr.message, saber, [10], 5);
+  check("Vornskr's Ferocity at 25: one button, for the Lightsaber in hands only; the attack is the plain swing's, its damage 2 dice more (5d8), and the button goes",
+    JSON.stringify(offeredV) === '["Attack with Lightsaber"]' && v?.title === "Vornskr's Ferocity: Lightsaber" && v.bonus === plain?.bonus
+    && v.damage?.formula.startsWith("5d8") && v.damage.total === plain.damage.total + 2 && v.damage.flag.weapon === "Vornskr's Ferocity: Lightsaber"
+    && (await labels(vornskr.message)).length === 0 && vornskr.message.getFlag("holocron", "power").strikes === 1,
+    { offeredV, v: v && { ...v, message: undefined }, plain: plain && { ...plain, message: undefined }, after: await labels(vornskr.message) });
+
+  await shoto.update({ "system.carry": "hands" });
+  const plainShoto = await swing(shoto, 3);
+  const twin = await cast("Twin Strike", 30 - dutf, duelist);
+  const offeredT = await labels(twin.message);
+  const t = await strike(twin.message, saber, [10], 6);
+  check("Twin Strike at 30 with both in hands: a button per Lightsaber; +2 Force bonus on the attack; the Shotosaber's 3d6 added to the Lightsaber's 3d8",
+    JSON.stringify(offeredT) === '["Attack with Lightsaber","Attack with Shotosaber"]' && t?.bonus === plain.bonus + 2 && t.formula.includes("2[Twin Strike]")
+    && t.damage?.formula.startsWith("3d8 + 3d6") && t.damage.total === plain.damage.total + 3,
+    { offeredT, t: t && { ...t, message: undefined } });
+
+  const swarm = await cast("Saber Swarm", 25 - dutf, duelist);
+  const first = await labels(swarm.message);
+  const s1 = await strike(swarm.message, saber, [10], 3);
+  const second = await labels(swarm.message);
+  const s2 = await strike(swarm.message, shoto, [10], 3);
+  check("Saber Swarm at 25: Attack 1 of 2, then 2 of 2, each at -2, then nothing more",
+    JSON.stringify(first) === '["Attack 1 of 2 with Lightsaber","Attack 1 of 2 with Shotosaber"]' && JSON.stringify(second) === '["Attack 2 of 2 with Lightsaber","Attack 2 of 2 with Shotosaber"]'
+    && s1?.bonus === plain.bonus - 2 && s2?.bonus === plainShoto.bonus - 2 && (await labels(swarm.message)).length === 0,
+    { first, second, s1: s1?.bonus, s2: s2?.bonus, plain: plain.bonus, plainShoto: plainShoto?.bonus });
+
+  const assured = await cast("Assured Strike", 20 - dutf, duelist);
+  const as = await strike(assured.message, saber, [3, 17], 3);
+  check("Assured Strike at 20: 2d20 keep the higher (3 and 17 read 17), tagged, and 2 less damage",
+    as?.formula.startsWith("2d20kh") && as.natural === 17 && as.tags.includes("2d20, keep the higher") && as.damage?.total === plain.damage.total - 2,
+    { as: as && { ...as, message: undefined } });
+  const fpBefore = duelist.system.forcePoints.value;
+  const entry = as ? await menuEntry(await shown(as.message)) : null;
+  force(20, 15, 4);
+  const rerolled = Promise.all([waitHook("updateChatMessage", (m) => m.id === as?.message.id), waitHook("updateActor", (a) => a.id === duelist.id)]);
+  entry?.click();
+  await rerolled;
+  check("its Force Point reroll rolls 2d20 keep the higher again (15 and 4 read 15)",
+    entry && as.message.getFlag("holocron", "attack").natural === 15 && as.message.rolls[0].formula.startsWith("2d20kh") && duelist.system.forcePoints.value === fpBefore - 1,
+    { natural: as?.message.getFlag("holocron", "attack").natural, fp: duelist.system.forcePoints.value });
+
+  // At the table (the switch's own control is the cards check's): the attack and its reroll each ask
+  // for the higher of 2d20.
+  const assured2 = await cast("Assured Strike", 30 - dutf, duelist);
+  await duelist.update({ "system.settings.rollAtTable": true });
+  const tableEntry = async (trigger, face) => {
+    const asked = waitHook("renderDialogV2");
+    trigger();
+    const app = await asked;
+    const what = app?.element.querySelector(".hc-table-entry")?.textContent.replace(/\s+/g, " ").trim();
+    if (app) {
+      app.element.querySelector('input[name="face"]').value = String(face);
+      app.element.querySelector('button[data-action="enter"]').click();
+    }
+    return what;
+  };
+  const madeAtTable = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+  const button2 = strikeButtons(await shown(assured2.message)).find((b) => b.dataset.weapon === saber.id);
+  const askedAttack = await tableEntry(() => button2?.click(), 18);
+  const atTable = await madeAtTable;
+  const firstNatural = atTable?.getFlag("holocron", "attack").natural;
+  const entry2 = atTable ? await menuEntry(await shown(atTable)) : null;
+  const rerolledAtTable = Promise.all([waitHook("updateChatMessage", (m) => m.id === atTable?.id), waitHook("updateActor", (a) => a.id === duelist.id)]);
+  const askedReroll = await tableEntry(() => entry2?.click(), 6);
+  await rerolledAtTable;
+  await duelist.update({ "system.settings.rollAtTable": false });
+  check("at the table, Assured Strike's attack and its Force Point reroll each ask for the higher of 2d20 (18, then 6)",
+    askedAttack?.includes("2d20, keep the higher") && askedReroll?.includes("2d20, keep the higher") && firstNatural === 18
+    && atTable.getFlag("holocron", "attack").natural === 6 && duelist.system.forcePoints.value === 0,
+    { askedAttack, askedReroll, firstNatural, natural: atTable?.getFlag("holocron", "attack").natural, fp: duelist.system.forcePoints.value });
+
+  const riposte = await cast("Makashi Riposte", 2, duelist);
+  const offeredR = await labels(riposte.message);
+  const r = await strike(riposte.message, saber, [10], 3);
+  check(`Makashi Riposte, no bands, at ${riposte.message?.rolls[0].total}: offered; its damage card deals half damage on a miss`,
+    offeredR.length === 2 && r?.damage?.flag.halfOnMiss === true && r.damage.tags.includes("Half damage on a miss"),
+    { offeredR, damage: r?.damage });
+  await duelist.sheet.close();
   }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;

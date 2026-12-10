@@ -228,6 +228,17 @@
   end of the caster's turn and stays on the Effects tab until the next cast replaces it. The card's
   Force Point button extends it to the end of the encounter. A reroll recalculates it; a total
   below the first band removes it. Unarmed attacks are not rollable yet.
+- The 19 Force powers that make a Lightsaber attack, and Contentious Opportunity, roll it from the
+  power card: once a band is reached, a button per Lightsaber in hands rolls the attack card,
+  "<power>: <Lightsaber>", with the band's change. Twin Strike's +1 or +2 Force bonus and Saber
+  Swarm's -5 to -1 go on the attack; Assured Strike rolls 2d20 and keeps the higher, at the table
+  and on a reroll too. The damage card adds Vornskr's Ferocity's and Contentious Opportunity's dice,
+  Deflecting Slash's +1 to +5, Assured Strike's -5 to -1, Twin Strike's other Lightsaber's dice, and
+  Makashi Riposte's half damage on a miss. Saber Swarm and Rising Whirlwind count Attack 1 of 2 and
+  2 of 2; the button goes once the power's attacks are made. Twin Strike and Rising Whirlwind need
+  two Lightsabers in hands. Movement, pushes, the disarm attempt, Sarlacc Sweep's secondary damage,
+  Tempered Aggression's critical by margin, Rising Whirlwind's bonus hit points, Lightsaber Form
+  talent riders and each power's Force Point option stay as text on the card.
 
 ## 0.0.1 - 2026-11-01
 

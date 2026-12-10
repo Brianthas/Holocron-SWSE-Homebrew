@@ -2,7 +2,8 @@ import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
-import type { Breakdown } from "../rules/modifiers.ts";
+import { withDice } from "../rules/attacks.ts";
+import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
 
 /** One target of an attack, as the attack card judged it. `uuid` is the target's token. */
@@ -26,6 +27,18 @@ export interface AttackFlag {
   type: string;
   /** Redirect Shot: the actor whose deflected bolt this is; its weapon is `weaponId`. */
   redirectFrom?: string;
+  /** A Force power's Lightsaber attack: what its band added, which the damage card reads (dice/strike.ts). */
+  strike?: StrikeFlag;
+}
+
+/**
+ * A Force power's attack (config/power-strikes.ts), at the band reached: the attack term, 2d20 keep
+ * the higher, and what the damage roll adds (flat damage, dice of the weapon's size, the other
+ * Lightsaber's dice, half damage on a miss).
+ */
+export interface StrikeFlag {
+  power: string; keepHigher: boolean; attack: number; attackType: string | null;
+  damage: number; dice: number; otherDice: string | null; halfOnMiss: boolean;
 }
 
 /** One row of a damage card: a target and how the card treats it. */
@@ -87,18 +100,22 @@ const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets]
  * verdict. `redirectFrom` makes it Redirect Shot: the weapon is the deflected bolt's, owned by that
  * actor; the roll is this character's own ranged attack (no weapon-group bonus applies, it wields no
  * such weapon), and the damage card takes the bolt's damage from its owner (rulings.md,
- * Redirection Stance).
+ * Redirection Stance). `strike` makes it a Force power's attack (dice/strike.ts): titled for the
+ * power, with the band's attack term, 2d20 keep the higher where the power says so, and what the
+ * damage card adds recorded on the card.
  */
 export async function rollAttack(
   actor: Actor.Implementation, weapon: Item.Implementation,
-  { targets: chosen, redirectFrom }: { targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation } = {},
+  { targets: chosen, redirectFrom, strike }: { targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation; strike?: StrikeFlag } = {},
 ): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string };
-  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage }) : system.attackFor(data);
-  const title = redirectFrom ? `Redirected ${weapon.name} bolt` : weapon.name;
-  const formula = labelledFormula("1d20", parts);
-  const entry = rollsAtTable(actor) ? await askCheckEntry(`${title}: attack`, false, parts.total) : "foundry";
+  const extra = strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : [];
+  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage }) : system.attackFor(data, extra);
+  const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
+  const keepHigher = strike?.keepHigher === true;
+  const formula = labelledFormula(keepHigher ? "2d20kh" : "1d20", parts);
+  const entry = rollsAtTable(actor) ? await askCheckEntry(`${title}: attack`, keepHigher, parts.total) : "foundry";
   if (!entry) return null;
   const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
   const natural = roll.dice[0]?.total ?? 0;
@@ -117,7 +134,7 @@ export async function rollAttack(
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction,
-    category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}),
+    category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}),
   };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
@@ -125,7 +142,10 @@ export async function rollAttack(
     flavor: `${escape(title)} attack`,
     // Core shows a roll only when the content has no elements of its own (chat-message.mjs
     // #renderRollContent), so the card carries the roll's HTML itself.
-    content: await cardHtml(title, [data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(entry === "foundry" ? [] : [TABLE_TAG])], roll),
+    content: await cardHtml(title, [
+      data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []),
+      ...(keepHigher ? ["2d20, keep the higher"] : []), ...(entry === "foundry" ? [] : [TABLE_TAG]),
+    ], roll),
     flags: { holocron: { attack: flag } },
   } as never);
   return (message as ChatMessage.Implementation | undefined) ?? null;
@@ -160,11 +180,13 @@ export async function rollDamage(
 ): Promise<ChatMessage.Implementation | null> {
   const system = (damageFrom ?? actor).system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string; halfOnMiss?: boolean };
-  const damage = system.damageFor(data);
   const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
+  const strike = attackFlag?.strike;
+  const damage = system.damageFor(data, strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {});
   return postDamage(actor, {
-    name: weapon.name, formula: damage.formula, modifier: damage.flat.total, crit, type: damageTypeOf(data), group: data.group,
-    halfOnMiss: data.halfOnMiss === true, attackId: attack?.id ?? null,
+    name: strike ? attackFlag.weapon : weapon.name, formula: strike?.otherDice ? withDice(damage.formula, strike.otherDice) : damage.formula,
+    modifier: damage.flat.total, crit, type: damageTypeOf(data), group: data.group,
+    halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
   });
 }
