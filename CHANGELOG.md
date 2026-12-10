@@ -246,6 +246,8 @@
   a reroll recalculates it until an attack has used it. With Combat Trance, in combat, the +1 comes
   back on the first melee attack of each round until the combat ends, and a round with no attack
   ends it; the dice are used once.
+- Shatterpoint and Improved Shatterpoint are left out of the compendiums: the power lowers Damage
+  Threshold, which does nothing here, and the technique works on the Condition Track.
 
 ## 0.0.1 - 2026-11-01
 

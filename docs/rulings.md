@@ -197,6 +197,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Dark Rage is a buff on every melee attack, unarmed included** (Bryan, 2026-12-09: "Dark rage
   applies to all melee attacks, unarmed included"), as its text says: "a +2 Rage bonus on melee
   attack rolls and melee damage rolls until the end of your turn".
+- **Shatterpoint is removed, with Improved Shatterpoint** (Bryan, 2026-12-10: "omit it since it has
+  no place in this setting"). Its bands lower the target's Damage Threshold, which does nothing
+  here (Combat), and the technique works on the Condition Track.
 - Battle Strike with Combat Trance: only the +1 Force bonus repeats, on the first melee attack of
   each round; the extra damage dice are used by the first attack (my reading; Bryan, 2026-12-09,
   asked whether to build it this way: "yes"). Combat Trance: "you gain the Force Power's bonus on
