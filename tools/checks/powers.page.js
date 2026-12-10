@@ -23,7 +23,6 @@ if (oldActors.length) await Actor.deleteDocuments(oldActors);
 if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
 
-const pack = game.packs.get("holocron.force-powers");
 const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object", "Force Slam"];
 const fromPack = async (collection, name) => {
   const p = game.packs.get(collection);
