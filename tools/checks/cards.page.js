@@ -456,10 +456,24 @@ try {
     && rows(await shown(k3.message))[0]?.result === "Deflected" && jedi.system.forcePoints.value === jediFp - 1,
     { prompt: k3Text, total: re3.rolls[0].total, tags: tagsOf(r3Card), fp: jedi.system.forcePoints.value });
 
+  // Shii-Cho: -2 for each earlier use instead of -5, so three uses cost 6, not 15; with Soresu also
+  // held, a failed check is rerolled at the same -6.
+  await jedi.createEmbeddedDocuments("Item", [{ name: "Shii-Cho", type: "talent", system: {} }]);
+  const ks = await duelAttack("Blaster Pistol", 0);
+  const ksText = promptText(ks.prompt);
+  const ksSoresu = waitHook("updateChatMessage", (m) => Boolean(m.getFlag("holocron", "reaction")?.soresuUsed) && m.rolls[0].total !== 1 + utfJedi - 6);
+  const reS = await answer(ks.prompt, "react", 1, 20);
+  await ksSoresu;
+  check(`Shii-Cho: three earlier uses cost -6, not -15 (the prompt says so); with Soresu the failed ${1 + utfJedi - 6} is rerolled at the same -6 to ${20 + utfJedi - 6}`,
+    ksText?.includes("-6") && !ksText.includes("-15") && ksText.includes("Uses since your last turn: 3 (Shii-Cho: -2 each)")
+    && reS?.rolls[0].formula.includes("6[Dueling Stance, used 3 times (Shii-Cho)]") && reS.rolls[0].total === 20 + utfJedi - 6
+    && reS.getFlag("holocron", "reaction")?.success === true && usesOf() === 4,
+    { prompt: ksText, formula: reS?.rolls[0].formula, total: reS?.rolls[0].total, uses: usesOf() });
+
   // Don't react: no card, no use.
   const k4 = await duelAttack("Blaster Pistol", 1);
   const re4 = await answer(k4.prompt, "no");
-  check("Don't react posts nothing and counts no use; the hit stands", k4.prompt && re4 === null && usesOf() === 3 && rows(await shown(k4.message))[0]?.result === "Hit",
+  check("Don't react posts nothing and counts no use; the hit stands", k4.prompt && re4 === null && usesOf() === 4 && rows(await shown(k4.message))[0]?.result === "Hit",
     { posted: re4?.id, uses: usesOf() });
 
   // A lightsaber that is only carried is not ignited: no prompt.
@@ -481,7 +495,7 @@ try {
   const reset = waitHook("updateActor", (a) => a.id === jedi.id);
   await combat.nextTurn();
   await reset;
-  check("in combat the count survives the attacker's turn and starts again at the Jedi's", firstUp === "Cards Attacker" && usesOnAttackerTurn === 3 && combat.combatant?.actor?.id === jedi.id && usesOf() === 0,
+  check("in combat the count survives the attacker's turn and starts again at the Jedi's", firstUp === "Cards Attacker" && usesOnAttackerTurn === 4 && combat.combatant?.actor?.id === jedi.id && usesOf() === 0,
     { firstUp, usesOnAttackerTurn, now: combat.combatant?.actor?.name, uses: usesOf() });
   await combat.delete();
 
