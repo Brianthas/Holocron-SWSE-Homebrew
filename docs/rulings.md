@@ -197,6 +197,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Dark Rage is a buff on every melee attack, unarmed included** (Bryan, 2026-12-09: "Dark rage
   applies to all melee attacks, unarmed included"), as its text says: "a +2 Rage bonus on melee
   attack rolls and melee damage rolls until the end of your turn".
+- Battle Strike with Combat Trance: only the +1 Force bonus repeats, on the first melee attack of
+  each round; the extra damage dice are used by the first attack (my reading; Bryan, 2026-12-09,
+  asked whether to build it this way: "yes"). Combat Trance: "you gain the Force Power's bonus on
+  attack rolls on your first melee attack made each round until the end of the encounter. If you do
+  not attack in a round, this effect ends." Out of combat there is no encounter for it to last, so
+  the power's own duration applies.
 - **Extended Force Grip: 18 squares** (Bryan, 2026-12-09: "force grip is 18 squares with the
   technique"). The errata cuts Force Grip's base range to 6 squares; the technique's printed 18
   stands.

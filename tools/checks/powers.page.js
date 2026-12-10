@@ -643,6 +643,160 @@ try {
     { offeredR, damage: r?.damage });
   await duelist.sheet.close();
   }
+
+  {
+  // Battle Strike, a next-attack buff (config/power-buffs.ts). The striker holds a Lightsaber (3d8)
+  // and a Blaster Pistol (3d6); the entranced character also has Combat Trance.
+  const kit = async () => [human, await fromPack("holocron.force-powers", "Battle Strike"), await held("Lightsaber"), await held("Blaster Pistol")];
+  const striker = await character("Powers Striker", { abilities: { wis: { base: 14 } }, items: await kit(),
+    system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 2 } } });
+  const entranced = await character("Powers Entranced", { abilities: { wis: { base: 14 } }, items: [...await kit(), await fromPack("holocron.talents", "Combat Trance")],
+    system: { skills: { useTheForce: { trained: true } } } });
+  check("Battle Strike, Lightsaber, Blaster Pistol and Combat Trance load from the compendiums",
+    ["Battle Strike", "Lightsaber", "Blaster Pistol"].every((n) => striker.items.getName(n)) && entranced.items.getName("Combat Trance")?.type === "talent",
+    { striker: striker.items.map((i) => i.name), entranced: entranced.items.map((i) => i.name) });
+  const sutf = striker.system.skillTotals.useTheForce.total;
+  const strikes = (who) => who.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Battle Strike");
+  const bs = (who) => strikes(who).map((e) => ({ name: e.name, active: e.active, expiry: e.duration.expiry, value: e.duration.value ?? null, units: e.duration.units ?? null,
+    keys: e.system.changes.map((c) => `${c.key} ${c.value} ${c.bonusType}`), flag: e.getFlag("holocron", "powerBuff") }));
+  // A swing from the sheet: the d20 forced to 10, every damage die to 1.
+  const swing = async (who, name, dice) => {
+    if (!who.sheet.rendered) await who.sheet.render({ force: true });
+    force(20, 10);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+    who.sheet.element.querySelector(`.list-row[data-item-id="${who.items.getName(name).id}"] [data-action="attack"]`)?.click();
+    const a = await made;
+    if (!a) return null;
+    force(8, ...Array(dice).fill(1));
+    const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+    (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
+    const d = await dealt;
+    return { bonus: a.getFlag("holocron", "attack").bonus, tags: [...(await shown(a)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()), formula: d?.rolls[0].formula, damage: d?.rolls[0].total };
+  };
+  target(near);
+  const saber0 = await swing(striker, "Lightsaber", 3);
+  const pistol0 = await swing(striker, "Blaster Pistol", 3);
+
+  const cast20 = await cast("Battle Strike", 20 - sutf, striker);
+  await until(() => strikes(striker).length === 1);
+  const made20 = bs(striker);
+  const option = (await shown(cast20.message)).querySelector('button[data-hc="extend"]');
+  check("Battle Strike at 20: one effect, +1 Force on attack.all, 2d6, lasting one round to a turn end; the card offers +2d6 for a Force Point",
+    JSON.stringify(made20.map((e) => [e.name, e.active, e.expiry, e.value, e.units, e.keys, e.flag.dice])) === '[["Battle Strike +1, 2d6",true,"turnEnd",1,"rounds",["attack.all 1 force"],"2d6"]]'
+    && option?.textContent.trim() === "Battle Strike: +2d6 on your next attack, Force Point", { made20, option: option?.textContent.trim() });
+  const boosted = Promise.all([waitHook("updateChatMessage", (m) => m.id === cast20.message.id), waitHook("updateActor", (a) => a.id === striker.id)]);
+  option?.click();
+  await boosted;
+  await until(() => strikes(striker)[0]?.name === "Battle Strike +1, 4d6");
+  check("its Force Point adds the 2d6: the effect reads +1, 4d6; a point is spent and the button goes",
+    bs(striker)[0]?.name === "Battle Strike +1, 4d6" && bs(striker)[0].flag.dice === "4d6" && striker.system.forcePoints.value === 1
+    && !(await shown(cast20.message)).querySelector('button[data-hc="extend"]'), { now: bs(striker), fp: striker.system.forcePoints.value });
+  const pistolB = await swing(striker, "Blaster Pistol", 7);
+  await until(() => strikes(striker)[0]?.active === false);
+  const saberAfter = await swing(striker, "Lightsaber", 3);
+  check("the next attack, a Blaster Pistol: +1, tagged, its 4d6 joins the 3d6 (7d6, 4 more with every die a 1); it uses the effect up, and the next attack is plain",
+    pistolB?.bonus === pistol0.bonus + 1 && pistolB.tags.includes("Battle Strike") && pistolB.formula.startsWith("7d6") && pistolB.damage === pistol0.damage + 4
+    && bs(striker)[0]?.active === false && bs(striker)[0].flag.used === true && saberAfter?.bonus === saber0.bonus && saberAfter.damage === saber0.damage && !saberAfter.tags.includes("Battle Strike"),
+    { pistol0, pistolB, saber0, saberAfter, effect: bs(striker) });
+
+  // At the table: one total for the Lightsaber's 3d8 and Battle Strike's 1d6.
+  await cast("Battle Strike", 15 - sutf, striker);
+  await until(() => strikes(striker)[0]?.name === "Battle Strike +1, 1d6" && strikes(striker)[0].active);
+  await striker.update({ "system.settings.rollAtTable": true });
+  const enter = async (trigger, face) => {
+    const asked = waitHook("renderDialogV2");
+    trigger();
+    const app = await asked;
+    const what = app?.element.querySelector(".hc-table-entry")?.textContent.replace(/\s+/g, " ").trim();
+    if (app) {
+      app.element.querySelector('input[name="face"]').value = String(face);
+      app.element.querySelector('button[data-action="enter"]').click();
+    }
+    return what;
+  };
+  const attacked = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+  await enter(() => striker.sheet.element.querySelector(`.list-row[data-item-id="${striker.items.getName("Lightsaber").id}"] [data-action="attack"]`)?.click(), 10);
+  const tableAttack = await attacked;
+  const dealtAtTable = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+  const askedDamage = tableAttack ? await enter(async () => (await shown(tableAttack)).querySelector('button[data-hc="damage"]')?.click(), 12) : null;
+  const tableDamage = await dealtAtTable;
+  await striker.update({ "system.settings.rollAtTable": false });
+  check("at the table, the damage entry asks for one total of the 3d8 and the 1d6, and the card reads it so",
+    askedDamage?.includes("Total of your 3d8 + 1d6") && tableDamage?.rolls[0].formula.startsWith("12[3d8 + 1d6 rolled at the table]") && tableDamage.rolls[0].total === saber0.damage - 3 + 12,
+    { askedDamage, formula: tableDamage?.rolls[0].formula, total: tableDamage?.rolls[0].total });
+
+  // In combat: cast on the striker's turn in round 1, unused, it outlasts that turn's end and ends at
+  // the striker's turn end in round 2.
+  // Paired by actorId: createEmbeddedDocuments has returned these in the other order.
+  const made = await scene.createEmbeddedDocuments("Token", await Promise.all([striker, entranced].map(async (a, i) => ({ ...(await a.getTokenDocument({ x: 100 + i * 250, y: 650 })).toObject(), actorLink: true }))));
+  const strikerToken = made.find((t) => t.actorId === striker.id);
+  const entrancedToken = made.find((t) => t.actorId === entranced.id);
+  const nearToken = tokens.find((t) => t.actorId === near.id);
+  const turn = async (step) => { const changed = waitHook("combatTurnChange", () => true, 5000); await step(); return Boolean(await changed); };
+  const combat = await Combat.create({ scene: scene.id, active: true, flags: FLAG });
+  await combat.createEmbeddedDocuments("Combatant", [
+    { tokenId: strikerToken.id, sceneId: scene.id, actorId: striker.id, initiative: 20 },
+    { tokenId: nearToken.id, sceneId: scene.id, actorId: near.id, initiative: 10 },
+  ]);
+  await turn(() => combat.startCombat());
+  const fight = await cast("Battle Strike", 15 - sutf, striker);
+  const ofFight = () => strikes(striker).find((e) => e.getFlag("holocron", "powerBuff")?.message === fight.message?.id);
+  await until(() => ofFight()?.active);
+  await turn(() => combat.nextTurn());
+  const afterOwnTurn = ofFight()?.active;
+  await turn(() => combat.nextTurn());
+  const round2 = { round: combat.round, active: ofFight()?.active };
+  await turn(() => combat.nextTurn());
+  await until(() => ofFight() && !ofFight().active);
+  check("unused in combat: still on after the striker's turn end in round 1 and at round 2's start, off after the striker's turn end in round 2",
+    afterOwnTurn === true && round2.round === 2 && round2.active === true && ofFight()?.active === false, { afterOwnTurn, round2, after: ofFight()?.active });
+  await combat.delete();
+
+  // Combat Trance out of combat: no encounter to last, so the power's own one-round duration.
+  await cast("Battle Strike", 15 - sutf, entranced);
+  await until(() => strikes(entranced)[0]?.active);
+  const outside = bs(entranced)[0];
+  check("Combat Trance out of combat: the plain next-attack duration, no trance",
+    outside?.expiry === "turnEnd" && outside.value === 1 && outside.units === "rounds" && outside.flag.trance === undefined, { outside });
+
+  // Combat Trance: the +1 comes back for the first melee attack of each round; the dice are used once;
+  // a round with no attack ends it.
+  const trance = await Combat.create({ scene: scene.id, active: true, flags: FLAG });
+  await trance.createEmbeddedDocuments("Combatant", [
+    { tokenId: entrancedToken.id, sceneId: scene.id, actorId: entranced.id, initiative: 20 },
+    { tokenId: nearToken.id, sceneId: scene.id, actorId: near.id, initiative: 10 },
+  ]);
+  await turn(() => trance.startCombat());
+  await cast("Battle Strike", 20 - sutf, entranced);
+  // This cast replaces the one out of combat; wait for the trance effect itself.
+  await until(() => strikes(entranced).length === 1 && strikes(entranced)[0].getFlag("holocron", "powerBuff")?.trance === true);
+  const tranceMade = bs(entranced)[0];
+  const t1 = await swing(entranced, "Lightsaber", 5);
+  await until(() => strikes(entranced)[0]?.active === false);
+  const t1b = await swing(entranced, "Lightsaber", 3);
+  check("Combat Trance, round 1: the effect lasts the encounter; the first attack takes +1 and the 2d6, the second neither",
+    tranceMade?.expiry === "combatEnd" && tranceMade.flag.trance === true && t1?.bonus === saber0.bonus + 1 && t1.damage === saber0.damage + 2
+    && t1b?.bonus === saber0.bonus && t1b.damage === saber0.damage, { tranceMade, t1, t1b });
+  await turn(() => trance.nextRound());
+  await until(() => strikes(entranced)[0]?.active === true);
+  const rearmed = bs(entranced)[0];
+  const t2pistol = await swing(entranced, "Blaster Pistol", 3);
+  const t2saber = await swing(entranced, "Lightsaber", 3);
+  await until(() => strikes(entranced)[0]?.active === false);
+  check("round 2: back on for melee only; the Blaster Pistol takes nothing and leaves it, the Lightsaber takes +1 with no dice and uses it",
+    rearmed?.active === true && JSON.stringify(rearmed.keys) === '["attack.melee 1 force"]' && t2pistol?.bonus === pistol0.bonus && t2pistol.damage === pistol0.damage
+    && t2saber?.bonus === saber0.bonus + 1 && t2saber.damage === saber0.damage && bs(entranced)[0]?.active === false, { rearmed, t2pistol, t2saber, after: bs(entranced) });
+  await turn(() => trance.nextRound());
+  await until(() => strikes(entranced)[0]?.active === true);
+  const r3 = bs(entranced)[0]?.active;
+  await turn(() => trance.nextRound());
+  await until(() => strikes(entranced)[0]?.getFlag("holocron", "powerBuff")?.ended === true);
+  check("round 3 with no attack: back on at its start, then ended when round 4 starts",
+    r3 === true && bs(entranced)[0]?.active === false && bs(entranced)[0].flag.ended === true, { r3, after: bs(entranced) });
+  await trance.delete();
+  await striker.sheet.close();
+  await entranced.sheet.close();
+  }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
   game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));

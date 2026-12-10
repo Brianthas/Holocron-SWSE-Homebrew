@@ -6,7 +6,7 @@ import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reaction
 import { canReroll, forcePointReroll, REROLL_LABEL, toggleWilling } from "./reroll.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
-import { extendBuff, offersExtend } from "./buffs.ts";
+import { buffOption, extendBuff } from "./buffs.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
 import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
 
@@ -269,10 +269,11 @@ function strikeButtons(message: ChatMessage.Implementation, flag: PowerFlag): st
   return `<div class="btns hc-strikes">${buttons}</div>`;
 }
 
-/** A buff power's Force Point extension to the end of the encounter, for the caster's owners (dice/buffs.ts). */
+/** A buff power's Force Point option (Dark Rage's extension, Battle Strike's dice), for the caster's owners (dice/buffs.ts). */
 function extendButton(message: ChatMessage.Implementation, flag: PowerFlag): string {
-  if (!offersExtend(flag) || !message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return "";
-  return `<div class="btns"><button type="button" class="btn" data-hc="extend">${escape(flag.name)}: until the end of the encounter, Force Point</button></div>`;
+  const label = buffOption(flag);
+  if (!label || !message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return "";
+  return `<div class="btns"><button type="button" class="btn" data-hc="extend">${escape(label)}</button></div>`;
 }
 
 /** A Block or Deflect card's result against the attack total (mockup 2). */

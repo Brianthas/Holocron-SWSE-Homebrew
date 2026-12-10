@@ -81,6 +81,8 @@ export interface PowerFlag {
   target?: string; notes?: string[]; secrets?: { name: string; point: SecretPoint }[];
   /** A buff power's Force Point extension was spent (dice/buffs.ts). */
   extended?: boolean;
+  /** A next-attack buff's Force Point dice were spent (dice/buffs.ts). */
+  boosted?: boolean;
   /** Lightsaber attacks rolled from this card (dice/strike.ts). */
   strikes?: number;
 }

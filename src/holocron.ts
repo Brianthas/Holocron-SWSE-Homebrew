@@ -6,6 +6,7 @@ import { registerChanges } from "./effects/changes.ts";
 import { HolocronEffectModel } from "./effects/model.ts";
 import { onChatContextOptions, onControlToken, onReactionChange, renderCard } from "./dice/cards.ts";
 import { onReactionMessage, onTurnChange, resetDueling } from "./dice/reaction.ts";
+import { onTranceRound } from "./dice/buffs.ts";
 import { onCombatEnd } from "./dice/force.ts";
 import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
 import { registerMigrations } from "./migrations.ts";
@@ -73,6 +74,10 @@ Hooks.once("init", () => {
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => {
       if (game.users.activeGM?.isSelf) void resetDueling(combat.combatants.contents.flatMap((c) => (c.actor ? [c.actor as Actor.Implementation] : [])));
     });
+  });
+  // Combat Trance: Battle Strike's bonus comes back each round, or ends (dice/buffs.ts).
+  register("combat trance", () => {
+    Hooks.on("combatTurnChange", (combat: Combat.Implementation, previous: { round?: number | null }, current: { round?: number | null }) => void onTranceRound(combat, previous, current));
   });
   register("combat end", () => {
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => void onCombatEnd(combat));

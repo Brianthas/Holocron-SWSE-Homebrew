@@ -149,7 +149,7 @@
 - Dice rolled at the table. With "Enter my own roll results" on, checks, Force powers, attacks,
   damage, a Force Point reroll and a rolled level-up hit die ask for the result: the d20's face (the
   higher one after a Force Point), with the modifiers added and natural 1 and 20 still counting, or
-  a finished total; for damage, the total of the dice. "Roll in Foundry" rolls as usual, and closing
+  a finished total; for damage, one total of all its dice ("Total of your 3d8 + 1d6"). "Roll in Foundry" rolls as usual, and closing
   the entry rolls nothing. Cards are tagged "Rolled at the table". Initiative always rolls in
   Foundry.
 - Dueling Stance (mockup 2). When an attack hits a character with the Dueling Stance talent and a
@@ -239,6 +239,13 @@
   two Lightsabers in hands. Movement, pushes, the disarm attempt, Sarlacc Sweep's secondary damage,
   Tempered Aggression's critical by margin, Rising Whirlwind's bonus hit points, Lightsaber Form
   talent riders and each power's Force Point option stay as text on the card.
+- Battle Strike puts "Battle Strike +1, Nd6" on the caster at DC 15, 20 or 25 (1d6, 2d6, 3d6). The
+  caster's next attack, from the sheet or a power card, takes the +1 Force bonus and a "Battle
+  Strike" tag, and its damage card adds the dice; the attack uses the effect up. Unused, it ends at
+  the end of the caster's next turn. The card's Force Point button adds 2d6. A new cast replaces it;
+  a reroll recalculates it until an attack has used it. With Combat Trance, in combat, the +1 comes
+  back on the first melee attack of each round until the combat ends, and a round with no attack
+  ends it; the dice are used once.
 
 ## 0.0.1 - 2026-11-01
 

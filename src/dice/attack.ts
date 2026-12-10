@@ -3,8 +3,9 @@ import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
 import { withDice } from "../rules/attacks.ts";
+import { nextAttackBuffs, spendNextAttack, type BuffFlag } from "./buffs.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
-import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
+import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
 
 /** One target of an attack, as the attack card judged it. `uuid` is the target's token. */
 export interface AttackTarget { name: string; uuid: string; reflex: number | null; outcome: Outcome; hit: boolean }
@@ -29,6 +30,9 @@ export interface AttackFlag {
   redirectFrom?: string;
   /** A Force power's Lightsaber attack: what its band added, which the damage card reads (dice/strike.ts). */
   strike?: StrikeFlag;
+  /** Next-attack buffs this attack used (Battle Strike), and the dice they add to its damage (dice/buffs.ts). */
+  buffs?: string[];
+  buffDice?: string[];
 }
 
 /**
@@ -129,12 +133,17 @@ export async function rollAttack(
     return [{ name: token.name ?? target.name, uuid: token.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit" }];
   });
 
+  // Next-attack buffs (Battle Strike): their bonus is in the roll already; their dice go on the card.
+  const used = nextAttackBuffs(actor, redirectFrom ? "ranged" : data.category);
+  const buffs = used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name);
+  const buffDice = used.flatMap((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).dice ?? []);
   const type = damageTypeOf(data);
   const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction,
     category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}),
+    ...(buffs.length ? { buffs, buffDice } : {}),
   };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
@@ -144,10 +153,11 @@ export async function rollAttack(
     // #renderRollContent), so the card carries the roll's HTML itself.
     content: await cardHtml(title, [
       data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []),
-      ...(keepHigher ? ["2d20, keep the higher"] : []), ...(entry === "foundry" ? [] : [TABLE_TAG]),
+      ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
     ], roll),
     flags: { holocron: { attack: flag } },
   } as never);
+  if (message) await spendNextAttack(actor, used);
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }
 
@@ -184,7 +194,8 @@ export async function rollDamage(
   const strike = attackFlag?.strike;
   const damage = system.damageFor(data, strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {});
   return postDamage(actor, {
-    name: strike ? attackFlag.weapon : weapon.name, formula: strike?.otherDice ? withDice(damage.formula, strike.otherDice) : damage.formula,
+    name: strike ? attackFlag.weapon : weapon.name,
+    formula: [...(strike?.otherDice ? [strike.otherDice] : []), ...(attackFlag?.buffDice ?? [])].reduce(withDice, damage.formula),
     modifier: damage.flat.total, crit, type: damageTypeOf(data), group: data.group,
     halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
@@ -192,21 +203,24 @@ export async function rollDamage(
 }
 
 /**
- * Rolls a damage formula and posts its card. At the table the leading dice's total is entered and the
- * modifiers added; closing the entry rolls nothing. Rows are `targets`, or the current targets at full
- * damage. A critical doubles the whole result.
+ * Rolls a damage formula and posts its card. At the table one total is entered for all its dice (a
+ * Lightsaber's 3d8 and Battle Strike's 2d6 together) and the modifiers added; closing the entry rolls
+ * nothing. Rows are `targets`, or the current targets at full damage. A critical doubles the whole
+ * result.
  */
 export async function postDamage(actor: Actor.Implementation, spec: {
   name: string; formula: string; modifier: number; crit: boolean; type: string; group: string; halfOnMiss: boolean;
   attackId: string | null; targets?: DamageTarget[] | undefined;
 }): Promise<ChatMessage.Implementation | null> {
   let formula = spec.formula;
-  const dice = /^\s*(\d+)d(\d+)/.exec(formula);
+  const dice = tableDice(formula);
   let entered = false;
-  if (dice && rollsAtTable(actor)) {
+  if (dice.length && rollsAtTable(actor)) {
+    const all = dice.join(" + ");
+    const most = dice.reduce((n, d) => { const [count, faces] = d.split("d").map(Number); return n + (count ?? 0) * (faces ?? 0); }, 0);
     const entry = await askTable({
-      title: `${spec.name}: damage`, what: `${dice[0].trim()}${spec.crit ? " (critical: the whole result doubles)" : ""}`,
-      faceLabel: `Total of your ${dice[0].trim()}`, faces: Number(dice[1]) * Number(dice[2]), modifier: spec.modifier, allowTotal: false,
+      title: `${spec.name}: damage`, what: `${all}${spec.crit ? " (critical: the whole result doubles)" : ""}`,
+      faceLabel: `Total of your ${all}`, faces: most, modifier: spec.modifier, allowTotal: false,
     });
     if (!entry) return null;
     if (entry !== "foundry") {

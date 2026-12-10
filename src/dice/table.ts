@@ -80,6 +80,17 @@ export async function enteredD20(formula: string, entry: TableEntry): Promise<Ro
   return Roll.fromTerms(terms as never) as Roll;
 }
 
-/** A damage or hit-die formula with its leading dice replaced by the total entered for them. */
-export const enteredDice = (formula: string, total: number): string =>
-  formula.replace(/^\s*(\d+d\d+)/, (dice) => `${total}[${dice.trim()} rolled at the table]`);
+/** The dice terms of a damage or hit-die formula, which the table rolls: "3d8 + 2d6 + 3" has 3d8 and 2d6. */
+export const tableDice = (formula: string): string[] => [...formula.matchAll(/\d+d\d+/g)].map((m) => m[0]);
+
+/**
+ * A damage or hit-die formula with its dice replaced by the one total entered for all of them: the
+ * leading term takes the total, labelled with every term, and the later dice terms go
+ * ("3d8 + 2d6 + 3" with 20 is "20[3d8 + 2d6 rolled at the table] + 3"). A formula that does not
+ * start with dice is left alone.
+ */
+export function enteredDice(formula: string, total: number): string {
+  const dice = tableDice(formula);
+  if (!/^\s*\d+d\d+/.test(formula)) return formula;
+  return formula.replace(/\s*\+\s*\d+d\d+/g, "").replace(/^\s*\d+d\d+/, `${total}[${dice.join(" + ")} rolled at the table]`);
+}
