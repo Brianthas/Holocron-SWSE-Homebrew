@@ -173,7 +173,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   (Bryan, 2026-12-09).
 - **A willing creature moved by Move Object takes no damage** (Bryan, 2026-12-09: "toggle if its a
   willing creature so you dont do damage to them"); it does not resist, so its Will is not checked.
-  A target it is hurled at still takes the damage on a hit (my reading, not yet confirmed).
+  **Hurled at a target that it hits, both take the damage** (Bryan, 2026-12-09: "Both would take
+  damage at that point"). Hurled and missing, it takes the damage as any thrown creature does (my
+  reading of the ruling above, not yet confirmed).
 
 ## Tokens
 

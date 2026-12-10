@@ -54,8 +54,11 @@ export interface PowerTarget { name: string; uuid: string; defense: number | nul
  * 2026-12-09), which its own row gives.
  */
 function judgeMoved(targets: PowerTarget[], total: number, willing = false): PowerTarget[] {
-  // A willing creature does not resist and takes no damage (Bryan, 2026-12-09); it is still moved.
-  const firstOutcome: Outcome | undefined = targets[0] ? (willing ? "willing" : powerOutcome(total, targets[0].defense)) : undefined;
+  // A willing creature does not resist (no Will check). Only moved, it takes no damage; hurled at a
+  // target, it takes the damage like any thrown creature: "Both would take damage" (Bryan, 2026-12-09).
+  const thrownAt = targets.length > 1;
+  const firstOutcome: Outcome | undefined = targets[0]
+    ? (willing ? (thrownAt ? "hit" : "willing") : powerOutcome(total, targets[0].defense)) : undefined;
   const moved = firstOutcome !== "miss";
   return targets.map((t, i) => ({ ...t, outcome: i === 0 ? firstOutcome! : moved ? powerOutcome(total, t.defense) : "miss" }));
 }

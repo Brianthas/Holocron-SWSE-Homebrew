@@ -188,8 +188,9 @@
   Resisted); any others are what it is hurled at, judged against Reflex. If the moved one resists,
   nothing is hurled. The moved creature takes the damage even when it misses (rulings.md, The
   Force). Mark willing on the moved creature's row (for the card's author and the GM) makes it
-  Willing: it does not resist and takes no damage, the others are judged as if it was moved, and a
-  damage card already rolled follows; Mark resisting undoes it. A targeted creature bigger than
+  Willing: it does not resist, takes no damage when only moved, and takes it like any thrown
+  creature when hurled at something; the others are judged as if it was moved, and a damage card
+  already rolled follows. Mark resisting undoes it. A targeted creature bigger than
   the check can lift is named in the dialog as one it cannot lift.
 - First Aid from someone else: a "Healed by someone" card in the sidebar (mockup 1). Heal asks how
   far the healer's Treat Injury check beat DC 20, or DC 30 while Dying, and heals this character's

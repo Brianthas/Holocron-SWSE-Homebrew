@@ -277,27 +277,34 @@ try {
     def(far, "will") > 16 && t3.card[0]?.result === "Resisted" && t3.card[1]?.result === "Miss" && t3.damage?.[0]?.n === "0" && t3.damage[1]?.n === "0",
     { ...t3, farWill: def(far, "will") });
 
-  // A willing creature (Bryan, 2026-12-09): it does not resist and takes no damage. Far resisted at 16;
-  // marked willing on the card it is moved, Near is hit, and the damage card already rolled follows.
-  target(far, near);
-  const wCast = await cast("Move Object", 16 - utf);
-  const wDamage = await moveDialog(wCast.message, "Medium", 6, 3, 3);
-  const before = rows(await shown(wDamage.message));
-  const toggle = async () => {
-    const both = Promise.all([waitHook("updateChatMessage", (m) => m.id === wCast.message.id), waitHook("updateChatMessage", (m) => m.id === wDamage.message.id)]);
-    (await shown(wCast.message)).querySelector('button[data-hc="willing"]')?.click();
-    await both;
-    return { card: rows(await shown(wCast.message)), damage: rows(await shown(wDamage.message)), flag: wCast.message.getFlag("holocron", "power")?.willing };
+  // A willing creature (Bryan, 2026-12-09): it does not resist. Only moved, it takes no damage;
+  // hurled at a target, "Both would take damage". Toggling updates a damage card already rolled.
+  const willingRun = async (...actors) => {
+    target(...actors);
+    const c = await cast("Move Object", 16 - utf);
+    const d = await moveDialog(c.message, "Medium", 6, 3, 3);
+    const toggle = async () => {
+      const both = Promise.all([waitHook("updateChatMessage", (m) => m.id === c.message.id), waitHook("updateChatMessage", (m) => m.id === d.message.id)]);
+      (await shown(c.message)).querySelector('button[data-hc="willing"]')?.click();
+      await both;
+      return { card: rows(await shown(c.message)), damage: rows(await shown(d.message)), flag: c.message.getFlag("holocron", "power")?.willing };
+    };
+    return { before: rows(await shown(d.message)), toggle };
   };
-  const marked = await toggle();
-  check("marking Far willing: it reads Willing, Near is now hit, and the damage card follows: Far 0 (Willing: no damage), Near 8",
-    before[0]?.n === "0" && before[1]?.n === "0" && marked.flag === true && marked.card[0]?.result === "Willing" && marked.card[1]?.result === "Hit"
-    && marked.damage[0]?.n === "0" && marked.damage[0].chips.includes("Willing: no damage") && marked.damage[1]?.n === "8",
-    { before, marked });
-  const unmarked = await toggle();
+  const alone = await willingRun(far);
+  const aloneMarked = await alone.toggle();
+  check("Far moved alone at 16 resists (0); marked willing it reads Willing and its row becomes 0, Willing: no damage",
+    alone.before[0]?.n === "0" && aloneMarked.flag === true && aloneMarked.card[0]?.result === "Willing"
+    && aloneMarked.damage[0]?.n === "0" && aloneMarked.damage[0].chips.includes("Willing: no damage"), { before: alone.before, marked: aloneMarked });
+  const thrown = await willingRun(far, near);
+  const thrownMarked = await thrown.toggle();
+  check("Far thrown at Near at 16 resists (both 0); marked willing it is thrown and Near is hit: both take 8",
+    thrown.before[0]?.n === "0" && thrown.before[1]?.n === "0" && thrownMarked.card[0]?.result === "Willing" && thrownMarked.card[1]?.result === "Hit"
+    && thrownMarked.damage[0]?.n === "8" && thrownMarked.damage[1]?.n === "8", { before: thrown.before, marked: thrownMarked });
+  const thrownUnmarked = await thrown.toggle();
   check("marking it resisting again puts both back: Far Resisted, Near missed, both 0",
-    unmarked.flag === false && unmarked.card[0]?.result === "Resisted" && unmarked.card[1]?.result === "Miss" && unmarked.damage[0]?.n === "0" && unmarked.damage[1]?.n === "0",
-    unmarked);
+    thrownUnmarked.flag === false && thrownUnmarked.card[0]?.result === "Resisted" && thrownUnmarked.card[1]?.result === "Miss"
+    && thrownUnmarked.damage[0]?.n === "0" && thrownUnmarked.damage[1]?.n === "0", thrownUnmarked);
 
   // Force Thrust: the 1d6 for a push into a larger object, unjudged, offered at any result.
   const thrust = await cast("Force Thrust", 2);

@@ -51,7 +51,7 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
   const chips: Chip[] = [];
   // A successful Block or Deflect negates the attack (rulings.md, Dueling Stance).
   if (outcome === "deflected") return { n: 0, chips: [{ text: "Dueling Stance: negated" }] };
-  // A willing creature moved by Move Object takes none of its damage (Bryan, 2026-12-09).
+  // A willing creature only moved by Move Object takes none of its damage (Bryan, 2026-12-09).
   if (outcome === "willing") return { n: 0, chips: [{ text: "Willing: no damage" }] };
   if (outcome === "miss" && !roll.halfOnMiss) return { n: 0, chips: [{ text: "Miss: no damage" }] };
   if (outcome === "miss" || outcome === "half") {
