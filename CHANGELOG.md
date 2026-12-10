@@ -258,6 +258,10 @@
   add a die to the Unarmed attack and set its type (Physical, Energy, Stun), and the row and its
   cards name them; the hands stay free. One pair counts: putting on a pair takes off any other,
   and the Build tab reports two worn.
+- Convection puts "Convection, Nd6 fire" on the caster at DC 15, 20, 25 or 30 (1d6 to 4d6). Every
+  unarmed attack, gloved or not, takes the dice and a "Convection" tag on its card, as does the
+  unarmed Damage button; other weapons do not. It ends at the start of the caster's next turn. A new
+  cast replaces it. Catching on Fire, the Force Point retaliation and maintaining it stay as text.
 
 ## 0.0.1 - 2026-11-01
 

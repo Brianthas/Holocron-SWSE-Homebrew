@@ -38,6 +38,10 @@ const combatRound = (actor: Actor.Implementation) => combatOf(actor)?.round ?? n
  * end in round 2). Its name carries the band's dice, with the Force Point option's added once spent
  * (`power.boosted`). With the `trance` talent, cast in combat, it lasts the encounter (rulings.md, The Force). A reroll
  * after an attack used it changes nothing.
+ *
+ * An unarmed buff (Convection) carries no bonus, only the band's dice, named on the effect, and ends
+ * at the start of the caster's next turn (core expiry "turnStart"; out of combat, when world time
+ * advances).
  */
 export async function syncBuff(actor: Actor.Implementation, message: ChatMessage.Implementation): Promise<void> {
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
@@ -57,19 +61,20 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
     return;
   }
   const changes = buff.selectors.map((key) => ({ key, type: "bonus", value, phase: "derived", bonusType: buff.bonusType }));
-  const next = buff.next;
-  const banded = next ? buffDice(buff, text) : null;
+  const { next, unarmed } = buff;
+  const banded = next || unarmed ? buffDice(buff, text) : null;
   const dice = next && banded && flag.boosted ? withDice(banded, next.forceDice) : banded;
   // The talent lasts "until the end of the encounter": out of combat the power's own duration applies.
   const trance = Boolean(next && combatOf(actor) && actor.items.some((i) => i.type === "talent" && i.name === next.trance));
   const powerBuff: BuffFlag = {
     message: message.id ?? "", name: flag.name,
-    ...(next ? { dice, ...(trance ? { trance, castRound: combatRound(actor), attackedRound: null } : {}) } : {}),
+    ...(next || unarmed ? { dice } : {}),
+    ...(trance ? { trance, castRound: combatRound(actor), attackedRound: null } : {}),
   };
-  const duration = !next ? { expiry: flag.extended ? "combatEnd" : "turnEnd" }
+  const duration = unarmed ? { expiry: "turnStart" } : !next ? { expiry: flag.extended ? "combatEnd" : "turnEnd" }
     : trance ? { expiry: "combatEnd" } : { value: next.rounds, units: "rounds", expiry: "turnEnd" };
   const data = {
-    name: `${flag.name} +${value}${dice ? `, ${dice}` : ""}`,
+    name: unarmed ? `${flag.name}, ${dice} ${unarmed.type}` : `${flag.name} +${value}${dice ? `, ${dice}` : ""}`,
     img: power.img,
     duration,
     // Core counts a duration in rounds from `start`, taken from game.combat unless given (combatOf).
@@ -91,6 +96,19 @@ export const nextAttackBuffs = (actor: Actor.Implementation, category: string): 
     const f = flagOf(e);
     return Boolean(f && POWER_BUFFS[f.name]?.next && e.active && (!f.melee || category === "melee"));
   }) as ActiveEffect.Implementation[];
+
+/**
+ * The active unarmed buffs (Convection) on an unarmed attack, by name, with their dice. None for any
+ * other weapon. They are not used up.
+ */
+export function unarmedBuffs(actor: Actor.Implementation, weapon: { unarmed?: boolean }): { names: string[]; dice: string[] } {
+  if (weapon.unarmed !== true) return { names: [], dice: [] };
+  const flags = actor.effects.contents.flatMap((e): BuffFlag[] => {
+    const f = flagOf(e);
+    return f && POWER_BUFFS[f.name]?.unarmed && e.active && f.dice ? [f] : [];
+  });
+  return { names: flags.map((f) => f.name), dice: flags.map((f) => f.dice ?? "") };
+}
 
 /**
  * After an attack card: each buff it used switches off and gives up its dice. A Combat Trance buff

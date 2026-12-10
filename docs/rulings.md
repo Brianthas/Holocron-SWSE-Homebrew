@@ -203,6 +203,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Dark Rage is a buff on every melee attack, unarmed included** (Bryan, 2026-12-09: "Dark rage
   applies to all melee attacks, unarmed included"), as its text says: "a +2 Rage bonus on melee
   attack rolls and melee damage rolls until the end of your turn".
+- **Convection covers gloved unarmed attacks** (Bryan, 2026-12-10: "unarmed and gloves both count
+  for convection"): "Until the start of your next turn, all your Unarmed melee attacks deal +1d6
+  points of fire damage." The fire dice join the attack's damage roll, under its type.
 - **Shatterpoint is removed, with Improved Shatterpoint** (Bryan, 2026-12-10: "omit it since it has
   no place in this setting"). Its bands lower the target's Damage Threshold, which does nothing
   here (Combat), and the technique works on the Condition Track.

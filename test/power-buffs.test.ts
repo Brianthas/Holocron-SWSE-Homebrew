@@ -17,7 +17,7 @@ describe("buff powers, against the converted packs", () => {
     for (const [name, buff] of Object.entries(POWER_BUFFS)) {
       for (const s of buff.selectors) expect(isSelector(s), `${name} ${s}`).toBe(true);
       const power = powers.find((p) => p.name === name)!;
-      expect(power.system.target, name).toBe("Self");
+      expect(power.system.target, name).toMatch(/^Self\.?$/);
       for (const band of power.system.bands) expect(buffValue(buff, band.text), `${name} DC ${band.dc}`).not.toBeNull();
     }
   });
@@ -34,6 +34,14 @@ describe("buff powers, against the converted packs", () => {
     const trance = talents.filter((t) => t.name === POWER_BUFFS["Battle Strike"]!.next!.trance);
     expect(trance).toHaveLength(1);
     expect(trance[0]!.system.description).toContain("you gain the Force Power's bonus on attack rolls on your first melee attack made each round until the end of the encounter. If you do not attack in a round, this effect ends.");
+  });
+  it("Convection reads 1d6 to 4d6 of fire from its four bands, on unarmed attacks until the start of the next turn, with no bonus", () => {
+    const convection = powers.find((p) => p.name === "Convection")!;
+    const buff = POWER_BUFFS["Convection"]!;
+    expect(convection.system.bands.map((b) => buffDice(buff, b.text))).toEqual(["1d6", "2d6", "3d6", "4d6"]);
+    expect(convection.system.bands.every((b) => b.text.startsWith("Until the start of your next turn, all your Unarmed melee attacks deal +"))).toBe(true);
+    expect(buff).toMatchObject({ selectors: [], unarmed: { type: "fire" } });
+    expect(buff.next).toBeUndefined();
   });
   it("no other power's bands give a Rage bonus", () => {
     expect(powers.filter((p) => p.system.bands.some((b) => /Rage bonus/.test(b.text))).map((p) => p.name)).toEqual(["Dark Rage"]);

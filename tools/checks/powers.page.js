@@ -912,6 +912,81 @@ try {
   await brawler.sheet.close();
   await fighter.sheet.close();
   await small.sheet.close();
+
+  // Convection (config/power-buffs.ts): +Nd6 fire on every unarmed attack, gloved or not (Bryan,
+  // 2026-12-10), until the start of the caster's next turn. The pyro holds an Electrostaff (3d6), the
+  // control; its Combat Gloves start carried.
+  const pyro = await character("Powers Pyro", { abilities: { wis: { base: 14 } },
+    items: [human, await fromPack("holocron.force-powers", "Convection"), await held("Electrostaff"), await fromPack("holocron.equipment", "Combat Gloves")],
+    system: { skills: { useTheForce: { trained: true } } } });
+  check("Convection, the Electrostaff and Combat Gloves load from the compendiums", ["Convection", "Electrostaff", "Combat Gloves"].every((n) => pyro.items.getName(n)), { items: pyro.items.map((i) => i.name) });
+  await pyro.sheet.render({ force: true });
+  const putil = pyro.system.skillTotals.useTheForce.total;
+  const convections = () => pyro.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Convection");
+  const conv = () => convections().map((e) => ({ name: e.name, active: e.active, expiry: e.duration.expiry, changes: e.system.changes.length, dice: e.getFlag("holocron", "powerBuff").dice }));
+  const pyroPunch = (dice) => punch(dice, () => rowOf(pyro)?.querySelector('[data-action="attack"]')?.click());
+  const staffSwing = (dice) => punch(dice, () => pyro.sheet.element.querySelector(`.list-row[data-item-id="${pyro.items.getName("Electrostaff").id}"] [data-action="attack"]`)?.click());
+  const fist0 = await pyroPunch(1);
+  const staff0 = await staffSwing(3);
+  // punch returns the damage card's tags; the attack card's are read here.
+  const attackTags = (m) => [...(m?.querySelectorAll(".tags .tag") ?? [])].map((t) => t.textContent.trim());
+  const lastAttack = () => game.messages.contents.filter((m) => m.getFlag("holocron", "attack")).at(-1);
+
+  await cast("Convection", 20 - putil, pyro);
+  await until(() => convections().length === 1);
+  const made = conv();
+  const fist1 = await pyroPunch(3);
+  const fist1Tags = attackTags(await shown(lastAttack()));
+  const fist2 = await pyroPunch(3);
+  const staff1 = await staffSwing(3);
+  const staff1Tags = attackTags(await shown(lastAttack()));
+  check("Convection at 20: one effect, 'Convection, 2d6 fire', no bonus, ending at the start of the next turn; each unarmed attack, twice, deals 2d6 more (3d6), tagged; the Electrostaff nothing",
+    JSON.stringify(made) === '[{"name":"Convection, 2d6 fire","active":true,"expiry":"turnStart","changes":0,"dice":"2d6"}]'
+    && fist1?.formula?.startsWith("3d6") && fist1.total === fist0.total + 2 && fist1.bonus === fist0.bonus && fist1Tags.includes("Convection")
+    && fist2?.formula?.startsWith("3d6") && fist2.total === fist0.total + 2 && staff1?.formula?.startsWith("3d6") && staff1.total === staff0.total && !staff1Tags.includes("Convection"),
+    { made, fist0, fist1, fist1Tags, fist2, staff0, staff1, staff1Tags });
+
+  const gloveId = pyro.items.getName("Combat Gloves").id;
+  const gloveOn = waitHook("updateItem", (i) => i.id === gloveId);
+  pyro.sheet.element.querySelector(`[data-action="toggleWorn"][data-item-id="${gloveId}"]`)?.click();
+  await gloveOn;
+  await until(() => shownRow(pyro)?.name === "Unarmed (Combat Gloves)");
+  const gloveFire = await pyroPunch(4);
+  // The Damage button with no attack card: "Normal" in its prompt.
+  force(6, 1, 1, 1, 1);
+  const asked = waitHook("renderDialogV2");
+  const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+  rowOf(pyro)?.querySelector('[data-action="damage"]')?.click();
+  (await asked)?.element.querySelector('button[data-action="normal"]')?.click();
+  const direct = await dealt;
+  check("with Combat Gloves worn, the unarmed attack still takes it (2d6 gloved + 2d6 fire = 4d6); so does the Damage button with no attack card",
+    gloveFire?.formula?.startsWith("4d6") && gloveFire.total === fist0.total + 3 && direct?.rolls[0].formula.startsWith("4d6") && direct.rolls[0].total === fist0.total + 3,
+    { gloveFire, direct: direct?.rolls[0].formula });
+
+  // In combat: cast on the pyro's turn, still on through the next combatant's turn, off at the pyro's next turn.
+  const [pyroToken] = await scene.createEmbeddedDocuments("Token", [{ ...(await pyro.getTokenDocument({ x: 600, y: 650 })).toObject(), actorLink: true }]);
+  const turnOf = async (step) => { const changed = waitHook("combatTurnChange", () => true, 5000); await step(); return Boolean(await changed); };
+  const fight = await Combat.create({ scene: scene.id, active: true, flags: FLAG });
+  await fight.createEmbeddedDocuments("Combatant", [
+    { tokenId: pyroToken.id, sceneId: scene.id, actorId: pyro.id, initiative: 20 },
+    { tokenId: tokens.find((t) => t.actorId === near.id).id, sceneId: scene.id, actorId: near.id, initiative: 10 },
+  ]);
+  await turnOf(() => fight.startCombat());
+  const inFight = await cast("Convection", 15 - putil, pyro);
+  const ofCast = () => convections().find((e) => e.getFlag("holocron", "powerBuff")?.message === inFight.message?.id);
+  await until(() => ofCast()?.active);
+  const onCast = ofCast()?.name;
+  await turnOf(() => fight.nextTurn());
+  const othersTurn = ofCast()?.active;
+  await turnOf(() => fight.nextTurn());
+  await until(() => !ofCast() || !ofCast().active);
+  const atNextTurn = { round: fight.round, effect: ofCast() ? ofCast().active : "gone" };
+  const afterwards = await pyroPunch(2);
+  check("in combat, Convection at 15 (1d6): on through the other combatant's turn, off when the pyro's turn starts in round 2, and the next gloved punch is plain (2d6)",
+    onCast === "Convection, 1d6 fire" && othersTurn === true && atNextTurn.round === 2 && atNextTurn.effect !== true
+    && afterwards?.formula?.startsWith("2d6") && afterwards.total === fist0.total + 1, { onCast, othersTurn, atNextTurn, afterwards });
+  await fight.delete();
+  await pyro.sheet.close();
   }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;

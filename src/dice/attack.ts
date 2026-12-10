@@ -3,7 +3,7 @@ import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
 import { withDice } from "../rules/attacks.ts";
-import { nextAttackBuffs, spendNextAttack, type BuffFlag } from "./buffs.ts";
+import { nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffFlag } from "./buffs.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
 
@@ -134,9 +134,11 @@ export async function rollAttack(
   });
 
   // Next-attack buffs (Battle Strike): their bonus is in the roll already; their dice go on the card.
+  // Unarmed buffs (Convection) add their dice to an unarmed attack and stay.
   const used = nextAttackBuffs(actor, redirectFrom ? "ranged" : data.category);
-  const buffs = used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name);
-  const buffDice = used.flatMap((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).dice ?? []);
+  const lasting = unarmedBuffs(actor, redirectFrom ? {} : data);
+  const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.names];
+  const buffDice = [...used.flatMap((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).dice ?? []), ...lasting.dice];
   const type = damageTypeOf(data);
   const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
@@ -193,9 +195,11 @@ export async function rollDamage(
   const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
   const strike = attackFlag?.strike;
   const damage = system.damageFor(data, strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {});
+  // From an attack card, the buff dice it recorded; with no card, the unarmed buffs active now.
+  const buffDice = attackFlag ? attackFlag.buffDice ?? [] : unarmedBuffs(actor, data).dice;
   return postDamage(actor, {
     name: strike ? attackFlag.weapon : weapon.name,
-    formula: [...(strike?.otherDice ? [strike.otherDice] : []), ...(attackFlag?.buffDice ?? [])].reduce(withDice, damage.formula),
+    formula: [...(strike?.otherDice ? [strike.otherDice] : []), ...buffDice].reduce(withDice, damage.formula),
     modifier: damage.flat.total, crit, type: damageTypeOf(data), group: data.group,
     halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),

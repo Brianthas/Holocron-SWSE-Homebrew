@@ -2,7 +2,8 @@
  * Force powers that put a bonus on the caster instead of rolling damage (rulings.md, The Force). The
  * bonus is read from the highest band reached by `pattern`. A plain buff lasts until the end of the
  * caster's turn (core expiry "turnEnd"), or until the end of the combat when `extend` is spent. A
- * `next` buff lasts until the caster's next attack uses it (src/dice/buffs.ts).
+ * `next` buff lasts until the caster's next attack uses it; an `unarmed` buff adds dice to every
+ * unarmed attack until the start of the caster's next turn (src/dice/buffs.ts).
  * test/power-buffs.test.ts checks each entry against the power's bands.
  */
 export interface PowerBuff {
@@ -20,6 +21,11 @@ export interface PowerBuff {
    * is the Force Point option's; `trance` names the talent that repeats the attack bonus each round.
    */
   next?: { rounds: number; dice: RegExp; forceDice: string; trance: string };
+  /**
+   * Extra dice on every unarmed attack until the start of the caster's next turn (core expiry
+   * "turnStart"). `dice` reads them from the band; `type` names them on the effect.
+   */
+  unarmed?: { dice: RegExp; type: string };
 }
 
 export const POWER_BUFFS: Record<string, PowerBuff> = {
@@ -36,11 +42,15 @@ export const POWER_BUFFS: Record<string, PowerBuff> = {
     selectors: ["attack.all"], bonusType: "force", pattern: /\+(\d+) Force bonus on your next attack roll/,
     next: { rounds: 1, dice: /additional (\d+d6) points of damage/, forceDice: "2d6", trance: "Combat Trance" },
   },
+  // "Until the start of your next turn, all your Unarmed melee attacks deal +1d6 points of fire
+  // damage." Worn gloves leave an attack unarmed (Bryan, 2026-12-10: "unarmed and gloves both count
+  // for convection"). No bonus: the dice join each unarmed attack's damage roll.
+  "Convection": { selectors: [], bonusType: "", pattern: /\+(\d+)d6 points of fire damage/, unarmed: { dice: /\+(\d+d6) points of fire damage/, type: "fire" } },
 };
 
-/** The extra damage dice a next-attack buff's band gives ("1d6"), or null. */
+/** The extra damage dice a next-attack or unarmed buff's band gives ("1d6"), or null. */
 export function buffDice(buff: PowerBuff, bandText: string): string | null {
-  return buff.next?.dice.exec(bandText)?.[1] ?? null;
+  return (buff.next?.dice ?? buff.unarmed?.dice)?.exec(bandText)?.[1] ?? null;
 }
 
 /** The bonus a band's text gives, or null when the pattern finds none. */
