@@ -247,7 +247,10 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.parent.applyActiveEffects("derived");
 
     const DEFENSE_ABILITY: Record<DefenseKey, AbilityKey> = { reflex: "dex", fortitude: "con", will: "wis" };
-    const worn = items.find((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
+    // One suit of armor counts. The sheet's Worn button takes the others off; two can still arrive worn.
+    const suits = items.filter((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
+    const worn = suits[0];
+    if (suits.length > 1) this.problems.push(`${suits.map((s) => s.name).join(", ")} are all worn; one suit of armor counts (${worn?.name}).`);
     const armor = worn ? (() => {
       const r = (worn.system as { reflex: { ability: string; flat: number } }).reflex;
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
@@ -331,7 +334,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
     this.slotsUsed = slotsUsed(items.filter((i) => i.type === "weapon" || i.type === "equipment").map((i) => i.system as unknown as CarriedItem));
 
-    // Unarmed: worn gloves count, one pair, the first worn (rulings.md, Equipment).
+    // Unarmed: worn gloves count, one pair (rulings.md, Equipment). The sheet's Worn button takes the
+    // others off; two can still arrive worn.
     const gloves = items.filter((i) => {
       const data = i.system as { unarmed?: string; worn?: boolean };
       return i.type === "equipment" && Boolean(data.unarmed) && data.worn === true;

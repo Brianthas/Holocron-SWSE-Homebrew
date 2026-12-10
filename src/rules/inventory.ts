@@ -1,6 +1,7 @@
 /**
- * Carrying (episode-vii, Equipment). Items take Light or Kit slots by size; only carried items use
- * them. "You can carry another Kit in your two hands": one Kit-size item in hands uses no slot.
+ * Carrying (episode-vii, Equipment). Items take Light or Kit slots by size; carried items use them.
+ * An item in hands uses none (Bryan, 2026-12-10: "if its in hands its not stowed, and the weight is
+ * specifically for stowed items"); of a stack in hands, one is held and the rest are carried.
  * "Integrated Equipment takes up twice as many slots." Worn armor and installed droid systems
  * use none (their size is "none").
  */
@@ -20,16 +21,16 @@ const UNITS: Record<SlotSize, { light: number; kit: number }> = {
 
 export const SLOT_LABELS: Record<SlotSize, string> = { light: "Light", twoLight: "2 Light", kit: "Kit", twoKits: "2 Kits", none: "" };
 
-export interface CarriedItem { slot: SlotSize; carry: Carry; quantity?: number; integrated?: boolean }
+export interface CarriedItem { slot: SlotSize; carry: Carry; quantity?: number; integrated?: boolean; twoHanded?: boolean }
 
-/** Light and Kit slots the carried items use. */
+/** Light and Kit slots the carried items use, and a stack in hands beyond the one held. */
 export function slotsUsed(items: readonly CarriedItem[]): { light: number; kit: number } {
   let light = 0;
   let kit = 0;
   for (const item of items) {
-    if (item.carry !== "carried") continue;
+    if (item.carry === "stowed") continue;
     const units = UNITS[item.slot] ?? UNITS.light;
-    const count = (item.quantity ?? 1) * (item.integrated ? 2 : 1);
+    const count = Math.max(0, (item.quantity ?? 1) - (item.carry === "hands" ? 1 : 0)) * (item.integrated ? 2 : 1);
     light += units.light * count;
     kit += units.kit * count;
   }
@@ -44,9 +45,26 @@ export function nextSize(current: SlotSize): SlotSize {
   return current === "none" ? "light" : current === "light" ? "kit" : "none";
 }
 
-/** The carry state after Carried, In hands, Stowed: a single Kit goes to the hands if they are free. */
-export function nextCarry(current: Carry, slot: SlotSize, handsTaken: boolean): Carry {
-  if (current === "carried") return slot === "kit" && !handsTaken ? "hands" : "stowed";
+/** A character's hands. */
+export const HANDS = 2;
+
+/**
+ * The hands an item takes. A Light item is "any item you can easily grasp in one hand", as is gear
+ * with no size and the 2 Light Vibroblade ("May be wielded one or two-handed"). Kits "are assumed to
+ * require both hands to carry", as are 2 Kit items and weapons that "Requires two-hands".
+ */
+export function handsFor(item: { slot: SlotSize; twoHanded?: boolean }): number {
+  return item.twoHanded === true || item.slot === "kit" || item.slot === "twoKits" ? 2 : 1;
+}
+
+/** The hands free beside the items already in hands. */
+export function handsFree(items: readonly CarriedItem[]): number {
+  return HANDS - items.filter((i) => i.carry === "hands").reduce((n, i) => n + handsFor(i), 0);
+}
+
+/** The carry state after Carried, In hands, Stowed: an item goes to the hands if they have room for it. */
+export function nextCarry(current: Carry, hands: number, free: number): Carry {
+  if (current === "carried") return hands <= free ? "hands" : "stowed";
   if (current === "hands") return "stowed";
   return "carried";
 }

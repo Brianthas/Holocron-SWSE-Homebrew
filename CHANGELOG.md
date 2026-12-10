@@ -25,8 +25,10 @@
   the character.
 - Items on the sheet. Dragging an item from a compendium adds it; a dropped species replaces the
   character's species. Inventory tab: Light and Kit slots used against capacity (over in red),
-  weapons and equipment with a Carried / In hands / Stowed button (one Kit in hands uses no slot,
-  episode-vii), armor Worn or not, droid systems Installed or Removed for a droid species, and
+  weapons and equipment with a Carried / In hands / Stowed button (two hands: a Light item or
+  unsized gear takes one, a Kit, a 2 Kit item or a two-handed weapon both; an item in hands uses
+  no slot, and of a stack in hands only the one held), armor Worn or not (putting on a suit takes
+  off any other, and the Build tab reports two worn), droid systems Installed or Removed for a droid species, and
   credits. Equipment the house tables do not size converts with no size; in Edit mode its size
   cycles none, Light, Kit. Talents are listed on Play, feats on Build. In Edit mode each item has a
   remove button, with Foundry's confirmation.
@@ -254,7 +256,8 @@
   Melee buffs such as Dark Rage apply. It can be pinned.
 - Combat, Power and Shock Gloves are equipment, with a Worn button in the inventory. Worn gloves
   add a die to the Unarmed attack and set its type (Physical, Energy, Stun), and the row and its
-  cards name them; the hands stay free. One pair counts, and the Build tab reports two worn.
+  cards name them; the hands stay free. One pair counts: putting on a pair takes off any other,
+  and the Build tab reports two worn.
 
 ## 0.0.1 - 2026-11-01
 

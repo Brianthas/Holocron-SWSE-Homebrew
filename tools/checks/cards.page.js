@@ -511,12 +511,22 @@ try {
   check("Don't react posts nothing and counts no use; the hit stands", k4.prompt && re4 === null && usesOf() === 4 && rows(await shown(k4.message))[0]?.result === "Hit",
     { posted: re4?.id, uses: usesOf() });
 
-  // A lightsaber that is only carried is not ignited: no prompt.
+  // A lightsaber not in hands is not ignited: no prompt. Its carry button on the sheet, as a player:
+  // In hands, Stowed, then Carried, then In hands again.
   const saber = jedi.items.getName("Lightsaber");
-  await saber.update({ "system.carry": "carried" });
+  await jedi.sheet.render({ force: true });
+  const carryClick = async () => {
+    const changed = waitHook("updateItem", (i) => i.id === saber.id);
+    jedi.sheet.element.querySelector(`[data-action="cycleCarry"][data-item-id="${saber.id}"]`)?.click();
+    await changed;
+    return saber.system.carry;
+  };
+  const putAway = await carryClick();
   const k5 = await duelAttack("Blaster Pistol", 1);
-  check("with the lightsaber carried, not in hands, there is no prompt", k5.prompt === null, { prompted: Boolean(k5.prompt) });
-  await saber.update({ "system.carry": "hands" });
+  check("with the lightsaber stowed from the sheet, not in hands, there is no prompt", putAway === "stowed" && k5.prompt === null, { putAway, prompted: Boolean(k5.prompt) });
+  const drawn = [await carryClick(), await carryClick()];
+  await jedi.sheet.close();
+  check("the sheet's carry button puts the lightsaber back: Carried, then In hands", JSON.stringify(drawn) === '["carried","hands"]', { drawn });
 
   // The count starts again at the start of the Jedi's turn, not the attacker's.
   const combat = await Combat.create({ scene: scene.id, flags: FLAG });

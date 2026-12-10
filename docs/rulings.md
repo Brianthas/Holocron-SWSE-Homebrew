@@ -224,6 +224,11 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 ## Equipment
 
 - Only the weapons in the Episode VII weapon tables exist.
+- **An item in hands uses no slot** (Bryan, 2026-12-10: "if its in hands its not stowed, and the
+  weight is specifically for stowed items"), any size, not only the Kit episode-vii names ("You can
+  carry another Kit in your two hands"). The hands hold two Light items or one Kit: a Light item is
+  "any item you can easily grasp in one hand", and Kits "are assumed to require both hands to
+  carry". Of a stack in hands, one is held and the rest use slots.
 - **Gloves are worn, not held** (Bryan, 2026-12-10: "gloves don't count as in hands while equipped.
   you can hold things while you have gloves on. thats the part that matters."). Combat, Power and
   Shock Gloves give "+1 Die Unarmed" Physical, Energy and Stun (episode-vii weapon table): worn,

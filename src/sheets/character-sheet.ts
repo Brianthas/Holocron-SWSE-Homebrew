@@ -22,7 +22,7 @@ import {
   ABILITY_INCREASE_LEVELS, defensePointLimits, POINT_BUY_BUDGET, POINT_BUY_MAX, pointBuyCost, pointBuySpent, speciesChoiceAllowed,
 } from "../rules/build.ts";
 import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts";
-import { nextCarry, nextSize, SLOT_LABELS, type Carry, type SlotSize } from "../rules/inventory.ts";
+import { handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
 import { averageHitDie, firstAidDc, hpEntry } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { openSheetSettings } from "./settings.ts";
@@ -689,13 +689,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (this.isEditable) await useSecondWind(this.actor as Actor.Implementation);
   }
 
-  /** Carried, then In hands (one Kit, if the hands are free), then Stowed (episode-vii, Equipment). */
+  /** Carried, then In hands (if the hands have room for it), then Stowed (src/rules/inventory.ts). */
   static async #cycleCarry(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (!item || !["weapon", "equipment"].includes(item.type)) return;
-    const sys = item.system as { slot: SlotSize; carry: Carry };
-    const handsTaken = this.actor.items.some((i) => i.id !== item.id && (i.system as { carry?: Carry }).carry === "hands");
-    await item.update({ "system.carry": nextCarry(sys.carry, sys.slot, handsTaken) } as never);
+    const sys = item.system as unknown as CarriedItem;
+    const others = this.actor.items.filter((i) => i.id !== item.id && ["weapon", "equipment"].includes(i.type)).map((i) => i.system as unknown as CarriedItem);
+    await item.update({ "system.carry": nextCarry(sys.carry, handsFor(sys), handsFree(others)) } as never);
   }
 
   /** Edit mode: an equipment item's size, none, Light, Kit (src/rules/inventory.ts, nextSize). */
@@ -705,10 +705,15 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (item?.type === "equipment") await item.update({ "system.slot": nextSize((item.system as { slot: SlotSize }).slot) } as never);
   }
 
+  /** Armor or gloves on or off. Putting one on takes off any other worn armor, or other worn gloves: one of each counts. */
   static async #toggleWorn(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    const gloves = item?.type === "equipment" && Boolean((item.system as { unarmed?: string }).unarmed);
-    if (item?.type === "armor" || gloves) await item?.update({ "system.worn": !(item.system as { worn?: boolean }).worn } as never);
+    if (!item) return;
+    const kind = (i: typeof item) => (i.type === "armor" ? "armor" : i.type === "equipment" && (i.system as { unarmed?: string }).unarmed ? "gloves" : null);
+    if (!kind(item)) return;
+    const on = !(item.system as { worn?: boolean }).worn;
+    const others = on ? this.actor.items.filter((i) => i.id !== item.id && kind(i) === kind(item) && (i.system as { worn?: boolean }).worn === true) : [];
+    await this.actor.updateEmbeddedDocuments("Item", [{ _id: item.id, "system.worn": on }, ...others.map((i) => ({ _id: i.id, "system.worn": false }))] as never);
   }
 
   static async #toggleInstalled(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {

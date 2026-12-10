@@ -365,12 +365,40 @@ await act(`[data-action="cycleCarry"][data-item-id="${rifle.id}"]`, "updateItem"
 const rifleNext = { rifle: carryOf(rifle), cap: cap() };
 check("Medical Kit to In hands frees its Kit slot (1 / 1); with the hands full the Rifle goes to Stowed (0 / 1)", kitInHands.medkit === "In hands" && kitInHands.cap.kit === "1 / 1"
   && !kitInHands.cap.kitOver && rifleNext.rifle === "Stowed" && rifleNext.cap.kit === "0 / 1", { kitInHands, rifleNext });
+// One hand for each Light item, both for a Kit (src/rules/inventory.ts, handsFor).
+const pistolItem = actor.items.getName("Blaster Pistol");
+const cycle = (item) => act(`[data-action="cycleCarry"][data-item-id="${item.id}"]`, "updateItem");
+await cycle(medkit);
+await cycle(glow);
+const oneHand = { glow: carryOf(glow), cap: cap() };
+await cycle(pistolItem);
+const twoHands = { pistol: carryOf(pistolItem), cap: cap() };
+await cycle(rifle);
+await cycle(rifle);
+const rifleFull = carryOf(rifle);
+check("Light items go In hands, one hand each, and leave their Light slots (1 / 10, then 0 / 10); with both hands full the Rifle skips to Stowed",
+  oneHand.glow === "In hands" && oneHand.cap.light === "1 / 10" && twoHands.pistol === "In hands" && twoHands.cap.light === "0 / 10" && rifleFull === "Stowed",
+  { oneHand, twoHands, rifleFull });
+// Back to the Medical Kit in hands, the rest carried, for the checks below.
+for (const item of [glow, glow, pistolItem, pistolItem, medkit, medkit]) await cycle(item);
+check("back to the Medical Kit in hands and the Glow Rod and pistol carried (2 / 10, 0 / 1)",
+  carryOf(medkit) === "In hands" && carryOf(glow) === "Carried" && carryOf(pistolItem) === "Carried" && cap().light === "2 / 10" && cap().kit === "0 / 1", cap());
 
 const armor = await drop(uuidOf("armor", "Power Armor"));
 await act(`[data-action="toggleWorn"][data-item-id="${armor.id}"]`, "updateItem");
 const worn = { str: actor.system.scores.str.value, cap: cap(), button: el().querySelector(`[data-action="toggleWorn"][data-item-id="${armor.id}"]`)?.textContent.trim() };
 check("Power Armor worn: STR 12 (its +2), so 12 Light and 2 Kit slots; droid systems are not shown for a Bothan", worn.str === 12 && worn.button === "Worn"
   && worn.cap.light === "2 / 12" && worn.cap.kit === "0 / 2" && !el().querySelector('[data-list="droidSystems"]'), worn);
+// One suit counts: putting on Mesh Armor takes the Power Armor off, and back.
+const mesh = await drop(uuidOf("armor", "Mesh Armor"));
+const wearArmor = (item) => act(`[data-action="toggleWorn"][data-item-id="${item.id}"]`, "updateItem");
+await wearArmor(mesh);
+const swapped = { mesh: mesh.system.worn, power: armor.system.worn, str: actor.system.scores.str.value };
+await wearArmor(armor);
+const swappedBack = { mesh: mesh.system.worn, power: armor.system.worn, str: actor.system.scores.str.value, problems: actor.system.problems };
+check("wearing Mesh Armor takes the Power Armor off (STR 10); wearing the Power Armor again takes the Mesh off (STR 12); no problem",
+  swapped.mesh === true && swapped.power === false && swapped.str === 10 && swappedBack.mesh === false && swappedBack.power === true && swappedBack.str === 12
+  && !swappedBack.problems.some((p) => p.includes("armor")), { swapped, swappedBack });
 
 // Sizes and removal are Edit mode controls.
 await ensureMode("edit");

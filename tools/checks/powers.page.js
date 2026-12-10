@@ -574,7 +574,18 @@ try {
     && (await labels(vornskr.message)).length === 0 && vornskr.message.getFlag("holocron", "power").strikes === 1,
     { offeredV, v: v && { ...v, message: undefined }, plain: plain && { ...plain, message: undefined }, after: await labels(vornskr.message) });
 
-  await shoto.update({ "system.carry": "hands" });
+  // The sheet's carry button, as a player: the Electrostaff (a Kit, both hands) to Stowed frees a hand
+  // beside the Lightsaber, and the Shotosaber goes In hands.
+  const carryButton = (item) => duelist.sheet.element.querySelector(`[data-action="cycleCarry"][data-item-id="${item.id}"]`);
+  const staff = duelist.items.getName("Electrostaff");
+  for (const item of [staff, shoto]) {
+    const changed = waitHook("updateItem", (i) => i.id === item.id);
+    carryButton(item)?.click();
+    await changed;
+  }
+  await until(() => carryButton(shoto)?.textContent.trim() === "In hands");
+  check("from the sheet, the Electrostaff goes to Stowed and the Shotosaber In hands beside the Lightsaber",
+    staff.system.carry === "stowed" && shoto.system.carry === "hands" && saber.system.carry === "hands", { staff: staff.system.carry, shoto: shoto.system.carry });
   const plainShoto = await swing(shoto, 3);
   const twin = await cast("Twin Strike", 30 - dutf, duelist);
   const offeredT = await labels(twin.message);
@@ -860,16 +871,23 @@ try {
     { unworn, gloved, p3, carry: combatGloves.system.carry });
 
   await wear("Shock Gloves");
-  await until(() => problems().some((p) => p.includes("one pair of gloves counts")));
-  const both = { row: shownRow(brawler), problems: problems() };
-  await wear("Combat Gloves");
   await until(() => shownRow(brawler)?.name === "Unarmed (Shock Gloves)");
-  const shock = { row: shownRow(brawler), problems: problems() };
+  const shock = { row: shownRow(brawler), combatWorn: combatGloves.system.worn, problems: problems() };
   const p4 = await punch(4);
-  check("two worn pairs: the sheet lists the problem and one pair counts; taking off the Combat Gloves leaves the Shock Gloves, Stun, and the problem goes",
-    both.row?.name === "Unarmed (Combat Gloves)" && both.row.damage?.startsWith("4d6") && both.problems.includes("Combat Gloves, Shock Gloves are all worn; one pair of gloves counts (Combat Gloves).")
-    && shock.row?.type === "Stun" && shock.row.damage?.startsWith("4d6") && !shock.problems.some((p) => p.includes("gloves")) && p4?.formula?.startsWith("4d6"),
-    { both, shock, p4 });
+  check("putting on the Shock Gloves takes the Combat Gloves off: Stun, 4d6, no problem",
+    shock.row?.type === "Stun" && shock.row.damage?.startsWith("4d6") && shock.combatWorn === false && !shock.problems.some((p) => p.includes("gloves")) && p4?.formula?.startsWith("4d6"),
+    { shock, p4 });
+  // A pair can still arrive worn (dropped from another actor): written directly, the way such a drop lands.
+  await combatGloves.update({ "system.worn": true });
+  await until(() => problems().some((p) => p.includes("one pair of gloves counts")));
+  const both = problems().find((p) => p.includes("one pair of gloves counts"));
+  const bothRow = shownRow(brawler)?.name;
+  const counted = /counts \((.+)\)\.$/.exec(both ?? "")?.[1];
+  await wear("Combat Gloves");
+  await until(() => !problems().some((p) => p.includes("gloves")));
+  check("two arriving worn: the sheet names both, and the pair it says counts is the row's; taking the Combat Gloves off clears it",
+    both?.includes("Combat Gloves") && both.includes("Shock Gloves") && bothRow === `Unarmed (${counted})` && !problems().some((p) => p.includes("gloves"))
+    && shownRow(brawler)?.name === "Unarmed (Shock Gloves)", { both, bothRow, row: shownRow(brawler) });
 
   rowOf(brawler)?.querySelector('[data-action="togglePin"]')?.click();
   await until(() => brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`));

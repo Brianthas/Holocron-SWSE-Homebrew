@@ -101,8 +101,11 @@ try {
 
   const totals = actors.map((a) => [a.system.defenses.reflex.total, a.system.defenses.fortitude.total, a.system.defenses.will.total, a.system.hpMax.total]);
   check("each probe's Defenses and hit points total to numbers", totals.every((t) => t.every(Number.isFinite)), { totals });
-  check("each probe reports no problems on the sheet", actors.every((a) => !a.system.problems.length),
-    Object.fromEntries(actors.filter((a) => a.system.problems.length).map((a) => [a.name, a.system.problems.slice(0, 5)])));
+  // The probes wear every armor at once to reach every armor effect, so the two-suits problem is
+  // expected here; the sheet check covers it.
+  const problemsOf = (a) => a.system.problems.filter((p) => !p.includes("one suit of armor counts"));
+  check("each probe reports no problems on the sheet, besides its several worn suits", actors.every((a) => !problemsOf(a).length),
+    Object.fromEntries(actors.filter((a) => problemsOf(a).length).map((a) => [a.name, problemsOf(a).slice(0, 5)])));
 } finally {
   if (console.error === recorder) console.error = original;
 }

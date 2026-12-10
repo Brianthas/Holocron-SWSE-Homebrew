@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextCarry, nextSize, slotsUsed } from "../src/rules/inventory.ts";
+import { HANDS, handsFor, handsFree, nextCarry, nextSize, slotsUsed } from "../src/rules/inventory.ts";
 
 describe("slots used (episode-vii, Equipment)", () => {
   it("counts carried items by size and quantity, and nothing in hands or stowed", () => {
@@ -13,6 +13,13 @@ describe("slots used (episode-vii, Equipment)", () => {
       { slot: "none", carry: "carried" },
     ])).toEqual({ light: 3 + 2, kit: 1 + 2 });
   });
+  it("counts any item in hands as no slot, and a stack in hands as one fewer", () => {
+    expect(slotsUsed([
+      { slot: "light", carry: "hands" },
+      { slot: "twoKits", carry: "hands" },
+      { slot: "light", carry: "hands", quantity: 4 },
+    ])).toEqual({ light: 3, kit: 0 });
+  });
   it("doubles integrated equipment", () => {
     expect(slotsUsed([{ slot: "light", carry: "carried", quantity: 2, integrated: true }, { slot: "kit", carry: "carried", integrated: true }])).toEqual({ light: 4, kit: 2 });
   });
@@ -24,11 +31,26 @@ describe("the equipment size button", () => {
   });
 });
 
-describe("the carry button", () => {
-  it("goes Carried, In hands (a free Kit only), Stowed, Carried", () => {
+describe("hands (episode-vii, Equipment)", () => {
+  it("takes one hand for Light, 2 Light and unsized items, two for Kits, 2 Kits and two-handed weapons", () => {
     expect([
-      nextCarry("carried", "kit", false), nextCarry("carried", "kit", true), nextCarry("carried", "twoKits", false),
-      nextCarry("carried", "light", false), nextCarry("hands", "kit", false), nextCarry("stowed", "kit", true),
-    ]).toEqual(["hands", "stowed", "stowed", "stowed", "stowed", "carried"]);
+      handsFor({ slot: "light" }), handsFor({ slot: "twoLight" }), handsFor({ slot: "none" }),
+      handsFor({ slot: "kit" }), handsFor({ slot: "twoKits" }), handsFor({ slot: "light", twoHanded: true }),
+    ]).toEqual([1, 1, 1, 2, 2, 2]);
+  });
+  it("counts the hands free beside the items in hands only", () => {
+    expect([
+      handsFree([]), handsFree([{ slot: "light", carry: "hands" }]), handsFree([{ slot: "light", carry: "hands" }, { slot: "light", carry: "hands" }]),
+      handsFree([{ slot: "kit", carry: "hands" }]), handsFree([{ slot: "kit", carry: "carried" }, { slot: "light", carry: "stowed" }]),
+    ]).toEqual([HANDS, 1, 0, 0, 2]);
+  });
+});
+
+describe("the carry button", () => {
+  it("goes Carried, In hands (if the hands have room), Stowed, Carried", () => {
+    expect([
+      nextCarry("carried", 1, 2), nextCarry("carried", 1, 1), nextCarry("carried", 2, 2), nextCarry("carried", 2, 1),
+      nextCarry("carried", 1, 0), nextCarry("hands", 1, 2), nextCarry("stowed", 2, 0),
+    ]).toEqual(["hands", "hands", "hands", "stowed", "stowed", "stowed", "carried"]);
   });
 });
