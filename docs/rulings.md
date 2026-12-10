@@ -182,6 +182,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **No limit on Force Points or Destiny Points spent per round** (Bryan, 2026-12-09: "no limit on
   force and destiny points per round"). The Force Unleashed Campaign Guide's "the normal limits on
   spending Force Points and Destiny Points during a round apply" (Force Secrets) does not apply.
+- Which range secrets a power takes, read off its target line (my reading; Bryan, 2026-12-09, asked
+  whether this is how he wants them treated: "yeah go ahead"). "All ... within N squares" is a
+  radius centred on the user (Hatred, Inspire, Thought Bomb, Force Light, Force Scream): Enlarged
+  and Remote Power, not Distant. Any other "within N squares", areas placed at range included: Distant
+  Power. A cone: Enlarged, Remote and Shaped Power. No distance in squares (adjacent, within reach,
+  Self): none.
 - **Extended Force Grip: 18 squares** (Bryan, 2026-12-09: "force grip is 18 squares with the
   technique"). The errata cuts Force Grip's base range to 6 squares; the technique's printed 18
   stands.
