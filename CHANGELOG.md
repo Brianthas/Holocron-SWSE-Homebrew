@@ -220,6 +220,8 @@
   Power (a cone: a line 5 times its length, or targets of choice). The point is spent and the line
   rewritten with the secret named; several secrets stack on one use, with no limit per round. A
   reroll keeps the line.
+- Ballistakinesis rolls its 3d8 on the card, against each target's Reflex Defense, nothing on a
+  miss. Its Force Point option (half damage on a miss) is not offered yet.
 
 ## 0.0.1 - 2026-11-01
 

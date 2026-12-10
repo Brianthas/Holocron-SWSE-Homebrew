@@ -23,7 +23,7 @@ if (oldActors.length) await Actor.deleteDocuments(oldActors);
 if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
 
-const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object", "Force Slam"];
+const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object", "Force Slam", "Ballistakinesis"];
 const fromPack = async (collection, name) => {
   const p = game.packs.get(collection);
   const id = p.index.find((e) => e.name === name)?._id;
@@ -34,7 +34,7 @@ for (const name of POWERS) sources.push(await fromPack("holocron.force-powers", 
 // The adept's range technique and secrets (rulings.md, The Force), from their compendiums.
 const adeptItems = [await fromPack("holocron.force-techniques", "Extended Force Grip"),
   ...await Promise.all(["Distant Power", "Enlarged Power", "Remote Power", "Shaped Power"].map((n) => fromPack("holocron.force-secrets", n)))];
-check("the ten powers, Extended Force Grip and four secrets load from the compendiums", [...sources, ...adeptItems].every(Boolean),
+check("the eleven powers, Extended Force Grip and four secrets load from the compendiums", [...sources, ...adeptItems].every(Boolean),
   { found: [...sources, ...adeptItems].map((s) => s?.name ?? null) });
 
 const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
@@ -321,6 +321,17 @@ try {
   check("Force Thrust offers 1d6 + casting modifier at any result, its target unjudged: 7",
     damageButton(thrust.el)?.textContent.trim() === "Roll damage (1d6 + casting modifier)" && rows(thrust.el)[0]?.result === "Targeted" && td.message?.rolls[0].total === 7 && rows(td.el)[0]?.n === "7",
     { power: rows(thrust.el), total: td.message?.rolls[0].total });
+
+  // Ballistakinesis: 3d8 against Reflex, nothing on a miss (no Force Point spent).
+  target(near, far);
+  const ballista = await cast("Ballistakinesis", 15 - utf);
+  const bk = rows(ballista.el);
+  const bkd = await rollDamage(ballista.el, 8, 2, 3, 4);
+  const bkdRows = rows(bkd.el);
+  check("Ballistakinesis at 15: Near Hit, Far Miss; Roll damage offers 3d8 + casting modifier: 9 + 2 = 11 to Near, 0 to Far",
+    bk[0]?.result === "Hit" && bk[1]?.result === "Miss" && damageButton(ballista.el)?.textContent.trim() === "Roll damage (3d8 + casting modifier)"
+    && bkd.message?.rolls[0].formula === "3d8 + 2[WIS]" && bkdRows[0]?.n === "11" && bkdRows[1]?.n === "0",
+    { rows: bk, formula: bkd.message?.rolls[0].formula, damage: bkdRows });
 
   // Range (rulings.md, The Force): techniques always on; secrets spent from the card, no limit per round.
   // Its own block: the names below are reused from the steps above.

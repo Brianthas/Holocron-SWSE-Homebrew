@@ -69,6 +69,10 @@ export const POWER_DAMAGE: Record<string, PowerDamage> = {
   "Move Object": { ...unjudged(""), bySize: true },
 
   // Powers with no DC bands: the dice their text gives.
+  // "If the check result equals or exceeds a target's Reflex Defense, the target takes 3d8 points of
+  // Bludgeoning, Piercing, or Slashing damage (your choice)". Half on a miss only for a Force Point
+  // spent on activation, which the card does not offer yet.
+  "Ballistakinesis": judged("reflex", "", false, false, "3d8"),
   // "If the check result equals or exceeds a target's Fortitude Defense, the target takes 4d6 points of Fire damage"
   "Combustion": judged("fortitude", "Fire", false, false, "4d6"),
   // "If your Use the Force check equals or exceeds the target's Reflex Defense, the target takes 8d6 points of Force damage ... Otherwise, the target takes half damage"

@@ -9,8 +9,8 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g,
 const DEFENSE_WORDS = { reflex: "Reflex Defense", fortitude: "Fortitude Defense", will: "Will Defense" } as const;
 
 describe("Force power damage table, against the converted powers", () => {
-  it("names 23 powers, each in the pack: dice in every DC band, or fixed dice its text states", () => {
-    expect(Object.keys(POWER_DAMAGE)).toHaveLength(23);
+  it("names 24 powers, each in the pack: dice in every DC band, or fixed dice its text states", () => {
+    expect(Object.keys(POWER_DAMAGE)).toHaveLength(24);
     for (const [name, spec] of Object.entries(POWER_DAMAGE)) {
       const power = powers.find((p) => p.name === name);
       expect(power, name).toBeDefined();
