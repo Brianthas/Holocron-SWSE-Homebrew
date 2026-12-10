@@ -167,6 +167,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   grants invisibility is removed too; which items that covers is still to be settled.
 - Move Object: the check sets the largest size you can lift. Damage is set by the size of what is
   moved (Medium 2d6, Large 4d6, Huge 6d6, Gargantuan 8d6, Colossal 10d6), not by the check.
+- **Move Object thrown at a target** (Bryan, 2026-12-09): one Use the Force check, compared to the
+  thrown creature's Will Defense (if it resists) and the second target's Reflex Defense; one damage
+  roll. The thrown creature takes the damage even when it misses the second target.
 
 ## Tokens
 

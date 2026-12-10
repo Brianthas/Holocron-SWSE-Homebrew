@@ -209,20 +209,23 @@ function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string
   if (!spec) return "";
   const total = message.rolls[0]?.total ?? 0;
   const gm = game.user.isGM;
-  const rows = (flag.targets ?? []).map((t) => {
-    const [cls, label] = OUTCOME_LABELS[t.outcome];
-    const name = spec.defense ? DEFENSE_NAMES[spec.defense] : "";
+  const rows = (flag.targets ?? []).map((t, i) => {
+    let [cls, label] = OUTCOME_LABELS[t.outcome];
+    // Move Object's first target is the one moved: it is moved or it resists.
+    if (spec.bySize && i === 0) [cls, label] = t.outcome === "miss" ? ["miss", "Resisted"] : ["hit", "Moved"];
+    const defenseKey = t.defenseName ?? spec.defense;
+    const name = defenseKey ? DEFENSE_NAMES[defenseKey] : "";
     const margin = t.defense === null ? `no ${name} Defense set`
       : `vs ${name} ${t.defense}${t.sizeBonus ? ` (size +${t.sizeBonus})` : ""}, ${total >= t.defense ? `by ${total - t.defense}` : `missed by ${t.defense - total}`}`;
-    return `<div class="target"><span>${escape(t.name)}${gm && spec.defense ? ` <span class="gm-only">${escape(margin)}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
+    return `<div class="target"><span>${escape(t.name)}${gm && defenseKey ? ` <span class="gm-only">${escape(margin)}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
   }).join("");
   const actor = message.speakerActor as Actor.Implementation | null;
   const item = actor?.items.get(flag.itemId);
   const dice = item ? powerDamageDice(item as Item.Implementation, flag) : null;
   const label = spec.bySize ? "Roll damage (by size moved)" : `Roll damage (${dice} + casting modifier)`;
   const button = actor?.isOwner && dice ? `<div class="btns"><button type="button" class="btn primary" data-hc="power-damage">${label}</button></div>` : "";
-  // Move Object's two checks the card cannot make: which token resists, which one is hurled at (mockup 2).
-  const hint = spec.bySize ? '<div class="hint">A creature that resists: the check must also meet its Will Defense. A target it is hurled at: the check must meet its Reflex Defense, and both take the damage.</div>' : "";
+  // Move Object: which token is which, and the one call the card cannot make (a willing creature).
+  const hint = spec.bySize ? '<div class="hint">The first target is the one moved, against its Will Defense; a willing creature does not resist. The others are what it is hurled at, against Reflex. The moved creature takes the damage even when it misses.</div>' : "";
   return `${rows ? `<div class="targets">${rows}</div>` : ""}${button}${hint}`;
 }
 

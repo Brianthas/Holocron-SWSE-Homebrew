@@ -44,7 +44,8 @@ const human = { name: "Human", type: "species", system: { size: "medium" } };
 // WIS 14: the casting modifier is +2.
 const caster = await character("Powers Caster", { abilities: { wis: { base: 14 } }, items: [human, ...sources], system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 3 } } });
 const near = await character("Powers Near", { items: [human], system: { hp: { value: 40, temp: 0 } } });
-const far = await character("Powers Far", { abilities: { dex: { base: 18 } }, items: [human], system: { hp: { value: 40, temp: 0 }, defensePoints: { reflex: 2 } } });
+// Far's Reflex and Will are both high: it dodges and, thrown by Move Object, resists.
+const far = await character("Powers Far", { abilities: { dex: { base: 18 }, wis: { base: 18 } }, items: [human], system: { hp: { value: 40, temp: 0 }, defensePoints: { reflex: 2, will: 2 } } });
 const big = await character("Powers Large", { items: [{ name: "Powers Large Kind", type: "species", system: { size: "large" } }], system: { hp: { value: 40, temp: 0 } } });
 const droid = await character("Powers Droid", { items: [{ name: "Powers Droid Model", type: "species", system: { size: "medium", droid: true } }], system: { hp: { value: 40, temp: 0 } } });
 const utf = caster.system.skillTotals.useTheForce.total;
@@ -255,6 +256,26 @@ try {
   check("a check of 17 lifts only Medium: the dialog offers Medium alone and warns the Large target cannot be lifted; cancelling rolls nothing",
     ml.offered.join() === "Medium (2d6)" && ml.warning === "Powers Large is large: this check cannot lift it." && ml.message === null,
     { offered: ml.offered, warning: ml.warning, posted: ml.message?.id ?? null });
+
+  // Move Object thrown at a second target (rulings.md: one check; the thrown creature's Will, the
+  // second target's Reflex; the thrown one takes the damage even when it misses).
+  const throwAt = async (thrown, at, total, ...faces) => {
+    target(thrown, at);
+    const card = await cast("Move Object", total - utf);
+    const d = await moveDialog(card.message, "Medium", 6, ...faces);
+    return { card: rows(await shown(card.message)), damage: d.message ? rows(await shown(d.message)) : null, total: d.message?.rolls[0].total };
+  };
+  const t1 = await throwAt(near, far, 15, 3, 3);
+  check(`Near thrown at Far at 15: Near is Moved (Will ${def(near, "will")}) and takes 8 though it misses Far (Reflex ${def(far, "reflex")}), who takes 0`,
+    t1.card[0]?.result === "Moved" && t1.card[0].text.includes(`vs Will ${def(near, "will")}`) && t1.card[1]?.result === "Miss" && t1.card[1].text.includes(`vs Reflex ${def(far, "reflex")}`)
+    && t1.total === 8 && t1.damage?.[0]?.n === "8" && t1.damage[1]?.n === "0",
+    t1);
+  const t2 = await throwAt(near, far, 20, 3, 3);
+  check("at 20 it also hits Far: both take 8", t2.card[1]?.result === "Hit" && t2.damage?.[0]?.n === "8" && t2.damage[1]?.n === "8", t2);
+  const t3 = await throwAt(far, near, 16, 3, 3);
+  check(`Far thrown at Near at 16 resists (Will ${def(far, "will")}): nothing moves, so Near is missed too, and neither takes damage`,
+    def(far, "will") > 16 && t3.card[0]?.result === "Resisted" && t3.card[1]?.result === "Miss" && t3.damage?.[0]?.n === "0" && t3.damage[1]?.n === "0",
+    { ...t3, farWill: def(far, "will") });
 
   // Force Thrust: the 1d6 for a push into a larger object, unjudged, offered at any result.
   const thrust = await cast("Force Thrust", 2);

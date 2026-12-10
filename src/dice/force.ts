@@ -1,6 +1,6 @@
 import { ABILITY_LABELS } from "../config/abilities.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
-import { POWER_DAMAGE } from "../config/power-damage.ts";
+import { POWER_DAMAGE, type PowerDefense } from "../config/power-damage.ts";
 import { SKILL_KEYS, SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { Outcome } from "../rules/damage.ts";
@@ -39,8 +39,25 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
   });
 }
 
-/** One target of a damaging power: the defense the check met or not, Fortitude's size bonus included. */
-export interface PowerTarget { name: string; uuid: string; defense: number | null; sizeBonus: number; outcome: Outcome }
+/**
+ * One target of a damaging power: the defense the check met or not, Fortitude's size bonus included.
+ * `defenseName` is set where it differs by target (Move Object: Will for the thrown, Reflex for the rest).
+ */
+export interface PowerTarget { name: string; uuid: string; defense: number | null; sizeBonus: number; outcome: Outcome; defenseName?: PowerDefense }
+
+/**
+ * Move Object thrown at others (rulings.md, The Force): the first target is the one moved, judged
+ * against Will ("If the target is a creature that resists your attempt, your Use the Force check must
+ * also exceed the target's Will Defense"); the rest are what it is hurled at, against Reflex ("if your
+ * Use the Force check exceeds the second target's Reflex Defense"). If the first is not moved, nothing
+ * is hurled, so the rest miss too. The thrown creature takes the damage whether or not it hits (Bryan,
+ * 2026-12-09), which its own row gives.
+ */
+function judgeMoved(targets: PowerTarget[], total: number): PowerTarget[] {
+  const first = targets[0] ? { ...targets[0], outcome: powerOutcome(total, targets[0].defense) } : undefined;
+  const moved = first?.outcome !== "miss";
+  return targets.map((t, i) => (i === 0 ? first! : { ...t, outcome: moved ? powerOutcome(total, t.defense) : "miss" }));
+}
 export interface PowerFlag { itemId: string; name: string; reached: number[]; targets?: PowerTarget[] }
 
 /**
@@ -51,20 +68,26 @@ export interface PowerFlag { itemId: string; name: string; reached: number[]; ta
 export function judgeTargets(name: string, total: number): PowerTarget[] | undefined {
   const spec = POWER_DAMAGE[name];
   if (!spec) return undefined;
-  return [...game.user.targets].flatMap((token) => {
+  const targets = [...game.user.targets].flatMap((token, i) => {
     const actor = token.actor;
     if (!actor) return [];
     const s = actor.system as Partial<CharacterModel>;
-    const base = spec.defense ? s.defenses?.[spec.defense]?.total ?? null : null;
+    const defenseName: PowerDefense | null = spec.bySize ? (i === 0 ? "will" : "reflex") : spec.defense;
+    const base = defenseName ? s.defenses?.[defenseName]?.total ?? null : null;
     const sizeBonus = base !== null && spec.sizeBonus ? fortitudeSizeBonus(String(s.size ?? "")) : 0;
     const defense = base === null ? null : base + sizeBonus;
-    return [{ name: token.name ?? actor.name, uuid: token.document.uuid ?? "", defense, sizeBonus, outcome: spec.defense ? powerOutcome(total, defense) : "untargeted" }];
+    const outcome: Outcome = defenseName ? powerOutcome(total, defense) : "untargeted";
+    return [{ name: token.name ?? actor.name, uuid: token.document.uuid ?? "", defense, sizeBonus, outcome, ...(spec.bySize && defenseName ? { defenseName } : {}) }];
   });
+  return spec.bySize ? judgeMoved(targets, total) : targets;
 }
 
 /** Re-judges a power's targets for a new total (a reroll). */
-export const rejudge = (targets: PowerTarget[], name: string, total: number): PowerTarget[] =>
-  POWER_DAMAGE[name]?.defense ? targets.map((t) => ({ ...t, outcome: powerOutcome(total, t.defense) })) : targets;
+export function rejudge(targets: PowerTarget[], name: string, total: number): PowerTarget[] {
+  const spec = POWER_DAMAGE[name];
+  if (spec?.bySize) return judgeMoved(targets, total);
+  return spec?.defense ? targets.map((t) => ({ ...t, outcome: powerOutcome(total, t.defense) })) : targets;
+}
 
 /**
  * The dice a power card rolls: a power with no DC bands has its text's fixed dice at any result;

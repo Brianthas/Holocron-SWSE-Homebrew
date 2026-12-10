@@ -64,8 +64,8 @@ export const POWER_DAMAGE: Record<string, PowerDamage> = {
   "Hatred": unjudged("Force"),
 
   // "Can move object up to Medium size (deals 2d6 points of damage)"; "Damage dealt is always capped to
-  // the size of the object or target actually being moved". The Will check against a resisting
-  // creature and the Reflex check against a hurled-at target need the GM to say which token is which.
+  // the size of the object or target actually being moved". The first target is the one moved (its
+  // Will), the rest what it is hurled at (their Reflex): dice/force.ts judgeMoved.
   "Move Object": { ...unjudged(""), bySize: true },
 
   // Powers with no DC bands: the dice their text gives.
