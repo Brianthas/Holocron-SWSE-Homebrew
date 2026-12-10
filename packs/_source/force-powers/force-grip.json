@@ -10,7 +10,7 @@
       "telekinetic"
     ],
     "action": "Standard Action",
-    "target": "One target within 12 squares and within Line of Sight.",
+    "target": "One target within 6 squares and within Line of Sight.",
     "skill": "useTheForce",
     "bands": [
       {

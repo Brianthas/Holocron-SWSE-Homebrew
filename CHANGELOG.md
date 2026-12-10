@@ -207,6 +207,8 @@
 - Check and power cards share the attack card's layout: a title (the skill, or the power), tags (a
   Force Point spent before the roll, a power's descriptors and action), the roll, and a power's
   target line and DC bands.
+- Force Grip's target line reads 6 squares, as its description already did (core errata, p97).
+  The errata applied to the description only, so the power card printed 12.
 
 ## 0.0.1 - 2026-11-01
 

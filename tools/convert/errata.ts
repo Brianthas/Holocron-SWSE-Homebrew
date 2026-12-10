@@ -6,8 +6,11 @@
 
 import type { OutputDoc, Report } from "./lib/pack.ts";
 
-/** `field` is the text changed: the description by default, or a feat's printed prerequisite. */
-interface Erratum { pack: string; name: string; find: string; replace: string; source: string; field?: "prerequisite.text" }
+/**
+ * `field` is the text changed: the description by default, a feat's printed prerequisite, or a
+ * power's target line (the card prints it, so a corrected target needs this as well as the description).
+ */
+interface Erratum { pack: string; name: string; find: string; replace: string; source: string; field?: "prerequisite.text" | "target" }
 
 export const ERRATA: Erratum[] = [
   {
@@ -45,6 +48,12 @@ export const ERRATA: Erratum[] = [
     source: 'Core errata p97: Change the Target text to "One target within 6 squares and within line of sight."',
   },
   {
+    pack: "force-powers", name: "Force Grip", field: "target",
+    find: "One target within 12 squares and within Line of Sight.",
+    replace: "One target within 6 squares and within Line of Sight.",
+    source: 'Core errata p97: Change the Target text to "One target within 6 squares and within line of sight."',
+  },
+  {
     pack: "force-powers", name: "Rebuke",
     find: "expending a use of the <i>Rebuke</i> Force Power and using your Use the Force check as its target DC",
     replace: "expending a use of the <i>Rebuke</i> Force Power and using your <i>Rebuke</i> Use the Force check result as its target DC",
@@ -72,7 +81,7 @@ export function applyErrata(packs: Map<string, OutputDoc[]>, report: Report, err
   for (const e of errata) {
     const doc = packs.get(e.pack)?.find((d) => d.name === e.name);
     const holder = (e.field === "prerequisite.text" ? doc?.system["prerequisite"] : doc?.system) as Record<string, unknown> | undefined;
-    const key = e.field === "prerequisite.text" ? "text" : "description";
+    const key = e.field === "prerequisite.text" ? "text" : e.field === "target" ? "target" : "description";
     const text = typeof holder?.[key] === "string" ? holder[key] : "";
     const count = text.split(e.find).length - 1;
     if (!holder || count !== 1) {

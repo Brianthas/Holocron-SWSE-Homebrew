@@ -189,7 +189,7 @@ describe("converter errata", () => {
   const run = (description: string) => {
     const report = new Report();
     const packs = new Map([["force-powers", [doc("Force Grip", description)]]]);
-    const grip = ERRATA.filter((e) => e.name === "Force Grip");
+    const grip = ERRATA.filter((e) => e.name === "Force Grip" && !e.field);
     applyErrata(packs, report, grip);
     return { text: packs.get("force-powers")?.[0]?.system.description, problems: report.problems.map((p) => p.message) };
   };
