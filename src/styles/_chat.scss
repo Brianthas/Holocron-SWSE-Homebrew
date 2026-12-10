@@ -62,6 +62,7 @@
   .result.hit { color: var(--hc-success); }
   .result.miss { color: var(--hc-failure); }
   .result.crit { color: var(--hc-critical); }
+  .result.negated { color: var(--hc-accent); }
   .gm-only { font-size: 11px; color: var(--hc-muted); font-family: var(--hc-font-num); }
   .chips-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
   .dchip { font-size: 11px; color: var(--hc-muted); border: 1px solid var(--hc-border); border-radius: 3px; padding: 0 5px; }

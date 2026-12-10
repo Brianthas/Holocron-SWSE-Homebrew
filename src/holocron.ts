@@ -4,7 +4,8 @@ import { CharacterModel } from "./data/actor/character.ts";
 import { ITEM_MODELS } from "./data/item/models.ts";
 import { registerChanges } from "./effects/changes.ts";
 import { HolocronEffectModel } from "./effects/model.ts";
-import { onChatContextOptions, onControlToken, renderCard } from "./dice/cards.ts";
+import { onChatContextOptions, onControlToken, onReactionChange, renderCard } from "./dice/cards.ts";
+import { onReactionMessage, onTurnChange, resetDueling } from "./dice/reaction.ts";
 import { onCombatEnd } from "./dice/force.ts";
 import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
 import { registerMigrations } from "./migrations.ts";
@@ -60,6 +61,18 @@ Hooks.once("init", () => {
     Hooks.on("renderChatMessageHTML", (message: ChatMessage.Implementation, html: HTMLElement) => renderCard(message, html));
     Hooks.on("controlToken", onControlToken);
     Hooks.on("getChatMessageContextOptions", onChatContextOptions as never);
+  });
+  register("dueling stance", () => {
+    Hooks.on("createChatMessage", (message: ChatMessage.Implementation) => {
+      onReactionMessage(message);
+      onReactionChange(message);
+    });
+    Hooks.on("updateChatMessage", (message: ChatMessage.Implementation) => onReactionChange(message));
+    Hooks.on("combatTurnChange", (combat: Combat.Implementation, previous: unknown, current: { combatantId?: string | null }) => void onTurnChange(combat, previous, current));
+    // Ending a combat starts every defender's count again (active GM, one writer).
+    Hooks.on("deleteCombat", (combat: Combat.Implementation) => {
+      if (game.users.activeGM?.isSelf) void resetDueling(combat.combatants.contents.flatMap((c) => (c.actor ? [c.actor as Actor.Implementation] : [])));
+    });
   });
   register("combat end", () => {
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => void onCombatEnd(combat));

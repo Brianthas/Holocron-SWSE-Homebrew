@@ -1,0 +1,119 @@
+import type { CharacterModel } from "../data/actor/character.ts";
+import { attackOutcome } from "../rules/damage.ts";
+import { negates } from "../rules/dueling.ts";
+import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
+import { setInitiative, type CheckFlag } from "./check.ts";
+import { powerBands } from "./force.ts";
+import type { ReactionFlag } from "./reaction.ts";
+import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
+
+export const REROLL_LABEL = "Spend a Force Point: take a new roll";
+
+/** A check or attack card whose speaker the user owns and whose message the user may change. */
+export function canReroll(message: ChatMessage.Implementation | undefined): message is ChatMessage.Implementation {
+  if (!message?.rolls.length) return false;
+  const flags = message.flags.holocron as Record<string, unknown> | undefined;
+  return Boolean(flags?.["check"] || flags?.["attack"]) && message.speakerActor?.isOwner === true && message.canUserModify(game.user, "update");
+}
+
+/**
+ * Rolls a card's d20 again and puts the new roll in place, with a tag naming the total it replaced.
+ * The roll is made the way the first was (advantage stays 2d20 keep the higher), from the stored
+ * formula (a card from before it was stored uses the roll's own), or entered at the table the same
+ * way the first roll could be. A power's bands, an attack's per-target results, a Block or Deflect's
+ * success and an Initiative score follow the new total; so do the unapplied rows of a damage card
+ * already rolled from the attack, where a new natural 20 reads as a hit (its damage was rolled
+ * already, so it is not doubled). False when the table entry was closed: nothing changed.
+ */
+async function rerollCard(
+  message: ChatMessage.Implementation, actor: Actor.Implementation, why: string, tag: (was: number) => string,
+  afterCard: () => Promise<unknown> = async () => undefined,
+): Promise<boolean> {
+  const old = message.rolls[0]!;
+  const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
+  const check = message.getFlag("holocron", "check") as CheckFlag | undefined;
+  const power = message.getFlag("holocron", "power") as { itemId: string } | undefined;
+  const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
+  const card = document.createElement("div");
+  card.innerHTML = message.content ?? "";
+  const formula = check?.formula ?? attack?.formula ?? old.formula;
+  const atTable = rollsAtTable(actor) && check?.skill !== "initiative";
+  const title = card.querySelector(".card-title h4")?.textContent?.trim() ?? "Roll";
+  const entry = atTable ? await askCheckEntry(`${title}: ${why}`, check?.advantage === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
+  if (!entry) return false;
+  const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
+  const total = roll.total ?? 0;
+  card.querySelector(".dice-roll")?.replaceWith(foundry.utils.parseHTML(await roll.render()) as HTMLElement);
+  const tags = card.querySelector(".card-title .tags");
+  tags?.insertAdjacentHTML("beforeend", tagHtml(tag(old.total ?? 0)));
+  if (entry !== "foundry" && ![...(tags?.children ?? [])].some((t) => t.textContent === TABLE_TAG)) tags?.insertAdjacentHTML("beforeend", tagHtml(TABLE_TAG));
+
+  const update: Record<string, unknown> = {};
+  if (check) update["flags.holocron.check.total"] = total;
+  if (reaction) update["flags.holocron.reaction.success"] = negates(total, reaction.dc);
+  if (power) {
+    const item = actor.items.get(power.itemId);
+    const extra = card.querySelector(".hc-extra");
+    if (item && extra) {
+      const bands = powerBands(item as Item.Implementation, total);
+      extra.innerHTML = bands.html;
+      update["flags.holocron.power.reached"] = bands.reached;
+    }
+  }
+  let attackTargets: AttackFlag["targets"] = [];
+  if (attack) {
+    const natural = roll.dice[0]?.total ?? 0;
+    attackTargets = attack.targets.map((t) => {
+      const outcome = attackOutcome(natural, total, t.reflex);
+      return { ...t, outcome, hit: outcome === "hit" || outcome === "crit" };
+    });
+    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": natural === 20, "flags.holocron.attack.targets": attackTargets });
+  }
+  await message.update({ content: card.innerHTML, rolls: [roll], ...update } as never);
+  // The cost is paid as soon as the card shows the new roll, before anything follows it.
+  await afterCard();
+  if (check?.skill === "initiative") await setInitiative(actor, total);
+  if (!attack) return true;
+  for (const m of game.messages?.contents ?? []) {
+    const damage = m.getFlag("holocron", "damage") as DamageFlag | undefined;
+    if (damage?.attackId !== message.id || !m.canUserModify(game.user, "update")) continue;
+    const targets = damage.targets.map((t) => {
+      const now = attackTargets.find((a) => a.uuid === t.uuid);
+      if (!now || damage.applied.some((a) => a.uuid === t.uuid)) return t;
+      return { ...t, outcome: now.outcome === "crit" ? "hit" as const : now.outcome };
+    });
+    await m.update({ "flags.holocron.damage.targets": targets } as never);
+  }
+  return true;
+}
+
+/**
+ * Soresu: "You may reroll a failed Use the Force check when using the Block or Deflect Talents."
+ * Made for the player, once per check, free, when a Block or Deflect fails (also after a Force
+ * Point reroll fails).
+ */
+export async function soresuReroll(message: ChatMessage.Implementation): Promise<void> {
+  const actor = message.speakerActor as Actor.Implementation | null;
+  const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
+  const soresu = actor?.items.some((i) => i.type === "talent" && i.name === "Soresu");
+  if (!actor || !reaction || reaction.success || reaction.soresuUsed || !soresu || !message.canUserModify(game.user, "update")) return;
+  await message.update({ "flags.holocron.reaction.soresuUsed": true } as never);
+  await rerollCard(message, actor, "Soresu reroll", (was) => `Soresu reroll, was ${was}`);
+}
+
+/**
+ * A Force Point after a roll: "reroll and take the new roll" (rulings.md, The Force). Costs one
+ * Force Point once the card is updated; with none left it warns and changes nothing.
+ */
+export async function forcePointReroll(message: ChatMessage.Implementation): Promise<void> {
+  const actor = message.speakerActor as Actor.Implementation | null;
+  if (!actor || !canReroll(message)) return;
+  const left = (actor.system as CharacterModel).forcePoints.value;
+  if (left < 1) {
+    ui.notifications?.warn(`${actor.name} has no Force Points left.`);
+    return;
+  }
+  const spend = () => actor.update({ system: { forcePoints: { value: left - 1 } } } as never);
+  if (!(await rerollCard(message, actor, "Force Point reroll", (was) => `Rerolled, was ${was}`, spend))) return;
+  await soresuReroll(message);
+}

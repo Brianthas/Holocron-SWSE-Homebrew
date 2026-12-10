@@ -1,4 +1,4 @@
-/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Hooks, MouseEvent, Event, document, setTimeout, getComputedStyle */
+/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Combat, Hooks, MouseEvent, Event, document, setTimeout, getComputedStyle */
 // Attack and damage cards (mockup 2), evaluated inside the running client by tools/checks/run.ts.
 // The dice are forced through CONFIG.Dice.randomUniform (core maps a value u to the face
 // ceil((1 - u) * faces), dice.mjs:366) and put back afterwards. Every result is read off the chat
@@ -19,6 +19,8 @@ const oldActors = game.actors.filter((a) => a.getFlag("holocron", "cardsFixture"
 const oldScenes = game.scenes.filter((s) => s.getFlag("holocron", "cardsFixture")).map((s) => s.id);
 if (oldActors.length) await Actor.deleteDocuments(oldActors);
 if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
+const oldCombats = game.combats.filter((c) => c.getFlag("holocron", "cardsFixture")).map((c) => c.id);
+if (oldCombats.length) await Combat.deleteDocuments(oldCombats);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean),
   { actors: oldActors.length, scenes: oldScenes.length });
 
@@ -53,6 +55,13 @@ const droid = await character("Cards Droid", {
   items: [{ name: "Cards Droid Model", type: "species", system: { size: "medium", droid: true } }],
   system: { hp: { value: 20, temp: 0 }, defensePoints: { reflex: 2 } },
 });
+// A Jedi with Dueling Stance, Use the Force trained (+5) and a lightsaber in hands.
+const jedi = await character("Cards Jedi", {
+  items: [human,
+    { name: "Dueling Stance", type: "talent", system: {} },
+    { name: "Lightsaber", type: "weapon", system: { category: "melee", group: "lightsabers", damage: "3d8", damageTypes: ["Energy"], carry: "hands" } }],
+  system: { hp: { value: 30, temp: 0 }, forcePoints: { value: 2 }, skills: { useTheForce: { trained: true } } },
+});
 const reflex = (a) => a.system.defenses.reflex.total;
 check("fixtures: the droid's Reflex is one above the trooper's, the scout's below both",
   reflex(droid) === reflex(trooper) + 1 && reflex(scout) < reflex(trooper),
@@ -64,6 +73,7 @@ await scene.view();
 const tokenData = async (actor, x, link) => ({ ...(await actor.getTokenDocument({ x, y: 300 })).toObject(), actorLink: link });
 const tokens = await scene.createEmbeddedDocuments("Token", [
   await tokenData(attacker, 100, true), await tokenData(trooper, 400, true), await tokenData(scout, 700, true), await tokenData(droid, 1000, false),
+  { ...(await jedi.getTokenDocument({ x: 1200, y: 600 })).toObject(), actorLink: true },
 ]);
 const tokenOf = (actor) => canvas.tokens.get(tokens.find((t) => t.actorId === actor.id).id);
 const target = (...actors) => {
@@ -369,6 +379,111 @@ try {
   for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, 0));
   check("with no Force Points the reroll changes nothing", entry && c4.rolls[0].total === c1 + 10 && forced.length === 1 && fp() === 0, { total: c4.rolls[0].total, unusedDice: forced.length });
   forced.length = 0;
+
+  // 11b. Dueling Stance (mockup 2, item 4). The GM owns the Jedi, so the prompt opens on this client.
+  const isPrompt = (app) => app?.options?.classes?.includes("hc-reaction-prompt");
+  const usesOf = () => jedi.getFlag("holocron", "dueling")?.uses ?? 0;
+  const jediReflex = reflex(jedi);
+  // Attacks the Jedi with a weapon, its d20 set so the total is `over` above the Jedi's Reflex; resolves
+  // with the attack card and the prompt that opened (null after 3 seconds without one).
+  const duelAttack = async (weapon, over) => {
+    target(jedi);
+    const prompted = waitHook("renderDialogV2", isPrompt, 3000);
+    const a = await attack(weapon, jediReflex - bonusOf(weapon) + over);
+    return { ...a, prompt: await prompted };
+  };
+  const promptText = (app) => app?.element.querySelector(".hc-reaction")?.textContent.replace(/\s+/g, " ").trim();
+  // The use is counted after the card is made, so a reaction also waits for the Jedi's update.
+  const answer = async (app, action, ...faces) => {
+    if (!app) return null;
+    force(20, ...faces);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "reaction")), action === "no" ? 3000 : 20000);
+    const counted = action === "no" ? null : waitHook("updateActor", (a) => a.id === jedi.id);
+    app.element.querySelector(`button[data-action="${action}"]`)?.click();
+    const [card] = await Promise.all([made, counted]);
+    return card;
+  };
+  const utfJedi = jedi.system.skillTotals.useTheForce.total;
+
+  // A pistol hit: the Deflect prompt, no penalty yet; a natural 20 negates it.
+  const k1 = await duelAttack("Blaster Pistol", 2);
+  const k1Text = promptText(k1.prompt);
+  const re1 = await answer(k1.prompt, "react", 20);
+  let k1Card = await shown(k1.message);
+  check(`a hit on a Jedi with Dueling Stance and a lightsaber in hands prompts Deflect at +${utfJedi} against the attack total; a success reads Deflected and counts one use`,
+    k1.prompt && k1Text.includes(`Deflect: Use the Force +${utfJedi} against DC ${k1.message.rolls[0].total}`) && k1Text.includes("Uses since your last turn: 0")
+    && re1?.getFlag("holocron", "reaction")?.success === true && rows(k1Card)[0]?.result === "Deflected" && usesOf() === 1,
+    { prompt: k1Text, reaction: re1?.getFlag("holocron", "reaction"), row: rows(k1Card)[0], uses: usesOf() });
+  force(6, 3, 3, 3);
+  const k1Damage = await press(k1Card, 'button[data-hc="damage"]', "createChatMessage");
+  el = await shown(k1Damage);
+  check("its damage card gives the Jedi 0: Negated, Dueling Stance: negated, no Apply",
+    rows(el)[0]?.result === "Negated" && rows(el)[0].n === "0" && rows(el)[0].chips.includes("Dueling Stance: negated") && rows(el)[0].button === null, { row: rows(el)[0] });
+
+  // A lightsaber hit: Block at -5 for the earlier use; a natural 1 fails and the hit stands.
+  const k2 = await duelAttack("Lightsaber", 2);
+  const k2Text = promptText(k2.prompt);
+  const r2 = await answer(k2.prompt, "react", 1);
+  let k2Card = await shown(k2.message);
+  check(`a melee hit prompts Block, -5 for one earlier use; a failure leaves the hit (${1 + utfJedi - 5} against DC ${k2.message.rolls[0].total})`,
+    k2Text?.includes("Block: Use the Force") && k2Text.includes("-5") && k2Text.includes("Uses since your last turn: 1")
+    && r2?.rolls[0].total === 1 + utfJedi - 5 && r2.getFlag("holocron", "reaction")?.success === false && rows(k2Card)[0]?.result === "Hit" && usesOf() === 2,
+    { prompt: k2Text, total: r2?.rolls[0].total, row: rows(k2Card)[0], uses: usesOf() });
+
+  // A Force Point reroll of the failed Block to a natural 20 negates the attack after all.
+  const jediFp = jedi.system.forcePoints.value;
+  entry = await menuEntry(await shown(r2));
+  force(20, 20);
+  const k2Updated = Promise.all([waitHook("updateChatMessage", (m) => m.id === r2.id), waitHook("updateActor", (a) => a.id === jedi.id)]);
+  entry?.click();
+  await k2Updated;
+  k2Card = await shown(k2.message);
+  check("a Force Point reroll of the Block to a natural 20 turns the attack card's row to Blocked and spends the Jedi's Force Point",
+    r2.getFlag("holocron", "reaction")?.success === true && rows(k2Card)[0]?.result === "Blocked" && jedi.system.forcePoints.value === jediFp - 1,
+    { reaction: r2.getFlag("holocron", "reaction"), row: rows(k2Card)[0], fp: [jediFp, jedi.system.forcePoints.value] });
+
+  // Soresu: the failed Deflect is rerolled once, for free.
+  await jedi.createEmbeddedDocuments("Item", [{ name: "Soresu", type: "talent", system: {} }]);
+  const k3 = await duelAttack("Blaster Pistol", 0);
+  const k3Text = promptText(k3.prompt);
+  const soresuDone = waitHook("updateChatMessage", (m) => Boolean(m.getFlag("holocron", "reaction")?.soresuUsed) && m.rolls[0].total !== 2 + utfJedi - 10);
+  const re3 = await answer(k3.prompt, "react", 2, 20);
+  await soresuDone;
+  const r3Card = await shown(re3);
+  check(`Soresu: Deflect at -10 fails at ${2 + utfJedi - 10}, is rerolled for free to ${20 + utfJedi - 10} and succeeds; the prompt said so`,
+    k3Text?.includes("-10") && k3Text.includes("Soresu: a failed check is rerolled") && re3.rolls[0].total === 20 + utfJedi - 10
+    && re3.getFlag("holocron", "reaction")?.success === true && tagsOf(r3Card).includes(`Soresu reroll, was ${2 + utfJedi - 10}`)
+    && rows(await shown(k3.message))[0]?.result === "Deflected" && jedi.system.forcePoints.value === jediFp - 1,
+    { prompt: k3Text, total: re3.rolls[0].total, tags: tagsOf(r3Card), fp: jedi.system.forcePoints.value });
+
+  // Don't react: no card, no use.
+  const k4 = await duelAttack("Blaster Pistol", 1);
+  const re4 = await answer(k4.prompt, "no");
+  check("Don't react posts nothing and counts no use; the hit stands", k4.prompt && re4 === null && usesOf() === 3 && rows(await shown(k4.message))[0]?.result === "Hit",
+    { posted: re4?.id, uses: usesOf() });
+
+  // A lightsaber that is only carried is not ignited: no prompt.
+  const saber = jedi.items.getName("Lightsaber");
+  await saber.update({ "system.carry": "carried" });
+  const k5 = await duelAttack("Blaster Pistol", 1);
+  check("with the lightsaber carried, not in hands, there is no prompt", k5.prompt === null, { prompted: Boolean(k5.prompt) });
+  await saber.update({ "system.carry": "hands" });
+
+  // The count starts again at the start of the Jedi's turn, not the attacker's.
+  const combat = await Combat.create({ scene: scene.id, flags: FLAG });
+  await combat.createEmbeddedDocuments("Combatant", [
+    { tokenId: tokenOf(attacker).id, sceneId: scene.id, actorId: attacker.id, initiative: 20 },
+    { tokenId: tokenOf(jedi).id, sceneId: scene.id, actorId: jedi.id, initiative: 10 },
+  ]);
+  await combat.startCombat();
+  const firstUp = combat.combatant?.actor?.name;
+  const usesOnAttackerTurn = usesOf();
+  const reset = waitHook("updateActor", (a) => a.id === jedi.id);
+  await combat.nextTurn();
+  await reset;
+  check("in combat the count survives the attacker's turn and starts again at the Jedi's", firstUp === "Cards Attacker" && usesOnAttackerTurn === 3 && combat.combatant?.actor?.id === jedi.id && usesOf() === 0,
+    { firstUp, usesOnAttackerTurn, now: combat.combatant?.actor?.name, uses: usesOf() });
+  await combat.delete();
 
   // 12. The sheet's settings gear (mockup 1): accent, portrait shape, dice at the table.
   const gear = sheet.element.querySelector('.window-header [data-action="sheetSettings"]');

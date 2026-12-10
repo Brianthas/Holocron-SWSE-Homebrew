@@ -1,0 +1,151 @@
+import type { CharacterModel } from "../data/actor/character.ts";
+import { duelingPenalty, negates, type ReactionKind } from "../rules/dueling.ts";
+import type { AttackFlag, AttackTarget } from "./attack.ts";
+import { rollCheck } from "./check.ts";
+import { soresuReroll } from "./reroll.ts";
+
+/**
+ * Dueling Stance as a reaction (mockup 2, item 4; rulings.md, Combat). When an attack card is
+ * created, every client checks the targets it hit, and those with no Reflex Defense set (no
+ * verdict): one whose actor has Dueling Stance and a lightsaber
+ * in hands (a wielded lightsaber is an ignited one, rulings.md) gets a prompt on the clients that
+ * own it, its player's and the GM's. The first answer closes the others. The Block or Deflect
+ * card records its success; the attack and damage cards read it when they are drawn, so the
+ * attack card is never rewritten and a failed reroll puts the hit back.
+ */
+
+export interface ReactionFlag {
+  attackId: string;
+  /** The defender's token. */
+  target: string;
+  kind: ReactionKind;
+  dc: number;
+  success: boolean;
+  /** Soresu's one reroll of a failed check, used. */
+  soresuUsed: boolean;
+}
+
+/** Uses since the start of the defender's last turn. */
+interface DuelingState { uses: number }
+
+const hasTalent = (actor: Actor.Implementation, name: string) => actor.items.some((i) => i.type === "talent" && i.name === name);
+
+export const wieldsLightsaber = (actor: Actor.Implementation): boolean => actor.items.some((i) => {
+  const s = i.system as { group?: string; carry?: string };
+  return i.type === "weapon" && s.group === "lightsabers" && s.carry === "hands";
+});
+
+export const usesOf = (actor: Actor.Implementation): number =>
+  (actor.getFlag("holocron", "dueling") as DuelingState | undefined)?.uses ?? 0;
+
+function actorOf(uuid: string): Actor.Implementation | null {
+  const doc = fromUuidSync(uuid) as unknown;
+  if (doc instanceof foundry.documents.TokenDocument) return (doc.actor as Actor.Implementation | null) ?? null;
+  return doc instanceof foundry.documents.Actor ? (doc as Actor.Implementation) : null;
+}
+
+/** The reaction made to one target of an attack, if any: the latest card for it. */
+export function reactionTo(attackId: string, target: string): ReactionFlag | null {
+  const found = game.messages?.contents.findLast((m) => {
+    const r = m.getFlag("holocron", "reaction") as ReactionFlag | undefined;
+    return r?.attackId === attackId && r.target === target;
+  });
+  return (found?.getFlag("holocron", "reaction") as ReactionFlag | undefined) ?? null;
+}
+
+/** A target's outcome with a successful Block or Deflect applied. */
+export const outcomeAfterReaction = <T extends string>(attackId: string, target: string, outcome: T): T | "deflected" =>
+  reactionTo(attackId, target)?.success ? "deflected" : outcome;
+
+/** The targets of an attack that may react: hit, with Dueling Stance and a lightsaber in hands. */
+export function reactors(flag: AttackFlag): { target: AttackTarget; actor: Actor.Implementation }[] {
+  if (!flag.reaction) return [];
+  return flag.targets.flatMap((target) => {
+    if (target.outcome !== "hit" && target.outcome !== "crit" && target.outcome !== "nodefense") return [];
+    const actor = actorOf(target.uuid);
+    return actor && hasTalent(actor, "Dueling Stance") && wieldsLightsaber(actor) ? [{ target, actor }] : [];
+  });
+}
+
+const open = new Map<string, { close: () => unknown }>();
+const promptKey = (attackId: string, target: string) => `${attackId}:${target}`;
+
+/** Hooked to createChatMessage: an attack card raises the prompts; a reaction card closes the others. */
+export function onReactionMessage(message: ChatMessage.Implementation): void {
+  const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
+  if (reaction) {
+    void open.get(promptKey(reaction.attackId, reaction.target))?.close();
+    return;
+  }
+  const flag = message.getFlag("holocron", "attack") as AttackFlag | undefined;
+  if (!flag) return;
+  for (const { target, actor } of reactors(flag)) {
+    if (actor.isOwner) void prompt(message, flag, target, actor);
+  }
+}
+
+async function prompt(message: ChatMessage.Implementation, flag: AttackFlag, target: AttackTarget, actor: Actor.Implementation): Promise<void> {
+  const kind = flag.reaction!;
+  const key = promptKey(message.id ?? "", target.uuid);
+  const shiiCho = hasTalent(actor, "Shii-Cho");
+  const uses = usesOf(actor);
+  const penalty = duelingPenalty(uses, shiiCho);
+  const utf = (actor.system as CharacterModel).skillTotals.useTheForce.total;
+  const attacker = message.speakerActor?.name ?? message.speaker.alias ?? "Attacker";
+  const signed = (n: number) => (n < 0 ? `${n}` : `+${n}`);
+  const escape = (s: string) => foundry.utils.escapeHTML(s);
+  const content = `
+    <div class="hc-reaction">
+      <p>${escape(attacker)}'s ${escape(flag.weapon)}: attack <b>${flag.total}</b> against ${escape(target.name)}.</p>
+      <p>${kind}: Use the Force <b>${signed(utf)}</b>${penalty ? ` <span class="penalty">-${penalty}</span>` : ""} against DC <b>${flag.total}</b>.</p>
+      <p class="hint">Uses since your last turn: ${uses}${shiiCho ? " (Shii-Cho: -2 each)" : ""}. Success negates the attack: no damage.${hasTalent(actor, "Soresu") ? " Soresu: a failed check is rerolled." : ""}</p>
+      <p class="hint">Only ${escape(actor.name)}'s owners and the GM see this.</p>
+    </div>`;
+  const dialog = new foundry.applications.api.DialogV2({
+    classes: ["holocron", "hc-reaction-prompt"],
+    window: { title: "Reaction: Dueling Stance" },
+    content,
+    buttons: [
+      { action: "no", label: "Don't react" },
+      { action: "react", label: kind, default: true, callback: () => void react(message, flag, target, actor) },
+    ],
+  } as never);
+  open.set(key, dialog as never);
+  dialog.addEventListener("close", () => { if (open.get(key) === (dialog as never)) open.delete(key); });
+  await dialog.render({ force: true });
+}
+
+/**
+ * Block or Deflect: Use the Force against the attack total, with the penalty for each use since the
+ * start of the defender's last turn. A use is counted once the roll is made (closing a table entry
+ * makes none). Soresu rerolls a failed check once, for free.
+ */
+export async function react(message: ChatMessage.Implementation, flag: AttackFlag, target: AttackTarget, actor: Actor.Implementation): Promise<ChatMessage.Implementation | null> {
+  const attackId = message.id ?? "";
+  if (reactionTo(attackId, target.uuid)) return null;
+  const kind = flag.reaction!;
+  const shiiCho = hasTalent(actor, "Shii-Cho");
+  const uses = usesOf(actor);
+  const penalty = duelingPenalty(uses, shiiCho);
+  const card = await rollCheck(actor, "useTheForce", {
+    terms: penalty ? [{ label: `Dueling Stance, used ${uses} times${shiiCho ? " (Shii-Cho)" : ""}`, value: -penalty }] : [],
+  }, (total) => ({
+    title: `Dueling Stance: ${kind}`, tags: ["Reaction"], extra: "", flavor: `Dueling Stance: ${kind}`,
+    flags: { reaction: { attackId, target: target.uuid, kind, dc: flag.total, success: negates(total, flag.total), soresuUsed: false } satisfies ReactionFlag },
+  }));
+  if (!card) return null;
+  await actor.setFlag("holocron", "dueling", { uses: uses + 1 });
+  await soresuReroll(card);
+  return card;
+}
+
+/** Each defender's count starts again at the start of its turn (active GM, one writer), and at the end of combat. */
+export async function onTurnChange(combat: Combat.Implementation, _previous: unknown, current: { combatantId?: string | null }): Promise<void> {
+  if (!game.user.isActiveGM || !current.combatantId) return;
+  const actor = combat.combatants.get(current.combatantId)?.actor as Actor.Implementation | null | undefined;
+  if (actor && usesOf(actor)) await actor.unsetFlag("holocron", "dueling");
+}
+
+export async function resetDueling(actors: Iterable<Actor.Implementation>): Promise<void> {
+  for (const actor of actors) if (usesOf(actor)) await actor.unsetFlag("holocron", "dueling");
+}

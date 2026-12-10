@@ -25,22 +25,26 @@ export async function setInitiative(actor: Actor.Implementation, total: number):
 /**
  * A skill check: 1d20, or with a Force Point spent before the roll 2d20 keeping the higher
  * (rulings.md, The Force), plus the skill's terms and any other modifier. The Force Point is spent
- * once the roll is made. An Initiative check also sets the character's initiative. `card` replaces
- * the title and flavor and adds tags, an extra block and flags from the total (a Force power).
+ * once the roll is made. An Initiative check also sets the character's initiative. `terms` adds
+ * labelled modifiers (Dueling Stance's penalty). `card` replaces the title and flavor and adds tags,
+ * an extra block and flags from the total (a Force power, a reaction).
  */
 export async function rollCheck(
-  actor: Actor.Implementation, key: SkillKey, { advantage = false, other = 0 } = {},
+  actor: Actor.Implementation, key: SkillKey,
+  { advantage = false, other = 0, terms = [] }: { advantage?: boolean; other?: number; terms?: { label: string; value: number }[] } = {},
   card?: (total: number) => CheckCard,
 ): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   const spend = advantage && system.forcePoints.value > 0;
-  const formula = labelledFormula(spend ? "2d20kh" : "1d20", system.skillTotals[key]) + (other ? ` ${other < 0 ? "-" : "+"} ${Math.abs(other)}[Other modifier]` : "");
+  const term = (value: number, label: string) => (value ? ` ${value < 0 ? "-" : "+"} ${Math.abs(value)}[${label}]` : "");
+  const formula = labelledFormula(spend ? "2d20kh" : "1d20", system.skillTotals[key]) + term(other, "Other modifier") + terms.map((t) => term(t.value, t.label)).join("");
+  const modifier = system.skillTotals[key].total + other + terms.reduce((n, t) => n + t.value, 0);
   // Initiative always rolls in Foundry (table.ts). Closing the entry rolls nothing and spends nothing.
-  const entry = key !== "initiative" && rollsAtTable(actor) ? await askCheckEntry(`${SKILLS[key].label} check`, spend, system.skillTotals[key].total + other) : "foundry";
+  const entry = key !== "initiative" && rollsAtTable(actor) ? await askCheckEntry(`${SKILLS[key].label} check`, spend, modifier) : "foundry";
   if (!entry) return null;
   const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
   if (spend) await actor.update({ system: { forcePoints: { value: system.forcePoints.value - 1 } } } as never);
-  const flag: CheckFlag = { skill: key, advantage: spend, other, total: roll.total ?? 0, formula, modifier: system.skillTotals[key].total + other };
+  const flag: CheckFlag = { skill: key, advantage: spend, other, total: roll.total ?? 0, formula, modifier };
   const custom = card?.(roll.total ?? 0);
   const tags = [...(spend ? ["Force Point"] : []), ...(custom?.tags ?? []), ...(entry === "foundry" ? [] : [TABLE_TAG])];
   const message = await ChatMessage.create({

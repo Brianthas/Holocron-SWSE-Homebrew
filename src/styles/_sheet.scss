@@ -731,3 +731,14 @@
   .hc-table-entry input[type="number"] { width: 90px; }
   .hint { font-size: 12px; color: var(--hc-muted); }
 }
+
+// The Dueling Stance prompt (dice/reaction.ts).
+.holocron.hc-reaction-prompt {
+  color: var(--hc-text);
+
+  .hc-reaction { display: grid; gap: 6px; min-width: 320px; }
+  .hc-reaction p { margin: 0; }
+  .hc-reaction b { font-family: var(--hc-font-num); }
+  .penalty { color: var(--hc-failure); font-family: var(--hc-font-num); font-weight: 700; }
+  .hint { font-size: 12px; color: var(--hc-muted); }
+}

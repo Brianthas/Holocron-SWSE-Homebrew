@@ -1,10 +1,9 @@
 import { accentOf, applyAccent } from "../appearance.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
-import { attackOutcome, damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
-import { groupLabel, rollDamage, tagHtml, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
-import { setInitiative, type CheckFlag } from "./check.ts";
-import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
-import { powerBands } from "./force.ts";
+import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
+import { groupLabel, rollDamage, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
+import { outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
+import { canReroll, forcePointReroll, REROLL_LABEL } from "./reroll.ts";
 
 /**
  * Attack and damage cards (mockup 2). The stored content holds the title, tags and roll; the part
@@ -16,8 +15,12 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 
 const OUTCOME_LABELS: Record<Outcome, [string, string]> = {
   hit: ["hit", "Hit"], crit: ["crit", "Critical"], miss: ["miss", "Miss"], untargeted: ["", "Targeted"],
-  nodefense: ["", "No defense set"], selected: ["", "Selected"], half: ["", "Half"],
+  nodefense: ["", "No defense set"], selected: ["", "Selected"], half: ["", "Half"], deflected: ["negated", "Negated"],
 };
+
+/** A damage card's row outcome, with a Block or Deflect made against its attack applied. */
+const rowOutcome = (flag: DamageFlag, t: { uuid: string; outcome: Outcome }): Outcome =>
+  flag.attackId ? outcomeAfterReaction(flag.attackId, t.uuid, t.outcome) : t.outcome;
 
 /** A target row's document: a token resolves to its actor (synthetic for an unlinked token). */
 function actorOf(uuid: string): Actor.Implementation | null {
@@ -47,7 +50,9 @@ function attackLive(message: ChatMessage.Implementation, flag: AttackFlag): stri
   const gm = game.user.isGM;
   const rows = flag.targets.length
     ? flag.targets.map((t) => {
-      const [cls, label] = OUTCOME_LABELS[t.outcome];
+      // A successful Block or Deflect shows as that word on the attack card (mockup 2).
+      const reaction = reactionTo(message.id ?? "", t.uuid);
+      const [cls, label] = reaction?.success ? ["negated", reaction.kind === "Block" ? "Blocked" : "Deflected"] : OUTCOME_LABELS[t.outcome];
       return `<div class="target"><span>${escape(t.name)}${gm ? ` <span class="gm-only">${escape(marginText(t.reflex, flag.total, flag.natural))}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
     }).join("")
     : `<div class="hint">No target.${flag.natural === 20 ? " Natural 20: a critical hit." : flag.natural === 1 ? " Natural 1: a miss." : ""} Damage can go to a selected token.</div>`;
@@ -83,8 +88,9 @@ function damageLive(message: ChatMessage.Implementation, flag: DamageFlag): stri
   let open = 0;
   const rows = flag.targets.map((t) => {
     const actor = actorOf(t.uuid);
-    const r = damageFor(targetInfo(actor), t.outcome, roll);
-    const [cls, label] = OUTCOME_LABELS[t.outcome];
+    const outcome = rowOutcome(flag, t);
+    const r = damageFor(targetInfo(actor), outcome, roll);
+    const [cls, label] = OUTCOME_LABELS[outcome];
     const applied = flag.applied.find((a) => a.uuid === t.uuid);
     const may = canEdit && hasHp(actor) && actor.isOwner;
     let btn = "<span></span>";
@@ -121,8 +127,9 @@ async function onDamageAction(message: ChatMessage.Implementation, flag: DamageF
     const t = flag.targets.find((x) => x.uuid === uuid);
     const actor = actorOf(uuid);
     if (!t || !hasHp(actor) || applied.some((a) => a.uuid === uuid)) return;
-    const n = damageFor(targetInfo(actor), t.outcome, roll).n;
-    if (n > 0) applied.push(await take(actor, n, uuid, t.name, t.outcome));
+    const outcome = rowOutcome(flag, t);
+    const n = damageFor(targetInfo(actor), outcome, roll).n;
+    if (n > 0) applied.push(await take(actor, n, uuid, t.name, outcome));
   };
   if (action === "apply") await applyRow(button.dataset["uuid"] ?? "");
   else if (action === "apply-all") for (const t of flag.targets) await applyRow(t.uuid);
@@ -179,6 +186,26 @@ function addTokenImage(message: ChatMessage.Implementation, html: HTMLElement): 
   html.querySelector(".message-header")?.prepend(img);
 }
 
+/** A Block or Deflect card's result against the attack total (mockup 2). */
+function reactionLive(flag: ReactionFlag): string {
+  const done = flag.kind === "Block" ? "Blocked" : "Deflected";
+  const text = flag.success ? `${done}: attack negated` : `Not ${done.toLowerCase()}`;
+  return `<div class="targets"><div class="target"><span>DC ${flag.dc}: ${text}</span><span class="result ${flag.success ? "negated" : "miss"}">${flag.success ? "Success" : "Failed"}</span></div></div>`;
+}
+
+/**
+ * A Block or Deflect card changes what its attack and that attack's damage cards show, so they are
+ * drawn again when it is made or rerolled. Hooked to createChatMessage and updateChatMessage.
+ */
+export function onReactionChange(message: ChatMessage.Implementation): void {
+  const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
+  if (!reaction) return;
+  for (const m of game.messages?.contents ?? []) {
+    const damage = m.getFlag("holocron", "damage") as DamageFlag | undefined;
+    if (m.id === reaction.attackId || damage?.attackId === reaction.attackId) void ui.chat?.updateMessage(m);
+  }
+}
+
 /** Fills a Holocron card's live part and wires its buttons. Hooked to renderChatMessageHTML. */
 export function renderCard(message: ChatMessage.Implementation, html: HTMLElement): void {
   const live = html.querySelector<HTMLElement>(".holocron-card .hc-live");
@@ -192,8 +219,10 @@ export function renderCard(message: ChatMessage.Implementation, html: HTMLElemen
   addTokenImage(message, html);
   const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
   const damage = message.getFlag("holocron", "damage") as DamageFlag | undefined;
+  const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   if (attack) live.innerHTML = attackLive(message, attack);
   else if (damage) live.innerHTML = damageLive(message, damage);
+  else if (reaction) live.innerHTML = reactionLive(reaction);
   if (canReroll(message)) live.insertAdjacentHTML("beforeend", `<div class="hint">Right-click this card: ${REROLL_LABEL}.</div>`);
   live.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-hc]");
@@ -201,87 +230,6 @@ export function renderCard(message: ChatMessage.Implementation, html: HTMLElemen
     button.disabled = true;
     void onAction(message, button).finally(() => { button.disabled = false; });
   });
-}
-
-const REROLL_LABEL = "Spend a Force Point: take a new roll";
-
-/** A check or attack card whose speaker the user owns and whose message the user may change. */
-function canReroll(message: ChatMessage.Implementation | undefined): message is ChatMessage.Implementation {
-  if (!message?.rolls.length) return false;
-  const flags = message.flags.holocron as Record<string, unknown> | undefined;
-  return Boolean(flags?.["check"] || flags?.["attack"]) && message.speakerActor?.isOwner === true && message.canUserModify(game.user, "update");
-}
-
-/**
- * A Force Point after a roll: "reroll and take the new roll" (rulings.md, The Force). The roll is
- * made the way the first was (advantage stays 2d20 keep the higher), replaces it in place with a
- * "Rerolled, was N" tag, and costs one Force Point once the card is updated. A power's bands, an
- * attack's per-target results and an Initiative score follow the new total; so do the unapplied rows
- * of a damage card already rolled from the attack, where a new natural 20 reads as a hit (its damage
- * was rolled already, so it is not doubled).
- */
-export async function forcePointReroll(message: ChatMessage.Implementation): Promise<void> {
-  const actor = message.speakerActor as Actor.Implementation | null;
-  if (!actor || !canReroll(message)) return;
-  const left = (actor.system as CharacterModel).forcePoints.value;
-  if (left < 1) {
-    ui.notifications?.warn(`${actor.name} has no Force Points left.`);
-    return;
-  }
-  const old = message.rolls[0]!;
-  const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
-  const check = message.getFlag("holocron", "check") as CheckFlag | undefined;
-  const power = message.getFlag("holocron", "power") as { itemId: string } | undefined;
-  const card = document.createElement("div");
-  card.innerHTML = message.content ?? "";
-  // Rolled again from the stored formula (a card from before it was stored uses the roll's own), or
-  // entered at the table the same way the first roll could be; closing the entry spends nothing.
-  const formula = check?.formula ?? attack?.formula ?? old.formula;
-  const atTable = rollsAtTable(actor) && check?.skill !== "initiative";
-  const title = card.querySelector(".card-title h4")?.textContent?.trim() ?? "Roll";
-  const entry = atTable ? await askCheckEntry(`${title}: Force Point reroll`, check?.advantage === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
-  if (!entry) return;
-  const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
-  const total = roll.total ?? 0;
-  card.querySelector(".dice-roll")?.replaceWith(foundry.utils.parseHTML(await roll.render()) as HTMLElement);
-  const tags = card.querySelector(".card-title .tags");
-  tags?.insertAdjacentHTML("beforeend", tagHtml(`Rerolled, was ${old.total ?? 0}`));
-  if (entry !== "foundry" && ![...(tags?.children ?? [])].some((t) => t.textContent === TABLE_TAG)) tags?.insertAdjacentHTML("beforeend", tagHtml(TABLE_TAG));
-
-  const update: Record<string, unknown> = {};
-  if (check) update["flags.holocron.check.total"] = total;
-  if (power) {
-    const item = actor.items.get(power.itemId);
-    const extra = card.querySelector(".hc-extra");
-    if (item && extra) {
-      const bands = powerBands(item as Item.Implementation, total);
-      extra.innerHTML = bands.html;
-      update["flags.holocron.power.reached"] = bands.reached;
-    }
-  }
-  let attackTargets: AttackFlag["targets"] = [];
-  if (attack) {
-    const natural = roll.dice[0]?.total ?? 0;
-    attackTargets = attack.targets.map((t) => {
-      const outcome = attackOutcome(natural, total, t.reflex);
-      return { ...t, outcome, hit: outcome === "hit" || outcome === "crit" };
-    });
-    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": natural === 20, "flags.holocron.attack.targets": attackTargets });
-  }
-  await message.update({ content: card.innerHTML, rolls: [roll], ...update } as never);
-  await actor.update({ system: { forcePoints: { value: left - 1 } } } as never);
-  if (check?.skill === "initiative") await setInitiative(actor, total);
-  if (!attack) return;
-  for (const m of game.messages?.contents ?? []) {
-    const damage = m.getFlag("holocron", "damage") as DamageFlag | undefined;
-    if (damage?.attackId !== message.id || !m.canUserModify(game.user, "update")) continue;
-    const targets = damage.targets.map((t) => {
-      const now = attackTargets.find((a) => a.uuid === t.uuid);
-      if (!now || damage.applied.some((a) => a.uuid === t.uuid)) return t;
-      return { ...t, outcome: now.outcome === "crit" ? "hit" as const : now.outcome };
-    });
-    await m.update({ "flags.holocron.damage.targets": targets } as never);
-  }
 }
 
 /** The chat log's right-click entry on check and attack cards (mockup 2). */

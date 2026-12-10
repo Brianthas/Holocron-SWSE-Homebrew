@@ -54,10 +54,18 @@ declare module "fvtt-types/configuration" {
         check?: CheckFlag;
         /** A Force power's check: the power and the bands its total reached (src/dice/force.ts). */
         power?: { itemId: string; reached: number[] };
+        /** A Block or Deflect made against an attack (src/dice/reaction.ts). */
+        reaction?: ReactionFlag;
         /** A long rest's changes, one line each (src/rest.ts). */
         rest?: string[];
         /** New Day's changes per character name. */
         newDay?: Record<string, string[]>;
+      };
+    };
+    Actor: {
+      holocron: {
+        /** Dueling Stance uses since the start of the character's last turn (src/dice/reaction.ts). */
+        dueling?: { uses: number };
       };
     };
     ActiveEffect: {

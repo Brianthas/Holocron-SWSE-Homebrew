@@ -152,6 +152,17 @@
   a finished total; for damage, the total of the dice. "Roll in Foundry" rolls as usual, and closing
   the entry rolls nothing. Cards are tagged "Rolled at the table". Initiative always rolls in
   Foundry.
+- Dueling Stance (mockup 2). When an attack hits a character with the Dueling Stance talent and a
+  lightsaber in hands (a wielded lightsaber is an ignited one), a prompt opens for that character's
+  owners and the GM: Block against a melee attack, Deflect against a ranged one, at Use the Force
+  against the attack total, -5 for each use since the start of the character's last turn (-2 with
+  Shii-Cho). The first answer closes the other prompts. A success negates the attack: the attack
+  card reads Blocked or Deflected, and its damage card gives that target 0, "Dueling Stance:
+  negated". Deflect is not offered against the Flamethrower, the Grenade or Sonic damage. Soresu
+  rerolls a failed check once, for free, also after a Force Point reroll fails; a Force Point
+  reroll that turns the check around changes the attack and damage cards with it. The count starts
+  again at the start of the character's turn in combat, and when the combat ends. Awareness and
+  flat-footed are the player's call: "Don't react" closes the prompt.
 - Check and power cards share the attack card's layout: a title (the skill, or the power), tags (a
   Force Point spent before the roll, a power's descriptors and action), the roll, and a power's
   target line and DC bands.

@@ -1,6 +1,7 @@
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
+import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
 
@@ -18,6 +19,8 @@ export interface AttackFlag {
   targets: AttackTarget[];
   /** The roll's formula, so a Force Point reroll rolls or enters it again. */
   formula: string;
+  /** What Dueling Stance answers this attack with, or null for none (rules/dueling.ts). */
+  reaction: ReactionKind | null;
 }
 
 /** One row of a damage card: a target and how the card treats it. */
@@ -93,8 +96,10 @@ export async function rollAttack(actor: Actor.Implementation, weapon: Item.Imple
     return [{ name: token.name ?? target.name, uuid: token.document.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit" }];
   });
 
-  const flag: AttackFlag = { weapon: weapon.name, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula };
   const type = damageTypeOf(data);
+  const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
+  const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
+  const flag: AttackFlag = { weapon: weapon.name, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
