@@ -1,6 +1,12 @@
+import { ABILITY_LABELS } from "../config/abilities.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
-import { SKILL_KEYS, type SkillKey } from "../config/skills.ts";
+import { POWER_DAMAGE } from "../config/power-damage.ts";
+import { SKILL_KEYS, SKILLS, type SkillKey } from "../config/skills.ts";
+import type { CharacterModel } from "../data/actor/character.ts";
+import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
+import { bandDice, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
+import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
@@ -21,13 +27,69 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
   const skill = (SKILL_KEYS as readonly string[]).includes(data.skill) ? (data.skill as SkillKey) : "useTheForce";
   return rollCheck(actor, skill, options, (total) => {
     const { html, reached } = powerBands(power, total);
+    const targets = judgeTargets(power.name ?? "", total);
+    const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, ...(targets ? { targets } : {}) };
     return {
       title: power.name ?? "",
       tags: [...data.descriptors.map((d) => FORCE_DESCRIPTORS[d]), actionTag(data.action)].filter(Boolean),
       extra: html,
       flavor: `Use the Force (${escape(power.name ?? "")})`,
-      flags: { power: { itemId: power.id, reached } },
+      flags: { power: flag },
     };
+  });
+}
+
+/** One target of a damaging power: the defense the check met or not, Fortitude's size bonus included. */
+export interface PowerTarget { name: string; uuid: string; defense: number | null; sizeBonus: number; outcome: Outcome }
+export interface PowerFlag { itemId: string; name: string; reached: number[]; targets?: PowerTarget[] }
+
+/**
+ * The user's targets, judged for a power that deals damage (config/power-damage.ts): against the
+ * defense it names, meeting it counts, Fortitude with "a size modifier" where the text adds one. A
+ * power that names no defense lists its targets unjudged. Undefined for a power with no damage.
+ */
+export function judgeTargets(name: string, total: number): PowerTarget[] | undefined {
+  const spec = POWER_DAMAGE[name];
+  if (!spec) return undefined;
+  return [...game.user.targets].flatMap((token) => {
+    const actor = token.actor;
+    if (!actor) return [];
+    const s = actor.system as Partial<CharacterModel>;
+    const base = spec.defense ? s.defenses?.[spec.defense]?.total ?? null : null;
+    const sizeBonus = base !== null && spec.sizeBonus ? fortitudeSizeBonus(String(s.size ?? "")) : 0;
+    const defense = base === null ? null : base + sizeBonus;
+    return [{ name: token.name ?? actor.name, uuid: token.document.uuid ?? "", defense, sizeBonus, outcome: spec.defense ? powerOutcome(total, defense) : "untargeted" }];
+  });
+}
+
+/** Re-judges a power's targets for a new total (a reroll). */
+export const rejudge = (targets: PowerTarget[], name: string, total: number): PowerTarget[] =>
+  POWER_DAMAGE[name]?.defense ? targets.map((t) => ({ ...t, outcome: powerOutcome(total, t.defense) })) : targets;
+
+/** A power card that can roll damage: a damaging power whose check reached a band with dice. */
+export function powerDamageDice(power: Item.Implementation, flag: PowerFlag): string | null {
+  if (!POWER_DAMAGE[flag.name] || !flag.reached.length) return null;
+  const band = (power.system as unknown as PowerData).bands[Math.max(...flag.reached)];
+  return band ? bandDice(band.text) : null;
+}
+
+/**
+ * A damaging power's damage: the dice of the highest band its check reached, plus the casting
+ * modifier, the modifier of the ability Use the Force uses; no half level (rulings.md, The Force).
+ * Rows follow the card's judged targets; a target the check did not meet takes half for Force Grip
+ * and nothing otherwise.
+ */
+export async function rollPowerDamage(actor: Actor.Implementation, power: Item.Implementation, message: ChatMessage.Implementation): Promise<ChatMessage.Implementation | null> {
+  const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
+  const spec = flag ? POWER_DAMAGE[flag.name] : undefined;
+  const dice = flag ? powerDamageDice(power, flag) : null;
+  if (!flag || !spec || !dice) return null;
+  const ability = SKILLS.useTheForce.ability;
+  const mod = (actor.system as CharacterModel).scores[ability].mod;
+  const formula = `${dice}${mod ? ` ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}[${ABILITY_LABELS[ability]}]` : ""}`;
+  return postDamage(actor, {
+    name: flag.name, formula, modifier: mod, crit: false, type: spec.type, group: "", halfOnMiss: spec.halfOnMiss, attackId: message.id ?? null,
+    ...(flag.targets ? { targets: flag.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })) } : {}),
   });
 }
 

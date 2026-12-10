@@ -161,14 +161,30 @@ export async function rollDamage(
   const system = (damageFrom ?? actor).system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string; halfOnMiss?: boolean };
   const damage = system.damageFor(data);
-  let formula = damage.formula;
-  // At the table the dice's total is entered and the modifiers added; closing the entry rolls nothing.
+  const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
+  return postDamage(actor, {
+    name: weapon.name, formula: damage.formula, modifier: damage.flat.total, crit, type: damageTypeOf(data), group: data.group,
+    halfOnMiss: data.halfOnMiss === true, attackId: attack?.id ?? null,
+    targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
+  });
+}
+
+/**
+ * Rolls a damage formula and posts its card. At the table the leading dice's total is entered and the
+ * modifiers added; closing the entry rolls nothing. Rows are `targets`, or the current targets at full
+ * damage. A critical doubles the whole result.
+ */
+export async function postDamage(actor: Actor.Implementation, spec: {
+  name: string; formula: string; modifier: number; crit: boolean; type: string; group: string; halfOnMiss: boolean;
+  attackId: string | null; targets?: DamageTarget[] | undefined;
+}): Promise<ChatMessage.Implementation | null> {
+  let formula = spec.formula;
   const dice = /^\s*(\d+)d(\d+)/.exec(formula);
   let entered = false;
   if (dice && rollsAtTable(actor)) {
     const entry = await askTable({
-      title: `${weapon.name}: damage`, what: `${dice[0].trim()}${crit ? " (critical: the whole result doubles)" : ""}`,
-      faceLabel: `Total of your ${dice[0].trim()}`, faces: Number(dice[1]) * Number(dice[2]), modifier: damage.flat.total, allowTotal: false,
+      title: `${spec.name}: damage`, what: `${dice[0].trim()}${spec.crit ? " (critical: the whole result doubles)" : ""}`,
+      faceLabel: `Total of your ${dice[0].trim()}`, faces: Number(dice[1]) * Number(dice[2]), modifier: spec.modifier, allowTotal: false,
     });
     if (!entry) return null;
     if (entry !== "foundry") {
@@ -176,22 +192,19 @@ export async function rollDamage(
       entered = true;
     }
   }
-  const roll = await new Roll(crit ? `(${formula}) * 2` : formula).evaluate();
-  const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
-  const targets: DamageTarget[] = attackFlag
-    ? attackFlag.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome }))
-    : userTargets().flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.uuid ?? "", outcome: "untargeted" as const }] : []));
-  const type = damageTypeOf(data);
+  const roll = await new Roll(spec.crit ? `(${formula}) * 2` : formula).evaluate();
+  const targets: DamageTarget[] = spec.targets
+    ?? userTargets().flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.uuid ?? "", outcome: "untargeted" as const }] : []));
   const flag: DamageFlag = {
-    weapon: weapon.name, type, group: data.group, halfOnMiss: data.halfOnMiss === true, total: roll.total ?? 0, crit,
-    attackId: attack?.id ?? null, targets, applied: [], selected: null,
+    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, total: roll.total ?? 0, crit: spec.crit,
+    attackId: spec.attackId, targets, applied: [], selected: null,
   };
-  const tags = [...(type ? [type] : []), ...(crit ? ["Critical"] : []), ...(flag.halfOnMiss ? ["Half damage on a miss"] : []), ...(entered ? [TABLE_TAG] : [])];
+  const tags = [...(spec.type ? [spec.type] : []), ...(spec.crit ? ["Critical"] : []), ...(spec.halfOnMiss ? ["Half damage on a miss"] : []), ...(entered ? [TABLE_TAG] : [])];
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
-    flavor: `${escape(weapon.name)} damage`,
-    content: await cardHtml(`${weapon.name} damage`, tags, roll),
+    flavor: `${escape(spec.name)} damage`,
+    content: await cardHtml(`${spec.name} damage`, tags, roll),
     flags: { holocron: { damage: flag } },
   } as never);
   return (message as ChatMessage.Implementation | undefined) ?? null;

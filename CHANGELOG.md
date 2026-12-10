@@ -163,6 +163,16 @@
   reroll that turns the check around changes the attack and damage cards with it. The count starts
   again at the start of the character's turn in combat, and when the combat ends. Awareness and
   flat-footed are the player's call: "Don't react" closes the prompt.
+- Force power damage, for the twelve powers whose DC bands give dice. The card judges each target
+  against the defense the power's text names (Force Blast and Ionize Reflex; Corruption, Force Grip,
+  Force Scream and Force Whirlwind Fortitude, with "a size modifier": Large +5, Huge +10, Gargantuan
+  +20, Colossal +50; Memory Walk and Mind Shard Will), meeting it counting; the GM sees each margin.
+  Roll damage rolls the highest band reached plus the casting modifier, the modifier of the ability
+  Use the Force uses, with no half level (rulings.md, The Force), onto the usual damage card: a
+  target the check did not meet takes nothing, or half for Force Grip. Detonate, Force Light, Force
+  Storm and Hatred name no defense and list their targets unjudged. Battle Strike, Convection and
+  Sarlacc Sweep add to the character's own attacks and roll nothing on the card. A Force Point
+  reroll re-judges the targets, and a damage card already rolled follows.
 - First Aid from someone else: a "Healed by someone" card in the sidebar (mockup 1). Heal asks how
   far the healer's Treat Injury check beat DC 20, or DC 30 while Dying, and heals this character's
   healing (Hit Die + CON + level + healing received) plus that amount, up to the maximum; a Dying

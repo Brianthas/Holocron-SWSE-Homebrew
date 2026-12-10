@@ -1,9 +1,9 @@
 import type { CharacterModel } from "../data/actor/character.ts";
-import { attackOutcome } from "../rules/damage.ts";
+import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { negates } from "../rules/dueling.ts";
 import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { setInitiative, type CheckFlag } from "./check.ts";
-import { powerBands } from "./force.ts";
+import { powerBands, rejudge, type PowerFlag } from "./force.ts";
 import type { ReactionFlag } from "./reaction.ts";
 import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
 
@@ -32,7 +32,7 @@ async function rerollCard(
   const old = message.rolls[0]!;
   const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
   const check = message.getFlag("holocron", "check") as CheckFlag | undefined;
-  const power = message.getFlag("holocron", "power") as { itemId: string } | undefined;
+  const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   const card = document.createElement("div");
   card.innerHTML = message.content ?? "";
@@ -60,25 +60,32 @@ async function rerollCard(
       update["flags.holocron.power.reached"] = bands.reached;
     }
   }
-  let attackTargets: AttackFlag["targets"] = [];
+  // The targets a damage card already rolled from this card should follow: an attack's, or a power's.
+  let followed: { uuid: string; outcome: Outcome }[] | null = null;
   if (attack) {
     const natural = roll.dice[0]?.total ?? 0;
-    attackTargets = attack.targets.map((t) => {
+    const targets = attack.targets.map((t) => {
       const outcome = attackOutcome(natural, total, t.reflex);
       return { ...t, outcome, hit: outcome === "hit" || outcome === "crit" };
     });
-    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": natural === 20, "flags.holocron.attack.targets": attackTargets });
+    followed = targets;
+    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": natural === 20, "flags.holocron.attack.targets": targets });
+  }
+  if (power?.targets) {
+    const targets = rejudge(power.targets, power.name, total);
+    followed = targets;
+    update["flags.holocron.power.targets"] = targets;
   }
   await message.update({ content: card.innerHTML, rolls: [roll], ...update } as never);
   // The cost is paid as soon as the card shows the new roll, before anything follows it.
   await afterCard();
   if (check?.skill === "initiative") await setInitiative(actor, total);
-  if (!attack) return true;
+  if (!followed) return true;
   for (const m of game.messages?.contents ?? []) {
     const damage = m.getFlag("holocron", "damage") as DamageFlag | undefined;
     if (damage?.attackId !== message.id || !m.canUserModify(game.user, "update")) continue;
     const targets = damage.targets.map((t) => {
-      const now = attackTargets.find((a) => a.uuid === t.uuid);
+      const now = followed.find((a) => a.uuid === t.uuid);
       if (!now || damage.applied.some((a) => a.uuid === t.uuid)) return t;
       return { ...t, outcome: now.outcome === "crit" ? "hit" as const : now.outcome };
     });

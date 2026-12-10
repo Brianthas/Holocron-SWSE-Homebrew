@@ -1,0 +1,191 @@
+/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Hooks, MouseEvent, document, setTimeout */
+// Force power damage (rulings.md, The Force; config/power-damage.ts), evaluated inside the running
+// client by tools/checks/run.ts. The powers are the converted compendium documents. Dice are forced
+// through CONFIG.Dice.randomUniform (core maps u to the face ceil((1 - u) * faces), dice.mjs:366) and
+// put back afterwards; every wait gives up after 20 seconds so a missing event fails its step.
+//
+// Refuses any world but holocron-testing. Documents it creates carry flags.holocron.powersFixture;
+// the previous run's are listed and deleted by id before new ones are made.
+
+(async () => {
+if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
+  return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
+}
+const realUniform = foundry.dice.MersenneTwister.random;
+if (CONFIG.Dice.randomUniform !== realUniform) return JSON.stringify({ refused: "CONFIG.Dice.randomUniform is not core's; reload the client" });
+const results = [];
+const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
+const FLAG = { holocron: { powersFixture: true } };
+
+const oldActors = game.actors.filter((a) => a.getFlag("holocron", "powersFixture")).map((a) => a.id);
+const oldScenes = game.scenes.filter((s) => s.getFlag("holocron", "powersFixture")).map((s) => s.id);
+if (oldActors.length) await Actor.deleteDocuments(oldActors);
+if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
+check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
+
+const pack = game.packs.get("holocron.force-powers");
+const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike"];
+const sources = [];
+for (const name of POWERS) {
+  const id = pack.index.find((e) => e.name === name)?._id;
+  sources.push(id ? (await pack.getDocument(id)).toObject() : null);
+}
+check("the five powers load from the compendium", sources.every(Boolean), { found: sources.map((s) => s?.name ?? null) });
+
+const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
+  const classId = foundry.utils.randomID();
+  return Actor.create({
+    name, type: "character", flags: FLAG,
+    system: { abilities: { str: { base: 10 }, dex: { base: 10 }, con: { base: 10 }, int: { base: 10 }, wis: { base: 10 }, cha: { base: 10 }, ...abilities }, progression: [{ class: classId }], ...system },
+    items: [{ _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } }, ...items],
+  });
+};
+const human = { name: "Human", type: "species", system: { size: "medium" } };
+// WIS 14: the casting modifier is +2.
+const caster = await character("Powers Caster", { abilities: { wis: { base: 14 } }, items: [human, ...sources], system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 3 } } });
+const near = await character("Powers Near", { items: [human], system: { hp: { value: 40, temp: 0 } } });
+const far = await character("Powers Far", { abilities: { dex: { base: 18 } }, items: [human], system: { hp: { value: 40, temp: 0 }, defensePoints: { reflex: 2 } } });
+const big = await character("Powers Large", { items: [{ name: "Powers Large Kind", type: "species", system: { size: "large" } }], system: { hp: { value: 40, temp: 0 } } });
+const droid = await character("Powers Droid", { items: [{ name: "Powers Droid Model", type: "species", system: { size: "medium", droid: true } }], system: { hp: { value: 40, temp: 0 } } });
+const utf = caster.system.skillTotals.useTheForce.total;
+const def = (a, d) => a.system.defenses[d].total;
+check("fixtures: Far's Reflex is above Near's; the Large target's size is large; casting modifier +2",
+  def(far, "reflex") > def(near, "reflex") + 3 && big.system.size === "large" && caster.system.scores.wis.mod === 2,
+  { utf, near: def(near, "reflex"), far: def(far, "reflex"), bigFort: def(big, "fortitude"), size: big.system.size });
+
+const scene = await Scene.create({ name: "Powers Range", width: 1400, height: 800, grid: { size: 100 }, flags: FLAG });
+await scene.view();
+const tokens = await scene.createEmbeddedDocuments("Token", await Promise.all([caster, near, far, big, droid].map(async (a, i) => ({ ...(await a.getTokenDocument({ x: 100 + i * 250, y: 300 })).toObject(), actorLink: true }))));
+const tokenOf = (actor) => canvas.tokens.get(tokens.find((t) => t.actorId === actor.id).id);
+const target = (...actors) => {
+  game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));
+  actors.forEach((a, i) => tokenOf(a).setTarget(true, { releaseOthers: i === 0 }));
+};
+
+const forced = [];
+const force = (die, ...faces) => forced.push(...faces.map((f) => 1 - (f - 0.5) / die));
+CONFIG.Dice.randomUniform = () => (forced.length ? forced.shift() : realUniform());
+const waitHook = (name, test = () => true, ms = 20000) => new Promise((resolve) => {
+  const id = Hooks.on(name, (doc, ...rest) => { if (!test(doc, ...rest)) return; Hooks.off(name, id); resolve(doc); });
+  setTimeout(() => { Hooks.off(name, id); resolve(null); }, ms);
+});
+const shown = async (message) => {
+  await ui.chat.updateMessage(message);
+  return ui.chat.element.querySelector(`.message[data-message-id="${message.id}"]`);
+};
+const rows = (el) => [...(el?.querySelectorAll(".dmg-row:not(.sel-row), .hc-live .target") ?? [])].map((r) => ({
+  text: r.querySelector("div > div, span")?.textContent.trim(), result: r.querySelector(".result")?.textContent.trim(),
+  n: r.querySelector(".dmg-final")?.textContent.trim(), chips: [...r.querySelectorAll(".dchip")].map((c) => c.textContent.trim()),
+}));
+const sheet = caster.sheet;
+await sheet.render({ force: true });
+const cast = async (name, face) => {
+  force(20, face);
+  const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "power")));
+  sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${caster.items.getName(name).id}"]`)
+    ?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
+  const message = await made;
+  return { message, el: message ? await shown(message) : null };
+};
+const damageButton = (el) => el?.querySelector('button[data-hc="power-damage"]');
+const rollDamage = async (el, die, ...faces) => {
+  force(die, ...faces);
+  const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+  damageButton(el)?.click();
+  const message = await made;
+  return { message, el: message ? await shown(message) : null };
+};
+
+try {
+  // Force Blast at Near and Far: a total of 15 (DC 15 band, 2d6) meets Near's Reflex and misses Far's.
+  target(near, far);
+  const blast = await cast("Force Blast", 15 - utf);
+  const b = rows(blast.el);
+  check(`Force Blast at ${blast.message?.rolls[0].total}: Near Hit, Far Miss, the GM sees each margin, and Roll damage offers the DC 15 band's 2d6 + casting modifier`,
+    blast.message?.rolls[0].total === 15 && b[0]?.result === "Hit" && b[0].text.includes(`vs Reflex ${def(near, "reflex")}, by ${15 - def(near, "reflex")}`)
+    && b[1]?.result === "Miss" && b[1].text.includes(`missed by ${def(far, "reflex") - 15}`) && damageButton(blast.el)?.textContent.trim() === "Roll damage (2d6 + casting modifier)",
+    { rows: b, button: damageButton(blast.el)?.textContent.trim() });
+  const bd = await rollDamage(blast.el, 6, 4, 5);
+  const bdRows = rows(bd.el);
+  check("its damage is 2d6 (forced 9) + WIS 2 = 11, no half level; Near takes 11, Far's miss takes 0",
+    bd.message?.rolls[0].total === 11 && bd.message.rolls[0].formula === "2d6 + 2[WIS]" && bdRows[0]?.n === "11" && bdRows[1]?.n === "0" && bdRows[1].chips.includes("Miss: no damage"),
+    { formula: bd.message?.rolls[0].formula, total: bd.message?.rolls[0].total, rows: bdRows });
+
+  // A Force Point reroll of the Blast to a natural 20 re-judges Far, and the damage card follows.
+  const menuEntry = async (card) => {
+    const id = card.dataset.messageId;
+    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await new Promise((r) => setTimeout(r, 0));
+    const before = new Set(document.querySelectorAll("#context-menu"));
+    let clicked = null;
+    let sent = 0;
+    for (const end = Date.now() + 10000; Date.now() < end;) {
+      const open = [...document.querySelectorAll("#context-menu")].some((m) => !before.has(m));
+      if (!clicked?.isConnected || (!open && Date.now() - sent > 1500)) {
+        clicked = ui.chat.element.querySelector(`.message[data-message-id="${id}"]`);
+        clicked?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
+        sent = Date.now();
+      }
+      const menu = [...document.querySelectorAll("#context-menu")].find((m) => !before.has(m));
+      const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === "Spend a Force Point: take a new roll");
+      if (item) return item;
+      await new Promise((r) => setTimeout(r, 0));
+    }
+    return null;
+  };
+  const entry = await menuEntry(blast.el);
+  if (entry) {
+    force(20, 20);
+    const both = Promise.all([waitHook("updateChatMessage", (m) => m.id === blast.message.id), waitHook("updateChatMessage", (m) => m.id === bd.message.id)]);
+    entry.click();
+    await both;
+  }
+  const after = rows(await shown(blast.message));
+  const afterDamage = rows(await shown(bd.message));
+  check("a Force Point reroll to a natural 20 turns Far to Hit on the power card, and the damage card's Far row follows (11)",
+    entry && after[1]?.result === "Hit" && afterDamage[1]?.result === "Hit" && afterDamage[1].n === "11", { entry: Boolean(entry), power: after, damage: afterDamage });
+
+  // Force Grip at the Large target: Fortitude gets +5 for Large, so 15 meets the bare Fortitude but misses; half damage.
+  target(big);
+  const bigFort = def(big, "fortitude");
+  const grip = await cast("Force Grip", 15 - utf);
+  const g = rows(grip.el);
+  const gd = await rollDamage(grip.el, 6, 3, 3);
+  const gdRows = rows(gd.el);
+  check(`Force Grip at 15 against the Large target's Fortitude ${bigFort} + 5 for size: a Miss (it meets the bare ${bigFort}), and the miss takes half of 6 + 2`,
+    15 >= bigFort && 15 < bigFort + 5 && g[0]?.result === "Miss" && g[0].text.includes(`vs Fortitude ${bigFort + 5} (size +5)`)
+    && gd.message?.rolls[0].total === 8 && gdRows[0]?.n === "4" && gdRows[0].chips.includes("Miss: half (8 to 4)"),
+    { fort: bigFort, power: g, damage: gdRows });
+
+  // Ionize at Near (organic) and the droid: both hit at 20 (DC 20 band, 4d6 Ion); an organic takes no Ion damage.
+  target(near, droid);
+  const ion = await cast("Ionize", 20 - utf);
+  const id = await rollDamage(ion.el, 6, 3, 3, 3, 3);
+  const idRows = rows(id.el);
+  check("Ionize: 4d6 (12) + 2 Ion; Near is immune as an organic, the droid takes 14",
+    rows(ion.el).every((r) => r.result === "Hit") && id.message?.rolls[0].total === 14 && idRows[0]?.n === "0" && idRows[0].chips.includes("Organic: immune to Ion") && idRows[1]?.n === "14",
+    { power: rows(ion.el), damage: idRows });
+
+  // Hatred names no defense: its targets are listed, not judged, and take the damage in full.
+  target(near);
+  const hatred = await cast("Hatred", 15 - utf);
+  const hd = await rollDamage(hatred.el, 6, 4);
+  check("Hatred names no defense: the target reads Targeted and takes 1d6 (4) + 2 in full",
+    rows(hatred.el)[0]?.result === "Targeted" && !rows(hatred.el)[0].text.includes("vs") && hd.message?.rolls[0].total === 6 && rows(hd.el)[0]?.n === "6",
+    { power: rows(hatred.el), damage: rows(hd.el) });
+
+  // Battle Strike adds to the caster's next attack: its card offers no damage roll.
+  const strike = await cast("Battle Strike", 20 - utf);
+  check("Battle Strike's card offers no Roll damage", strike.message && !damageButton(strike.el), { button: damageButton(strike.el)?.textContent ?? null });
+
+  // A check below every band offers no damage.
+  target(near);
+  const weak = await cast("Force Blast", 1);
+  check("a Force Blast below DC 15 offers no Roll damage", weak.message && !damageButton(weak.el), { total: weak.message?.rolls[0].total });
+} finally {
+  CONFIG.Dice.randomUniform = realUniform;
+  game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));
+}
+check("every forced die was used", forced.length === 0, { left: forced.length });
+await sheet.close();
+return JSON.stringify({ world: game.world.id, build: globalThis.CONFIG?.HOLOCRON?.buildId, results });
+})();

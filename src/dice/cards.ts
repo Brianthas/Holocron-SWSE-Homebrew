@@ -4,6 +4,8 @@ import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as Targ
 import { groupLabel, rollDamage, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
 import { canReroll, forcePointReroll, REROLL_LABEL } from "./reroll.ts";
+import { POWER_DAMAGE } from "../config/power-damage.ts";
+import { powerDamageDice, rollPowerDamage, type PowerFlag } from "./force.ts";
 
 /**
  * Attack and damage cards (mockup 2). The stored content holds the title, tags and roll; the part
@@ -173,6 +175,12 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
     await rollDamage(actor, weapon as Item.Implementation, { crit: attack.crit, attack: message, ...(attack.redirectFrom ? { damageFrom: owner } : {}) });
   } else if (reaction) await onCounterAction(message, reaction, action);
   else if (damage) await onDamageAction(message, damage, action, button);
+  else if (action === "power-damage") {
+    const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
+    const actor = message.speakerActor as Actor.Implementation | null;
+    const item = power ? actor?.items.get(power.itemId) : undefined;
+    if (actor && item) await rollPowerDamage(actor, item as Item.Implementation, message);
+  }
 }
 
 /** The speaker's token image in the card head (mockup 2), from the speaking token, else the actor's prototype. */
@@ -188,6 +196,31 @@ function addTokenImage(message: ChatMessage.Implementation, html: HTMLElement): 
   img.src = src;
   img.alt = "";
   html.querySelector(".message-header")?.prepend(img);
+}
+
+const DEFENSE_NAMES = { reflex: "Reflex", fortitude: "Fortitude", will: "Will" } as const;
+
+/**
+ * A damaging power's card: each target judged against the defense its text names (the GM sees the
+ * margin, and Fortitude's size bonus), and Roll damage for the owner while a band with dice is reached.
+ */
+function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string {
+  const spec = POWER_DAMAGE[flag.name];
+  if (!spec) return "";
+  const total = message.rolls[0]?.total ?? 0;
+  const gm = game.user.isGM;
+  const rows = (flag.targets ?? []).map((t) => {
+    const [cls, label] = OUTCOME_LABELS[t.outcome];
+    const name = spec.defense ? DEFENSE_NAMES[spec.defense] : "";
+    const margin = t.defense === null ? `no ${name} Defense set`
+      : `vs ${name} ${t.defense}${t.sizeBonus ? ` (size +${t.sizeBonus})` : ""}, ${total >= t.defense ? `by ${total - t.defense}` : `missed by ${t.defense - total}`}`;
+    return `<div class="target"><span>${escape(t.name)}${gm && spec.defense ? ` <span class="gm-only">${escape(margin)}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
+  }).join("");
+  const actor = message.speakerActor as Actor.Implementation | null;
+  const item = actor?.items.get(flag.itemId);
+  const dice = item ? powerDamageDice(item as Item.Implementation, flag) : null;
+  const button = actor?.isOwner && dice ? `<div class="btns"><button type="button" class="btn primary" data-hc="power-damage">Roll damage (${dice} + casting modifier)</button></div>` : "";
+  return `${rows ? `<div class="targets">${rows}</div>` : ""}${button}`;
 }
 
 /** A Block or Deflect card's result against the attack total (mockup 2). */
@@ -233,9 +266,11 @@ export function renderCard(message: ChatMessage.Implementation, html: HTMLElemen
   const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
   const damage = message.getFlag("holocron", "damage") as DamageFlag | undefined;
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
+  const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
   if (attack) live.innerHTML = attackLive(message, attack);
   else if (damage) live.innerHTML = damageLive(message, damage);
   else if (reaction) live.innerHTML = reactionLive(reaction);
+  else if (power) live.innerHTML = powerLive(message, power);
   if (canReroll(message)) live.insertAdjacentHTML("beforeend", `<div class="hint">Right-click this card: ${REROLL_LABEL}.</div>`);
   live.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-hc]");
