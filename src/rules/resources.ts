@@ -73,6 +73,15 @@ export function healing({ hitDice, conMod, level, bonuses = [] }: {
 export const healTo = (current: number, amount: number, max: number): number => Math.max(current, Math.min(max, current + amount));
 
 /**
+ * First Aid (episode-vii, Healing): "a DC 20 Treat Injury check. For every point you exceed the DC you
+ * heal an additional +1." On a Dying character it is "DC 30, which heals them as normal (beginning
+ * from 0 HP)".
+ */
+export const firstAidDc = (dying: boolean): number => (dying ? 30 : 20);
+export const firstAidTo = (current: number, amount: number, max: number, dying: boolean): number =>
+  healTo(dying ? Math.max(current, 0) : current, amount, max);
+
+/**
  * The sheet's hit point box: a whole number sets the value, "-n" takes damage and "+n" heals from the
  * current value. Anything else is null and changes nothing. The box records what is typed; healing
  * that has a cap applies it where the healing is rolled.

@@ -163,6 +163,11 @@
   reroll that turns the check around changes the attack and damage cards with it. The count starts
   again at the start of the character's turn in combat, and when the combat ends. Awareness and
   flat-footed are the player's call: "Don't react" closes the prompt.
+- First Aid from someone else: a "Healed by someone" card in the sidebar (mockup 1). Heal asks how
+  far the healer's Treat Injury check beat DC 20, or DC 30 while Dying, and heals this character's
+  healing (Hit Die + CON + level + healing received) plus that amount, up to the maximum; a Dying
+  character's healing starts from 0 hit points (episode-vii, Healing). At the table the die's face
+  goes in the same dialog. The card shows the hit points before and after.
 - Redirection Stance: after a successful Block or Deflect, the reaction card offers the one free
   counter-attack per turn to the character's owners. Redirect Shot, after deflecting a single
   blaster bolt (a ranged Energy, Stun or Ion attack): the character's own ranged attack (base

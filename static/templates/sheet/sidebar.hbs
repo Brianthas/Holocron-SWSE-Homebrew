@@ -26,6 +26,16 @@
   </div>
   {{/unless}}
 
+  {{#if firstAid.heals}}
+  <div class="block">
+    <div class="resource-card" data-resource="firstAid">
+      <div class="row"><span class="label">Healed by someone</span></div>
+      <div class="row"><span>Heals <span class="num heals" data-tooltip-html="{{secondWind.healsTooltip}}">{{firstAid.heals}}</span> + over DC {{firstAid.dc}}</span>
+        <button type="button" class="btn" data-action="firstAid" {{#unless firstAid.canUse}}disabled{{/unless}}>Heal</button></div>
+    </div>
+  </div>
+  {{/if}}
+
   <div class="block">
     <span class="label">Defenses</span>
     {{#each defenses}}

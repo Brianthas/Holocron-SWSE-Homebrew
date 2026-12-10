@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { untyped } from "../src/rules/modifiers.ts";
 import {
-  averageHitDie, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, healTo, hitPointMax, hpEntry, hpState, languages,
+  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitPointMax, hpEntry, hpState, languages,
 } from "../src/rules/resources.ts";
 
 describe("Force Points per day (episode-vii)", () => {
@@ -87,5 +87,17 @@ describe("carrying (episode-vii, Equipment)", () => {
   it("doubles both with Extended Capacity", () => {
     const slots = carrySlots({ strScore: 12, strMod: 1, size: "medium", extendedCapacity: true });
     expect([slots.light.total, slots.kit.total]).toEqual([24, 4]);
+  });
+});
+
+describe("First Aid (episode-vii, Healing)", () => {
+  it("DC 20, or DC 30 on a Dying character", () => {
+    expect([firstAidDc(false), firstAidDc(true)]).toEqual([20, 30]);
+  });
+  it("heals from the current hit points up to the maximum; a Dying character's healing starts from 0", () => {
+    expect(firstAidTo(10, 12, 30, false)).toBe(22);
+    expect(firstAidTo(25, 12, 30, false)).toBe(30);
+    expect(firstAidTo(-8, 12, 30, true)).toBe(12);
+    expect(firstAidTo(-8, 12, 30, false)).toBe(4);
   });
 });

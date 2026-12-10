@@ -1,8 +1,8 @@
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
-import { healTo } from "../rules/resources.ts";
+import { firstAidDc, firstAidTo, healTo } from "../rules/resources.ts";
 import { cardHtml, labelledFormula } from "./attack.ts";
-import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
+import { askCheckEntry, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 
@@ -110,6 +110,63 @@ export async function useSecondWind(actor: Actor.Implementation): Promise<ChatMe
     rolls: [roll],
     flavor: `Second Wind: heals ${after - before} (${before} to ${after})`,
     flags: { holocron: { secondWind: { before, after, rolled: roll.total ?? 0 } } },
+  } as never);
+  return (message as ChatMessage.Implementation | undefined) ?? null;
+}
+
+/**
+ * First Aid from someone else (mockup 1, "Healed by someone"; episode-vii, Healing): this character's
+ * healing (Hit Die + CON + level + healing received) plus the amount the healer's Treat Injury check
+ * beat the DC by, 20, or 30 while Dying, when healing starts from 0 hit points. A failed check needs
+ * nothing here (Bryan, 2026-09-24): the button is not pressed. At the table the die's face is asked
+ * for in the same dialog; left blank, Foundry rolls it.
+ */
+export async function firstAid(actor: Actor.Implementation): Promise<ChatMessage.Implementation | null> {
+  const system = actor.system as CharacterModel;
+  if (!system.healing.die || system.hpState === "dead") return null;
+  const dying = system.hpState === "dying";
+  const dc = firstAidDc(dying);
+  const die = system.healing.die;
+  const table = rollsAtTable(actor);
+  const signed = (n: number) => (n < 0 ? `- ${Math.abs(n)}` : `+ ${n}`);
+  const content = `
+    <div class="hc-first-aid">
+      <p>Heals <b>1d${die} ${signed(system.healing.flat.total)}</b> (${["Hit Die", ...system.healing.flat.applied.filter((m) => m.value).map((m) => m.label)].map((l) => foundry.utils.escapeHTML(l)).join(", ")}) plus the amount over DC ${dc}.${dying ? " Dying: healing starts from 0 hit points." : ""}</p>
+      <label>Their check beat DC ${dc} by <input type="number" name="over" min="0" step="1" value="0"></label>
+      ${table ? `<label>Your d${die} <input type="number" name="face" min="1" max="${die}" step="1"></label>` : ""}
+    </div>`;
+  const answer = await foundry.applications.api.DialogV2.wait({
+    classes: ["holocron", "hc-table"],
+    window: { title: `Healed: First Aid (Treat Injury DC ${dc})` },
+    content,
+    buttons: [
+      { action: "cancel", label: "Cancel" },
+      {
+        action: "heal", label: "Heal", default: true,
+        callback: (_event: Event, button: HTMLButtonElement) => {
+          const form = button.form as HTMLFormElement;
+          const read = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.value.trim() ?? "";
+          return { over: Math.max(0, Math.floor(Number(read("over")) || 0)), face: read("face") };
+        },
+      },
+    ],
+    rejectClose: false,
+  } as never) as unknown as { over: number; face: string } | string | null;
+  if (!answer || typeof answer !== "object") return null;
+  const face = Number(answer.face);
+  const entered = table && Number.isInteger(face) && face >= 1 && face <= die;
+  const formula = `${entered ? enteredDice(`1d${die}`, face) : `1d${die}`}${labelledFormula("", system.healing.flat)}${answer.over ? ` + ${answer.over}[Over DC ${dc}]` : ""}`;
+  const roll = await new Roll(formula).evaluate();
+  const before = system.hp.value;
+  const after = firstAidTo(before, roll.total ?? 0, system.hpMax.total, dying);
+  await actor.update({ system: { hp: { value: after } } } as never);
+  const result = `<div class="targets"><div class="target"><span>Hit points ${before} to ${after}</span><span class="result hit">Healed</span></div></div>`;
+  const message = await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
+    rolls: [roll],
+    flavor: "First Aid",
+    content: await cardHtml("First Aid", ["Treat Injury", ...(entered ? [TABLE_TAG] : [])], roll, result),
+    flags: { holocron: { firstAid: { before, after, over: answer.over, dc } } },
   } as never);
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }

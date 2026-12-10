@@ -300,15 +300,22 @@ try {
   // there before this right-click: an old one belongs to another card.
   // The card is found by its message id at the moment of the right-click, and right-clicked again if
   // a re-render has replaced it: a detached element's event never reaches the chat log's listener.
+  // A previous menu's animated close can still be pending in a hidden tab; when it ends, its _close
+  // removes the menu element of the moment, which can be the new one (core context-menu.mjs close,
+  // _close). So wait for the old one to go, and right-click again if no menu has appeared.
   const menuEntry = async (card) => {
     const id = card.dataset.messageId;
+    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await new Promise((r) => setTimeout(r, 0));
     const before = new Set(document.querySelectorAll("#context-menu"));
     let clicked = null;
+    let sent = 0;
     // Bounded by time, not ticks: a hidden tab throttles timers, so twenty ticks can end too soon.
     for (const end = Date.now() + 10000; Date.now() < end;) {
-      if (!clicked?.isConnected) {
+      const open = [...document.querySelectorAll("#context-menu")].some((m) => !before.has(m));
+      if (!clicked?.isConnected || (!open && Date.now() - sent > 1500)) {
         clicked = ui.chat.element.querySelector(`.message[data-message-id="${id}"]`);
         clicked?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
+        sent = Date.now();
       }
       const menu = [...document.querySelectorAll("#context-menu")].find((m) => !before.has(m));
       const item = [...(menu?.querySelectorAll(".context-item") ?? [])].find((li) => li.textContent.trim() === REROLL);
@@ -571,6 +578,41 @@ try {
   const k9 = await duelAttack("Bow", 1);
   const re9 = await answer(k9.prompt, "react", 20);
   check("a deflected arrow offers no Redirect Shot", re9?.getFlag("holocron", "reaction")?.success && counterButton(await shown(re9)) === null, { button: counterButton(await shown(re9)) });
+
+  // 11c. First Aid from someone else ("Healed by someone", mockup 1): the scout's own sidebar card.
+  const scoutSheet = scout.sheet;
+  await scoutSheet.render({ force: true });
+  const healText = () => scoutSheet.element.querySelector('[data-resource="firstAid"] .heals')?.textContent.trim();
+  const flatHeal = Number(healText()?.split("+")[1] ?? 0);
+  const maxHp = scout.system.hpMax.total;
+  const firstAidOnce = async (over, face) => {
+    const asked = waitHook("renderDialogV2", (app) => app.options.classes?.includes("hc-table"));
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "firstAid")));
+    scoutSheet.element.querySelector('[data-action="firstAid"]')?.click();
+    const app = await asked;
+    const title = app?.element.querySelector(".window-title")?.textContent.trim();
+    if (!app) return { title };
+    app.element.querySelector('input[name="over"]').value = String(over);
+    force(10, face);
+    app.element.querySelector('button[data-action="heal"]').click();
+    const message = await made;
+    return { title, message, card: message ? await shown(message) : null };
+  };
+  await scout.update({ "system.hp.value": 10 });
+  await scoutSheet.render();
+  const fa1 = await firstAidOnce(3, 7);
+  const fa1Expected = Math.min(maxHp, 10 + 7 + flatHeal + 3);
+  check(`First Aid (DC 20, beaten by 3) heals 1d10 (7) + ${flatHeal} + 3: 10 to ${fa1Expected}, and the card says so`,
+    fa1.title?.includes("DC 20") && fa1.message?.rolls[0].total === 7 + flatHeal + 3 && scout.system.hp.value === fa1Expected
+    && fa1.card?.querySelector(".hc-extra .target")?.textContent.replace(/\s+/g, " ").trim() === `Hit points 10 to ${fa1Expected}Healed`,
+    { title: fa1.title, heals: healText(), total: fa1.message?.rolls[0].total, hp: scout.system.hp.value, row: fa1.card?.querySelector(".hc-extra .target")?.textContent.replace(/\s+/g, " ").trim() });
+  await scout.update({ "system.hp.value": -5 });
+  await scoutSheet.render();
+  const fa2 = await firstAidOnce(2, 4);
+  check(`while Dying it is DC 30 and healing starts from 0: -5 to ${4 + flatHeal + 2}`,
+    fa2.title?.includes("DC 30") && scout.system.hp.value === Math.min(maxHp, 4 + flatHeal + 2), { title: fa2.title, hp: scout.system.hp.value });
+  await scout.update({ "system.hp.value": 25 });
+  await scoutSheet.close();
 
   // 12. The sheet's settings gear (mockup 1): accent, portrait shape, dice at the table.
   const gear = sheet.element.querySelector('.window-header [data-action="sheetSettings"]');

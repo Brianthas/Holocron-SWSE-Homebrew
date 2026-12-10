@@ -3,7 +3,7 @@ import { SIZE_ABILITY_ADJUSTMENTS } from "../config/sizes.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { askCritical, damageTypeOf, rollAttack, rollDamage } from "../dice/attack.ts";
-import { checkDialog, rollCheck, useSecondWind } from "../dice/check.ts";
+import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { actionTag, readyAllPowers, rollPower } from "../dice/force.ts";
 import { postItem } from "../dice/item-card.ts";
 import { addItem } from "./add-item.ts";
@@ -22,7 +22,7 @@ import {
 } from "../rules/build.ts";
 import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts";
 import { nextCarry, nextSize, SLOT_LABELS, type Carry, type SlotSize } from "../rules/inventory.ts";
-import { averageHitDie, hpEntry } from "../rules/resources.ts";
+import { averageHitDie, firstAidDc, hpEntry } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { openSheetSettings } from "./settings.ts";
 import { askTable, enteredDice, rollsAtTable } from "../dice/table.ts";
@@ -68,7 +68,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       levelHp: CharacterSheet.#levelHp, removeLevel: CharacterSheet.#removeLevel, increasePick: CharacterSheet.#increasePick,
       increaseSave: CharacterSheet.#increaseSave, cycleCarry: CharacterSheet.#cycleCarry, toggleWorn: CharacterSheet.#toggleWorn,
       toggleInstalled: CharacterSheet.#toggleInstalled, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
-      rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind,
+      rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind, firstAid: CharacterSheet.#firstAid,
       darkSide: CharacterSheet.#darkSide, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
       toggleStance: CharacterSheet.#toggleStance, deleteEffect: CharacterSheet.#deleteEffect,
@@ -142,6 +142,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         healsTooltip: breakdownHtml(`Heals 1d${s.healing.die} +`, s.healing.flat),
         hidden: s.hpState === "dying" || s.hpState === "dead",
         canUse: s.secondWind.value > 0 && s.healing.die > 0 && this.isEditable,
+      },
+      // First Aid from someone else (episode-vii, Healing): DC 20, or 30 while Dying. Not once Dead.
+      firstAid: {
+        heals: s.healing.die && s.hpState !== "dead" ? `1d${s.healing.die} ${signed(s.healing.flat.total).replace(/^([+-])/, "$1 ")}` : "",
+        dc: firstAidDc(s.hpState === "dying"),
+        canUse: this.isEditable,
       },
       defenses: [
         ...DEFENSES.map((d) => ({ key: d, label: DEFENSE_LABELS[d], total: s.defenses[d].total, tooltip: breakdownHtml(DEFENSE_LABELS[d], s.defenses[d]) })),
@@ -669,6 +675,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const actor = this.actor as Actor.Implementation;
     const choice = event.shiftKey ? { advantage: false, other: 0 } : await checkDialog(actor, key);
     if (choice) await rollCheck(actor, key, choice);
+  }
+
+  static async #firstAid(this: CharacterSheet): Promise<void> {
+    if (this.isEditable) await firstAid(this.actor as Actor.Implementation);
   }
 
   static async #secondWind(this: CharacterSheet): Promise<void> {
