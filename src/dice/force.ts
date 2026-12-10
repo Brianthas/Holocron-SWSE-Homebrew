@@ -91,13 +91,19 @@ async function askSizeMoved(power: Item.Implementation, flag: PowerFlag): Promis
     const dice = bandDice(b.text);
     return size && dice ? [{ i, size, dice }] : [];
   });
-  const first = flag.targets?.[0] ? (fromUuidSync(flag.targets[0].uuid) as { actor?: { system?: { size?: string } } } | null)?.actor?.system?.size : undefined;
+  const firstTarget = flag.targets?.[0];
+  const first = firstTarget ? (fromUuidSync(firstTarget.uuid) as { actor?: { system?: { size?: string } } } | null)?.actor?.system?.size : undefined;
   const preset = choices.find((c) => c.size.toLowerCase() === first)?.i ?? choices[0]?.i;
+  // A target bigger than every size the check lifts cannot be moved: say so rather than quietly
+  // offering a smaller size (the bands run Medium upward; smaller things take the Medium band).
+  const sizes = ["medium", "large", "huge", "gargantuan", "colossal"];
+  const tooBig = first && firstTarget && sizes.indexOf(first) > sizes.indexOf(choices.at(-1)?.size.toLowerCase() ?? "")
+    ? `<p class="warn">${foundry.utils.escapeHTML(firstTarget.name)} is ${first}: this check cannot lift it.</p>` : "";
   const options = choices.map((c) => `<option value="${c.i}" ${c.i === preset ? "selected" : ""}>${c.size} (${c.dice})</option>`).join("");
   const picked = await foundry.applications.api.DialogV2.wait({
     classes: ["holocron", "hc-table"],
     window: { title: `${flag.name}: what is moved?` },
-    content: `<div class="hc-first-aid"><p>Damage is set by the size of what is moved, not by the check. The check lifts up to ${choices.at(-1)?.size ?? "nothing"}.</p><label>Size moved <select name="size">${options}</select></label></div>`,
+    content: `<div class="hc-first-aid"><p>Damage is set by the size of what is moved, not by the check. The check lifts up to ${choices.at(-1)?.size ?? "nothing"}.</p>${tooBig}<label>Size moved <select name="size">${options}</select></label></div>`,
     buttons: [
       { action: "cancel", label: "Cancel" },
       { action: "roll", label: "Roll damage", default: true, callback: (_e: Event, b: HTMLButtonElement) => (b.form?.elements.namedItem("size") as HTMLSelectElement | null)?.value ?? "" },

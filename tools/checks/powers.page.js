@@ -206,20 +206,25 @@ try {
   // Move Object at 22 lifts up to Large; the damage is the band of the size moved, asked for.
   target(big);
   const move = await cast("Move Object", 22 - utf);
-  const moveDamage = async (pick, die, ...faces) => {
+  // Opens the size dialog on a Move Object card (found by id: a damage roll re-renders the card),
+  // picks a size or keeps the preset, and rolls; `faces` empty cancels instead.
+  const moveDialog = async (card, pick, die, ...faces) => {
     const asked = waitHook("renderDialogV2", (app) => app.options.classes?.includes("hc-table"));
-    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
-    // Found by id each time: the first damage roll re-renders the card, detaching the old element.
-    damageButton(await shown(move.message))?.click();
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")), faces.length ? 20000 : 3000);
+    damageButton(await shown(card))?.click();
     const app = await asked;
     const select = app?.element.querySelector('select[name="size"]');
     const offered = [...(select?.options ?? [])].map((o) => o.textContent);
     const preset = select?.selectedOptions[0]?.textContent;
+    const warning = app?.element.querySelector(".warn")?.textContent.trim() ?? null;
     if (pick && select) select.value = [...select.options].find((o) => o.textContent.startsWith(pick)).value;
-    force(die, ...faces);
-    app?.element.querySelector('button[data-action="roll"]').click();
-    return { offered, preset, message: await made };
+    if (faces.length) {
+      force(die, ...faces);
+      app?.element.querySelector('button[data-action="roll"]').click();
+    } else app?.element.querySelector('button[data-action="cancel"]').click();
+    return { offered, preset, warning, message: await made };
   };
+  const moveDamage = (pick, die, ...faces) => moveDialog(move.message, pick, die, ...faces);
   const m1 = await moveDamage(null, 6, 2, 2, 2, 2);
   const m2 = await moveDamage("Medium", 6, 3, 3);
   check("Move Object at 22: the dialog offers Medium and Large, presets the Large target's size; Large rolls 4d6 + 2 (10), Medium 2d6 + 2 (8); the card says how the two defenses work",
@@ -227,6 +232,21 @@ try {
     && m1.offered.join() === "Medium (2d6),Large (4d6)" && m1.preset === "Large (4d6)" && m1.message?.rolls[0].formula === "4d6 + 2[WIS]" && m1.message.rolls[0].total === 10
     && m2.message?.rolls[0].formula === "2d6 + 2[WIS]" && m2.message.rolls[0].total === 8,
     { offered: m1.offered, preset: m1.preset, large: m1.message?.rolls[0].total, medium: m2.message?.rolls[0].total });
+
+  // The house rule: "Move Object damage is capped to the size of the character or object being
+  // moved" (episode-vii). A check of 27 lifts up to Huge, yet moving the same Large target is still 4d6.
+  const moveHigh = await cast("Move Object", 27 - utf);
+  const mh = await moveDialog(moveHigh.message, null, 6, 2, 2, 2, 2);
+  check("a check of 27 lifts up to Huge, but moving the Large target still deals the Large band: 4d6 + 2 (10), not 6d6",
+    mh.offered.join() === "Medium (2d6),Large (4d6),Huge (6d6)" && mh.preset === "Large (4d6)" && !mh.warning
+    && mh.message?.rolls[0].formula === "4d6 + 2[WIS]" && mh.message.rolls[0].total === 10,
+    { offered: mh.offered, preset: mh.preset, formula: mh.message?.rolls[0].formula });
+  // A check of 17 lifts only Medium: the Large target cannot be moved, and the dialog says so.
+  const moveLow = await cast("Move Object", 17 - utf);
+  const ml = await moveDialog(moveLow.message, null, 6);
+  check("a check of 17 lifts only Medium: the dialog offers Medium alone and warns the Large target cannot be lifted; cancelling rolls nothing",
+    ml.offered.join() === "Medium (2d6)" && ml.warning === "Powers Large is large: this check cannot lift it." && ml.message === null,
+    { offered: ml.offered, warning: ml.warning, posted: ml.message?.id ?? null });
 
   // Force Thrust: the 1d6 for a push into a larger object, unjudged, offered at any result.
   const thrust = await cast("Force Thrust", 2);

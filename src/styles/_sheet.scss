@@ -746,3 +746,4 @@
 .holocron.hc-table .hc-first-aid p { margin: 0; }
 .holocron.hc-table .hc-first-aid label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .holocron.hc-table .hc-first-aid input[type="number"] { width: 90px; }
+.holocron.hc-table .warn { margin: 0; color: var(--hc-failure); font-weight: 600; }

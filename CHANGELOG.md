@@ -185,7 +185,8 @@
   what size is moved, from the sizes reached, defaulting to the first targeted creature's size; the
   damage is that size's band (Medium 2d6 to Colossal 10d6) plus the casting modifier (rulings.md,
   The Force). The card reminds that a resisting creature's Will Defense and a hurled-at target's
-  Reflex Defense must also be met.
+  Reflex Defense must also be met. A targeted creature bigger than the check can lift is named in
+  the dialog as one it cannot lift.
 - First Aid from someone else: a "Healed by someone" card in the sidebar (mockup 1). Heal asks how
   far the healer's Treat Injury check beat DC 20, or DC 30 while Dying, and heals this character's
   healing (Hit Die + CON + level + healing received) plus that amount, up to the maximum; a Dying
