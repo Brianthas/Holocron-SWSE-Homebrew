@@ -277,6 +277,28 @@ try {
     def(far, "will") > 16 && t3.card[0]?.result === "Resisted" && t3.card[1]?.result === "Miss" && t3.damage?.[0]?.n === "0" && t3.damage[1]?.n === "0",
     { ...t3, farWill: def(far, "will") });
 
+  // A willing creature (Bryan, 2026-12-09): it does not resist and takes no damage. Far resisted at 16;
+  // marked willing on the card it is moved, Near is hit, and the damage card already rolled follows.
+  target(far, near);
+  const wCast = await cast("Move Object", 16 - utf);
+  const wDamage = await moveDialog(wCast.message, "Medium", 6, 3, 3);
+  const before = rows(await shown(wDamage.message));
+  const toggle = async () => {
+    const both = Promise.all([waitHook("updateChatMessage", (m) => m.id === wCast.message.id), waitHook("updateChatMessage", (m) => m.id === wDamage.message.id)]);
+    (await shown(wCast.message)).querySelector('button[data-hc="willing"]')?.click();
+    await both;
+    return { card: rows(await shown(wCast.message)), damage: rows(await shown(wDamage.message)), flag: wCast.message.getFlag("holocron", "power")?.willing };
+  };
+  const marked = await toggle();
+  check("marking Far willing: it reads Willing, Near is now hit, and the damage card follows: Far 0 (Willing: no damage), Near 8",
+    before[0]?.n === "0" && before[1]?.n === "0" && marked.flag === true && marked.card[0]?.result === "Willing" && marked.card[1]?.result === "Hit"
+    && marked.damage[0]?.n === "0" && marked.damage[0].chips.includes("Willing: no damage") && marked.damage[1]?.n === "8",
+    { before, marked });
+  const unmarked = await toggle();
+  check("marking it resisting again puts both back: Far Resisted, Near missed, both 0",
+    unmarked.flag === false && unmarked.card[0]?.result === "Resisted" && unmarked.card[1]?.result === "Miss" && unmarked.damage[0]?.n === "0" && unmarked.damage[1]?.n === "0",
+    unmarked);
+
   // Force Thrust: the 1d6 for a push into a larger object, unjudged, offered at any result.
   const thrust = await cast("Force Thrust", 2);
   const td = await rollDamage(thrust.el, 6, 5);

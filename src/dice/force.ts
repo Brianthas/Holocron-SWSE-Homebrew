@@ -53,12 +53,14 @@ export interface PowerTarget { name: string; uuid: string; defense: number | nul
  * is hurled, so the rest miss too. The thrown creature takes the damage whether or not it hits (Bryan,
  * 2026-12-09), which its own row gives.
  */
-function judgeMoved(targets: PowerTarget[], total: number): PowerTarget[] {
-  const first = targets[0] ? { ...targets[0], outcome: powerOutcome(total, targets[0].defense) } : undefined;
-  const moved = first?.outcome !== "miss";
-  return targets.map((t, i) => (i === 0 ? first! : { ...t, outcome: moved ? powerOutcome(total, t.defense) : "miss" }));
+function judgeMoved(targets: PowerTarget[], total: number, willing = false): PowerTarget[] {
+  // A willing creature does not resist and takes no damage (Bryan, 2026-12-09); it is still moved.
+  const firstOutcome: Outcome | undefined = targets[0] ? (willing ? "willing" : powerOutcome(total, targets[0].defense)) : undefined;
+  const moved = firstOutcome !== "miss";
+  return targets.map((t, i) => ({ ...t, outcome: i === 0 ? firstOutcome! : moved ? powerOutcome(total, t.defense) : "miss" }));
 }
-export interface PowerFlag { itemId: string; name: string; reached: number[]; targets?: PowerTarget[] }
+/** `willing`: Move Object's moved creature was marked willing on the card. */
+export interface PowerFlag { itemId: string; name: string; reached: number[]; targets?: PowerTarget[]; willing?: boolean }
 
 /**
  * The user's targets, judged for a power that deals damage (config/power-damage.ts): against the
@@ -83,9 +85,9 @@ export function judgeTargets(name: string, total: number): PowerTarget[] | undef
 }
 
 /** Re-judges a power's targets for a new total (a reroll). */
-export function rejudge(targets: PowerTarget[], name: string, total: number): PowerTarget[] {
+export function rejudge(targets: PowerTarget[], name: string, total: number, willing = false): PowerTarget[] {
   const spec = POWER_DAMAGE[name];
-  if (spec?.bySize) return judgeMoved(targets, total);
+  if (spec?.bySize) return judgeMoved(targets, total, willing);
   return spec?.defense ? targets.map((t) => ({ ...t, outcome: powerOutcome(total, t.defense) })) : targets;
 }
 

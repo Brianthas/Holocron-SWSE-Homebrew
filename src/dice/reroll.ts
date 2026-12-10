@@ -72,7 +72,7 @@ async function rerollCard(
     Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": natural === 20, "flags.holocron.attack.targets": targets });
   }
   if (power?.targets) {
-    const targets = rejudge(power.targets, power.name, total);
+    const targets = rejudge(power.targets, power.name, total, power.willing === true);
     followed = targets;
     update["flags.holocron.power.targets"] = targets;
   }
@@ -80,18 +80,39 @@ async function rerollCard(
   // The cost is paid as soon as the card shows the new roll, before anything follows it.
   await afterCard();
   if (check?.skill === "initiative") await setInitiative(actor, total);
-  if (!followed) return true;
+  if (followed) await followDamage(message.id ?? "", followed);
+  return true;
+}
+
+/**
+ * The unapplied rows of every damage card rolled from a card take that card's new outcomes. A new
+ * natural 20 reads as a hit: the damage was rolled already, so it is not doubled.
+ */
+export async function followDamage(sourceId: string, outcomes: { uuid: string; outcome: Outcome }[]): Promise<void> {
   for (const m of game.messages?.contents ?? []) {
     const damage = m.getFlag("holocron", "damage") as DamageFlag | undefined;
-    if (damage?.attackId !== message.id || !m.canUserModify(game.user, "update")) continue;
+    if (damage?.attackId !== sourceId || !m.canUserModify(game.user, "update")) continue;
     const targets = damage.targets.map((t) => {
-      const now = followed.find((a) => a.uuid === t.uuid);
+      const now = outcomes.find((a) => a.uuid === t.uuid);
       if (!now || damage.applied.some((a) => a.uuid === t.uuid)) return t;
       return { ...t, outcome: now.outcome === "crit" ? "hit" as const : now.outcome };
     });
     await m.update({ "flags.holocron.damage.targets": targets } as never);
   }
-  return true;
+}
+
+/**
+ * Move Object: marks the moved creature willing, or not. A willing creature does not resist and
+ * takes no damage (Bryan, 2026-12-09); the card's targets are judged again and damage already rolled
+ * follows.
+ */
+export async function toggleWilling(message: ChatMessage.Implementation): Promise<void> {
+  const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
+  if (!power?.targets?.length || !message.canUserModify(game.user, "update")) return;
+  const willing = !power.willing;
+  const targets = rejudge(power.targets, power.name, message.rolls[0]?.total ?? 0, willing);
+  await message.update({ "flags.holocron.power.willing": willing, "flags.holocron.power.targets": targets } as never);
+  await followDamage(message.id ?? "", targets);
 }
 
 /**

@@ -171,6 +171,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   the thrown creature's Will Defense (if it resists) and the second target's Reflex Defense, with one
   damage roll. **The thrown creature takes the damage even when it misses the second target**
   (Bryan, 2026-12-09).
+- **A willing creature moved by Move Object takes no damage** (Bryan, 2026-12-09: "toggle if its a
+  willing creature so you dont do damage to them"); it does not resist, so its Will is not checked.
+  A target it is hurled at still takes the damage on a hit (my reading, not yet confirmed).
 
 ## Tokens
 

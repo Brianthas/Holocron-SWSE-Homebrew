@@ -3,7 +3,7 @@ import type { CharacterModel } from "../data/actor/character.ts";
 import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
 import { groupLabel, rollDamage, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
-import { canReroll, forcePointReroll, REROLL_LABEL } from "./reroll.ts";
+import { canReroll, forcePointReroll, REROLL_LABEL, toggleWilling } from "./reroll.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { powerDamageDice, rollPowerDamage, type PowerFlag } from "./force.ts";
 
@@ -18,6 +18,7 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 const OUTCOME_LABELS: Record<Outcome, [string, string]> = {
   hit: ["hit", "Hit"], crit: ["crit", "Critical"], miss: ["miss", "Miss"], untargeted: ["", "Targeted"],
   nodefense: ["", "No defense set"], selected: ["", "Selected"], half: ["", "Half"], deflected: ["negated", "Negated"],
+  willing: ["", "Willing"],
 };
 
 /** A damage card's row outcome, with a Block or Deflect made against its attack applied. */
@@ -175,6 +176,7 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
     await rollDamage(actor, weapon as Item.Implementation, { crit: attack.crit, attack: message, ...(attack.redirectFrom ? { damageFrom: owner } : {}) });
   } else if (reaction) await onCounterAction(message, reaction, action);
   else if (damage) await onDamageAction(message, damage, action, button);
+  else if (action === "willing") await toggleWilling(message);
   else if (action === "power-damage") {
     const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
     const actor = message.speakerActor as Actor.Implementation | null;
@@ -209,15 +211,19 @@ function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string
   if (!spec) return "";
   const total = message.rolls[0]?.total ?? 0;
   const gm = game.user.isGM;
+  const canEdit = message.canUserModify(game.user, "update");
   const rows = (flag.targets ?? []).map((t, i) => {
     let [cls, label] = OUTCOME_LABELS[t.outcome];
-    // Move Object's first target is the one moved: it is moved or it resists.
-    if (spec.bySize && i === 0) [cls, label] = t.outcome === "miss" ? ["miss", "Resisted"] : ["hit", "Moved"];
+    // Move Object's first target is the one moved: willing, moved, or resisting.
+    const moved = spec.bySize && i === 0;
+    if (moved) [cls, label] = t.outcome === "willing" ? ["", "Willing"] : t.outcome === "miss" ? ["miss", "Resisted"] : ["hit", "Moved"];
     const defenseKey = t.defenseName ?? spec.defense;
     const name = defenseKey ? DEFENSE_NAMES[defenseKey] : "";
     const margin = t.defense === null ? `no ${name} Defense set`
       : `vs ${name} ${t.defense}${t.sizeBonus ? ` (size +${t.sizeBonus})` : ""}, ${total >= t.defense ? `by ${total - t.defense}` : `missed by ${t.defense - total}`}`;
-    return `<div class="target"><span>${escape(t.name)}${gm && defenseKey ? ` <span class="gm-only">${escape(margin)}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
+    const showMargin = gm && defenseKey && t.outcome !== "willing";
+    const toggle = moved && canEdit ? ` <button type="button" class="btn" data-hc="willing">${flag.willing ? "Mark resisting" : "Mark willing"}</button>` : "";
+    return `<div class="target"><span>${escape(t.name)}${showMargin ? ` <span class="gm-only">${escape(margin)}</span>` : ""}${toggle}</span><span class="result ${cls}">${label}</span></div>`;
   }).join("");
   const actor = message.speakerActor as Actor.Implementation | null;
   const item = actor?.items.get(flag.itemId);
@@ -225,7 +231,7 @@ function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string
   const label = spec.bySize ? "Roll damage (by size moved)" : `Roll damage (${dice} + casting modifier)`;
   const button = actor?.isOwner && dice ? `<div class="btns"><button type="button" class="btn primary" data-hc="power-damage">${label}</button></div>` : "";
   // Move Object: which token is which, and the one call the card cannot make (a willing creature).
-  const hint = spec.bySize ? '<div class="hint">The first target is the one moved, against its Will Defense; a willing creature does not resist. The others are what it is hurled at, against Reflex. The moved creature takes the damage even when it misses.</div>' : "";
+  const hint = spec.bySize ? '<div class="hint">The first target is the one moved, against its Will Defense; marked willing, it does not resist and takes no damage. The others are what it is hurled at, against Reflex. The moved creature takes the damage even when it misses.</div>' : "";
   return `${rows ? `<div class="targets">${rows}</div>` : ""}${button}${hint}`;
 }
 

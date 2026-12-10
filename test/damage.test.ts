@@ -56,6 +56,9 @@ describe("damage per target (mockup 2; rulings.md, Combat)", () => {
   it("a deflected attack deals nothing, before any immunity or DR", () => {
     expect(damageFor(trooper, "deflected", { ...saber, group: "pistols", groupLabel: "Pistols" })).toEqual({ n: 0, chips: [{ text: "Dueling Stance: negated" }] });
   });
+  it("a willing creature moved by Move Object takes nothing", () => {
+    expect(damageFor(unknown, "willing", grenade)).toEqual({ n: 0, chips: [{ text: "Willing: no damage" }] });
+  });
   it("DR never takes damage below 0", () => {
     expect(damageFor(trooper, "hit", { ...saber, total: 1, group: "pistols" }).n).toBe(0);
   });

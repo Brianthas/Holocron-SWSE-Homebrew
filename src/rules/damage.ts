@@ -4,7 +4,7 @@
  */
 
 /** How an attack card judged one target, or how a damage card was told to treat it. */
-export type Outcome = "hit" | "crit" | "miss" | "nodefense" | "untargeted" | "selected" | "half" | "deflected";
+export type Outcome = "hit" | "crit" | "miss" | "nodefense" | "untargeted" | "selected" | "half" | "deflected" | "willing";
 
 /**
  * A natural 20 always hits and is a critical; a natural 1 always misses (rulings.md, Combat).
@@ -51,6 +51,8 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
   const chips: Chip[] = [];
   // A successful Block or Deflect negates the attack (rulings.md, Dueling Stance).
   if (outcome === "deflected") return { n: 0, chips: [{ text: "Dueling Stance: negated" }] };
+  // A willing creature moved by Move Object takes none of its damage (Bryan, 2026-12-09).
+  if (outcome === "willing") return { n: 0, chips: [{ text: "Willing: no damage" }] };
   if (outcome === "miss" && !roll.halfOnMiss) return { n: 0, chips: [{ text: "Miss: no damage" }] };
   if (outcome === "miss" || outcome === "half") {
     chips.push({ text: `${outcome === "miss" ? "Miss: half" : "Half"} (${n} to ${halve(n)})` });
