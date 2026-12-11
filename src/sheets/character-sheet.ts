@@ -309,6 +309,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   /** The Play tab's damage-type tag steps through the weapon's types (mockup 1: the blaster's Energy / Stun). */
   static async #cycleDamageType(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    // The unarmed attack's type is its worn gloves' switch (rules/unarmed.ts, SWITCHED_GLOVES).
+    if (target.dataset["itemId"] === UNARMED_ID) {
+      const glove = this.actor.items.get((this.actor.system as CharacterModel).unarmed?.gloveId ?? "");
+      if (glove) await glove.update({ "system.switchedOff": !(glove.system as { switchedOff?: boolean }).switchedOff } as never);
+      return;
+    }
     const weapon = this.actor.items.get(target.dataset["itemId"] ?? "");
     const data = weapon?.system as { damageTypes?: string[]; damageType?: string } | undefined;
     const types = data?.damageTypes ?? [];

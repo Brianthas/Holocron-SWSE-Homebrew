@@ -13,8 +13,8 @@ export const unarmedName = (unarmed: { glove: string | null }): string => (unarm
 export function unarmedItem(actor: Actor.Implementation): Item.Implementation | null {
   const unarmed = (actor.system as CharacterModel).unarmed;
   if (!unarmed) return null;
-  const { category, group, damage, damageTypes } = unarmed;
-  const system = { category, group, damage, damageTypes, unarmed: true };
+  const { category, group, damage, damageTypes, damageType } = unarmed;
+  const system = { category, group, damage, damageTypes, damageType, unarmed: true };
   return new Item.implementation(
     { _id: UNARMED_ID, name: unarmedName(unarmed), type: "weapon", img: "icons/skills/melee/unarmed-punch-fist.webp", system } as never,
     { parent: actor } as never,

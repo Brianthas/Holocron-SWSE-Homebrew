@@ -231,6 +231,8 @@ function equipmentSchema() {
     unarmed: text(),
     /** Gloves only: worn. Worn gloves leave the hands free (Bryan, 2026-12-10); carry still sets their slot. */
     worn: new fields.BooleanField({ initial: false }),
+    /** Gloves that switch (rules/unarmed.ts, SWITCHED_GLOVES): switched off, no die and Physical. */
+    switchedOff: new fields.BooleanField({ initial: false }),
   };
 }
 export class EquipmentModel extends foundry.abstract.TypeDataModel<ReturnType<typeof equipmentSchema>, Item.Implementation> {

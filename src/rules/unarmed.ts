@@ -19,14 +19,25 @@ export function unarmedDie(size: SizeKey, larger = false): number | null {
 export const UNARMED_TYPE = "Physical";
 
 /**
+ * Glove types the wearer switches on and off. Switched off, they add no die and the attack is
+ * Physical (Bryan, 2026-12-10: "they can turn stun on or off, they only deal the extra damage if they
+ * have it on").
+ */
+export const SWITCHED_GLOVES: readonly string[] = ["Stun"];
+
+/**
  * The unarmed attack as weapon data: one die of the size's type, one more for a worn pair of gloves,
- * which also set the damage type. Martial Arts I-III and Teräs Käsi Basics add theirs as
+ * which also set the damage type, unless switched off (`off`). Switchable gloves list both types;
+ * `damageType` is the one in use. Martial Arts I-III and Teräs Käsi Basics add theirs as
  * `damage.unarmed` dice. Core errata, p. 120: "Unarmed attacks and natural weapons are considered light
  * simple weapons in which all characters are proficient."
  */
-export function unarmedWeapon(die: number, glove: { type: string } | null) {
+export function unarmedWeapon(die: number, glove: { type: string; off?: boolean } | null) {
+  const on = glove !== null && !(glove.off === true && SWITCHED_GLOVES.includes(glove.type));
+  const type = on ? glove.type || UNARMED_TYPE : UNARMED_TYPE;
   return {
-    category: "melee", group: "simple", damage: `${glove ? 2 : 1}d${die}`,
-    damageTypes: [glove?.type || UNARMED_TYPE], unarmed: true,
+    category: "melee", group: "simple", damage: `${on ? 2 : 1}d${die}`,
+    damageTypes: glove && SWITCHED_GLOVES.includes(glove.type) ? [glove.type, UNARMED_TYPE] : [type],
+    damageType: type, unarmed: true,
   };
 }

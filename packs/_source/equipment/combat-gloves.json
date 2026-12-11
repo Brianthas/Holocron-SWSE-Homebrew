@@ -11,7 +11,8 @@
     "carry": "carried",
     "integrated": false,
     "unarmed": "Physical",
-    "worn": false
+    "worn": false,
+    "switchedOff": false
   },
   "effects": [],
   "folder": null,

@@ -236,6 +236,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   you can hold things while you have gloves on. thats the part that matters."). Combat, Power and
   Shock Gloves give "+1 Die Unarmed" Physical, Energy and Stun (episode-vii weapon table): worn,
   they add a die to unarmed attacks and set the damage type. One pair counts.
+- **Shock Gloves switch on and off** (Bryan, 2026-12-10: "they can turn stun on or off, they only
+  deal the extra damage if they have it on tho"). Switched off, a gloved unarmed attack deals
+  Physical damage with no extra die.
 - **Translator Unit** (Bryan, 2026-11-01: "use the house translator unit"): one droid system, not
   the book's four DC variants. 5000 credits and 50-credit translation packs per `episode-vii`; the
   droids page's 10 000 and 100 lose (General). +4 INT for languages while installed.

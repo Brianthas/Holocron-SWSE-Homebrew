@@ -115,7 +115,7 @@ export function convertGloves(report: Report): OutputDoc[] {
     if (Number(fork.dice) !== 1 || fork.type !== type || changes.length !== 2) { fail(`fork changes ${JSON.stringify(changes)}, table "${row.damage}"`); continue; }
     const { html, sourceBook } = describe(doc, row.special, report, PACK);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "equipment", {
-      description: html, quantity: 1, cost: 0, slot: "light", carry: "carried", integrated: false, unarmed: type, worn: false,
+      description: html, quantity: 1, cost: 0, slot: "light", carry: "carried", integrated: false, unarmed: type, worn: false, switchedOff: false,
     }, doc, { sourceBook, category: "Unarmed Gear" }));
   }
   return out;
@@ -174,7 +174,7 @@ export function convertEquipment(report: Report): OutputDoc[] {
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "equipment", {
-      description: cleaned.html, quantity: 1, cost, slot, carry: "carried", integrated: false, unarmed: "", worn: false,
+      description: cleaned.html, quantity: 1, cost, slot, carry: "carried", integrated: false, unarmed: "", worn: false, switchedOff: false,
     }, doc, { sourceBook: String(doc.system["source"] ?? "") || cleaned.sourceBook, category: subtype }));
   }
   return out;

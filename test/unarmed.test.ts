@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { snapshotTables, weaponTable } from "../tools/convert/lib/rules-tables.ts";
-import { UNARMED_DIE, UNARMED_TYPE, unarmedDie, unarmedWeapon } from "../src/rules/unarmed.ts";
+import { SWITCHED_GLOVES, UNARMED_DIE, UNARMED_TYPE, unarmedDie, unarmedWeapon } from "../src/rules/unarmed.ts";
 
 // The house species table: SIZE ... UNARMED DMG, read from the episode-vii snapshot.
 const speciesTable = () => {
@@ -25,8 +25,16 @@ describe("unarmed damage", () => {
   });
 
   it("adds one die for gloves, which set the type; Physical without", () => {
-    expect(unarmedWeapon(6, null)).toEqual({ category: "melee", group: "simple", damage: "1d6", damageTypes: [UNARMED_TYPE], unarmed: true });
-    expect(unarmedWeapon(4, { type: "Stun" })).toMatchObject({ damage: "2d4", damageTypes: ["Stun"] });
+    expect(unarmedWeapon(6, null)).toEqual({ category: "melee", group: "simple", damage: "1d6", damageTypes: [UNARMED_TYPE], damageType: UNARMED_TYPE, unarmed: true });
+    expect(unarmedWeapon(6, { type: "Energy" })).toMatchObject({ damage: "2d6", damageTypes: ["Energy"], damageType: "Energy" });
+  });
+
+  it("Shock Gloves switch: on, a die and Stun; off, no die and Physical; both types listed either way", () => {
+    expect(SWITCHED_GLOVES).toEqual(["Stun"]);
+    expect(unarmedWeapon(4, { type: "Stun" })).toMatchObject({ damage: "2d4", damageTypes: ["Stun", UNARMED_TYPE], damageType: "Stun" });
+    expect(unarmedWeapon(4, { type: "Stun", off: true })).toMatchObject({ damage: "1d4", damageTypes: ["Stun", UNARMED_TYPE], damageType: UNARMED_TYPE });
+    // Gloves that do not switch ignore the flag.
+    expect(unarmedWeapon(4, { type: "Energy", off: true })).toMatchObject({ damage: "2d4", damageTypes: ["Energy"], damageType: "Energy" });
   });
 
   it("the house weapon table's three gloves each give one die of one type", () => {
