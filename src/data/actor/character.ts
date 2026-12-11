@@ -133,7 +133,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   /** Light and Kit slots the carried weapons and equipment use (src/rules/inventory.ts). */
   declare slotsUsed: { light: number; kit: number };
   /** The unarmed attack (rules/unarmed.ts) with the gloves it counts, or null for a size with no unarmed die. */
-  declare unarmed: (ReturnType<typeof unarmedWeapon> & { glove: string | null; gloveId: string | null }) | null;
+  declare unarmed: (ReturnType<typeof unarmedWeapon> & { glove: string | null; gloveId: string | null; gloveOff: boolean }) | null;
   /** Problems derivation found in the data, e.g. a progression entry naming a class item that is gone. */
   declare problems: string[];
 
@@ -345,6 +345,6 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const larger = items.some((i) => i.type === "feat" && i.name === "Teräs Käsi Training") && items.some((i) => i.type === "talent" && i.name === "Teräs Käsi Basics");
     const die = unarmedDie(this.size, larger);
     const gloveData = glove ? { type: (glove.system as { unarmed: string }).unarmed, off: (glove.system as { switchedOff?: boolean }).switchedOff === true } : null;
-    this.unarmed = die ? { ...unarmedWeapon(die, gloveData), glove: glove?.name ?? null, gloveId: glove?.id ?? null } : null;
+    this.unarmed = die ? { ...unarmedWeapon(die, gloveData), glove: glove?.name ?? null, gloveId: glove?.id ?? null, gloveOff: gloveData?.off === true } : null;
   }
 }

@@ -170,9 +170,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         const attack = s.attackFor(data);
         const type = damageTypeOf(data);
         const types = data.damageTypes ?? [];
+        // Worn gloves switch on and off from the Unarmed row's tag, Combat Gloves too, which are Physical either way.
+        const gloves = id === UNARMED_ID && Boolean(s.unarmed?.gloveId);
         return {
           id, name, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: s.damageFor(data).formula,
-          type, typeClass: type.toLowerCase(), switchable: types.length > 1, types: types.join(", "), pinned: pins.has(id),
+          type, typeClass: type.toLowerCase(), switchable: gloves || types.length > 1, pinned: pins.has(id),
+          switchTooltip: gloves ? "Gloves: click to switch them on or off" : `Damage type: click to switch (${types.join(", ")})`,
         };
       }),
       editMode,
@@ -309,7 +312,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   /** The Play tab's damage-type tag steps through the weapon's types (mockup 1: the blaster's Energy / Stun). */
   static async #cycleDamageType(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    // The unarmed attack's type is its worn gloves' switch (rules/unarmed.ts, SWITCHED_GLOVES).
+    // The unarmed attack's tag is its worn gloves' switch (rules/unarmed.ts).
     if (target.dataset["itemId"] === UNARMED_ID) {
       const glove = this.actor.items.get((this.actor.system as CharacterModel).unarmed?.gloveId ?? "");
       if (glove) await glove.update({ "system.switchedOff": !(glove.system as { switchedOff?: boolean }).switchedOff } as never);

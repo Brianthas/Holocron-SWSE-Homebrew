@@ -3,8 +3,12 @@ import type { CharacterModel } from "../data/actor/character.ts";
 /** The unarmed attack's id on the sheet and on attack cards (16 characters, as a document id must be). */
 export const UNARMED_ID = "holocronUnarmed0";
 
-/** The unarmed attack's name on the sheet, its pin and its cards: the worn gloves, if any, in brackets. */
-export const unarmedName = (unarmed: { glove: string | null }): string => (unarmed.glove ? `Unarmed (${unarmed.glove})` : "Unarmed");
+/**
+ * The unarmed attack's name on the sheet, its pin and its cards: the worn gloves, if any, in brackets,
+ * with "off" when switched off. Combat Gloves are Physical either way, so the type tag cannot show it.
+ */
+export const unarmedName = (unarmed: { glove: string | null; gloveOff: boolean }): string =>
+  unarmed.glove ? `Unarmed (${unarmed.glove}${unarmed.gloveOff ? ", off" : ""})` : "Unarmed";
 
 /**
  * The character's unarmed attack as a weapon Item built in memory and never stored, so the attack and

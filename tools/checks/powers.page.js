@@ -896,26 +896,45 @@ try {
   check("the Unarmed row pins under the row's name; its chip makes the same attack", chip === "Unarmed (Shock Gloves)" && pinned?.weaponId === UNARMED && pinned.title === "Unarmed (Shock Gloves)"
     && pinned.formula?.startsWith("4d6"), { chip, pinned });
 
-  // Shock Gloves switch (Bryan, 2026-12-10): the row's type tag, as a player clicks it.
+  // Every pair of gloves switches on and off (rulings.md, Equipment): the row's type tag, as a player clicks it.
   const shockGloves = brawler.items.getName("Shock Gloves");
-  const flip = async () => {
-    const changed = waitHook("updateItem", (i) => i.id === shockGloves.id);
+  const flip = async (gloves) => {
+    const changed = waitHook("updateItem", (i) => i.id === gloves.id);
     rowOf(brawler)?.querySelector('[data-action="cycleDamageType"]')?.click();
     await changed;
   };
+  const chipText = () => brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`)?.textContent.trim();
   const switchable = Boolean(rowOf(brawler)?.querySelector('[data-action="cycleDamageType"]'));
-  await flip();
+  await flip(shockGloves);
   await until(() => shownRow(brawler)?.type === "Physical");
-  const off = { row: shownRow(brawler), stored: shockGloves.system.switchedOff };
+  const off = { row: shownRow(brawler), chip: chipText(), stored: shockGloves.system.switchedOff };
   const pOff = await punch(3);
-  await flip();
+  await flip(shockGloves);
   await until(() => shownRow(brawler)?.type === "Stun");
   const on = { row: shownRow(brawler), stored: shockGloves.system.switchedOff };
   const pOn = await punch(4);
-  check("Shock Gloves' stun switches from the row's type tag: off, Physical and no glove die (3d6); on again, Stun and 4d6",
+  check("Shock Gloves switch from the row's type tag: off, Physical, no glove die (3d6), and the row and pin say off; on again, Stun and 4d6",
     switchable && off.row?.type === "Physical" && off.row.damage?.startsWith("3d6") && off.stored === true && pOff?.formula?.startsWith("3d6") && pOff.tags.includes("Physical")
-    && on.row?.type === "Stun" && on.row.damage?.startsWith("4d6") && on.stored === false && pOn?.formula?.startsWith("4d6") && pOn.tags.includes("Stun"),
+    && off.row.name === "Unarmed (Shock Gloves, off)" && off.chip === "Unarmed (Shock Gloves, off)" && pOff.title === "Unarmed (Shock Gloves, off)"
+    && on.row?.type === "Stun" && on.row.damage?.startsWith("4d6") && on.stored === false && on.row.name === "Unarmed (Shock Gloves)" && pOn?.formula?.startsWith("4d6") && pOn.tags.includes("Stun"),
     { switchable, off, pOff, on, pOn });
+
+  // Combat Gloves are Physical on and off, so only the name and the dice show the switch.
+  await wear("Combat Gloves");
+  await until(() => shownRow(brawler)?.name === "Unarmed (Combat Gloves)");
+  const combatTag = rowOf(brawler)?.querySelector('[data-action="cycleDamageType"]');
+  const combatTip = combatTag?.dataset.tooltip;
+  await flip(combatGloves);
+  await until(() => shownRow(brawler)?.name === "Unarmed (Combat Gloves, off)");
+  const cOff = { row: shownRow(brawler), stored: combatGloves.system.switchedOff };
+  const pcOff = await punch(3);
+  await flip(combatGloves);
+  await until(() => shownRow(brawler)?.name === "Unarmed (Combat Gloves)");
+  const cOn = { row: shownRow(brawler), stored: combatGloves.system.switchedOff };
+  check("Combat Gloves switch from the same tag: off, 3d6 Physical and named off; on again, 4d6",
+    Boolean(combatTag) && combatTip === "Gloves: click to switch them on or off" && cOff.row?.type === "Physical" && cOff.row.damage?.startsWith("3d6") && cOff.stored === true
+    && pcOff?.formula?.startsWith("3d6") && cOn.row?.type === "Physical" && cOn.row.damage?.startsWith("4d6") && cOn.stored === false,
+    { combatTip, cOff, pcOff, cOn });
 
   const fighter = await character("Powers Teras Kasi", { items: [human, await fromPack("holocron.talents", "Teräs Käsi Basics")] });
   await fighter.sheet.render({ force: true });
