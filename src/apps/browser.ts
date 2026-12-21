@@ -2,7 +2,7 @@ import { DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { FORCE_SENSITIVITY_TREES } from "../config/talents.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
-import { actionTag } from "../dice/force.ts";
+import { actionTag } from "../config/actions.ts";
 import { SLOT_LABELS, type SlotSize } from "../rules/inventory.ts";
 import { addItem } from "../sheets/add-item.ts";
 import { HolocronItemSheet } from "../sheets/item-sheet.ts";

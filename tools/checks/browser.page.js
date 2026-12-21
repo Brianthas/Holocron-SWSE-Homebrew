@@ -478,7 +478,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     await warned;
     if (ui.notifications.warn !== original) ui.notifications.warn = original;
     check("Exotic Weapon Proficiency has nothing to offer: a warning says why and nothing is added", probe.items.size === before
-      && warning === "Exotic Weapon Proficiency: Choice Probe has nothing to choose (the house weapon table has no exotic weapons).", { warning });
+      && warning === "Exotic Weapon Proficiency: Choice Probe has nothing to choose: the house weapon table has no exotic weapons.", { warning });
   }
   // The prerequisite marker reads the stored choice: Twin Attack (Lightsabers) needs Weapon Focus (Lightsabers).
   const twinMarker = async () => {

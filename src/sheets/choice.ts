@@ -63,7 +63,7 @@ export async function askChoice(actor: Actor.Implementation, item: { name: strin
   if (!choiceListOf(item)) return null;
   const { options, none } = await optionsFor(actor, item);
   if (!options.length) {
-    ui.notifications?.warn(`${item.name}: ${actor.name} has nothing to choose (${none}).`);
+    ui.notifications?.warn(`${item.name}: ${actor.name} has nothing to choose: ${none}.`);
     return null;
   }
   const content = `<div class="holocron-choice"><label>${escape(item.name ?? "")} for
@@ -85,7 +85,7 @@ const NO_OPTIONS = {
   proficient: "no weapon group it is proficient with that is not already chosen",
   notProficient: "proficient with every weapon group",
   exotic: "the house weapon table has no exotic weapons",
-  trainedSkills: "no trained skill that is not already chosen",
+  trainedSkills: "no trained skill is left. Open the padlock on the character sheet and train one on Play",
   lightsaberForms: "every Lightsaber Form already",
   list: "nothing taken for the feat or talent this one builds on",
 } as const;

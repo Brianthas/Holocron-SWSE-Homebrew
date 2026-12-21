@@ -83,7 +83,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": ""
+    "choiceList": "",
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

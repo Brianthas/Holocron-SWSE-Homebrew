@@ -68,7 +68,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": ""
+    "choiceList": "",
+    "action": ""
   },
   "effects": [],
   "folder": null,

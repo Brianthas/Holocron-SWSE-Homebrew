@@ -1,3 +1,4 @@
+import { ACTION_COSTS } from "../config/actions.ts";
 import { AUTOMATED } from "../config/automated.ts";
 import { CHOICE_LISTS, CHOICE_LIST_KEYS, type ChoiceListKey } from "../config/choices.ts";
 import { describeChange, targetText } from "../effects/describe.ts";
@@ -10,12 +11,11 @@ import { prereqCharacter, traditionTrees } from "./prereq-character.ts";
 
 /** A feat's or talent's stored fields (src/data/item/models.ts). */
 interface FeatFields {
-  tree?: string; action?: string; repeatable: boolean; choice: string; choiceList: string;
+  tree?: string; action: string; repeatable: boolean; choice: string; choiceList: string;
   prerequisite: { text: string; nodes: PrereqNode | null };
 }
 interface StoredChange { key: string; type: string; value: unknown; bonusType: string; condition: string; phase: string }
 
-const ACTIONS = ["Standard Action", "Move Action", "Swift Action", "Reaction", "Free Action", "Full-Round Action"];
 /** Where a stored prerequisite names the item's own choice; the edit view shows it as "{choice}". */
 const STORED_CHOICE = "#payload#";
 const escape = (s: string) => foundry.utils.escapeHTML(s);
@@ -43,13 +43,19 @@ export class FeatSheet extends HolocronItemSheet {
     return nameWithChoice(this.item);
   }
 
+  /** Foundry rewrites the title bar only when the name changes; here the choice changes it too. */
+  override _configureRenderOptions(options: { window?: object; isFirstRender?: boolean }): void {
+    super._configureRenderOptions(options as never);
+    if (!options.isFirstRender) options.window = Object.assign(options.window ?? {}, { title: this.title });
+  }
+
   get #fields(): FeatFields {
     return this.item.system as unknown as FeatFields;
   }
 
   protected override tags(): string[] {
     const s = this.#fields;
-    return [this.item.type === "talent" ? s.tree || "Talent" : "Feat", s.action ?? "", s.repeatable ? "Repeatable" : ""].filter(Boolean);
+    return [this.item.type === "talent" ? s.tree || "Talent" : "Feat", s.action, s.repeatable ? "Repeatable" : ""].filter(Boolean);
   }
 
   override async _prepareContext(options: never) {
@@ -107,10 +113,10 @@ export class FeatSheet extends HolocronItemSheet {
     const option = (value: string, label: string, current: string) => ({ value, label, selected: value === current });
     const from = s.choiceList ? CHOICE_LISTS[s.choiceList as ChoiceListKey]?.from : undefined;
     const picks = !s.choiceList ? null : from === "trainedSkills" ? "skill" : from === "lightsaberForms" ? null : "group";
-    const actions = s.action && !ACTIONS.includes(s.action) ? [s.action, ...ACTIONS] : ACTIONS;
+    const actions = s.action && !ACTION_COSTS.includes(s.action) ? [s.action, ...ACTION_COSTS] : ACTION_COSTS;
     return {
       talent: this.item.type === "talent", tree: s.tree ?? "", prerequisite: s.prerequisite.text.replaceAll(STORED_CHOICE, CHOICE_TOKEN), repeatable: s.repeatable,
-      actions: actions.map((a) => option(a, a, s.action ?? "")),
+      actions: actions.map((a) => option(a, a, s.action)),
       choiceLists: CHOICE_LIST_KEYS.map((key) => option(key, words(key), s.choiceList)),
       changes: this.#changes().map(({ effect, index, change }) => {
         const kind = kindOf(change);

@@ -31,7 +31,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": "returnFire"
+    "choiceList": "returnFire",
+    "action": "Reaction"
   },
   "effects": [],
   "folder": null,

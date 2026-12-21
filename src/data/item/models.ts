@@ -78,6 +78,12 @@ export class ClassModel extends foundry.abstract.TypeDataModel<ReturnType<typeof
   }
 }
 
+/**
+ * What using a talent or feat costs ("Swift Action", "Reaction"; "No Action" for one with limited uses
+ * that takes none). Blank for a passive one, which the sheet's Play tab leaves out.
+ */
+const action = () => text();
+
 function featSchema() {
   return {
     description: new fields.HTMLField(),
@@ -88,6 +94,7 @@ function featSchema() {
     choice: text(),
     /** The list its choice offers (config/choices.ts); blank for a feat with no choice. */
     choiceList: choiceList(),
+    action: action(),
   };
 }
 export class FeatModel extends foundry.abstract.TypeDataModel<ReturnType<typeof featSchema>, Item.Implementation> {
@@ -107,8 +114,7 @@ function talentSchema() {
     /** What a choice talent was taken for, and the list it offers (config/choices.ts). */
     choice: text(),
     choiceList: choiceList(),
-    /** The action an activated talent takes ("Standard", "Swift", "Reaction"); blank for a passive one. */
-    action: text(),
+    action: action(),
   };
 }
 export class TalentModel extends foundry.abstract.TypeDataModel<ReturnType<typeof talentSchema>, Item.Implementation> {

@@ -4,7 +4,8 @@ import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { damageTypeOf } from "../dice/attack.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
-import { actionTag, readyAllPowers, rollPower } from "../dice/force.ts";
+import { readyAllPowers, rollPower } from "../dice/force.ts";
+import { actionTag } from "../config/actions.ts";
 import { postItem } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
@@ -50,7 +51,7 @@ type PipResource = keyof typeof PIP_RESOURCES;
 const QUICK_ROLLS: SkillKey[] = ["perception", "useTheForce", "initiative"];
 const CLASS_PACK = "holocron.classes";
 /** What can be pinned, and what its chip does (mockup 1: "Pin anything from Play or Force"). */
-const PIN_HINTS = { weapon: "Attack", forcePower: "Roll Use the Force", talent: "Use", feature: "Use" } as const;
+const PIN_HINTS = { weapon: "Attack", forcePower: "Roll Use the Force", talent: "Use", feat: "Use", feature: "Use" } as const;
 /** The class a new level goes to: one the character has (item id) or one from the Classes compendium (uuid). */
 interface ClassRef { name: string; die: number; itemId?: string; uuid?: string }
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -85,6 +86,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     tabs: { template: "templates/generic/tab-navigation.hbs" },
     play: { template: `${TEMPLATES}/play.hbs`, scrollable: [""] },
     force: { template: `${TEMPLATES}/force.hbs`, scrollable: [""] },
+    talents: { template: `${TEMPLATES}/talents.hbs`, scrollable: [""] },
     build: { template: `${TEMPLATES}/build.hbs`, scrollable: [""] },
     inventory: { template: `${TEMPLATES}/inventory.hbs`, scrollable: [""] },
     effects: { template: `${TEMPLATES}/effects.hbs`, scrollable: [""] },
@@ -92,7 +94,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   };
 
   static override TABS = {
-    primary: { tabs: [{ id: "play" }, { id: "force" }, { id: "build" }, { id: "inventory" }, { id: "effects" }, { id: "notes" }], initial: "play", labelPrefix: "HOLOCRON.Sheet.Tab" },
+    primary: { tabs: [{ id: "play" }, { id: "force" }, { id: "talents" }, { id: "build" }, { id: "inventory" }, { id: "effects" }, { id: "notes" }], initial: "play", labelPrefix: "HOLOCRON.Sheet.Tab" },
   };
 
   /** Play or Edit (mockup 1's padlock). Edit unlocks build data; Play keeps the numbers that change in play editable. */
@@ -125,6 +127,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const pins = new Set(s.pins);
     // A choice feat or talent added before the picker existed, or by a GM, has no choice yet.
     const needsChoice = (i: { type: string; system: unknown }) => Boolean(choiceListOf(i)) && !(i.system as { choice?: string }).choice;
+    const abilities = actor.items.filter((i) => i.type === "talent" || i.type === "feat").map((i) => {
+      const { tree = "", action = "" } = i.system as { tree?: string; action?: string };
+      return { id: i.id, type: i.type, name: nameWithChoice(i), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), needsChoice: needsChoice(i) };
+    }).sort((a, b) => a.name.localeCompare(b.name));
     const levelSlots = this.#levelSlotsContext(editMode);
     const opportunity = opportunitySwitch(actor);
     const skill = (k: SkillKey) => ({ key: k, label: SKILLS[k].label, trained: s.isTrained(k), marked: s.skills[k].trained, total: signed(s.skillTotals[k].total), tooltip: breakdownHtml(SKILLS[k].label, s.skillTotals[k]) });
@@ -243,11 +249,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       effects: this.#effectsContext(),
       pins: this.#pinsContext(),
       stancePinned: pins.has("stance"),
-      talents: actor.items.filter((i) => i.type === "talent").map((t) => ({
-        id: t.id, name: nameWithChoice(t), tree: (t.system as { tree?: string }).tree ?? "", action: (t.system as { action?: string }).action ?? "",
-        pinned: pins.has(t.id ?? ""), needsChoice: needsChoice(t),
-      })).sort((a, b) => a.name.localeCompare(b.name)),
-      feats: actor.items.filter((i) => i.type === "feat").map((f) => ({ id: f.id, name: nameWithChoice(f), needsChoice: needsChoice(f) })).sort((a, b) => a.name.localeCompare(b.name)),
+      // Play lists what costs something to use; the Talents & Feats tab lists them all.
+      usable: abilities.filter((a) => a.action),
+      abilityLists: [
+        { key: "talents", label: "Talents", rows: abilities.filter((a) => a.type === "talent"), empty: "No talents. Take one from a level on Build, or drag one from the Talents compendium." },
+        { key: "feats", label: "Feats", rows: abilities.filter((a) => a.type === "feat"), empty: "No feats. Take one from a level on Build, or drag one from the Feats compendium." },
+      ],
       problems: s.problems,
       biography: {
         source: s.details.biography ?? "",

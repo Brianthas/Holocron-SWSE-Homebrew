@@ -15,7 +15,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "greaterWeaponFocus"
+    "choiceList": "greaterWeaponFocus",
+    "action": ""
   },
   "effects": [
     {

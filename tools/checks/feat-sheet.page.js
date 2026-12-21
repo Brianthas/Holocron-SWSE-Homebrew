@@ -75,12 +75,23 @@ const changesOf = (it) => it.effects.contents.flatMap((e) => e.toObject().system
 const row = (n) => `.change:nth-child(${n + 1})`;
 const saberAttack = () => actor.system.attackFor(item("Lightsaber").system).total;
 
+const nameStyles = [...actor.sheet.element.querySelectorAll('button.nm[data-action="openItem"]')].map((b) => getComputedStyle(b).textDecorationLine);
+check("every name that opens a window is underlined without the mouse over it", nameStyles.length >= Object.keys(DOCS).length - 1 && nameStyles.every((s) => s === "underline"), nameStyles);
+
+const unset = (name) => actor.sheet.element.querySelector(`button.unset[data-item-id="${item(name).id}"]`);
+unset("Skill Focus")?.click();
+await until(() => item("Skill Focus").sheet.rendered && block(item("Skill Focus").sheet, "taken"));
+check("\"Choice not set\" shows on Talents & Feats for a talent and a feat, and opens the window; with no skill trained, Skill Focus says where to train one",
+  unset("Greater Weapon Focus")?.closest("[data-tab]").dataset.tab === "talents" && !unset("Toughness") && squash(block(item("Skill Focus").sheet, "taken"))?.includes("train one on Play"), squash(block(item("Skill Focus").sheet, "taken")));
+await item("Skill Focus").sheet.close();
+
 // Taken for: the choice fills the bonus, and the character's numbers follow.
 const focus = await open("Weapon Focus");
-const waiting = { title: focus.title, line: lines(focus, "adds")[0], attack: saberAttack(), options: [...focus.element.querySelectorAll('[data-field="system.choice"] option')].map((o) => o.value) };
+const titleBar = (sheet) => squash(sheet.element.querySelector(".window-title"));
+const waiting = { title: titleBar(focus), line: lines(focus, "adds")[0], attack: saberAttack(), options: [...focus.element.querySelectorAll('[data-field="system.choice"] option')].map((o) => o.value) };
 enter(focus, '[data-field="system.choice"]', "lightsabers");
 await until(() => lines(focus, "adds")[0]?.mark === "✓");
-const chosen = { title: focus.title, line: lines(focus, "adds")[0], attack: saberAttack(), needs: lines(focus, "prerequisites")[0] };
+const chosen = { title: titleBar(focus), line: lines(focus, "adds")[0], attack: saberAttack(), needs: lines(focus, "prerequisites")[0] };
 check("Weapon Focus waits for its choice, offers the groups the character is proficient with, and once taken for Lightsabers adds 1 to the attack",
   waiting.title === "Weapon Focus" && waiting.line.text === "+1 attack with the chosen group Waits for the choice above" && waiting.line.mark === "•" && waiting.attack === 5
   && waiting.options.join() === ",simple,lightsabers,pistols" && chosen.title === "Weapon Focus (Lightsabers)" && chosen.line.text === "+1 attack with Lightsabers" && chosen.attack === 6, { waiting, chosen });
@@ -128,6 +139,27 @@ const greater = await open("Greater Weapon Focus");
 check("Greater Weapon Focus offers only the group Weapon Focus was taken for", [...greater.element.querySelectorAll('[data-field="system.choice"] option')].map((o) => o.value).join() === ",lightsabers",
   [...greater.element.querySelectorAll('[data-field="system.choice"] option')].map((o) => o.value));
 await greater.close();
+
+// Play holds what is used; the action a talent stores decides.
+const play = () => [...actor.sheet.element.querySelectorAll('[data-list="usable"] .list-row[data-item-id]')].map((r) => `${squash(r.querySelector(".nm"))} ${squash(r.querySelector(".cost-tag"))} ${squash(r.querySelector('[data-action="useItem"]'))}`);
+const listed = [...actor.sheet.element.querySelectorAll('[data-tab="talents"] .list-row')].length;
+const usable = play();
+const stanceSheet = await open("Dueling Stance");
+await edit(stanceSheet, true).catch(() => null);
+await until(() => stanceSheet.element.querySelector('[data-field="system.action"]'));
+const offeredActions = [...stanceSheet.element.querySelectorAll('[data-field="system.action"] option')].map((o) => o.textContent);
+enter(stanceSheet, '[data-field="system.action"]', "");
+await until(() => !play().some((r) => r.startsWith("Dueling Stance")));
+const made = play();
+enter(stanceSheet, '[data-field="system.action"]', "2 Swift Actions");
+await until(() => play().includes("Dueling Stance 2 Swift Use"));
+const twoSwift = play();
+enter(stanceSheet, '[data-field="system.action"]', "Reaction");
+await until(() => play().includes("Dueling Stance Reaction Use"));
+await stanceSheet.close();
+check("Play lists only what is used, each with its action and a Use button; Talents & Feats lists every one; Passive in the edit view takes it off Play",
+  usable.join() === "Dueling Stance Reaction Use" && listed === actor.items.filter((i) => ["talent", "feat"].includes(i.type)).length && offeredActions[0] === "Passive" && offeredActions.includes("No Action")
+  && made.length === 0 && twoSwift.join() === "Dueling Stance 2 Swift Use", { usable, listed, offeredActions, made, twoSwift });
 
 // The edit view writes the effect the totals read.
 const tough = item("Toughness");

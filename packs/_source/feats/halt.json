@@ -31,7 +31,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": "halt"
+    "choiceList": "halt",
+    "action": ""
   },
   "effects": [],
   "folder": null,

@@ -15,7 +15,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "exoticWeaponProficiency"
+    "choiceList": "exoticWeaponProficiency",
+    "action": ""
   },
   "effects": [],
   "folder": null,

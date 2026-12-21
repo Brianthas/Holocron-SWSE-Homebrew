@@ -15,7 +15,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "skillFocus"
+    "choiceList": "skillFocus",
+    "action": ""
   },
   "effects": [
     {

@@ -15,7 +15,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "doubleAttack"
+    "choiceList": "doubleAttack",
+    "action": ""
   },
   "effects": [],
   "folder": null,

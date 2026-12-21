@@ -26,7 +26,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": ""
+    "choiceList": "",
+    "action": "Full-Round Action"
   },
   "effects": [],
   "folder": null,

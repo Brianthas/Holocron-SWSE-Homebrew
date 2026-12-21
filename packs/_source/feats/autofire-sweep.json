@@ -15,7 +15,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": "autofireSweep"
+    "choiceList": "autofireSweep",
+    "action": ""
   },
   "effects": [],
   "folder": null,

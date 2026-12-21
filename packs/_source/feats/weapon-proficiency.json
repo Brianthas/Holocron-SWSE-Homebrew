@@ -11,7 +11,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "weaponProficiency"
+    "choiceList": "weaponProficiency",
+    "action": ""
   },
   "effects": [],
   "folder": null,

@@ -292,7 +292,7 @@
     &:hover { background: var(--hc-accent-soft); }
     .main { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
     .nm { font-weight: 600; }
-    button.nm { width: auto; height: auto; min-height: 0; padding: 0; border: 0; background: none; color: var(--hc-text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; &:hover { color: var(--hc-accent); text-decoration: underline; } }
+    button.nm { width: auto; height: auto; min-height: 0; padding: 0; border: 0; background: none; color: var(--hc-text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline var(--hc-accent); text-underline-offset: 3px; &:hover { color: var(--hc-accent); } &.unset { font-size: 12px; font-weight: 400; color: var(--hc-muted); } }
     .meta { color: var(--hc-muted); font-size: 12px; }
     .meta b { color: var(--hc-text); font-family: var(--hc-font-num); }
     .end { display: flex; align-items: center; gap: 6px; }
@@ -494,7 +494,7 @@
   .card label.label { display: grid; gap: 4px; }
 
   // Inventory and item lists.
-  .card[data-card="feats"] { grid-column: 1 / -1; }
+  .card:is([data-card="talents"], [data-card="feats"]) { grid-column: 1 / -1; }
   .cap { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
   .cap.over .num { color: var(--hc-failure); }
   .cost-tag { font: 600 10px var(--hc-font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--hc-muted); }

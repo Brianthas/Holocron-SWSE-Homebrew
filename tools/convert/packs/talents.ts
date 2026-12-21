@@ -6,6 +6,7 @@
 
 import { SKILLS } from "../../../src/config/skills.ts";
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
+import { actionCost } from "../action-cost.ts";
 import {
   attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges, shortDescriptionCarry,
   type ChangeOut, type Context, type Mapper, type Prerequisite,
@@ -101,7 +102,7 @@ export const TALENT_KEYS: Record<string, Mapper> = {
   skillReRoll: dropped("rerolls are text until the roll dialog applies them"),
   skillSubstitution: dropped(`skill substitution is ${CARD}`),
   skillSubstitutionAlways: dropped(`skill substitution is ${CARD}`),
-  action: dropped("a summary of the description; the activation cost is in the text"),
+  action: dropped("a summary of the description; the cost is read off the text (action-cost.ts)"),
   note: dropped("a summary of the description"),
   // Usually a flattened copy of the description; shortDescriptionCarry checks it below.
   shortDescription: () => undefined,
@@ -151,7 +152,7 @@ function houseTalent(entry: (typeof HOUSE_TALENTS)[number], report: Report): Out
   report.note("house talents", `${entry.tree}/${entry.name}: ${entry.source}`);
   return {
     _id: id, _key: `!items!${id}`, name: entry.name, type: "talent", effects: [], folder: null, sort: 0,
-    system: { description: entry.description, tree: entry.tree, prerequisite: entry.prerequisite, repeatable: false, maxTimes: 0, choice: "", choiceList: "", action: "" },
+    system: { description: entry.description, tree: entry.tree, prerequisite: entry.prerequisite, repeatable: false, maxTimes: 0, choice: "", choiceList: "", action: actionCost(entry.name, entry.description) },
     flags: { holocron: { sourceBook: entry.sourceBook } },
   };
 }
@@ -247,7 +248,7 @@ export function convertTalents(report: Report): OutputDoc[] {
       maxTimes: ctx.maxTimes,
       choice: "",
       choiceList: choiceListOf(doc, report, PACK),
-      action: "",
+      action: actionCost(doc.name, cleaned.html),
     }, doc, { sourceBook: String(doc.system["source"] ?? "") || cleaned.sourceBook });
     attachEffect(item, seed, ctx.changes);
     out.push(item);

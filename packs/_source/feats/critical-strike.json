@@ -26,7 +26,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": "criticalStrike"
+    "choiceList": "criticalStrike",
+    "action": "2 Swift Actions"
   },
   "effects": [],
   "folder": null,

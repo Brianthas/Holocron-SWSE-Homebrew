@@ -15,7 +15,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": "savageAttack"
+    "choiceList": "savageAttack",
+    "action": ""
   },
   "effects": [],
   "folder": null,

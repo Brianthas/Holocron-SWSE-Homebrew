@@ -15,7 +15,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "weaponFocus"
+    "choiceList": "weaponFocus",
+    "action": ""
   },
   "effects": [
     {

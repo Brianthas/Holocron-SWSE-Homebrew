@@ -1,5 +1,6 @@
 import { dialogWindow } from "../apps/window.ts";
 import { ABILITY_LABELS } from "../config/abilities.ts";
+import { actionTag } from "../config/actions.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { POWER_DAMAGE, type PowerDefense } from "../config/power-damage.ts";
 import { SKILL_KEYS, SKILLS, type SkillKey } from "../config/skills.ts";
@@ -18,9 +19,6 @@ import { rollCheck } from "./check.ts";
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 
 interface PowerData { descriptors: ForceDescriptorKey[]; action: string; target: string; skill: string; bands: Band[]; cumulative: boolean; copies: number; ready: number }
-
-/** "Standard Action" reads "Standard"; a trigger in brackets stays in the title. */
-export const actionTag = (action: string): string => action.replace(/\s*\(.*\)$/, "").replace(/ Action$/, "");
 
 /**
  * A Force power's check: the skill the power names (Use the Force for every converted power), with

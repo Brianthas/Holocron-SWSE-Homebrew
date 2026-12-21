@@ -46,7 +46,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "disarmingAttack",
-    "action": ""
+    "action": "Free Action"
   },
   "effects": [],
   "folder": null,

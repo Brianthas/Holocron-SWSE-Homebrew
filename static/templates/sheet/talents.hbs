@@ -1,0 +1,17 @@
+<section class="tab hc-panel {{tab.cssClass}}" data-tab="talents" data-group="primary">
+  {{#each abilityLists}}
+  <div class="card" data-card="{{key}}">
+    <div class="section-head"><h3>{{label}}</h3></div>
+    <div class="list" data-list="{{key}}">
+      {{#each rows}}
+      <div class="list-row" data-item-id="{{id}}">
+        <div class="main"><button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button>{{#if action}}<span class="cost-tag">{{action}}</span>{{/if}}<span class="meta">{{tree}}</span></div>
+        <div class="end">{{#if @root.editMode}}{{#if needsChoice}}<button type="button" class="btn primary" data-action="chooseFor" data-item-id="{{id}}">Choose</button>{{/if}}<button type="button" class="btn remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash" inert></i></button>{{else if needsChoice}}<button type="button" class="nm unset" data-action="openItem" data-item-id="{{id}}">Choice not set</button>{{/if}}</div>
+      </div>
+      {{else}}
+      <div class="empty-note">{{empty}}</div>
+      {{/each}}
+    </div>
+  </div>
+  {{/each}}
+</section>

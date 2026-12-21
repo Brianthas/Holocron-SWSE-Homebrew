@@ -15,7 +15,8 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": ""
+    "choiceList": "",
+    "action": "Swift Action"
   },
   "effects": [],
   "folder": null,

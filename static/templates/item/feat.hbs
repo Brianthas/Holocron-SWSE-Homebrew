@@ -22,9 +22,10 @@
     <div class="section-head"><h3>The {{noun}}</h3></div>
     {{#if edit.talent}}
     <div class="field"><label for="{{rootId}}-tree">Tree</label><input id="{{rootId}}-tree" type="text" data-field="system.tree" value="{{edit.tree}}"></div>
-    <div class="field"><label for="{{rootId}}-action">Action</label>
-      <select id="{{rootId}}-action" data-field="system.action"><option value="">Not set</option>{{#each edit.actions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
     {{/if}}
+    <div class="field"><label for="{{rootId}}-action">Action</label>
+      <select id="{{rootId}}-action" data-field="system.action"><option value="">Passive</option>{{#each edit.actions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <span class="hint">Anything but Passive puts it on the Play tab with a Use button.</span></div>
     <div class="field"><label for="{{rootId}}-prerequisite">Prerequisites</label><input id="{{rootId}}-prerequisite" type="text" data-field="system.prerequisite.text" value="{{edit.prerequisite}}">
       {{#if edit.talent}}<span class="hint">Once you change it, it is shown and no longer checked against the character.</span>{{/if}}</div>
     <div class="field"><label for="{{rootId}}-choice-list">Choice</label>

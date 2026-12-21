@@ -15,7 +15,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "relentlessAttack"
+    "choiceList": "relentlessAttack",
+    "action": ""
   },
   "effects": [],
   "folder": null,

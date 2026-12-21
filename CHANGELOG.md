@@ -30,7 +30,7 @@
   no slot, and of a stack in hands only the one held), armor Worn or not (putting on a suit takes
   off any other, and the Build tab reports two worn), droid systems Installed or Removed for a droid species, and
   credits. Equipment the house tables do not size converts with no size; in Edit mode its size
-  cycles none, Light, Kit. Talents are listed on Play, feats on Build. In Edit mode each item has a
+  cycles none, Light, Kit. Talents and feats are listed on Talents & Feats. In Edit mode each item has a
   remove button, with Foundry's confirmation.
 - Skill checks: a roll button on every skill and on Perception, Use the Force and Initiative in the
   sidebar opens a dialog: Normal 1d20, or Advantage, spending a Force Point for 2d20 keep the
@@ -345,7 +345,12 @@
 - Ataru lets a Lightsaber held in two hands use DEX, added twice to damage.
 - A damage type picked on the sheet that the weapon does not list shows as the weapon's tag on Play;
   a click on the tag returns to the weapon's own types.
-- Talents and feats have their own window, opened by the name on Play or Build. It shows what the
+- Talents & Feats is a tab of its own, with every talent and feat. Feats left Build. Play lists only
+  the ones that are used: those that cost an action or a Reaction, have limited uses, or are bought
+  with a Force Point. Passive ones have no Use button. The cost is read off each compendium text and
+  shown on the row ("Swift", "Reaction", "No Action" for one that takes none); the padlock on a talent's
+  or feat's window changes it. Opening a world made with v0.0.1 fills it in on the copies characters have.
+- Talents and feats have their own window, opened by the name on Play or Talents & Feats. It shows what the
   item was taken for, what it adds in words, what the system does for it, its prerequisites and its
   text. A talent's prerequisites are ticked or crossed against the character and follow it while the
   window is open; one the system cannot read (a species, equipment, the GM's approval) is marked for
@@ -358,6 +363,9 @@
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.
 - SpyNet Agent's prerequisite had lost "Bothan" and read as two Infiltration talents alone.
 - Headings inside rules text are in the sheet's font.
+- A name that opens a window (weapon, talent, feat) is underlined; it was only underlined under the mouse.
+  "Choice not set" shows on talents too, and opens the window where the choice is made. With no
+  trained skill to choose, Skill Focus says where to train one.
 
 ## 0.0.1 - 2026-11-01
 

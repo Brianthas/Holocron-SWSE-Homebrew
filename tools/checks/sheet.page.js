@@ -441,11 +441,11 @@ check("Remove asks Foundry's confirmation, then deletes the Glow Rod (Light 2 / 
 
 const toughness = await drop(uuidOf("feats", "Toughness"));
 const stance = await drop(uuidOf("talents", "Dueling Stance"));
-await showTab("build");
+await showTab("talents");
 const featListed = Boolean(el().querySelector(`[data-list="feats"] [data-item-id="${toughness.id}"]`));
-await showTab("play");
 const talentRow = el().querySelector(`[data-list="talents"] [data-item-id="${stance.id}"]`)?.textContent.replace(/\s+/g, " ").trim();
-check("a dropped feat is listed on Build, a dropped talent on Play with its action and tree", featListed && talentRow?.startsWith("Dueling Stance") && talentRow.includes("Lightsaber Combat"), { featListed, talentRow });
+const onPlay = [...el().querySelectorAll('[data-list="usable"] [data-item-id].list-row')].map((r) => r.textContent.replace(/\s+/g, " ").trim());
+check("a dropped feat and talent are listed on Talents & Feats, the talent with its action and tree; only Dueling Stance, a Reaction, is on Play", featListed && talentRow === "Dueling StanceReactionLightsaber Combat" && onPlay.join() === "Dueling StanceReaction Use", { featListed, talentRow, onPlay });
 
 // The old species is deleted after the new one is created, so wait for the delete too.
 let replaced = new Promise((resolve) => Hooks.once("deleteItem", resolve));
@@ -777,7 +777,7 @@ el().querySelector(`[data-action="useItem"][data-item-id="${duelingStance.id}"]`
 const used = await card;
 check("chips: the pistol's attacks, the stance's enters and leaves, Assured Strike's (Shift) rolls the power; a talent's Use posts its text",
   chipAttack.getFlag("holocron", "attack")?.weapon === "Blaster Pistol" && stanceFromChip && !actor.effects.size && chipPower.flavor === "Use the Force (Assured Strike)"
-  && used.flavor === "Dueling Stance" && used.content.includes("Block"), { attack: chipAttack.getFlag("holocron", "attack")?.weapon, stanceFromChip, power: chipPower.flavor, used: used.flavor, usedText: used.content.slice(0, 80) });
+  && used.flavor === "Dueling Stance (Reaction)" && used.content.includes("Block"), { attack: chipAttack.getFlag("holocron", "attack")?.weapon, stanceFromChip, power: chipPower.flavor, used: used.flavor, usedText: used.content.slice(0, 80) });
 
 // A deleted item's chip goes; unpinning by right-click takes the stance's away.
 {

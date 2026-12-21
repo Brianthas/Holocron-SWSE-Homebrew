@@ -27,7 +27,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "greaterWeaponSpecialization"
+    "choiceList": "greaterWeaponSpecialization",
+    "action": ""
   },
   "effects": [
     {

@@ -15,7 +15,8 @@
     },
     "repeatable": true,
     "choice": "",
-    "choiceList": "weaponSpecialization"
+    "choiceList": "weaponSpecialization",
+    "action": ""
   },
   "effects": [
     {
