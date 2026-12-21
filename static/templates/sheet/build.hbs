@@ -71,6 +71,8 @@
 
     <div class="card" data-card="languages">
       <div class="section-head"><h3>Languages</h3></div>
+      <div class="row" data-row="species-language"><span>Species language</span><span class="hint">always spoken</span></div>
+      {{#if languages.species}}<div class="hint species-language">{{languages.species}}</div>{{/if}}
       <div class="row"><span>Also speaks</span>
         {{#if editMode}}
         <select name="system.languages.alsoSpeaks" aria-label="Also speaks">

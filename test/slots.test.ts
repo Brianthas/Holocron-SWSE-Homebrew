@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { levelSlotKinds, progressionSlots, type LevelInfo } from "../src/rules/slots.ts";
+import { levelLabel, levelSlotKinds, levelsTaken, progressionSlots, type LevelInfo } from "../src/rules/slots.ts";
 
 // The level-up guide's table: LEVEL | ABILITY SCORES | TOTAL LEVEL FEAT | TALENT | SOLO CLASS FEAT.
 const html = readFileSync(new URL("../docs/rules/level-up-guide.html", import.meta.url), "utf8");
@@ -43,5 +43,25 @@ describe("filling slots", () => {
     });
     expect(slots[2]?.filter((s) => s.kind === "power").map((s) => s.filled?.name ?? "-")).toEqual(["Move Object", "Move Object", "-"]);
     expect(slots[0]?.some((s) => s.kind === "power")).toBe(false);
+  });
+  // Force Training at 1 and 3, two powers each. Battle Strike sorts first and was taken at 3.
+  const training = [{ id: "t", name: "Force Training", level: 1, kind: "feat" as const }, { id: "u", name: "Force Training", level: 3, kind: "feat" as const }];
+  const powersAt = (powers: { id: string; name: string; level?: number }[]) => progressionSlots(levels, training, { speciesBonusFeat: false, powersPerTraining: 2, powers })
+    .map((l) => l.filter((s) => s.kind === "power").map((s) => s.filled?.name ?? "-"));
+  it("a power copy that records its level fills a slot there, and the others fill what is left in order", () => {
+    expect(powersAt([{ id: "b", name: "Battle Strike", level: 3 }, { id: "m", name: "Move Object", level: 1 }, { id: "s", name: "Surge" }])).toEqual([["Move Object", "Surge"], [], ["Battle Strike", "-"]]);
+  });
+  it("a recorded level with no power slot, or no slot left, is filled as if unrecorded, so no copy is lost or doubled", () => {
+    expect(powersAt([{ id: "b", name: "Battle Strike", level: 2 }])).toEqual([["Battle Strike", "-"], [], ["-", "-"]]);
+    expect(powersAt([1, 1, 1].map((level) => ({ id: "m", name: "Move Object", level })))).toEqual([["Move Object", "Move Object"], [], ["Move Object", "-"]]);
+  });
+});
+
+describe("the level shown beside an item", () => {
+  const filled = (id: string) => ({ id });
+  it("reads each item's levels from the filled slots, once each", () => {
+    const taken = levelsTaken([[{ level: 1, filled: filled("m") }, { level: 1, filled: filled("m") }, { level: 1, filled: null }], [], [{ level: 3, filled: filled("m") }, { level: 3, filled: filled("a") }]]);
+    expect([...taken]).toEqual([["m", [1, 3]], ["a", [3]]]);
+    expect([levelLabel(taken.get("m")), levelLabel(taken.get("a")), levelLabel(taken.get("x"))]).toEqual(["Level 1, 3", "Level 3", "No level"]);
   });
 });

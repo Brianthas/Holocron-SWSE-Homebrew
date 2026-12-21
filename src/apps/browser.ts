@@ -524,10 +524,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     if (!actor?.isOwner) return;
     const source = await fromUuid(target.dataset["uuid"] ?? "") as Item.Implementation | null;
     if (!source) return;
-    // An item filling a slot records it; a Force power slot is filled by copies and records nothing.
     const slot = this.#slot;
-    const extra = slot && slot.kind !== "power" ? { flags: { holocron: { slot: { level: slot.level, kind: slot.kind } } } } : {};
-    const added = await addItem(actor, source, extra);
+    const added = await addItem(actor, source, slot ? { level: slot.level, kind: slot.kind } : undefined);
     if (added) ui.notifications?.info(`${source.name} added to ${actor.name}.`);
     // A slot and a species are one pick (mockup 3); the other targets add as many as wanted.
     if (slot || this.#target === "species") await this.close();

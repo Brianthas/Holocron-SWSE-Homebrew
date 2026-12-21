@@ -9,7 +9,8 @@ import { actionTag } from "../config/actions.ts";
 import { postItem } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
-import { addItem } from "./add-item.ts";
+import { addItem, powerLevels } from "./add-item.ts";
+import { speciesLanguage } from "./species-language.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
 import { HolocronItemSheet } from "./item-sheet.ts";
 import { askChoice, choiceListOf, nameWithChoice } from "./choice.ts";
@@ -17,7 +18,7 @@ import { CompendiumBrowser, type BrowseTarget } from "../apps/browser.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { featureSlots, forcePowersKnown } from "../rules/force.ts";
 import { accessGroups, accessibleTrees } from "../rules/talent-access.ts";
-import { progressionSlots, type Pick, type SlotKind } from "../rules/slots.ts";
+import { levelLabel, levelsTaken, progressionSlots, type Pick, type SlotKind } from "../rules/slots.ts";
 import { BANNED_TREES, TRADITIONS } from "../config/talents.ts";
 import { describeChange, type ChangeLike } from "../effects/describe.ts";
 import { fillChoice } from "../effects/selectors.ts";
@@ -131,7 +132,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       const { tree = "", action = "" } = i.system as { tree?: string; action?: string };
       return { id: i.id, type: i.type, name: nameWithChoice(i), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), needsChoice: needsChoice(i) };
     }).sort((a, b) => a.name.localeCompare(b.name));
+    // Build's slots are the record of when each thing was taken; the other tabs read it from them.
     const levelSlots = this.#levelSlotsContext(editMode);
+    const taken = levelsTaken(levelSlots);
+    const byLevel = (type: string) => abilities.filter((a) => a.type === type).map((a) => ({ ...a, taken: taken.get(a.id ?? "") }))
+      .sort((a, b) => (a.taken?.[0] ?? Infinity) - (b.taken?.[0] ?? Infinity) || a.name.localeCompare(b.name))
+      .map((a) => ({ ...a, level: levelLabel(a.taken) }));
     const opportunity = opportunitySwitch(actor);
     const skill = (k: SkillKey) => ({ key: k, label: SKILLS[k].label, trained: s.isTrained(k), marked: s.skills[k].trained, total: signed(s.skillTotals[k].total), tooltip: breakdownHtml(SKILLS[k].label, s.skillTotals[k]) });
     return Object.assign(context, {
@@ -220,6 +226,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       },
       trained: { marked: s.trainedSkillsMarked, allowed: s.trainedSkillsAllowed.total, over: s.trainedSkillsMarked > s.trainedSkillsAllowed.total, tooltip: breakdownHtml("Trained skills", s.trainedSkillsAllowed) },
       languages: {
+        species: speciesLanguage((species?.system as { description?: string } | undefined)?.description ?? ""),
         speaks: s.languageTier.speaks, alsoSpeaks: s.languages.alsoSpeaks, other: s.languages.other,
         speakOptions: ["Galactic Basic", "Huttese", "Ryl"].map((l) => ({ value: l, selected: s.languages.alsoSpeaks === l })),
       },
@@ -244,7 +251,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       }),
       levelUp: await this.#levelUpContext(),
       inventory: this.#inventoryContext(droid),
-      force: await this.#forceContext(),
+      force: await this.#forceContext(taken),
       treeAccess: await this.#treeAccessContext(),
       effects: this.#effectsContext(),
       pins: this.#pinsContext(),
@@ -252,8 +259,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       // Play lists what costs something to use; the Talents & Feats tab lists them all.
       usable: abilities.filter((a) => a.action),
       abilityLists: [
-        { key: "talents", label: "Talents", rows: abilities.filter((a) => a.type === "talent"), empty: "No talents. Take one from a level on Build, or drag one from the Talents compendium." },
-        { key: "feats", label: "Feats", rows: abilities.filter((a) => a.type === "feat"), empty: "No feats. Take one from a level on Build, or drag one from the Feats compendium." },
+        { key: "talents", label: "Talents", rows: byLevel("talent"), empty: "No talents. Take one from a level on Build, or drag one from the Talents compendium." },
+        { key: "feats", label: "Feats", rows: byLevel("feat"), empty: "No feats. Take one from a level on Build, or drag one from the Feats compendium." },
       ],
       problems: s.problems,
       biography: {
@@ -405,7 +412,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
    * The Force tab: Use the Force, the Dark Side track (set by hand; Fallen at the maximum), powers
    * with their ready copies, and techniques and secrets against the slots the class levels give.
    */
-  async #forceContext() {
+  async #forceContext(taken: Map<string, number[]>) {
     const actor = this.actor as Actor.Implementation;
     const s = actor.system as CharacterModel;
     const enrich = (html: string) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html, { relativeTo: actor });
@@ -418,7 +425,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       // The description carries the power's target and DC table (every converted power with bands).
       const d = p.system as unknown as { descriptors: ForceDescriptorKey[]; action: string; description: string; copies: number; ready: number };
       return {
-        id: p.id, name: p.name, copies: d.copies, expanded: this.#expanded.has(p.id ?? ""), pinned: s.pins.includes(p.id ?? ""),
+        id: p.id, name: p.name, level: levelLabel(taken.get(p.id ?? "")), copies: d.copies, expanded: this.#expanded.has(p.id ?? ""), pinned: s.pins.includes(p.id ?? ""),
         pips: Array.from({ length: d.copies }, (_, i) => ({ index: i, number: i + 1, on: i < d.ready })),
         tags: d.descriptors.map((k) => FORCE_DESCRIPTORS[k]), action: actionTag(d.action), actionTitle: d.action,
         description: await enrich(d.description),
@@ -435,7 +442,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       return {
         key, label, plural, empty, slots, count: list.length, over: list.length > slots,
         items: await Promise.all(list.map(async (f) => ({
-          id: f.id, name: f.name, power: (f.system as { power?: string }).power ?? "", expanded: this.#expanded.has(f.id ?? ""), pinned: s.pins.includes(f.id ?? ""),
+          id: f.id, name: f.name, level: levelLabel(taken.get(f.id ?? "")), power: (f.system as { power?: string }).power ?? "", expanded: this.#expanded.has(f.id ?? ""), pinned: s.pins.includes(f.id ?? ""),
           description: await enrich((f.system as { description?: string }).description ?? ""),
         }))),
       };
@@ -595,13 +602,16 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const species = actor.items.find((i) => i.type === "species");
     const speciesBonusFeat = ((species?.system as { traits?: { name: string }[] } | undefined)?.traits ?? []).some((t) => t.name === "Bonus Feat");
     const powers = actor.items.filter((i) => i.type === "forcePower").sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""))
-      .flatMap((p) => Array.from({ length: (p.system as { copies?: number }).copies ?? 1 }, () => ({ id: p.id ?? "", name: p.name ?? "" })));
+      .flatMap((p) => {
+        const at = powerLevels(p as Item.Implementation);
+        return Array.from({ length: (p.system as { copies?: number }).copies ?? 1 }, (_, i) => ({ id: p.id ?? "", name: p.name ?? "", ...(at[i] !== undefined && { level: at[i] }) }));
+      });
     const slots = progressionSlots(levels.map((l) => l.info), picks, { speciesBonusFeat, powersPerTraining: forcePowersKnown(1, s.scores.int.mod), powers });
     return slots.map((row, i) => {
       const level = levels[i];
       const startingFeat = level ? granted.get(level.info.level) : undefined;
       return [
-        ...(startingFeat ? [{ label: "Starting feat", granted: true, filled: { name: startingFeat.name, tree: "" }, kind: "", level: i + 1, cls: "", canFill: false }] : []),
+        ...(startingFeat ? [{ label: "Starting feat", granted: true, filled: { id: startingFeat.id ?? "", name: startingFeat.name, tree: "" }, kind: "", level: i + 1, cls: "", canFill: false }] : []),
         ...row.map((slot) => ({ ...slot, granted: false, level: i + 1, cls: level?.className ?? "", canFill: editMode && !slot.filled })),
       ];
     });
@@ -769,7 +779,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
    * replacement, the choice dialog); the rest drop as Foundry drops them.
    */
   override async _onDropItem(event: DragEvent, item: Item.Implementation) {
-    if ((item.type === "forcePower" || item.type === "species" || choiceListOf(item)) && item.parent !== this.actor) {
+    // addItem also leaves out the level slot an item dragged from another character carries.
+    if ((item.type === "forcePower" || item.type === "species" || choiceListOf(item) || item.getFlag("holocron", "slot")) && item.parent !== this.actor) {
       return this.isEditable ? addItem(this.actor as Actor.Implementation, item) : null;
     }
     return super._onDropItem(event, item);

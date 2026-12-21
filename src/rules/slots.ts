@@ -15,6 +15,8 @@ export const FEAT_SLOTS: readonly SlotKind[] = ["speciesFeat", "feat", "classFea
 export interface LevelInfo { level: number; classLevel: number; base: boolean; techniqueLevels: readonly number[]; secretLevels: readonly number[] }
 /** An item that filled a slot: the level and kind it records. */
 export interface Pick { id: string; name: string; level: number; kind: SlotKind; tree?: string }
+/** One copy of a Force power, with the level whose slot it filled when that is recorded. */
+export interface PowerCopy { id: string; name: string; level?: number }
 export interface SlotView { kind: SlotKind; label: string; filled: { id: string; name: string; tree: string } | null }
 
 export function levelSlotKinds(info: LevelInfo, speciesBonusFeat: boolean): SlotKind[] {
@@ -30,12 +32,15 @@ export function levelSlotKinds(info: LevelInfo, speciesBonusFeat: boolean): Slot
 
 /**
  * Every level's slots, filled from the picks recorded at that level in the order they were made. A
- * Force Training picked at a level gives that level `powersPerTraining` power slots, filled in order
- * from the powers the character knows, one slot per copy. A pick with no slot left at its level still
- * shows, so nothing taken disappears from the list.
+ * Force Training picked at a level gives that level `powersPerTraining` power slots. A copy that
+ * records its level fills a slot there; the slots left over are filled in order from the other copies.
+ * A pick with no slot left at its level still shows, so nothing taken disappears from the list.
  */
-export function progressionSlots(levels: readonly LevelInfo[], picks: readonly Pick[], opts: { speciesBonusFeat: boolean; powersPerTraining: number; powers: readonly { id: string; name: string }[] }): SlotView[][] {
-  const queue = [...opts.powers];
+export function progressionSlots(levels: readonly LevelInfo[], picks: readonly Pick[], opts: { speciesBonusFeat: boolean; powersPerTraining: number; powers: readonly PowerCopy[] }): SlotView[][] {
+  const trainings = (level: number) => picks.filter((p) => p.level === level && FEAT_SLOTS.includes(p.kind) && p.name === "Force Training").length;
+  const recorded = new Map(levels.map((info) => [info.level, opts.powers.filter((p) => p.level === info.level).slice(0, trainings(info.level) * opts.powersPerTraining)]));
+  const placed = new Set([...recorded.values()].flat());
+  const queue = opts.powers.filter((p) => !placed.has(p));
   return levels.map((info) => {
     const here = picks.filter((p) => p.level === info.level);
     const used = new Set<string>();
@@ -49,11 +54,24 @@ export function progressionSlots(levels: readonly LevelInfo[], picks: readonly P
       used.add(extra.id);
       slots.push({ kind: extra.kind, label: SLOT_KIND_LABELS[extra.kind], filled: { id: extra.id, name: extra.name, tree: extra.tree ?? "" } });
     }
-    const trainings = here.filter((p) => FEAT_SLOTS.includes(p.kind) && p.name === "Force Training").length;
-    for (let i = 0; i < trainings * opts.powersPerTraining; i++) {
-      const power = queue.shift();
+    for (let i = 0; i < trainings(info.level) * opts.powersPerTraining; i++) {
+      const power = recorded.get(info.level)?.[i] ?? queue.shift();
       slots.push({ kind: "power", label: SLOT_KIND_LABELS.power, filled: power ? { id: power.id, name: power.name, tree: "" } : null });
     }
     return slots;
   });
 }
+
+/** The levels each item's filled slots are at, by item id: once each, in order. */
+export function levelsTaken(rows: readonly (readonly { level: number; filled: { id: string } | null }[])[]): Map<string, number[]> {
+  const taken = new Map<string, number[]>();
+  for (const slot of rows.flat()) {
+    if (!slot.filled) continue;
+    const at = taken.get(slot.filled.id) ?? [];
+    if (!at.includes(slot.level)) taken.set(slot.filled.id, [...at, slot.level]);
+  }
+  return taken;
+}
+
+/** "Level 3", "Level 1, 7" for a power with copies taken at both, "No level" for an item in no slot. */
+export const levelLabel = (levels: readonly number[] = []): string => levels.length ? `Level ${levels.join(", ")}` : "No level";

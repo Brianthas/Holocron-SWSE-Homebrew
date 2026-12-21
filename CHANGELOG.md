@@ -366,6 +366,14 @@
 - A name that opens a window (weapon, talent, feat) is underlined; it was only underlined under the mouse.
   "Choice not set" shows on talents too, and opens the window where the choice is made. With no
   trained skill to choose, Skill Focus says where to train one.
+- Talents & Feats and Force show the level each talent, feat, Force power, technique and secret was
+  taken at, read from Build's level slots. Talents and feats are listed in that order. One that
+  fills no slot reads "No level" and comes last.
+- A Force power picked for a level slot stays at that level. Build used to deal powers into the
+  slots by name, so a new one could move the others to a different level.
+- An item dragged from another character no longer keeps the level it was taken at there.
+- The Languages card says a character always speaks its species language, with the line from the
+  species' text that names it.
 
 ## 0.0.1 - 2026-11-01
 

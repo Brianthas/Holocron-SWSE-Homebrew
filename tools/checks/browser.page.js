@@ -368,6 +368,12 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   check("a power slot takes Move Object (two left), and the talent slot Dueling Stance with its tree", afterPower.filter((x) => x === "Force power: Choose").length === 2
     && afterPower.includes("Force power: Move Object") && afterTalent.includes("Talent: Dueling Stance Lightsaber Combat"), { afterPower, afterTalent });
 
+  // The other tabs read the level from Build's slots.
+  const listed = (key) => [...q(`[data-list="${key}"]`).querySelectorAll(".list-row")].map((r) => `${r.querySelector(".at-level").textContent.trim()}: ${r.querySelector(".nm").textContent.trim()}`);
+  const firstLevels = { feats: listed("feats"), talents: listed("talents"), powers: listed("powers") };
+  check("Talents & Feats and Force show Level 1 beside the starting feat and what the slots took",
+    JSON.stringify(firstLevels) === '{"feats":["Level 1: Force Sensitivity","Level 1: Force Training"],"talents":["Level 1: Dueling Stance"],"powers":["Level 1: Move Object"]}', { firstLevels });
+
   // From a Jedi talent slot a Soldier tree is marked, never blocked.
   await settle("render", () => q('[data-action="levelUpStart"]').click());
   await settle("render", () => q(`[data-action="levelClass"][data-class-id="${probe.items.find((i) => i.type === "class").id}"]`).click());
@@ -394,6 +400,59 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   check("Quick Draw picked as the species feat, then Smuggler 1 at level 3 grants it: level 3 shows it granted, and the species feat slot is empty again",
     picked === "Species feat: Quick Draw" && level3[0] === "Starting feat: Quick Draw (granted)" && freed === "Species feat: Choose"
     && probe.items.filter((i) => i.name === "Quick Draw").length === 1, { picked, level3, freed });
+
+  // Force Training again at level 3: Battle Strike sorts before Move Object, and each stays at the
+  // level it was taken. A second copy of Move Object at 3 shows both levels.
+  const fillAt = async (level, kind, uuid, hook) => {
+    shown = rendered();
+    q(`.level-row[data-level="${level}"] [data-action="fillSlot"][data-kind="${kind}"]`).click();
+    await shown;
+    const closed = new Promise((resolve) => Hooks.once("closeCompendiumBrowser", resolve));
+    await settle(hook, () => el().querySelector(`[data-action="add"][data-uuid="${uuid}"]`).click());
+    await closed;
+  };
+  await fillAt(3, "feat", uuidOf("feats", "Force Training"), "createItem");
+  await fillAt(3, "power", uuidOf("force-powers", "Battle Strike"), "createItem");
+  const apart = listed("powers");
+  await fillAt(3, "power", uuidOf("force-powers", "Move Object"), "updateItem");
+  const powerSlots = (level) => slotsAt(level).filter((x) => x.startsWith("Force power")).map((x) => x.slice(13));
+  const twice = { powers: listed("powers"), at1: powerSlots(1), at3: powerSlots(3), flag: probe.items.getName("Move Object").getFlag("holocron", "slot") };
+  check("Battle Strike taken at 3 leaves Move Object at 1, on Build and on the Force tab; Move Object again at 3 reads Level 1, 3",
+    apart.join() === "Level 3: Battle Strike,Level 1: Move Object" && twice.powers.join() === "Level 3: Battle Strike,Level 1, 3: Move Object"
+    && twice.at1.join() === "Move Object,Choose,Choose" && twice.at3.join() === "Battle Strike,Move Object,Choose", { apart, twice });
+  await settle("updateItem", () => q(`[data-action="removeCopy"][data-item-id="${probe.items.getName("Move Object").id}"]`).click());
+  const removed = { powers: listed("powers"), at3: powerSlots(3) };
+  await fillAt(1, "power", uuidOf("force-powers", "Move Object"), "updateItem");
+  check("removing a copy drops the level taken last; taking it again at 1 leaves nothing at 3", removed.powers.join() === "Level 3: Battle Strike,Level 1: Move Object"
+    && removed.at3.join() === "Battle Strike,Choose,Choose" && listed("powers").join() === "Level 3: Battle Strike,Level 1: Move Object" && powerSlots(1).join() === "Move Object,Move Object,Choose",
+    { removed, after: listed("powers"), at1: powerSlots(1) });
+
+  // A feat dragged from another character leaves that character's slot behind. By name it would come first.
+  {
+    const other = await Actor.create({ name: "Slot Probe Two", type: "character", flags: FLAG });
+    const [lent] = await other.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(await source("feats", "Combat Reflexes"), { flags: { holocron: { slot: { level: 1, kind: "feat" } } } })]);
+    const data = new DataTransfer();
+    data.setData("text/plain", JSON.stringify(lent.toDragData()));
+    await settle("createItem", () => q("section.tab.active").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true })));
+    const feats = listed("feats");
+    check("feats are in the order they were taken; one dragged from another character, taken there at level 1, reads No level and comes last",
+      feats.join() === "Level 1: Force Sensitivity,Level 1: Force Training,Level 3: Force Training,Level 3: Quick Draw,No level: Combat Reflexes" && !probe.items.getName("Combat Reflexes").getFlag("holocron", "slot"), { feats });
+    await other.delete();
+  }
+
+  // Languages: the species language and the species' own line about it.
+  const spoken = () => ({ row: q('[data-row="species-language"]')?.textContent.replace(/\s+/g, " ").trim(), text: q(".species-language")?.textContent.trim() ?? null });
+  const human = spoken();
+  const speciesItem = probe.items.find((i) => i.type === "species");
+  await speciesItem.update({ "system.description": "<p><strong>Languages:</strong> Speaks &amp; writes Basic.</p><p>More.</p>" });
+  await s2.render();
+  const edited = spoken();
+  await speciesItem.update({ "system.description": "<p>No such heading.</p>" });
+  await s2.render();
+  const silent = spoken();
+  check("Languages names the species language: a Human's reads 'Humans speak, read, and write Basic...', from an edited description too, and a species whose text has none shows the row alone",
+    human.row === "Species languagealways spoken" && human.text === "Humans speak, read, and write Basic. They often learn other languages as well, including obscure ones."
+    && edited.text === "Speaks & writes Basic." && silent.row === human.row && silent.text === null, { human, edited, silent });
 
   // In Play mode an empty slot is text, not a button.
   w = sheetRendered();

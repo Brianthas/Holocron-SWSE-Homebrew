@@ -445,7 +445,7 @@ await showTab("talents");
 const featListed = Boolean(el().querySelector(`[data-list="feats"] [data-item-id="${toughness.id}"]`));
 const talentRow = el().querySelector(`[data-list="talents"] [data-item-id="${stance.id}"]`)?.textContent.replace(/\s+/g, " ").trim();
 const onPlay = [...el().querySelectorAll('[data-list="usable"] [data-item-id].list-row')].map((r) => r.textContent.replace(/\s+/g, " ").trim());
-check("a dropped feat and talent are listed on Talents & Feats, the talent with its action and tree; only Dueling Stance, a Reaction, is on Play", featListed && talentRow === "Dueling StanceReactionLightsaber Combat" && onPlay.join() === "Dueling StanceReaction Use", { featListed, talentRow, onPlay });
+check("a dropped feat and talent are listed on Talents & Feats, the talent with its action and tree; only Dueling Stance, a Reaction, is on Play", featListed && talentRow === "No levelDueling StanceReactionLightsaber Combat" && onPlay.join() === "Dueling StanceReaction Use", { featListed, talentRow, onPlay });
 
 // The old species is deleted after the new one is created, so wait for the delete too.
 let replaced = new Promise((resolve) => Hooks.once("deleteItem", resolve));
