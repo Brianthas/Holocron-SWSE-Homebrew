@@ -1,4 +1,4 @@
-/* global game, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
+/* global document, game, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
 // The character sheet (mockup 1, first slice), driven through its own controls on the rendered DOM.
 // pack-docs: species/bothan, species/jawa, classes/jedi, weapons/blaster-pistol
 //
@@ -40,6 +40,24 @@ let wait = rendered();
 await sheet.render({ force: true });
 await wait;
 const el = () => sheet.element;
+// Every text on the sheet is in one of the three fonts the system ships, at a weight it ships, and they load.
+{
+  const wanted = new Map();
+  for (const node of sheet.element.querySelectorAll(".window-content *")) {
+    if (![...node.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue;
+    const { fontFamily, fontWeight, fontStyle } = getComputedStyle(node);
+    const family = fontFamily.split(",")[0].replaceAll('"', "").trim();
+    if (!family.startsWith("Font Awesome")) wanted.set(`${fontStyle} ${fontWeight} ${family}`, { family, weight: fontWeight, style: fontStyle });
+  }
+  const shipped = ["Chakra Petch", "Roboto", "Roboto Mono"];
+  const missing = [];
+  for (const [name, { family, weight, style }] of wanted) {
+    const face = [...document.fonts].find((f) => f.family.replaceAll('"', "") === family && f.weight === weight && f.style === style);
+    if (!shipped.includes(family) || !face || (await face.load().catch(() => null))?.status !== "loaded") missing.push(name);
+  }
+  check("every font and weight on the sheet is shipped and loads: Chakra Petch, Roboto and Roboto Mono", !missing.length && shipped.every((f) => [...wanted.values()].some((w) => w.family === f)),
+    { missing, wanted: [...wanted.keys()] });
+}
 // One yield to the page's event loop; a MessageChannel, not setTimeout, which a hidden tab throttles.
 const tick = () => new Promise((resolve) => { const c = new MessageChannel(); c.port1.onmessage = () => resolve(); c.port2.postMessage(0); });
 // Clicks a primary tab and waits, bounded by time, for its section to show. On core 14.371 a click

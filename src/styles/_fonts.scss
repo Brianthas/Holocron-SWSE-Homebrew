@@ -1,0 +1,21 @@
+// The sheets' fonts, shipped in static/fonts (SIL Open Font License 1.1, beside them). The paths are
+// relative to the built holocron.css, so Vite leaves them for the browser.
+@mixin face($family, $file, $weight, $style: normal) {
+  @font-face {
+    font-family: $family;
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+    src: url("fonts/#{$file}-latin-#{$weight}-#{$style}.woff2") format("woff2");
+  }
+}
+
+@each $weight in 500, 600, 700 {
+  @include face("Chakra Petch", "chakra-petch", $weight);
+}
+@each $weight in 400, 500, 600, 700 {
+  @include face("Roboto", "roboto", $weight);
+  @include face("Roboto Mono", "roboto-mono", $weight);
+}
+@include face("Roboto", "roboto", 400, italic);
+@include face("Roboto", "roboto", 700, italic);

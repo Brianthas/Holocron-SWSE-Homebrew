@@ -235,7 +235,7 @@
   }
   // On, the rows below show and roll Attack of Opportunity bonuses.
   button.opportunity-switch {
-    width: auto; height: auto; min-height: 0; padding: 2px 8px; font-size: 12px; background: none; color: var(--hc-muted); border: 1px solid var(--hc-accent-line);
+    width: auto; height: auto; min-height: 0; padding: 2px 8px; font: 500 12px var(--hc-font-body); background: none; color: var(--hc-muted); border: 1px solid var(--hc-accent-line);
     .count { font-family: var(--hc-font-num); }
     &[aria-pressed="true"] { background: var(--hc-accent); color: var(--hc-on-accent); border-color: var(--hc-accent); }
   }

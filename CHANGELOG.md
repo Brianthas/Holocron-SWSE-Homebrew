@@ -330,6 +330,8 @@
   padlock opens the edit view: name, group, melee or ranged, damage, hands, damage types, size,
   thrown, half damage on a miss, area, and the text. From a compendium it is read-only, with a button that
   adds the weapon to the character the browser was opened from, or to the player's own.
+- The sheets, the browser and the roll cards use their designed fonts, Chakra Petch, Roboto and Roboto
+  Mono, which now ship with the system. They fell back to whatever the browser had.
 - The compendium browser's checkbox filters work with the browser detached into its own window.
 - Someone who can see a character but not edit it can open a weapon's sheet, and a power's,
   technique's or secret's text; those buttons were off.

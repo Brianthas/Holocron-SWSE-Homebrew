@@ -23,6 +23,11 @@ by Andy Lijewski (kypvalanx), whose item text comes from the
 released under the same licence. The converter (`tools/convert/`) changes it: house rules applied,
 fan content left out, official errata applied, and text cleaned of wiki markup.
 
+## Fonts
+
+Chakra Petch, Roboto and Roboto Mono, by their project authors, under the SIL Open Font License 1.1.
+The files are in `static/fonts`, each with its licence and copyright notice.
+
 ## Code
 
 Holocron's code is original and released under the MIT licence in `LICENSE`.
