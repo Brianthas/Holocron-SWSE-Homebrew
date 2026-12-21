@@ -337,6 +337,11 @@
   marks and filled pips have an outline in the same shade.
 - Chat cards have darker hit, miss, critical, damage type and note colours, for chat's parchment. The
   light sheet's green, amber and orange are darker too.
+- The Languages card asks for a character's trade language with "Choice not set" until one is picked,
+  in Play mode too. A species whose own language is Galactic Basic, Huttese or Ryl (Human, Hutt and
+  Twi'lek among them) speaks only that one, and below INT 10 there is none to pick. One picked earlier
+  is then not listed. With Linguist it also asks for the language the feat adds, any one,
+  and Linguist's +4 INT no longer counts toward the INT 10 a trade language needs.
 - The compendium browser's talent tree and trait searches have names for screen readers.
 - The compendium browser's checkbox filters work with the browser detached into its own window.
 - Someone who can see a character but not edit it can open a weapon's sheet, and a power's,

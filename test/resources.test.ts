@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { untyped } from "../src/rules/modifiers.ts";
 import {
-  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitPointMax, hpEntry, hpState, languages, spokenLanguages,
+  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitPointMax, hpEntry, hpState, languages, spokenLanguages, tradeLanguage,
 } from "../src/rules/resources.ts";
 
 describe("Force Points per day (episode-vii)", () => {
@@ -62,15 +62,39 @@ describe("the sheet's hit point box", () => {
 
 describe("languages spoken", () => {
   const human = { name: "Human", language: "Galactic Basic", droid: false };
-  it("lists the species language, the trade language and the GM's, in that order", () => {
-    expect(spokenLanguages(human, "Huttese", "Sith, Bocce")).toEqual(["Galactic Basic", "Huttese", "Sith", "Bocce"]);
+  it("lists the species language, the trade language, Linguist's and the GM's, in that order", () => {
+    expect(spokenLanguages(human, "Huttese", "Shyriiwook", "Sith, Bocce")).toEqual(["Galactic Basic", "Huttese", "Shyriiwook", "Sith", "Bocce"]);
   });
   it("names a language after the species when it has no other name, and a droid's is Binary", () => {
-    expect([{ name: "Talz", language: "", droid: false }, { name: "Astromech", language: "", droid: true }].map((s) => spokenLanguages(s, "", ""))).toEqual([["Talz"], ["Binary"]]);
+    expect([{ name: "Talz", language: "", droid: false }, { name: "Astromech", language: "", droid: true }].map((s) => spokenLanguages(s, "", "", ""))).toEqual([["Talz"], ["Binary"]]);
   });
   it("lists a language once, and nothing for a blank", () => {
-    expect(spokenLanguages(human, "Galactic Basic", " huttese, Huttese,, ")).toEqual(["Galactic Basic", "huttese"]);
-    expect(spokenLanguages(null, "", "")).toEqual([]);
+    expect(spokenLanguages(human, "Galactic Basic", "", " huttese, Huttese,, ")).toEqual(["Galactic Basic", "huttese"]);
+    expect(spokenLanguages(null, "", "", "")).toEqual([]);
+  });
+});
+
+describe("the trade language (rulings.md, Languages)", () => {
+  const human = { name: "Human", language: "Galactic Basic", droid: false };
+  const bothan = { name: "Bothan", language: "Bothese", droid: false };
+  it("is owed from INT 10, and not at 9", () => {
+    expect(tradeLanguage(bothan, 9, "")).toEqual({ own: false, options: [], chosen: "", unset: false });
+    expect(tradeLanguage(bothan, 10, "")).toEqual({ own: false, options: ["Galactic Basic", "Huttese", "Ryl"], chosen: "", unset: true });
+  });
+  it("a species whose own language is one of the three has none to pick, and one stored earlier does not count", () => {
+    const own = [human, { name: "Hutt", language: "Huttese", droid: false }, { name: "Twi'lek", language: "Ryl", droid: false }];
+    for (const species of own) for (const stored of ["", "Galactic Basic", "Huttese", "Ryl"])
+      expect(tradeLanguage(species, 18, stored)).toEqual({ own: true, options: [], chosen: "", unset: false });
+  });
+  it("a pick is kept for a species with a language of its own", () => {
+    expect(tradeLanguage(bothan, 10, "Ryl")).toMatchObject({ chosen: "Ryl", unset: false });
+  });
+  it("a pick made before INT fell below 10 does not count", () => {
+    expect(tradeLanguage(bothan, 8, "Huttese").chosen).toBe("");
+  });
+  it("a droid may pick but is not asked, and nothing is asked before there is a species", () => {
+    expect(tradeLanguage({ name: "Astromech", language: "", droid: true }, 12, "")).toMatchObject({ unset: false, options: { length: 3 } });
+    expect(tradeLanguage(null, 12, "").unset).toBe(false);
   });
 });
 
@@ -80,7 +104,10 @@ describe("languages by INT (episode-vii table)", () => {
       "Species language only", "Galactic Basic, Huttese, or Ryl", "Galactic Basic, Huttese, or Ryl",
       "Commons, including Binary", "Commons and Rares", "Commons, Rares, and Secrets",
     ]);
-    expect([9, 10].map((i) => languages(i).speaks)).toEqual(["Species language only", "one of Galactic Basic, Huttese, or Ryl"]);
+  });
+  it("speaks by INT without Linguist's 4, and with Primitive's -4", () => {
+    expect(languages(8, [untyped("Linguist", 4)])).toMatchObject({ speakingInt: 8, understands: "Commons, including Binary" });
+    expect(languages(13, [untyped("Primitive", -4), untyped("Linguist", 4)]).speakingInt).toBe(9);
   });
   it("counts Linguist as 4 higher and Primitive as 4 lower", () => {
     expect(languages(12, [untyped("Linguist", 4)]).understands).toBe("Commons and Rares");

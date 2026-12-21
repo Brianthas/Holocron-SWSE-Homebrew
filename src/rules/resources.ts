@@ -94,28 +94,44 @@ export function hpEntry(text: string, current: number): number | null {
 }
 
 /**
- * What a character understands and may speak besides their species language, by INT (episode-vii,
+ * What a character understands besides their species language, by INT (episode-vii,
  * Languages table). Linguist counts INT as 4 higher, a Primitive species as 4 lower; both arrive as
  * bonuses. Characters always understand and speak their species language, so below the table's first
  * row nothing is added.
  */
-export function languages(intScore: number, bonuses: readonly Modifier[] = []): { effectiveInt: Breakdown; understands: string; speaks: string } {
+export function languages(intScore: number, bonuses: readonly Modifier[] = []): { effectiveInt: Breakdown; speakingInt: number; understands: string } {
   const effectiveInt = total([untyped("INT", intScore), ...bonuses]);
   const n = effectiveInt.total;
   const trade = "Galactic Basic, Huttese, or Ryl";
   const understands = n >= 20 ? "Commons, Rares, and Secrets" : n >= 16 ? "Commons and Rares" : n >= 12 ? "Commons, including Binary"
     : n >= 8 ? trade : "Species language only";
-  const speaks = n >= 10 ? `one of ${trade}` : "Species language only";
-  return { effectiveInt, understands, speaks };
+  // Linguist and a Translator Unit raise INT for understanding only; Primitive lowers it for speaking too.
+  const speakingInt = total([untyped("INT", intScore), ...bonuses.filter((b) => b.value < 0)]).total;
+  return { effectiveInt, speakingInt, understands };
 }
 
+export interface SpeciesSpeech { name: string; language: string; droid: boolean }
+
+/** The species language (episode-vii, Languages); a droid's is Binary. */
+const speciesLanguage = (species: SpeciesSpeech | null) => (species ? species.language || (species.droid ? "Binary" : species.name) : "");
+
+export const TRADE_LANGUAGES = ["Galactic Basic", "Huttese", "Ryl"];
+
 /**
- * Every language a character speaks, once each: the species language (episode-vii, Languages; a
- * droid's is Binary), the trade language chosen, and the ones the GM granted.
+ * The trade languages a character may pick as its second (rulings.md, Languages): none below INT 10,
+ * and none for a species whose own language is one of them (`own`). `chosen` is the stored pick when it is one of them. `unset` says a
+ * pick is owed; a droid is never asked, since only one with a Vocabulator speaks anything but Binary.
  */
-export function spokenLanguages(species: { name: string; language: string; droid: boolean } | null, trade: string, granted: string): string[] {
-  const own = species ? species.language || (species.droid ? "Binary" : species.name) : "";
-  const all = [own, trade, ...granted.split(",")].map((l) => l.trim()).filter(Boolean);
+export function tradeLanguage(species: SpeciesSpeech | null, speakingInt: number, stored: string): { own: boolean; options: string[]; chosen: string; unset: boolean } {
+  const own = TRADE_LANGUAGES.includes(speciesLanguage(species));
+  const options = speakingInt >= 10 && !own ? TRADE_LANGUAGES : [];
+  const chosen = options.includes(stored) ? stored : "";
+  return { own, options, chosen, unset: Boolean(species && !species.droid && options.length && !chosen) };
+}
+
+/** Every language a character speaks, once each: the species language, the trade language chosen, Linguist's, and the ones the GM granted. */
+export function spokenLanguages(species: SpeciesSpeech | null, trade: string, linguist: string, granted: string): string[] {
+  const all = [speciesLanguage(species), trade, ...linguist.split(","), ...granted.split(",")].map((l) => l.trim()).filter(Boolean);
   return all.filter((l, i) => all.findIndex((other) => other.toLowerCase() === l.toLowerCase()) === i);
 }
 

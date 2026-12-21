@@ -66,8 +66,10 @@ function characterSchema() {
     pooledForce: pool(),
     darkSide: pool(),
     languages: new fields.SchemaField({
-      /** One of Galactic Basic, Huttese or Ryl, spoken besides the species language (INT 10+). */
+      /** One of Galactic Basic, Huttese or Ryl, spoken besides the species language (INT 10+); blank until picked. */
       alsoSpeaks: new fields.StringField({ required: true, blank: true, initial: "" }),
+      /** The language Linguist adds, any one (episode-vii, Languages); blank until typed. */
+      linguist: new fields.StringField({ required: true, blank: true, initial: "" }),
       /** Further languages the character speaks, as the GM decides, separated by commas (rulings.md). */
       other: new fields.StringField({ required: true, blank: true, initial: "" }),
     }),

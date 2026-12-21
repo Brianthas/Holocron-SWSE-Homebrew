@@ -126,6 +126,13 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   keeps no language lists. Secrets are languages such as Rakatan or Sith.
 - What a character speaks is one line (Bryan, 2026-12-20): the species language, the trade language
   chosen, and any the GM grants. A species' language is the one its own text gives it.
+- "One language aside from species language unless you have linguist" (Bryan, 2026-12-21). The one is
+  Galactic Basic, Huttese or Ryl and needs INT 10, as the table says (episode-vii, Languages). A
+  species whose own language is one of the three speaks only that one: "humans and hutts only get their
+  language (basic/hutteese) not language +1 because it is their basic language. Same with any species
+  that speaks Ryl as basic language" (Bryan, 2026-12-21, confirmed with the GM). Linguist adds a language
+  of any kind, whatever the INT; its +4 INT is for understanding only, where Primitive's -4 is for
+  speaking too. The sheet asks for each until it is chosen.
 
 ## Attacks
 

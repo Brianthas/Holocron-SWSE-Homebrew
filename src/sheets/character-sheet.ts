@@ -29,7 +29,7 @@ import {
 } from "../rules/build.ts";
 import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts";
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
-import { averageHitDie, firstAidDc, hpEntry, spokenLanguages } from "../rules/resources.ts";
+import { averageHitDie, firstAidDc, hpEntry, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { openSheetSettings } from "./settings.ts";
 import { askTable, enteredDice, rollsAtTable } from "../dice/table.ts";
@@ -78,7 +78,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       toggleStance: CharacterSheet.#toggleStance, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
-      fillSlot: CharacterSheet.#fillSlot, sheetSettings: CharacterSheet.#sheetSettings,
+      fillSlot: CharacterSheet.#fillSlot, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
     },
   };
 
@@ -107,6 +107,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #increasePicks = new Map<number, AbilityKey[]>();
   /** Force powers, techniques, secrets, talents and feats shown open, by item id. */
   #expanded = new Set<string>();
+  /** Play mode: the pickers for languages still to be chosen are open, until none is left. */
+  #pickingLanguage = false;
 
   redrawAttacks(): void {
     void this.render({ parts: ["play"] });
@@ -120,6 +122,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const species = actor.items.find((i) => i.type === "species");
     const droid = (species?.system as { droid?: boolean } | undefined)?.droid === true;
     const editMode = this.#editMode && this.isEditable;
+    const speech = species ? { name: species.name, ...(species.system as { language: string; droid: boolean }) } satisfies SpeciesSpeech : null;
+    const trade = tradeLanguage(speech, s.languageTier.speakingInt, s.languages.alsoSpeaks);
+    const linguist = actor.items.some((i) => i.type === "feat" && i.name === "Linguist");
+    const linguistUnset = linguist && Boolean(species) && !droid && !s.languages.linguist.trim();
+    if (!trade.unset && !linguistUnset) this.#pickingLanguage = false;
     const buy = s.abilityEntry === "buy";
     const spent = pointBuySpent(ABILITIES.map((a) => s.abilities[a].base));
     const increases = s.progression.flatMap((entry) => entry.increases);
@@ -228,9 +235,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       },
       trained: { marked: s.trainedSkillsMarked, allowed: s.trainedSkillsAllowed.total, over: s.trainedSkillsMarked > s.trainedSkillsAllowed.total, tooltip: breakdownHtml("Trained skills", s.trainedSkillsAllowed) },
       languages: {
-        spoken: spokenLanguages(species ? { name: species.name, ...(species.system as { language: string; droid: boolean }) } : null, s.languages.alsoSpeaks, s.languages.other).join(", "),
-        speaks: s.languageTier.speaks, alsoSpeaks: s.languages.alsoSpeaks, other: s.languages.other,
-        speakOptions: ["Galactic Basic", "Huttese", "Ryl"].map((l) => ({ value: l, selected: s.languages.alsoSpeaks === l })),
+        spoken: spokenLanguages(speech, trade.chosen, linguist ? s.languages.linguist : "", s.languages.other).join(", "),
+        open: new Intl.ListFormat("en", { type: "disjunction" }).format(trade.options), other: s.languages.other, ownTrade: trade.own, unset: trade.unset, chosen: trade.chosen, linguist,
+        ask: !editMode && !this.#pickingLanguage && (trade.unset || linguistUnset),
+        linguistPicker: linguist && (editMode || (this.#pickingLanguage && linguistUnset)), linguistLanguage: s.languages.linguist,
+        picker: trade.options.length > 0 && (editMode || (this.#pickingLanguage && trade.unset)),
+        options: trade.options.map((l) => ({ value: l, selected: trade.chosen === l })),
       },
       understands: { shown: s.languageTier.understands, tooltip: breakdownHtml("INT for languages", s.languageTier.effectiveInt) },
       progression: s.progression.map((entry, i) => {
@@ -953,6 +963,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const id = target.dataset["itemId"] ?? "";
     if (!this.#expanded.delete(id)) this.#expanded.add(id);
     await this.render();
+  }
+
+  /** Play mode: "Choice not set" opens the pickers for the languages still to be chosen. */
+  static async #pickLanguage(this: CharacterSheet): Promise<void> {
+    this.#pickingLanguage = true;
+    await this.render({ parts: ["build"] });
   }
 
   /** Edit mode: an empty level slot opens the browser to fill it (mockup 3). */

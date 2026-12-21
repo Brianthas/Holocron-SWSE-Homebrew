@@ -493,6 +493,8 @@
     box-shadow: none;
   }
   .card label.label { display: grid; gap: 4px; }
+  // A language still to be picked; a talent's or feat's looks the same (.list-row button.nm.unset).
+  .row button.unset { display: inline; margin-left: 6px; width: auto; height: auto; min-height: 0; padding: 0; border: 0; background: none; color: var(--hc-muted); font: 12px var(--hc-font-body); cursor: pointer; text-decoration: underline var(--hc-accent); text-underline-offset: 3px; &:hover { color: var(--hc-accent-text); } }
 
   // Inventory and item lists.
   .card:is([data-card="talents"], [data-card="feats"]) { grid-column: 1 / -1; }

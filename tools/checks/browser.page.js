@@ -443,15 +443,17 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   // Languages: one line, the species language, the trade language and the GM's, once each.
   const spoken = () => q('[data-card="languages"] [data-resource="speaks"]')?.textContent.replace(/\s+/g, " ").trim();
   const human = spoken();
-  const edits = q('[data-card="languages"]').querySelectorAll("select, input").length;
+  const controls = () => q('[data-card="languages"]').querySelectorAll("select, input").length;
+  const edits = [controls()];
   await probe.update({ "system.languages": { alsoSpeaks: "Huttese", other: "Sith, huttese" } });
   await s2.render();
   const three = spoken();
   await probe.items.find((i) => i.type === "species").update({ name: "Talz", "system.language": "" });
   await s2.render();
   const named = spoken();
-  check("Languages lists what the character speaks on one line: a Human's Galactic Basic, then the trade language and the GM's; a species with no language of another name gives its own",
-    human === "SpeaksGalactic Basic" && three === "SpeaksGalactic Basic, Huttese, Sith" && named === "SpeaksTalz, Huttese, Sith" && edits === 2, { human, three, named, edits });
+  edits.push(controls());
+  check("Languages lists what the character speaks on one line: a Human's Galactic Basic and the GM's, with no trade language to pick; a Talz's own, the trade language and the GM's",
+    human === "SpeaksGalactic Basic" && three === "SpeaksGalactic Basic, Sith, huttese" && named === "SpeaksTalz, Huttese, Sith" && edits.join() === "1,2", { human, three, named, edits });
 
   // In Play mode an empty slot is text, not a button.
   w = sheetRendered();
@@ -461,6 +463,69 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   check("in Play mode an empty slot reads 'Choose in Edit mode' and opens nothing", playSlot?.tagName === "SPAN" && playSlot.textContent.includes("Choose in Edit mode")
     && !q('[data-action="fillSlot"]'), { tag: playSlot?.tagName });
   check("in Play mode the Languages card has the line and no controls", spoken() === "SpeaksTalz, Huttese, Sith" && !q('[data-card="languages"]').querySelector("select, input"), { spoken: spoken() });
+
+  // The trade language, asked for in Play mode from INT 10.
+  const speciesItem = probe.items.find((i) => i.type === "species");
+  await speciesItem.update({ name: "Bothan", "system.language": "Bothese" });
+  const intBase = probe._source.system.abilities.int.base;
+  const intAt = async (score) => {
+    await probe.update({ "system.abilities.int.base": probe._source.system.abilities.int.base + score - probe.system.languageTier.effectiveInt.total });
+    await s2.render();
+    return probe.system.languageTier.effectiveInt.total;
+  };
+  const ask = () => q('[data-card="languages"] [data-action="pickLanguage"]');
+  const picker = () => q('[data-card="languages"] select[name="system.languages.alsoSpeaks"]');
+  const nine = { int: await intAt(9), line: spoken(), asks: Boolean(ask()) };
+  check("at INT 9 no trade language is asked for, and one picked earlier is not listed", nine.int === 9 && nine.line === "SpeaksBothese, Sith, huttese" && !nine.asks, nine);
+  await probe.update({ "system.languages": { alsoSpeaks: "", other: "" } });
+  const ten = { int: await intAt(10), line: spoken(), text: ask()?.textContent, closed: !picker() };
+  w = sheetRendered();
+  ask()?.click();
+  await w;
+  const offered = [...picker()?.options ?? []].map((o) => o.textContent);
+  check("at INT 10 'Choice not set' opens a picker with Galactic Basic, Huttese and Ryl", ten.int === 10 && ten.text === "Choice not set" && ten.closed && offered.join() === "Choose one,Galactic Basic,Huttese,Ryl" && !ask(), { ten, offered });
+  if (picker()) {
+    picker().value = "Ryl";
+    await settle("updateActor", () => picker().dispatchEvent(new Event("change", { bubbles: true })));
+    await s2.render();
+  }
+  check("picking one saves it, lists it and closes the picker", probe._source.system.languages.alsoSpeaks === "Ryl" && spoken() === "SpeaksBothese, Ryl" && !picker() && !ask(), { stored: probe._source.system.languages.alsoSpeaks, line: spoken() });
+  // Linguist, at INT 8: +4 for understanding only, so no trade language, and one language of any kind.
+  const [feat] = await probe.createEmbeddedDocuments("Item", [await source("feats", "Linguist")]);
+  await probe.update({ "system.abilities.int.base": probe._source.system.abilities.int.base - 2 });
+  await s2.render();
+  const eight = { speaking: probe.system.languageTier.speakingInt, understands: probe.system.languageTier.effectiveInt.total, line: spoken() };
+  w = sheetRendered();
+  ask()?.click();
+  await w;
+  const typed = q('[data-card="languages"] input[name="system.languages.linguist"]');
+  const trade8 = Boolean(picker());
+  if (typed) {
+    typed.value = "Shyriiwook";
+    await settle("updateActor", () => typed.dispatchEvent(new Event("change", { bubbles: true })));
+    await s2.render();
+  }
+  check("Linguist at INT 8 asks for one language of any kind and no trade language; typing it saves it and lists it", eight.speaking === 8 && eight.understands === 12
+    && eight.line === "SpeaksBothese Choice not set" && typed && !trade8 && spoken() === "SpeaksBothese, Shyriiwook" && !ask(), { eight, trade8, line: spoken() });
+  await probe.update({ "system.abilities.int.base": probe._source.system.abilities.int.base + 2 });
+  await s2.render();
+  check("with INT 10 and Linguist a Bothan speaks three: Bothese, the trade language and Linguist's", spoken() === "SpeaksBothese, Ryl, Shyriiwook", { line: spoken() });
+  // Human, Hutt and Twi'lek speak only their own language, whatever was picked before; Linguist still adds one.
+  const own = [];
+  for (const [name, language] of [["Human", "Galactic Basic"], ["Hutt", "Huttese"], ["Twi'lek", "Ryl"]]) {
+    await probe.update({ "system.languages.alsoSpeaks": language === "Ryl" ? "Huttese" : "Ryl" });
+    await speciesItem.update({ name, "system.language": language });
+    await s2.render();
+    own.push({ line: spoken(), want: `Speaks${language}, Shyriiwook`, asks: Boolean(ask()), hint: q('[data-card="languages"] .hint').textContent });
+  }
+  check("a Human, a Hutt and a Twi'lek speak their own language and Linguist's, with no trade language listed or asked for", own.length === 3
+    && own.every((o) => o.line === o.want && !o.asks && o.hint.startsWith("A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language. Linguist adds one more")), own);
+  await probe.update({ "system.languages.alsoSpeaks": "Ryl" });
+  await speciesItem.update({ name: "Bothan", "system.language": "Bothese" });
+  await feat.delete();
+  await s2.render();
+  check("without the feat its language is not listed", spoken() === "SpeaksBothese, Ryl", { line: spoken() });
+  await probe.update({ "system.abilities.int.base": intBase });
   await s2.close();
 }
 

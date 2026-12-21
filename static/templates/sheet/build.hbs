@@ -71,20 +71,27 @@
 
     <div class="card" data-card="languages">
       <div class="section-head"><h3>Languages</h3></div>
-      <div class="row" data-resource="speaks"><span>Speaks</span><span>{{#if languages.spoken}}{{languages.spoken}}{{else}}None{{/if}}</span></div>
+      <div class="row" data-resource="speaks"><span>Speaks</span><span>{{#if languages.spoken}}{{languages.spoken}}{{else}}None{{/if}}{{#if languages.ask}} <button type="button" class="unset" data-action="pickLanguage" aria-label="Choose a language">Choice not set</button>{{/if}}</span></div>
       <div class="row" data-resource="understands"><span>Understands</span><span class="total" data-tooltip-html="{{understands.tooltip}}">{{understands.shown}}</span></div>
-      {{#if editMode}}
+      {{#if languages.picker}}
       <div class="row"><span>Trade language</span>
         <select name="system.languages.alsoSpeaks" aria-label="Trade language">
-          <option value="" {{#unless languages.alsoSpeaks}}selected{{/unless}}>None</option>
-          {{#each languages.speakOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+          <option value="" {{#unless languages.chosen}}selected{{/unless}}>{{#if languages.unset}}Choose one{{else}}None{{/if}}</option>
+          {{#each languages.options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
         </select>
       </div>
+      {{/if}}
+      {{#if languages.linguistPicker}}
+      <label class="label">Linguist language
+        <input type="text" name="system.languages.linguist" value="{{languages.linguistLanguage}}" placeholder="Any one language">
+      </label>
+      {{/if}}
+      {{#if editMode}}
       <label class="label">Other languages spoken
         <input type="text" name="system.languages.other" value="{{languages.other}}" placeholder="As the GM decides, separated by commas">
       </label>
       {{/if}}
-      <div class="hint">May speak, besides the species language: {{languages.speaks}}. INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
+      <div class="hint">{{#if languages.open}}Also speaks one trade language: {{languages.open}}.{{else if languages.ownTrade}}A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language.{{else}}No trade language below INT 10.{{/if}}{{#if languages.linguist}} Linguist adds one more, of any kind.{{/if}} INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
     </div>
   </div>
 
