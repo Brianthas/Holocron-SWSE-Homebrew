@@ -95,6 +95,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   attacks of opportunity equal to your Dexterity modifier").
 - Armor has no armor bonus to Reflex or Fortitude. It replaces the Dexterity term of Reflex: Assault
   uses the Strength modifier, Battle 4, Mesh 5, Power 4.
+- **A target denied its Dexterity bonus** loses the Dexterity term of its Reflex Defense, "but not a
+  penalty" (core rulebook, page 145). Worn armor's number is that term (episode-vii, Armor, gives it
+  under "Dexterity Bonus"), so it is lost too (my reading, not yet confirmed).
 
 ## Skills
 

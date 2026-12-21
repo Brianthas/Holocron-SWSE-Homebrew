@@ -12,6 +12,7 @@ import type {
   ArmorModel, ClassModel, DroidSystemModel, EquipmentModel, FeatModel, FeatureModel, ForcePowerModel, SpeciesModel, TalentModel, WeaponModel,
 } from "../src/data/item/models.ts";
 import type { HolocronEffectModel } from "../src/effects/model.ts";
+import type { DenialFlag } from "../src/dice/against.ts";
 import type { BuffFlag } from "../src/dice/buffs.ts";
 
 declare module "fvtt-types/configuration" {
@@ -78,6 +79,8 @@ declare module "fvtt-types/configuration" {
         stance?: boolean;
         /** A buff power's effect: the card that made it and the power (src/dice/buffs.ts). */
         powerBuff?: BuffFlag;
+        /** A creature denied its Dexterity bonus against this character's next attack (src/dice/against.ts). */
+        denial?: DenialFlag;
       };
     };
     Item: {

@@ -3,6 +3,7 @@ import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { negates } from "../rules/dueling.ts";
 import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { setInitiative, type CheckFlag } from "./check.ts";
+import { syncDenial } from "./against.ts";
 import { syncBuff } from "./buffs.ts";
 import { powerBands, rejudge, type PowerFlag } from "./force.ts";
 import type { ReactionFlag } from "./reaction.ts";
@@ -67,7 +68,7 @@ async function rerollCard(
   if (attack) {
     const natural = roll.dice[0]?.total ?? 0;
     const targets = attack.targets.map((t) => {
-      const outcome = attackOutcome(natural, total, t.reflex);
+      const outcome = attackOutcome(natural, total + (t.bonus ?? 0), t.reflex);
       return { ...t, outcome, hit: outcome === "hit" || outcome === "crit" };
     });
     followed = targets;
@@ -81,8 +82,11 @@ async function rerollCard(
   await message.update({ content: card.innerHTML, rolls: [roll], ...update } as never);
   // The cost is paid as soon as the card shows the new roll, before anything follows it.
   await afterCard();
-  // A buff power's bonus follows the new band, or ends below the first.
-  if (power) await syncBuff(actor, message);
+  // A buff power's bonus follows the new band, or ends below the first; a denied Dexterity bonus ends with the hit.
+  if (power) {
+    await syncBuff(actor, message);
+    await syncDenial(actor, message);
+  }
   if (check?.skill === "initiative") await setInitiative(actor, total);
   if (followed) await followDamage(message.id ?? "", followed);
   return true;

@@ -11,8 +11,9 @@ function validChangeType(type: string): boolean {
 
 /**
  * Foundry's change schema (key, type, value, phase, priority; common/data/active-effect.mjs), which a
- * system may extend so long as type, phase and priority keep their definitions, plus two fields a
- * "bonus" change reads: its bonus type (blank for untyped) and its condition (blank for always).
+ * system may extend so long as type, phase and priority keep their definitions, plus three fields a
+ * "bonus" change reads: its bonus type (blank for untyped), its condition (blank for always), and the
+ * creatures that condition names, as actor uuids (rules/modifiers.ts versus).
  */
 function effectSchema() {
   return {
@@ -24,6 +25,7 @@ function effectSchema() {
       priority: new fields.NumberField(),
       bonusType: new fields.StringField({ required: true, blank: true, initial: "" }),
       condition: new fields.StringField({ required: true, blank: true, initial: "" }),
+      against: new fields.ArrayField(new fields.StringField({ required: true, blank: false })),
     })),
   };
 }

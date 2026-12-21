@@ -275,6 +275,22 @@
 - High Ground Defense puts its Force bonus on Attacks of Opportunity (+1, +2, +5 at DC 20, 25, 30)
   on the caster until the start of the next turn, with one more damage die with Sokan, at DC 15 too.
   Who provokes, and the Force Point move, stay as text.
+- Prescience gives its insight bonus (+1, +2, +3 at DC 15, 20, 25) against the creature targeted when
+  it is cast: on attacks against it, and to all three Defenses against its attacks and Force powers,
+  until the end of the caster's next turn. The attack card's roll is unchanged; the creature's row
+  names the bonus and the total it makes, and Dueling Stance answers that total. The card's Force
+  Point button adds a second creature, the one targeted when it is pressed. Cast with nothing
+  targeted, the button gives it its first creature free. Two casts on two creatures both last.
+- Force powers that compare their check to a Defense and deal no damage judge their targets on the
+  card, Affected or Resisted, with the GM's margin: Blind, Farseeing, Fear, Force Stun, Malacia, Mind
+  Trick, Morichro, Obscure, Plant Surge, Sever Force, Slow, Technometry and Unbalancing Block. Force
+  Stun and Slow add the size bonus to Fortitude. What each does to its target stays as text.
+- Mind Trick's feint and Technometry on a droid can deny an affected target its Dexterity bonus: a
+  button on the card, one of the effects the power offers. The caster's next attack is judged against
+  the target's Reflex without that bonus, and uses it up: for Mind Trick, the next attack on that
+  target; for Technometry, the next attack on anyone. Unused, it ends at the end of the caster's next
+  turn; Technometry's Force Point adds a round. Other sources of a denied Dexterity bonus, and being
+  flat-footed, are not built.
 
 ## 0.0.1 - 2026-11-01
 

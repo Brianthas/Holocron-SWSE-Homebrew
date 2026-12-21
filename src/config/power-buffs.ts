@@ -1,9 +1,9 @@
 /**
  * Force powers that put a bonus on the caster instead of rolling damage (rulings.md, The Force). The
  * bonus is read from the highest band reached by `pattern`. A plain buff lasts until the end of the
- * caster's turn (core expiry "turnEnd"), until the start of the next with `expiry`, or until the end of
- * the combat when `extend` is spent. A
- * `next` buff lasts until the caster's next attack uses it; an `unarmed` buff adds dice to every
+ * caster's turn (core expiry "turnEnd"), until the start or end of the next with `expiry`, or until the
+ * end of the combat when `extend` is spent. An `against` buff counts only against the creatures the
+ * power was used on. A `next` buff lasts until the caster's next attack uses it; an `unarmed` buff adds dice to every
  * unarmed attack until the start of the caster's next turn (src/dice/buffs.ts).
  * test/power-buffs.test.ts checks each entry against the power's bands.
  */
@@ -14,8 +14,10 @@ export interface PowerBuff {
   bonusType: string;
   /** Reads the bonus from a band's text; its first group is the number. */
   pattern: RegExp;
-  /** Lasts until the start of the caster's next turn, not the end of this one. */
-  expiry?: "turnStart";
+  /** Lasts until the start, or the end, of the caster's next turn, not the end of this one. */
+  expiry?: "turnStart" | "nextTurnEnd";
+  /** The bonus counts only against the creatures the power was used on: one, and a second for a Force Point. */
+  against?: boolean;
   /** A Lightsaber Form rider: with this talent, the damage selector gets this many dice at any band. */
   form?: { talent: string; selector: string; dice: number };
   /** The text's Force Point option that lasts the encounter. */
@@ -57,6 +59,14 @@ export const POWER_BUFFS: Record<string, PowerBuff> = {
   "High Ground Defense": {
     selectors: ["attack.opportunity.all"], bonusType: "force", pattern: /\+(\d+) Force bonus on Attacks of Opportunity/, expiry: "turnStart",
     form: { talent: "Sokan", selector: "damage.opportunity.all", dice: 1 },
+  },
+  // "Until the end of your next turn, you gain a +1 insight bonus to all Defenses against attacks or
+  // effects originating from the target, as well as a +1 insight bonus on attack rolls made against the
+  // target." "You can spend a Force Point when you activate this Force Power to affect one additional
+  // target in your line of sight."
+  "Prescience": {
+    selectors: ["attack.all", "defense.reflex", "defense.fortitude", "defense.will"], bonusType: "insight",
+    pattern: /\+(\d+) insight bonus on attack rolls/, expiry: "nextTurnEnd", against: true,
   },
 };
 

@@ -6,7 +6,7 @@ import { fillChoice, isGrantKind, isSelector, type GrantKind } from "./selectors
  * model that the statistics read when they total, so everything an effect does shows in a breakdown.
  *
  *   bonus  key: a selector ("defense.reflex"), value: a number or a formula ("@level"); bonusType
- *          and condition optional.
+ *          and condition optional, and `against`, the creatures the condition names.
  *   grant  key: a grant kind ("skill.trained"), value: what is granted ("stealth").
  *   dice   key: a damage selector ("damage.unarmed"), value: extra dice of the weapon's size.
  *
@@ -28,6 +28,7 @@ interface Change {
   value: unknown;
   bonusType?: string;
   condition?: string;
+  against?: string[];
   /** Core sets this to the change's ActiveEffect (active-effect.mjs); a transferred effect's parent is its item. */
   effect?: { name?: string; parent?: { system?: unknown } | null };
 }
@@ -90,6 +91,7 @@ function applyBonus(target: Target, change: Change, options?: { replacementData?
     value,
     type: change.bonusType || null,
     condition: change.condition || null,
+    ...(change.against?.length ? { against: change.against } : {}),
   });
 }
 

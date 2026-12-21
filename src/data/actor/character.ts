@@ -113,6 +113,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare grants: EffectTargets["grants"];
   declare dice: EffectTargets["dice"];
   declare defenses: Record<DefenseKey, Breakdown>;
+  /** Reflex's Dexterity term: the DEX modifier, or what worn armor puts in its place (dice/against.ts takes it off). */
+  declare reflexDexterity: number;
   /** DT+5: the Defense against forced movement, grapple and disarm. */
   declare maneuver: Breakdown;
   declare skillTotals: Record<SkillKey, Breakdown>;
@@ -274,6 +276,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
         bonuses: this.modifiers[`defense.${d}`] ?? [],
       })];
     })) as Record<DefenseKey, Breakdown>;
+    this.reflexDexterity = reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor).mod;
     this.maneuver = maneuverDefense(this.defenses.fortitude.total, this.modifiers["dt"] ?? []);
 
     this.skillTotals = Object.fromEntries(SKILL_KEYS.map((key) => {

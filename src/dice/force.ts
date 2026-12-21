@@ -6,7 +6,10 @@ import type { CharacterModel } from "../data/actor/character.ts";
 import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
 import { applySecret, applyTechniques, type SecretPoint } from "../rules/force-range.ts";
-import { syncBuff } from "./buffs.ts";
+import { POWER_BUFFS } from "../config/power-buffs.ts";
+import { POWER_CHECKS } from "../config/power-checks.ts";
+import { defenseAgainst } from "./against.ts";
+import { syncBuff, userTarget } from "./buffs.ts";
 import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
@@ -33,8 +36,9 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
   const { line: target, used: notes } = applyTechniques(data.target, power.name ?? "", techniques);
   const message = await rollCheck(actor, skill, options, (total) => {
     const { html, reached } = powerBands(power, total, { target, notes });
-    const targets = judgeTargets(power.name ?? "", total);
-    const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, target, notes, ...(targets ? { targets } : {}) };
+    const targets = judgeTargets(power.name ?? "", total, actor);
+    const aimed = POWER_BUFFS[power.name ?? ""]?.against ? userTarget(actor) : null;
+    const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, target, notes, ...(targets ? { targets } : {}), ...(aimed ? { against: [aimed] } : {}) };
     return {
       title: power.name ?? "",
       tags: [...data.descriptors.map((d) => FORCE_DESCRIPTORS[d]), actionTag(data.action)].filter(Boolean),
@@ -49,10 +53,11 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
 }
 
 /**
- * One target of a damaging power: the defense the check met or not, Fortitude's size bonus included.
+ * One target of a judged power: the defense the check met or not, Fortitude's size bonus included, and
+ * the bonuses against this caster in it (`why`).
  * `defenseName` is set where it differs by target (Move Object: Will for the thrown, Reflex for the rest).
  */
-export interface PowerTarget { name: string; uuid: string; defense: number | null; sizeBonus: number; outcome: Outcome; defenseName?: PowerDefense }
+export interface PowerTarget { name: string; uuid: string; defense: number | null; sizeBonus: number; outcome: Outcome; defenseName?: PowerDefense; why?: string }
 
 /**
  * Move Object thrown at others (rulings.md, The Force): the first target is the one moved, judged
@@ -83,35 +88,45 @@ export interface PowerFlag {
   extended?: boolean;
   /** A next-attack buff's Force Point dice were spent (dice/buffs.ts). */
   boosted?: boolean;
+  /** The creatures (actor uuids) an `against` buff was used on (Prescience; dice/buffs.ts). */
+  against?: { uuid: string; name: string }[];
+  /** The target denied its Dexterity bonus against the caster's next attack (dice/against.ts). */
+  denied?: string | null;
   /** Lightsaber attacks rolled from this card (dice/strike.ts). */
   strikes?: number;
 }
 
 /**
- * The user's targets, judged for a power that deals damage (config/power-damage.ts): against the
- * defense it names, meeting it counts, Fortitude with "a size modifier" where the text adds one. A
- * power that names no defense lists its targets unjudged. Undefined for a power with no damage.
+ * What a power's check is compared to, for a power that deals damage (config/power-damage.ts) or only
+ * affects its target (config/power-checks.ts). Undefined for the rest.
  */
-export function judgeTargets(name: string, total: number): PowerTarget[] | undefined {
-  const spec = POWER_DAMAGE[name];
+const judgedBy = (name: string): { defense: PowerDefense | null; sizeBonus?: boolean; bySize?: boolean } | undefined => POWER_DAMAGE[name] ?? POWER_CHECKS[name];
+
+/**
+ * The user's targets, judged for a power (judgedBy): against the defense it names, meeting it counts,
+ * Fortitude with "a size modifier" where the text adds one, and with the target's bonuses against this
+ * caster (dice/against.ts). A power that names no defense lists its targets unjudged.
+ */
+export function judgeTargets(name: string, total: number, caster: Actor.Implementation): PowerTarget[] | undefined {
+  const spec = judgedBy(name);
   if (!spec) return undefined;
   const targets = [...game.user.targets].flatMap((token, i) => {
-    const actor = token.actor;
+    const actor = token.actor as Actor.Implementation | null;
     if (!actor) return [];
     const s = actor.system as Partial<CharacterModel>;
     const defenseName: PowerDefense | null = spec.bySize ? (i === 0 ? "will" : "reflex") : spec.defense;
-    const base = defenseName ? s.defenses?.[defenseName]?.total ?? null : null;
+    const { value: base, why } = defenseName ? defenseAgainst(actor, defenseName, caster) : { value: null, why: "" };
     const sizeBonus = base !== null && spec.sizeBonus ? fortitudeSizeBonus(String(s.size ?? "")) : 0;
     const defense = base === null ? null : base + sizeBonus;
     const outcome: Outcome = defenseName ? powerOutcome(total, defense) : "untargeted";
-    return [{ name: token.name ?? actor.name, uuid: token.document.uuid ?? "", defense, sizeBonus, outcome, ...(spec.bySize && defenseName ? { defenseName } : {}) }];
+    return [{ name: token.name ?? actor.name, uuid: token.document.uuid ?? "", defense, sizeBonus, outcome, ...(spec.bySize && defenseName ? { defenseName } : {}), ...(why ? { why } : {}) }];
   });
   return spec.bySize ? judgeMoved(targets, total) : targets;
 }
 
 /** Re-judges a power's targets for a new total (a reroll). */
 export function rejudge(targets: PowerTarget[], name: string, total: number, willing = false): PowerTarget[] {
-  const spec = POWER_DAMAGE[name];
+  const spec = judgedBy(name);
   if (spec?.bySize) return judgeMoved(targets, total, willing);
   return spec?.defense ? targets.map((t) => ({ ...t, outcome: powerOutcome(total, t.defense) })) : targets;
 }

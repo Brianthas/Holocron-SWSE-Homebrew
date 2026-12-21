@@ -4,12 +4,20 @@ import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
 import { withDice } from "../rules/attacks.ts";
 import { nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffFlag } from "./buffs.ts";
+import { attackAgainst, defenseAgainst, denialsUsed, dexterityLost, spendDenials } from "./against.ts";
 import { spendOpportunity } from "./opportunity.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
 
-/** One target of an attack, as the attack card judged it. `uuid` is the target's token. */
-export interface AttackTarget { name: string; uuid: string; reflex: number | null; outcome: Outcome; hit: boolean }
+/**
+ * One target of an attack, as the attack card judged it. `uuid` is the target's token; `reflex` is its
+ * Reflex Defense against this attacker, with `reflexWhy` naming what changed it. `bonus` is what the
+ * attack adds against this target alone, from `why` (dice/against.ts).
+ */
+export interface AttackTarget { name: string; uuid: string; reflex: number | null; outcome: Outcome; hit: boolean; bonus?: number; why?: string; reflexWhy?: string }
+
+/** The attack total against one of its targets. */
+export const totalAgainst = (flag: AttackFlag, target: AttackTarget): number => flag.total + (target.bonus ?? 0);
 
 /** What an attack card records, so the damage card and tests read results instead of re-deriving them. */
 export interface AttackFlag {
@@ -33,7 +41,7 @@ export interface AttackFlag {
   strike?: StrikeFlag;
   /** An Attack of Opportunity: its bonuses are in the roll, and the damage card adds its damage ones. */
   opportunity?: boolean;
-  /** Next-attack buffs this attack used (Battle Strike), and the dice they add to its damage (dice/buffs.ts). */
+  /** What this attack used (Battle Strike, a denied Dexterity bonus), by power, and the dice they add to its damage. */
   buffs?: string[];
   buffDice?: string[];
 }
@@ -103,8 +111,8 @@ const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets]
 
 /**
  * Rolls a weapon attack against each target's Reflex Defense (rules/damage.ts attackOutcome): the
- * user's targets, or `targets` (Riposte's attacker). A target with no Holocron statblock gets no
- * verdict. `redirectFrom` makes it Redirect Shot: the weapon is the deflected bolt's, owned by that
+ * user's targets, or `targets` (Riposte's attacker), with what counts only between the two
+ * (dice/against.ts). A target with no Holocron statblock gets no verdict. `redirectFrom` makes it Redirect Shot: the weapon is the deflected bolt's, owned by that
  * actor; the roll is this character's own ranged attack (no weapon-group bonus applies, it wields no
  * such weapon), and the damage card takes the bolt's damage from its owner (rulings.md,
  * Redirection Stance). `strike` makes it a Force power's attack (dice/strike.ts): titled for the
@@ -131,19 +139,28 @@ export async function rollAttack(
   const natural = roll.dice[0]?.total ?? 0;
   const total = roll.total ?? 0;
 
-  const targets: AttackTarget[] = (chosen ?? userTargets()).flatMap((token) => {
-    const target = token.actor;
+  const attacked = (chosen ?? userTargets()).filter((token) => token.actor);
+  const denials = denialsUsed(actor, attacked.map((token) => token.actor?.uuid ?? ""));
+  const targets: AttackTarget[] = attacked.flatMap((token) => {
+    const target = token.actor as Actor.Implementation | null;
     if (!target) return [];
-    const reflex = (target.system as CharacterModel | undefined)?.defenses?.reflex?.total ?? null;
-    const outcome = attackOutcome(natural, total, reflex);
-    return [{ name: token.name ?? target.name, uuid: token.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit" }];
+    const { bonus, why } = attackAgainst(parts, target);
+    const defense = defenseAgainst(target, "reflex", actor);
+    const denied = denials.find((d) => d.flag.uuid === target.uuid);
+    const reflex = defense.value === null ? null : defense.value - (denied ? dexterityLost(target) : 0);
+    const reflexWhy = [defense.why, denied ? "Dexterity bonus denied" : ""].filter(Boolean).join(", ");
+    const outcome = attackOutcome(natural, total + bonus, reflex);
+    return [{
+      name: token.name ?? target.name, uuid: token.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit",
+      ...(why ? { bonus, why } : {}), ...(reflexWhy ? { reflexWhy } : {}),
+    }];
   });
 
   // Next-attack buffs (Battle Strike): their bonus is in the roll already; their dice go on the card.
   // Unarmed buffs (Convection) add their dice to an unarmed attack and stay.
   const used = nextAttackBuffs(actor, redirectFrom ? "ranged" : data.category);
   const lasting = unarmedBuffs(actor, redirectFrom ? {} : data);
-  const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.names];
+  const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.names, ...denials.map((d) => d.flag.name)];
   const buffDice = [...used.flatMap((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).dice ?? []), ...lasting.dice];
   const type = damageTypeOf(data);
   const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
@@ -167,6 +184,7 @@ export async function rollAttack(
   } as never);
   if (message) {
     await spendNextAttack(actor, used);
+    await spendDenials(denials);
     if (opportunity) await spendOpportunity(actor);
   }
   return (message as ChatMessage.Implementation | undefined) ?? null;

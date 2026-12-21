@@ -6,6 +6,8 @@ export interface Modifier {
   type: string | null;
   /** When the bonus applies ("while fighting defensively"); a conditional bonus is shown, never totalled. */
   condition?: string | null;
+  /** The creatures (actor uuids) that condition names: the bonus counts against them (`versus`). */
+  against?: readonly string[];
 }
 
 export interface Breakdown {
@@ -40,6 +42,14 @@ export function total(modifiers: readonly Modifier[]): Breakdown {
     suppressed: always.filter((m) => !counts(m)),
     situational: modifiers.filter((m) => m.condition),
   };
+}
+
+/**
+ * The breakdown against one creature: conditional bonuses that name it count, and stack by type with
+ * the rest (Prescience's insight bonus). With none it totals the same.
+ */
+export function versus(b: Breakdown, creature: string): Breakdown {
+  return total([...b.applied, ...b.suppressed, ...b.situational].map((m) => (m.against?.includes(creature) ? { ...m, condition: null } : m)));
 }
 
 export const untyped = (label: string, value: number): Modifier => ({ label, value, type: null });

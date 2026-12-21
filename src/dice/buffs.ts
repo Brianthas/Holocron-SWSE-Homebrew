@@ -43,6 +43,9 @@ const combatRound = (actor: Actor.Implementation) => combatOf(actor)?.round ?? n
  * world time advances). An unarmed one (Convection) carries no bonus, only the band's dice, named on
  * the effect. A `form` one (High Ground Defense) adds the talent's damage dice at any band reached,
  * the one with no bonus included.
+ *
+ * An `against` one (Prescience) carries its bonuses with a condition naming the creatures on the card
+ * (`power.against`), and makes no effect while there are none. Two casts on two creatures both last.
  */
 export async function syncBuff(actor: Actor.Implementation, message: ChatMessage.Implementation): Promise<void> {
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
@@ -51,11 +54,12 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
   if (!flag || !buff || !power) return;
   const bands = (power.system as unknown as { bands: { text: string }[] }).bands;
   const text = flag.reached.length ? bands[Math.max(...flag.reached)]?.text ?? "" : "";
-  const value = flag.reached.length ? buffValue(buff, text) : null;
+  const against = flag.against ?? [];
+  const value = flag.reached.length && (!buff.against || against.length) ? buffValue(buff, text) : null;
   const existing = buffOf(actor, flag.name);
   const mine = existing.find((e) => flagOf(e)?.message === message.id);
   if (mine && flagOf(mine)?.used) return;
-  const others = existing.filter((e) => e !== mine).map((e) => e.id ?? "");
+  const others = existing.filter((e) => e !== mine && !(buff.against && e.active)).map((e) => e.id ?? "");
   if (others.length) await actor.deleteEmbeddedDocuments("ActiveEffect", others);
   const form = buff.form && flag.reached.length && actor.items.some((i) => i.type === "talent" && i.name === buff.form?.talent) ? buff.form : null;
   if (value === null && !form) {
@@ -63,7 +67,10 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
     return;
   }
   const changes = [
-    ...(value === null ? [] : buff.selectors.map((key) => ({ key, type: "bonus", value, phase: "derived", bonusType: buff.bonusType }))),
+    ...(value === null ? [] : buff.selectors.map((key) => ({
+      key, type: "bonus", value, phase: "derived", bonusType: buff.bonusType,
+      ...(buff.against ? { condition: `against ${against.map((t) => t.name).join(" and ")}`, against: against.map((t) => t.uuid) } : {}),
+    }))),
     ...(form ? [{ key: form.selector, type: "dice", value: form.dice, phase: "derived", bonusType: "" }] : []),
   ];
   const { next, unarmed } = buff;
@@ -76,8 +83,9 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
     ...(next || unarmed ? { dice } : {}),
     ...(trance ? { trance, castRound: combatRound(actor), attackedRound: null } : {}),
   };
-  const duration = !next ? { expiry: flag.extended ? "combatEnd" : buff.expiry ?? "turnEnd" }
-    : trance ? { expiry: "combatEnd" } : { value: next.rounds, units: "rounds", expiry: "turnEnd" };
+  const rounds = next?.rounds ?? (buff.expiry === "nextTurnEnd" ? 1 : 0);
+  const duration = trance || flag.extended ? { expiry: "combatEnd" }
+    : rounds ? { value: rounds, units: "rounds", expiry: "turnEnd" } : { expiry: buff.expiry ?? "turnEnd" };
   const data = {
     name: unarmed ? `${flag.name}, ${dice} ${unarmed.type}`
       : `${flag.name}${value === null ? "" : ` +${value}`}${dice ? `, ${dice}` : ""}${form ? `, +${form.dice} die` : ""}`,
@@ -156,14 +164,51 @@ export async function onTranceRound(combat: Combat.Implementation, previous: { r
   }
 }
 
+/** The user's first targeted creature that is not the caster and not already listed. */
+export function userTarget(caster: Actor.Implementation, listed: readonly { uuid: string }[] = []): { uuid: string; name: string } | null {
+  for (const token of game.user.targets) {
+    const uuid = token.actor?.uuid;
+    if (uuid && uuid !== caster.uuid && !listed.some((t) => t.uuid === uuid)) return { uuid, name: token.name ?? token.actor?.name ?? "" };
+  }
+  return null;
+}
+
+/**
+ * Uses an `against` buff on the creature the user has targeted: the first is the power's own target,
+ * the second costs a Force Point ("to affect one additional target"). Warns and changes nothing with
+ * no new target, or no point left for the second.
+ */
+async function aimBuff(message: ChatMessage.Implementation, flag: PowerFlag, actor: Actor.Implementation): Promise<boolean> {
+  const listed = flag.against ?? [];
+  const next = userTarget(actor, listed);
+  if (!next) {
+    ui.notifications?.warn(`Target the creature to use ${flag.name} on, then press again.`);
+    return false;
+  }
+  const left = (actor.system as CharacterModel).forcePoints.value;
+  if (listed.length && left < 1) {
+    ui.notifications?.warn(`${actor.name} has no Force Points left.`);
+    return false;
+  }
+  await message.update({ "flags.holocron.power.against": [...listed, next] } as never);
+  await syncBuff(actor, message);
+  if (listed.length) await actor.update({ system: { forcePoints: { value: left - 1 } } } as never);
+  return true;
+}
+
 /**
  * The buff's Force Point option the card offers, as its button reads, while a band is reached and
  * the option is unspent: Dark Rage's extension to the end of the encounter, Battle Strike's extra
- * dice on the next attack. Null when there is none.
+ * dice on the next attack, Prescience's second creature. Prescience cast with nothing targeted offers
+ * its first creature here, free. Null when there is none.
  */
 export function buffOption(flag: PowerFlag): string | null {
   const buff = POWER_BUFFS[flag.name];
   if (!buff || !flag.reached.length) return null;
+  if (buff.against) {
+    const n = flag.against?.length ?? 0;
+    return n === 0 ? `${flag.name}: use it on your target` : n === 1 ? `${flag.name}: one more target, Force Point` : null;
+  }
   if (buff.extend && !flag.extended) return `${flag.name}: until the end of the encounter, Force Point`;
   if (buff.next && !flag.boosted) return `${flag.name}: +${buff.next.forceDice} on your next attack, Force Point`;
   return null;
@@ -180,6 +225,7 @@ export async function extendBuff(message: ChatMessage.Implementation): Promise<b
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
   const actor = message.speakerActor as Actor.Implementation | null;
   if (!flag || !actor || !buffOption(flag)) return false;
+  if (POWER_BUFFS[flag.name]?.against) return aimBuff(message, flag, actor);
   const mine = buffOf(actor, flag.name).find((e) => flagOf(e)?.message === message.id);
   if (!mine || flagOf(mine)?.used) {
     ui.notifications?.warn(mine ? `${flag.name} is already used.` : `A later ${flag.name} has replaced this one.`);

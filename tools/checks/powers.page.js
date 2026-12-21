@@ -1174,6 +1174,187 @@ try {
     && o9?.bonus === plain.Lightsaber && o9.formula?.startsWith("3d8") && !ended.on && ended.count === null && ended.flag === null, { over, sokan, o8, o9, ended });
   await sentry.sheet.close();
   }
+
+  {
+  // Bonuses against one creature, and a denied Dexterity bonus (dice/against.ts). The seer has
+  // Prescience, Mind Trick, Technometry and a Lightsaber (its damage is not rolled here). Far has DEX 18
+  // (+4), the droid gets DEX 16 (+3), Near has none. Each attack's total is set to the edge it tests.
+  const seer = await character("Powers Seer", { abilities: { wis: { base: 14 } },
+    items: [human, await held("Lightsaber"), ...await Promise.all(["Prescience", "Mind Trick", "Technometry"].map((n) => fromPack("holocron.force-powers", n)))],
+    system: { skills: { useTheForce: { trained: true } }, forcePoints: { value: 5 } } });
+  await droid.update({ "system.abilities.dex.base": 16 });
+  const [seerToken] = await scene.createEmbeddedDocuments("Token", [{ ...(await seer.getTokenDocument({ x: 1000, y: 650 })).toObject(), actorLink: true }]);
+  tokens.push(seerToken);
+  await until(() => canvas.tokens.get(seerToken.id));
+  const cat = seer.system.skillTotals.useTheForce.total;
+  const saber = seer.items.getName("Lightsaber").id;
+  const fp = () => seer.system.forcePoints.value;
+  // Attacks from the row at a chosen total; returns what the card shows for each target.
+  const swing = async (who, itemId, total) => {
+    if (!who.sheet.rendered) await who.sheet.render({ force: true });
+    const el = () => who.sheet.element.querySelector(`.list-row[data-item-id="${itemId}"]`);
+    const bonus = Number(el()?.querySelector(".meta b")?.textContent.trim());
+    force(20, total - bonus);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+    el()?.querySelector('[data-action="attack"]')?.click();
+    const message = await made;
+    const card = message ? await shown(message) : null;
+    return { message, card, total: message?.rolls[0].total, rows: rows(card), tags: [...(card?.querySelectorAll(".tags .tag") ?? [])].map((t) => t.textContent.trim()) };
+  };
+  const press = async (message, what) => {
+    const changed = waitHook("updateChatMessage", (m) => m.id === message.id, 5000);
+    (await shown(message)).querySelector(`button[data-hc="${what}"]`)?.click();
+    return Boolean(await changed);
+  };
+  const label = async (message, what) => (await shown(message)).querySelector(`button[data-hc="${what}"]`)?.textContent.trim() ?? null;
+  const sights = () => seer.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Prescience");
+  const farRef = def(far, "reflex");
+
+  target(far);
+  const sight = await cast("Prescience", 20 - cat, seer);
+  await until(() => sights().length === 1);
+  const made = sights().map((e) => ({ name: e.name, value: e.duration.value, units: e.duration.units, expiry: e.duration.expiry, changes: e.system.changes.map((c) => `${c.key} ${c.value} ${c.bonusType} ${c.condition}`) }));
+  target(near, far);
+  const edge = await swing(seer, saber, farRef - 2);
+  check(`Prescience at 20 on Far: +2 insight against Far only, to the end of the next turn; an attack of ${farRef - 2} at Near and Far, whose Reflex is ${farRef}, hits Far at ${farRef} and adds nothing against Near`,
+    JSON.stringify(made) === JSON.stringify([{ name: "Prescience +2", value: 1, units: "rounds", expiry: "turnEnd", changes: ["attack.all", "defense.reflex", "defense.fortitude", "defense.will"].map((k) => `${k} 2 insight against Powers Far`) }])
+    && edge.total === farRef - 2 && edge.rows[1]?.result === "Hit" && edge.rows[1].text.includes(`Prescience +2: ${farRef}`) && edge.rows[1].text.includes(`vs Reflex ${farRef}, by 0`)
+    && !edge.rows[0]?.text.includes("Prescience") && edge.rows[0]?.text.includes(`by ${farRef - 2 - def(near, "reflex")}`), { made, total: edge.total, rows: edge.rows });
+
+  // One lower misses; a Force Point reroll back to the edge hits again with the same bonus.
+  target(far);
+  const under = await swing(seer, saber, farRef - 3);
+  const entry = await menuEntry(under.card);
+  if (entry) {
+    force(20, under.message.rolls[0].dice[0].total + 1);
+    const changed = waitHook("updateChatMessage", (m) => m.id === under.message.id);
+    entry.click();
+    await changed;
+  }
+  const rerolled = rows(await shown(under.message));
+  check("one lower misses Far; a Force Point reroll to the edge hits with the bonus kept", under.rows[0]?.result === "Miss" && entry && rerolled[0]?.result === "Hit" && rerolled[0].text.includes(`Prescience +2: ${farRef}`),
+    { under: under.rows, rerolled });
+
+  // The card's second creature: with the same one targeted it asks for another, then costs a point.
+  await until(() => fp() === 4);
+  const offer = await label(sight.message, "extend");
+  (await shown(sight.message)).querySelector('button[data-hc="extend"]')?.click();
+  await until(() => [...document.querySelectorAll("#notifications .notification")].some((n) => n.textContent.includes("Target the creature to use Prescience on")));
+  const refused = { fp: fp(), against: sight.message.getFlag("holocron", "power").against.length };
+  target(near);
+  await press(sight.message, "extend");
+  await until(() => fp() === 3);
+  const two = { fp: fp(), conditions: [...new Set(sights().flatMap((e) => e.system.changes.map((c) => c.condition)))], button: await label(sight.message, "extend"), line: (await shown(sight.message)).querySelector(".hc-live")?.textContent.includes("Against Powers Far and Powers Near.") };
+  check("the card offers one more target for a Force Point: refused with only Far targeted, then Near joins for a point and the button goes",
+    offer === "Prescience: one more target, Force Point" && refused.fp === 4 && refused.against === 1 && two.fp === 3 && JSON.stringify(two.conditions) === '["against Powers Far and Powers Near"]' && two.button === null && two.line,
+    { offer, refused, two });
+
+  // The Defense half: Far's attack meets the seer's Reflex + 2, the Large target's the bare Reflex.
+  const seerRef = def(seer, "reflex");
+  target(seer);
+  const fromFar = await swing(far, "holocronUnarmed0", seerRef + 1);
+  const fromBig = await swing(big, "holocronUnarmed0", seerRef + 1);
+  await far.sheet.close();
+  await big.sheet.close();
+  // A second cast, on another creature, lasts beside the first; that creature's Force Blast meets Reflex + 1.
+  target(caster);
+  await cast("Prescience", 15 - cat, seer);
+  await until(() => sights().filter((e) => e.active).length === 2);
+  target(seer);
+  const blasted = await cast("Force Blast", 15 - utf);
+  check(`an attack of ${seerRef + 1} on the seer (Reflex ${seerRef}): Far's misses against ${seerRef + 2}, the Large target's hits; cast at 15 on the caster too, both last, and its Force Blast is judged against ${seerRef + 1}`,
+    fromFar.rows[0]?.result === "Miss" && fromFar.rows[0].text.includes(`vs Reflex ${seerRef + 2}, missed by 1 (Prescience +2)`) && fromBig.rows[0]?.result === "Hit" && fromBig.rows[0].text.includes(`vs Reflex ${seerRef}, by 1`)
+    && sights().filter((e) => e.active).length === 2 && rows(blasted.el)[0]?.text.includes(`vs Reflex ${seerRef + 1} (Prescience +1)`),
+    { far: fromFar.rows, big: fromBig.rows, sights: sights().map((e) => e.name), blast: rows(blasted.el) });
+
+  // Cast with nothing targeted: no effect until the card is given a creature, which is free.
+  target();
+  await seer.deleteEmbeddedDocuments("ActiveEffect", sights().map((e) => e.id));
+  const blank = await cast("Prescience", 25 - cat, seer);
+  const none = { effects: sights().length, button: await label(blank.message, "extend") };
+  target(droid);
+  await press(blank.message, "extend");
+  await until(() => sights().length === 1);
+  check("cast at 25 with no target it makes no effect and offers one free; used on the droid it is +3, no point spent",
+    none.effects === 0 && none.button === "Prescience: use it on your target" && sights()[0]?.name === "Prescience +3" && sights()[0].system.changes[0].condition === "against Powers Droid" && fp() === 3,
+    { none, now: sights().map((e) => [e.name, e.system.changes[0].condition]), fp: fp() });
+  await seer.deleteEmbeddedDocuments("ActiveEffect", sights().map((e) => e.id));
+
+  // Mind Trick's feint on Far (DEX +4): only an attack on Far uses it.
+  const denials = () => seer.effects.filter((e) => e.getFlag("holocron", "denial"));
+  const farWill = def(far, "will");
+  target(far);
+  const short = await cast("Mind Trick", farWill - 1 - cat, seer);
+  const failed = { rows: rows(short.el), button: await label(short.message, "deny") };
+  const trick = await cast("Mind Trick", farWill - cat, seer);
+  const tricked = { rows: rows(trick.el), button: await label(trick.message, "deny") };
+  await press(trick.message, "deny");
+  await until(() => denials().length === 1);
+  target(near);
+  const aside = await swing(seer, saber, farRef - 4);
+  const kept = denials()[0]?.active;
+  target(far);
+  const feinted = await swing(seer, saber, farRef - 4);
+  await until(() => denials()[0]?.active === false);
+  const spent = denials()[0]?.active;
+  const plain = await swing(seer, saber, farRef - 4);
+  check(`Mind Trick against Will ${farWill}: one lower Resisted with no button, met Affected; the feint waits through an attack on Near, takes Far's +4 DEX off the next one at Far (${farRef - 4} hits), and is gone`,
+    failed.rows[0]?.result === "Resisted" && failed.button === null && tricked.rows[0]?.result === "Affected" && tricked.rows[0].text.includes(`vs Will ${farWill}, by 0`)
+    && tricked.button === "Powers Far: no Dexterity bonus against your next attack" && kept === true && !aside.tags.includes("Mind Trick")
+    && feinted.rows[0]?.result === "Hit" && feinted.rows[0].text.includes(`vs Reflex ${farRef - 4}, by 0 (Dexterity bonus denied)`) && feinted.tags.includes("Mind Trick") && spent === false && plain.rows[0]?.result === "Miss",
+    { failed, tricked, kept, aside: aside.tags, feinted: feinted.rows, tags: feinted.tags, spent, plain: plain.rows });
+
+  // Technometry: only the droid can be denied its Dexterity; a point adds a round; any attack uses it.
+  target(near, droid);
+  const read = await cast("Technometry", 19 - cat, seer);
+  const reads = { rows: rows(read.el).map((r) => r.result), buttons: [...read.el.querySelectorAll('button[data-hc="deny"]')].map((b) => b.textContent.trim()) };
+  await press(read.message, "deny");
+  await until(() => denials().some((e) => e.active));
+  const jam = () => denials().find((e) => e.getFlag("holocron", "denial").name === "Technometry");
+  const more = await label(read.message, "extend-denial");
+  await press(read.message, "extend-denial");
+  await until(() => fp() === 2);
+  const longer = { value: jam()?.duration.value, button: await label(read.message, "extend-denial"), fp: fp() };
+  target(near);
+  const other = await swing(seer, saber, 15);
+  await until(() => jam()?.active === false);
+  check("Technometry affects Near and the droid but offers only the droid; a Force Point makes it two rounds; an attack on Near uses it up",
+    reads.rows.every((r) => r === "Affected") && JSON.stringify(reads.buttons) === '["Powers Droid: no Dexterity bonus against your next attack"]' && more === "Technometry: one more round, Force Point"
+    && longer.value === 2 && longer.button === null && longer.fp === 2 && other.tags.includes("Technometry") && jam()?.active === false, { reads, more, longer, tags: other.tags, active: jam()?.active });
+
+  // On the droid (DEX +3), and a reroll that no longer meets its Will takes the unused effect away.
+  target(droid);
+  const droidRef = def(droid, "reflex");
+  const again = await cast("Technometry", 19 - cat, seer);
+  await press(again.message, "deny");
+  await until(() => denials().some((e) => e.active));
+  const jammed = await swing(seer, saber, droidRef - 3);
+  const third = await cast("Technometry", 19 - cat, seer);
+  await press(third.message, "deny");
+  await until(() => denials().some((e) => e.active));
+  const undo = await menuEntry(await shown(third.message));
+  if (undo) {
+    force(20, 1);
+    undo.click();
+    await until(() => !denials().some((e) => e.active) && third.message.getFlag("holocron", "power").denied === null);
+  }
+  const lost = { active: denials().some((e) => e.active), row: rows(await shown(third.message))[0]?.result, button: await label(third.message, "deny") };
+  check(`on the droid, ${droidRef - 3} hits its Reflex of ${droidRef}; a reroll that misses its Will removes the unused effect`,
+    jammed.rows[0]?.result === "Hit" && jammed.rows[0].text.includes(`vs Reflex ${droidRef - 3}, by 0`) && undo && !lost.active && lost.row === "Resisted" && lost.button === null, { jammed: jammed.rows, lost });
+
+  // Dueling Stance answers the total against its owner, the bonus included.
+  await far.createEmbeddedDocuments("Item", [await fromPack("holocron.talents", "Dueling Stance"), await held("Lightsaber")]);
+  target(far);
+  await cast("Prescience", 20 - cat, seer);
+  await until(() => sights().length === 1);
+  const asked = waitHook("renderDialogV2", (app) => app.element.classList.contains("hc-reaction-prompt"));
+  await swing(seer, saber, farRef);
+  const prompt = await asked;
+  const words = prompt?.element.querySelector(".hc-reaction")?.textContent.replace(/\s+/g, " ") ?? "";
+  prompt?.element.querySelector('button[data-action="no"]')?.click();
+  check(`Dueling Stance against an attack of ${farRef} with Prescience +2 asks for DC ${farRef + 2}`, words.includes(`attack ${farRef + 2} against`) && words.includes(`against DC ${farRef + 2}`), { words });
+  await seer.sheet.close();
+  }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
   game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));

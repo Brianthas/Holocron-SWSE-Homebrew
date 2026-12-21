@@ -1,6 +1,6 @@
 import type { CharacterModel } from "../data/actor/character.ts";
 import { duelingPenalty, negates, type ReactionKind } from "../rules/dueling.ts";
-import { rollAttack, type AttackFlag, type AttackTarget } from "./attack.ts";
+import { rollAttack, totalAgainst, type AttackFlag, type AttackTarget } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 import { soresuReroll } from "./reroll.ts";
 
@@ -91,14 +91,15 @@ async function prompt(message: ChatMessage.Implementation, flag: AttackFlag, tar
   const shiiCho = hasTalent(actor, "Shii-Cho");
   const uses = usesOf(actor);
   const penalty = duelingPenalty(uses, shiiCho);
+  const dc = totalAgainst(flag, target);
   const utf = (actor.system as CharacterModel).skillTotals.useTheForce.total;
   const attacker = message.speakerActor?.name ?? message.speaker.alias ?? "Attacker";
   const signed = (n: number) => (n < 0 ? `${n}` : `+${n}`);
   const escape = (s: string) => foundry.utils.escapeHTML(s);
   const content = `
     <div class="hc-reaction">
-      <p>${escape(attacker)}'s ${escape(flag.weapon)}: attack <b>${flag.total}</b> against ${escape(target.name)}.</p>
-      <p>${kind}: Use the Force <b>${signed(utf)}</b>${penalty ? ` <span class="penalty">-${penalty}</span>` : ""} against DC <b>${flag.total}</b>.</p>
+      <p>${escape(attacker)}'s ${escape(flag.weapon)}: attack <b>${dc}</b> against ${escape(target.name)}.</p>
+      <p>${kind}: Use the Force <b>${signed(utf)}</b>${penalty ? ` <span class="penalty">-${penalty}</span>` : ""} against DC <b>${dc}</b>.</p>
       <p class="hint">Uses since your last turn: ${uses}${shiiCho ? " (Shii-Cho: -2 each)" : ""}. Success negates the attack: no damage.${hasTalent(actor, "Soresu") ? " Soresu: a failed check is rerolled." : ""}</p>
       <p class="hint">Only ${escape(actor.name)}'s owners and the GM see this.</p>
     </div>`;
@@ -128,11 +129,12 @@ export async function react(message: ChatMessage.Implementation, flag: AttackFla
   const shiiCho = hasTalent(actor, "Shii-Cho");
   const uses = usesOf(actor);
   const penalty = duelingPenalty(uses, shiiCho);
+  const dc = totalAgainst(flag, target);
   const card = await rollCheck(actor, "useTheForce", {
     terms: penalty ? [{ label: `Dueling Stance, used ${uses} times${shiiCho ? " (Shii-Cho)" : ""}`, value: -penalty }] : [],
   }, (total) => ({
     title: `Dueling Stance: ${kind}`, tags: ["Reaction"], extra: "", flavor: `Dueling Stance: ${kind}`,
-    flags: { reaction: { attackId, target: target.uuid, kind, dc: flag.total, success: negates(total, flag.total), soresuUsed: false } satisfies ReactionFlag },
+    flags: { reaction: { attackId, target: target.uuid, kind, dc, success: negates(total, dc), soresuUsed: false } satisfies ReactionFlag },
   }));
   if (!card) return null;
   await actor.setFlag("holocron", "dueling", { uses: uses + 1 });

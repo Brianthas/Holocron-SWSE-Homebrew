@@ -28,7 +28,7 @@ npm run verify:packs    # the built compendiums load, and every item embeds and 
 npm run verify:sheet    # the character sheet, driven through its own controls
 npm run verify:browser  # the compendium browser: search, filters, Add from a sheet, drag onto one
 npm run verify:cards    # chat cards, with forced dice: results, DR, immunity, Apply and Undo, rerolls, Dueling Stance
-npm run verify:powers   # Force power damage: targets judged by defense, size bonus, half on a miss, casting modifier; range techniques and secrets
+npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity
 ```
 
 `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run packs:build` run in

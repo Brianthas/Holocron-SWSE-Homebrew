@@ -1,9 +1,12 @@
 import { accentOf, applyAccent } from "../appearance.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
-import { groupLabel, rollDamage, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
+import { denialExtends, denialOffer, denyDexterity, extendDenial } from "./against.ts";
+import { groupLabel, rollDamage, totalAgainst, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
 import { canReroll, forcePointReroll, REROLL_LABEL, toggleWilling } from "./reroll.ts";
+import { POWER_BUFFS } from "../config/power-buffs.ts";
+import { POWER_CHECKS } from "../config/power-checks.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
 import { buffOption, extendBuff } from "./buffs.ts";
@@ -60,7 +63,10 @@ function attackLive(message: ChatMessage.Implementation, flag: AttackFlag): stri
       // A successful Block or Deflect shows as that word on the attack card (mockup 2).
       const reaction = reactionTo(message.id ?? "", t.uuid);
       const [cls, label] = reaction?.success ? ["negated", reaction.kind === "Block" ? "Blocked" : "Deflected"] : OUTCOME_LABELS[t.outcome];
-      return `<div class="target"><span>${escape(t.name)}${gm ? ` <span class="gm-only">${escape(marginText(t.reflex, flag.total, flag.natural))}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
+      // A bonus against this target alone is not in the roll above: the row gives the total it makes.
+      const own = t.why ? ` <span class="why">${escape(t.why)}: ${totalAgainst(flag, t)}</span>` : "";
+      const margin = `${marginText(t.reflex, totalAgainst(flag, t), flag.natural)}${t.reflexWhy ? ` (${t.reflexWhy})` : ""}`;
+      return `<div class="target"><span>${escape(t.name)}${own}${gm ? ` <span class="gm-only">${escape(margin)}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
     }).join("")
     : `<div class="hint">No target.${flag.natural === 20 ? " Natural 20: a critical hit." : flag.natural === 1 ? " Natural 1: a miss." : ""} Damage can go to a selected token.</div>`;
   const owner = message.speakerActor?.isOwner === true;
@@ -182,6 +188,8 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
   else if (damage) await onDamageAction(message, damage, action, button);
   else if (action === "willing") await toggleWilling(message);
   else if (action === "extend") await extendBuff(message);
+  else if (action === "deny") await denyDexterity(message, button.dataset["uuid"] ?? "");
+  else if (action === "extend-denial") await extendDenial(message);
   else if (action === "strike") await strikeFromPower(message, button.dataset["weapon"] ?? "");
   else if (action === "secret") await spendSecret(message, button.dataset["secret"] ?? "", button.dataset["point"] === "destiny" ? "destiny" : "force");
   else if (action === "power-damage") {
@@ -212,29 +220,34 @@ const DEFENSE_NAMES = { reflex: "Reflex", fortitude: "Fortitude", will: "Will" }
 /**
  * A power card's live part: the Lightsaber attack a power makes, and the range secrets the caster
  * can still spend, for any power. For a
- * damaging power, also each target judged against the defense its text names (the GM sees the
- * margin, and Fortitude's size bonus), and Roll damage for the owner while a band with dice is reached.
+ * power compared to a Defense, also each target judged against the one its text names (the GM sees the
+ * margin, and Fortitude's size bonus); for a damaging one, Roll damage for the owner while a band with
+ * dice is reached.
  */
 function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string {
   const spec = POWER_DAMAGE[flag.name];
-  const secrets = strikeButtons(message, flag) + secretButtons(message, flag) + extendButton(message, flag);
-  if (!spec) return secrets;
+  const compared = spec?.defense ?? POWER_CHECKS[flag.name]?.defense ?? null;
+  const secrets = strikeButtons(message, flag) + secretButtons(message, flag) + extendButton(message, flag) + denialButtons(message, flag);
+  if (!spec && !compared) return secrets;
   const total = message.rolls[0]?.total ?? 0;
   const gm = game.user.isGM;
   const canEdit = message.canUserModify(game.user, "update");
   const rows = (flag.targets ?? []).map((t, i) => {
     let [cls, label] = OUTCOME_LABELS[t.outcome];
     // Move Object's first target is the one moved: willing, moved, or resisting.
-    const moved = spec.bySize && i === 0;
+    const moved = spec?.bySize === true && i === 0;
+    // A power that deals no damage affects its target or not.
+    if (!spec && t.outcome !== "nodefense") label = t.outcome === "hit" ? "Affected" : "Resisted";
     if (moved) [cls, label] = flag.willing ? ["", "Willing"] : t.outcome === "miss" ? ["miss", "Resisted"] : ["hit", "Moved"];
-    const defenseKey = t.defenseName ?? spec.defense;
+    const defenseKey = t.defenseName ?? compared;
     const name = defenseKey ? DEFENSE_NAMES[defenseKey] : "";
     const margin = t.defense === null ? `no ${name} Defense set`
-      : `vs ${name} ${t.defense}${t.sizeBonus ? ` (size +${t.sizeBonus})` : ""}, ${total >= t.defense ? `by ${total - t.defense}` : `missed by ${t.defense - total}`}`;
+      : `vs ${name} ${t.defense}${t.sizeBonus ? ` (size +${t.sizeBonus})` : ""}${t.why ? ` (${t.why})` : ""}, ${total >= t.defense ? `by ${total - t.defense}` : `missed by ${t.defense - total}`}`;
     const showMargin = gm && defenseKey && !(moved && flag.willing);
     const toggle = moved && canEdit ? ` <button type="button" class="btn" data-hc="willing">${flag.willing ? "Mark resisting" : "Mark willing"}</button>` : "";
     return `<div class="target"><span>${escape(t.name)}${showMargin ? ` <span class="gm-only">${escape(margin)}</span>` : ""}${toggle}</span><span class="result ${cls}">${label}</span></div>`;
   }).join("");
+  if (!spec) return `${rows ? `<div class="targets">${rows}</div>` : ""}${secrets}`;
   const actor = message.speakerActor as Actor.Implementation | null;
   const item = actor?.items.get(flag.itemId);
   const dice = item ? powerDamageDice(item as Item.Implementation, flag) : null;
@@ -270,11 +283,29 @@ function strikeButtons(message: ChatMessage.Implementation, flag: PowerFlag): st
   return `<div class="btns hc-strikes">${buttons}</div>`;
 }
 
-/** A buff power's Force Point option (Dark Rage's extension, Battle Strike's dice), for the caster's owners (dice/buffs.ts). */
+/**
+ * A buff power's option (Dark Rage's extension, Battle Strike's dice, Prescience's creatures), for the
+ * caster's owners (dice/buffs.ts), after a line naming the creatures a buff is used on.
+ */
 function extendButton(message: ChatMessage.Implementation, flag: PowerFlag): string {
+  const against = POWER_BUFFS[flag.name]?.against && flag.reached.length ? flag.against ?? [] : null;
+  const line = against ? `<div class="hint">${against.length ? `Against ${escape(against.map((t) => t.name).join(" and "))}.` : "No target yet. Target the creature, then press."}</div>` : "";
   const label = buffOption(flag);
-  if (!label || !message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return "";
-  return `<div class="btns"><button type="button" class="btn" data-hc="extend">${escape(label)}</button></div>`;
+  if (!label || !message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return line;
+  return `${line}<div class="btns"><button type="button" class="btn" data-hc="extend">${escape(label)}</button></div>`;
+}
+
+/**
+ * Technometry on a droid and Mind Trick's feint (dice/against.ts), for the caster's owners: a button per
+ * affected target to deny it its Dexterity bonus, one of the effects the power offers, and Technometry's
+ * extra round once it is chosen.
+ */
+function denialButtons(message: ChatMessage.Implementation, flag: PowerFlag): string {
+  if (!message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return "";
+  const deny = denialOffer(flag).map((t) => `<button type="button" class="btn" data-hc="deny" data-uuid="${escape(t.uuid)}">${escape(`${t.name}: no Dexterity bonus against your next attack`)}</button>`);
+  const more = denialExtends(message, flag) ? [`<button type="button" class="btn" data-hc="extend-denial">${escape(flag.name)}: one more round, Force Point</button>`] : [];
+  const buttons = [...deny, ...more].join("");
+  return buttons ? `<div class="btns hc-denials">${buttons}</div>` : "";
 }
 
 /** A Block or Deflect card's result against the attack total (mockup 2). */

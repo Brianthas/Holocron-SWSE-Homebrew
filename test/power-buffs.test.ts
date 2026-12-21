@@ -13,11 +13,11 @@ describe("buff powers, against the converted packs", () => {
     expect(rage.system.bands.every((b) => /melee attack rolls and melee damage rolls until the end of your turn/.test(b.text))).toBe(true);
     expect(POWER_BUFFS["Dark Rage"]).toMatchObject({ selectors: ["attack.melee", "damage.melee"], bonusType: "rage", extend: true });
   });
-  it("every entry's selectors are in the grammar, and its pattern reads every band of a Self power", () => {
+  it("every entry's selectors are in the grammar, and its pattern reads every band of a Self power, or of one used against a target", () => {
     for (const [name, buff] of Object.entries(POWER_BUFFS)) {
       for (const s of buff.selectors) expect(isSelector(s), `${name} ${s}`).toBe(true);
       const power = powers.find((p) => p.name === name)!;
-      expect(power.system.target, name).toMatch(/^Self\.?$/);
+      expect(power.system.target, name).toMatch(buff.against ? /^One target/ : /^Self\.?$/);
       // High Ground Defense's first band has no bonus; its own test reads each band.
       if (!buff.form) for (const band of power.system.bands) expect(buffValue(buff, band.text), `${name} DC ${band.dc}`).not.toBeNull();
     }
@@ -52,6 +52,17 @@ describe("buff powers, against the converted packs", () => {
     expect(buff).toMatchObject({ selectors: ["attack.opportunity.all"], bonusType: "force", expiry: "turnStart", form: { talent: "Sokan", selector: "damage.opportunity.all", dice: 1 } });
     expect(isSelector(buff.form!.selector)).toBe(true);
     expect(powers.filter((p) => p.system.bands.some((b) => buff.pattern.test(b.text))).map((p) => p.name)).toEqual(["High Ground Defense"]);
+  });
+  it("Prescience reads +1, +2 and +3 insight from its bands, on attacks and all three Defenses against its target, until the end of the next turn", () => {
+    const prescience = powers.find((p) => p.name === "Prescience")!;
+    const buff = POWER_BUFFS["Prescience"]!;
+    expect(prescience.system.bands.map((b) => [b.dc, buffValue(buff, b.text)])).toEqual([[15, 1], [20, 2], [25, 3]]);
+    for (const [i, band] of prescience.system.bands.entries()) {
+      expect(band.text).toBe(`Until the end of your next turn, you gain a +${i + 1} insight bonus to all Defenses against attacks or effects originating from the target, as well as a +${i + 1} insight bonus on attack rolls made against the target.`);
+    }
+    expect(prescience.system.description).toContain("You can spend a Force Point when you activate this Force Power to affect one additional target in your line of sight.");
+    expect(buff).toMatchObject({ selectors: ["attack.all", "defense.reflex", "defense.fortitude", "defense.will"], bonusType: "insight", expiry: "nextTurnEnd", against: true });
+    expect(Object.entries(POWER_BUFFS).filter(([, b]) => b.against).map(([n]) => n)).toEqual(["Prescience"]);
   });
   it("no other power's bands give a Rage bonus", () => {
     expect(powers.filter((p) => p.system.bands.some((b) => /Rage bonus/.test(b.text))).map((p) => p.name)).toEqual(["Dark Rage"]);
