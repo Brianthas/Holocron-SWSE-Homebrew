@@ -1,3 +1,5 @@
+import { dialogWindow } from "../apps/window.ts";
+
 /**
  * Dice rolled at the table (mockup 1, "Enter my own roll results"; the SWSE fork's v1.4.7, extended
  * to attacks and damage). A per-character setting. Each roll asks for the natural face (the sheet
@@ -31,6 +33,7 @@ export async function askTable({ title, what, faceLabel, faces, modifier, allowT
       <p class="hint">The sheet adds ${signed(modifier)}.</p>
     </div>`;
   const result = await foundry.applications.api.DialogV2.wait({
+    renderOptions: dialogWindow(),
     classes: ["holocron", "hc-table"],
     window: { title: `${title}: rolled at the table` },
     content,

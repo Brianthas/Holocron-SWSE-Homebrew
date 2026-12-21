@@ -73,6 +73,12 @@ declare module "fvtt-types/configuration" {
         opportunities?: number;
       };
     };
+    Token: {
+      holocron: {
+        /** Off when the token's size is set by hand (src/tokens.ts). A prototype token carries it too. */
+        linkToActorSize?: boolean;
+      };
+    };
     ActiveEffect: {
       holocron: {
         /** Marks the Defensive Stance effect (src/effects/stance.ts). */

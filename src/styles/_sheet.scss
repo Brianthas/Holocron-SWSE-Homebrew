@@ -719,6 +719,8 @@
     cursor: pointer;
 
     &[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hc-text); }
+    // No colour of its own: a stroke across an empty swatch.
+    &.none { background: linear-gradient(135deg, transparent 45%, var(--hc-muted) 45% 55%, transparent 55%); }
   }
   input[type="color"] { width: 30px; height: 24px; border: 1px solid var(--hc-border); border-radius: 4px; padding: 0; background: none; }
   .minseg { display: inline-flex; border: 1px solid var(--hc-border); border-radius: 5px; overflow: hidden; }

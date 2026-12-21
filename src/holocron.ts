@@ -15,6 +15,7 @@ import { registerMigrations } from "./migrations.ts";
 import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
 import { CharacterSheet } from "./sheets/character-sheet.ts";
 import { DebugSheet } from "./sheets/debug-sheet.ts";
+import { registerTokens } from "./tokens.ts";
 
 /** System-wide configuration, read by tools/verify-live.ts to confirm which build the client loaded. */
 export const HOLOCRON = {
@@ -59,6 +60,7 @@ Hooks.once("init", () => {
   register("initiative", () => {
     CONFIG.Combat.initiative.formula = "1d20 + @skillTotals.initiative.total";
   });
+  register("tokens", registerTokens);
   register("appearance", registerAppearanceSettings);
   register("chat cards", () => {
     Hooks.on("renderChatMessageHTML", (message: ChatMessage.Implementation, html: HTMLElement) => renderCard(message, html));

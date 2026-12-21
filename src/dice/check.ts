@@ -1,3 +1,4 @@
+import { dialogWindow } from "../apps/window.ts";
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { firstAidDc, firstAidTo, healTo } from "../rules/resources.ts";
@@ -76,6 +77,7 @@ export async function checkDialog(actor: Actor.Implementation, key: SkillKey): P
       <label>Other modifier <input type="number" name="other" value="0" step="1"></label>
     </div>`;
   const result = await foundry.applications.api.DialogV2.wait({
+    renderOptions: dialogWindow(),
     window: { title: `${SKILLS[key].label} check` },
     content,
     buttons: [
@@ -137,6 +139,7 @@ export async function firstAid(actor: Actor.Implementation): Promise<ChatMessage
       ${table ? `<label>Your d${die} <input type="number" name="face" min="1" max="${die}" step="1"></label>` : ""}
     </div>`;
   const answer = await foundry.applications.api.DialogV2.wait({
+    renderOptions: dialogWindow(),
     classes: ["holocron", "hc-table"],
     window: { title: `Healed: First Aid (Treat Injury DC ${dc})` },
     content,

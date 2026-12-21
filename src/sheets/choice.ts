@@ -1,3 +1,4 @@
+import { dialogWindow } from "../apps/window.ts";
 import { CHOICE_LISTS, CHOICE_LIST_KEYS, type ChoiceListKey } from "../config/choices.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
@@ -63,6 +64,7 @@ export async function askChoice(actor: Actor.Implementation, item: { name: strin
   const content = `<div class="holocron-choice"><label>${escape(item.name ?? "")} for
     <select name="choice">${options.map((o) => `<option value="${escape(o.value)}">${escape(o.label)}</option>`).join("")}</select></label></div>`;
   const value = await foundry.applications.api.DialogV2.wait({
+    renderOptions: dialogWindow(),
     window: { title: `Choose: ${item.name}` },
     content,
     buttons: [

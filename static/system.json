@@ -73,7 +73,7 @@
     }
   ],
   "primaryTokenAttribute": "hp",
-  "secondaryTokenAttribute": "resources.forcePoints",
+  "secondaryTokenAttribute": "forcePoints",
   "socket": true,
   "grid": {
     "distance": 5,

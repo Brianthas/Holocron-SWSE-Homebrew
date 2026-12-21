@@ -299,6 +299,20 @@
   if the box has none, and a second press takes it back. It builds the formula and spends no point.
 - A Force Point reroll spends its point when the roll is made, before the card changes. A second
   reroll of a card whose reroll is under way does nothing.
+- A character's token takes its size from its species: 0.5 squares up to Tiny, 1 for Small and
+  Medium, 2, 3, 4, and 6 for Colossal. A change resizes its tokens on every scene around their
+  centre. "Size from the actor" in the token's config turns that off, for one token or for the
+  character's prototype, and the size is then set by hand.
+- A new character's token is linked, friendly and has vision, with its name and bars shown to its
+  owners. A duplicate or an import keeps the token settings it came with.
+- Token bars: hit points and Force Points, each with its maximum. The Force Point bar pointed at a
+  field that does not exist, and the hit point bar had no maximum, so neither was drawn. A number
+  typed on the hit point bar can take it below 0. The first GM to open a world made with v0.0.1
+  corrects its characters and tokens.
+- Sheet settings: lightsaber blade and blaster bolt colours, seven presets or any other. They are
+  stored for attack animations, which are not built yet.
+- A sheet detached into its own browser window (Detach Window, in its header menu) opens its dialogs
+  there; they opened in the main window.
 
 ## 0.0.1 - 2026-11-01
 

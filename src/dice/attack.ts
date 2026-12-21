@@ -1,3 +1,4 @@
+import { dialogWindow } from "../apps/window.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
@@ -196,6 +197,7 @@ export async function rollAttack(
  */
 export async function askCritical(name: string): Promise<boolean | null> {
   const result = await foundry.applications.api.DialogV2.wait({
+    renderOptions: dialogWindow(),
     window: { title: `${name}: damage only` },
     content: "<p>No attack roll here, so which was it?</p>",
     buttons: [

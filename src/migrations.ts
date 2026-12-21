@@ -1,3 +1,5 @@
+import { migrateTokens } from "./tokens.ts";
+
 /**
  * World data migrations. Each entry runs once per world, in order, on the active GM's client at
  * ready. The world setting `migrationVersion` records the last one applied; a new world starts at
@@ -11,7 +13,9 @@ interface Migration {
 }
 
 /** Append only. Never renumber or remove an entry that has shipped. */
-const MIGRATIONS: Migration[] = [];
+const MIGRATIONS: Migration[] = [
+  { version: 1, label: "token bars and sizes", run: migrateTokens },
+];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;
 

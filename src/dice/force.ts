@@ -1,3 +1,4 @@
+import { dialogWindow } from "../apps/window.ts";
 import { ABILITY_LABELS } from "../config/abilities.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { POWER_DAMAGE, type PowerDefense } from "../config/power-damage.ts";
@@ -166,6 +167,7 @@ async function askSizeMoved(power: Item.Implementation, flag: PowerFlag): Promis
     ? `<p class="warn">${foundry.utils.escapeHTML(firstTarget.name)} is ${first}: this check cannot lift it.</p>` : "";
   const options = choices.map((c) => `<option value="${c.i}" ${c.i === preset ? "selected" : ""}>${c.size} (${c.dice})</option>`).join("");
   const picked = await foundry.applications.api.DialogV2.wait({
+    renderOptions: dialogWindow(),
     classes: ["holocron", "hc-table"],
     window: { title: `${flag.name}: what is moved?` },
     content: `<div class="hc-first-aid"><p>Damage is set by the size of what is moved, not by the check. The check lifts up to ${choices.at(-1)?.size ?? "nothing"}.</p>${tooBig}<label>Size moved <select name="size">${options}</select></label></div>`,

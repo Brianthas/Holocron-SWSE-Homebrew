@@ -16,6 +16,19 @@ export const REFLEX_SIZE_MODIFIER: Record<SizeKey, number> = {
   colossal: -10,
 };
 
+/** Squares a token takes on each side, by size (Bryan, 2026-09-23: as PF2e sizes them, Colossal 6). */
+export const TOKEN_SQUARES: Record<SizeKey, number> = {
+  fine: 0.5,
+  diminutive: 0.5,
+  tiny: 0.5,
+  small: 1,
+  medium: 1,
+  large: 2,
+  huge: 3,
+  gargantuan: 4,
+  colossal: 6,
+};
+
 /**
  * A species' fixed ability adjustments come from its size alone (episode-vii's species table): they
  * "replace any relevant factors for species and are not in addition to them". Every size also gives

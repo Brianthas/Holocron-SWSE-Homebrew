@@ -86,6 +86,11 @@ function characterSchema() {
       accent: new fields.ColorField({ nullable: true, initial: null }),
       portrait: new fields.StringField({ required: true, blank: false, initial: "round", choices: ["round", "square", "token"] }),
     }),
+    /** What the character's weapons are drawn in, unless a weapon has its own colour. Unset: the default. */
+    fx: new fields.SchemaField({
+      saberColor: new fields.ColorField({ nullable: true, initial: null }),
+      boltColor: new fields.ColorField({ nullable: true, initial: null }),
+    }),
     settings: new fields.SchemaField({
       /** "Enter my own roll results": dice rolled at the table (mockup 1). */
       rollAtTable: new fields.BooleanField({ initial: false }),
@@ -331,6 +336,9 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
     this.forcePointsPerDay = forcePointsPerDay(this.level, this.modifiers["forcePoints"] ?? []);
     this.destinyMax = destinyMax(this.forcePointsPerDay.total);
+    // Core draws a token bar from an object holding both value and max.
+    Object.assign(this.hp, { max: this.hpMax.total });
+    Object.assign(this.forcePoints, { max: this.forcePointsPerDay.total });
     this.pooledForceMax = POOLED_FORCE_MAX;
     this.darkSideMax = darkSideMax(this.scores.wis.value);
     this.languageTier = languages(this.scores.int.value, this.modifiers["languages.int"] ?? []);
