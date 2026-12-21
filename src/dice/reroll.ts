@@ -5,6 +5,7 @@ import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { setInitiative, type CheckFlag } from "./check.ts";
 import { syncDenial } from "./against.ts";
 import { syncBuff } from "./buffs.ts";
+import { throwDice } from "./dice3d.ts";
 import { powerBands, rejudge, type PowerFlag } from "./force.ts";
 import type { ReactionFlag } from "./reaction.ts";
 import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
@@ -18,6 +19,9 @@ export function canReroll(message: ChatMessage.Implementation | undefined): mess
   return Boolean(flags?.["check"] || flags?.["attack"]) && message.speakerActor?.isOwner === true && message.canUserModify(game.user, "update");
 }
 
+/** Cards with a reroll under way: its table entry is open or its dice are in the air. */
+const rolling = new Set<string>();
+
 /**
  * Rolls a card's d20 again and puts the new roll in place, with a tag naming the total it replaced.
  * The roll is made the way the first was (advantage stays 2d20 keep the higher), from the stored
@@ -25,12 +29,52 @@ export function canReroll(message: ChatMessage.Implementation | undefined): mess
  * way the first roll could be. A power's bands, an attack's per-target results, a Block or Deflect's
  * success and an Initiative score follow the new total; so do the unapplied rows of a damage card
  * already rolled from the attack, where a new natural 20 reads as a hit (its damage was rolled
- * already, so it is not doubled). False when the table entry was closed: nothing changed.
+ * already, so it is not doubled). With 3D dice the card changes once they land. False when nothing
+ * changed: the table entry was closed, the card was deleted meanwhile, or it already has a reroll
+ * under way. `pay` runs once the roll is made, before its dice are thrown.
  */
 async function rerollCard(
   message: ChatMessage.Implementation, actor: Actor.Implementation, why: string, tag: (was: number) => string,
-  afterCard: () => Promise<unknown> = async () => undefined,
+  pay: () => Promise<unknown> = async () => undefined,
 ): Promise<boolean> {
+  const key = message.id ?? "";
+  if (rolling.has(key)) return false;
+  rolling.add(key);
+  try {
+    const made = await newRoll(message, actor, why, pay);
+    if (!made || !game.messages?.has(message.id ?? "")) return false;
+    await replaceRoll(message, actor, made, tag);
+    return true;
+  } finally {
+    rolling.delete(key);
+  }
+}
+
+interface NewRoll { roll: Roll; atTable: boolean }
+
+/** The new roll, entered at the table or made here, with its 3D dice landed. Null when the entry was closed. */
+async function newRoll(message: ChatMessage.Implementation, actor: Actor.Implementation, why: string, pay: () => Promise<unknown>): Promise<NewRoll | null> {
+  const old = message.rolls[0]!;
+  const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
+  const check = message.getFlag("holocron", "check") as CheckFlag | undefined;
+  const card = document.createElement("div");
+  card.innerHTML = message.content ?? "";
+  const formula = check?.formula ?? attack?.formula ?? old.formula;
+  const atTable = rollsAtTable(actor) && check?.skill !== "initiative";
+  const title = card.querySelector(".card-title h4")?.textContent?.trim() ?? "Roll";
+  const entry = atTable ? await askCheckEntry(`${title}: ${why}`, check?.advantage === true || attack?.strike?.keepHigher === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
+  if (!entry) return null;
+  const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
+  await pay();
+  if (entry === "foundry") await throwDice(roll, message);
+  return { roll, atTable: entry !== "foundry" };
+}
+
+/** Puts a new roll on its card, and carries its total to everything that followed the old one. */
+async function replaceRoll(
+  message: ChatMessage.Implementation, actor: Actor.Implementation, { roll, atTable }: NewRoll, tag: (was: number) => string,
+): Promise<void> {
+  // Read after the dice land: the card can change while they roll.
   const old = message.rolls[0]!;
   const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
   const check = message.getFlag("holocron", "check") as CheckFlag | undefined;
@@ -38,17 +82,11 @@ async function rerollCard(
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   const card = document.createElement("div");
   card.innerHTML = message.content ?? "";
-  const formula = check?.formula ?? attack?.formula ?? old.formula;
-  const atTable = rollsAtTable(actor) && check?.skill !== "initiative";
-  const title = card.querySelector(".card-title h4")?.textContent?.trim() ?? "Roll";
-  const entry = atTable ? await askCheckEntry(`${title}: ${why}`, check?.advantage === true || attack?.strike?.keepHigher === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
-  if (!entry) return false;
-  const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
   const total = roll.total ?? 0;
   card.querySelector(".dice-roll")?.replaceWith(foundry.utils.parseHTML(await roll.render()) as HTMLElement);
   const tags = card.querySelector(".card-title .tags");
   tags?.insertAdjacentHTML("beforeend", tagHtml(tag(old.total ?? 0)));
-  if (entry !== "foundry" && ![...(tags?.children ?? [])].some((t) => t.textContent === TABLE_TAG)) tags?.insertAdjacentHTML("beforeend", tagHtml(TABLE_TAG));
+  if (atTable && ![...(tags?.children ?? [])].some((t) => t.textContent === TABLE_TAG)) tags?.insertAdjacentHTML("beforeend", tagHtml(TABLE_TAG));
 
   const update: Record<string, unknown> = {};
   if (check) update["flags.holocron.check.total"] = total;
@@ -80,8 +118,6 @@ async function rerollCard(
     update["flags.holocron.power.targets"] = targets;
   }
   await message.update({ content: card.innerHTML, rolls: [roll], ...update } as never);
-  // The cost is paid as soon as the card shows the new roll, before anything follows it.
-  await afterCard();
   // A buff power's bonus follows the new band, or ends below the first; a denied Dexterity bonus ends with the hit.
   if (power) {
     await syncBuff(actor, message);
@@ -89,7 +125,6 @@ async function rerollCard(
   }
   if (check?.skill === "initiative") await setInitiative(actor, total);
   if (followed) await followDamage(message.id ?? "", followed);
-  return true;
 }
 
 /**
@@ -139,7 +174,7 @@ export async function soresuReroll(message: ChatMessage.Implementation): Promise
 
 /**
  * A Force Point after a roll: "reroll and take the new roll" (rulings.md, The Force). Costs one
- * Force Point once the card is updated; with none left it warns and changes nothing.
+ * Force Point once the roll is made; with none left it warns and changes nothing.
  */
 export async function forcePointReroll(message: ChatMessage.Implementation): Promise<void> {
   const actor = message.speakerActor as Actor.Implementation | null;
@@ -149,7 +184,7 @@ export async function forcePointReroll(message: ChatMessage.Implementation): Pro
     ui.notifications?.warn(`${actor.name} has no Force Points left.`);
     return;
   }
-  const spend = () => actor.update({ system: { forcePoints: { value: left - 1 } } } as never);
+  const spend = () => actor.update({ system: { forcePoints: { value: (actor.system as CharacterModel).forcePoints.value - 1 } } } as never);
   if (!(await rerollCard(message, actor, "Force Point reroll", (was) => `Rerolled, was ${was}`, spend))) return;
   await soresuReroll(message);
 }

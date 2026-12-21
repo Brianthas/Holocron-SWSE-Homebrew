@@ -372,7 +372,7 @@ try {
   const b1 = bandsOf(pel), powerTotal = p4.rolls[0].total;
   entry = await menuEntry(pel);
   force(20, 20 - utf);
-  // The Force Point is spent after the card is updated, so both updates are waited for.
+  // The Force Point and the card are two updates, so both are waited for.
   const spent = (m) => Promise.all([waitHook("updateChatMessage", (x) => x.id === m.id), waitHook("updateActor", (a) => a.id === attacker.id)]);
   let updated = spent(p4);
   entry?.click();
@@ -412,6 +412,54 @@ try {
     { warned: warned(), total: c4.rolls[0].total, unusedDice: forced.length });
   forced.length = 0;
 
+  // 11a. With 3D dice: a stand-in for Dice So Nice's two calls, whose dice land when the check says.
+  // (The module itself is off in this world.) A reroll changes nothing until its dice land, a second
+  // one on the same card in the meantime does nothing, and a throw that fails still rerolls.
+  const pollFor = async (test, ms = 5000) => {
+    for (const end = Date.now() + ms; !test() && Date.now() < end;) await tick();
+    return Boolean(test());
+  };
+  const hadDice3d = game.dice3d;
+  const thrown = [];
+  let land = null;
+  await attacker.update({ "system.forcePoints.value": 3 });
+  game.dice3d = {
+    waitFor3DAnimationByMessageID: async () => true,
+    animateRoll: (roll, message) => {
+      thrown.push({ total: roll.total, card: message.id });
+      return new Promise((resolve) => { land = resolve; });
+    },
+  };
+  try {
+    const old = c4.rolls[0].total;
+    const base = c1 - 5;
+    entry = await menuEntry(cel);
+    force(20, 9);
+    entry?.click();
+    await pollFor(() => land);
+    entry = await menuEntry(cel);
+    entry?.click();
+    await pollFor(() => thrown.length > 1, 1000);
+    const flying = { total: c4.rolls[0].total, text: (await shown(c4)).querySelector(".dice-total")?.textContent.trim(), fp: fp(), thrown: [...thrown], offered: Boolean(entry) };
+    updated = waitHook("updateChatMessage", (m) => m.id === c4.id);
+    land?.(true);
+    await updated;
+    check(`3D dice: while the reroll's ${base + 9} is in the air the card keeps ${old}, a second reroll of it does nothing, and one Force Point is spent; it changes when they land`,
+      flying.total === old && flying.text === String(old) && flying.fp === 2 && flying.offered && JSON.stringify(flying.thrown) === JSON.stringify([{ total: base + 9, card: c4.id }]) && c4.rolls[0].total === base + 9 && fp() === 2,
+      { flying, after: c4.rolls[0].total, fp: fp() });
+    game.dice3d.animateRoll = () => Promise.reject(new Error("a throw that fails, on purpose"));
+    entry = await menuEntry(cel);
+    force(20, 11);
+    updated = waitHook("updateChatMessage", (m) => m.id === c4.id);
+    entry?.click();
+    await updated;
+    check("a 3D throw that fails still rerolls the card", c4.rolls[0].total === base + 11 && fp() === 1, { total: c4.rolls[0].total, fp: fp() });
+  } finally {
+    game.dice3d = hadDice3d;
+    await attacker.update({ "system.forcePoints.value": 0 });
+  }
+  forced.length = 0;
+
   // 11b. Dueling Stance (mockup 2, item 4). The GM owns the Jedi, so the prompt opens on this client.
   const isPrompt = (app) => app?.options?.classes?.includes("hc-reaction-prompt");
   const usesOf = () => jedi.getFlag("holocron", "dueling")?.uses ?? 0;
@@ -436,6 +484,24 @@ try {
     return card;
   };
   const utfJedi = jedi.system.skillTotals.useTheForce.total;
+
+  // The prompt says what the attack rolled, so it waits for the attack's 3D dice.
+  let settle = null;
+  game.dice3d = { waitFor3DAnimationByMessageID: () => new Promise((resolve) => { settle = resolve; }) };
+  try {
+    const openPrompts = () => [...foundry.applications.instances.values()].filter(isPrompt).length;
+    target(jedi);
+    await attack("Blaster Pistol", jediReflex - bonusOf("Blaster Pistol") + 2);
+    await pollFor(() => openPrompts() > 0, 1000);
+    const early = openPrompts();
+    const prompted = waitHook("renderDialogV2", isPrompt, 3000);
+    settle?.(true);
+    const late = await prompted;
+    check("3D dice: the Dueling Stance prompt opens once the attack's dice have landed, not before", early === 0 && Boolean(late), { early, opened: Boolean(late) });
+    await answer(late, "no");
+  } finally {
+    game.dice3d = hadDice3d;
+  }
 
   // A pistol hit: the Deflect prompt, no penalty yet; a natural 20 negates it.
   const k1 = await duelAttack("Blaster Pistol", 2);

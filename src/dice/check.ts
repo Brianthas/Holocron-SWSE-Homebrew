@@ -52,7 +52,8 @@ export async function rollCheck(
     rolls: [roll],
     flavor: `${custom?.flavor ?? `${escape(SKILLS[key].label)} check`}${spend ? " (Force Point: 2d20, keep the higher)" : ""}`,
     content: await cardHtml(custom?.title ?? SKILLS[key].label, tags, roll, custom?.extra ?? ""),
-    flags: { holocron: { check: flag, ...custom?.flags } },
+    // Core's own initiative rolls carry this flag; Dice So Nice reads it to hide the tracker's number until the dice land.
+    flags: { ...(key === "initiative" && { core: { initiativeRoll: true } }), holocron: { check: flag, ...custom?.flags } },
   } as never);
   if (key === "initiative") await setInitiative(actor, roll.total ?? 0);
   return (message as ChatMessage.Implementation | undefined) ?? null;

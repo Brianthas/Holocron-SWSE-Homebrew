@@ -2,6 +2,7 @@ import type { CharacterModel } from "../data/actor/character.ts";
 import { duelingPenalty, negates, type ReactionKind } from "../rules/dueling.ts";
 import { rollAttack, totalAgainst, type AttackFlag, type AttackTarget } from "./attack.ts";
 import { rollCheck } from "./check.ts";
+import { landed } from "./dice3d.ts";
 import { soresuReroll } from "./reroll.ts";
 
 /**
@@ -71,17 +72,23 @@ export function reactors(flag: AttackFlag): { target: AttackTarget; actor: Actor
 const open = new Map<string, { close: () => unknown }>();
 const promptKey = (attackId: string, target: string) => `${attackId}:${target}`;
 
-/** Hooked to createChatMessage: an attack card raises the prompts; a reaction card closes the others. */
-export function onReactionMessage(message: ChatMessage.Implementation): void {
+/**
+ * Hooked to createChatMessage: an attack card raises the prompts, once its 3D dice have landed; a
+ * reaction card closes the others.
+ */
+export async function onReactionMessage(message: ChatMessage.Implementation): Promise<void> {
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   if (reaction) {
     void open.get(promptKey(reaction.attackId, reaction.target))?.close();
     return;
   }
+  if (!message.getFlag("holocron", "attack")) return;
+  await landed(message);
+  // Read after the dice land: another owner may have answered, or the attack been rerolled.
   const flag = message.getFlag("holocron", "attack") as AttackFlag | undefined;
-  if (!flag) return;
+  if (!flag || !game.messages?.has(message.id ?? "")) return;
   for (const { target, actor } of reactors(flag)) {
-    if (actor.isOwner) void prompt(message, flag, target, actor);
+    if (actor.isOwner && !reactionTo(message.id ?? "", target.uuid)) void prompt(message, flag, target, actor);
   }
 }
 

@@ -10,6 +10,7 @@ import { POWER_CHECKS } from "../config/power-checks.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
 import { buffOption, extendBuff } from "./buffs.ts";
+import { landed } from "./dice3d.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
 import { weaponOf } from "./unarmed.ts";
 import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
@@ -326,11 +327,13 @@ async function onCounterAction(message: ChatMessage.Implementation, reaction: Re
 
 /**
  * A Block or Deflect card changes what its attack and that attack's damage cards show, so they are
- * drawn again when it is made or rerolled. Hooked to createChatMessage and updateChatMessage.
+ * drawn again when it is made or rerolled, once its 3D dice have landed. Hooked to createChatMessage
+ * and updateChatMessage.
  */
-export function onReactionChange(message: ChatMessage.Implementation): void {
+export async function onReactionChange(message: ChatMessage.Implementation): Promise<void> {
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   if (!reaction) return;
+  await landed(message);
   for (const m of game.messages?.contents ?? []) {
     const damage = m.getFlag("holocron", "damage") as DamageFlag | undefined;
     if (m.id === reaction.attackId || damage?.attackId === reaction.attackId) void ui.chat?.updateMessage(m);

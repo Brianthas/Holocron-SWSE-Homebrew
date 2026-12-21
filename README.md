@@ -27,7 +27,7 @@ npm run verify:droids   # converted droid systems embed; the Translator Unit ins
 npm run verify:packs    # the built compendiums load, and every item embeds and prepares cleanly
 npm run verify:sheet    # the character sheet, driven through its own controls
 npm run verify:browser  # the compendium browser: search, filters, Add from a sheet, drag onto one
-npm run verify:cards    # chat cards, with forced dice: results, DR, immunity, Apply and Undo, rerolls, Dueling Stance
+npm run verify:cards    # chat cards, with forced dice: results, DR, immunity, Apply and Undo, rerolls, 3D dice waits, Dueling Stance
 npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity
 ```
 

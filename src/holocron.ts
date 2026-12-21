@@ -7,6 +7,7 @@ import { HolocronEffectModel } from "./effects/model.ts";
 import { onChatContextOptions, onControlToken, onReactionChange, renderCard } from "./dice/cards.ts";
 import { onReactionMessage, onTurnChange, resetDueling } from "./dice/reaction.ts";
 import { onTranceRound } from "./dice/buffs.ts";
+import { registerTray } from "./dice/tray.ts";
 import { onCombatEnd } from "./dice/force.ts";
 import { onOpportunityTurn, resetOpportunities } from "./dice/opportunity.ts";
 import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
@@ -66,10 +67,10 @@ Hooks.once("init", () => {
   });
   register("dueling stance", () => {
     Hooks.on("createChatMessage", (message: ChatMessage.Implementation) => {
-      onReactionMessage(message);
-      onReactionChange(message);
+      void onReactionMessage(message);
+      void onReactionChange(message);
     });
-    Hooks.on("updateChatMessage", (message: ChatMessage.Implementation) => onReactionChange(message));
+    Hooks.on("updateChatMessage", (message: ChatMessage.Implementation) => void onReactionChange(message));
     Hooks.on("combatTurnChange", (combat: Combat.Implementation, previous: unknown, current: { combatantId?: string | null }) => void onTurnChange(combat, previous, current));
     // Ending a combat starts every defender's count again (active GM, one writer).
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => {
@@ -113,6 +114,10 @@ Hooks.once("init", () => {
       button.addEventListener("click", () => void CompendiumBrowser.open());
       html.querySelector(".header-actions")?.append(button);
     });
+  });
+  // Only the Dice Tray module calls this hook, on i18nInit.
+  register("dice tray", () => {
+    Hooks.on("dice-calculator.keymaps" as never, registerTray as never);
   });
   register("migrations", registerMigrations);
   // The system's API: New Day (GM) until it has a button; the sheet's Rest calls longRest.

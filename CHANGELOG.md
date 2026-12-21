@@ -291,6 +291,14 @@
   target; for Technometry, the next attack on anyone. Unused, it ends at the end of the caster's next
   turn; Technometry's Force Point adds a round. Other sources of a denied Dexterity bonus, and being
   flat-footed, are not built.
+- With Dice So Nice, a reroll throws 3D dice on every client that may see the card, and the card
+  changes when they land; before, a reroll showed no dice. The Dueling Stance prompt, a Block or
+  Deflect's effect on the attack card, and the combat tracker's initiative also wait for their dice.
+  A wait ends after 10 seconds at the longest.
+- With Dice Tray, its keep-highest button is a Force Point button, FP: the d20 becomes 2d20kh, added
+  if the box has none, and a second press takes it back. It builds the formula and spends no point.
+- A Force Point reroll spends its point when the roll is made, before the card changes. A second
+  reroll of a card whose reroll is under way does nothing.
 
 ## 0.0.1 - 2026-11-01
 
