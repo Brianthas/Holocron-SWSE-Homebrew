@@ -128,6 +128,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 ## Attacks
 
 - Attack and damage may use STR, DEX, INT, WIS or CHA, as feats and Force talents allow.
+- **A weapon the character is not proficient with takes -5 to attack rolls** (core rulebook, page 89).
+  Proficiency comes from every class taken and from Weapon Proficiency. A Rakata takes -2 (Ancient
+  Knowledge).
 - **Martial Arts I, II and III give no dodge bonus** (Bryan, from tovec, 2026-11-01): each only adds
   one die to unarmed damage ("increases the number of dice by one per feat", episode-vii, Feats).
   Martial Arts I still keeps unarmed attacks from provoking attacks of opportunity.
@@ -235,6 +238,13 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 ## Equipment
 
 - Only the weapons in the Episode VII weapon tables exist.
+- **Armor needs Armor Proficiency to help, and its penalties always apply** (Bryan, 2026-10-01: "they
+  reduce speed by 5 feet and have an armor check penalty of -2 which applies to every armor worn. If
+  you dont have proficiency you dont gain any benefit from using armor."). Without the feat, worn
+  armor gives no Reflex number, no DR and no special property. The -2 is on Acrobatics, Athletics,
+  Endurance, Initiative and Stealth (core rulebook, page 132, whose Climb, Jump and Swim are
+  Athletics here); Mesh Armor has none. The book's further penalties for armor without proficiency,
+  on attack rolls and by armor weight, are not used.
 - **An item in hands uses no slot** (Bryan, 2026-12-10: "if its in hands its not stowed, and the
   weight is specifically for stowed items"), any size, not only the Kit episode-vii names ("You can
   carry another Kit in your two hands"). The hands hold two Light items or one Kit: a Light item is

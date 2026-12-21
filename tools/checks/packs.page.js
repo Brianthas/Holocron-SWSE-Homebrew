@@ -71,6 +71,9 @@ try {
     const key = item.effects.contents.flatMap((e) => e.system.changes).find((c) => c.key.includes("{choice}"))?.key;
     return key ? (key.startsWith("skill.") ? "stealth" : "pistols") : null;
   };
+  // Armor's effects need Armor Proficiency; only one probe holds the pack's own.
+  const lacking = actors.filter((a) => !a.system.armorProficient);
+  for (const actor of lacking) await actor.createEmbeddedDocuments("Item", [{ name: "Armor Proficiency", type: "feat", system: {} }]);
   for (const actor of actors) {
     const toggles = actor.items.filter((i) => i.type === "armor" || i.type === "droidSystem")
       .map((i) => ({ _id: i.id, [i.type === "armor" ? "system.worn" : "system.installed"]: true }));

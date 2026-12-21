@@ -27,6 +27,14 @@ export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: strin
  */
 const MARTIAL_ARTS_SPECIAL = "<p><b>Special:</b> A situation that makes you lose your Dexterity bonus to Reflex Defense (";
 export const HOUSE_TEXT: Record<string, { replace: [string, string][]; source: string }> = {
+  "Armor Proficiency": {
+    replace: [
+      ["<p>You are proficient with Light Armor", "<p>You are proficient with armor.</p>"],
+      ["<p><b>Effect:</b> When you wear Light Armor", "<p><b>Effect:</b> You gain the benefits of the armor you wear: its Reflex number, its Damage Reduction and its special properties. Its speed and Armor Check Penalties still apply.</p>"],
+      ["<p><b>Normal:</b> A character who wears Light Armor", "<p><b>Normal:</b> Without this feat, armor you wear gives you no benefit, and its penalties still apply.</p>"],
+    ],
+    source: "rulings.md, Equipment: armor without proficiency",
+  },
   "Martial Arts I": {
     replace: [
       ["<p><b>Effect:</b> Damage dealt by your Unarmed Attacks increases by one die step.", "<p><b>Effect:</b> Your Unarmed attacks deal one more die of damage. Additionally, you do not provoke Attacks of Opportunity with Unarmed Attacks.</p>"],

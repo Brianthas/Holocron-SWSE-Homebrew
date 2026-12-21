@@ -37,7 +37,7 @@ const character = (name) => {
     system: { progression: [{ class: jedi }] },
     items: [
       { name: "Human", type: "species", system: { size: "medium" } },
-      { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } },
+      { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } },
     ],
   });
 };

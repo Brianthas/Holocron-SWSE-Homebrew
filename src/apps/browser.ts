@@ -87,7 +87,6 @@ const ABILITY_NAMES = { str: "Strength", dex: "Dexterity", con: "Constitution", 
 function prereqCharacter(actor: Actor.Implementation, traditionTrees: Map<string, string>): PrereqCharacter {
   const s = actor.system as CharacterModel;
   const items = actor.items;
-  const classItems = Object.keys(s.classLevels).map((id) => items.get(id)).filter((i) => i?.type === "class");
   return {
     talents: items.filter((i) => i.type === "talent").map((i) => ({ name: i.name ?? "", tree: (i.system as { tree?: string }).tree ?? "", choice: (i.system as { choice?: string }).choice ?? "" })),
     feats: items.filter((i) => i.type === "feat").map((i) => ({ name: i.name ?? "", choice: (i.system as { choice?: string }).choice ?? "" })),
@@ -99,7 +98,7 @@ function prereqCharacter(actor: Actor.Implementation, traditionTrees: Map<string
     techniques: items.filter((i) => i.type === "feature" && (i.system as { category?: string }).category === "forceTechnique").length,
     secrets: items.filter((i) => i.type === "feature" && (i.system as { category?: string }).category === "forceSecret").length,
     unlockedTrees: accessibleTrees(s.accessInput),
-    weaponGroups: new Set(classItems.flatMap((i) => (i?.system as { weaponProficiencies?: string[] } | undefined)?.weaponProficiencies ?? [])),
+    weaponGroups: s.weaponGroups,
     traditionTrees,
   };
 }

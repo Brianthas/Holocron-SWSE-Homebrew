@@ -55,6 +55,29 @@
       },
       "duration": {},
       "flags": {}
+    },
+    {
+      "_id": "YrRXEMyBZQ626ilh",
+      "_key": "!items.effects!darnwDDIxYiksA13.YrRXEMyBZQ626ilh",
+      "name": "Ancient Knowledge",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "flag",
+            "type": "grant",
+            "value": "ancientKnowledge",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
     }
   ],
   "folder": null,

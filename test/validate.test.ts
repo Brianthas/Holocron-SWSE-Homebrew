@@ -171,7 +171,7 @@ describe("the validator's effect and change checks", () => {
     expect(broken("feats/extended-capacity.json", (d) => { grant(d).key = "skills.trained"; })).toEqual(['feats/extended-capacity.json: change "skills.trained": not a grant kind (src/effects/selectors.ts)']);
     expect(broken("feats/extended-capacity.json", (d) => { grant(d).key = "skill.trained"; grant(d).value = "climb"; })).toEqual(['feats/extended-capacity.json: change "skill.trained": "climb" is not a skill key']);
     expect(broken("feats/extended-capacity.json", (d) => { grant(d).value = "extendedCapacty"; })).toEqual(['feats/extended-capacity.json: change "flag": no code reads the flag "extendedCapacty"']);
-    expect(broken("feats/extended-capacity.json", (d) => { grant(d).key = "proficiency.weapon"; grant(d).value = "pistols"; })).toEqual(['feats/extended-capacity.json: change "proficiency.weapon": no code reads proficiency.weapon grants yet']);
+    expect(broken("feats/extended-capacity.json", (d) => { grant(d).key = "proficiency.weapon"; grant(d).value = "pistols"; })).toEqual(['feats/extended-capacity.json: change "proficiency.weapon": not a grant kind (src/effects/selectors.ts)']);
   });
   it("rejects extra dice that are not whole or not on damage", () => {
     const dice = (d: Doc) => d.effects[0].system.changes[0];

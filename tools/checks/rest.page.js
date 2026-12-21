@@ -43,7 +43,7 @@ const character = (name, system, extra = [], ownership = {}) => {
     system: { abilities: { con: { base: 12 } }, progression: [{ class: jedi }], ...system },
     items: [
       { name: "Human", type: "species", system: { size: "medium" } },
-      { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } },
+      { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } },
       ...extra,
     ],
   });

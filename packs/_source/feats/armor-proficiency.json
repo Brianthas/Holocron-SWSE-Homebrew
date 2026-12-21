@@ -4,7 +4,7 @@
   "name": "Armor Proficiency",
   "type": "feat",
   "system": {
-    "description": "<p>You are proficient with Light Armor, and can wear it without impediment.</p><p><b>Effect:</b> When you wear Light Armor, you take no Armor Check Penalty on attack rolls or Skill Checks. Additionally, you benefit from all of the armor's special Equipment bonuses (if any).</p><p><b>Normal:</b> A character who wears Light Armor with which they are not proficient takes a -2 Armor Check Penalty on attack rolls as well as Skill Checks made using the following Skills: Acrobatics, Climb, Endurance, Initiative, Jump, Stealth, and Swim. Additionally, the character gains none of the armor's special Equipment bonuses.</p>",
+    "description": "<p>You are proficient with armor.</p><p><b>Effect:</b> You gain the benefits of the armor you wear: its Reflex number, its Damage Reduction and its special properties. Its speed and Armor Check Penalties still apply.</p><p><b>Normal:</b> Without this feat, armor you wear gives you no benefit, and its penalties still apply.</p>",
     "prerequisite": {
       "text": "",
       "nodes": null

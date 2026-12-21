@@ -42,12 +42,15 @@ export const fillChoice = (key: string, choice: string): string | null =>
 
 /**
  * Grants: facts a document gives a character, as a kind and a value. The kinds are closed; the
- * values are checked where each kind is read (a skill key, a weapon group key).
+ * values are checked where each kind is read (a skill key, a flag).
  */
-export const GRANT_KINDS = ["proficiency.weapon", "proficiency.armor", "skill.trained", "flag"] as const;
+export const GRANT_KINDS = ["skill.trained", "flag"] as const;
 export type GrantKind = (typeof GRANT_KINDS)[number];
 export const isGrantKind = (key: string): key is GrantKind => (GRANT_KINDS as readonly string[]).includes(key);
 
-/** The "flag" grants the character reads: "extendedCapacity" doubles carrying (episode-vii). */
-export const GRANT_FLAGS = ["extendedCapacity"] as const;
+/**
+ * The "flag" grants the character reads: "extendedCapacity" doubles carrying (episode-vii);
+ * "ancientKnowledge" is the Rakata's smaller penalty for an unfamiliar weapon (rules/proficiency.ts).
+ */
+export const GRANT_FLAGS = ["extendedCapacity", "ancientKnowledge"] as const;
 export type GrantFlag = (typeof GRANT_FLAGS)[number];

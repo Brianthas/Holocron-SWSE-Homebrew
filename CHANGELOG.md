@@ -313,6 +313,15 @@
   stored for attack animations, which are not built yet.
 - A sheet detached into its own browser window (Detach Window, in its header menu) opens its dialogs
   there; they opened in the main window.
+- Weapon proficiency counts: an attack with a weapon outside the groups of the character's classes and
+  Weapon Proficiency feats takes -5 (core rulebook, page 89), shown as "Not proficient" in the
+  breakdown and as a tag on the attack's row. Unarmed attacks never take it. A Rakata takes -2.
+- Armor needs Armor Proficiency: without it, worn armor gives no Reflex number, no DR and no special
+  property, and its Inventory row says Not proficient. Armor's check penalty of 2 now applies to
+  Acrobatics, Athletics, Endurance, Initiative and Stealth, proficient or not; Mesh Armor has none.
+  Armor's speed penalty waits for speed, which the sheet does not show yet. The Armor Proficiency
+  feat's text states this rule in place of the book's. The "grant" changes for weapon and armor
+  proficiency, which nothing read, are gone.
 
 ## 0.0.1 - 2026-11-01
 

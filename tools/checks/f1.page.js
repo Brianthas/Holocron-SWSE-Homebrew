@@ -38,7 +38,7 @@ const improvedDefenses = {
 };
 // The class item gets a fixed id so the progression (one entry per level) can name it.
 const jediId = foundry.utils.randomID();
-const classItem = { _id: jediId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } };
+const classItem = { _id: jediId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } };
 const jedi = await Actor.create({
   name: "F1 Jedi",
   type: "character",

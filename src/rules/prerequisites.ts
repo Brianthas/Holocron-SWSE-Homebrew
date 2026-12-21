@@ -23,7 +23,7 @@ export interface PrereqCharacter {
   secrets: number;
   /** The trees the character can use (rules/talent-access.ts). */
   unlockedTrees: ReadonlySet<string>;
-  /** Weapon groups the classes taken are proficient with, as keys ("advancedMelee"). */
+  /** Weapon groups the character is proficient with (rules/proficiency.ts), as keys ("advancedMelee"). */
   weaponGroups: ReadonlySet<string>;
   /** Each tradition prerequisite's tree: every one in the packs sits on talents of a single tree. */
   traditionTrees: ReadonlyMap<string, string>;

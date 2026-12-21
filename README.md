@@ -22,7 +22,7 @@ npm run verify:feats    # converted feats from packs/_source, read off the sheet
 npm run verify:talents  # converted talents from packs/_source, read off the sheet
 npm run verify:species  # converted species: size, abilities, Reflex, the Killik size choice
 npm run verify:classes  # converted classes embed; level-1 HP and BAB; Jedi Master's access
-npm run verify:gear     # converted weapons and armor: attack, damage, worn armor's Reflex and STR
+npm run verify:gear     # converted weapons and armor: attack, damage, worn armor's Reflex and STR, proficiency
 npm run verify:droids   # converted droid systems embed; the Translator Unit installed and removed
 npm run verify:packs    # the built compendiums load, and every item embeds and prepares cleanly
 npm run verify:sheet    # the character sheet, driven through its own controls
@@ -71,7 +71,7 @@ world down, builds and launches it again. A world needs a relaunch, not a reload
 added to `system.json`.
 
 `verify:packs` loads every pack from the running client, checks its documents and effects against
-`packs/_source`, and embeds every item on scratch level-1 Jedi, 200 items each. With armor worn and
+`packs/_source`, and embeds every item on scratch level-1 Jedi, 200 items each. With Armor Proficiency, armor worn and
 droid systems installed, every effect change must reach the character's modifiers, grants or dice,
 with no Holocron console error.
 

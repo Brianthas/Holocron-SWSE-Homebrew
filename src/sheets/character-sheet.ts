@@ -189,7 +189,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         // Worn gloves switch on and off from the Unarmed row's tag, Combat Gloves too, which are Physical either way.
         const gloves = id === UNARMED_ID && Boolean(s.unarmed?.gloveId);
         return {
-          id, name, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: s.damageFor(data, { opportunity: opportunity.on }).formula,
+          id, name, unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: s.damageFor(data, { opportunity: opportunity.on }).formula,
           type, typeClass: type.toLowerCase(), switchable: gloves || types.length > 1, pinned: pins.has(id),
           switchTooltip: gloves ? "Gloves: click to switch them on or off" : `Damage type: click to switch (${types.join(", ")})`,
         };
@@ -372,7 +372,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       kit: bar(s.slotsUsed.kit, s.slots.kit, "Kit slots"),
       weapons: of("weapon").map((i) => carried(i as Item.Implementation)),
       equipment: of("equipment").map((i) => carried(i as Item.Implementation)),
-      armor: of("armor").map((i) => ({ id: i.id, name: i.name, worn: (i.system as { worn?: boolean }).worn === true })),
+      armor: of("armor").map((i) => ({ id: i.id, name: i.name, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient })),
       droidSystems: droid ? of("droidSystem").map((i) => ({ id: i.id, name: i.name, installed: (i.system as { installed?: boolean }).installed === true })) : null,
       credits: s.credits,
     };

@@ -30,7 +30,7 @@ const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
   return Actor.create({
     name, type: "character", flags: FLAG,
     system: { abilities: { str: { base: 10 }, dex: { base: 10 }, con: { base: 10 }, int: { base: 10 }, wis: { base: 10 }, cha: { base: 10 }, ...abilities }, progression: [{ class: classId }], ...system },
-    items: [{ _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } }, ...items],
+    items: [{ _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } }, ...items],
   });
 };
 const human = { name: "Human", type: "species", system: { size: "medium" } };
@@ -47,7 +47,7 @@ const attacker = await character("Cards Attacker", {
 });
 // Battle Armor as the house table has it: Reflex 4 in place of DEX, DR 2/Lightsabers.
 const trooper = await character("Cards Trooper", {
-  items: [human, { name: "Battle Armor", type: "armor", system: { reflex: { ability: "", flat: 4 }, damageReduction: 2, drBypass: "lightsabers", worn: true } }],
+  items: [human, { name: "Armor Proficiency", type: "feat", system: {} }, { name: "Battle Armor", type: "armor", system: { reflex: { ability: "", flat: 4 }, damageReduction: 2, drBypass: "lightsabers", worn: true } }],
   system: { hp: { value: 30, temp: 5 } },
 });
 const scout = await character("Cards Scout", { items: [human], system: { hp: { value: 25, temp: 0 } } });
@@ -201,6 +201,14 @@ try {
     && r[1]?.n === String(g) && r[2]?.n === "0" && r[2].chips.includes(`Miss: half (${g} to ${Math.floor(g / 2)})`) && r[2].chips.includes("Droid: immune to Stun")
     && el.querySelector('button[data-hc="apply-all"]'),
     { total: g, rows: r });
+
+  // Without Armor Proficiency the same card gives the trooper no DR; with the feat back, it does.
+  await trooper.items.getName("Armor Proficiency").delete();
+  const bare = rows(await shown(d2))[0];
+  await trooper.createEmbeddedDocuments("Item", [{ name: "Armor Proficiency", type: "feat", system: {} }]);
+  el = await shown(d2);
+  check(`without Armor Proficiency the trooper's Battle Armor stops nothing (${g}); with the feat back, ${g - 2}`,
+    bare?.n === String(g) && !bare.chips.some((c) => c.includes("DR")) && rows(el)[0]?.n === String(g - 2), { bare, back: rows(el)[0] });
 
   // 5. Apply all applies the two open rows.
   await press(el, 'button[data-hc="apply-all"]');

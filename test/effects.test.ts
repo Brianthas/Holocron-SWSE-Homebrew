@@ -16,7 +16,7 @@ describe("selector grammar", () => {
     expect(bad.filter((s) => isSelector(s))).toEqual([]);
   });
   it("knows the grant kinds", () => {
-    expect(["proficiency.weapon", "proficiency.armor", "skill.trained"].every(isGrantKind)).toBe(true);
+    expect(["skill.trained", "flag"].every(isGrantKind)).toBe(true);
     expect(isGrantKind("weaponProficiency")).toBe(false);
   });
 });

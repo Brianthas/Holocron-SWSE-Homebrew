@@ -10,8 +10,9 @@ import { weaponAttack, weaponDamage } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
 import { slotsUsed, type CarriedItem } from "../../rules/inventory.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
+import { CHECK_PENALTY_SKILLS, armorProficient, isProficient, notProficient, weaponGroups } from "../../rules/proficiency.ts";
 import { DEFENSES, defense, maneuverDefense, reflexAbilityTerm, type DefenseKey } from "../../rules/defenses.ts";
-import { total, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
+import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import {
   POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
@@ -120,6 +121,9 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare defenses: Record<DefenseKey, Breakdown>;
   /** Reflex's Dexterity term: the DEX modifier, or what worn armor puts in its place (dice/against.ts takes it off). */
   declare reflexDexterity: number;
+  /** Weapon groups the character is proficient with, and whether it is with armor (rules/proficiency.ts). */
+  declare weaponGroups: ReadonlySet<string>;
+  declare armorProficient: boolean;
   /** DT+5: the Defense against forced movement, grapple and disarm. */
   declare maneuver: Breakdown;
   declare skillTotals: Record<SkillKey, Breakdown>;
@@ -199,9 +203,14 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
   }
 
+  /** The attack penalty for a weapon the character is not proficient with; empty when it is. */
+  proficiencyPenalty(weapon: { group: string; unarmed?: boolean }): Modifier[] {
+    return isProficient(weapon, this.weaponGroups) ? [] : [notProficient(this.hasFlag("ancientKnowledge"))];
+  }
+
   /** `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
   attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.weaponAbility(weapon), bonuses: [...this.weaponModifiers("attack", weapon, opportunity), ...extra] });
+    return weaponAttack({ bab: this.bab, ability: this.weaponAbility(weapon), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...extra] });
   }
 
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
@@ -246,6 +255,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.heroicLevel = heroicLevel;
     // "All Heroic and Prestige Classes have BAB equal to Level" (episode-vii). Nonheroic BAB is M2.
     this.bab = heroicLevel;
+    this.weaponGroups = weaponGroups(Object.keys(this.classLevels).map((id) => (classOf(id)?.system ?? {}) as { weaponProficiencies?: string[] }), items);
+    this.armorProficient = armorProficient(items);
 
     // Ability scores: base, the size's fixed adjustments, the +2 choice, level increases, and
     // "ability.*" bonuses, which are authored in the "initial" phase so they apply before this runs.
@@ -265,7 +276,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const suits = items.filter((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
     const worn = suits[0];
     if (suits.length > 1) this.problems.push(`${suits.map((s) => s.name).join(", ")} are all worn; one suit of armor counts (${worn?.name}).`);
-    const armor = worn ? (() => {
+    // Without Armor Proficiency its number does not count; its penalties do.
+    const armor = worn && this.armorProficient ? (() => {
       const r = (worn.system as { reflex: { ability: string; flat: number } }).reflex;
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
       return { name: worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod } : null, flat: r.flat };
@@ -284,13 +296,15 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.reflexDexterity = reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor).mod;
     this.maneuver = maneuverDefense(this.defenses.fortitude.total, this.modifiers["dt"] ?? []);
 
+    const checkPenalty = (worn?.system as { armorCheckPenalty?: number } | undefined)?.armorCheckPenalty ?? 0;
     this.skillTotals = Object.fromEntries(SKILL_KEYS.map((key) => {
       const a = SKILLS[key].ability;
       return [key, skill({
         level: this.level,
         trained: this.isTrained(key),
         ability: { label: ABILITY_LABELS[a], mod: this.scores[a].mod },
-        bonuses: [...(this.modifiers["skill.all"] ?? []), ...(this.modifiers[`skill.${key}`] ?? [])],
+        bonuses: [...(this.modifiers["skill.all"] ?? []), ...(this.modifiers[`skill.${key}`] ?? []),
+          ...(checkPenalty && CHECK_PENALTY_SKILLS.includes(key) ? [untyped(`${worn?.name} check penalty`, -checkPenalty)] : [])],
       })];
     })) as Record<SkillKey, Breakdown>;
 

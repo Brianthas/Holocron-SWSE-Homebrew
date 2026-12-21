@@ -27,7 +27,7 @@ const jedi = foundry.utils.randomID();
 const actor = await Actor.create({
   name: "Droid Systems Probe", type: "character", flags: FLAG,
   system: { abilities: { str: { base: 10 }, dex: { base: 10 }, con: { base: 10 }, int: { base: 12 } }, progression: [{ class: jedi }] },
-  items: [{ _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } }, ...items],
+  items: [{ _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } }, ...items],
 });
 const systems = () => actor._source.items.filter((i) => i.type === "droidSystem");
 check("converted droid systems embed and validate", actor.items.filter((i) => i.type === "droidSystem").length === items.length && systems().length === items.length,

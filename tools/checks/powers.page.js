@@ -45,7 +45,7 @@ const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
   return Actor.create({
     name, type: "character", flags: FLAG,
     system: { abilities: { str: { base: 10 }, dex: { base: 10 }, con: { base: 10 }, int: { base: 10 }, wis: { base: 10 }, cha: { base: 10 }, ...abilities }, progression: [{ class: classId }], ...system },
-    items: [{ _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } }, ...items],
+    items: [{ _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } }, ...items],
   });
 };
 const human = { name: "Human", type: "species", system: { size: "medium" } };

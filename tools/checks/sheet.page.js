@@ -385,6 +385,9 @@ check("back to the Medical Kit in hands and the Glow Rod and pistol carried (2 /
   carryOf(medkit) === "In hands" && carryOf(glow) === "Carried" && carryOf(pistolItem) === "Carried" && cap().light === "2 / 10" && cap().kit === "0 / 1", cap());
 
 const armor = await drop(uuidOf("armor", "Power Armor"));
+// Soldier's level 1 above granted Armor Proficiency, so the row carries no "Not proficient" tag.
+check("Soldier 1 granted Armor Proficiency: the Power Armor row is not marked Not proficient",
+  actor.items.filter((i) => i.type === "feat" && i.name === "Armor Proficiency").length === 1 && !el().querySelector(`[data-list="armor"] [data-item-id="${armor.id}"] .unproficient`));
 await act(`[data-action="toggleWorn"][data-item-id="${armor.id}"]`, "updateItem");
 const worn = { str: actor.system.scores.str.value, cap: cap(), button: el().querySelector(`[data-action="toggleWorn"][data-item-id="${armor.id}"]`)?.textContent.trim() };
 check("Power Armor worn: STR 12 (its +2), so 12 Light and 2 Kit slots; droid systems are not shown for a Bothan", worn.str === 12 && worn.button === "Worn"

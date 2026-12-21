@@ -15,7 +15,9 @@ const FIXED_TEXT: Record<string, string> = {
   dt: "Damage Threshold", "hp.max": "HP", speed: "speed", "healing.received": "healing received", forcePoints: "Force Points per day",
   secondWind: "Second Wind uses", "languages.int": "INT for languages", "slots.light": "Light slots", "slots.kit": "Kit slots",
 };
-const FLAG_TEXT: Record<string, string> = { extendedCapacity: "Light and Kit slots doubled" };
+const FLAG_TEXT: Record<string, string> = {
+  extendedCapacity: "Light and Kit slots doubled", ancientKnowledge: "-2 instead of -5 with weapons you are not proficient with",
+};
 
 /** What a bonus or dice change applies to, or null for a key outside the grammar's known shapes. */
 function target(key: string): string | null {
@@ -59,7 +61,6 @@ export function describeChange(change: ChangeLike): string {
     const value = String(change.value ?? "");
     if (change.key === "flag") return FLAG_TEXT[value] ?? value;
     if (change.key === "skill.trained") return `Trained in ${SKILLS[value as SkillKey]?.label ?? value}`;
-    if (change.key.startsWith("proficiency.")) return `Proficient with ${value}`;
   }
   return `${change.key} ${String(change.value)}`;
 }

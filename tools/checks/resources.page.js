@@ -48,8 +48,8 @@ const actor = await Actor.create({
   },
   items: [
     { name: "Human", type: "species", system: { size: "medium" } },
-    { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } },
-    { _id: soldier, name: "Soldier", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } },
+    { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } },
+    { _id: soldier, name: "Soldier", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "pistols", "rifles", "simple"] } },
     feat("Toughness", [bonus("hp.max", 5, { bonusType: "toughness" }), bonus("hp.max", "@level")]),
     feat("Force Sensitivity", [bonus("forcePoints", 1)]),
     feat("Force Boon", [bonus("forcePoints", 2)]),

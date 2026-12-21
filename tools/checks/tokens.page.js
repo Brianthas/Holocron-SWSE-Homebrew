@@ -39,7 +39,7 @@ const before = game.scenes.viewed?.id;
 try {
   const jediId = foundry.utils.randomID();
   const system = { abilities: { con: { base: 10 } }, progression: [{ class: jediId }], hp: { value: 12 }, forcePoints: { value: 1 } };
-  const jedi = { _id: jediId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } };
+  const jedi = { _id: jediId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } };
   const actor = await Actor.create({ name: "Tokens Large", type: "character", flags: FLAG, system, items: [jedi, species("Tokens Big", "large")] });
   await until(() => actor.prototypeToken.width === 2);
   const p = actor.prototypeToken;

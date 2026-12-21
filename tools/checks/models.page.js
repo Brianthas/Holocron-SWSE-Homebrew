@@ -28,6 +28,7 @@ const items = [
   { name: "Move Object", type: "forcePower", system: { descriptors: ["telekinetic"], action: "Standard", bands: [{ dc: 15, text: "Medium" }, { dc: 20, text: "Large" }], copies: 2, ready: 1 } },
   { name: "Extended Move Object", type: "feature", system: { category: "forceTechnique", power: "Move Object" } },
   { name: "Blaster Pistol", type: "weapon", system: { category: "ranged", group: "pistols", damage: "3d6", damageTypes: ["Energy", "Stun"], slot: "light" } },
+  { name: "Armor Proficiency", type: "feat", system: {} },
   { name: "Battle Armor", type: "armor", system: { reflex: { ability: "", flat: 4 }, damageReduction: 2, drBypass: "lightsabers" } },
   { name: "Assault Armor", type: "armor", system: { reflex: { ability: "str", flat: 0 } } },
   { name: "Medpac", type: "equipment", system: { quantity: 3, slot: "light" } },

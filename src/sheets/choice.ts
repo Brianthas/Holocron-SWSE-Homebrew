@@ -36,11 +36,10 @@ async function choiceState(actor: Actor.Implementation): Promise<ChoiceState> {
     const choice = (item.system as { choice?: string }).choice ?? "";
     if (list && choice) taken.set(list, [...(taken.get(list) ?? []), choice]);
   }
-  const classGroups = Object.keys(s.classLevels).flatMap((id) => (actor.items.get(id)?.system as { weaponProficiencies?: string[] } | undefined)?.weaponProficiencies ?? []);
   const index = await game.packs?.get("holocron.talents")?.getIndex({ fields: ["system.tree"] } as never);
   const forms = [...(index ?? [])].filter((e) => (e as { system?: { tree?: string } }).system?.tree === "Lightsaber Forms").map((e) => e.name ?? "");
   return {
-    proficient: new Set([...classGroups, ...(taken.get("weaponProficiency") ?? [])]),
+    proficient: s.weaponGroups,
     taken,
     trainedSkills: SKILL_KEYS.filter((k) => s.isTrained(k)).map((k) => ({ key: k, label: SKILLS[k].label })),
     forms,

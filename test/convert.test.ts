@@ -240,6 +240,9 @@ describe("converter species traits", () => {
     expect(run("Primitive", "Primitive does not limit starting weapon proficiencies. For understanding and speaking languages, a Primitive character counts their Intelligence as 4 lower.").out)
       .toEqual(["languages.int -4 |"]);
   });
+  it("gives Ancient Knowledge its smaller penalty for an unfamiliar weapon", () => {
+    expect(run("Ancient Knowledge", "Beings reduce the penalty for not being proficient in a weapon from -5 to -2.").out).toEqual(["flag ancientKnowledge |"]);
+  });
   it("fails on a fork change it has no mapping for", () => {
     expect(run("Odd", "Text.", [{ key: "mysteryBonus", value: 1 }]).problems).toEqual(['trait "Odd": unmapped change mysteryBonus: 1']);
   });

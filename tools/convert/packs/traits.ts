@@ -5,7 +5,7 @@
 // and the fork's stored values are checked against it. Every fork change key is mapped or dropped
 // with a reason; an unmapped key fails the run.
 
-import { bonus, type ChangeOut } from "../lib/changes.ts";
+import { bonus, grant, type ChangeOut } from "../lib/changes.ts";
 import type { Report, SourceDoc } from "../lib/pack.ts";
 
 const PACK = "species";
@@ -15,6 +15,12 @@ const HOUSE_TRAIT_CHANGES: Record<string, { changes: ChangeOut[]; source: string
   Primitive: {
     changes: [bonus("languages.int", -4)],
     source: 'episode-vii, Languages: "A character with the Primitive Species trait is considered to have Intelligence 4 lower for the purposes of understanding and speaking languages."',
+  },
+  // Its armor half lowers the book's penalty for armor one is not proficient with, which the house
+  // rules replace with one penalty on every armor worn (rulings.md, Equipment).
+  "Ancient Knowledge": {
+    changes: [grant("flag", "ancientKnowledge")],
+    source: 'its text: "Beings reduce the penalty for not being proficient in a weapon from -5 to -2"',
   },
 };
 

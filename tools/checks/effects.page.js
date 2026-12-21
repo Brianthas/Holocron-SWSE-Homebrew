@@ -38,7 +38,7 @@ try {
     system: { abilities: { dex: { base: 14 } }, progression: [{ class: jediId }] },
     items: [
       { name: "Human", type: "species", system: { size: "medium" } },
-      { _id: jediId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } },
+      { _id: jediId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } },
       { name: "Blaster Pistol", type: "weapon", system: { category: "ranged", group: "pistols", damage: "3d6", damageTypes: ["Energy"] } },
       effect("Probe Morale 1", [bonus("defense.will", 1, { bonusType: "morale" })]),
       effect("Probe Morale 2", [bonus("defense.will", 2, { bonusType: "morale" })]),

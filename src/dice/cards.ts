@@ -9,6 +9,7 @@ import { POWER_BUFFS } from "../config/power-buffs.ts";
 import { POWER_CHECKS } from "../config/power-checks.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
+import { armorProficient } from "../rules/proficiency.ts";
 import { buffOption, extendBuff } from "./buffs.ts";
 import { landed } from "./dice3d.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
@@ -40,11 +41,11 @@ function actorOf(uuid: string): Actor.Implementation | null {
   return doc instanceof foundry.documents.Actor ? (doc as Actor.Implementation) : null;
 }
 
-/** What the card can know about a target: organic or not from its species, and its worn armor's DR. */
+/** What the card can know about a target: organic or not from its species, and its worn armor's DR, which needs Armor Proficiency. */
 function targetInfo(actor: Actor.Implementation | null): TargetInfo {
   if (actor?.type !== "character") return { organic: null, armor: null };
   const species = actor.items.find((i) => i.type === "species")?.system as { droid?: boolean } | undefined;
-  const armor = actor.items.find((i) => {
+  const armor = !armorProficient(actor.items) ? undefined : actor.items.find((i) => {
     const s = i.system as { worn?: boolean; damageReduction?: number };
     return i.type === "armor" && s.worn === true && (s.damageReduction ?? 0) > 0;
   });

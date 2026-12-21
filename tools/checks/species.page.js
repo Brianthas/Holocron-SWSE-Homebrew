@@ -39,7 +39,7 @@ const character = (name, species, speciesSize = "", int = 10) => {
   return Actor.create({
     name, type: "character", flags: FLAG,
     system: { progression: [{ class: jedi }], speciesSize, abilities: { int: { base: int } } },
-    items: [withoutKey(DOCS[`species/${species}`]), { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } }],
+    items: [withoutKey(DOCS[`species/${species}`]), { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } }],
   });
 };
 const read = async (actor) => {

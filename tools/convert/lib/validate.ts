@@ -146,7 +146,6 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
             if (!isGrantKind(key)) fail(`${at}: not a grant kind (src/effects/selectors.ts)`);
             else if (key === "skill.trained" && !(SKILL_KEYS as readonly unknown[]).includes(value)) fail(`${at}: "${String(value)}" is not a skill key`);
             else if (key === "flag" && !(GRANT_FLAGS as readonly unknown[]).includes(value)) fail(`${at}: no code reads the flag "${String(value)}"`);
-            else if (key.startsWith("proficiency.")) fail(`${at}: no code reads ${key} grants yet`);
             break;
           case "dice":
             if (!key.startsWith("damage.") || !isSelector(key)) fail(`${at}: not a damage selector`);
