@@ -16,6 +16,7 @@ import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
 import { CharacterSheet } from "./sheets/character-sheet.ts";
 import { DebugSheet } from "./sheets/debug-sheet.ts";
 import { redrawAttacks } from "./sheets/attack-buttons.ts";
+import { FeatSheet } from "./sheets/feat-sheet.ts";
 import { WeaponSheet } from "./sheets/weapon-sheet.ts";
 import { registerTokens } from "./tokens.ts";
 
@@ -61,6 +62,11 @@ Hooks.once("init", () => {
       types: ["weapon"],
       makeDefault: true,
       label: "Holocron weapon sheet",
+    });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "holocron", FeatSheet as never, {
+      types: ["feat", "talent"],
+      makeDefault: true,
+      label: "Holocron feat and talent sheet",
     });
   });
   // The combat tracker rolls initiative with this; without it Foundry's formula is unset.

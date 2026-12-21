@@ -1,0 +1,133 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { AUTOMATED } from "../src/config/automated.ts";
+import { describeChange } from "../src/effects/describe.ts";
+import { GRANT_FLAGS, isChoiceSelector, isSelector } from "../src/effects/selectors.ts";
+import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, targetGroups, type ChangeKind } from "../src/effects/targets.ts";
+import { requirements, requirementState, unmet, withChoice, type PrereqCharacter, type PrereqNode } from "../src/rules/prerequisites.ts";
+
+interface Doc { name: string; type: string; system: { tree?: string; prerequisite: { nodes: PrereqNode | null } }; effects: { system: { changes: { key: string; type: string; value: unknown }[] } }[] }
+const read = (pack: string): Doc[] => readdirSync(`packs/_source/${pack}`).map((f) => JSON.parse(readFileSync(`packs/_source/${pack}/${f}`, "utf8")) as Doc);
+const packs = { feat: read("feats"), talent: read("talents") };
+const nodes = (type: "feat" | "talent", name: string): PrereqNode => {
+  const found = packs[type].find((d) => d.name === name)?.system.prerequisite.nodes;
+  if (!found) throw new Error(`no prerequisite on ${name}`);
+  return found;
+};
+const none: PrereqCharacter = {
+  talents: [], feats: [], bab: 0, level: 1, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
+  scores: { Strength: 10, Dexterity: 10, Constitution: 10, Intelligence: 10, Wisdom: 10, Charisma: 10 },
+  unlockedTrees: new Set(), weaponGroups: new Set(), traditionTrees: new Map(),
+};
+const talents = (...list: [string, string][]) => ({ ...none, talents: list.map(([name, tree]) => ({ name, tree })) });
+
+describe("prerequisites that ask for two", () => {
+  it("one Sabotage talent does not meet 'Any two Talents from the Sabotage Talent Tree'; two do", () => {
+    const two = nodes("talent", "Malicious Glitches");
+    expect(unmet(two, none)).toEqual(["Any two Talents from the Sabotage Talent Tree"]);
+    expect(unmet(two, talents(["A", "Sabotage"])).length).toBe(1);
+    expect(unmet(two, talents(["A", "Sabotage"], ["B", "Slicer"])).length).toBe(1);
+    expect(unmet(two, talents(["A", "Sabotage"], ["B", "Sabotage"]))).toEqual([]);
+  });
+  it("Burst Transfer is one of the two for Scomp Link Slicer, and counts once", () => {
+    const two = nodes("talent", "Scomp Link Slicer");
+    expect(unmet(two, talents(["Burst Transfer", "Slicer"])).length).toBe(1);
+    expect(unmet(two, talents(["Burst Transfer", "Slicer"], ["Gimmick", "Slicer"]))).toEqual([]);
+  });
+  it("SpyNet Agent keeps its Bothan: with no talents it is left to the reader, not marked unmet", () => {
+    const agent = nodes("talent", "SpyNet Agent");
+    expect([unmet(agent, none), requirementState(agent, none)]).toEqual([[], "unread"]);
+    expect(requirementState(agent, talents(["A", "Infiltration"], ["B", "Infiltration"]))).toBe("met");
+  });
+});
+
+describe("a requirement's state", () => {
+  const node = (type: string, requirement = "", text = requirement) => ({ type, requirement, text });
+  it("is met, unmet, or unread for what no rule here reads", () => {
+    expect(requirementState(node("BASE ATTACK BONUS", "5"), { ...none, bab: 5 })).toBe("met");
+    expect(requirementState(node("BASE ATTACK BONUS", "5"), { ...none, bab: 4 })).toBe("unmet");
+    for (const type of ["SPECIES", "SPECIAL", "TRAIT", "EQUIPPED", "PROFICIENCY", "LANGUAGE", "DARK SIDE SCORE", "TEXT"]) expect(requirementState(node(type, "x"), none)).toBe("unread");
+  });
+  it("in a group: one unmet part settles an AND, one met part settles an OR", () => {
+    const bab = node("BASE ATTACK BONUS", "5"), species = node("SPECIES", "Bothan");
+    const state = (type: string, children: PrereqNode[], c = none) => requirementState({ type, text: "", children }, c);
+    expect([state("AND", [bab, species]), state("AND", [bab, species], { ...none, bab: 5 })]).toEqual(["unmet", "unread"]);
+    expect([state("OR", [bab, species]), state("OR", [bab, species], { ...none, bab: 5 }), state("OR", [bab, bab])]).toEqual(["unread", "met", "unmet"]);
+    // Two are wanted and one is met: the other, which cannot be read, decides.
+    expect(requirementState({ type: "OR", text: "", count: 2, children: [bab, species] }, { ...none, bab: 5 })).toBe("unread");
+  });
+  it("every requirement type in the packs is either read by a rule or listed as unread", () => {
+    const types = new Set<string>();
+    const walk = (n: PrereqNode) => { if (n.children?.length) n.children.forEach(walk); else types.add(n.type); };
+    for (const d of [...packs.feat, ...packs.talent]) if (d.system.prerequisite.nodes) walk(d.system.prerequisite.nodes);
+    const unread = [...types].filter((type) => requirementState(node(type, type === "ATTRIBUTE" ? "Wisdom 13" : "1"), none) === "unread");
+    expect(unread.sort()).toEqual(["DARK SIDE SCORE", "EQUIPPED", "LANGUAGE", "PROFICIENCY", "SPECIAL", "SPECIES", "TRAIT"]);
+  });
+  it("lists an AND inside an AND line by line, and an OR as one line", () => {
+    expect(requirements(nodes("talent", "Single Weapon Flourish II")).map((n) => n.type)).not.toContain("AND");
+    expect(requirements(nodes("feat", "Dual Weapon Mastery III")).map((n) => n.text)).toEqual(["Dexterity 17", "Dual Weapon Mastery I feat", "Dual Weapon Mastery II feat", "Base Attack Bonus 11"]);
+    expect(requirements(nodes("talent", "Supervising Droid")).map((n) => n.type)).toEqual(["TALENT", "OR"]);
+    expect(requirements(null)).toEqual([]);
+  });
+  it("a choice is filled in, so Weapon Specialization for rifles wants Weapon Focus for rifles", () => {
+    const pistols = { ...none, feats: [{ name: "Weapon Focus", choice: "pistols" }] };
+    const open = nodes("feat", "Weapon Specialization");
+    expect([requirementState(open, pistols), requirementState(withChoice(open, "Rifles"), pistols), requirementState(withChoice(open, "Pistols"), pistols)]).toEqual(["met", "unmet", "met"]);
+    expect(requirements(withChoice(nodes("feat", "Critical Strike"), "Rifles")).map((n) => n.text).join()).toContain("Weapon Focus (Rifles)");
+  });
+});
+
+describe("the bonus editor", () => {
+  const kinds = Object.keys(CHANGE_KINDS) as ChangeKind[];
+  const options = (kind: ChangeKind, choice: "group" | "skill" | null = null) => targetGroups(kind, choice).flatMap((g) => g.options);
+  it("offers only keys the engine reads, each named in words", () => {
+    for (const choice of [null, "group", "skill"] as const) {
+      for (const kind of ["bonus", "dice"] as const) {
+        const list = options(kind, choice);
+        expect(list.filter((o) => !isSelector(o.value) && !isChoiceSelector(o.value))).toEqual([]);
+        expect(list.filter((o) => o.label === o.value)).toEqual([]);
+        expect(new Set(list.map((o) => o.value)).size).toBe(list.length);
+      }
+    }
+    expect(options("rule").map((o) => o.value)).toEqual([...GRANT_FLAGS]);
+    expect(options("dice").every((o) => o.value.startsWith("damage."))).toBe(true);
+  });
+  it("offers the item's own choice only where it has one, and never speed", () => {
+    const tokens = (choice: "group" | "skill" | null) => options("bonus", choice).map((o) => o.value).filter((v) => v.includes("{choice}"));
+    expect([tokens(null), tokens("skill")]).toEqual([[], ["skill.{choice}"]]);
+    expect(tokens("group")).toContain("attack.group.{choice}");
+    expect(options("bonus").map((o) => o.value)).not.toContain("speed");
+  });
+  it("starts each kind as a change of that kind, on something it offers", () => {
+    for (const kind of kinds) {
+      const change = NEW_CHANGE[kind];
+      expect(kindOf(change)).toBe(kind);
+      expect(options(kind).map((o) => o.value)).toContain(String(change.type === "grant" ? change.value : change.key));
+      expect(describeChange(change)).not.toContain(change.key + " ");
+    }
+  });
+  it("every change on a feat or talent in the packs is one it can show and offer", () => {
+    for (const d of [...packs.feat, ...packs.talent]) for (const c of d.effects.flatMap((e) => e.system.changes)) {
+      const kind = kindOf(c);
+      expect(kind, d.name).not.toBeNull();
+      const choice = c.key.includes("{choice}") ? (c.key.startsWith("skill") ? "skill" : "group") : null;
+      expect(options(kind ?? "bonus", choice).map((o) => o.value), d.name).toContain(String(c.type === "grant" ? c.value : c.key));
+    }
+  });
+  it("takes whole numbers, and formulas that give one at every level", () => {
+    const evaluate = (s: string) => new Function("floor", `return ${s}`)(Math.floor) as unknown;
+    const bonus = (text: string) => readAmount("bonus", text, evaluate);
+    expect([bonus("2"), bonus("+2"), bonus(" -1 "), bonus("@level"), bonus("floor(@level / 2)"), bonus("5 + @level")]).toEqual([2, 2, -1, "@level", "floor(@level / 2)", "5 + @level"]);
+    expect([bonus(""), bonus("0"), bonus("lots"), bonus("1.5"), bonus("@level / 2"), bonus("@levels"), bonus("@level +"), bonus("@cha")]).toEqual(Array(8).fill(null));
+    expect([readAmount("dice", "2", evaluate), readAmount("dice", "@level", evaluate)]).toEqual([2, null]);
+  });
+});
+
+describe("what the system does", () => {
+  it("names only feats and talents the compendiums hold, under the right type", () => {
+    for (const type of ["feat", "talent"] as const) {
+      const names = new Set(packs[type].map((d) => d.name));
+      expect(Object.keys(AUTOMATED[type]).filter((n) => !names.has(n))).toEqual([]);
+    }
+  });
+});

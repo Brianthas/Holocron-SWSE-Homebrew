@@ -10,7 +10,7 @@ import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem } from "./add-item.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
-import { WeaponSheet } from "./weapon-sheet.ts";
+import { HolocronItemSheet } from "./item-sheet.ts";
 import { askChoice, choiceListOf, nameWithChoice } from "./choice.ts";
 import { CompendiumBrowser, type BrowseTarget } from "../apps/browser.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
@@ -314,10 +314,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     redrawAttacks();
   }
 
-  /** A weapon's name opens its sheet. */
+  /** A weapon's, talent's or feat's name opens its window. */
   static async #openItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (item) await WeaponSheet.open(item as Item.Implementation);
+    if (item) await HolocronItemSheet.open(item as Item.Implementation);
   }
 
   static async #attack(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {

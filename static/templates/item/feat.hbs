@@ -1,0 +1,90 @@
+<section class="hc-item-body">
+  {{#*inline "grouped"}}
+  {{#each groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+  {{/inline}}
+
+  {{#if taken}}
+  <section class="block" data-block="taken">
+    <div class="section-head"><h3>Taken for</h3></div>
+    {{#if taken.unowned}}<span class="hint">Chosen when a character takes it.</span>
+    {{else if taken.none}}<span class="hint">Nothing to choose: {{taken.none}}.</span>
+    {{else}}
+    <select data-field="system.choice" aria-label="Taken for">
+      <option value="" {{#unless taken.chosen}}selected{{/unless}}>Not chosen yet</option>
+      {{#each taken.options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+    </select>
+    {{/if}}
+  </section>
+  {{/if}}
+
+  {{#if edit}}
+  <section class="block" data-block="facts">
+    <div class="section-head"><h3>The {{noun}}</h3></div>
+    {{#if edit.talent}}
+    <div class="field"><label for="{{rootId}}-tree">Tree</label><input id="{{rootId}}-tree" type="text" data-field="system.tree" value="{{edit.tree}}"></div>
+    <div class="field"><label for="{{rootId}}-action">Action</label>
+      <select id="{{rootId}}-action" data-field="system.action"><option value="">Not set</option>{{#each edit.actions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    {{/if}}
+    <div class="field"><label for="{{rootId}}-prerequisite">Prerequisites</label><input id="{{rootId}}-prerequisite" type="text" data-field="system.prerequisite.text" value="{{edit.prerequisite}}">
+      {{#if edit.talent}}<span class="hint">Once you change it, it is shown and no longer checked against the character.</span>{{/if}}</div>
+    <div class="field"><label for="{{rootId}}-choice-list">Choice</label>
+      <select id="{{rootId}}-choice-list" data-field="system.choiceList"><option value="">None</option><optgroup label="Chosen as for">{{#each edit.choiceLists}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup></select></div>
+    <div class="field"><span class="l">Repeat</span>
+      <div class="checks"><label><input type="checkbox" id="{{rootId}}-repeatable" data-field="system.repeatable" {{#if edit.repeatable}}checked{{/if}}> Can be taken more than once</label></div></div>
+  </section>
+  <section class="block" data-block="changes">
+    <div class="section-head"><h3>What it adds</h3></div>
+    {{#each edit.changes}}
+    <div class="change" data-change="{{id}}">
+      {{#if other}}<span class="other">{{other}}</span>{{else}}
+      {{#if amount}}<input type="text" class="amount" id="{{@root.rootId}}-{{id}}-amount" data-part="amount" value="{{amount.value}}" aria-label="Amount">{{/if}}
+      <select class="kind" id="{{@root.rootId}}-{{id}}-kind" data-part="kind" aria-label="Kind">{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <select class="target" id="{{@root.rootId}}-{{id}}-target" data-part="target" aria-label="Applies to">{{> grouped}}</select>
+      {{/if}}
+      <button type="button" class="x" data-action="removeChange" aria-label="Remove" data-tooltip="Remove"><i class="fa-solid fa-xmark" inert></i></button>
+      {{#if typed}}
+      <input type="text" class="bonus-type" id="{{@root.rootId}}-{{id}}-type" data-part="bonusType" value="{{typed.type}}" placeholder="Bonus type" aria-label="Bonus type" data-tooltip="Two bonuses of one type, like competence, do not add up: the higher counts. Blank always adds.">
+      <input type="text" class="condition" id="{{@root.rootId}}-{{id}}-condition" data-part="condition" value="{{typed.condition}}" placeholder="Only when... (blank: always)" aria-label="Condition" data-tooltip="A bonus with a condition is listed with the total, and not added to it.">
+      {{/if}}
+    </div>
+    {{/each}}
+    <button type="button" class="add" data-action="addChange"><i class="fa-solid fa-plus" inert></i> Add a bonus</button>
+  </section>
+  {{else}}
+  {{#if adds.length}}
+  <section class="block" data-block="adds">
+    <div class="section-head"><h3>What it adds</h3></div>
+    <ul class="marks">{{#each adds}}<li><span class="mark{{#if counts}} ok{{/if}}">{{#if counts}}&#10003;{{else}}&#8226;{{/if}}</span><span>{{text}}{{#if why}} <span class="hint">{{why}}</span>{{/if}}</span></li>{{/each}}</ul>
+  </section>
+  {{/if}}
+  {{#if automated}}
+  <section class="block" data-block="automated">
+    <div class="section-head"><h3>What the system does</h3></div>
+    <div class="text">{{automated}}</div>
+  </section>
+  {{else unless adds.length}}
+  <section class="block" data-block="adds">
+    <div class="section-head"><h3>What it adds</h3></div>
+    <span class="hint">No automatic bonus. Its text below is what it does.</span>
+  </section>
+  {{/if}}
+  <section class="block" data-block="prerequisites">
+    <div class="section-head"><h3>Prerequisites</h3></div>
+    {{#if prerequisites.list.length}}
+    <ul class="marks">{{#each prerequisites.list}}<li data-state="{{state}}"><span class="mark{{#if (eq state "met")}} ok{{/if}}{{#if (eq state "unmet")}} no{{/if}}">{{#if (eq state "met")}}&#10003;{{else if (eq state "unmet")}}&#10007;{{else}}&#8226;{{/if}}</span><span>{{{html}}}</span></li>{{/each}}</ul>
+    {{#if prerequisites.missing}}<span class="warn">{{prerequisites.missing}}</span>{{/if}}
+    {{#if prerequisites.unread}}<span class="hint">&#8226; is for you to check: the sheet does not track it.</span>{{/if}}
+    {{#if prerequisites.negotiable}}<span class="hint">Feat prerequisites are negotiable with the GM, so they are not marked.</span>{{/if}}
+    {{else}}<span class="hint">None.</span>{{/if}}
+  </section>
+  {{/if}}
+
+  <section class="block" data-block="text">
+    <div class="section-head"><h3>Text</h3></div>
+    {{#if edit}}
+    <prose-mirror name="system.description" value="{{description.source}}" toggled>{{{description.enriched}}}</prose-mirror>
+    {{else}}
+    <div class="text">{{{description.enriched}}}</div>
+    {{/if}}
+  </section>
+</section>

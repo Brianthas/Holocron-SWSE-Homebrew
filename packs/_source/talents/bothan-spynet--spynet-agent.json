@@ -11,12 +11,24 @@
       "nodes": {
         "children": [
           {
-            "text": "Talent from the Infiltration Talent Tree",
-            "requirement": "Infiltration Talent Tree",
-            "type": "TALENT"
+            "text": "Bothan species",
+            "requirement": "Bothan",
+            "type": "SPECIES"
+          },
+          {
+            "children": [
+              {
+                "text": "Talent from the Infiltration Talent Tree",
+                "requirement": "Infiltration Talent Tree",
+                "type": "TALENT"
+              }
+            ],
+            "count": 2,
+            "text": "two Talents from the Infiltration Talent Tree",
+            "type": "OR"
           }
         ],
-        "count": 2,
+        "count": 1,
         "text": "Bothan, or two Talents from the Infiltration Talent Tree",
         "type": "OR"
       }

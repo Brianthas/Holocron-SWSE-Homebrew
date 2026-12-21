@@ -5,13 +5,11 @@ import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import { actionTag } from "../dice/force.ts";
 import { SLOT_LABELS, type SlotSize } from "../rules/inventory.ts";
 import { addItem } from "../sheets/add-item.ts";
-import { WeaponSheet } from "../sheets/weapon-sheet.ts";
+import { HolocronItemSheet } from "../sheets/item-sheet.ts";
 import { accessibleTrees, accessibleTreesFor, type AccessInput } from "../rules/talent-access.ts";
 import { SLOT_KIND_LABELS, type SlotKind } from "../rules/slots.ts";
-import { prereqHtml, traditionTreeMap, unmet, type PrereqCharacter, type PrereqNode } from "../rules/prerequisites.ts";
-import { ABILITIES, ABILITY_NAMES } from "../config/abilities.ts";
-import { SKILLS, SKILL_KEYS } from "../config/skills.ts";
-import type { CharacterModel } from "../data/actor/character.ts";
+import { prereqHtml, traditionTreeMap, unmet, type PrereqNode } from "../rules/prerequisites.ts";
+import { prereqCharacter } from "../sheets/prereq-character.ts";
 
 /**
  * The compendium browser (mockup 3): Talents, Feats, Force, Equipment and Species, with search and
@@ -82,26 +80,6 @@ export function registerBrowserSettings(): void {
   game.settings.register("holocron", ONLY_QUALIFIED, { scope: "client", config: false, type: Boolean, default: false });
 }
 const escape = (s: string) => foundry.utils.escapeHTML(s);
-
-/** What the prerequisite check reads off a character (rules/prerequisites.ts). */
-function prereqCharacter(actor: Actor.Implementation, traditionTrees: Map<string, string>): PrereqCharacter {
-  const s = actor.system as CharacterModel;
-  const items = actor.items;
-  return {
-    talents: items.filter((i) => i.type === "talent").map((i) => ({ name: i.name ?? "", tree: (i.system as { tree?: string }).tree ?? "", choice: (i.system as { choice?: string }).choice ?? "" })),
-    feats: items.filter((i) => i.type === "feat").map((i) => ({ name: i.name ?? "", choice: (i.system as { choice?: string }).choice ?? "" })),
-    bab: s.bab,
-    level: s.level,
-    trained: new Set(SKILL_KEYS.filter((k) => s.isTrained(k)).map((k) => SKILLS[k].label)),
-    scores: Object.fromEntries(ABILITIES.map((a) => [ABILITY_NAMES[a], s.scores[a].value])),
-    powers: new Set(items.filter((i) => i.type === "forcePower").map((i) => i.name ?? "")),
-    techniques: items.filter((i) => i.type === "feature" && (i.system as { category?: string }).category === "forceTechnique").length,
-    secrets: items.filter((i) => i.type === "feature" && (i.system as { category?: string }).category === "forceSecret").length,
-    unlockedTrees: accessibleTrees(s.accessInput),
-    weaponGroups: s.weaponGroups,
-    traditionTrees,
-  };
-}
 
 /** Every pack's index, read once per client with only the fields the browser filters on. */
 async function loadData(): Promise<Data> {
@@ -528,7 +506,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     const uuid = target.dataset["uuid"] ?? "";
     if (target.dataset["sheet"]) {
       const weapon = await fromUuid(uuid) as Item.Implementation | null;
-      if (weapon) await WeaponSheet.open(weapon, this.#character);
+      if (weapon) await HolocronItemSheet.open(weapon, this.#character);
       return;
     }
     if (this.#opened.delete(uuid)) return void this.render({ parts: ["results"] });

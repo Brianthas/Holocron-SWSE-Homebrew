@@ -7,7 +7,14 @@ import { DEFUNCT_FEATS, FEAT_OR_TALENT, SKILL_RENAMES } from "../config/prerequi
  * Anything else (species, equipment, dark side score) is shown as text and never marked. Feat
  * prerequisites are negotiable at this table and are never marked (Bryan, 2026-09-23).
  */
-export interface PrereqNode { text: string; requirement?: string | null; type: string; children?: PrereqNode[] }
+export interface PrereqNode {
+  text: string;
+  requirement?: string | null;
+  type: string;
+  children?: PrereqNode[];
+  /** An OR's number: "Any two Talents from the Sabotage Talent Tree" is 2. */
+  count?: number;
+}
 
 export interface PrereqCharacter {
   talents: readonly { name: string; tree: string; choice?: string }[];
@@ -68,6 +75,14 @@ function hasTalent(c: PrereqCharacter, req: string): boolean {
   return anyChoice(choice) && c.talents.some((t) => t.name === name || t.name.startsWith(`${name} (`));
 }
 
+/** Whether enough of an OR's children are met. "Any two Talents from ..." counts the talents that match, not the children. */
+function orMet(node: PrereqNode, c: PrereqCharacter): boolean {
+  const children = node.children ?? [];
+  const count = node.count ?? 1;
+  if (count <= 1) return children.some((n) => unmet(n, c).length === 0);
+  return c.talents.filter((t) => children.some((n) => unmet(n, { ...c, talents: [t] }).length === 0)).length >= count;
+}
+
 /** The text of each requirement the character does not meet; empty when every one is met. */
 export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): string[] {
   if (!node) return [];
@@ -75,7 +90,7 @@ export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): 
   const fail = (ok: boolean) => (ok ? [] : [node.text]);
   switch (node.type) {
     case "AND": return (node.children ?? []).flatMap((n) => unmet(n, c));
-    case "OR": return (node.children ?? []).some((n) => unmet(n, c).length === 0) ? [] : [`one of: ${node.text}`];
+    case "OR": return orMet(node, c) ? [] : [(node.count ?? 1) > 1 ? node.text : `one of: ${node.text}`];
     case "TALENT": return fail(hasTalent(c, req));
     case "FEAT": return fail(hasFeat(c, req));
     case "BASE ATTACK BONUS": return fail(c.bab >= Number(req));
@@ -97,6 +112,37 @@ export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): 
     case "FORCE SECRET": return fail(c.secrets >= Number(req));
     default: return [];
   }
+}
+
+/** A requirement met, not met, or one no rule here reads (a species, an implant, the GM's approval). */
+export type RequirementState = "met" | "unmet" | "unread";
+const READ_TYPES = new Set(["TALENT", "FEAT", "BASE ATTACK BONUS", "CHARACTER LEVEL", "TRAINED SKILL", "ATTRIBUTE", "FORCE POWER", "TRADITION", "FORCE TECHNIQUE", "FORCE SECRET"]);
+
+/** One requirement's state. An alternative that is met settles an OR; one that cannot be read leaves it open. */
+export function requirementState(node: PrereqNode, c: PrereqCharacter): RequirementState {
+  if (node.type === "AND" || node.type === "OR") {
+    const states = (node.children ?? []).map((n) => requirementState(n, c));
+    if (node.type === "AND") return states.includes("unmet") ? "unmet" : states.includes("unread") ? "unread" : "met";
+    if (states.includes("unread")) return states.includes("met") && (node.count ?? 1) <= 1 ? "met" : "unread";
+    return orMet(node, c) ? "met" : "unmet";
+  }
+  if (!READ_TYPES.has(node.type)) return "unread";
+  return unmet(node, c).length ? "unmet" : "met";
+}
+
+/** A prerequisite as a list: what must all be met, one requirement each. */
+export const requirements = (node: PrereqNode | null | undefined): PrereqNode[] =>
+  !node ? [] : node.type === "AND" ? (node.children ?? []).flatMap(requirements) : [node];
+
+/** The prerequisite with "#payload#" filled by what the item was taken for ("Weapon Focus (Rifles)"). */
+export function withChoice(node: PrereqNode, choice: string): PrereqNode {
+  if (!choice) return node;
+  const fill = (s: string) => s.replaceAll("#payload#", choice);
+  return {
+    ...node, text: fill(node.text),
+    ...(node.requirement ? { requirement: fill(node.requirement) } : {}),
+    ...(node.children ? { children: node.children.map((n) => withChoice(n, choice)) } : {}),
+  };
 }
 
 /** Prerequisite text as a player reads it: plain talent names, house skill names, "any" for an open choice. */

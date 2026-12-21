@@ -345,6 +345,19 @@
 - Ataru lets a Lightsaber held in two hands use DEX, added twice to damage.
 - A damage type picked on the sheet that the weapon does not list shows as the weapon's tag on Play;
   a click on the tag returns to the weapon's own types.
+- Talents and feats have their own window, opened by the name on Play or Build. It shows what the
+  item was taken for, what it adds in words, what the system does for it, its prerequisites and its
+  text. A talent's prerequisites are ticked or crossed against the character and follow it while the
+  window is open; one the system cannot read (a species, equipment, the GM's approval) is marked for
+  the player to check. A feat's are listed and never marked, since they are negotiable.
+- The padlock on that window opens the edit view: talent tree, action, prerequisite text, what the
+  item asks for when taken, and its bonuses. Add a bonus picks a kind (bonus, extra dice, trained
+  skill, special rule), an amount, what it applies to, a bonus type and a condition; a bonus with a
+  condition is listed beside the total and not added. An edited prerequisite is shown as typed and
+  no longer checked. Renaming the item renames its bonus in the totals.
+- "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.
+- SpyNet Agent's prerequisite had lost "Bothan" and read as two Infiltration talents alone.
+- Headings inside rules text are in the sheet's font.
 
 ## 0.0.1 - 2026-11-01
 

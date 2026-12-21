@@ -156,6 +156,17 @@ function houseTalent(entry: (typeof HOUSE_TALENTS)[number], report: Report): Out
   };
 }
 
+/** Prerequisites whose tree in the fork leaves out part of the printed text. */
+const PREREQUISITE_TREES: Record<string, { apply: (p: Prerequisite) => Prerequisite; reason: string }> = {
+  "SpyNet Agent": {
+    apply: (p) => ({
+      ...p, count: 1,
+      children: [{ text: "Bothan species", requirement: "Bothan", type: "SPECIES" }, { ...p, text: "two Talents from the Infiltration Talent Tree" }],
+    }),
+    reason: 'the text is "Bothan, or two Talents from the Infiltration Talent Tree"; the tree had only the talents',
+  },
+};
+
 /** Effects the fork embeds on a talent, each read and dropped by name. */
 const EMBEDDED_EFFECTS: Record<string, string> = {
   "Spacehound": "Low Gravity, a disabled status effect; gravity is not modelled",
@@ -221,7 +232,12 @@ export function convertTalents(report: Report): OutputDoc[] {
     const name = plainName(doc.name, folder);
     if (name !== doc.name) report.note("shared names", `${name}: ${treeName(folder)}`);
     const tree = treeName(folder);
-    const prerequisite = (doc.system["prerequisite"] ?? null) as Prerequisite | null;
+    let prerequisite = (doc.system["prerequisite"] ?? null) as Prerequisite | null;
+    const whole = PREREQUISITE_TREES[doc.name];
+    if (whole && prerequisite) {
+      prerequisite = whole.apply(prerequisite);
+      report.note("prerequisite trees", `${doc.name}: ${whole.reason}`);
+    }
     const seed = `${PACK}:${slugify(tree)}:${slugify(name)}`;
     const item = itemDoc(seed, name, "talent", {
       description: shortDescriptionCarry(doc, report, PACK) + cleaned.html,

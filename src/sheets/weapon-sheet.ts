@@ -1,5 +1,3 @@
-import { accentOf, applyAccent } from "../appearance.ts";
-import { dialogWindow } from "../apps/window.ts";
 import { ABILITY_NAMES, type AbilityKey } from "../config/abilities.ts";
 import { DAMAGE_TYPES, WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
@@ -8,13 +6,11 @@ import { opportunitySwitch } from "../dice/opportunity.ts";
 import { OTHER_ABILITIES } from "../rules/attacks.ts";
 import { CARRY_LABELS, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type WeaponHands } from "../rules/inventory.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
-import { addItem } from "./add-item.ts";
 import { attackButton, damageButton } from "./attack-buttons.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
+import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
 import { FX_PRESETS } from "./settings.ts";
 
-const { HandlebarsApplicationMixin } = foundry.applications.api;
-const TEMPLATES = "systems/holocron/templates/item";
 const DICE = /^\d+d\d+$/;
 const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", either: "One or two" };
 
@@ -37,56 +33,28 @@ const colourKind = (w: WeaponFields): "saberColor" | "boltColor" | null =>
 /**
  * A weapon's window (mockup 4). On a character: its attack and damage with their terms, and how the
  * character uses it. Off one, in a compendium or the Items tab: what the weapon is, with a button to
- * give it to a character. The padlock turns either into the edit view. Each control saves the one
- * field it names (data-field); only the name and the text go through Foundry's form.
+ * give it to a character. The padlock turns either into the edit view.
  */
-// @ts-expect-error fvtt-types beta: TS2321 on HandlebarsApplicationMixin over a document sheet, reported
-// once per compile on the first such class checked; types/probes.ts explains.
-export class WeaponSheet extends HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
-  static override DEFAULT_OPTIONS = {
-    classes: ["holocron", "hc-item"],
-    position: { width: 560, height: 640 },
-    window: { resizable: true },
-    form: { submitOnChange: true },
-    actions: {
-      toggleMode: WeaponSheet.#toggleMode, attack: WeaponSheet.#attack, damage: WeaponSheet.#damage, setGrip: WeaponSheet.#setGrip,
-      setCarry: WeaponSheet.#setCarry, setValue: WeaponSheet.#setValue, give: WeaponSheet.#give,
-    },
+export class WeaponSheet extends HolocronItemSheet {
+  static override DEFAULT_OPTIONS: typeof HolocronItemSheet.DEFAULT_OPTIONS = {
+    actions: { attack: WeaponSheet.#attack, damage: WeaponSheet.#damage, setGrip: WeaponSheet.#setGrip, setCarry: WeaponSheet.#setCarry },
   };
 
   static override PARTS = {
-    band: { template: `${TEMPLATES}/band.hbs` },
-    body: { template: `${TEMPLATES}/weapon.hbs`, scrollable: [""] },
+    band: { template: `${ITEM_TEMPLATES}/band.hbs` },
+    body: { template: `${ITEM_TEMPLATES}/weapon.hbs`, scrollable: [""] },
   };
-
-  #editMode = false;
-  /** The character the Add button gives a compendium weapon to; blank uses the user's own. */
-  #recipient: Actor.Implementation | null = null;
-
-  /** Opens an item's sheet in the window being used, or brings it forward. */
-  static async open(item: Item.Implementation, recipient: Actor.Implementation | null = null): Promise<void> {
-    const sheet = item.sheet as unknown as WeaponSheet | null;
-    if (!sheet) return;
-    sheet.#recipient = recipient;
-    await sheet.render({ force: true, ...(sheet.rendered ? {} : dialogWindow()) } as never);
-  }
-
-  override get title(): string {
-    return this.item.name;
-  }
 
   get #weapon(): WeaponFields {
     return this.item.system as unknown as WeaponFields;
   }
 
-  get #owner(): Actor.Implementation | null {
-    return this.actor as Actor.Implementation | null;
-  }
-
-  /** Who the Add button gives the weapon to: a character this user owns, for a weapon no one has. */
-  get #receiver(): Actor.Implementation | null {
-    const actor = this.#recipient ?? (game.user.character as Actor.Implementation | null);
-    return !this.#owner && actor?.type === "character" && actor.isOwner ? actor : null;
+  protected override tags(): string[] {
+    const w = this.#weapon;
+    return [
+      WEAPON_GROUPS[w.group as WeaponGroupKey] ?? "", w.category === "melee" ? "Melee" : "Ranged", w.thrown ? "Thrown" : "", SLOT_LABELS[w.slot],
+      w.halfOnMiss ? "Half on a miss" : "",
+    ].filter(Boolean);
   }
 
   redrawAttacks(): void {
@@ -96,23 +64,12 @@ export class WeaponSheet extends HandlebarsApplicationMixin(foundry.applications
   override async _prepareContext(options: never) {
     const context = await super._prepareContext(options);
     const w = this.#weapon;
-    const owner = this.#owner;
-    const editMode = this.#editMode && this.isEditable;
     return Object.assign(context, {
-      name: this.item.name, editable: this.isEditable, editMode, play: owner && !editMode ? this.#playContext(owner) : null,
-      receiver: this.#receiver?.name ?? "",
-      tags: [
-        WEAPON_GROUPS[w.group as WeaponGroupKey] ?? "", w.category === "melee" ? "Melee" : "Ranged", w.thrown ? "Thrown" : "", SLOT_LABELS[w.slot],
-        w.halfOnMiss ? "Half on a miss" : "",
-      ].filter(Boolean),
+      play: this.owner && !this.editing ? this.#playContext(this.owner) : null,
       facts: {
         damage: `${w.damage} ${w.damageTypes.join(", ")}${w.damageTwoHanded ? `; ${w.damageTwoHanded} two-handed` : ""}`, hands: HANDS_LABELS[w.hands],
       },
-      edit: editMode ? this.#editContext(w) : null,
-      description: {
-        source: w.description,
-        enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(w.description, { relativeTo: this.item } as never),
-      },
+      edit: this.editing ? this.#editContext(w) : null,
     });
   }
 
@@ -171,68 +128,37 @@ export class WeaponSheet extends HandlebarsApplicationMixin(foundry.applications
     };
   }
 
-  /** The numbers are the character's, so its changes redraw this window too. */
-  override async _onFirstRender(context: object, options: object): Promise<void> {
-    await super._onFirstRender(context as never, options as never);
-    if (this.#owner) (this.#owner.apps as Record<string, unknown>)[this.id] = this;
-    this.element.addEventListener("change", (event) => void this.#onFieldChange(event.target as HTMLInputElement));
-  }
-
-  override _onClose(options: object): void {
-    super._onClose(options as never);
-    if (this.#owner) delete (this.#owner.apps as Record<string, unknown>)[this.id];
-  }
-
-  override async _onRender(context: object, options: object): Promise<void> {
-    await super._onRender(context as never, options as never);
-    applyAccent(this.element, accentOf(this.#owner ?? this.#receiver));
-    // Foundry disables every control on a sheet the user cannot edit; giving a copy does not edit it.
-    const give = this.element.querySelector<HTMLButtonElement>('[data-action="give"]');
-    if (give) give.disabled = false;
-  }
-
-  /**
-   * Saves the field a control names. Damage dice that are not dice are put back, with the reason. A
-   * checkbox is told by its type, never instanceof: a detached window's controls can belong to either window.
-   */
-  async #onFieldChange(input: HTMLInputElement): Promise<void> {
+  /** Damage dice that are not dice are put back, with the reason. */
+  protected override async saveField(input: HTMLInputElement): Promise<void> {
     const { field, damageType } = input.dataset;
-    if (!this.isEditable) return;
     if (damageType) {
       const types = DAMAGE_TYPES.filter((t) => (t === damageType ? input.checked : this.#weapon.damageTypes.includes(t)));
       await this.item.update({ "system.damageTypes": types } as never);
       return;
     }
-    if (!field) return;
-    const value = input.type === "checkbox" ? input.checked : input.value.trim();
+    const value = input.value.trim();
     const dice = field === "system.damage" || field === "system.damageTwoHanded";
-    if (dice && !DICE.test(String(value)) && !(field === "system.damageTwoHanded" && value === "")) {
-      ui.notifications?.warn(`Damage is written as dice, like 3d8; "${String(value)}" is not.`);
+    if (dice && !DICE.test(value) && !(field === "system.damageTwoHanded" && value === "")) {
+      ui.notifications?.warn(`Damage is written as dice, like 3d8; "${value}" is not.`);
       await this.render();
       return;
     }
-    await this.item.update({ [field]: value } as never);
-  }
-
-  static async #toggleMode(this: WeaponSheet): Promise<void> {
-    if (!this.isEditable) return;
-    this.#editMode = !this.#editMode;
-    await this.render();
+    await super.saveField(input);
   }
 
   static async #attack(this: WeaponSheet): Promise<void> {
-    if (this.#owner) await attackButton(this.#owner, this.item as Item.Implementation);
+    if (this.owner) await attackButton(this.owner, this.item as Item.Implementation);
   }
 
   static async #damage(this: WeaponSheet): Promise<void> {
-    if (this.#owner) await damageButton(this.#owner, this.item as Item.Implementation);
+    if (this.owner) await damageButton(this.owner, this.item as Item.Implementation);
   }
 
   /** Warns, naming what is held, when the other items in hands leave fewer than `needed` hands free. */
   #handsFull(needed: number): boolean {
-    const held = (this.#owner?.items.contents ?? []).filter((i) => i.id !== this.item.id && ["weapon", "equipment"].includes(i.type) && (i.system as unknown as CarriedItem).carry === "hands");
+    const held = (this.owner?.items.contents ?? []).filter((i) => i.id !== this.item.id && ["weapon", "equipment"].includes(i.type) && (i.system as unknown as CarriedItem).carry === "hands");
     if (handsFree(held.map((i) => i.system as unknown as CarriedItem)) >= needed) return false;
-    ui.notifications?.warn(`${this.item.name} needs ${needed === 2 ? "both hands" : "a free hand"}, and ${this.#owner?.name} is holding ${held.map((i) => i.name).join(" and ")}.`);
+    ui.notifications?.warn(`${this.item.name} needs ${needed === 2 ? "both hands" : "a free hand"}, and ${this.owner?.name} is holding ${held.map((i) => i.name).join(" and ")}.`);
     return true;
   }
 
@@ -247,16 +173,5 @@ export class WeaponSheet extends HandlebarsApplicationMixin(foundry.applications
     const carry = target.dataset["value"] as Carry;
     if (carry === "hands" && this.#handsFull(handsFor(this.#weapon))) return;
     await this.item.update({ "system.carry": carry } as never);
-  }
-
-  /** A button that sets one field: the edit view's kind and hands, and a blade or bolt colour ("" is the character's). */
-  static async #setValue(this: WeaponSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    const { field, value = "" } = target.dataset;
-    if (field) await this.item.update({ [field]: field === "system.fx.color" ? value || null : value } as never);
-  }
-
-  static async #give(this: WeaponSheet): Promise<void> {
-    const actor = this.#receiver;
-    if (actor && await addItem(actor, this.item as Item.Implementation)) ui.notifications?.info(`${this.item.name} added to ${actor.name}.`);
   }
 }

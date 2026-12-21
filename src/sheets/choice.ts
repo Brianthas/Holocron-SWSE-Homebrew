@@ -47,17 +47,23 @@ async function choiceState(actor: Actor.Implementation): Promise<ChoiceState> {
   };
 }
 
+/** The choices an item offers a character, and why there are none. A choice already taken for the same list is left out. */
+export async function optionsFor(actor: Actor.Implementation, item: { type: string; system: unknown }): Promise<{ options: ChoiceOption[]; none: string }> {
+  const list = choiceListOf(item);
+  if (!list) return { options: [], none: "" };
+  const from = CHOICE_LISTS[list].from;
+  return { options: choiceOptions(list, await choiceState(actor)), none: typeof from === "string" ? NO_OPTIONS[from] : NO_OPTIONS.list };
+}
+
 /**
  * Asks which choice an item is taken for. Null when cancelled, or when the list offers nothing (the
  * fork said "You Must Be Proficient in a weapon group..." and added nothing; this says why too).
  */
 export async function askChoice(actor: Actor.Implementation, item: { name: string | null; type: string; system: unknown }): Promise<ChoiceOption | null> {
-  const list = choiceListOf(item);
-  if (!list) return null;
-  const options = choiceOptions(list, await choiceState(actor));
+  if (!choiceListOf(item)) return null;
+  const { options, none } = await optionsFor(actor, item);
   if (!options.length) {
-    const from = CHOICE_LISTS[list].from;
-    ui.notifications?.warn(`${item.name}: ${actor.name} has nothing to choose (${typeof from === "string" ? NO_OPTIONS[from] : NO_OPTIONS.list}).`);
+    ui.notifications?.warn(`${item.name}: ${actor.name} has nothing to choose (${none}).`);
     return null;
   }
   const content = `<div class="holocron-choice"><label>${escape(item.name ?? "")} for

@@ -1,7 +1,7 @@
 import { ABILITY_LABELS, type AbilityKey } from "../config/abilities.ts";
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
-import { CHOICE_TOKEN } from "./selectors.ts";
+import { CHOICE_TOKEN, type GrantFlag } from "./selectors.ts";
 
 /**
  * A change in words, for the Effects tab: "+1 attack with Lightsabers", "+2 species bonus to Will
@@ -15,13 +15,13 @@ const FIXED_TEXT: Record<string, string> = {
   dt: "Damage Threshold", "hp.max": "HP", speed: "speed", "healing.received": "healing received", forcePoints: "Force Points per day",
   secondWind: "Second Wind uses", "languages.int": "INT for languages", "slots.light": "Light slots", "slots.kit": "Kit slots",
 };
-const FLAG_TEXT: Record<string, string> = {
+export const FLAG_TEXT: Record<GrantFlag, string> = {
   extendedCapacity: "Light and Kit slots doubled", ancientKnowledge: "-2 instead of -5 with weapons you are not proficient with",
   ataru: "DEX with a Lightsaber held in two hands, twice for damage",
 };
 
 /** What a bonus or dice change applies to, or null for a key outside the grammar's known shapes. */
-function target(key: string): string | null {
+export function targetText(key: string): string | null {
   if (key in FIXED_TEXT) return FIXED_TEXT[key] ?? null;
   const [head, rest = "", group] = key.split(".");
   if (head === "ability") return ABILITY_LABELS[rest as AbilityKey] ?? null;
@@ -29,7 +29,7 @@ function target(key: string): string | null {
   // A choice feat whose choice is not set yet still names what it will apply to.
   if (head === "skill") return rest === "all" ? "all skills" : rest === CHOICE_TOKEN ? "the chosen skill" : SKILLS[rest as SkillKey]?.label ?? null;
   if (head === "attack" || head === "damage") {
-    if (rest === "opportunity") return `${target(key.replace(".opportunity", ""))} on Attacks of Opportunity`;
+    if (rest === "opportunity") return `${targetText(key.replace(".opportunity", ""))} on Attacks of Opportunity`;
     if (rest === "all") return head;
     if (rest === "group") return `${head} with ${group === CHOICE_TOKEN ? "the chosen group" : WEAPON_GROUPS[group as WeaponGroupKey] ?? group}`;
     return `${rest} ${head}`;
@@ -46,7 +46,7 @@ function amount(value: unknown): string {
 export function describeChange(change: ChangeLike): string {
   const when = change.condition ? ` ${change.condition}` : "";
   if (change.type === "bonus") {
-    const on = target(change.key);
+    const on = targetText(change.key);
     if (!on) return `${change.key} ${amount(change.value)}`;
     const typed = change.bonusType ? ` ${change.bonusType} bonus to` : "";
     // "@level" is the only formula in the packs (Toughness's hit points).
@@ -55,12 +55,12 @@ export function describeChange(change: ChangeLike): string {
   }
   if (change.type === "dice") {
     const n = Number(change.value);
-    const on = target(change.key);
+    const on = targetText(change.key);
     return `${n < 0 ? n : `+${n}`} ${Math.abs(n) === 1 ? "die" : "dice"} of ${on ?? change.key}${when}`;
   }
   if (change.type === "grant") {
     const value = String(change.value ?? "");
-    if (change.key === "flag") return FLAG_TEXT[value] ?? value;
+    if (change.key === "flag") return FLAG_TEXT[value as GrantFlag] ?? value;
     if (change.key === "skill.trained") return `Trained in ${SKILLS[value as SkillKey]?.label ?? value}`;
   }
   return `${change.key} ${String(change.value)}`;
