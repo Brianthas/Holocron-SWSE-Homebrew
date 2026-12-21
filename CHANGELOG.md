@@ -350,12 +350,14 @@
   with a Force Point. Passive ones have no Use button. The cost is read off each compendium text and
   shown on the row ("Swift", "Reaction", "No Action" for one that takes none); the padlock on a talent's
   or feat's window changes it. Opening a world made with v0.0.1 fills it in on the copies characters have.
-- Talents and feats have their own window, opened by the name on Play or Talents & Feats. It shows what the
+- A click on a talent's or feat's name, on Play or Talents & Feats, opens it in place. It shows what the
   item was taken for, what it adds in words, what the system does for it, its prerequisites and its
   text. A talent's prerequisites are ticked or crossed against the character and follow it while the
-  window is open; one the system cannot read (a species, equipment, the GM's approval) is marked for
+  row is open; one the system cannot read (a species, equipment, the GM's approval) is marked for
   the player to check. A feat's are listed and never marked, since they are negotiable.
-- The padlock on that window opens the edit view: talent tree, action, prerequisite text, what the
+- Each talent and feat has a button that sends its text to chat.
+- In Edit mode the pencil on a talent or feat opens its window, which shows the same and also opens
+  from the compendium. The padlock there opens the edit view: talent tree, action, prerequisite text, what the
   item asks for when taken, and its bonuses. Add a bonus picks a kind (bonus, extra dice, trained
   skill, special rule), an amount, what it applies to, a bonus type and a condition; a bonus with a
   condition is listed beside the total and not added. An edited prerequisite is shown as typed and
@@ -363,12 +365,12 @@
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.
 - SpyNet Agent's prerequisite had lost "Bothan" and read as two Infiltration talents alone.
 - Headings inside rules text are in the sheet's font.
-- A name that opens a window (weapon, talent, feat) is underlined; it was only underlined under the mouse.
-  "Choice not set" shows on talents too, and opens the window where the choice is made. With no
+- A name that opens something (weapon, talent, feat) is underlined; it was only underlined under the mouse.
+  "Choice not set" shows on talents too, and opens the row, where the choice is made. With no
   trained skill to choose, Skill Focus says where to train one.
 - Talents & Feats and Force show the level each talent, feat, Force power, technique and secret was
   taken at, read from Build's level slots. Talents and feats are listed in that order. One that
-  fills no slot reads "No level" and comes last.
+  fills no slot reads "Granted" and comes last.
 - A Force power picked for a level slot stays at that level. Build used to deal powers into the
   slots by name, so a new one could move the others to a different level.
 - An item dragged from another character no longer keeps the level it was taken at there.

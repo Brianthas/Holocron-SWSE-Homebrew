@@ -435,8 +435,8 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     data.setData("text/plain", JSON.stringify(lent.toDragData()));
     await settle("createItem", () => q("section.tab.active").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true })));
     const feats = listed("feats");
-    check("feats are in the order they were taken; one dragged from another character, taken there at level 1, reads No level and comes last",
-      feats.join() === "Level 1: Force Sensitivity,Level 1: Force Training,Level 3: Force Training,Level 3: Quick Draw,No level: Combat Reflexes" && !probe.items.getName("Combat Reflexes").getFlag("holocron", "slot"), { feats });
+    check("feats are in the order they were taken; one dragged from another character, taken there at level 1, reads Granted and comes last",
+      feats.join() === "Level 1: Force Sensitivity,Level 1: Force Training,Level 3: Force Training,Level 3: Quick Draw,Granted: Combat Reflexes" && !probe.items.getName("Combat Reflexes").getFlag("holocron", "slot"), { feats });
     await other.delete();
   }
 
@@ -556,7 +556,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   check("Twin Attack (Lightsabers) is met with Weapon Focus (Lightsabers), and marked once the choice is Pistols", metWithLightsabers === "" && unmetWithPistols === "Prereq not met",
     { metWithLightsabers, unmetWithPistols });
 
-  // A Skill Focus with no choice, as an item from before the picker arrives: Play says so, and Edit mode's Choose sets it.
+  // A Skill Focus with no choice, as an item from before the picker arrives: its row says so, and opening it offers the choice.
   // Skill Focus offers trained skills, so the probe is trained in Use the Force first.
   await probe.update({ "system.skills.useTheForce.trained": true });
   const [bare] = await probe.createEmbeddedDocuments("Item", [await source("feats", "Skill Focus")]);
@@ -565,21 +565,18 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   const rowOf = () => s3.element.querySelector(`[data-list="feats"] [data-item-id="${bare.id}"]`);
   const playNote = rowOf()?.querySelector(".end")?.textContent.trim();
   w = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
-  s3.element.querySelector('[data-action="toggleMode"]').click();
+  rowOf().querySelector('button.unset[data-action="expand"]').click();
   await w;
-  s3.changeTab("build", "primary");
-  const dialogShown = new Promise((resolve) => Hooks.once("renderDialogV2", (app) => resolve(app)));
-  rowOf().querySelector('[data-action="chooseFor"]').click();
-  const dialog = await dialogShown;
-  const offered = [...dialog.element.querySelectorAll('select[name="choice"] option')].map((o) => o.value);
+  const pick = rowOf().querySelector('.detail [data-block="taken"] select');
+  const offered = [...pick.options].map((o) => o.value);
   const updated = new Promise((resolve) => Hooks.once("updateItem", resolve));
-  dialog.element.querySelector('select[name="choice"]').value = "useTheForce";
-  dialog.element.querySelector('[data-action="ok"]').click();
+  pick.value = "useTheForce";
+  pick.dispatchEvent(new Event("change", { bubbles: true }));
   await updated;
   await s3.render();
-  check("a Skill Focus with no choice reads 'Choice not set' in Play; Edit mode's Choose offers trained skills and stores Use the Force",
+  check("a Skill Focus with no choice reads 'Choice not set'; that opens its row, which offers trained skills and stores Use the Force",
     playNote === "Choice not set" && offered.includes("useTheForce") && bare.system.choice === "useTheForce"
-    && rowOf()?.querySelector(".nm").textContent.trim() === "Skill Focus (Use the Force)" && !rowOf()?.querySelector('[data-action="chooseFor"]'), { playNote, offered });
+    && rowOf()?.querySelector(".nm").textContent.trim() === "Skill Focus (Use the Force)" && !rowOf()?.querySelector("button.unset"), { playNote, offered });
   // Skill Focus "+5 competence bonus on all Skill Checks made with that Skill": before the choice was set
   // it added nothing, now Use the Force reads 5 more, named in its tooltip.
   const utf = () => s3.element.querySelector('[data-tab="play"] .skill[data-skill="useTheForce"] .total');

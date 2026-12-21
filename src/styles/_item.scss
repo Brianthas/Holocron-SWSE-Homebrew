@@ -47,7 +47,6 @@
     scrollbar-color: var(--hc-border) transparent;
   }
 
-  .block { display: grid; gap: 8px; }
   .section-head { border-bottom: 1px solid var(--hc-accent-line); padding-bottom: 4px; }
   .section-head h3 { margin: 0; border: 0; font: 700 13px var(--hc-font-display); color: var(--hc-text); }
 
@@ -111,14 +110,6 @@
   input[type="color"] { flex: none; width: 30px; height: 24px; border: 1px solid var(--hc-border); border-radius: 4px; padding: 0; background: none; }
   .blade { height: 7px; margin: 2px 8px; border-radius: 4px; background: #fff; box-shadow: 0 0 10px 2px var(--blade), inset 0 0 0 1px var(--blade); }
 
-  // One line for each bonus or requirement, marked when it counts, is met or is missing.
-  ul.marks { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
-  ul.marks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; margin: 0; font-size: 14px; line-height: 1.4; }
-  .mark { color: var(--hc-muted); font-weight: 700; text-align: center; }
-  .mark.ok { color: var(--hc-success); }
-  .mark.no, .warn { color: var(--hc-failure); }
-  .warn { font-size: 12px; }
-
   // The bonus editor: amount, kind and target on one line; type and condition under them.
   .change { display: grid; grid-template-columns: 64px 118px minmax(0, 1fr) 28px; gap: 6px; padding: 8px; border: 1px solid var(--hc-border); border-radius: 6px; background: var(--hc-surface); }
   .change input[type="text"] { width: 100%; height: auto; padding: 5px 7px; font: 13px var(--hc-font-body); color: var(--hc-text); background: var(--hc-bg); border: 1px solid var(--hc-border); border-radius: 5px; box-shadow: none; }
@@ -133,8 +124,6 @@
   button.x { height: auto; padding: 0; }
   button.add { justify-self: start; padding: 5px 11px; }
 
-  .text { font-size: 14px; line-height: 1.5; }
-  .text p { margin: 0 0 8px; }
   prose-mirror { min-height: 200px; }
 
   @container (max-width: 460px) {

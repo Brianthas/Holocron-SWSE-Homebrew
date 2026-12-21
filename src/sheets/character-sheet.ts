@@ -10,9 +10,10 @@ import { postItem } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem, powerLevels } from "./add-item.ts";
+import { featInfo } from "./feat-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
-import { HolocronItemSheet } from "./item-sheet.ts";
-import { askChoice, choiceListOf, nameWithChoice } from "./choice.ts";
+import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
+import { choiceListOf, nameWithChoice } from "./choice.ts";
 import { CompendiumBrowser, type BrowseTarget } from "../apps/browser.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { featureSlots, forcePowersKnown } from "../rules/force.ts";
@@ -76,7 +77,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       toggleStance: CharacterSheet.#toggleStance, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
-      fillSlot: CharacterSheet.#fillSlot, chooseFor: CharacterSheet.#chooseFor, sheetSettings: CharacterSheet.#sheetSettings,
+      fillSlot: CharacterSheet.#fillSlot, sheetSettings: CharacterSheet.#sheetSettings,
     },
   };
 
@@ -84,9 +85,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     sidebar: { template: `${TEMPLATES}/sidebar.hbs`, scrollable: [""] },
     band: { template: `${TEMPLATES}/band.hbs` },
     tabs: { template: "templates/generic/tab-navigation.hbs" },
-    play: { template: `${TEMPLATES}/play.hbs`, scrollable: [""] },
+    play: { template: `${TEMPLATES}/play.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
     force: { template: `${TEMPLATES}/force.hbs`, scrollable: [""] },
-    talents: { template: `${TEMPLATES}/talents.hbs`, scrollable: [""] },
+    talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
     build: { template: `${TEMPLATES}/build.hbs`, scrollable: [""] },
     inventory: { template: `${TEMPLATES}/inventory.hbs`, scrollable: [""] },
     effects: { template: `${TEMPLATES}/effects.hbs`, scrollable: [""] },
@@ -103,7 +104,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
-  /** Force tab rows shown open, by item id. */
+  /** Force powers, talents and feats shown open, by item id. */
   #expanded = new Set<string>();
 
   redrawAttacks(): void {
@@ -127,10 +128,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const pins = new Set(s.pins);
     // A choice feat or talent added before the picker existed, or by a GM, has no choice yet.
     const needsChoice = (i: { type: string; system: unknown }) => Boolean(choiceListOf(i)) && !(i.system as { choice?: string }).choice;
-    const abilities = actor.items.filter((i) => i.type === "talent" || i.type === "feat").map((i) => {
+    const abilities = (await Promise.all(actor.items.filter((i) => i.type === "talent" || i.type === "feat").map(async (i) => {
       const { tree = "", action = "" } = i.system as { tree?: string; action?: string };
-      return { id: i.id, type: i.type, name: nameWithChoice(i), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), needsChoice: needsChoice(i) };
-    }).sort((a, b) => a.name.localeCompare(b.name));
+      const info = this.#expanded.has(i.id ?? "") ? await featInfo(i as Item.Implementation, actor) : null;
+      return { id: i.id, type: i.type, name: nameWithChoice(i), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), needsChoice: needsChoice(i), info };
+    }))).sort((a, b) => a.name.localeCompare(b.name));
     // Build's slots are the record of when each thing was taken; the other tabs read it from them.
     const levelSlots = this.#levelSlotsContext(editMode);
     const taken = levelsTaken(levelSlots);
@@ -304,6 +306,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         event.preventDefault();
         void this.#pin(row.dataset["pinId"] ?? "");
       });
+      // What an opened talent or feat was taken for: the one field a row saves on its item.
+      this.element.addEventListener("change", (event) => {
+        const input = event.target as HTMLSelectElement;
+        const item = this.actor.items.get(input.closest<HTMLElement>(".feat-info")?.closest<HTMLElement>("[data-item-id]")?.dataset["itemId"] ?? "");
+        if (item && this.isEditable) void item.update({ "system.choice": input.value } as never);
+      });
     }
     // A class from the compendium is chosen from a select, which reports a change rather than a click.
     const classSelect = this.element.querySelector<HTMLSelectElement>("select.level-class");
@@ -327,7 +335,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     redrawAttacks();
   }
 
-  /** A weapon's, talent's or feat's name opens its window. */
+  /** A weapon's name opens its window, and in Edit mode a talent's or feat's pencil does. */
   static async #openItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item) await HolocronItemSheet.open(item as Item.Implementation);
@@ -946,15 +954,6 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const id = target.dataset["itemId"] ?? "";
     if (!this.#expanded.delete(id)) this.#expanded.add(id);
     await this.render();
-  }
-
-  /** Edit mode: sets the choice of a choice feat or talent that has none. */
-  static async #chooseFor(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    if (!this.#editMode || !this.isEditable) return;
-    const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (!item) return;
-    const picked = await askChoice(this.actor as Actor.Implementation, item);
-    if (picked) await item.update({ "system.choice": picked.value } as never);
   }
 
   /** Edit mode: an empty level slot opens the browser to fill it (mockup 3). */

@@ -73,5 +73,5 @@ export function levelsTaken(rows: readonly (readonly { level: number; filled: { 
   return taken;
 }
 
-/** "Level 3", "Level 1, 7" for a power with copies taken at both, "No level" for an item in no slot. */
-export const levelLabel = (levels: readonly number[] = []): string => levels.length ? `Level ${levels.join(", ")}` : "No level";
+/** "Level 3", "Level 1, 7" for a power with copies taken at both, "Granted" for an item that filled no slot. */
+export const levelLabel = (levels: readonly number[] = []): string => levels.length ? `Level ${levels.join(", ")}` : "Granted";

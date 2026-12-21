@@ -62,6 +62,6 @@ describe("the level shown beside an item", () => {
   it("reads each item's levels from the filled slots, once each", () => {
     const taken = levelsTaken([[{ level: 1, filled: filled("m") }, { level: 1, filled: filled("m") }, { level: 1, filled: null }], [], [{ level: 3, filled: filled("m") }, { level: 3, filled: filled("a") }]]);
     expect([...taken]).toEqual([["m", [1, 3]], ["a", [3]]]);
-    expect([levelLabel(taken.get("m")), levelLabel(taken.get("a")), levelLabel(taken.get("x"))]).toEqual(["Level 1, 3", "Level 3", "No level"]);
+    expect([levelLabel(taken.get("m")), levelLabel(taken.get("a")), levelLabel(taken.get("x"))]).toEqual(["Level 1, 3", "Level 3", "Granted"]);
   });
 });

@@ -3,20 +3,6 @@
   {{#each groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
   {{/inline}}
 
-  {{#if taken}}
-  <section class="block" data-block="taken">
-    <div class="section-head"><h3>Taken for</h3></div>
-    {{#if taken.unowned}}<span class="hint">Chosen when a character takes it.</span>
-    {{else if taken.none}}<span class="hint">Nothing to choose: {{taken.none}}.</span>
-    {{else}}
-    <select data-field="system.choice" aria-label="Taken for">
-      <option value="" {{#unless taken.chosen}}selected{{/unless}}>Not chosen yet</option>
-      {{#each taken.options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-    </select>
-    {{/if}}
-  </section>
-  {{/if}}
-
   {{#if edit}}
   <section class="block" data-block="facts">
     <div class="section-head"><h3>The {{noun}}</h3></div>
@@ -51,41 +37,11 @@
     {{/each}}
     <button type="button" class="add" data-action="addChange"><i class="fa-solid fa-plus" inert></i> Add a bonus</button>
   </section>
-  {{else}}
-  {{#if adds.length}}
-  <section class="block" data-block="adds">
-    <div class="section-head"><h3>What it adds</h3></div>
-    <ul class="marks">{{#each adds}}<li><span class="mark{{#if counts}} ok{{/if}}">{{#if counts}}&#10003;{{else}}&#8226;{{/if}}</span><span>{{text}}{{#if why}} <span class="hint">{{why}}</span>{{/if}}</span></li>{{/each}}</ul>
-  </section>
-  {{/if}}
-  {{#if automated}}
-  <section class="block" data-block="automated">
-    <div class="section-head"><h3>What the system does</h3></div>
-    <div class="text">{{automated}}</div>
-  </section>
-  {{else unless adds.length}}
-  <section class="block" data-block="adds">
-    <div class="section-head"><h3>What it adds</h3></div>
-    <span class="hint">No automatic bonus. Its text below is what it does.</span>
-  </section>
-  {{/if}}
-  <section class="block" data-block="prerequisites">
-    <div class="section-head"><h3>Prerequisites</h3></div>
-    {{#if prerequisites.list.length}}
-    <ul class="marks">{{#each prerequisites.list}}<li data-state="{{state}}"><span class="mark{{#if (eq state "met")}} ok{{/if}}{{#if (eq state "unmet")}} no{{/if}}">{{#if (eq state "met")}}&#10003;{{else if (eq state "unmet")}}&#10007;{{else}}&#8226;{{/if}}</span><span>{{{html}}}</span></li>{{/each}}</ul>
-    {{#if prerequisites.missing}}<span class="warn">{{prerequisites.missing}}</span>{{/if}}
-    {{#if prerequisites.unread}}<span class="hint">&#8226; is for you to check: the sheet does not track it.</span>{{/if}}
-    {{#if prerequisites.negotiable}}<span class="hint">Feat prerequisites are negotiable with the GM, so they are not marked.</span>{{/if}}
-    {{else}}<span class="hint">None.</span>{{/if}}
-  </section>
-  {{/if}}
-
   <section class="block" data-block="text">
     <div class="section-head"><h3>Text</h3></div>
-    {{#if edit}}
     <prose-mirror name="system.description" value="{{description.source}}" toggled>{{{description.enriched}}}</prose-mirror>
-    {{else}}
-    <div class="text">{{{description.enriched}}}</div>
-    {{/if}}
   </section>
+  {{else}}
+  {{> "systems/holocron/templates/item/feat-info.hbs" info}}
+  {{/if}}
 </section>

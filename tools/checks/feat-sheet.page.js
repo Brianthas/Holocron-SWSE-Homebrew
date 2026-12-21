@@ -1,5 +1,5 @@
-/* global game, foundry, ui, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__ */
-// The feat and talent window (mockup 4), opened by a name on the character sheet and driven through its own controls.
+/* global game, foundry, ui, document, Actor, Event, Hooks, MessageChannel, getComputedStyle, __PACK_DOCS__ */
+// Talents and feats: the row a name opens on the character sheet, and the window (mockup 4) its pencil opens in Edit mode, driven through their own controls.
 // pack-docs: feats/weapon-focus, feats/toughness, feats/skill-focus, feats/dual-weapon-mastery-iii, talents/lightsaber-combat--dueling-stance, talents/jedi-consular--adept-negotiator, talents/jedi-consular--aggressive-negotiator, talents/bothan-spynet--spynet-agent, talents/weapon-master--greater-weapon-focus, talents/sabotage--malicious-glitches, weapons/lightsaber
 //
 //   Feat Probe: Jedi 3, STR 14 (+2), every other ability 10, so BAB 3.
@@ -50,10 +50,25 @@ const warned = async (act) => {
 };
 
 await actor.sheet.render({ force: true });
-/** Opens a feat or talent by its name on the character sheet. */
+const own = (selector) => actor.sheet.element.querySelector(selector);
+/** A feat's or talent's row on Talents & Feats, or on Play. */
+const rowOf = (name, tab = "talents") => own(`[data-tab="${tab}"].tab [data-item-id="${item(name).id}"].list-row`);
+/** Opens a row by its name, or closes it; the answer is its detail. */
+const expand = async (name, tab = "talents") => {
+  const was = Boolean(rowOf(name, tab).querySelector(".detail"));
+  rowOf(name, tab).querySelector('button.nm[data-action="expand"]').click();
+  await until(() => Boolean(rowOf(name, tab).querySelector(".detail")) !== was);
+  return rowOf(name, tab).querySelector(".detail");
+};
+/** Something with the blocks of a row's detail, read as the window is. */
+const asSheet = (name, tab) => ({ get element() { return rowOf(name, tab).querySelector(".detail"); } });
+const noPencil = !own('[data-tab="talents"] [data-action="openItem"]');
+own('[data-action="toggleMode"]').click();
+await until(() => own('[data-tab="talents"] [data-action="openItem"]'));
+/** Opens a feat or talent's window by the pencil on its row. */
 const open = async (name) => {
   const it = item(name);
-  actor.sheet.element.querySelector(`button.nm[data-action="openItem"][data-item-id="${it.id}"]`)?.click();
+  rowOf(name).querySelector('button[data-action="openItem"]')?.click();
   await until(() => it.sheet.rendered && it.sheet.element?.querySelector(".hc-item-body"));
   return it.sheet;
 };
@@ -75,15 +90,65 @@ const changesOf = (it) => it.effects.contents.flatMap((e) => e.toObject().system
 const row = (n) => `.change:nth-child(${n + 1})`;
 const saberAttack = () => actor.system.attackFor(item("Lightsaber").system).total;
 
-const nameStyles = [...actor.sheet.element.querySelectorAll('button.nm[data-action="openItem"]')].map((b) => getComputedStyle(b).textDecorationLine);
-check("every name that opens a window is underlined without the mouse over it", nameStyles.length >= Object.keys(DOCS).length - 1 && nameStyles.every((s) => s === "underline"), nameStyles);
+const nameStyles = [...actor.sheet.element.querySelectorAll('[data-tab="talents"] button.nm:not(.unset), [data-list="usable"] button.nm')].map((b) => getComputedStyle(b).textDecorationLine);
+check("every talent's and feat's name is underlined without the mouse over it", nameStyles.length >= Object.keys(DOCS).length - 1 && nameStyles.every((s) => s === "underline"), nameStyles);
+check("the pencil that opens the window is there in Edit mode only", noPencil && Boolean(rowOf("Toughness").querySelector('[data-action="openItem"]')), { noPencil });
 
-const unset = (name) => actor.sheet.element.querySelector(`button.unset[data-item-id="${item(name).id}"]`);
+const unset = (name) => rowOf(name).querySelector("button.unset");
+const unsetOn = ["Greater Weapon Focus", "Skill Focus", "Toughness"].map((name) => Boolean(unset(name)));
 unset("Skill Focus")?.click();
-await until(() => item("Skill Focus").sheet.rendered && block(item("Skill Focus").sheet, "taken"));
-check("\"Choice not set\" shows on Talents & Feats for a talent and a feat, and opens the window; with no skill trained, Skill Focus says where to train one",
-  unset("Greater Weapon Focus")?.closest("[data-tab]").dataset.tab === "talents" && !unset("Toughness") && squash(block(item("Skill Focus").sheet, "taken"))?.includes("train one on Play"), squash(block(item("Skill Focus").sheet, "taken")));
-await item("Skill Focus").sheet.close();
+await until(() => block(asSheet("Skill Focus"), "taken"));
+check("\"Choice not set\" shows on Talents & Feats for a talent and a feat, and opens the row; with no skill trained, Skill Focus says where to train one",
+  unsetOn.join() === "true,true,false" && squash(block(asSheet("Skill Focus"), "taken"))?.includes("train one on Play") && !item("Skill Focus").sheet.rendered, { unsetOn, taken: squash(block(asSheet("Skill Focus"), "taken")) });
+await expand("Skill Focus");
+
+// The row: what the window says, in place.
+await expand("Weapon Focus");
+const inRow = asSheet("Weapon Focus");
+const rowBefore = { name: squash(rowOf("Weapon Focus").querySelector(".nm")), line: lines(inRow, "adds")[0], attack: saberAttack() };
+enter(inRow, '[data-block="taken"] select', "lightsabers");
+await until(() => lines(inRow, "adds")[0]?.mark === "✓");
+const rowAfter = { name: squash(rowOf("Weapon Focus").querySelector(".nm")), line: lines(inRow, "adds")[0], attack: saberAttack(), stored: item("Weapon Focus").system.choice };
+const beside = await open("Weapon Focus");
+const same = [...inRow.element.querySelectorAll(".feat-info > [data-block]")].map(squash).join("|") === [...beside.element.querySelectorAll(".feat-info > [data-block]")].map(squash).join("|");
+await beside.close();
+check("Weapon Focus opened in its row takes its choice there: named for Lightsabers, +1 to the attack; the window shows the same sections",
+  rowBefore.name === "Weapon Focus" && rowBefore.attack === 5 && rowAfter.name === "Weapon Focus (Lightsabers)" && rowAfter.line.text === "+1 attack with Lightsabers" && rowAfter.attack === 6 && rowAfter.stored === "lightsabers"
+  && same && inRow.element.querySelectorAll(".feat-info > [data-block]").length === 4, { rowBefore, rowAfter, same });
+await expand("Weapon Focus");
+check("the name closes the row again", !rowOf("Weapon Focus").querySelector(".detail"));
+enter({ element: (await expand("Weapon Focus")) }, '[data-block="taken"] select', "");
+await until(() => item("Weapon Focus").system.choice === "");
+await expand("Weapon Focus");
+
+// A talent's marks in the row follow the character, and the row opens on Play too.
+await expand("Aggressive Negotiator");
+const rowMark = () => lines(asSheet("Aggressive Negotiator"), "prerequisites")[0]?.state;
+const marks = [rowMark()];
+const [early] = await actor.createEmbeddedDocuments("Item", [embed(LATER)]);
+await until(() => rowMark() === "met");
+marks.push(rowMark());
+await early.delete();
+await until(() => rowMark() === "unmet");
+marks.push(rowMark());
+await expand("Aggressive Negotiator");
+const onPlay = await expand("Dueling Stance", "play");
+check("an open row's prerequisites follow the character; Dueling Stance opens in place on Play with its text", marks.join() === "unmet,met,unmet" && squash(onPlay.querySelector('[data-block="text"] .text'))?.length > 40, { marks });
+await expand("Dueling Stance", "play");
+
+// Send to chat: the choice in the name, the text as the card.
+{
+  await item("Weapon Focus").update({ "system.choice": "pistols" });
+  await until(() => squash(rowOf("Weapon Focus").querySelector(".nm")) === "Weapon Focus (Pistols)");
+  const posted = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+  rowOf("Weapon Focus").querySelector('[data-action="useItem"][aria-label^="Send"]').click();
+  const message = await posted;
+  const html = await message.renderHTML();
+  check("Send to chat posts the feat with its choice and its text, from the character", squash(html.querySelector(".flavor-text")) === "Weapon Focus (Pistols)" && message.speaker.actor === actor.id
+    && squash(html.querySelector(".holocron-item"))?.length > 40, { flavor: squash(html.querySelector(".flavor-text")), text: squash(html.querySelector(".holocron-item"))?.slice(0, 80) });
+  await message.delete();
+  await item("Weapon Focus").update({ "system.choice": "" });
+}
 
 // Taken for: the choice fills the bonus, and the character's numbers follow.
 const focus = await open("Weapon Focus");
@@ -261,18 +326,15 @@ check("in the compendium it says the choice is made later, marks nothing, and ha
   && lines(packed.sheet, "adds")[0].mark === "•" && !packed.sheet.element.querySelector(".lock"), { adds: lines(packed.sheet, "adds"), taken: squash(block(packed.sheet, "taken")) });
 await packed.sheet.close();
 
-// Someone who may only look: this client is the GM's, so the two sheets are told so.
+// Someone who may only look: this client is the GM's, so the sheet is told so.
 const locked = { get: () => false, configurable: true };
 await focus.close();
 Object.defineProperty(actor.sheet, "isEditable", locked);
-Object.defineProperty(focus, "isEditable", locked);
 await actor.sheet.render();
-await open("Weapon Focus");
-const seen = { line: lines(focus, "adds")[0]?.text, live: [...focus.element?.querySelectorAll(".hc-item-body button, .hc-item-body select, .hc-item-body input") ?? []].filter((c) => !c.disabled).length, lock: Boolean(focus.element?.querySelector(".lock")) };
-await focus.close();
+await expand("Weapon Focus");
+const seen = { line: lines(asSheet("Weapon Focus"), "adds")[0]?.text, live: [...rowOf("Weapon Focus").querySelectorAll("button, select, input")].filter((c) => !c.disabled).map((c) => c.dataset.action ?? c.name), window: Boolean(own('[data-tab="talents"] [data-action="openItem"]')) };
 delete actor.sheet.isEditable;
-delete focus.isEditable;
-check("someone who may only look can open it from the character sheet and change nothing", seen.line === "+1 attack with Lightsabers" && seen.live === 0 && !seen.lock, seen);
+check("someone who may only look can open the row and change nothing", seen.line === "+1 attack with Lightsabers" && seen.live.join() === "expand,expand" && !seen.window, seen);
 await actor.sheet.close();
 document.activeElement?.blur();
 

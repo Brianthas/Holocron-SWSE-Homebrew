@@ -5,8 +5,9 @@
     <div class="list" data-list="{{key}}">
       {{#each rows}}
       <div class="list-row" data-item-id="{{id}}">
-        <div class="main"><span class="at-level">{{level}}</span><button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button>{{#if action}}<span class="cost-tag">{{action}}</span>{{/if}}<span class="meta">{{tree}}</span></div>
-        <div class="end">{{#if @root.editMode}}{{#if needsChoice}}<button type="button" class="btn primary" data-action="chooseFor" data-item-id="{{id}}">Choose</button>{{/if}}<button type="button" class="btn remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash" inert></i></button>{{else if needsChoice}}<button type="button" class="nm unset" data-action="openItem" data-item-id="{{id}}">Choice not set</button>{{/if}}</div>
+        <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button><span class="at-level">{{level}}</span><button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{#if action}}<span class="cost-tag">{{action}}</span>{{/if}}<span class="meta">{{tree}}</span></div>
+        <div class="end">{{#if needsChoice}}{{#unless info}}<button type="button" class="nm unset" data-action="expand" data-item-id="{{id}}">Choice not set</button>{{/unless}}{{/if}}<button type="button" class="btn icon" data-action="useItem" data-item-id="{{id}}" aria-label="Send {{name}} to chat" data-tooltip="Send to chat"><i class="fa-solid fa-comment" inert></i></button>{{#if @root.editMode}}<button type="button" class="btn icon" data-action="openItem" data-item-id="{{id}}" aria-label="Edit {{name}}" data-tooltip="Edit"><i class="fa-solid fa-pen" inert></i></button><button type="button" class="btn remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}</div>
+        {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/feat-info.hbs" info}}</div>{{/if}}
       </div>
       {{else}}
       <div class="empty-note">{{empty}}</div>

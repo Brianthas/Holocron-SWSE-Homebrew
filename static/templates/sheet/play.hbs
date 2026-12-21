@@ -47,9 +47,10 @@
       <div class="list" data-list="usable">
         {{#each usable}}
         <div class="list-row" data-item-id="{{id}}" data-pin-id="{{id}}">
-          <div class="main"><button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button><span class="cost-tag">{{action}}</span></div>
+          <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button><button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button><span class="cost-tag">{{action}}</span></div>
           <div class="end"><button type="button" class="btn" data-action="useItem" data-item-id="{{id}}">Use</button>
             <button type="button" class="pin-toggle" data-action="togglePin" data-pin-id="{{id}}" aria-pressed="{{pinned}}" aria-label="Pin {{name}}"><i class="fa-solid fa-thumbtack" inert></i></button></div>
+          {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/feat-info.hbs" info}}</div>{{/if}}
         </div>
         {{/each}}
         <div class="list-row" data-pin-id="stance">

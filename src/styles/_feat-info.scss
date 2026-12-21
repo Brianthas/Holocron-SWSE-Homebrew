@@ -1,0 +1,24 @@
+// What a talent or feat says about itself (templates/item/feat-info.hbs), in its window and in a row
+// opened on the character sheet.
+
+// Sections and rules text, here and in every item window.
+.holocron :is(.hc-item-body, .feat-info) {
+  .block { display: grid; gap: 8px; }
+  .text { font-size: 14px; line-height: 1.5; }
+  .text p { margin: 0 0 8px; }
+}
+
+.holocron .feat-info {
+  display: grid;
+  gap: 16px;
+
+  select { justify-self: start; width: auto; }
+
+  // One line for each bonus or requirement, marked when it counts, is met or is missing.
+  ul.marks { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  ul.marks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; margin: 0; font-size: 14px; line-height: 1.4; }
+  .mark { color: var(--hc-muted); font-weight: 700; text-align: center; }
+  .mark.ok { color: var(--hc-success); }
+  .mark.no, .warn { color: var(--hc-failure); }
+  .warn { font-size: 12px; }
+}
