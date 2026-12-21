@@ -10,7 +10,6 @@ import { postItem } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem, powerLevels } from "./add-item.ts";
-import { speciesLanguage } from "./species-language.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
 import { HolocronItemSheet } from "./item-sheet.ts";
 import { askChoice, choiceListOf, nameWithChoice } from "./choice.ts";
@@ -28,7 +27,7 @@ import {
 } from "../rules/build.ts";
 import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts";
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
-import { averageHitDie, firstAidDc, hpEntry } from "../rules/resources.ts";
+import { averageHitDie, firstAidDc, hpEntry, spokenLanguages } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { openSheetSettings } from "./settings.ts";
 import { askTable, enteredDice, rollsAtTable } from "../dice/table.ts";
@@ -226,7 +225,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       },
       trained: { marked: s.trainedSkillsMarked, allowed: s.trainedSkillsAllowed.total, over: s.trainedSkillsMarked > s.trainedSkillsAllowed.total, tooltip: breakdownHtml("Trained skills", s.trainedSkillsAllowed) },
       languages: {
-        species: speciesLanguage((species?.system as { description?: string } | undefined)?.description ?? ""),
+        spoken: spokenLanguages(species ? { name: species.name, ...(species.system as { language: string; droid: boolean }) } : null, s.languages.alsoSpeaks, s.languages.other).join(", "),
         speaks: s.languageTier.speaks, alsoSpeaks: s.languages.alsoSpeaks, other: s.languages.other,
         speakOptions: ["Galactic Basic", "Huttese", "Ryl"].map((l) => ({ value: l, selected: s.languages.alsoSpeaks === l })),
       },

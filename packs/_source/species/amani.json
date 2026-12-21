@@ -9,6 +9,7 @@
     "sizeChoices": [],
     "rarity": "denied",
     "droid": false,
+    "language": "",
     "traits": [
       {
         "name": "Reach",

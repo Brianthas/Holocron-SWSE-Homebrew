@@ -372,8 +372,9 @@
 - A Force power picked for a level slot stays at that level. Build used to deal powers into the
   slots by name, so a new one could move the others to a different level.
 - An item dragged from another character no longer keeps the level it was taken at there.
-- The Languages card says a character always speaks its species language, with the line from the
-  species' text that names it.
+- The Languages card has one Speaks line: the species language, which it left out, the trade language
+  and any the GM grants. Each species in the compendium has its language, and existing characters'
+  species take theirs from it. The controls for the other two show in Edit mode.
 
 ## 0.0.1 - 2026-11-01
 

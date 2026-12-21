@@ -9,6 +9,7 @@
     "sizeChoices": [],
     "rarity": "common",
     "droid": false,
+    "language": "Telepathy",
     "traits": [
       {
         "name": "Broadcast Telepath",

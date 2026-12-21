@@ -124,6 +124,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - Understanding is shown as a tier only: Commons (INT 12), Commons and Rares (INT 16), Commons,
   Rares and Secrets (INT 20). The GM decides which specific languages a character knows; the system
   keeps no language lists. Secrets are languages such as Rakatan or Sith.
+- What a character speaks is one line (Bryan, 2026-12-20): the species language, the trade language
+  chosen, and any the GM grants. A species' language is the one its own text gives it.
 
 ## Attacks
 

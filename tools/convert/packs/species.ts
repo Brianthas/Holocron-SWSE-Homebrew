@@ -11,6 +11,7 @@ import { addEffect, isFanContent, type ChangeOut } from "../lib/changes.ts";
 import { cleanDescription, textNotIn } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
+import { languageOf } from "../species-languages.ts";
 import { traitChanges } from "./traits.ts";
 
 const PACK = "species";
@@ -119,7 +120,7 @@ export function convertSpecies(report: Report): OutputDoc[] {
     report.sections(PACK, doc, cleanedSpecies);
     const seed = `${PACK}:${slugify(doc.name)}`;
     const item = itemDoc(seed, doc.name, "species", {
-      description: cleanedSpecies.html, size, sizeChoices: ruling?.choices ?? [], rarity: r ?? "", droid: false, traits,
+      description: cleanedSpecies.html, size, sizeChoices: ruling?.choices ?? [], rarity: r ?? "", droid: false, language: languageOf(doc.name), traits,
     }, doc, { sourceBook: cleanedSpecies.sourceBook });
     for (const effect of traitEffects) addEffect(item, `${seed}:trait:${slugify(effect.name)}`, effect.name, effect.changes);
     out.push(item);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { untyped } from "../src/rules/modifiers.ts";
 import {
-  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitPointMax, hpEntry, hpState, languages,
+  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitPointMax, hpEntry, hpState, languages, spokenLanguages,
 } from "../src/rules/resources.ts";
 
 describe("Force Points per day (episode-vii)", () => {
@@ -57,6 +57,20 @@ describe("the sheet's hit point box", () => {
   });
   it("changes nothing on anything else", () => {
     expect(["", "abc", "5d6", "-", "+-3", "4.5"].map((t) => hpEntry(t, 30))).toEqual([null, null, null, null, null, null]);
+  });
+});
+
+describe("languages spoken", () => {
+  const human = { name: "Human", language: "Galactic Basic", droid: false };
+  it("lists the species language, the trade language and the GM's, in that order", () => {
+    expect(spokenLanguages(human, "Huttese", "Sith, Bocce")).toEqual(["Galactic Basic", "Huttese", "Sith", "Bocce"]);
+  });
+  it("names a language after the species when it has no other name, and a droid's is Binary", () => {
+    expect([{ name: "Talz", language: "", droid: false }, { name: "Astromech", language: "", droid: true }].map((s) => spokenLanguages(s, "", ""))).toEqual([["Talz"], ["Binary"]]);
+  });
+  it("lists a language once, and nothing for a blank", () => {
+    expect(spokenLanguages(human, "Galactic Basic", " huttese, Huttese,, ")).toEqual(["Galactic Basic", "huttese"]);
+    expect(spokenLanguages(null, "", "")).toEqual([]);
   });
 });
 

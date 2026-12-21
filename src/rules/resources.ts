@@ -110,6 +110,16 @@ export function languages(intScore: number, bonuses: readonly Modifier[] = []): 
 }
 
 /**
+ * Every language a character speaks, once each: the species language (episode-vii, Languages; a
+ * droid's is Binary), the trade language chosen, and the ones the GM granted.
+ */
+export function spokenLanguages(species: { name: string; language: string; droid: boolean } | null, trade: string, granted: string): string[] {
+  const own = species ? species.language || (species.droid ? "Binary" : species.name) : "";
+  const all = [own, trade, ...granted.split(",")].map((l) => l.trim()).filter(Boolean);
+  return all.filter((l, i) => all.findIndex((other) => other.toLowerCase() === l.toLowerCase()) === i);
+}
+
+/**
  * Carrying (episode-vii, Equipment): Light slots equal to the STR score; Kit slots equal to the STR
  * modifier + 1, minimum 1, plus one Kit carried in two hands. Small and smaller lose one Kit slot per
  * size category below Medium (never below 0); Large and larger are "case by case", so the GM adds

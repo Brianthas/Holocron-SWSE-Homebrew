@@ -68,7 +68,7 @@ function characterSchema() {
     languages: new fields.SchemaField({
       /** One of Galactic Basic, Huttese or Ryl, spoken besides the species language (INT 10+). */
       alsoSpeaks: new fields.StringField({ required: true, blank: true, initial: "" }),
-      /** Specific languages the GM has granted; the system keeps no language lists (rulings.md). */
+      /** Further languages the character speaks, as the GM decides, separated by commas (rulings.md). */
       other: new fields.StringField({ required: true, blank: true, initial: "" }),
     }),
     details: new fields.SchemaField({ biography: new fields.HTMLField() }),

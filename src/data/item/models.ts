@@ -38,6 +38,8 @@ function speciesSchema() {
     rarity: new fields.StringField({ required: true, blank: true, initial: "", choices: ["common", "rare", "denied"] }),
     /** Droids have CON, heal as organics and are immune to Stun (episode-vii, Droids). */
     droid: new fields.BooleanField({ initial: false }),
+    /** The language its people always speak; blank when it is named after the species. */
+    language: new fields.StringField({ required: true, blank: true, initial: "" }),
     /** The species' traits as text; their mechanics are effects on the species item. */
     traits: new fields.ArrayField(new fields.SchemaField({ name: text(), description: text() })),
   };

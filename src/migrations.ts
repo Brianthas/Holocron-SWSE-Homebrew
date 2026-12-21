@@ -64,11 +64,22 @@ async function migrateActions(): Promise<void> {
   }));
 }
 
+/** Migration 4: species copies take their language from the compendium, by name. */
+async function migrateSpeciesLanguages(): Promise<void> {
+  const index = await game.packs?.get("holocron.species")?.getIndex({ fields: ["system.language"] } as never) ?? [];
+  const languages = new Map([...index].map((e) => [e.name, (e as { system?: { language?: string } }).system?.language ?? ""] as const));
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const language = item.type === "species" && !(item.system as unknown as { language: string }).language ? languages.get(item.name) : undefined;
+    return language ? [{ _id: item.id, system: { language } }] : [];
+  }));
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
   { version: 2, label: "weapons held in one hand or two", run: migrateWeaponHands },
   { version: 3, label: "actions of talents and feats", run: migrateActions },
+  { version: 4, label: "languages of species", run: migrateSpeciesLanguages },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

@@ -9,6 +9,7 @@
     "sizeChoices": [],
     "rarity": "common",
     "droid": false,
+    "language": "",
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Perception))",

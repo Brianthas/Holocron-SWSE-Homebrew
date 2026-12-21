@@ -440,19 +440,18 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     await other.delete();
   }
 
-  // Languages: the species language and the species' own line about it.
-  const spoken = () => ({ row: q('[data-row="species-language"]')?.textContent.replace(/\s+/g, " ").trim(), text: q(".species-language")?.textContent.trim() ?? null });
+  // Languages: one line, the species language, the trade language and the GM's, once each.
+  const spoken = () => q('[data-card="languages"] [data-resource="speaks"]')?.textContent.replace(/\s+/g, " ").trim();
   const human = spoken();
-  const speciesItem = probe.items.find((i) => i.type === "species");
-  await speciesItem.update({ "system.description": "<p><strong>Languages:</strong> Speaks &amp; writes Basic.</p><p>More.</p>" });
+  const edits = q('[data-card="languages"]').querySelectorAll("select, input").length;
+  await probe.update({ "system.languages": { alsoSpeaks: "Huttese", other: "Sith, huttese" } });
   await s2.render();
-  const edited = spoken();
-  await speciesItem.update({ "system.description": "<p>No such heading.</p>" });
+  const three = spoken();
+  await probe.items.find((i) => i.type === "species").update({ name: "Talz", "system.language": "" });
   await s2.render();
-  const silent = spoken();
-  check("Languages names the species language: a Human's reads 'Humans speak, read, and write Basic...', from an edited description too, and a species whose text has none shows the row alone",
-    human.row === "Species languagealways spoken" && human.text === "Humans speak, read, and write Basic. They often learn other languages as well, including obscure ones."
-    && edited.text === "Speaks & writes Basic." && silent.row === human.row && silent.text === null, { human, edited, silent });
+  const named = spoken();
+  check("Languages lists what the character speaks on one line: a Human's Galactic Basic, then the trade language and the GM's; a species with no language of another name gives its own",
+    human === "SpeaksGalactic Basic" && three === "SpeaksGalactic Basic, Huttese, Sith" && named === "SpeaksTalz, Huttese, Sith" && edits === 2, { human, three, named, edits });
 
   // In Play mode an empty slot is text, not a button.
   w = sheetRendered();
@@ -461,6 +460,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   const playSlot = q('.level-row[data-level="2"] .slot.empty');
   check("in Play mode an empty slot reads 'Choose in Edit mode' and opens nothing", playSlot?.tagName === "SPAN" && playSlot.textContent.includes("Choose in Edit mode")
     && !q('[data-action="fillSlot"]'), { tag: playSlot?.tagName });
+  check("in Play mode the Languages card has the line and no controls", spoken() === "SpeaksTalz, Huttese, Sith" && !q('[data-card="languages"]').querySelector("select, input"), { spoken: spoken() });
   await s2.close();
 }
 
