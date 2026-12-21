@@ -150,7 +150,7 @@
     border: 1px solid currentColor;
 
     &.taken { color: var(--hc-success); }
-    &.mine { color: var(--hc-accent); }
+    &.mine { color: var(--hc-accent-text); }
     &.unmet { color: var(--hc-failure); }
     &.warn { color: var(--hc-warn); }
   }

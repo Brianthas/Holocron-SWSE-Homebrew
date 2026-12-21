@@ -62,12 +62,12 @@
   .result.hit { color: var(--hc-success); }
   .result.miss { color: var(--hc-failure); }
   .result.crit { color: var(--hc-critical); }
-  .result.negated { color: var(--hc-accent); }
-  .target .why { font-size: 11px; color: var(--hc-accent); }
+  .result.negated { color: var(--hc-accent-text); }
+  .target .why { font-size: 11px; color: var(--hc-accent-text); }
   .gm-only { font-size: 11px; color: var(--hc-muted); font-family: var(--hc-font-num); }
   .chips-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
   .dchip { font-size: 11px; color: var(--hc-muted); border: 1px solid var(--hc-border); border-radius: 3px; padding: 0 5px; }
-  .dchip.immune { color: var(--hc-accent); border-color: var(--hc-accent-line); }
+  .dchip.immune { color: var(--hc-accent-text); border-color: var(--hc-accent-line); }
   .dchip.took { color: var(--hc-success); border-color: color-mix(in oklab, var(--hc-success) 50%, transparent); }
   .dmg-final { font: 700 16px var(--hc-font-num); min-width: 2.5ch; text-align: right; }
 

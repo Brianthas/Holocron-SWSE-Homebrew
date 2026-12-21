@@ -31,6 +31,7 @@ npm run verify:feat-sheet # the talent and feat window, driven through its own c
 npm run verify:browser  # the compendium browser: search, filters, Add from a sheet, drag onto one
 npm run verify:cards    # chat cards, with forced dice: results, DR, immunity, Apply and Undo, rerolls, 3D dice waits, Dueling Stance
 npm run verify:tokens   # token size, defaults and bars, the size link in core's token config, blade and bolt colours
+npm run verify:colours  # text contrast of 4.5:1 or better on the sheet, light and dark, and on chat cards
 npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity
 ```
 

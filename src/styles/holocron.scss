@@ -14,6 +14,8 @@
 .holocron {
   --hc-accent: #7b4fd6;
   --hc-on-accent: #ffffff;
+  // The accent as text or an icon: its own hue, dark enough for 4.5:1 on every light sheet background.
+  --hc-accent-text: oklch(from var(--hc-accent) min(l, 0.44) c h);
   --hc-accent-soft: color-mix(in oklab, var(--hc-accent) 16%, transparent);
   --hc-accent-line: color-mix(in oklab, var(--hc-accent) 55%, var(--hc-border));
 
@@ -24,10 +26,10 @@
   --hc-muted: #5b6275;
   --hc-border: #cdd2de;
 
-  --hc-success: #1c8a4c;
+  --hc-success: #006d31;
   --hc-failure: #c0392b;
-  --hc-critical: #a8740d;
-  --hc-warn: #a8620d;
+  --hc-critical: #845200;
+  --hc-warn: #904c00;
   --hc-darkside: #a82424;
 
   --hc-tag-energy: #1f6fbf;
@@ -43,6 +45,8 @@
 // interface theme (templates/sidebar/tabs/chat/log.hbs and notifications.hbs, chat-popout.mjs).
 .theme-dark .holocron:not(.theme-light, .holocron-card),
 .holocron.theme-dark {
+  --hc-accent-text: oklch(from var(--hc-accent) max(l, 0.76) c h);
+
   --hc-bg: #0e111a;
   --hc-surface: #161a26;
   --hc-raised: #1e2332;
@@ -59,6 +63,19 @@
   --hc-tag-energy: #6fb7ff;
   --hc-tag-stun: #8fa8ff;
   --hc-tag-physical: #c9b28a;
+}
+
+// Chat's parchment is darker than any sheet background, and a card's rows tint it further, so a card's
+// text colours are darker than the light set's.
+.holocron.holocron-card {
+  --hc-accent-text: oklch(from var(--hc-accent) min(l, 0.38) c h);
+  --hc-muted: #484f61;
+  --hc-success: #005d22;
+  --hc-failure: #9f1208;
+  --hc-critical: #754400;
+  --hc-tag-energy: #004e9b;
+  --hc-tag-stun: #3046ab;
+  --hc-tag-physical: #664b16;
 }
 
 // F1 debug sheet. Foundry's .window-content does not scroll, so the body is the bounded scroller.

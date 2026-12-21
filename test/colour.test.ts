@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DARK_TEXT, LIGHT_TEXT, contrast, luminance, parseHex, textOn } from "../src/rules/colour.ts";
 
@@ -18,5 +19,31 @@ describe("text on an accent (mockup 1)", () => {
     expect(parseHex("#7B4FD6")).toEqual([123, 79, 214]);
     expect(parseHex("purple")).toBeNull();
     expect(textOn("purple")).toBe(LIGHT_TEXT);
+  });
+});
+
+// The stylesheet's own values. Chat cards and the accent as text need a browser: verify:colours.
+describe("text colours in the stylesheet", () => {
+  const dir = new URL("../src/styles/", import.meta.url);
+  const css = readFileSync(new URL("holocron.scss", dir), "utf8");
+  const block = (start: string) => {
+    const from = css.indexOf(start);
+    if (from < 0) throw new Error(`no "${start}" in holocron.scss`);
+    return Object.fromEntries([...css.slice(from, css.indexOf("\n}", from)).matchAll(/--hc-([a-z-]+): (#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
+  };
+  const light = block("\n.holocron {");
+  const themes = { light, dark: { ...light, ...block("\n.holocron.theme-dark {") } };
+  const texts = ["text", "muted", "success", "failure", "critical", "warn", "tag-energy", "tag-stun", "tag-physical"];
+
+  it.each(Object.entries(themes))("%s: every status and tag colour keeps 4.5:1 on every background", (_name, t) => {
+    const low = texts.flatMap((c) => ["bg", "surface", "raised"].map((b) => ({ c, b, r: contrast(luminance(parseHex(t[c]!)!), luminance(parseHex(t[b]!)!)) })))
+      .filter(({ r }) => r < 4.5);
+    expect(low).toEqual([]);
+  });
+  it("text takes --hc-accent-text, and the raw accent only on --hc-on-accent", () => {
+    const raw = readdirSync(dir).flatMap((f) => readFileSync(new URL(f, dir), "utf8").split("\n").map((line, i) => ({ at: `${f}:${i + 1}`, line })))
+      .filter(({ line }) => /(^|[^-])color: var\(--hc-accent\)/.test(line));
+    expect(raw.length).toBeGreaterThan(0);
+    expect(raw.filter(({ line }) => !line.includes("background: var(--hc-on-accent)")).map(({ at }) => at)).toEqual([]);
   });
 });

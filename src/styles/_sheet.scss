@@ -168,7 +168,7 @@
     padding: 0;
     cursor: pointer;
 
-    &.on { background: var(--hc-accent); border-color: var(--hc-accent); }
+    &.on { background: var(--hc-accent); border-color: var(--hc-accent-text); }
     &:hover:not(:disabled) { box-shadow: 0 0 0 3px var(--hc-accent-soft); }
   }
   .pip-count { font: 600 12px var(--hc-font-num); color: var(--hc-muted); }
@@ -251,7 +251,7 @@
     border-radius: 5px;
     border: 1px solid var(--hc-border);
     background: var(--hc-surface);
-    color: var(--hc-accent);
+    color: var(--hc-accent-text);
     display: grid;
     place-items: center;
     cursor: pointer;
@@ -277,7 +277,7 @@
     border-radius: 50%;
     border: 1.5px solid var(--hc-muted);
 
-    &.on { background: var(--hc-accent); border-color: var(--hc-accent); }
+    &.on { background: var(--hc-accent); border-color: var(--hc-accent-text); }
   }
   .list { display: grid; }
   .list-row {
@@ -292,7 +292,7 @@
     &:hover { background: var(--hc-accent-soft); }
     .main { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
     .nm { font-weight: 600; }
-    button.nm { width: auto; height: auto; min-height: 0; padding: 0; border: 0; background: none; color: var(--hc-text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline var(--hc-accent); text-underline-offset: 3px; &:hover { color: var(--hc-accent); } &.unset { font-size: 12px; font-weight: 400; color: var(--hc-muted); } }
+    button.nm { width: auto; height: auto; min-height: 0; padding: 0; border: 0; background: none; color: var(--hc-text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline var(--hc-accent); text-underline-offset: 3px; &:hover { color: var(--hc-accent-text); } &.unset { font-size: 12px; font-weight: 400; color: var(--hc-muted); } }
     .at-level { min-width: 48px; font-size: 11px; color: var(--hc-muted); }
     .meta { color: var(--hc-muted); font-size: 12px; }
     .meta b { color: var(--hc-text); font-family: var(--hc-font-num); }
@@ -404,7 +404,7 @@
     box-shadow: none;
   }
   .trained-count { font-size: 12px; color: var(--hc-muted); }
-  .trained-count b { font-family: var(--hc-font-num); color: var(--hc-accent); }
+  .trained-count b { font-family: var(--hc-font-num); color: var(--hc-accent-text); }
   .over, .over b, .pb-count.over { color: var(--hc-failure); }
   button.dot {
     flex: none;
@@ -502,7 +502,7 @@
   .talents-head { margin-top: 14px; }
   button.btn.carry.stowed { color: var(--hc-muted); }
   button.btn.carry.hands { border-color: var(--hc-accent); }
-  button.btn.icon { padding: 4px 7px; color: var(--hc-muted); &:hover { color: var(--hc-accent); } }
+  button.btn.icon { padding: 4px 7px; color: var(--hc-muted); &:hover { color: var(--hc-accent-text); } }
   button.btn.remove { padding: 4px 7px; color: var(--hc-muted); &:hover { color: var(--hc-failure); border-color: var(--hc-failure); } }
   input.credits { width: 10ch; height: auto; background: var(--hc-raised); color: var(--hc-text); border: 1px solid var(--hc-border); border-radius: 4px; text-align: right; box-shadow: none; }
 
@@ -559,7 +559,7 @@
   .utf-row { padding: 2px 0; grid-template-columns: 1fr auto auto; }
   .utf-row:hover { background: none; }
   .utf-row .name { font: 700 15px var(--hc-font-display); letter-spacing: 0.03em; }
-  .utf-row .stat-value { font-size: 28px; color: var(--hc-accent); }
+  .utf-row .stat-value { font-size: 28px; color: var(--hc-accent-text); }
   .utf-row button.roll-btn { width: 36px; height: 36px; font-size: 18px; }
   .ds-head { display: flex; align-items: baseline; gap: 8px; }
   .ds-head b { font: 700 15px var(--hc-font-num); }
@@ -672,7 +672,7 @@
     border-radius: 4px;
     opacity: 0.55;
 
-    &[aria-pressed="true"] { color: var(--hc-accent); opacity: 1; }
+    &[aria-pressed="true"] { color: var(--hc-accent-text); opacity: 1; }
   }
   .list-row:hover button.pin-toggle { opacity: 1; }
   .pinned { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; align-items: center; padding-top: 6px; }
@@ -691,7 +691,7 @@
     font: 13px var(--hc-font-body);
     cursor: pointer;
 
-    i { font-size: 11px; color: var(--hc-accent); }
+    i { font-size: 11px; color: var(--hc-accent-text); }
     &:hover { border-color: var(--hc-accent); }
   }
   // Effects tab: an expired, disabled or suppressed effect (unworn armor) stays listed, dimmed.

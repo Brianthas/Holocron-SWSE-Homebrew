@@ -332,6 +332,13 @@
   adds the weapon to the character the browser was opened from, or to the player's own.
 - The sheets, the browser and the roll cards use their designed fonts, Chakra Petch, Roboto and Roboto
   Mono, which now ship with the system. They fell back to whatever the browser had.
+- Text and icons in a character's accent colour keep a contrast of 4.5:1 or better on the sheet, light
+  and dark, and on chat cards: they use a darker or lighter shade of the accent. Header bands, buttons
+  and stripes keep the exact colour. Pale yellow text on a chat card could hardly be read. Trained
+  marks and filled pips have an outline in the same shade.
+- Chat cards have darker hit, miss, critical, damage type and note colours, for chat's parchment. The
+  light sheet's green, amber and orange are darker too.
+- The compendium browser's talent tree and trait searches have names for screen readers.
 - The compendium browser's checkbox filters work with the browser detached into its own window.
 - Someone who can see a character but not edit it can open a weapon's sheet, and a power's,
   technique's or secret's text; those buttons were off.
