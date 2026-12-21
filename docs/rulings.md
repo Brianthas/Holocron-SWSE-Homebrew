@@ -88,6 +88,11 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   ranged attack, and a hit deals the damage the deflected bolt would have dealt, dice and
   modifiers: a 3d8+15 shot comes back as 3d8+15. Only a single blaster bolt can be redirected.
   Riposte is a normal Lightsaber attack.
+- **Attacks of Opportunity: one, and the count starts again at the start of the character's own
+  turn**, not at a new round (Bryan, 2026-12-20: "normally you get 1 per turn but combat reflexes
+  increases that"; "it resets when it goes back to your turn not at the start of a new round").
+  Combat Reflexes adds the Dexterity modifier (core rulebook, page 83: "a number of additional
+  attacks of opportunity equal to your Dexterity modifier").
 - Armor has no armor bonus to Reflex or Fortitude. It replaces the Dexterity term of Reflex: Assault
   uses the Strength modifier, Battle 4, Mesh 5, Power 4.
 

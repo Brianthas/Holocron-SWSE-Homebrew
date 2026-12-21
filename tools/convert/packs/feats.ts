@@ -13,10 +13,11 @@ import { checkKeys, itemDoc, readPack, type OutputDoc, type Report } from "../li
 
 const PACK = "feats";
 
-/** Changes the house rules give a feat that the fork's data does not. */
+/** Changes the house rules or a feat's own text give it that the fork's data does not. */
 export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: string }> = {
   "Force Sensitivity": { changes: [bonus("forcePoints", 1)], source: 'episode-vii, The Force: "Characters with Force Sensitivity gain 1 extra Force Point per day."' },
   "Force Boon": { changes: [bonus("forcePoints", 2)], source: 'episode-vii, The Force: "Force Boon gain 2 extra Force Points per day."' },
+  "Opportunistic Shooter": { changes: [bonus("attack.opportunity.ranged", 2)], source: 'its text: "You gain a +2 bonus on Attacks of Opportunity with ranged weapons."' },
   "Linguist": { changes: [bonus("languages.int", 4)], source: 'episode-vii, Languages: "Linguist effectively considers the Intelligence of the character to be 4 higher"' },
 };
 /**

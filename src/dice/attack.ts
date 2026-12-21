@@ -4,6 +4,7 @@ import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
 import { withDice } from "../rules/attacks.ts";
 import { nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffFlag } from "./buffs.ts";
+import { spendOpportunity } from "./opportunity.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
 
@@ -30,6 +31,8 @@ export interface AttackFlag {
   redirectFrom?: string;
   /** A Force power's Lightsaber attack: what its band added, which the damage card reads (dice/strike.ts). */
   strike?: StrikeFlag;
+  /** An Attack of Opportunity: its bonuses are in the roll, and the damage card adds its damage ones. */
+  opportunity?: boolean;
   /** Next-attack buffs this attack used (Battle Strike), and the dice they add to its damage (dice/buffs.ts). */
   buffs?: string[];
   buffDice?: string[];
@@ -106,16 +109,19 @@ const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets]
  * such weapon), and the damage card takes the bolt's damage from its owner (rulings.md,
  * Redirection Stance). `strike` makes it a Force power's attack (dice/strike.ts): titled for the
  * power, with the band's attack term, 2d20 keep the higher where the power says so, and what the
- * damage card adds recorded on the card.
+ * damage card adds recorded on the card. `opportunity` makes it an Attack of Opportunity: its own
+ * bonuses apply, the card is tagged, and in combat it counts against the round (dice/opportunity.ts).
  */
 export async function rollAttack(
   actor: Actor.Implementation, weapon: Item.Implementation,
-  { targets: chosen, redirectFrom, strike }: { targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation; strike?: StrikeFlag } = {},
+  { targets: chosen, redirectFrom, strike, opportunity = false }: {
+    targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation; strike?: StrikeFlag; opportunity?: boolean;
+  } = {},
 ): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string };
   const extra = strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : [];
-  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage }) : system.attackFor(data, extra);
+  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage }) : system.attackFor(data, extra, opportunity);
   const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
   const keepHigher = strike?.keepHigher === true;
   const formula = labelledFormula(keepHigher ? "2d20kh" : "1d20", parts);
@@ -144,7 +150,7 @@ export async function rollAttack(
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction,
-    category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}),
+    category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}), ...(opportunity ? { opportunity } : {}),
     ...(buffs.length ? { buffs, buffDice } : {}),
   };
   const message = await ChatMessage.create({
@@ -154,12 +160,15 @@ export async function rollAttack(
     // Core shows a roll only when the content has no elements of its own (chat-message.mjs
     // #renderRollContent), so the card carries the roll's HTML itself.
     content: await cardHtml(title, [
-      data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []),
+      data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(opportunity ? ["Attack of Opportunity"] : []),
       ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
     ], roll),
     flags: { holocron: { attack: flag } },
   } as never);
-  if (message) await spendNextAttack(actor, used);
+  if (message) {
+    await spendNextAttack(actor, used);
+    if (opportunity) await spendOpportunity(actor);
+  }
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }
 
@@ -185,16 +194,22 @@ export async function askCritical(name: string): Promise<boolean | null> {
  * result doubled on a critical (rulings.md, Combat). From an attack card the rows follow that card's
  * results; otherwise they are the current targets, at full damage. `damageFrom` computes the damage
  * from another character: a redirected bolt deals its shooter's damage, dice and modifiers.
+ * `opportunity` is read off the attack card when there is one.
  */
 export async function rollDamage(
   actor: Actor.Implementation, weapon: Item.Implementation,
-  { crit = false, attack = null, damageFrom }: { crit?: boolean; attack?: ChatMessage.Implementation | null; damageFrom?: Actor.Implementation } = {},
+  { crit = false, attack = null, damageFrom, opportunity = false }: {
+    crit?: boolean; attack?: ChatMessage.Implementation | null; damageFrom?: Actor.Implementation; opportunity?: boolean;
+  } = {},
 ): Promise<ChatMessage.Implementation | null> {
   const system = (damageFrom ?? actor).system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string; halfOnMiss?: boolean };
   const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
   const strike = attackFlag?.strike;
-  const damage = system.damageFor(data, strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {});
+  const damage = system.damageFor(data, {
+    opportunity: attackFlag ? attackFlag.opportunity === true : opportunity,
+    ...(strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {}),
+  });
   // From an attack card, the buff dice it recorded; with no card, the unarmed buffs active now.
   const buffDice = attackFlag ? attackFlag.buffDice ?? [] : unarmedBuffs(actor, data).dice;
   return postDamage(actor, {

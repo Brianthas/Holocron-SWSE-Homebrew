@@ -229,7 +229,7 @@
   and damage roll, from the highest DC band the check reached (+2, +4, +6). It switches off at the
   end of the caster's turn and stays on the Effects tab until the next cast replaces it. The card's
   Force Point button extends it to the end of the encounter. A reroll recalculates it; a total
-  below the first band removes it. Unarmed attacks are not rollable yet.
+  below the first band removes it.
 - The 19 Force powers that make a Lightsaber attack, and Contentious Opportunity, roll it from the
   power card: once a band is reached, a button per Lightsaber in hands rolls the attack card,
   "<power>: <Lightsaber>", with the band's change. Twin Strike's +1 or +2 Force bonus and Saber
@@ -263,6 +263,18 @@
   unarmed attack, gloved or not, takes the dice and a "Convection" tag on its card, as does the
   unarmed Damage button; other weapons do not. It ends at the start of the caster's next turn. A new
   cast replaces it. Catching on Fire, the Force Point retaliation and maintaining it stay as text.
+- Attacks of Opportunity: a switch in the Play tab's Attacks heading. On, the rows show and roll
+  Attack of Opportunity bonuses and the attack card is tagged. In combat it turns itself on during
+  another combatant's turn while one is left, shows "N of M left", and each one made counts: one,
+  plus the DEX modifier with Combat Reflexes, again from the start of the character's turn. A click
+  sets it by hand for one attack, or until the turn changes; it can be set with none left. Out of
+  combat it is off until clicked and nothing is counted. Contentious Opportunity's attack is always
+  one. Which weapons may make one, and being flat-footed, are not checked.
+- Opportunistic Shooter (+2, ranged), Opportunity Fire (+2, Rifles) and Advantageous Strike (+5,
+  melee) add to Attacks of Opportunity. Advantageous Strike does not check weapon proficiency.
+- High Ground Defense puts its Force bonus on Attacks of Opportunity (+1, +2, +5 at DC 20, 25, 30)
+  on the caster until the start of the next turn, with one more damage die with Sokan, at DC 15 too.
+  Who provokes, and the Force Point move, stay as text.
 
 ## 0.0.1 - 2026-11-01
 

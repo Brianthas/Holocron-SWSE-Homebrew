@@ -23,7 +23,7 @@ const buffOf = (actor: Actor.Implementation, name: string) => actor.effects.filt
  * The started combat the actor fights in. Not game.combat: that is the combat the tracker shows
  * (ui.combat.viewed), which can be another one.
  */
-const combatOf = (actor: Actor.Implementation): Combat.Implementation | null =>
+export const combatOf = (actor: Actor.Implementation): Combat.Implementation | null =>
   game.combats.find((c) => c.started && c.getCombatantsByActor(actor as Actor.Stored).length > 0) ?? null;
 const combatRound = (actor: Actor.Implementation) => combatOf(actor)?.round ?? null;
 
@@ -39,9 +39,10 @@ const combatRound = (actor: Actor.Implementation) => combatOf(actor)?.round ?? n
  * (`power.boosted`). With the `trance` talent, cast in combat, it lasts the encounter (rulings.md, The Force). A reroll
  * after an attack used it changes nothing.
  *
- * An unarmed buff (Convection) carries no bonus, only the band's dice, named on the effect, and ends
- * at the start of the caster's next turn (core expiry "turnStart"; out of combat, when world time
- * advances).
+ * A buff with `expiry` "turnStart" ends at the start of the caster's next turn (out of combat, when
+ * world time advances). An unarmed one (Convection) carries no bonus, only the band's dice, named on
+ * the effect. A `form` one (High Ground Defense) adds the talent's damage dice at any band reached,
+ * the one with no bonus included.
  */
 export async function syncBuff(actor: Actor.Implementation, message: ChatMessage.Implementation): Promise<void> {
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
@@ -56,11 +57,15 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
   if (mine && flagOf(mine)?.used) return;
   const others = existing.filter((e) => e !== mine).map((e) => e.id ?? "");
   if (others.length) await actor.deleteEmbeddedDocuments("ActiveEffect", others);
-  if (value === null) {
+  const form = buff.form && flag.reached.length && actor.items.some((i) => i.type === "talent" && i.name === buff.form?.talent) ? buff.form : null;
+  if (value === null && !form) {
     if (mine) await mine.delete();
     return;
   }
-  const changes = buff.selectors.map((key) => ({ key, type: "bonus", value, phase: "derived", bonusType: buff.bonusType }));
+  const changes = [
+    ...(value === null ? [] : buff.selectors.map((key) => ({ key, type: "bonus", value, phase: "derived", bonusType: buff.bonusType }))),
+    ...(form ? [{ key: form.selector, type: "dice", value: form.dice, phase: "derived", bonusType: "" }] : []),
+  ];
   const { next, unarmed } = buff;
   const banded = next || unarmed ? buffDice(buff, text) : null;
   const dice = next && banded && flag.boosted ? withDice(banded, next.forceDice) : banded;
@@ -71,10 +76,11 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
     ...(next || unarmed ? { dice } : {}),
     ...(trance ? { trance, castRound: combatRound(actor), attackedRound: null } : {}),
   };
-  const duration = unarmed ? { expiry: "turnStart" } : !next ? { expiry: flag.extended ? "combatEnd" : "turnEnd" }
+  const duration = !next ? { expiry: flag.extended ? "combatEnd" : buff.expiry ?? "turnEnd" }
     : trance ? { expiry: "combatEnd" } : { value: next.rounds, units: "rounds", expiry: "turnEnd" };
   const data = {
-    name: unarmed ? `${flag.name}, ${dice} ${unarmed.type}` : `${flag.name} +${value}${dice ? `, ${dice}` : ""}`,
+    name: unarmed ? `${flag.name}, ${dice} ${unarmed.type}`
+      : `${flag.name}${value === null ? "" : ` +${value}`}${dice ? `, ${dice}` : ""}${form ? `, +${form.dice} die` : ""}`,
     img: power.img,
     duration,
     // Core counts a duration in rounds from `start`, taken from game.combat unless given (combatOf).

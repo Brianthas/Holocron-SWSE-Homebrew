@@ -8,6 +8,9 @@ describe("change descriptions", () => {
       .toBe("+2 species bonus to Will Defense against Mind-Affecting effects");
     expect(describeChange({ key: "attack.group.lightsabers", type: "bonus", value: 1 })).toBe("+1 attack with Lightsabers");
     expect(describeChange({ key: "damage.melee", type: "bonus", value: -2 })).toBe("-2 melee damage");
+    expect(describeChange({ key: "attack.opportunity.ranged", type: "bonus", value: 2 })).toBe("+2 ranged attack on Attacks of Opportunity");
+    expect(describeChange({ key: "attack.opportunity.group.rifles", type: "bonus", value: 2 })).toBe("+2 attack with Rifles on Attacks of Opportunity");
+    expect(describeChange({ key: "damage.opportunity.all", type: "dice", value: 1 })).toBe("+1 die of damage on Attacks of Opportunity");
     expect(describeChange({ key: "skill.stealth", type: "bonus", value: 5 })).toBe("+5 Stealth");
     expect(describeChange({ key: "ability.str", type: "bonus", value: 2 })).toBe("+2 STR");
     expect(describeChange({ key: "hp.max", type: "bonus", value: "@level" })).toBe("+1 HP per level");

@@ -50,6 +50,14 @@ export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: strin
     changes: [dice("damage.unarmed", 1)],
     source: 'its text: "You deal an additional die of damage with your Unarmed attacks."',
   },
+  "Opportunity Fire": {
+    changes: [bonus("attack.opportunity.group.rifles", 2)],
+    source: 'its text: "You gain a +2 bonus on Attacks of Opportunity made with Rifles."',
+  },
+  "Advantageous Strike": {
+    changes: [bonus("attack.opportunity.melee", 5)],
+    source: 'its text: "You gain a +5 bonus on Attacks of Opportunity with melee weapons you are proficient with." (proficiency is not checked: no attack reads it yet)',
+  },
   "Murderous Arts": {
     changes: [dice("damage.all", 1)],
     source: 'episode-vii, New Prestige Classes: "Murderous Arts, which has no prerequisites, has the effect of +1 die, unless you have Mark in which case it is +2 dice." (the Mark half is not applied)',

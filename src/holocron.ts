@@ -8,6 +8,7 @@ import { onChatContextOptions, onControlToken, onReactionChange, renderCard } fr
 import { onReactionMessage, onTurnChange, resetDueling } from "./dice/reaction.ts";
 import { onTranceRound } from "./dice/buffs.ts";
 import { onCombatEnd } from "./dice/force.ts";
+import { onOpportunityTurn, resetOpportunities } from "./dice/opportunity.ts";
 import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
 import { registerMigrations } from "./migrations.ts";
 import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
@@ -73,6 +74,23 @@ Hooks.once("init", () => {
     // Ending a combat starts every defender's count again (active GM, one writer).
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => {
       if (game.users.activeGM?.isSelf) void resetDueling(combat.combatants.contents.flatMap((c) => (c.actor ? [c.actor as Actor.Implementation] : [])));
+    });
+  });
+  // Attacks of Opportunity: the count starts again at the start of the actor's turn, and open sheets
+  // redraw their switch when the turn, or who is fighting, changes (dice/opportunity.ts).
+  register("attacks of opportunity", () => {
+    const redraw = () => {
+      for (const app of foundry.applications.instances.values()) if (app instanceof CharacterSheet) void app.render({ parts: ["play"] });
+    };
+    Hooks.on("combatTurnChange", (combat: Combat.Implementation, _previous: unknown, current: { combatantId?: string | null }) => {
+      void onOpportunityTurn(combat, current);
+      redraw();
+    });
+    Hooks.on("createCombatant", redraw);
+    Hooks.on("deleteCombatant", redraw);
+    Hooks.on("deleteCombat", (combat: Combat.Implementation) => {
+      if (game.users.activeGM?.isSelf) void resetOpportunities(combat.combatants.contents.flatMap((c) => (c.actor ? [c.actor as Actor.Implementation] : [])));
+      redraw();
     });
   });
   // Combat Trance: Battle Strike's bonus comes back each round, or ends (dice/buffs.ts).

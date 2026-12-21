@@ -18,7 +18,8 @@ describe("buff powers, against the converted packs", () => {
       for (const s of buff.selectors) expect(isSelector(s), `${name} ${s}`).toBe(true);
       const power = powers.find((p) => p.name === name)!;
       expect(power.system.target, name).toMatch(/^Self\.?$/);
-      for (const band of power.system.bands) expect(buffValue(buff, band.text), `${name} DC ${band.dc}`).not.toBeNull();
+      // High Ground Defense's first band has no bonus; its own test reads each band.
+      if (!buff.form) for (const band of power.system.bands) expect(buffValue(buff, band.text), `${name} DC ${band.dc}`).not.toBeNull();
     }
   });
   it("Battle Strike reads +1 and 1d6, 2d6, 3d6 from its bands, its Special's 2d6, a one-round next-attack Force bonus", () => {
@@ -42,6 +43,15 @@ describe("buff powers, against the converted packs", () => {
     expect(convection.system.bands.every((b) => b.text.startsWith("Until the start of your next turn, all your Unarmed melee attacks deal +"))).toBe(true);
     expect(buff).toMatchObject({ selectors: [], unarmed: { type: "fire" } });
     expect(buff.next).toBeUndefined();
+  });
+  it("High Ground Defense reads no bonus, then +1, +2 and +5 on Attacks of Opportunity, until the start of the next turn, and Sokan's die", () => {
+    const ground = powers.find((p) => p.name === "High Ground Defense")!;
+    const buff = POWER_BUFFS["High Ground Defense"]!;
+    expect(ground.system.bands.map((b) => [b.dc, buffValue(buff, b.text)])).toEqual([[15, null], [20, 1], [25, 2], [30, 5]]);
+    expect(ground.system.description).toContain("If you have the <b>Sokan</b> Talent, you deal +1 die of damage on Attacks of Opportunity until the start of your next turn.");
+    expect(buff).toMatchObject({ selectors: ["attack.opportunity.all"], bonusType: "force", expiry: "turnStart", form: { talent: "Sokan", selector: "damage.opportunity.all", dice: 1 } });
+    expect(isSelector(buff.form!.selector)).toBe(true);
+    expect(powers.filter((p) => p.system.bands.some((b) => buff.pattern.test(b.text))).map((p) => p.name)).toEqual(["High Ground Defense"]);
   });
   it("no other power's bands give a Rage bonus", () => {
     expect(powers.filter((p) => p.system.bands.some((b) => /Rage bonus/.test(b.text))).map((p) => p.name)).toEqual(["Dark Rage"]);

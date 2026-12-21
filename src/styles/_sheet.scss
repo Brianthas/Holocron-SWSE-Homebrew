@@ -233,6 +233,12 @@
 
     h3 { margin: 0; border: 0; font: 700 12px var(--hc-font-display); text-transform: uppercase; letter-spacing: 0.1em; color: var(--hc-text); }
   }
+  // On, the rows below show and roll Attack of Opportunity bonuses.
+  button.opportunity-switch {
+    width: auto; height: auto; min-height: 0; padding: 2px 8px; font-size: 12px; background: none; color: var(--hc-muted); border: 1px solid var(--hc-accent-line);
+    .count { font-family: var(--hc-font-num); }
+    &[aria-pressed="true"] { background: var(--hc-accent); color: var(--hc-on-accent); border-color: var(--hc-accent); }
+  }
   .play-grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
   .skill-list { display: grid; gap: 1px; margin-top: 4px; }
   .stat-row.quick { grid-template-columns: 1fr auto auto; }

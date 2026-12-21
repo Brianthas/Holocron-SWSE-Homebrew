@@ -7,12 +7,12 @@ describe("selector grammar", () => {
   it("accepts the selectors statistics read", () => {
     const good = ["defense.reflex", "defense.will", "dt", "hp.max", "skill.stealth", "skill.useTheForce", "skill.all",
       "attack.all", "attack.ranged", "attack.group.pistols", "damage.unarmed", "damage.group.lightsabers", "ability.dex",
-      "speed", "healing.received"];
+      "speed", "healing.received", "attack.opportunity.all", "attack.opportunity.group.rifles", "damage.opportunity.melee"];
     expect(good.filter((s) => !isSelector(s))).toEqual([]);
   });
   it("rejects the fork's keys, misspellings and unknown groups", () => {
     const bad = ["reflexDefenseBonus", "defense.ref", "defense.all", "skill.climb", "skill.Stealth", "attack.group.grenades",
-      "attack.group.Pistols", "damage", "system.defenses.reflex", ""];
+      "attack.group.Pistols", "damage", "system.defenses.reflex", "attack.opportunity", "attack.opportunity.grenades", "skill.opportunity.stealth", ""];
     expect(bad.filter((s) => isSelector(s))).toEqual([]);
   });
   it("knows the grant kinds", () => {

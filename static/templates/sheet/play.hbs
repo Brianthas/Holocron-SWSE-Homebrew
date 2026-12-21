@@ -28,7 +28,9 @@
       </div>
     </div>
     <div>
-      <div class="section-head"><h3>Attacks</h3></div>
+      <div class="section-head"><h3>Attacks</h3>
+        <button type="button" class="opportunity-switch" data-action="toggleOpportunity" aria-pressed="{{opportunity.on}}" data-tooltip-html="{{opportunity.tooltip}}">Attack of Opportunity{{#if opportunity.count}} <span class="count">{{opportunity.count}}</span>{{/if}}</button>
+      </div>
       <div class="list">
         {{#each attacks}}
         <div class="list-row" data-item-id="{{id}}" data-pin-id="{{id}}">

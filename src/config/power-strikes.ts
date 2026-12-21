@@ -24,6 +24,8 @@ export interface PowerStrike {
   otherSaber?: boolean;
   /** Makashi Riposte: "You deal half damage to the target on a miss." */
   halfOnMiss?: boolean;
+  /** Contentious Opportunity: "Free Action (when you make an Attack of Opportunity)". */
+  opportunity?: boolean;
   /** The bonus type of a band's attack bonus; untyped when not set. */
   attackType?: string;
   bands?: Record<number, StrikeBand>;
@@ -31,7 +33,7 @@ export interface PowerStrike {
 
 export const POWER_STRIKES: Record<string, PowerStrike> = {
   "Assured Strike": { keepHigher: true, bands: { 15: { damage: -5 }, 20: { damage: -2 }, 25: { damage: -1 } } },
-  "Contentious Opportunity": { bands: { 20: { dice: 1 }, 25: { dice: 2 }, 30: { dice: 3 }, 35: { dice: 4 } } },
+  "Contentious Opportunity": { opportunity: true, bands: { 20: { dice: 1 }, 25: { dice: 2 }, 30: { dice: 3 }, 35: { dice: 4 } } },
   "Deflecting Slash": { bands: { 20: { damage: 1 }, 25: { damage: 3 }, 30: { damage: 5 } } },
   "Disarming Slash": {},
   "Draw Closer": {},

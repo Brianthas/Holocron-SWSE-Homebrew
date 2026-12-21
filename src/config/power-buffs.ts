@@ -1,7 +1,8 @@
 /**
  * Force powers that put a bonus on the caster instead of rolling damage (rulings.md, The Force). The
  * bonus is read from the highest band reached by `pattern`. A plain buff lasts until the end of the
- * caster's turn (core expiry "turnEnd"), or until the end of the combat when `extend` is spent. A
+ * caster's turn (core expiry "turnEnd"), until the start of the next with `expiry`, or until the end of
+ * the combat when `extend` is spent. A
  * `next` buff lasts until the caster's next attack uses it; an `unarmed` buff adds dice to every
  * unarmed attack until the start of the caster's next turn (src/dice/buffs.ts).
  * test/power-buffs.test.ts checks each entry against the power's bands.
@@ -13,6 +14,10 @@ export interface PowerBuff {
   bonusType: string;
   /** Reads the bonus from a band's text; its first group is the number. */
   pattern: RegExp;
+  /** Lasts until the start of the caster's next turn, not the end of this one. */
+  expiry?: "turnStart";
+  /** A Lightsaber Form rider: with this talent, the damage selector gets this many dice at any band. */
+  form?: { talent: string; selector: string; dice: number };
   /** The text's Force Point option that lasts the encounter. */
   extend?: boolean;
   /**
@@ -22,8 +27,8 @@ export interface PowerBuff {
    */
   next?: { rounds: number; dice: RegExp; forceDice: string; trance: string };
   /**
-   * Extra dice on every unarmed attack until the start of the caster's next turn (core expiry
-   * "turnStart"). `dice` reads them from the band; `type` names them on the effect.
+   * Extra dice on every unarmed attack while it lasts. `dice` reads them from the band; `type` names
+   * them on the effect.
    */
   unarmed?: { dice: RegExp; type: string };
 }
@@ -45,7 +50,14 @@ export const POWER_BUFFS: Record<string, PowerBuff> = {
   // "Until the start of your next turn, all your Unarmed melee attacks deal +1d6 points of fire
   // damage." Worn gloves leave an attack unarmed (Bryan, 2026-12-10: "unarmed and gloves both count
   // for convection"). No bonus: the dice join each unarmed attack's damage roll.
-  "Convection": { selectors: [], bonusType: "", pattern: /\+(\d+)d6 points of fire damage/, unarmed: { dice: /\+(\d+d6) points of fire damage/, type: "fire" } },
+  "Convection": { selectors: [], bonusType: "", expiry: "turnStart", pattern: /\+(\d+)d6 points of fire damage/, unarmed: { dice: /\+(\d+d6) points of fire damage/, type: "fire" } },
+  // DC 20, 25, 30: "you gain a +1 Force bonus on Attacks of Opportunity (including this one) until the
+  // start of your next turn" (+2, +5). DC 15 gives no bonus. "Lightsaber Form (Sokan): If you have the
+  // Sokan Talent, you deal +1 die of damage on Attacks of Opportunity until the start of your next turn."
+  "High Ground Defense": {
+    selectors: ["attack.opportunity.all"], bonusType: "force", pattern: /\+(\d+) Force bonus on Attacks of Opportunity/, expiry: "turnStart",
+    form: { talent: "Sokan", selector: "damage.opportunity.all", dice: 1 },
+  },
 };
 
 /** The extra damage dice a next-attack or unarmed buff's band gives ("1d6"), or null. */

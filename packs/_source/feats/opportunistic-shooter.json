@@ -13,7 +13,31 @@
     "choice": "",
     "choiceList": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Mkc7TuxjogKf1R9e",
+      "_key": "!items.effects!HfInZHYttELuoiB8.Mkc7TuxjogKf1R9e",
+      "name": "Opportunistic Shooter",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.opportunity.ranged",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

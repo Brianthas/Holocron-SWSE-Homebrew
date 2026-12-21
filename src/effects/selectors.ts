@@ -4,7 +4,8 @@ import { WEAPON_GROUP_KEYS } from "../config/weapons.ts";
 
 /**
  * The closed set of selectors a bonus can name. A statistic collects the selectors that apply to it:
- * an attack with a pistol reads attack.all, attack.ranged and attack.group.pistols. Anything outside
+ * an attack with a pistol reads attack.all, attack.ranged and attack.group.pistols, and, made as an
+ * Attack of Opportunity, attack.opportunity.all, .ranged and .group.pistols as well. Anything outside
  * this grammar is rejected by the validator and ignored, loudly, at prepare time, so a misspelled
  * key can never pass as a bonus that silently does nothing.
  */
@@ -15,7 +16,7 @@ const GRAMMAR: RegExp[] = [
   /^dt$/,
   /^hp\.max$/,
   new RegExp(`^skill\\.(all|${alternatives(SKILL_KEYS)})$`),
-  new RegExp(`^(attack|damage)\\.(all|melee|ranged|unarmed|group\\.(${alternatives(WEAPON_GROUP_KEYS)}))$`),
+  new RegExp(`^(attack|damage)\\.(?:opportunity\\.)?(all|melee|ranged|unarmed|group\\.(${alternatives(WEAPON_GROUP_KEYS)}))$`),
   /^speed$/,
   /^healing\.received$/,
   /^forcePoints$/,

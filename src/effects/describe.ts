@@ -26,6 +26,7 @@ function target(key: string): string | null {
   // A choice feat whose choice is not set yet still names what it will apply to.
   if (head === "skill") return rest === "all" ? "all skills" : rest === CHOICE_TOKEN ? "the chosen skill" : SKILLS[rest as SkillKey]?.label ?? null;
   if (head === "attack" || head === "damage") {
+    if (rest === "opportunity") return `${target(key.replace(".opportunity", ""))} on Attacks of Opportunity`;
     if (rest === "all") return head;
     if (rest === "group") return `${head} with ${group === CHOICE_TOKEN ? "the chosen group" : WEAPON_GROUPS[group as WeaponGroupKey] ?? group}`;
     return `${rest} ${head}`;

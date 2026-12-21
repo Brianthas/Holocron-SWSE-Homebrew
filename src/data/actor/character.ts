@@ -9,6 +9,7 @@ import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAttack, weaponDamage } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
 import { slotsUsed, type CarriedItem } from "../../rules/inventory.ts";
+import { opportunitiesPerRound } from "../../rules/opportunity.ts";
 import { DEFENSES, defense, maneuverDefense, reflexAbilityTerm, type DefenseKey } from "../../rules/defenses.ts";
 import { total, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import {
@@ -134,6 +135,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare slotsUsed: { light: number; kit: number };
   /** The unarmed attack (rules/unarmed.ts) with the gloves it counts, or null for a size with no unarmed die. */
   declare unarmed: (ReturnType<typeof unarmedWeapon> & { glove: string | null; gloveId: string | null; gloveOff: boolean }) | null;
+  /** Attacks of Opportunity a round (rules/opportunity.ts); dice/opportunity.ts counts the ones made. */
+  declare opportunities: Breakdown;
   /** Problems derivation found in the data, e.g. a progression entry naming a class item that is gone. */
   declare problems: string[];
 
@@ -164,19 +167,23 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     };
   }
 
-  /** The selectors a roll with this weapon collects: all, melee or ranged, its group, and unarmed for the unarmed attack. */
-  private weaponSelectors(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }): string[] {
-    return [`${roll}.all`, `${roll}.${weapon.category}`, ...(weapon.group ? [`${roll}.group.${weapon.group}`] : []), ...(weapon.unarmed ? [`${roll}.unarmed`] : [])];
+  /**
+   * The selectors a roll with this weapon collects: all, melee or ranged, its group, and unarmed for the
+   * unarmed attack; for an Attack of Opportunity, the same again under "opportunity".
+   */
+  private weaponSelectors(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }, opportunity: boolean): string[] {
+    const kinds = ["all", weapon.category, ...(weapon.group ? [`group.${weapon.group}`] : []), ...(weapon.unarmed ? ["unarmed"] : [])];
+    return [...kinds.map((k) => `${roll}.${k}`), ...(opportunity ? kinds.map((k) => `${roll}.opportunity.${k}`) : [])];
   }
 
   /** The bonuses an attack or damage roll with this weapon collects (weaponSelectors). */
-  weaponModifiers(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }): Modifier[] {
-    return this.weaponSelectors(roll, weapon).flatMap((selector) => this.modifiers[selector] ?? []);
+  weaponModifiers(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): Modifier[] {
+    return this.weaponSelectors(roll, weapon, opportunity).flatMap((selector) => this.modifiers[selector] ?? []);
   }
 
   /** Extra damage dice of the weapon's size, from damage.* dice changes (weaponSelectors). */
-  weaponExtraDice(weapon: { category: string; group: string; unarmed?: boolean }): number {
-    return this.weaponSelectors("damage", weapon).flatMap((selector) => this.dice[selector] ?? []).reduce((n, d) => n + d.value, 0);
+  weaponExtraDice(weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): number {
+    return this.weaponSelectors("damage", weapon, opportunity).flatMap((selector) => this.dice[selector] ?? []).reduce((n, d) => n + d.value, 0);
   }
 
   /** Ranged weapons use DEX; melee weapons STR until the per-weapon ability choice exists (src/rules/attacks.ts). */
@@ -185,19 +192,19 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
   }
 
-  /** `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). */
-  attackFor(weapon: WeaponData, extra: readonly Modifier[] = []): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.weaponAbility(weapon), bonuses: [...this.weaponModifiers("attack", weapon), ...extra] });
+  /** `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
+  attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
+    return weaponAttack({ bab: this.bab, ability: this.weaponAbility(weapon), bonuses: [...this.weaponModifiers("attack", weapon, opportunity), ...extra] });
   }
 
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
-  damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number } = {}): { flat: Breakdown; formula: string } {
+  damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number; opportunity?: boolean } = {}): { flat: Breakdown; formula: string } {
     return weaponDamage({
       dice: weapon.damage,
       ability: this.weaponAbility(weapon),
       heroicLevel: this.heroicLevel,
-      bonuses: [...this.weaponModifiers("damage", weapon), ...(extra.bonuses ?? [])],
-      extraDice: this.weaponExtraDice(weapon) + (extra.dice ?? 0),
+      bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...(extra.bonuses ?? [])],
+      extraDice: this.weaponExtraDice(weapon, extra.opportunity) + (extra.dice ?? 0),
       twoHanded: weapon.twoHanded === true && weapon.category === "melee",
     });
   }
@@ -333,6 +340,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       kitBonuses: this.modifiers["slots.kit"] ?? [],
     });
     this.slotsUsed = slotsUsed(items.filter((i) => i.type === "weapon" || i.type === "equipment").map((i) => i.system as unknown as CarriedItem));
+
+    this.opportunities = opportunitiesPerRound(this.scores.dex.mod, items.some((i) => i.type === "feat" && i.name === "Combat Reflexes"));
 
     // Unarmed: worn gloves count, one pair (rulings.md, Equipment). The sheet's Worn button takes the
     // others off; two can still arrive worn.

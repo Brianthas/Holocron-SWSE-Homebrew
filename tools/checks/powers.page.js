@@ -1028,6 +1028,152 @@ try {
   await fight.delete();
   await pyro.sheet.close();
   }
+
+  {
+  // Attacks of Opportunity (rules/opportunity.ts, dice/opportunity.ts): the switch in the Attacks
+  // heading, clicked as a player does, and the count it shows. The sentry has DEX 14 and second
+  // initiative, so a new round starts on the other combatant's turn. Damage dice are forced to 1.
+  const sentry = await character("Powers Sentry", { abilities: { dex: { base: 14 }, wis: { base: 14 } },
+    items: [human, await held("Lightsaber"), await fromPack("holocron.weapons", "Blaster Rifle"), await fromPack("holocron.weapons", "Blaster Pistol"),
+      await fromPack("holocron.feats", "Opportunistic Shooter"), await fromPack("holocron.talents", "Opportunity Fire"), await fromPack("holocron.talents", "Advantageous Strike"),
+      await fromPack("holocron.force-powers", "High Ground Defense"), await fromPack("holocron.force-powers", "Contentious Opportunity")],
+    system: { skills: { useTheForce: { trained: true } } } });
+  await sentry.sheet.render({ force: true });
+  const sat = sentry.system.skillTotals.useTheForce.total;
+  const root = () => sentry.sheet.element;
+  const button = () => root()?.querySelector('[data-action="toggleOpportunity"]');
+  const lever = () => ({ on: button()?.getAttribute("aria-pressed") === "true", count: button()?.querySelector(".count")?.textContent.trim() ?? null });
+  const isLever = (on, count) => lever().on === on && lever().count === count;
+  const flick = async () => { const was = lever().on; button()?.click(); await until(() => lever().on !== was); };
+  const row = (name) => root()?.querySelector(`.list-row[data-item-id="${name === "Unarmed" ? "holocronUnarmed0" : sentry.items.getName(name).id}"]`);
+  const bonusOf = (name) => Number(row(name)?.querySelector(".meta b")?.textContent.trim());
+  const bonuses = () => Object.fromEntries(["Lightsaber", "Blaster Rifle", "Blaster Pistol", "Unarmed"].map((n) => [n, bonusOf(n)]));
+  // Attacks from the row, then rolls the card's damage.
+  const hit = async (name, dice) => {
+    force(20, 10);
+    const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+    row(name)?.querySelector('[data-action="attack"]')?.click();
+    const a = await made;
+    if (!a) return null;
+    force(a.getFlag("holocron", "attack").weapon === "Lightsaber" ? 8 : 6, ...Array(dice).fill(1));
+    const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
+    (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
+    const d = await dealt;
+    return { bonus: a.getFlag("holocron", "attack").bonus, tagged: [...(await shown(a)).querySelectorAll(".tags .tag")].some((t) => t.textContent.trim() === "Attack of Opportunity"), formula: d?.rolls[0].formula };
+  };
+  target(near);
+
+  const plain = bonuses();
+  const start = lever();
+  await flick();
+  const boosted = bonuses();
+  const o1 = await hit("Lightsaber", 3);
+  await until(() => !lever().on);
+  const o2 = await hit("Lightsaber", 3);
+  check("out of combat the switch is off with no count; clicked on, the rows gain +5 melee and unarmed, +4 rifle, +2 pistol; one attack is tagged and turns it off, the next is plain",
+    !start.on && start.count === null && boosted.Lightsaber === plain.Lightsaber + 5 && boosted.Unarmed === plain.Unarmed + 5 && boosted["Blaster Rifle"] === plain["Blaster Rifle"] + 4
+    && boosted["Blaster Pistol"] === plain["Blaster Pistol"] + 2 && o1?.bonus === plain.Lightsaber + 5 && o1.tagged && o2?.bonus === plain.Lightsaber && !o2.tagged && sentry.getFlag("holocron", "opportunities") === undefined,
+    { start, plain, boosted, o1, o2 });
+
+  const [sentryToken] = await scene.createEmbeddedDocuments("Token", [{ ...(await sentry.getTokenDocument({ x: 700, y: 650 })).toObject(), actorLink: true }]);
+  const step = async (go) => { const changed = waitHook("combatTurnChange", () => true, 5000); await go(); return Boolean(await changed); };
+  const bout = await Combat.create({ scene: scene.id, active: true, flags: FLAG });
+  await bout.createEmbeddedDocuments("Combatant", [
+    { tokenId: tokens.find((t) => t.actorId === near.id).id, sceneId: scene.id, actorId: near.id, initiative: 20 },
+    { tokenId: sentryToken.id, sceneId: scene.id, actorId: sentry.id, initiative: 10 },
+  ]);
+  await step(() => bout.startCombat());
+  await until(() => isLever(true, "1 of 1 left"));
+  const theirs = lever();
+  // A readied attack: clicked off for one attack, which counts nothing.
+  await flick();
+  const readied = await hit("Lightsaber", 3);
+  await until(() => lever().on);
+  const back = lever();
+  const o3 = await hit("Lightsaber", 3);
+  await until(() => isLever(false, "0 of 1 left"));
+  const spent = lever();
+  const o4 = await hit("Lightsaber", 3);
+  check("another's turn turns it on, 1 of 1 left; clicked off, one attack is plain and it comes back; the Attack of Opportunity leaves 0 and turns it off, and the next is plain",
+    theirs.on && theirs.count === "1 of 1 left" && readied?.bonus === plain.Lightsaber && !readied.tagged && back.count === "1 of 1 left"
+    && o3?.bonus === plain.Lightsaber + 5 && o3.tagged && !spent.on && spent.count === "0 of 1 left" && o4?.bonus === plain.Lightsaber && !o4.tagged, { theirs, readied, back, o3, spent, o4 });
+
+  await step(() => bout.nextTurn());
+  await until(() => isLever(false, "1 of 1 left"));
+  const mine = lever();
+  await flick();
+  const o5 = await hit("Lightsaber", 3);
+  await until(() => isLever(false, "0 of 1 left"));
+  await step(() => bout.nextTurn());
+  await until(() => bout.round === 2);
+  await sentry.sheet.render({ parts: ["play"] });
+  const newRound = { ...lever(), round: bout.round };
+  await step(() => bout.nextTurn());
+  await until(() => isLever(false, "1 of 1 left"));
+  const again = { ...lever(), round: bout.round };
+  check("the sentry's own turn gives it back, switch off; one spent on that turn is still spent when round 2 starts, and comes back at the sentry's turn in round 2",
+    !mine.on && mine.count === "1 of 1 left" && o5?.tagged && newRound.round === 2 && !newRound.on && newRound.count === "0 of 1 left" && again.round === 2 && again.count === "1 of 1 left",
+    { mine, o5, newRound, again });
+
+  await step(() => bout.nextTurn());
+  await until(() => isLever(true, "1 of 1 left"));
+  await flick();
+  const clickedOff = lever();
+  await step(() => bout.nextTurn());
+  await step(() => bout.nextTurn());
+  await until(() => lever().on);
+  const lapsed = lever();
+  await step(() => bout.nextTurn());
+  await until(() => isLever(false, "1 of 1 left"));
+  check("a click with no attack lapses with its turn: clicked off on another's turn, it is on again at their next one", !clickedOff.on && lapsed.on, { clickedOff, lapsed });
+
+  await sentry.createEmbeddedDocuments("Item", [await fromPack("holocron.feats", "Combat Reflexes")]);
+  await until(() => isLever(false, "3 of 3 left"));
+  const reflexes = lever();
+  // Cast on the sentry's turn at 25: +2 Force on Attacks of Opportunity, through the others' turns.
+  const grounds = () => sentry.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "High Ground Defense");
+  await cast("High Ground Defense", 25 - sat, sentry);
+  await until(() => grounds()[0]?.active);
+  const ground = grounds().map((e) => ({ name: e.name, expiry: e.duration.expiry, keys: e.system.changes.map((c) => c.key) }));
+  const offTurnOnly = bonusOf("Lightsaber");
+  await step(() => bout.nextTurn());
+  await until(() => isLever(true, "3 of 3 left"));
+  const o6 = await hit("Lightsaber", 3);
+  await until(() => isLever(true, "2 of 3 left"));
+  const o7 = await hit("Lightsaber", 3);
+  await until(() => isLever(true, "1 of 3 left"));
+  // Contentious Opportunity's own attack counts, with no click on the switch.
+  const seize = await cast("Contentious Opportunity", 20 - sat, sentry);
+  force(20, 10);
+  const struck = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+  (await shown(seize.message)).querySelector('button[data-hc="strike"]')?.click();
+  const seized = (await struck)?.getFlag("holocron", "attack");
+  await until(() => isLever(false, "0 of 3 left"));
+  const none = lever();
+  check("Combat Reflexes with DEX 14 allows 3; High Ground Defense at 25 adds +2 Force to each and nothing to other attacks; Contentious Opportunity's attack is one and takes the last",
+    reflexes.count === "3 of 3 left" && JSON.stringify(ground) === '[{"name":"High Ground Defense +2","expiry":"turnStart","keys":["attack.opportunity.all"]}]' && offTurnOnly === plain.Lightsaber
+    && o6?.bonus === plain.Lightsaber + 7 && o6.formula?.startsWith("3d8") && o7?.bonus === plain.Lightsaber + 7 && seized?.opportunity === true && seized.bonus === plain.Lightsaber + 7 && !none.on && none.count === "0 of 3 left",
+    { reflexes, ground, offTurnOnly, o6, o7, seized: seized && { bonus: seized.bonus, opportunity: seized.opportunity }, none });
+
+  await step(() => bout.nextTurn());
+  await until(() => !grounds().some((e) => e.active) && isLever(false, "3 of 3 left"));
+  const over = { active: grounds().some((e) => e.active), ...lever() };
+  await sentry.createEmbeddedDocuments("Item", [await fromPack("holocron.talents", "Sokan")]);
+  await cast("High Ground Defense", 15 - sat, sentry);
+  await until(() => grounds().some((e) => e.active));
+  const sokan = grounds().filter((e) => e.active).map((e) => e.name);
+  await flick();
+  const o8 = await hit("Lightsaber", 4);
+  await until(() => isLever(false, "2 of 3 left"));
+  const o9 = await hit("Lightsaber", 3);
+  await bout.delete();
+  await until(() => lever().count === null && sentry.getFlag("holocron", "opportunities") === undefined);
+  const ended = { ...lever(), flag: sentry.getFlag("holocron", "opportunities") ?? null };
+  check("High Ground Defense ends at the sentry's next turn; at 15 with Sokan it is one die on Attacks of Opportunity only (4d8, then 3d8) and no bonus; ending the combat clears the count",
+    !over.active && over.count === "3 of 3 left" && JSON.stringify(sokan) === '["High Ground Defense, +1 die"]' && o8?.bonus === plain.Lightsaber + 5 && o8.formula?.startsWith("4d8")
+    && o9?.bonus === plain.Lightsaber && o9.formula?.startsWith("3d8") && !ended.on && ended.count === null && ended.flag === null, { over, sokan, o8, o9, ended });
+  await sentry.sheet.close();
+  }
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
   game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));

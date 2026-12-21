@@ -6,7 +6,9 @@ import { askCritical, damageTypeOf, rollAttack, rollDamage } from "../dice/attac
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { actionTag, readyAllPowers, rollPower } from "../dice/force.ts";
 import { postItem } from "../dice/item-card.ts";
+import { opportunities } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
+import { opportunityOn } from "../rules/opportunity.ts";
 import { addItem } from "./add-item.ts";
 import { askChoice, choiceListOf, nameWithChoice } from "./choice.ts";
 import { CompendiumBrowser, type BrowseTarget } from "../apps/browser.ts";
@@ -62,7 +64,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
-      attack: CharacterSheet.#attack, damage: CharacterSheet.#damage, cycleDamageType: CharacterSheet.#cycleDamageType, pip: CharacterSheet.#pip,
+      toggleOpportunity: CharacterSheet.#toggleOpportunity, attack: CharacterSheet.#attack, damage: CharacterSheet.#damage, cycleDamageType: CharacterSheet.#cycleDamageType, pip: CharacterSheet.#pip,
       toggleMode: CharacterSheet.#toggleMode, abilityStep: CharacterSheet.#abilityStep, abilityEntry: CharacterSheet.#abilityEntry,
       speciesPick: CharacterSheet.#speciesPick, defenseStep: CharacterSheet.#defenseStep, toggleTrained: CharacterSheet.#toggleTrained,
       levelUpStart: CharacterSheet.#levelUpStart, levelUpCancel: CharacterSheet.#levelUpCancel, levelClass: CharacterSheet.#levelClass,
@@ -101,8 +103,17 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
+  /** A click on the Attack of Opportunity switch: it holds for one attack, or until the turn it was made in ends. */
+  #opportunityClick: { on: boolean; moment: string } | null = null;
   /** Force tab rows shown open, by item id. */
   #expanded = new Set<string>();
+
+  /** The Attack of Opportunity switch as it stands, with the counts it shows (dice/opportunity.ts). */
+  #opportunity(): ReturnType<typeof opportunities> & { on: boolean } {
+    const now = opportunities(this.actor as Actor.Implementation);
+    const click = this.#opportunityClick;
+    return { ...now, on: opportunityOn({ ...now, clicked: click && click.moment === now.moment ? click.on : null }) };
+  }
 
   override async _prepareContext(options: foundry.applications.sheets.ActorSheetV2.RenderOptions) {
     const context = await super._prepareContext(options);
@@ -122,6 +133,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     // A choice feat or talent added before the picker existed, or by a GM, has no choice yet.
     const needsChoice = (i: { type: string; system: unknown }) => Boolean(choiceListOf(i)) && !(i.system as { choice?: string }).choice;
     const levelSlots = this.#levelSlotsContext(editMode);
+    const opportunity = this.#opportunity();
     const skill = (k: SkillKey) => ({ key: k, label: SKILLS[k].label, trained: s.isTrained(k), marked: s.skills[k].trained, total: signed(s.skillTotals[k].total), tooltip: breakdownHtml(SKILLS[k].label, s.skillTotals[k]) });
     return Object.assign(context, {
       img: actor.img,
@@ -162,18 +174,22 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       forcePointsTooltip: breakdownHtml("Force Points per day", s.forcePointsPerDay),
       quickRolls: QUICK_ROLLS.map(skill),
       skills: SKILL_KEYS.map(skill),
+      opportunity: {
+        on: opportunity.on, count: opportunity.moment ? `${opportunity.left} of ${opportunity.limit} left` : "",
+        tooltip: breakdownHtml("Attacks of Opportunity a round", s.opportunities),
+      },
       // Weapons, then the unarmed attack (dice/unarmed.ts), which every character has.
       attacks: [
         ...actor.items.filter((i) => i.type === "weapon").map((w) => ({ id: w.id ?? "", name: w.name, data: w.system as WeaponData & { damageTypes?: string[]; damageType?: string } })),
         ...(s.unarmed ? [{ id: UNARMED_ID, name: unarmedName(s.unarmed), data: s.unarmed }] : []),
       ].map(({ id, name, data }) => {
-        const attack = s.attackFor(data);
+        const attack = s.attackFor(data, [], opportunity.on);
         const type = damageTypeOf(data);
         const types = data.damageTypes ?? [];
         // Worn gloves switch on and off from the Unarmed row's tag, Combat Gloves too, which are Physical either way.
         const gloves = id === UNARMED_ID && Boolean(s.unarmed?.gloveId);
         return {
-          id, name, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: s.damageFor(data).formula,
+          id, name, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: s.damageFor(data, { opportunity: opportunity.on }).formula,
           type, typeClass: type.toLowerCase(), switchable: gloves || types.length > 1, pinned: pins.has(id),
           switchTooltip: gloves ? "Gloves: click to switch them on or off" : `Damage type: click to switch (${types.join(", ")})`,
         };
@@ -297,17 +313,31 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
   }
 
+  static async #toggleOpportunity(this: CharacterSheet): Promise<void> {
+    const { on, moment } = this.#opportunity();
+    this.#opportunityClick = { on: !on, moment };
+    await this.render({ parts: ["play"] });
+  }
+
+  /** Attacks with the switch as it stands; an attack made clears a click on it. */
+  async #rollAttack(weapon: Item.Implementation): Promise<void> {
+    if (!await rollAttack(this.actor as Actor.Implementation, weapon, { opportunity: this.#opportunity().on })) return;
+    this.#opportunityClick = null;
+    await this.render({ parts: ["play"] });
+  }
+
   static async #attack(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const weapon = weaponOf(this.actor as Actor.Implementation, target.dataset["itemId"] ?? "");
-    if (weapon) await rollAttack(this.actor as Actor.Implementation, weapon);
+    if (weapon) await this.#rollAttack(weapon);
   }
 
   /** Damage with no attack card: the sheet cannot know whether it was a critical, so it asks (mockup 2). */
   static async #damage(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const weapon = weaponOf(this.actor as Actor.Implementation, target.dataset["itemId"] ?? "");
     if (!weapon) return;
+    const opportunity = this.#opportunity().on;
     const crit = await askCritical(weapon.name);
-    if (crit !== null) await rollDamage(this.actor as Actor.Implementation, weapon, { crit });
+    if (crit !== null) await rollDamage(this.actor as Actor.Implementation, weapon, { crit, opportunity });
   }
 
   /** The Play tab's damage-type tag steps through the weapon's types (mockup 1: the blaster's Energy / Stun). */
@@ -841,7 +871,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const item = weaponOf(this.actor as Actor.Implementation, id);
     if (!item) return;
     const actor = this.actor as Actor.Implementation;
-    if (item.type === "weapon") await rollAttack(actor, item as Item.Implementation);
+    if (item.type === "weapon") await this.#rollAttack(item as Item.Implementation);
     else if (item.type === "forcePower") await this.#powerRoll(item as Item.Implementation, event.shiftKey);
     else await postItem(actor, item as Item.Implementation);
   }
