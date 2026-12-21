@@ -530,6 +530,8 @@
     &.granted { border-style: dotted; }
     &.empty { border-style: dashed; border-color: var(--hc-accent-line); color: var(--hc-muted); }
   }
+  .slot.hp-edit { padding: 2px 4px 2px 9px; }
+  .slot.hp-edit input { width: 4ch; height: auto; padding: 2px 4px; font: 13px var(--hc-font-num); text-align: center; color: var(--hc-text); background: var(--hc-raised); border: 1px solid var(--hc-border); border-radius: 4px; box-shadow: none; }
   // An empty slot in Edit mode opens the browser (mockup 1).
   button.slot.empty {
     flex: none;

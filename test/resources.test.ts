@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { untyped } from "../src/rules/modifiers.ts";
 import {
-  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitPointMax, hpEntry, hpState, languages, spokenLanguages, tradeLanguage,
+  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitDieEntry, hitPointMax, hpEntry, hpState, languages, spokenLanguages, tradeLanguage,
 } from "../src/rules/resources.ts";
 
 describe("Force Points per day (episode-vii)", () => {
@@ -57,6 +57,14 @@ describe("the sheet's hit point box", () => {
   });
   it("changes nothing on anything else", () => {
     expect(["", "abc", "5d6", "-", "+-3", "4.5"].map((t) => hpEntry(t, 30))).toEqual([null, null, null, null, null, null]);
+  });
+});
+
+describe("a level's hit die result as typed", () => {
+  it("is a whole number from 1 to the die", () => {
+    expect(["1", " 7 ", "10"].map((t) => hitDieEntry(t, 10))).toEqual([1, 7, 10]);
+    expect(["", "0", "11", "-3", "+2", "4.5", "six"].map((t) => hitDieEntry(t, 10))).toEqual([null, null, null, null, null, null, null]);
+    expect(hitDieEntry("7", 6)).toBeNull();
   });
 });
 

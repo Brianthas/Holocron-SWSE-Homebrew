@@ -1,4 +1,4 @@
-/* global document, game, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
+/* global document, game, ui, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
 // The character sheet (mockup 1, first slice), driven through its own controls on the rendered DOM.
 // pack-docs: species/bothan, species/jawa, classes/jedi, weapons/blaster-pistol
 //
@@ -315,6 +315,53 @@ const rolled = actor._source.system.progression[2]?.hitPoints;
 check("Soldier 1 from the compendium, rolled: the class item is added, the roll is posted, and its die is the level's hit points", soldier && actor._source.system.progression[2].class === soldier.id
   && hpRoll.flavor === "Level 3 hit points (Soldier)" && hpRoll.rolls[0].total === rolled && rolled >= 1 && rolled <= 10 && actor.system.hpMax.total === 36 + rolled,
   { soldier: soldier?.id, rolled, flavor: hpRoll.flavor, max: actor.system.hpMax.total });
+
+// A taken level's hit points changed afterwards: typed, refused, at the average, rolled. Level 1's are the class's.
+{
+  const hpAt = (n) => actor._source.system.progression[n - 1].hitPoints;
+  const box = () => el().querySelector('[data-level-hp="3"]');
+  const type = (value) => { box().value = value; box().dispatchEvent(new Event("change", { bubbles: true })); };
+  // The update itself is awaited: a redraw left over from the roll above can come first.
+  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  type("9");
+  await updated;
+  await sheet.render();
+  const typed = [hpAt(3), actor.system.hpMax.total];
+  const warned = [];
+  const real = ui.notifications.warn;
+  ui.notifications.warn = (message) => { warned.push(message); };
+  for (const bad of ["11", "0", "six"]) {
+    type(bad);
+    await sheet.render();
+  }
+  ui.notifications.warn = real;
+  const kept = [hpAt(3), box().value];
+  await act('[data-action="setLevelHp"][data-mode="average"][data-level="3"]');
+  const average = [hpAt(3), actor.system.hpMax.total];
+  const again = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+  await actor.update({ "system.progression": actor.system.toObject().progression.map((e, i) => (i === 2 ? { ...e, hitPoints: 0 } : e)) });
+  await sheet.render();
+  const blank = box().value;
+  await act('[data-action="setLevelHp"][data-mode="roll"][data-level="3"]');
+  const reroll = await again;
+  check("a taken level's hit points can be typed (9: maximum 45), taken at the average (6: 42) or rolled again to chat; past the die, 0 and words are refused; 0 shows as blank; level 1 has no box",
+    typed.join() === "9,45" && warned.length === 3 && warned[0] === "Level 3's hit points are a whole number from 1 to 10, before Constitution." && kept.join() === "9,9" && average.join() === "6,42" && blank === ""
+    && reroll.flavor === "Level 3 hit points (Soldier)" && reroll.rolls[0].total === hpAt(3) && hpAt(3) >= 1 && actor.system.hpMax.total === 36 + hpAt(3) && !el().querySelector('[data-level-hp="1"]') && hpAt(2) === 6,
+    { typed, warned, kept, average, blank, reroll: [reroll.flavor, reroll.rolls[0].total, hpAt(3)] });
+  await reroll.delete();
+  // Two levels changed before either is saved: both are kept.
+  let saves = 0;
+  const both = new Promise((resolve) => {
+    const id = Hooks.on("updateActor", () => { if (++saves === 2) { Hooks.off("updateActor", id); resolve(); } });
+  });
+  type("8");
+  el().querySelector('[data-level-hp="2"]').value = "7";
+  el().querySelector('[data-level-hp="2"]').dispatchEvent(new Event("change", { bubbles: true }));
+  await both;
+  await sheet.render();
+  check("hit points for levels 3 and 2 changed one straight after the other are both kept: 8 and 7, maximum 45", hpAt(3) === 8 && hpAt(2) === 7 && actor.system.hpMax.total === 45,
+    { three: hpAt(3), two: hpAt(2), max: actor.system.hpMax.total });
+}
 
 await clickAndRender('[data-action="levelUpStart"]');
 await clickAndRender('[data-action="levelClass"][data-class-id="' + jedi + '"]');

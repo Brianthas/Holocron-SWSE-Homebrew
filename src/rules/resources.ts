@@ -22,6 +22,12 @@ export const darkSideMax = (wisdomScore: number): number => Math.ceil(wisdomScor
 /** Taking the average instead of rolling a level's hit die: floor(die / 2) + 1 (rulings.md, Hit points). */
 export const averageHitDie = (die: number): number => Math.floor(die / 2) + 1;
 
+/** A level's hit die result as typed: a whole number from 1 to the die's size, or null for anything else. */
+export function hitDieEntry(text: string, die: number): number | null {
+  const n = /^\d+$/.test(text.trim()) ? Number(text) : 0;
+  return n >= 1 && n <= die ? n : null;
+}
+
 /**
  * Maximum hit points: the starting class's level-1 hit points, each later level's die result, the CON
  * modifier once per level, and bonuses such as Toughness (rulings.md, Hit points and healing).

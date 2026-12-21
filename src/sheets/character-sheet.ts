@@ -30,7 +30,7 @@ import {
 } from "../rules/build.ts";
 import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts";
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
-import { averageHitDie, firstAidDc, hpEntry, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
+import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { openSheetSettings } from "./settings.ts";
 import { askTable, enteredDice, rollsAtTable } from "../dice/table.ts";
@@ -79,7 +79,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       toggleStance: CharacterSheet.#toggleStance, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
-      fillSlot: CharacterSheet.#fillSlot, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
+      fillSlot: CharacterSheet.#fillSlot, setLevelHp: CharacterSheet.#setLevelHp, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
     },
   };
 
@@ -106,6 +106,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
+  #progressionWrites: Promise<void> = Promise.resolve();
   /** Force powers, techniques, secrets, talents, feats and armor shown open, by item id. */
   #expanded = new Set<string>();
   /** Play mode: the pickers for languages still to be chosen are open, until none is left. */
@@ -249,11 +250,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         const level = i + 1;
         const picks = this.#increasePicks.get(level) ?? [];
         const due = ABILITY_INCREASE_LEVELS.includes(level) && entry.increases.length < 2;
+        const die = (cls?.system as { hitDie?: number } | undefined)?.hitDie ?? 0;
         return {
           level,
           className: cls?.name ?? "Missing class",
           classLevel: s.progression.slice(0, level).filter((e) => e.class === entry.class).length,
-          hitPoints: i === 0 ? `${(cls?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0} (level 1)` : `${entry.hitPoints} (1d${(cls?.system as { hitDie?: number } | undefined)?.hitDie ?? "?"})`,
+          hitPoints: i === 0 ? `${(cls?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0} (level 1)` : entry.hitPoints ? `${entry.hitPoints} (1d${die || "?"})` : "",
+          hpEdit: editMode && i > 0 && die ? { die, average: averageHitDie(die), value: entry.hitPoints || "" } : null,
           increases: entry.increases.map((a) => ABILITY_LABELS[a as AbilityKey] ?? a).join(", "),
           increaseDue: due,
           increaseOptions: due ? ABILITIES.map((a) => ({ key: a, label: ABILITY_LABELS[a], picked: picks.includes(a) })) : [],
@@ -331,6 +334,14 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       const option = classSelect.selectedOptions[0];
       if (!option?.value) return;
       await this.#chooseClass({ name: option.text, die: Number(option.dataset["die"]) || 0, uuid: option.value });
+    });
+    for (const box of this.element.querySelectorAll<HTMLInputElement>("input[data-level-hp]")) box.addEventListener("change", async () => {
+      const level = Number(box.dataset["levelHp"]);
+      const die = Number(box.dataset["die"]);
+      const next = hitDieEntry(box.value, die);
+      if (next !== null) return this.#saveLevelHp(level, next);
+      ui.notifications?.warn(`Level ${level}'s hit points are a whole number from 1 to ${die}, before Constitution.`);
+      await this.render({ parts: ["build"] });
     });
     const input = this.element.querySelector<HTMLInputElement>("input.hp-input");
     input?.addEventListener("change", async () => {
@@ -582,7 +593,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   async #chooseClass(ref: ClassRef): Promise<void> {
     if ((this.actor.system as CharacterModel).progression.length === 0) {
       this.#levelUp = null;
-      await this.#takeLevel(ref, 0);
+      await this.#takeLevel(ref, 1, 0);
       return;
     }
     this.#levelUp = { step: "hp", ref };
@@ -637,8 +648,21 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
   }
 
-  /** Adds the level: the class item from the compendium if the character does not have it, then the progression entry. */
-  async #takeLevel(ref: ClassRef, hitPoints: number): Promise<void> {
+  /**
+   * Changes the levels. An update replaces the whole list, so changes wait for each other: two quick ones would
+   * otherwise start from the same list and the second would undo the first. `change` returns false for no change.
+   */
+  #editProgression(change: (progression: ReturnType<CharacterModel["toObject"]>["progression"]) => boolean): Promise<void> {
+    const write = this.#progressionWrites.then(async () => {
+      const progression = (this.actor.system as CharacterModel).toObject().progression;
+      if (this.isEditable && change(progression)) await this.actor.update({ "system.progression": progression } as never);
+    });
+    this.#progressionWrites = write.catch(() => undefined);
+    return write;
+  }
+
+  /** Adds this level: the class item from the compendium if the character does not have it, then the progression entry. */
+  async #takeLevel(ref: ClassRef, level: number, hitPoints: number): Promise<void> {
     let itemId = ref.itemId;
     if (!itemId && ref.uuid) {
       const source = await fromUuid(ref.uuid) as Item.Implementation | null;
@@ -647,12 +671,15 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       itemId = created?.id ?? undefined;
     }
     if (!itemId) return;
-    const progression = (this.actor.system as CharacterModel).toObject().progression;
-    const first = !progression.some((e) => e.class === itemId);
-    progression.push({ class: itemId, hitPoints, increases: [] });
-    this.#levelUp = null;
-    await this.actor.update({ "system.progression": progression } as never);
-    if (first) await this.#grantStartingFeat(itemId);
+    const cls = itemId;
+    let first = false;
+    await this.#editProgression((progression) => {
+      if (progression.length !== level - 1) return false;
+      first = !progression.some((e) => e.class === cls);
+      progression.push({ class: cls, hitPoints, increases: [] });
+      return true;
+    });
+    if (first) await this.#grantStartingFeat(cls);
   }
 
   /** "A base class grants its starting feat ... at its level 1" (rulings.md, Classes): added from the Feats compendium unless the character has it. */
@@ -690,30 +717,51 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const state = this.#levelUp;
     if (state?.step !== "hp") return;
     const { ref } = state;
-    let hitPoints = averageHitDie(ref.die);
-    if (target.dataset["mode"] === "roll") {
-      const level = (this.actor.system as CharacterModel).level + 1;
-      // At the table the die's face is entered; closing the entry takes no level.
-      let formula = `1d${ref.die}`;
-      if (rollsAtTable(this.actor as Actor.Implementation)) {
-        const entry = await askTable({ title: `Level ${level} hit points`, what: `1d${ref.die}`, faceLabel: `d${ref.die} face`, faces: ref.die, modifier: 0, allowTotal: false });
-        if (!entry) return;
-        if (entry !== "foundry") formula = enteredDice(formula, entry.face ?? 0);
-      }
-      const roll = await new Roll(formula).evaluate();
-      await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.actor as Actor.Stored }), flavor: `Level ${level} hit points (${ref.name})` });
-      hitPoints = roll.total ?? hitPoints;
-    }
-    await this.#takeLevel(ref, hitPoints);
+    const level = (this.actor.system as CharacterModel).level + 1;
+    // Cleared first, so a second click takes and rolls nothing.
+    this.#levelUp = null;
+    const hitPoints = await this.#hitDie(target.dataset["mode"], level, ref);
+    if (hitPoints !== null) return this.#takeLevel(ref, level, hitPoints);
+    this.#levelUp = state;
+    await this.render();
   }
 
-  /** Removes the last level. Its class item stays on the character. */
-  static async #removeLevel(this: CharacterSheet): Promise<void> {
-    if (!this.isEditable) return;
-    const progression = (this.actor.system as CharacterModel).toObject().progression;
-    if (!progression.length) return;
-    progression.pop();
-    await this.actor.update({ "system.progression": progression } as never);
+  /** The average, or with mode "roll" a roll posted to chat. At the table the die's face is entered; closing the entry gives null. */
+  async #hitDie(mode: string | undefined, level: number, cls: { name: string; die: number }): Promise<number | null> {
+    if (mode !== "roll") return averageHitDie(cls.die);
+    let formula = `1d${cls.die}`;
+    if (rollsAtTable(this.actor as Actor.Implementation)) {
+      const entry = await askTable({ title: `Level ${level} hit points`, what: formula, faceLabel: `d${cls.die} face`, faces: cls.die, modifier: 0, allowTotal: false });
+      if (!entry) return null;
+      if (entry !== "foundry") formula = enteredDice(formula, entry.face ?? 0);
+    }
+    const roll = await new Roll(formula).evaluate();
+    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.actor as Actor.Stored }), flavor: `Level ${level} hit points (${cls.name})` });
+    return roll.total ?? null;
+  }
+
+  /** Edit mode: a taken level's hit points again, at the average or rolled. */
+  static async #setLevelHp(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    if (!this.#editMode || !this.isEditable) return;
+    const level = Number(target.dataset["level"]);
+    const cls = this.actor.items.get((this.actor.system as CharacterModel).progression[level - 1]?.class ?? "");
+    if (!cls) return;
+    const hitPoints = await this.#hitDie(target.dataset["mode"], level, { name: cls.name ?? "", die: (cls.system as { hitDie: number }).hitDie });
+    if (hitPoints !== null) await this.#saveLevelHp(level, hitPoints);
+  }
+
+  #saveLevelHp(level: number, hitPoints: number): Promise<void> {
+    return this.#editProgression((progression) => {
+      const entry = progression[level - 1];
+      if (entry) entry.hitPoints = hitPoints;
+      return Boolean(entry);
+    });
+  }
+
+  /** Removes the level on the button if it is still the last. Its class item stays on the character. */
+  static async #removeLevel(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    const level = Number(target.dataset["level"]);
+    await this.#editProgression((progression) => level > 0 && progression.length === level && Boolean(progression.pop()));
   }
 
   /** Picks or unpicks an ability for a level's +1 and +1: two different abilities. */
@@ -730,12 +778,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #increaseSave(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const level = Number(target.dataset["level"]);
     const picks = this.#increasePicks.get(level) ?? [];
-    const progression = (this.actor.system as CharacterModel).toObject().progression;
-    const entry = progression[level - 1];
-    if (!entry || picks.length !== 2 || picks[0] === picks[1]) return;
-    entry.increases = [...picks];
+    if (picks.length !== 2 || picks[0] === picks[1]) return;
     this.#increasePicks.delete(level);
-    await this.actor.update({ "system.progression": progression } as never);
+    await this.#editProgression((progression) => {
+      const entry = progression[level - 1];
+      if (entry) entry.increases = [...picks];
+      return Boolean(entry);
+    });
   }
 
   /** A skill check: the dialog (Normal or a Force Point's advantage, other modifier); Shift+click rolls straight away. */

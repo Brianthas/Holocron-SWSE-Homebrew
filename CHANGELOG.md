@@ -390,6 +390,8 @@
   compendium. The padlock there edits each of those numbers, its bonuses and its text. For a
   Beskar'gam upgrade, type its Damage Reduction there and set Not against to Reduces all damage.
 - A bonus to an ability score made in a talent's or feat's window never counted. It does now.
+- In Edit mode each level after the first in Progression has its hit points in a box, with buttons to take the
+  average or roll again. A level with none set says so; it read 0.
 - Kinetic Combat has its action and target, which the converted power had left blank. A copy a
   character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.

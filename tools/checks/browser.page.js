@@ -337,7 +337,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     await granted;
     await s2.render();
   }
-  const slotsAt = (level) => [...q(`.level-row[data-level="${level}"]`).querySelectorAll(".slot")].filter((x) => !x.querySelector(".hp-result"))
+  const slotsAt = (level) => [...q(`.level-row[data-level="${level}"]`).querySelectorAll(".slot")].filter((x) => !x.matches(".hp-edit") && !x.querySelector(".hp-result"))
     .map((x) => `${x.querySelector(".kind").textContent}: ${x.textContent.replace(x.querySelector(".kind").textContent, "").trim()}${x.classList.contains("granted") ? " (granted)" : ""}`);
   const level1 = slotsAt(1);
   check("level 1 Jedi on a Human: the starting feat Force Sensitivity is granted, with empty species feat, feat and talent slots",
