@@ -1,0 +1,21 @@
+{{#*inline "grouped"}}
+{{#each groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+{{/inline}}
+<section class="block" data-block="changes">
+  <div class="section-head"><h3>What it adds</h3></div>
+  {{#each edit.changes}}
+  <div class="change" data-change="{{id}}">
+    {{#if other}}<span class="other">{{other}}</span>{{else}}
+    {{#if amount}}<input type="text" class="amount" id="{{@root.rootId}}-{{id}}-amount" data-part="amount" value="{{amount.value}}" aria-label="Amount">{{/if}}
+    <select class="kind" id="{{@root.rootId}}-{{id}}-kind" data-part="kind" aria-label="Kind">{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <select class="target" id="{{@root.rootId}}-{{id}}-target" data-part="target" aria-label="Applies to">{{> grouped}}</select>
+    {{/if}}
+    <button type="button" class="x" data-action="removeChange" aria-label="Remove" data-tooltip="Remove"><i class="fa-solid fa-xmark" inert></i></button>
+    {{#if typed}}
+    <input type="text" class="bonus-type" id="{{@root.rootId}}-{{id}}-type" data-part="bonusType" value="{{typed.type}}" placeholder="Bonus type" aria-label="Bonus type" data-tooltip="Two bonuses of one type, like competence, do not add up: the higher counts. Blank always adds.">
+    <input type="text" class="condition" id="{{@root.rootId}}-{{id}}-condition" data-part="condition" value="{{typed.condition}}" placeholder="Only when... (blank: always)" aria-label="Condition" data-tooltip="A bonus with a condition is listed with the total, and not added to it.">
+    {{/if}}
+  </div>
+  {{/each}}
+  <button type="button" class="add" data-action="addChange"><i class="fa-solid fa-plus" inert></i> Add a bonus</button>
+</section>

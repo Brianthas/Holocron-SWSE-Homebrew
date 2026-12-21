@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
-import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector } from "../../../src/effects/selectors.ts";
+import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, phaseOf } from "../../../src/effects/selectors.ts";
 import { BANNED_TREES, REMOVED_POWERS } from "../rules.ts";
 import { fileName } from "./pack.ts";
 import { classTable } from "./rules-tables.ts";
@@ -127,7 +127,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
         const value = change["value"];
         const bonusType = change["bonusType"];
         // character.ts derives ability scores between the two phases.
-        const phase = change["type"] === "bonus" && key.startsWith("ability.") ? "initial" : "derived";
+        const phase = phaseOf(String(change["type"]), key);
         if (change["phase"] !== phase) fail(`${at}: phase ${JSON.stringify(change["phase"])}, expected "${phase}"`);
         if (typeof change["condition"] !== "string" || (change["type"] !== "bonus" && change["condition"])) fail(`${at}: only a bonus takes a condition`);
         if (typeof bonusType !== "string" || (change["type"] !== "bonus" && bonusType)) fail(`${at}: only a bonus takes a bonus type`);

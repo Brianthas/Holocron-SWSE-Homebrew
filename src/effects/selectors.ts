@@ -40,6 +40,9 @@ export const isChoiceSelector = (key: string): boolean =>
 export const fillChoice = (key: string, choice: string): string | null =>
   !key.includes(CHOICE_TOKEN) ? key : choice ? key.replace(CHOICE_TOKEN, choice) : null;
 
+/** Ability bonuses apply in core's "initial" phase, before ability scores are derived (data/actor/character.ts); the rest in "derived". */
+export const phaseOf = (type: string, key: string): "initial" | "derived" => (type === "bonus" && key.startsWith("ability.") ? "initial" : "derived");
+
 /**
  * Grants: facts a document gives a character, as a kind and a value. The kinds are closed; the
  * values are checked where each kind is read (a skill key, a flag).

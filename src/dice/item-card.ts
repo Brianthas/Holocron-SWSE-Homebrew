@@ -1,3 +1,4 @@
+import { armorPost } from "../sheets/armor-info.ts";
 import { nameWithChoice } from "../sheets/choice.ts";
 import { powerPost } from "./force.ts";
 
@@ -9,7 +10,7 @@ export async function postItem(actor: Actor.Implementation, item: Item.Implement
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     flavor: `${escape(nameWithChoice(item))}${data.action ? ` (${escape(data.action)})` : ""}`,
-    content: `<div class="holocron-item">${item.type === "forcePower" ? powerPost(item, actor) : data.description ?? ""}</div>`,
+    content: `<div class="holocron-item">${item.type === "forcePower" ? powerPost(item, actor) : item.type === "armor" ? armorPost(item) : data.description ?? ""}</div>`,
     flags: { holocron: { item: { uuid: item.uuid } } },
   } as never);
   return (message as ChatMessage.Implementation | undefined) ?? null;

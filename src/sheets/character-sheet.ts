@@ -10,6 +10,7 @@ import { postItem } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem, powerLevels } from "./add-item.ts";
+import { armorInfo } from "./armor-info.ts";
 import { featInfo } from "./feat-info.ts";
 import { featureInfo, powerInfo, type PowerFields } from "./power-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
@@ -90,7 +91,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     force: { template: `${TEMPLATES}/force.hbs`, templates: [`${ITEM_TEMPLATES}/power-info.hbs`], scrollable: [""] },
     talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
     build: { template: `${TEMPLATES}/build.hbs`, scrollable: [""] },
-    inventory: { template: `${TEMPLATES}/inventory.hbs`, scrollable: [""] },
+    inventory: { template: `${TEMPLATES}/inventory.hbs`, templates: [`${ITEM_TEMPLATES}/armor-info.hbs`], scrollable: [""] },
     effects: { template: `${TEMPLATES}/effects.hbs`, scrollable: [""] },
     notes: { template: `${TEMPLATES}/notes.hbs`, scrollable: [""] },
   };
@@ -105,7 +106,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
-  /** Force powers, techniques, secrets, talents and feats shown open, by item id. */
+  /** Force powers, techniques, secrets, talents, feats and armor shown open, by item id. */
   #expanded = new Set<string>();
   /** Play mode: the pickers for languages still to be chosen are open, until none is left. */
   #pickingLanguage = false;
@@ -262,7 +263,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         };
       }),
       levelUp: await this.#levelUpContext(),
-      inventory: this.#inventoryContext(droid),
+      inventory: await this.#inventoryContext(droid),
       force: await this.#forceContext(taken),
       treeAccess: await this.#treeAccessContext(),
       effects: this.#effectsContext(),
@@ -346,7 +347,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     redrawAttacks();
   }
 
-  /** A weapon's name opens its window, and in Edit mode a talent's or feat's pencil does. */
+  /** A weapon's name opens its window, and in Edit mode the pencil on a talent, feat, Force power or armor does. */
   static async #openItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item) await HolocronItemSheet.open(item as Item.Implementation);
@@ -379,7 +380,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /** Capacity, and the gear lists by type. Droid systems show only for a droid species (mockup 1). */
-  #inventoryContext(droid: boolean) {
+  async #inventoryContext(droid: boolean) {
     const s = this.actor.system as CharacterModel;
     const bar = (used: number, b: { total: number }, label: string) => ({
       used, total: b.total, over: used > b.total, percent: b.total > 0 ? Math.min(100, Math.round((used / b.total) * 100)) : used ? 100 : 0, tooltip: breakdownHtml(label, b as never),
@@ -394,7 +395,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       kit: bar(s.slotsUsed.kit, s.slots.kit, "Kit slots"),
       weapons: of("weapon").map((i) => carried(i as Item.Implementation)),
       equipment: of("equipment").map((i) => carried(i as Item.Implementation)),
-      armor: of("armor").map((i) => ({ id: i.id, name: i.name, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient })),
+      armor: await Promise.all(of("armor").map(async (i) => ({
+        id: i.id, name: i.name, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient,
+        info: this.#expanded.has(i.id ?? "") ? await armorInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
+      }))),
       droidSystems: droid ? of("droidSystem").map((i) => ({ id: i.id, name: i.name, installed: (i.system as { installed?: boolean }).installed === true })) : null,
       credits: s.credits,
     };

@@ -1,0 +1,26 @@
+<section class="hc-item-body">
+  {{#if edit}}
+  <section class="block" data-block="facts">
+    <div class="section-head"><h3>The armor</h3></div>
+    <div class="field"><label for="{{rootId}}-reflex">Reflex uses</label>
+      <select id="{{rootId}}-reflex" data-field="system.reflex.ability"><option value="">A number</option>{{#each edit.abilities}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <span class="hint">Takes the place of the Dexterity modifier while worn.</span></div>
+    {{#if edit.flat}}
+    <div class="field"><label for="{{rootId}}-flat">Number</label><input id="{{rootId}}-flat" type="text" inputmode="numeric" data-field="system.reflex.flat" value="{{edit.flat.value}}"></div>
+    {{/if}}
+    <div class="field"><label for="{{rootId}}-dr">Damage Reduction</label><input id="{{rootId}}-dr" type="text" inputmode="numeric" data-field="system.damageReduction" value="{{edit.damageReduction}}"></div>
+    <div class="field"><label for="{{rootId}}-bypass">Not against</label>
+      <select id="{{rootId}}-bypass" data-field="system.drBypass"><option value="">Reduces all damage</option>{{#each edit.groups}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="field"><label for="{{rootId}}-speed">Speed penalty</label><input id="{{rootId}}-speed" type="text" inputmode="numeric" data-field="system.speedPenalty" value="{{edit.speedPenalty}}">
+      <span class="hint">In feet. Shown only: the sheet does not track speed.</span></div>
+    <div class="field"><label for="{{rootId}}-check">Check penalty</label><input id="{{rootId}}-check" type="text" inputmode="numeric" data-field="system.armorCheckPenalty" value="{{edit.armorCheckPenalty}}"></div>
+  </section>
+  {{> "systems/holocron/templates/item/changes.hbs"}}
+  <section class="block" data-block="text">
+    <div class="section-head"><h3>Text</h3></div>
+    <prose-mirror name="system.description" value="{{description.source}}" toggled>{{{description.enriched}}}</prose-mirror>
+  </section>
+  {{else}}
+  {{> "systems/holocron/templates/item/armor-info.hbs" info}}
+  {{/if}}
+</section>

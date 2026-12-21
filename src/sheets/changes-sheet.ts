@@ -1,0 +1,92 @@
+import { describeChange, targetText } from "../effects/describe.ts";
+import { phaseOf } from "../effects/selectors.ts";
+import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, targetGroups, type ChangeKind } from "../effects/targets.ts";
+import { capital, changesOf, type StoredChange } from "./feat-info.ts";
+import { HolocronItemSheet } from "./item-sheet.ts";
+
+export const option = (value: string, label: string, current: string) => ({ value, label, selected: value === current });
+
+/** An item window whose edit view holds the bonus editor (templates/item/changes.hbs), which writes the item's own effects. */
+export abstract class ChangesSheet extends HolocronItemSheet {
+  static override DEFAULT_OPTIONS: typeof HolocronItemSheet.DEFAULT_OPTIONS = {
+    actions: { addChange: ChangesSheet.#addChange, removeChange: ChangesSheet.#removeChange },
+  };
+
+  /** The editor's rows. `picks`: what the item's own choice picks, if it has one. */
+  protected changesContext(picks: "group" | "skill" | null) {
+    return changesOf(this.item as Item.Implementation).map(({ effect, index, change }) => {
+      const kind = kindOf(change);
+      const id = `${effect.id}.${index}`;
+      if (!kind) return { id, other: describeChange(change) };
+      const current = String(kind === "trained" || kind === "rule" ? change.value : change.key);
+      const groups = targetGroups(kind, picks);
+      // A key the editor does not offer (speed, a choice the item no longer has) stays until changed.
+      if (!groups.some((g) => g.options.some((o) => o.value === current))) groups.unshift({ label: "Set now", options: [{ value: current, label: targetText(current) ?? current }] });
+      return {
+        id, amount: kind === "bonus" || kind === "dice" ? { value: String(change.value) } : null, typed: kind === "bonus" ? { type: change.bonusType, condition: change.condition } : null,
+        kinds: Object.entries(CHANGE_KINDS).map(([value, label]) => option(value, label, kind)),
+        groups: groups.map((g) => ({ label: g.label, options: g.options.map((o) => option(o.value, capital(o.label), current)) })),
+      };
+    });
+  }
+
+  /** Writes one change, or with null takes it away; an effect left with none goes too. */
+  async #writeChange(id: string, patch: Partial<StoredChange> | null): Promise<void> {
+    const [effectId = "", index] = id.split(".");
+    const effect = this.item.effects.get(effectId);
+    if (!effect) return;
+    const { changes } = effect.toObject().system as unknown as { changes: StoredChange[] };
+    const change = changes[Number(index)];
+    if (!patch) changes.splice(Number(index), 1);
+    else if (change) {
+      Object.assign(change, patch);
+      change.phase = phaseOf(change.type, change.key);
+    }
+    if (changes.length) await effect.update({ "system.changes": changes } as never);
+    else await effect.delete();
+  }
+
+  protected override async saveField(input: HTMLInputElement): Promise<void> {
+    const { part } = input.dataset;
+    if (part) await this.#saveChange(input.closest<HTMLElement>("[data-change]")?.dataset["change"] ?? "", part, input.value.trim());
+    else await super.saveField(input);
+  }
+
+  async #saveChange(id: string, part: string, value: string): Promise<void> {
+    const kind = changesOf(this.item as Item.Implementation).filter((c) => `${c.effect.id}.${c.index}` === id).map((c) => kindOf(c.change))[0];
+    if (!kind) return;
+    if (part === "kind") return this.#writeChange(id, { ...NEW_CHANGE[value as ChangeKind], bonusType: "", condition: "" });
+    if (part === "target") return this.#writeChange(id, kind === "trained" || kind === "rule" ? { value } : { key: value });
+    if (part === "bonusType" || part === "condition") return this.#writeChange(id, { [part]: value });
+    if (part !== "amount" || (kind !== "bonus" && kind !== "dice")) return;
+    const amount = readAmount(kind, value, (expression) => Roll.safeEval(expression));
+    if (amount === null) {
+      ui.notifications?.warn(kind === "dice" ? `Extra dice are a whole number, like 1; "${value}" is not.`
+        : `A bonus is a whole number, or a formula with @level that gives one at every level, like floor(@level / 2); "${value}" is not.`);
+      await this.render();
+      return;
+    }
+    await this.#writeChange(id, { value: amount });
+  }
+
+  /** A bonus is labelled by its effect's name in every total, so an effect named for the item is renamed with it. */
+  override async _processSubmitData(event: never, form: never, submitData: never, options: never) {
+    const was = this.item.name;
+    const result = await super._processSubmitData(event, form, submitData, options);
+    const named = this.item.name === was ? [] : this.item.effects.filter((e) => e.name === was);
+    if (named.length) await this.item.updateEmbeddedDocuments("ActiveEffect", named.map((e) => ({ _id: e.id, name: this.item.name })) as never);
+    return result;
+  }
+
+  static async #addChange(this: ChangesSheet): Promise<void> {
+    const { bonus } = NEW_CHANGE;
+    const change = { ...bonus, phase: phaseOf(bonus.type, bonus.key), bonusType: "", condition: "" };
+    const effect = this.item.effects.contents.at(-1);
+    if (effect) await effect.update({ "system.changes": [...(effect.toObject().system as unknown as { changes: StoredChange[] }).changes, change] } as never);
+    else await this.item.createEmbeddedDocuments("ActiveEffect", [{ name: this.item.name, img: "icons/svg/aura.svg", transfer: true, system: { changes: [change] } }] as never);
+  }
+
+  static async #removeChange(this: ChangesSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    await this.#writeChange(target.closest<HTMLElement>("[data-change]")?.dataset["change"] ?? "", null);
+  }
+}

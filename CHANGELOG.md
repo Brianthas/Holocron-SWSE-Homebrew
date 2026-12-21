@@ -382,6 +382,14 @@
   compendium. The padlock there edits its action, target, descriptors, DCs and text. DCs are kept lowest first.
 - Every Force power's card highlights only the highest DC reached. 25 powers were marked cumulative and
   highlighted every DC reached, which read as if the rows add up; the mark is gone.
+- A click on armor's name on the Inventory tab opens it in place: what stands in for Dexterity in Reflex,
+  Damage Reduction and what gets through it, speed and check penalties, its bonuses and whether they
+  count now, and the rest of its text. Without Armor Proficiency it says the armor gives no benefit. A
+  button sends it to chat. The speed penalty is shown only: the sheet does not track speed.
+- In Edit mode the pencil on armor opens its window, which shows the same and also opens from the
+  compendium. The padlock there edits each of those numbers, its bonuses and its text. For a
+  Beskar'gam upgrade, type its Damage Reduction there and set Not against to Reduces all damage.
+- A bonus to an ability score made in a talent's or feat's window never counted. It does now.
 - Kinetic Combat has its action and target, which the converted power had left blank. A copy a
   character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.

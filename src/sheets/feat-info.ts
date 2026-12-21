@@ -46,12 +46,15 @@ async function takenContext(item: Item.Implementation, owner: Actor.Implementati
   return { options: all.map((o) => ({ ...o, selected: o.value === choice })), chosen: Boolean(choice), none: all.length ? "" : none };
 }
 
-/** Each change in words, and whether it counts: not while it waits for a choice, is conditional, or is switched off. */
-function addsContext(item: Item.Implementation, owner: Actor.Implementation | null) {
+/**
+ * Each change in words, and whether it counts: not while it waits for a choice, is conditional, or is
+ * switched off. `idle`: why none of them count, if the item is not in use.
+ */
+export function addsContext(item: Item.Implementation, owner: Actor.Implementation | null, idle = "") {
   const { choice } = fieldsOf(item);
   return changesOf(item).map(({ effect, change }) => {
     const key = fillChoice(change.key, choice);
-    const why = effect.disabled ? "Switched off" : key === null ? "Waits for the choice above" : change.type === "bonus" && change.condition ? "Listed with the total, not added to it" : "";
+    const why = effect.disabled ? "Switched off" : idle ? idle : key === null ? "Waits for the choice above" : change.type === "bonus" && change.condition ? "Listed with the total, not added to it" : "";
     return { text: capital(describeChange({ ...change, key: key ?? change.key })), why: owner ? why : "", counts: Boolean(owner) && !why };
   });
 }
