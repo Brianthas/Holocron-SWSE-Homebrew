@@ -26,7 +26,6 @@
         "text": "You can make a single melee attack with a Lightsaber against the target. If you beat the target's Reflex Defense by 2 or more, the attack is considered a Critical Hit."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

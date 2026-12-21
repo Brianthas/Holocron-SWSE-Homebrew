@@ -27,7 +27,6 @@
         "text": "The Force Blast deals 5d6 points of damage to the target."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

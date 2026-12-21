@@ -27,7 +27,6 @@
         "text": "The target becomes cold to the touch and more fragile. Reduce the target's Damage Reduction by 20 until the end of your next turn. Additionally, if the target is mechanical or electronic, it automatically moves -1 step along the Condition Track."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

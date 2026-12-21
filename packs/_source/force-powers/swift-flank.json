@@ -29,7 +29,6 @@
         "text": "You can move up to your Speed, +4 squares; this movement does not provoke Attacks of Opportunity. You can then make a single melee attack with a Lightsaber against an adjacent target. If the space you occupy and the space you started in are spaces that Flank the opponent, the opponent is considered to be Flanked for your attack."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

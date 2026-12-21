@@ -27,7 +27,6 @@
         "text": "You drain the energy from the energy cell or cells powering a Huge or smaller weapon or powered object. You completely drain the object of its energy, and it cannot be used until its Energy Cells are replaced. If the object is being powered by a Power Generator, you drain all of the power from that instead."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

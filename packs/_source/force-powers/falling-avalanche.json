@@ -29,7 +29,6 @@
         "text": "You can make a single melee attack with a Lightsaber against the target, provided that it is no more than one size category larger than you. If your attack does damage, you can push the target 4 squares away from you, and then move through spaces your target passed through to end adjacent to your target. Neither your movement nor the target's movement provoke Attacks of Opportunity. You cannot move a target that is Grabbed or Grappled."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

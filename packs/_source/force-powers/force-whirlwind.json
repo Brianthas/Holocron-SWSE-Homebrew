@@ -29,7 +29,6 @@
         "text": "The target takes 4d6 points of Force damage."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

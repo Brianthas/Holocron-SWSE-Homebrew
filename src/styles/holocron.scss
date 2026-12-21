@@ -142,6 +142,9 @@
   .bands tr.dim td { opacity: 0.55; }
 }
 
+// A table in a text sent to chat: core breaks words anywhere, which split "15" over two lines.
+.holocron-item table { overflow-wrap: normal; word-break: normal; }
+
 .holocron-breakdown {
   table {
     margin-top: 4px;

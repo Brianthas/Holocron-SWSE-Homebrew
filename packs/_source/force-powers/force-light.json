@@ -29,7 +29,6 @@
         "text": "Until the start of your next turn, any creature with a Dark Side Score of 1+, that begins its turn within 6 squares of you, automatically takes 4d6 points of Force damage, and takes a -1 penalty on attack rolls. This is an Area Effect."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

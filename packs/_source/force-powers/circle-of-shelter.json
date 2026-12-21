@@ -25,7 +25,6 @@
         "text": "Until the end of your next turn, you and all adjacent allies gain a +5 deflection bonus to Reflex Defense."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

@@ -29,7 +29,6 @@
         "text": "Until the start of your next turn, if you are standing on a low object or in Difficult Terrain, any creature that moves adjacent to you provokes an Attack of Opportunity from you. Additionally, you gain a +5 Force bonus on Attacks of Opportunity (including this one) until the start of your next turn."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

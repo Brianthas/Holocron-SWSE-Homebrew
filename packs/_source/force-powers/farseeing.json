@@ -10,7 +10,6 @@
     "target": "One creature you know or have met with before.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

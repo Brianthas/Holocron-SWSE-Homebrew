@@ -29,7 +29,6 @@
         "text": "You can make a single melee attack with a Lightsaber against the primary target. The attack does normal damage to the primary target and 5 +3d6 points of damage to the secondary target if the attack hits."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

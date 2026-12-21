@@ -29,7 +29,6 @@
         "text": "The target takes 5d6 points of Force damage, and half that amount again at the start of its turn. If your Use the Force check exceeds the target's Fortitude Defense by 5 or more, the target takes half that damage again in the following round."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

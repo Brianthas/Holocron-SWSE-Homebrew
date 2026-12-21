@@ -29,7 +29,6 @@
         "text": "Compare your Use the Force check result to the target's Will Defense. If your Use the Force check result equals or exceeds the target's Will Defense, the target takes 5d8 points of Force damage, and moves -1 step down the Condition Track. Furthermore, the target cannot improve its Condition until the end of your next turn (although other creatures may use abilities to improve the target's Condition)."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

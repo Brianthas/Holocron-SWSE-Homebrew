@@ -38,7 +38,7 @@ const attacker = await character("Cards Attacker", {
   abilities: { dex: { base: 14 } },
   system: { forcePoints: { value: 3 } },
   items: [human,
-    { name: "Probe Lift", type: "forcePower", system: { skill: "useTheForce", descriptors: ["telekinetic"], action: "Standard Action", cumulative: false, copies: 1, ready: 1,
+    { name: "Probe Lift", type: "forcePower", system: { skill: "useTheForce", descriptors: ["telekinetic"], action: "Standard Action", copies: 1, ready: 1,
       bands: [{ dc: 15, text: "Medium" }, { dc: 20, text: "Large" }, { dc: 25, text: "Huge" }] } },
     { name: "Lightsaber", type: "weapon", system: { category: "melee", group: "lightsabers", damage: "3d8", damageTypes: ["Energy"] } },
     { name: "Blaster Pistol", type: "weapon", system: { category: "ranged", group: "pistols", damage: "3d6", damageTypes: ["Energy", "Stun"] } },

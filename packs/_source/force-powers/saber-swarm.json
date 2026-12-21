@@ -29,7 +29,6 @@
         "text": "You can make two Lightsaber melee attacks against a single target. You suffer no additional penalties for these attacks."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

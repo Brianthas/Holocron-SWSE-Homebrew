@@ -9,13 +9,8 @@ describe("Force powers known", () => {
 
 describe("DC bands reached", () => {
   const bands = [{ dc: 15, text: "a" }, { dc: 20, text: "b" }, { dc: 25, text: "c" }];
-  it("meets a DC at exactly its value, and gives only the highest band unless cumulative", () => {
-    expect(bandsReached(bands, 14, false)).toEqual([]);
-    expect(bandsReached(bands, 15, false)).toEqual([0]);
-    expect(bandsReached(bands, 24, false)).toEqual([1]);
-    expect(bandsReached(bands, 25, false)).toEqual([2]);
-    expect(bandsReached(bands, 24, true)).toEqual([0, 1]);
-    expect(bandsReached(bands, 40, true)).toEqual([0, 1, 2]);
+  it("meets a DC at exactly its value, and gives only the highest band", () => {
+    expect([14, 15, 24, 25, 40].map((total) => bandsReached(bands, total))).toEqual([[], [0], [1], [2], [2]]);
   });
 });
 

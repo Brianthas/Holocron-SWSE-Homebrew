@@ -12,7 +12,6 @@
     "target": "One target in your line of sight and within 6 squares of you.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

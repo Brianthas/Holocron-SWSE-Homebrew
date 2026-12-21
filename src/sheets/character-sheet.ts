@@ -11,11 +11,12 @@ import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem, powerLevels } from "./add-item.ts";
 import { featInfo } from "./feat-info.ts";
+import { featureInfo, powerInfo, type PowerFields } from "./power-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
 import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
 import { choiceListOf, nameWithChoice } from "./choice.ts";
 import { CompendiumBrowser, type BrowseTarget } from "../apps/browser.ts";
-import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
+import { FORCE_DESCRIPTORS } from "../config/force.ts";
 import { featureSlots, forcePowersKnown } from "../rules/force.ts";
 import { accessGroups, accessibleTrees } from "../rules/talent-access.ts";
 import { levelLabel, levelsTaken, progressionSlots, type Pick, type SlotKind } from "../rules/slots.ts";
@@ -86,7 +87,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     band: { template: `${TEMPLATES}/band.hbs` },
     tabs: { template: "templates/generic/tab-navigation.hbs" },
     play: { template: `${TEMPLATES}/play.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
-    force: { template: `${TEMPLATES}/force.hbs`, scrollable: [""] },
+    force: { template: `${TEMPLATES}/force.hbs`, templates: [`${ITEM_TEMPLATES}/power-info.hbs`], scrollable: [""] },
     talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
     build: { template: `${TEMPLATES}/build.hbs`, scrollable: [""] },
     inventory: { template: `${TEMPLATES}/inventory.hbs`, scrollable: [""] },
@@ -104,7 +105,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
-  /** Force powers, talents and feats shown open, by item id. */
+  /** Force powers, techniques, secrets, talents and feats shown open, by item id. */
   #expanded = new Set<string>();
 
   redrawAttacks(): void {
@@ -422,20 +423,18 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   async #forceContext(taken: Map<string, number[]>) {
     const actor = this.actor as Actor.Implementation;
     const s = actor.system as CharacterModel;
-    const enrich = (html: string) => foundry.applications.ux.TextEditor.implementation.enrichHTML(html, { relativeTo: actor });
     const byName = (a: Item.Implementation, b: Item.Implementation) => (a.name ?? "").localeCompare(b.name ?? "");
     const items = (type: string) => (actor.items.filter((i) => i.type === type) as Item.Implementation[]).sort(byName);
 
     const trainings = actor.items.filter((i) => i.type === "feat" && i.name === "Force Training").length;
     const perTraining = forcePowersKnown(1, s.scores.int.mod);
     const powers = await Promise.all(items("forcePower").map(async (p) => {
-      // The description carries the power's target and DC table (every converted power with bands).
-      const d = p.system as unknown as { descriptors: ForceDescriptorKey[]; action: string; description: string; copies: number; ready: number };
+      const d = p.system as unknown as PowerFields;
       return {
-        id: p.id, name: p.name, level: levelLabel(taken.get(p.id ?? "")), copies: d.copies, expanded: this.#expanded.has(p.id ?? ""), pinned: s.pins.includes(p.id ?? ""),
+        id: p.id, name: p.name, level: levelLabel(taken.get(p.id ?? "")), copies: d.copies, pinned: s.pins.includes(p.id ?? ""),
         pips: Array.from({ length: d.copies }, (_, i) => ({ index: i, number: i + 1, on: i < d.ready })),
         tags: d.descriptors.map((k) => FORCE_DESCRIPTORS[k]), action: actionTag(d.action), actionTitle: d.action,
-        description: await enrich(d.description),
+        info: this.#expanded.has(p.id ?? "") ? await powerInfo(p, actor) : null,
       };
     }));
     const copies = powers.reduce((n, p) => n + p.copies, 0);
@@ -449,8 +448,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       return {
         key, label, plural, empty, slots, count: list.length, over: list.length > slots,
         items: await Promise.all(list.map(async (f) => ({
-          id: f.id, name: f.name, level: levelLabel(taken.get(f.id ?? "")), power: (f.system as { power?: string }).power ?? "", expanded: this.#expanded.has(f.id ?? ""), pinned: s.pins.includes(f.id ?? ""),
-          description: await enrich((f.system as { description?: string }).description ?? ""),
+          id: f.id, name: f.name, level: levelLabel(taken.get(f.id ?? "")), power: (f.system as { power?: string }).power ?? "", pinned: s.pins.includes(f.id ?? ""),
+          info: this.#expanded.has(f.id ?? "") ? await featureInfo(f) : null,
         }))),
       };
     };

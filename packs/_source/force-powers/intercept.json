@@ -12,7 +12,6 @@
     "target": "One incoming ranged attack targeting you.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

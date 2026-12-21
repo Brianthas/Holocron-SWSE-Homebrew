@@ -29,7 +29,6 @@
         "text": "You gain a Shield Rating (SR) of 20 until the beginning of your next turn. unlike other Shield Ratings, this Shield Rating is made of pure telekinetic energy and cannot be recharged by any means."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

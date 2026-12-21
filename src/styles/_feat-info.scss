@@ -1,5 +1,5 @@
-// What a talent or feat says about itself (templates/item/feat-info.hbs), in its window and in a row
-// opened on the character sheet.
+// What a talent, a feat or a Force power says about itself (templates/item/feat-info.hbs and
+// power-info.hbs), in its window and in a row opened on the character sheet.
 
 // Sections and rules text, here and in every item window.
 .holocron :is(.hc-item-body, .feat-info) {
@@ -17,6 +17,10 @@
   // One line for each bonus or requirement, marked when it counts, is met or is missing.
   ul.marks { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
   ul.marks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; margin: 0; font-size: 14px; line-height: 1.4; }
+  // A Force power's action and target, and its DCs with what each gives.
+  .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; margin: 0; font-size: 14px; line-height: 1.4; }
+  .facts dt { color: var(--hc-muted); font-weight: 600; }
+  .facts dd { margin: 0; }
   .mark { color: var(--hc-muted); font-weight: 700; text-align: center; }
   .mark.ok { color: var(--hc-success); }
   .mark.no, .warn { color: var(--hc-failure); }

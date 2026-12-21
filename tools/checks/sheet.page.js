@@ -584,8 +584,8 @@ check("power pips: a lit pip marks one used (2 to 1 to 0), an empty pip marks on
 await act('[data-action="readyPowers"]', "updateItem");
 check("End of combat readies every copy (2 / 2)", moveObject.system.ready === 2 && lit() === 2, { ready: moveObject.system.ready });
 
-// The power card: the highest band met is highlighted, lower ones cleared, higher ones dimmed. A
-// cumulative power highlights every band met. +20 makes at least DC 20 certain.
+// The power card: the highest band met is highlighted, lower ones cleared, higher ones dimmed, for
+// Assured Strike too, which the fork marks cumulative. +20 makes at least DC 20 certain.
 const rollPowerWith = async (id, other) => {
   const shown = new Promise((resolve) => Hooks.once("renderDialogV2", resolve));
   el().querySelector(`[data-action="rollPower"][data-item-id="${id}"]`).click();
@@ -599,14 +599,16 @@ const rollPowerWith = async (id, other) => {
   return { flavor: m.flavor, total: m.rolls[0].total, shownTotal: html.querySelector(".dice-total")?.textContent.trim(), rows, utf: actor.system.skillTotals.useTheForce.total, natural: m.rolls[0].dice[0].total };
 };
 const single = await rollPowerWith(moveObject.id, 20);
-const best = Math.max(...single.rows.filter((r) => r.dc <= single.total).map((r) => r.dc));
+const onlyBest = ({ rows, total }) => {
+  const best = Math.max(...rows.filter((r) => r.dc <= total).map((r) => r.dc));
+  return rows.every((r) => r.cls === (r.dc === best ? "reached" : r.dc <= total ? "cleared" : "dim"));
+};
 check("Move Object's roll: Use the Force (Move Object), 1d20 + UtF + 20, only the highest DC met highlighted", single.flavor === "Use the Force (Move Object)"
   && single.total === single.natural + single.utf + 20 && single.shownTotal === String(single.total) && single.rows.length === 5
-  && single.rows.every((r) => r.cls === (r.dc === best ? "reached" : r.dc <= single.total ? "cleared" : "dim")), single);
+  && onlyBest(single), single);
 const assured = await drop(uuidOf("force-powers", "Assured Strike"));
-const cumulative = await rollPowerWith(assured.id, 20);
-check("Assured Strike (cumulative): every DC met highlighted, the rest dimmed", assured.system.cumulative === true && cumulative.rows.length === 4
-  && cumulative.rows.some((r) => r.cls === "reached") && cumulative.rows.every((r) => r.cls === (r.dc <= cumulative.total ? "reached" : "dim")), cumulative);
+const strike = await rollPowerWith(assured.id, 20);
+check("Assured Strike's roll highlights only the highest DC met as well, with the ones below it plain", strike.rows.length === 4 && onlyBest(strike) && strike.rows[0].cls === "cleared", strike);
 
 // Ending a combat readies the powers of the characters in it (active GM's client).
 {
@@ -665,14 +667,14 @@ await write({ "system.progression": [...actor._source.system.progression, { clas
 await sheet.render();
 const techSlot = { hint: featureHint("techniques"), pending: text(".inc-pending"), secrets: featureHint("secrets") };
 const extended = await drop(uuidOf("force-techniques", "Extended Move Object"));
-const techTaken = { hint: featureHint("techniques"), tag: text(`[data-list="techniques"] [data-item-id="${extended.id}"] .tag`), detailHidden: el().querySelector(`[data-list="techniques"] [data-item-id="${extended.id}"] .detail`).hidden };
+const techTaken = { hint: featureHint("techniques"), tag: text(`[data-list="techniques"] [data-item-id="${extended.id}"] .tag`), closed: !el().querySelector(`[data-list="techniques"] [data-item-id="${extended.id}"] .detail`) };
 await sheet.render();
 el().querySelector(`[data-list="techniques"] [data-action="expand"][data-item-id="${extended.id}"]`).click();
 await new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
 const opened = el().querySelector(`[data-list="techniques"] [data-item-id="${extended.id}"] .detail`);
 check("Jedi Knight 2 gives 0 / 1 techniques and names it in the pending line; Extended Move Object fills it (1 / 1), tagged Move Object; its row opens to the description",
   techStart === "0 / 0" && techSlot.hint === "0 / 1" && techSlot.pending === "5 Force powers and 1 Force technique to choose" && techSlot.secrets === "0 / 0"
-  && techTaken.hint === "1 / 1" && techTaken.tag === "Move Object" && techTaken.detailHidden && !opened.hidden && opened.textContent.trim().length > 40,
+  && techTaken.hint === "1 / 1" && techTaken.tag === "Move Object" && techTaken.closed && opened.textContent.trim().length > 40,
   { techStart, techSlot, techTaken, opened: opened.textContent.trim().slice(0, 60) });
 
 // Browse opens the compendium browser on what it adds (verify:browser drives the browser itself).

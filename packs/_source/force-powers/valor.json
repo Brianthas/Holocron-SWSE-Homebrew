@@ -29,7 +29,6 @@
         "text": "The target gains a +10 bonus to their Will Defense against Mind-Affecting and Fear effects until the start of your next turn."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

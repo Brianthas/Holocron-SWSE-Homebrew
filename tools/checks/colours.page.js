@@ -1,4 +1,4 @@
-/* global game, document, foundry, getComputedStyle, Image, OffscreenCanvas */
+/* global game, document, foundry, createImageBitmap, fetch, getComputedStyle, OffscreenCanvas */
 // Text contrast, evaluated inside the running client by tools/checks/run.ts: every colour is the one
 // the browser computes from the shipped stylesheet, on elements carrying the sheet's, the browser's
 // and the chat card's own classes. Each must reach 4.5:1 on every background it is drawn on. Chat's
@@ -26,9 +26,8 @@ const luminance = (...layers) => {
 const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 check("control: black on white is 21:1", ratio(luminance("#000000"), luminance("#ffffff")).toFixed(2) === "21.00");
 
-const image = new Image();
-image.src = foundry.utils.getRoute("ui/parchment.jpg");
-await image.decode();
+// Not an Image element: its decode() never settles while the tab is hidden.
+const image = await createImageBitmap(await (await fetch(foundry.utils.getRoute("ui/parchment.jpg"))).blob());
 const sheetOf = new OffscreenCanvas(image.width, image.height).getContext("2d");
 sheetOf.drawImage(image, 0, 0);
 const data = sheetOf.getImageData(0, 0, image.width, image.height).data;

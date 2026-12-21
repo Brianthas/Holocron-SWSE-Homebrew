@@ -27,7 +27,6 @@
         "text": "You gain a +20 Force bonus to your Damage Threshold against any damage you take from the attack or Force Power."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

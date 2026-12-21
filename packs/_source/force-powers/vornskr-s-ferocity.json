@@ -30,7 +30,6 @@
         "text": "You make a single melee attack with a Lightsaber against the target, dealing +4 dice of damage if you hit."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

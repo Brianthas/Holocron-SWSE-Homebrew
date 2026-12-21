@@ -23,7 +23,6 @@
         "text": "You gain a +30 Force bonus on Jump checks and your speed increases by 6 squares until the start of your next turn. The Force bonus on Jump checks includes the adjustment for increased speed."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

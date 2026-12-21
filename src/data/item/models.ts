@@ -133,9 +133,8 @@ function forcePowerSchema() {
     target: text(),
     /** The skill the power rolls; Use the Force unless the power names another (Bryan's fork, v1.4.7). */
     skill: text("useTheForce"),
-    /** DC bands, lowest first; a cumulative power gains every band it clears (Bryan's fork, v1.4.7). */
+    /** DC bands, lowest first; a check gives the highest one it reaches. */
     bands: new fields.ArrayField(new fields.SchemaField({ dc: int(10, 0), text: text() })),
-    cumulative: new fields.BooleanField({ initial: false }),
     /** Copies known, and copies ready to use (one per use, restored at the end of combat). */
     copies: int(1, 1),
     ready: int(1, 0),

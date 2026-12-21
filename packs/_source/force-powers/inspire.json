@@ -29,7 +29,6 @@
         "text": "The targets become immune to Mind-Affecting and Fear effects until the end of your next turn."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

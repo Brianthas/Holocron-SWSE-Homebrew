@@ -29,7 +29,6 @@
         "text": "The target(s) takes 4d6 points of Force damage this round, and the target(s)'s Damage Threshold is reduced by -5 points until the end of your next turn."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

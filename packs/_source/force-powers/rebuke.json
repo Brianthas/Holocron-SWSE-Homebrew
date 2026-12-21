@@ -10,7 +10,6 @@
     "target": "One Force Power directed at you.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

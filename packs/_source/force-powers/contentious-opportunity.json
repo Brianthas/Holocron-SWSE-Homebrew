@@ -29,7 +29,6 @@
         "text": "If you hit with your Attack of Opportunity, you deal an additional +4 dice of damage."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

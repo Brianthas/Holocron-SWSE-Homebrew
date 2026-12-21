@@ -12,7 +12,6 @@
     "target": "One living creature within 6 squares of you and in your line of sight.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

@@ -29,7 +29,6 @@
         "text": "You move up to 8 squares; this movement does not provoke Attacks of Opportunity. If you end your movement adjacent to a target, you can make a single melee attack with a Lightsaber against that target."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

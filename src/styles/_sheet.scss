@@ -625,7 +625,6 @@
   .list-row .detail { grid-column: 1 / -1; padding: 6px 4px 8px 26px; font-size: 13px; color: var(--hc-text); display: grid; gap: 6px; }
   .list-row .detail[hidden] { display: none; }
   .list-row .detail .feat-info { max-width: 72ch; padding: 6px 0 10px; }
-  .list-row .detail .description p { margin: 0 0 6px; }
   // Talent tree access card (mockup 1).
   .card[data-card="trees"] { grid-column: 1 / -1; }
   .tradition-row, .add-tree-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

@@ -33,7 +33,6 @@
         "text": "Can move object up to Colossal size (deals 10d6 points of damage)."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

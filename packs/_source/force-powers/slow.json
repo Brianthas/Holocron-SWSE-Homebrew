@@ -29,7 +29,6 @@
         "text": "Target's Speed is reduced by 4 squares until the beginning of your next turn. The target is also Encumbered, as though carrying a Heavy Load, taking a -10 penalty on Acrobatics, Climb, Endurance, Initiative, Jump, Stealth, and Swim checks."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

@@ -29,7 +29,6 @@
         "text": "Compare the result of your Use the Force check against the attack roll of the incoming attack. If your Use the Force check equals or exceeds the incoming attack roll, the attack does half damage on a hit. Additionally, you can make a single melee attack with a Lightsaber against any one target within your reach after the damage is resolved. This attack deals +5 points of damage on a hit."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

@@ -29,7 +29,6 @@
         "text": "You make a single melee attack with a Lightsaber against the target, rolling twice and keeping the higher result."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

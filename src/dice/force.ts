@@ -7,6 +7,7 @@ import { SKILL_KEYS, SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
+import { powerText } from "../rules/power-text.ts";
 import { applySecret, applyTechniques, type SecretPoint } from "../rules/force-range.ts";
 import { POWER_BUFFS } from "../config/power-buffs.ts";
 import { POWER_CHECKS } from "../config/power-checks.ts";
@@ -18,21 +19,26 @@ import { rollCheck } from "./check.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 
-interface PowerData { descriptors: ForceDescriptorKey[]; action: string; target: string; skill: string; bands: Band[]; cumulative: boolean; copies: number; ready: number }
+interface PowerData { description: string; descriptors: ForceDescriptorKey[]; action: string; target: string; skill: string; bands: Band[]; copies: number; ready: number }
+
+/** The power's target line as `caster` uses it: with the range techniques it has, which `used` names. */
+export function targetLine(power: Item.Implementation, caster: Actor.Implementation | null): { line: string; used: string[] } {
+  const techniques = (caster?.items.contents ?? []).filter((i) => i.type === "feature")
+    .filter((i) => { const s = i.system as unknown as { category?: string; power?: string }; return s.category === "forceTechnique" && s.power === power.name; })
+    .map((i) => i.name ?? "");
+  return applyTechniques((power.system as unknown as PowerData).target, power.name ?? "", techniques);
+}
 
 /**
  * A Force power's check: the skill the power names (Use the Force for every converted power), with
- * the check dialog's choices. The card lists the DC bands with the ones the result reaches
- * highlighted: the highest only, or every one reached for a cumulative power (Bryan's fork, v1.4.7).
+ * the check dialog's choices. The card lists the DC bands with the highest one the result
+ * reaches highlighted.
  * Ready copies are marked by hand on the sheet (mockup 1).
  */
 export async function rollPower(actor: Actor.Implementation, power: Item.Implementation, options: { advantage: boolean; other: number }): Promise<ChatMessage.Implementation | null> {
   const data = power.system as unknown as PowerData;
   const skill = (SKILL_KEYS as readonly string[]).includes(data.skill) ? (data.skill as SkillKey) : "useTheForce";
-  const techniques = actor.items.filter((i) => i.type === "feature")
-    .filter((i) => { const s = i.system as unknown as { category?: string; power?: string }; return s.category === "forceTechnique" && s.power === power.name; })
-    .map((i) => i.name ?? "");
-  const { line: target, used: notes } = applyTechniques(data.target, power.name ?? "", techniques);
+  const { line: target, used: notes } = targetLine(power, actor);
   const message = await rollCheck(actor, skill, options, (total) => {
     const { html, reached } = powerBands(power, total, { target, notes });
     const targets = judgeTargets(power.name ?? "", total, actor);
@@ -216,13 +222,22 @@ export function targetLineHtml(target: string, notes: readonly string[]): string
  */
 export function powerBands(power: Item.Implementation, total: number, line?: { target: string; notes: readonly string[] }): { html: string; reached: number[] } {
   const data = power.system as unknown as PowerData;
-  const reached = bandsReached(data.bands, total, data.cumulative);
-  const rows = data.bands.map((b, i) => {
-    const cls = reached.includes(i) ? "reached" : total >= b.dc ? "cleared" : "dim";
-    return `<tr class="${cls}"><td>DC ${b.dc}</td><td>${escape(b.text)}</td></tr>`;
-  }).join("");
-  const html = `<div class="holocron-power">${targetLineHtml(line?.target ?? data.target, line?.notes ?? [])}${rows ? `<table class="bands"><tbody>${rows}</tbody></table>` : ""}</div>`;
+  const reached = bandsReached(data.bands, total);
+  const html = bandsHtml(data.bands, line?.target ?? data.target, line?.notes ?? [], (b, i) => (reached.includes(i) ? "reached" : total >= b.dc ? "cleared" : "dim"));
   return { html, reached };
+}
+
+function bandsHtml(bands: readonly Band[], target: string, notes: readonly string[], mark: (band: Band, index: number) => string): string {
+  const rows = bands.map((b, i) => `<tr class="${mark(b, i)}"><td>DC ${b.dc}</td><td>${escape(b.text)}</td></tr>`).join("");
+  return `<div class="holocron-power">${targetLineHtml(target, notes)}${rows ? `<table class="bands"><tbody>${rows}</tbody></table>` : ""}</div>`;
+}
+
+/** A power sent to chat with no roll: its card's target line and DC bands, none marked, then the rest of its text. */
+export function powerPost(power: Item.Implementation, caster: Actor.Implementation): string {
+  const data = power.system as unknown as PowerData;
+  const { line, used } = targetLine(power, caster);
+  // No descriptors: the post shows them nowhere else, so their line stays in the text.
+  return bandsHtml(data.bands, line, used, () => "") + powerText(data.description, { ...data, descriptors: [] });
 }
 
 const POINT_NAMES = { force: "Force Point", destiny: "Destiny Point" } as const;

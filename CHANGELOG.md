@@ -48,8 +48,7 @@
   over in red. Dropping a power the character knows adds a ready copy; in Edit mode the minus
   removes one, and the last copy removes the power. End of combat readies every copy, and so does
   ending a combat the character is in. A power's roll button rolls Use the Force through the check
-  dialog and posts the DC bands, the highest one met highlighted, or every one met for a
-  cumulative power. Force techniques and secrets against the slots the class levels give (a
+  dialog and posts the DC bands, the highest one met highlighted. Force techniques and secrets against the slots the class levels give (a
   technique at each even level of Force Adept, Jedi Knight, Sith Apprentice and Imperial
   Legionnaire; a secret at levels 2 to 5 of Force Disciple, Jedi Master and Sith Lord). One line
   names the powers, techniques and secrets still to choose. Browse opens the compendium until the
@@ -369,6 +368,17 @@
   skill, special rule), an amount, what it applies to, a bonus type and a condition; a bonus with a
   condition is listed beside the total and not added. An edited prerequisite is shown as typed and
   no longer checked. Renaming the item renames its bonus in the totals.
+- A click on a Force power's name on the Force tab opens it in place: its action, its target line with
+  the range techniques the character has, each named, its DCs with what each gives, and its text without
+  those lines. Techniques and secrets open the same way, to their text. Each has a button that sends
+  its text to chat; a power's post has the same target line and DCs.
+- Tables in a text sent to chat no longer split a number over two lines.
+- In Edit mode the pencil on a Force power opens its window, which shows the same and also opens from the
+  compendium. The padlock there edits its action, target, descriptors, DCs and text. DCs are kept lowest first.
+- Every Force power's card highlights only the highest DC reached. 25 powers were marked cumulative and
+  highlighted every DC reached, which read as if the rows add up; the mark is gone.
+- Kinetic Combat has its action and target, which the converted power had left blank. A copy a
+  character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.
 - SpyNet Agent's prerequisite had lost "Bothan" and read as two Infiltration talents alone.
 - Headings inside rules text are in the sheet's font.

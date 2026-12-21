@@ -25,7 +25,6 @@
         "text": "You gain a Fly Speed of 6 squares but can only move vertically. You may move up to your Fly Speed as part of the action used to activate Levitate, and if you end this movement adjacent to a horizontal surface, you can move 1 square onto that surface as a Free Action. At the start of your next turn, if you are not standing or holding onto a solid surface, you fall to the ground."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

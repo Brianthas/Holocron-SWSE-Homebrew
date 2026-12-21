@@ -27,7 +27,6 @@
         "text": "You can move up to your full Speed, +4 additional squares, along a wall, as though it were the ground, ignoring the normal effects of Gravity for the duration of this movement. If you are not on the ground when you end this movement, you Fall to the ground."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

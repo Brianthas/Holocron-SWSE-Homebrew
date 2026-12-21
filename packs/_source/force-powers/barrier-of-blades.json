@@ -12,7 +12,6 @@
     "target": "Self",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

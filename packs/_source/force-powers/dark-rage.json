@@ -25,7 +25,6 @@
         "text": "You gain a +6 Rage bonus on melee attack rolls and melee damage rolls until the end of your turn."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

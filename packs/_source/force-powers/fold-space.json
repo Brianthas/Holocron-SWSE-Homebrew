@@ -31,7 +31,6 @@
         "text": "You can move a Colossal or smaller object up to 30 squares."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

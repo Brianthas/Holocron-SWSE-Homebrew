@@ -30,7 +30,6 @@
         "text": "The target can take no Actions on its next turn."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

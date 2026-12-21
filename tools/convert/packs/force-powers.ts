@@ -51,7 +51,6 @@ export function convertForcePowers(report: Report): OutputDoc[] {
 
     let action = "";
     let target = "";
-    let cumulative = false;
     const descriptors: ForceDescriptorKey[] = [];
     const bands: Band[] = [];
     const healingDcs: number[] = [];
@@ -60,10 +59,8 @@ export function convertForcePowers(report: Report): OutputDoc[] {
       switch (key) {
         case "action": action = String(value).trim(); break;
         case "target": target = String(value).trim(); break;
-        case "cumulative":
-          if (typeof value !== "boolean") fail(`cumulative is ${JSON.stringify(value)}`);
-          cumulative = value === true;
-          break;
+        // A check gives the highest band it reaches, on every power (Bryan, 2026-12-21; rulings.md, The Force).
+        case "cumulative": report.note("dropped cumulative", doc.name); break;
         case "tag": {
           const descriptor = DESCRIPTOR_BY_LABEL.get(String(value));
           if (descriptor) descriptors.push(descriptor);
@@ -112,9 +109,14 @@ export function convertForcePowers(report: Report): OutputDoc[] {
     if (html !== printed) report.note("house maintain DC (episode-vii, Force Power Changes: DC 10 + damage taken)", doc.name);
     if (/15 \+ damage taken/.test(html) || bands.some((b) => /15 \+ damage taken/.test(b.text))) fail("a DC 15 maintain check the house replacement did not match");
     if (!bands.length && /\bDC\s*\d+/.test(html)) report.note("powers with a DC in the text but no bands", doc.name);
+    // The fork left Kinetic Combat's action and target out of its changes; its text has both lines.
+    const line = (label: string) => new RegExp(`<p><b>${label}:</b>\\s*(.*?)\\s*</p>`).exec(html)?.[1] ?? "";
+    action ||= line("Time");
+    target ||= line("Targets");
+    if (!action || !target) fail("no action or target in its changes or its text");
     bands.sort((a, b) => a.dc - b.dc);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "forcePower",
-      { description: html, descriptors: [...new Set(descriptors)].sort(), action, target, skill: "useTheForce", bands, cumulative, copies: 1, ready: 1 },
+      { description: html, descriptors: [...new Set(descriptors)].sort(), action, target, skill: "useTheForce", bands, copies: 1, ready: 1 },
       doc, { sourceBook }));
   }
   return out;

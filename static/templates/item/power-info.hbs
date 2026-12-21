@@ -1,0 +1,22 @@
+<div class="feat-info">
+  {{#if uses}}
+  <section class="block" data-block="using">
+    <div class="section-head"><h3>Using it</h3></div>
+    <dl class="facts">
+      {{#if action}}<dt>Action</dt><dd>{{action}}</dd>{{/if}}
+      {{#if target}}<dt>Target</dt><dd>{{target}}{{#if techniques}} <span class="hint">({{techniques}})</span>{{/if}}</dd>{{/if}}
+    </dl>
+  </section>
+  {{/if}}
+  {{#if bands.length}}
+  <section class="block" data-block="bands">
+    <div class="section-head"><h3>Check results</h3></div>
+    <dl class="facts">{{#each bands}}<dt>DC {{dc}}</dt><dd>{{text}}</dd>{{/each}}</dl>
+    <span class="hint">The highest row the check reaches applies.</span>
+  </section>
+  {{/if}}
+  <section class="block" data-block="text">
+    <div class="section-head"><h3>Text</h3></div>
+    <div class="text">{{{text}}}</div>
+  </section>
+</div>

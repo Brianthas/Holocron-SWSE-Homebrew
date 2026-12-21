@@ -30,7 +30,6 @@
         "text": "If your target is Gargantuan or smaller in size and is neither Grabbed nor Grappled, you immediately pull it into the nearest unoccupied space adjacent to you (if no space adjacent to you is a legal space for the target due to its size, the power fails). You can then make a single melee attack with a Lightsaber against the target."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

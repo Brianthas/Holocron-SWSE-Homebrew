@@ -27,7 +27,6 @@
         "text": "You gain Damage Reduction 20 against Energy damage until the beginning of your next turn."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

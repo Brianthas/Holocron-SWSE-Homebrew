@@ -31,6 +31,7 @@
     "verify:sheet": "node tools/checks/run.ts sheet",
     "verify:items": "node tools/checks/run.ts items",
     "verify:feat-sheet": "node tools/checks/run.ts feat-sheet",
+    "verify:power-sheet": "node tools/checks/run.ts power-sheet",
     "verify:browser": "node tools/checks/run.ts browser",
     "verify:cards": "node tools/checks/run.ts cards",
     "verify:tokens": "node tools/checks/run.ts tokens",

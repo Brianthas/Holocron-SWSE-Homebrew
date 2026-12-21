@@ -29,7 +29,6 @@
         "text": "You can make two Lightsaber melee attacks, each against a different target. If both attacks hit, you gain 25 Bonus Hit Points. Damage is subtracted from Bonus Hit Points first, and any remaining Bonus Hit Points disappear at the end of the encounter."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

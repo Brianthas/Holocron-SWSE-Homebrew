@@ -1,0 +1,28 @@
+<section class="hc-item-body">
+  {{#if edit}}
+  <section class="block" data-block="facts">
+    <div class="section-head"><h3>The power</h3></div>
+    <div class="field"><label for="{{rootId}}-action">Action</label><input id="{{rootId}}-action" type="text" data-field="system.action" value="{{edit.action}}"></div>
+    <div class="field"><label for="{{rootId}}-target">Target</label><input id="{{rootId}}-target" type="text" data-field="system.target" value="{{edit.target}}"></div>
+    <div class="field"><span class="l">Descriptors</span>
+      <div class="checks">{{#each edit.descriptors}}<label><input type="checkbox" id="{{@root.rootId}}-{{key}}" data-descriptor="{{key}}" {{#if on}}checked{{/if}}> {{label}}</label>{{/each}}</div></div>
+  </section>
+  <section class="block" data-block="bands">
+    <div class="section-head"><h3>Check results</h3></div>
+    {{#each edit.bands}}
+    <div class="band-row" data-band="{{@index}}">
+      <input type="text" inputmode="numeric" class="amount" id="{{@root.rootId}}-band-{{@index}}-dc" data-part="dc" value="{{dc}}" aria-label="DC">
+      <input type="text" id="{{@root.rootId}}-band-{{@index}}-text" data-part="text" value="{{text}}" aria-label="Result">
+      <button type="button" class="x" data-action="removeBand" aria-label="Remove" data-tooltip="Remove"><i class="fa-solid fa-xmark" inert></i></button>
+    </div>
+    {{/each}}
+    <button type="button" class="add" data-action="addBand"><i class="fa-solid fa-plus" inert></i> Add a DC</button>
+  </section>
+  <section class="block" data-block="text">
+    <div class="section-head"><h3>Text</h3></div>
+    <prose-mirror name="system.description" value="{{description.source}}" toggled>{{{description.enriched}}}</prose-mirror>
+  </section>
+  {{else}}
+  {{> "systems/holocron/templates/item/power-info.hbs" info}}
+  {{/if}}
+</section>

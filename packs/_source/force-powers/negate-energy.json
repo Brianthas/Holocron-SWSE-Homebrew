@@ -10,7 +10,6 @@
     "target": "One attack made against you that deals Energy damage.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

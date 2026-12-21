@@ -27,7 +27,6 @@
         "text": "Until the start of your next turn, all your Unarmed melee attacks deal +4d6 points of fire damage. Any target that takes fire damage also catches on Fire."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

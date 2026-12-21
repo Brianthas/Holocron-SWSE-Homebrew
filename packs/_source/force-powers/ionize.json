@@ -23,7 +23,6 @@
         "text": "The target takes 6d6 points of Ion damage."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

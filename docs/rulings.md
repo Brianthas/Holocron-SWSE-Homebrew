@@ -194,6 +194,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   add this to the house rules page.
 - **"Force Cloak is removed"** means the Cloak Force power (Bryan, 2026-09-25). Anything that
   grants invisibility is removed too; which items that covers is still to be settled.
+- **A Force power's check gives the highest DC row it reaches, and only that one**, on every power
+  (Bryan, 2026-12-21, "yeah" to dropping the fork's "cumulative" flag from 25 of them). Core rulebook,
+  page 95: the result "determines the maximum effect you can achieve, although you can always choose a
+  lesser effect".
 - Move Object: the check sets the largest size you can lift. Damage is set by the size of what is
   moved (Medium 2d6, Large 4d6, Huge 6d6, Gargantuan 8d6, Colossal 10d6), not by the check.
 - **Move Object thrown at a target:** the power's text makes it one Use the Force check, compared to

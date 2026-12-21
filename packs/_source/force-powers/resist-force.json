@@ -23,7 +23,6 @@
         "text": "You gain +3 to the Defense score of your choice against Force Powers used against you, until the beginning of your next turn."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

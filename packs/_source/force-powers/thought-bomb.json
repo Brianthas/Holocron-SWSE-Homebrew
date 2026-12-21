@@ -12,7 +12,6 @@
     "target": "All opponents within 2 squares of you.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

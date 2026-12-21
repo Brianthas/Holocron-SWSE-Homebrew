@@ -27,7 +27,6 @@
         "text": "You gain a Phasing Speed of 8 squares; your Phasing Speed can never exceed your own base Speed. When moving using your Phasing Speed, you can move through the spaces of your enemies, as well as through walls, Vehicles, large objects, and other obstructions, but must end your movement in a legal, unoccupied space. You retain this Phasing Speed until the beginning of your next turn. You may move up to your Phasing Speed as a part of the activation of this Force Power."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

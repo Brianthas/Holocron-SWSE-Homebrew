@@ -31,6 +31,7 @@ npm run verify:feat-sheet # the talent and feat window, driven through its own c
 npm run verify:browser  # the compendium browser: search, filters, Add from a sheet, drag onto one
 npm run verify:cards    # chat cards, with forced dice: results, DR, immunity, Apply and Undo, rerolls, 3D dice waits, Dueling Stance
 npm run verify:tokens   # token size, defaults and bars, the size link in core's token config, blade and bolt colours
+npm run verify:power-sheet # Force powers, techniques and secrets: their rows, Send to chat, and the power window, driven through their own controls
 npm run verify:colours  # text contrast of 4.5:1 or better on the sheet, light and dark, and on chat cards
 npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity
 ```
@@ -43,7 +44,7 @@ use another. `verify:live` needs Foundry started with `--remote-debugging-port=9
 open. The `verify:` checks in `tools/checks/` refuse any world but `holocron-testing`: each creates
 its own test documents there, marked with a `flags.holocron` fixture flag, and deletes the previous
 run's. Their characters open the debug sheet (`flags.core.sheetClass`), whose layout the engine
-checks read; `verify:sheet`, `verify:items`, `verify:feat-sheet`, `verify:browser`, `verify:cards` and `verify:tokens` drive the character sheet. `verify:rest` also creates one player user, since New Day only rests player-owned
+checks read; `verify:sheet`, `verify:items`, `verify:feat-sheet`, `verify:power-sheet`, `verify:browser`, `verify:cards` and `verify:tokens` drive the character sheet. `verify:rest` also creates one player user, since New Day only rests player-owned
 characters.
 
 ### Content

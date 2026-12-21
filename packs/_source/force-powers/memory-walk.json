@@ -30,7 +30,6 @@
         "text": "Compare the result to the target's Will Defense. If your Use the Force check equals or exceeds the target's Will Defense, the target takes 2d6 points of Force damage, and loses both its Standard Action and its Swift Action on its next turn."
       }
     ],
-    "cumulative": true,
     "copies": 1,
     "ready": 1
   },

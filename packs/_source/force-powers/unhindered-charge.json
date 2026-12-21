@@ -29,7 +29,6 @@
         "text": "You can move up to your Speed, +6 squares, towards an enemy, ignoring Difficult Terrain and low obstacles. If you end your movement within reach of your enemy, you can make a single melee attack with a Lightsaber against that target."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

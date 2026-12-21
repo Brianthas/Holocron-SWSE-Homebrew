@@ -10,7 +10,6 @@
     "target": "One creature within 12 squares of you, and within your line of sight.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

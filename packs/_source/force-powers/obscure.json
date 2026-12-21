@@ -12,7 +12,6 @@
     "target": "One target within 12 squares of you and in your line of sight that just made an attack roll.",
     "skill": "useTheForce",
     "bands": [],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },

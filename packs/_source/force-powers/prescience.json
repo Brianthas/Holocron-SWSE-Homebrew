@@ -23,7 +23,6 @@
         "text": "Until the end of your next turn, you gain a +3 insight bonus to all Defenses against attacks or effects originating from the target, as well as a +3 insight bonus on attack rolls made against the target."
       }
     ],
-    "cumulative": false,
     "copies": 1,
     "ready": 1
   },
