@@ -8,11 +8,12 @@
     "category": "ranged",
     "group": "pistols",
     "damage": "3d6",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Energy",
       "Stun"
     ],
-    "twoHanded": false,
+    "hands": "one",
     "thrown": false,
     "halfOnMiss": false,
     "area": false,

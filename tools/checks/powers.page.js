@@ -110,7 +110,9 @@ const until = async (test) => { for (const end = Date.now() + 5000; !test() && D
 const REROLL = "Spend a Force Point: take a new roll";
 const menuEntry = async (card) => {
   const id = card.dataset.messageId;
-  for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
+  for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end; await tick()) {
+    for (const animation of document.querySelector("#context-menu").getAnimations()) animation.finish();
+  }
   const seen = new Set(document.querySelectorAll("#context-menu"));
   let clicked = null;
   let sent = 0;

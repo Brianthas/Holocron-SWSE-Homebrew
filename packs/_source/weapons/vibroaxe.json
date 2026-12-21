@@ -8,10 +8,11 @@
     "category": "melee",
     "group": "advancedMelee",
     "damage": "3d10",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Physical"
     ],
-    "twoHanded": true,
+    "hands": "two",
     "thrown": false,
     "halfOnMiss": false,
     "area": false,

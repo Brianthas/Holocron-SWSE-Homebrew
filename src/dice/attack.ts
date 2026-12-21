@@ -1,5 +1,5 @@
 import { dialogWindow } from "../apps/window.ts";
-import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
+import { DAMAGE_TYPES, WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
@@ -83,15 +83,13 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 export const labelledFormula = (die: string, parts: Breakdown) =>
   [die, ...parts.applied.filter((m) => m.value !== 0).map((m) => `${m.value < 0 ? "-" : "+"} ${Math.abs(m.value)}[${m.label}]`)].join(" ");
 
-/** The weapon's damage type: the one picked on the Play tab, else its first. */
+/** The weapon's damage type: the one picked, which can be one the weapon does not list, else its first. */
 export const damageTypeOf = (data: { damageTypes?: string[]; damageType?: string }): string =>
-  (data.damageType && data.damageTypes?.includes(data.damageType) ? data.damageType : data.damageTypes?.[0]) ?? "";
+  data.damageType || data.damageTypes?.[0] || "";
 
 export const groupLabel = (group: string): string => WEAPON_GROUPS[group as WeaponGroupKey] ?? "";
 
-/** Damage types (fork v1.4.1, alphabetical); a tag naming one is coloured for it. */
-const DAMAGE_TYPES = ["Burn", "Energy", "Ion", "Physical", "Sonic", "Stun"];
-
+/** A tag naming a damage type is coloured for it. */
 export const tagHtml = (t: string) => `<span class="tag${DAMAGE_TYPES.includes(t) ? ` type-${t.toLowerCase()}` : ""}">${escape(t)}</span>`;
 
 /**

@@ -1,4 +1,4 @@
-/* global game, Actor, Hooks, ui, foundry, document, Event, DataTransfer, DragEvent, getComputedStyle, fromUuid */
+/* global game, Actor, Hooks, ui, foundry, document, Event, DataTransfer, DragEvent, getComputedStyle, fromUuid, HTMLInputElement, MessageChannel */
 // The compendium browser (mockup 3), driven through its own controls: the Compendium sidebar's
 // button, the sheet's Browse buttons, search, filters, Add, and a drag onto the sheet.
 //
@@ -50,6 +50,15 @@ const tick = async (name, value, on = true) => {
   input.dispatchEvent(new Event("change", { bubbles: true }));
   await done;
 };
+/** Swaps a control for a copy that belongs to another window's document, as in a detached window. */
+const foreign = (input) => {
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  const copy = frame.contentDocument.importNode(input, true);
+  input.replaceWith(copy);
+  frame.remove();
+  return copy;
+};
 const index = (pack) => [...game.packs.get(`holocron.${pack}`).index];
 
 // The Compendium sidebar's button, which re-renders in place: one button after three renders.
@@ -74,6 +83,22 @@ const dueling = { names: names(), count: text(".cb-count"), rows: [...el().query
 check("searching 'dueling' finds Dueling Stance, and every result's name or tree says dueling", dueling.names.includes("Dueling Stance")
   && dueling.rows.every((r) => /dueling/i.test(r)) && dueling.rows.length < talentTotal, dueling);
 await type("q", "");
+
+// A filter in a detached browser: its checkbox can belong to another window.
+{
+  const box = foreign(el().querySelector('input[name="tree"][value="Alter"]'));
+  const stranger = !(box instanceof HTMLInputElement);
+  box.checked = true;
+  box.dispatchEvent(new Event("change", { bubbles: true }));
+  const groupNames = () => [...el().querySelectorAll(".group-head .gname")].map((g) => g.textContent).join();
+  for (const end = Date.now() + 3000; groupNames() !== "Alter" && Date.now() < end;) {
+    await new Promise((resolve) => { const c = new MessageChannel(); c.port1.onmessage = resolve; c.port2.postMessage(0); });
+  }
+  check("a tree ticked in a detached window filters the list", stranger && groupNames() === "Alter", { stranger, groups: groupNames().slice(0, 200) });
+  if (groupNames() === "Alter") await tick("tree", "Alter", false);
+  // Not ticked: draw the filters again, so the steps below do not reuse the swapped checkbox.
+  else await app().render({ parts: ["filters"] });
+}
 
 // A class tag narrows the trees to the class's own and drops ticks outside them.
 const soldierTrees = (await fromUuid(uuidOf("classes", "Soldier"))).system.talentTrees;

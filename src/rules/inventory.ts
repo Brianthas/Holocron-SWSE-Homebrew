@@ -19,9 +19,17 @@ const UNITS: Record<SlotSize, { light: number; kit: number }> = {
   none: { light: 0, kit: 0 },
 };
 
+export const CARRY_LABELS: Record<Carry, string> = { carried: "Carried", hands: "In hands", stowed: "Stowed" };
 export const SLOT_LABELS: Record<SlotSize, string> = { light: "Light", twoLight: "2 Light", kit: "Kit", twoKits: "2 Kits", none: "" };
 
-export interface CarriedItem { slot: SlotSize; carry: Carry; quantity?: number; integrated?: boolean; twoHanded?: boolean }
+/** The hands a weapon is made for; one made for either is held as its grip says. */
+export const WEAPON_HANDS = ["one", "two", "either"] as const;
+export type WeaponHands = (typeof WEAPON_HANDS)[number];
+export type Grip = "one" | "two";
+export const heldInTwo = (weapon: { hands?: WeaponHands; grip?: Grip }): boolean =>
+  weapon.hands === "two" || (weapon.hands === "either" && weapon.grip === "two");
+
+export interface CarriedItem { slot: SlotSize; carry: Carry; quantity?: number; integrated?: boolean; hands?: WeaponHands; grip?: Grip }
 
 /** Light and Kit slots the carried items use, and a stack in hands beyond the one held. */
 export function slotsUsed(items: readonly CarriedItem[]): { light: number; kit: number } {
@@ -50,11 +58,11 @@ export const HANDS = 2;
 
 /**
  * The hands an item takes. A Light item is "any item you can easily grasp in one hand", as is gear
- * with no size and the 2 Light Vibroblade ("May be wielded one or two-handed"). Kits "are assumed to
- * require both hands to carry", as are 2 Kit items and weapons that "Requires two-hands".
+ * with no size. Kits "are assumed to require both hands to carry", as are 2 Kit items and weapons
+ * held in two hands.
  */
-export function handsFor(item: { slot: SlotSize; twoHanded?: boolean }): number {
-  return item.twoHanded === true || item.slot === "kit" || item.slot === "twoKits" ? 2 : 1;
+export function handsFor(item: { slot: SlotSize; hands?: WeaponHands; grip?: Grip }): number {
+  return heldInTwo(item) || item.slot === "kit" || item.slot === "twoKits" ? 2 : 1;
 }
 
 /** The hands free beside the items already in hands. */

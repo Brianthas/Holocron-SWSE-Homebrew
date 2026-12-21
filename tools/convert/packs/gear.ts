@@ -19,6 +19,12 @@ const GLOVES = new Set(["Combat Gloves", "Power Gloves", "Shock Gloves"]);
 /** episode-vii, Weapons: "Ranged weapons, including grenades, use DEX"; the fork rules them thrown as well (v1.4.0). */
 const THROWN_BY_RULING = new Set(["Grenade"]);
 
+/** Descriptions that replace the fork's, which point at its Attack dialog. */
+const HOUSE_TEXT: Record<string, string> = {
+  "Crystal Macuahuitl": "<p>Damage is 2d8 one-handed or 2d10 two-handed.</p>",
+  "Staff": "<p>1d6/1d6 as a double weapon, or 1d8 wielded two-handed.</p>",
+};
+
 const changesOf = (doc: SourceDoc) => {
   const raw = doc.system["changes"];
   return (Array.isArray(raw) ? raw : Object.values((raw ?? {}) as object)) as { key: string; value: unknown }[];
@@ -68,7 +74,13 @@ export function convertWeapons(report: Report): OutputDoc[] {
     if (stunEffect !== row.damage.includes("or Stun")) fail(`fork Stun setting ${stunEffect}, table "${row.damage}"`);
 
     const special = row.special;
+    // "May be wielded one or two-handed", "2d8 (1 handed) or 2d10 (2 handed)", "1d6/1d6 or 1d8[2h]".
+    const cells = `${row.damage} ${special}`;
     const twoHanded = /Requires two-hands/.test(special);
+    const damageTwoHanded = /or (\d+d\d+)(?: \(2 handed\)|\[2h\])/.exec(cells)?.[1] ?? "";
+    const hands = twoHanded ? "two" : damageTwoHanded || /May be wielded one or two-handed/.test(special) ? "either" : "one";
+    // The fork's Staff carries its two-handed die; the first one the table lists is a single end's.
+    const damage = forkDie === damageTwoHanded ? /\d+d\d+/.exec(cells)?.[0] ?? forkDie : forkDie;
     const forkGrip = String(changesOf(doc).find((c) => c.key === "grip")?.value ?? "");
     if (forkGrip === "two handed" && !twoHanded) report.note("two-handed from the table, where the fork differs", `${doc.name}: fork "two handed", table "${row.damage}" (double weapons use STR or DEX as two single-handed weapons)`);
     const thrown = /Can be thrown/.test(special) || THROWN_BY_RULING.has(doc.name);
@@ -85,8 +97,10 @@ export function convertWeapons(report: Report): OutputDoc[] {
     const subtype = String(doc.system["subtype"] ?? "");
     const category = MELEE_GROUPS.has(group) || subtype === "Simple Melee Weapons" ? "melee" : "ranged";
     const { html, sourceBook } = describe(doc, special, report, PACK);
+    const text = HOUSE_TEXT[doc.name];
+    if (text) report.note("house text", `${doc.name}: ${text}`);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "weapon", {
-      description: html, category, group, damage: forkDie, damageTypes, twoHanded, thrown, halfOnMiss, area, slot, carry: "carried",
+      description: text ?? html, category, group, damage, damageTwoHanded, damageTypes, hands, thrown, halfOnMiss, area, slot, carry: "carried",
     }, doc, { sourceBook }));
   }
   for (const name of table.keys()) if (!seen.has(name)) report.problems.push({ pack: PACK, name, message: "in the house weapon table but not in the fork" });

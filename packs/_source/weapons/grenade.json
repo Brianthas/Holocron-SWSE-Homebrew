@@ -8,13 +8,14 @@
     "category": "ranged",
     "group": "simple",
     "damage": "4d6",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Physical",
       "Energy",
       "Stun",
       "Ion"
     ],
-    "twoHanded": false,
+    "hands": "one",
     "thrown": true,
     "halfOnMiss": true,
     "area": false,

@@ -8,10 +8,11 @@
     "category": "ranged",
     "group": "pistols",
     "damage": "2d6",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Sonic"
     ],
-    "twoHanded": false,
+    "hands": "one",
     "thrown": false,
     "halfOnMiss": false,
     "area": false,

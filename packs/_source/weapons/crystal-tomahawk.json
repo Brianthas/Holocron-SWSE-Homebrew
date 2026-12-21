@@ -8,10 +8,11 @@
     "category": "melee",
     "group": "simple",
     "damage": "2d6",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Physical"
     ],
-    "twoHanded": false,
+    "hands": "one",
     "thrown": true,
     "halfOnMiss": false,
     "area": false,

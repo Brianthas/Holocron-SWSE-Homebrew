@@ -35,8 +35,14 @@ describe("hands (episode-vii, Equipment)", () => {
   it("takes one hand for Light, 2 Light and unsized items, two for Kits, 2 Kits and two-handed weapons", () => {
     expect([
       handsFor({ slot: "light" }), handsFor({ slot: "twoLight" }), handsFor({ slot: "none" }),
-      handsFor({ slot: "kit" }), handsFor({ slot: "twoKits" }), handsFor({ slot: "light", twoHanded: true }),
+      handsFor({ slot: "kit" }), handsFor({ slot: "twoKits" }), handsFor({ slot: "light", hands: "two" }),
     ]).toEqual([1, 1, 1, 2, 2, 2]);
+  });
+  it("takes both for a weapon made for either only when it is held in two", () => {
+    expect([
+      handsFor({ slot: "light", hands: "either", grip: "one" }), handsFor({ slot: "light", hands: "either", grip: "two" }),
+      handsFor({ slot: "light", hands: "one", grip: "two" }), handsFor({ slot: "light", hands: "two", grip: "one" }),
+    ]).toEqual([1, 2, 1, 2]);
   });
   it("counts the hands free beside the items in hands only", () => {
     expect([

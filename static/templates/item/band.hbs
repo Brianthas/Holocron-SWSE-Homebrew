@@ -1,0 +1,16 @@
+<header class="hc-item-band">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-5M7 13l4 4M10 14L20 4"/><path d="M6 18l-2 2"/></svg>
+  <div>
+    {{#if editMode}}
+    <input class="item-name" type="text" name="name" value="{{name}}" aria-label="Name">
+    {{else}}
+    <h2 class="item-name">{{name}}</h2>
+    {{/if}}
+    <div class="tags">{{#each tags}}<span>{{this}}</span>{{/each}}</div>
+  </div>
+  <div class="band-buttons">
+    {{#if receiver}}<button type="button" data-action="give">Add to {{receiver}}</button>{{/if}}
+    {{#if editable}}<button type="button" class="lock" data-action="toggleMode" aria-pressed="{{#if editMode}}false{{else}}true{{/if}}"
+      data-tooltip="{{#if editMode}}Lock to play{{else}}Unlock to edit{{/if}}">{{#if editMode}}<i class="fa-solid fa-lock-open" inert></i> Edit{{else}}<i class="fa-solid fa-lock" inert></i> Play{{/if}}</button>{{/if}}
+  </div>
+</header>

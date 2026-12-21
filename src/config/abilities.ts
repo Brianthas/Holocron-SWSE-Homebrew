@@ -10,3 +10,4 @@ export const ABILITY_LABELS: Record<AbilityKey, string> = {
   wis: "WIS",
   cha: "CHA",
 };
+export const ABILITY_NAMES: Record<AbilityKey, string> = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" };

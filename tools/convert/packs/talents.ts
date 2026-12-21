@@ -50,6 +50,10 @@ export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: strin
     changes: [dice("damage.unarmed", 1)],
     source: 'its text: "You deal an additional die of damage with your Unarmed attacks."',
   },
+  "Ataru": {
+    changes: [grant("flag", "ataru")],
+    source: 'its text: "When you wield a Lightsaber two-handed, you may apply double your Dexterity bonus (instead of double your Strength bonus) to the damage."',
+  },
   "Opportunity Fire": {
     changes: [bonus("attack.opportunity.group.rifles", 2)],
     source: 'its text: "You gain a +2 bonus on Attacks of Opportunity made with Rifles."',

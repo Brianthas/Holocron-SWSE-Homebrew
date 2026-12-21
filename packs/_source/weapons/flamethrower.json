@@ -8,10 +8,11 @@
     "category": "ranged",
     "group": "heavyWeapons",
     "damage": "4d6",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Burn"
     ],
-    "twoHanded": false,
+    "hands": "one",
     "thrown": false,
     "halfOnMiss": true,
     "area": true,

@@ -1,0 +1,87 @@
+<section class="hc-item-body">
+  {{#*inline "abilityOptions"}}
+  <option value="">{{first}}</option>
+  <optgroup label="This weapon">{{#each own}}<option value="{{value}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}</optgroup>
+  <optgroup label="With a talent, a power or your GM's word">{{#each others}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>
+  {{/inline}}
+  {{#*inline "typeOptions"}}
+  {{#if options.length}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/if}}
+  {{/inline}}
+  {{#*inline "segment"}}
+  <div class="minseg" role="group" aria-label="{{label}}">{{#each options}}<button type="button" id="{{@root.rootId}}-{{../key}}-{{value}}" data-action="{{../action}}" data-field="{{../field}}" data-value="{{value}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div>
+  {{/inline}}
+
+  {{#if play}}
+  <div class="rolls">
+    <div class="roll-card">
+      <span class="hint">Attack{{#if play.opportunity}}, Attack of Opportunity{{/if}}</span>
+      <button type="button" class="die" data-action="attack" aria-label="Roll the attack"><i class="fa-solid fa-dice-d20" inert></i></button>
+      <span class="total" data-tooltip-html="{{play.attack.tooltip}}">{{play.attack.total}}</span>
+      <span class="hint terms">{{play.attack.terms}}</span>
+    </div>
+    <div class="roll-card">
+      <span class="hint">Damage{{#if play.damage.type}}, {{play.damage.type}}{{/if}}</span>
+      <button type="button" class="die" data-action="damage" aria-label="Roll the damage"><i class="fa-solid fa-dice-d20" inert></i></button>
+      <span class="total" data-tooltip-html="{{play.damage.tooltip}}">{{play.damage.total}}</span>
+      <span class="hint terms">{{play.damage.terms}}</span>
+    </div>
+  </div>
+  <section class="block">
+    <div class="section-head"><h3>How {{play.owner}} uses it</h3></div>
+    <div class="field"><label for="{{rootId}}-attack-ability">Attack ability</label>
+      <select id="{{rootId}}-attack-ability" data-field="system.attackAbility">{{> abilityOptions play.attackAbility}}</select>
+      {{#if play.abilityHint}}<span class="hint">{{play.abilityHint}}</span>{{/if}}</div>
+    <div class="field"><label for="{{rootId}}-damage-ability">Damage ability</label>
+      <select id="{{rootId}}-damage-ability" data-field="system.damageAbility">{{> abilityOptions play.damageAbility}}</select></div>
+    {{#if play.grips}}<div class="field"><span class="l">Hands</span>{{> segment label="Hands" key="grip" action="setGrip" options=play.grips}}</div>{{/if}}
+    <div class="field"><label for="{{rootId}}-damage-type">Damage type</label>
+      <select id="{{rootId}}-damage-type" data-field="system.damageType">{{> typeOptions label="This weapon" options=play.types.own}}{{> typeOptions label="Variants" options=play.types.variants}}{{> typeOptions label="Other" options=play.types.other}}</select></div>
+    {{#with play.colour}}
+    <div class="field"><span class="l">{{label}}</span>
+      <span class="swatches">
+        <button type="button" class="same" data-action="setValue" data-field="system.fx.color" data-value="" aria-pressed="{{#if own}}false{{else}}true{{/if}}"><i style="background:{{inherited}}"></i>The character's</button>
+        {{#each presets}}<button type="button" class="swatch" data-action="setValue" data-field="system.fx.color" data-value="{{hex}}" style="background:{{hex}}" aria-label="{{name}}" data-tooltip="{{name}}" aria-pressed="{{on}}"></button>{{/each}}
+        <input type="color" data-field="system.fx.color" value="{{shown}}" aria-label="Another colour">
+      </span>
+      <span class="hint">For attack animations, which are not built yet.</span></div>
+    <div class="blade" style="--blade:{{shown}}"></div>
+    {{/with}}
+    <div class="field"><span class="l">Carried</span>{{> segment label="Carried" key="carry" action="setCarry" options=play.carry}}</div>
+  </section>
+  {{else if edit}}
+  <section class="block">
+    <div class="section-head"><h3>The weapon</h3></div>
+    <div class="field"><label for="{{rootId}}-group">Group</label>
+      <select id="{{rootId}}-group" data-field="system.group">{{#if edit.noGroup}}<option value="" selected>None</option>{{/if}}{{#each edit.groups}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="field"><span class="l">Kind</span>{{> segment label="Kind" key="category" action="setValue" field="system.category" options=edit.categories}}</div>
+    <div class="field"><label for="{{rootId}}-damage">Damage</label><input id="{{rootId}}-damage" type="text" data-field="system.damage" value="{{edit.damage}}"></div>
+    <div class="field"><span class="l">Hands</span>{{> segment label="Hands" key="hands" action="setValue" field="system.hands" options=edit.hands}}</div>
+    {{#if edit.either}}
+    <div class="field"><label for="{{rootId}}-damage-two">Two-handed dice</label><input id="{{rootId}}-damage-two" type="text" data-field="system.damageTwoHanded" value="{{edit.damageTwoHanded}}">
+      <span class="hint">Blank: the same dice in both hands.</span></div>
+    {{/if}}
+    <div class="field"><span class="l">Damage types</span>
+      <div class="checks">{{#each edit.types}}<label><input type="checkbox" id="{{@root.rootId}}-type-{{name}}" data-damage-type="{{name}}" {{#if on}}checked{{/if}}> {{name}}</label>{{/each}}</div></div>
+    <div class="field"><label for="{{rootId}}-size">Size</label>
+      <select id="{{rootId}}-size" data-field="system.slot">{{#each edit.sizes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="field"><span class="l">Rules</span>
+      <div class="checks">{{#each edit.rules}}<label><input type="checkbox" id="{{@root.rootId}}-{{key}}" data-field="system.{{key}}" {{#if on}}checked{{/if}}> {{label}}</label>{{/each}}</div></div>
+  </section>
+  {{else}}
+  <section class="block">
+    <div class="section-head"><h3>The weapon</h3></div>
+    <div class="field"><span class="l">Damage</span><span>{{facts.damage}}</span></div>
+    <div class="field"><span class="l">Hands</span><span>{{facts.hands}}</span></div>
+    <span class="hint">Ability, damage type, hands and colour are set once a character has it.</span>
+  </section>
+  {{/if}}
+
+  <section class="block">
+    <div class="section-head"><h3>Text</h3></div>
+    {{#if edit}}
+    <prose-mirror name="system.description" value="{{description.source}}" toggled>{{{description.enriched}}}</prose-mirror>
+    {{else}}
+    <div class="text">{{{description.enriched}}}</div>
+    {{/if}}
+  </section>
+</section>

@@ -8,10 +8,11 @@
     "category": "melee",
     "group": "lightsabers",
     "damage": "3d8",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Energy"
     ],
-    "twoHanded": false,
+    "hands": "either",
     "thrown": false,
     "halfOnMiss": false,
     "area": false,

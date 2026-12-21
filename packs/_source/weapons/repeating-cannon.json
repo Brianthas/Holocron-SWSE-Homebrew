@@ -8,10 +8,11 @@
     "category": "ranged",
     "group": "heavyWeapons",
     "damage": "3d10",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Energy"
     ],
-    "twoHanded": false,
+    "hands": "one",
     "thrown": false,
     "halfOnMiss": true,
     "area": false,

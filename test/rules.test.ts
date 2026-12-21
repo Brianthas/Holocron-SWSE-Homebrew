@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { abilityMod, abilityScore } from "../src/rules/abilities.ts";
-import { weaponAttack, weaponDamage } from "../src/rules/attacks.ts";
+import { weaponAbilities, weaponAttack, weaponDamage } from "../src/rules/attacks.ts";
 
 const DEX = (mod: number) => ({ label: "DEX", mod });
 const rangedAttack = ({ bab, dexMod }: { bab: number; dexMod: number }) => weaponAttack({ bab, ability: DEX(dexMod) });
@@ -110,14 +110,50 @@ describe("armor and DT+5 (rulings.md, Combat; house armor table)", () => {
   });
 });
 
+describe("the abilities a weapon uses (episode-vii, Weapons)", () => {
+  const mods = (str: number, dex: number) => ({ str, dex, con: 9, int: 5, wis: 6, cha: 7 });
+  const use = (weapon: object, m = mods(2, 4), ataru = false) => {
+    const { attack, damage, doubled } = weaponAbilities({ category: "melee", group: "lightsabers", ...weapon }, m, ataru);
+    return [attack, damage, doubled];
+  };
+  it("takes the higher of STR and DEX for melee and thrown weapons, STR on a tie, and DEX for ranged", () => {
+    expect(use({})).toEqual(["dex", "dex", false]);
+    expect(use({}, mods(4, 2))).toEqual(["str", "str", false]);
+    expect(use({}, mods(3, 3))).toEqual(["str", "str", false]);
+    expect(use({ category: "ranged", group: "pistols" }, mods(4, 2))).toEqual(["dex", "dex", false]);
+    expect(use({ category: "ranged", group: "simple", thrown: true }, mods(4, 2))).toEqual(["str", "str", false]);
+  });
+  it("uses STR twice in two hands, by the weapon or by its grip, even with a higher DEX or DEX chosen", () => {
+    for (const held of [{ hands: "two" }, { hands: "either", grip: "two" }, { hands: "two", attackAbility: "dex", damageAbility: "dex" }]) {
+      expect(use(held)).toEqual(["str", "str", true]);
+    }
+    expect(use({ hands: "either", grip: "one" })).toEqual(["dex", "dex", false]);
+    expect(use({ hands: "one", grip: "two" })).toEqual(["dex", "dex", false]);
+  });
+  it("lets Ataru use DEX, twice, for a Lightsaber in two hands and no other weapon", () => {
+    expect(use({ hands: "two" }, mods(2, 4), true)).toEqual(["dex", "dex", true]);
+    expect(use({ hands: "two" }, mods(4, 2), true)).toEqual(["str", "str", true]);
+    expect(use({ hands: "two", attackAbility: "dex" }, mods(4, 2), true)).toEqual(["dex", "dex", true]);
+    expect(use({ hands: "two", group: "advancedMelee" }, mods(2, 4), true)).toEqual(["str", "str", true]);
+    expect(use({}, mods(2, 4), true)).toEqual(["dex", "dex", false]);
+  });
+  it("follows a chosen ability for the attack and the damage apart, and doubles only STR and Ataru's DEX", () => {
+    expect(use({ attackAbility: "cha" })).toEqual(["cha", "cha", false]);
+    expect(use({ damageAbility: "int" })).toEqual(["dex", "int", false]);
+    expect(use({ category: "ranged", group: "heavyWeapons", damageAbility: "int" })).toEqual(["dex", "int", false]);
+    expect(use({ hands: "two", attackAbility: "cha" })).toEqual(["cha", "cha", false]);
+    expect(use({ hands: "two", attackAbility: "cha", damageAbility: "str" })).toEqual(["cha", "str", true]);
+  });
+});
+
 describe("two-handed melee damage (episode-vii, Weapons: STR x 2)", () => {
   const STR = (mod: number) => ({ label: "STR", mod });
   it("adds the ability twice with two hands, once with one", () => {
-    expect(weaponDamage({ dice: "3d10", ability: STR(1), heroicLevel: 1, twoHanded: true }).formula).toBe("3d10 + 2");
+    expect(weaponDamage({ dice: "3d10", ability: STR(1), heroicLevel: 1, doubled: true }).formula).toBe("3d10 + 2");
     expect(weaponDamage({ dice: "3d10", ability: STR(1), heroicLevel: 1 }).formula).toBe("3d10 + 1");
-    expect(weaponDamage({ dice: "3d10", ability: STR(3), heroicLevel: 4, twoHanded: true }).formula).toBe("3d10 + 6 + 2");
+    expect(weaponDamage({ dice: "3d10", ability: STR(3), heroicLevel: 4, doubled: true }).formula).toBe("3d10 + 6 + 2");
   });
   it("names the doubled term in the breakdown", () => {
-    expect(weaponDamage({ dice: "3d10", ability: STR(2), heroicLevel: 1, twoHanded: true }).flat.applied[0]).toMatchObject({ label: "STR x 2", value: 4 });
+    expect(weaponDamage({ dice: "3d10", ability: STR(2), heroicLevel: 1, doubled: true }).flat.applied[0]).toMatchObject({ label: "STR x2 (2)", value: 4 });
   });
 });

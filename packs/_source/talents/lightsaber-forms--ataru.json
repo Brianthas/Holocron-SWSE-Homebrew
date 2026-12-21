@@ -16,7 +16,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "w4QIXikHauc5PapM",
+      "_key": "!items.effects!fI35YITSbkFTxpkg.w4QIXikHauc5PapM",
+      "name": "Ataru",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "flag",
+            "type": "grant",
+            "value": "ataru",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

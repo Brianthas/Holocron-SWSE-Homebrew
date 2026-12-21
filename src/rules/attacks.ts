@@ -1,13 +1,40 @@
+import type { AbilityKey } from "../config/abilities.ts";
+import { heldInTwo, type Grip, type WeaponHands } from "./inventory.ts";
 import { total, untyped, type Breakdown, type Modifier } from "./modifiers.ts";
 
 interface AbilityTerm { label: string; mod: number }
 
+/** What a weapon can use beyond STR and DEX, "as feats and Force talents allow" (rulings.md, Attacks). */
+export const OTHER_ABILITIES: readonly AbilityKey[] = ["int", "wis", "cha"];
+
+export interface WieldedWeapon {
+  category: string; group: string; thrown?: boolean; hands?: WeaponHands; grip?: Grip;
+  /** The player's choices; blank is automatic for the attack, and the attack's ability for the damage. */
+  attackAbility?: string; damageAbility?: string;
+}
+
 /**
- * An attack roll's bonus: base attack bonus + the attack ability's modifier + bonuses (core rulebook
- * p144). Ranged weapons use DEX (episode-vii: "Ranged weapons, including grenades, use DEX for attack
- * and damage"); melee weapons use STR, or DEX where the character chooses it (episode-vii: "Melee
- * weapons can use STR or DEX for attack and damage").
+ * The abilities a weapon's attack and damage use. episode-vii, Weapons: "Melee weapons can use STR or
+ * DEX for attack and damage"; "Two-handed weapons cannot use DEX but provide STR x 2 damage instead
+ * of STR"; "Ranged weapons, including grenades, use DEX for attack and damage"; "Thrown weapons ...
+ * may use STR or DEX". With Ataru a Lightsaber held in two hands may use DEX as well, twice for
+ * damage. `legal` lists what the weapon takes by itself; `automatic` is the higher of those, STR on a
+ * tie. A chosen DEX does not count while `dexBarred`. `doubled`: the damage adds its ability twice.
  */
+export function weaponAbilities(weapon: WieldedWeapon, mods: Record<AbilityKey, number>, hasAtaru: boolean) {
+  const melee = weapon.category === "melee";
+  const twoHanded = melee && heldInTwo(weapon);
+  const ataru = twoHanded && hasAtaru && weapon.group === "lightsabers";
+  const dexBarred = twoHanded && !ataru;
+  const legal: AbilityKey[] = dexBarred ? ["str"] : melee || weapon.thrown ? ["str", "dex"] : ["dex"];
+  const automatic = legal.reduce((best, a) => (mods[a] > mods[best] ? a : best));
+  const chosen = (a = "") => (a && !(dexBarred && a === "dex") ? (a as AbilityKey) : null);
+  const attack = chosen(weapon.attackAbility) ?? automatic;
+  const damage = chosen(weapon.damageAbility) ?? attack;
+  return { twoHanded, ataru, dexBarred, legal, automatic, attack, damage, doubled: twoHanded && legal.includes(damage) };
+}
+
+/** An attack roll's bonus: base attack bonus + the attack ability's modifier + bonuses (core rulebook p144). */
 export function weaponAttack({ bab, ability, bonuses = [] }: { bab: number; ability: AbilityTerm; bonuses?: readonly Modifier[] }): Breakdown {
   return total([untyped("Base attack bonus", bab), untyped(ability.label, ability.mod), ...bonuses]);
 }
@@ -15,22 +42,22 @@ export function weaponAttack({ bab, ability, bonuses = [] }: { bab: number; abil
 /**
  * A weapon's damage: weapon dice (plus any extra dice of the same size) + the damage ability's
  * modifier + half heroic level, rounded down, + bonuses (core rulebook p144; episode-vii, as above;
- * rulings.md: half level is added to damage on attacks). A two-handed weapon adds the ability twice
- * (episode-vii, Weapons: "Two-handed weapons cannot use DEX but provide STR x 2 damage instead of
- * STR"). Returns the flat part as a breakdown and the roll formula; zero terms are left out.
+ * rulings.md: half level is added to damage on attacks). `doubled` adds the ability twice
+ * (weaponAbilities). Returns the dice, the flat part as a breakdown, and the roll formula; zero terms are left out.
  */
-export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDice = 0, twoHanded = false }: {
+export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDice = 0, doubled = false }: {
   dice: string;
   ability: AbilityTerm;
   heroicLevel: number;
   bonuses?: readonly Modifier[];
   extraDice?: number;
-  twoHanded?: boolean;
-}): { flat: Breakdown; formula: string } {
-  const abilityTerm = twoHanded ? untyped(`${ability.label} x 2`, ability.mod * 2) : untyped(ability.label, ability.mod);
+  doubled?: boolean;
+}): { dice: string; flat: Breakdown; formula: string } {
+  const abilityTerm = doubled ? untyped(`${ability.label} x2 (${ability.mod})`, ability.mod * 2) : untyped(ability.label, ability.mod);
   const flat = total([abilityTerm, untyped("Half heroic level", Math.floor(heroicLevel / 2)), ...bonuses]);
   const terms = flat.applied.filter((m) => m.value !== 0).map((m) => (m.value > 0 ? ` + ${m.value}` : ` - ${-m.value}`));
-  return { flat, formula: `${addDice(dice, extraDice)}${terms.join("")}` };
+  const all = addDice(dice, extraDice);
+  return { dice: all, flat, formula: `${all}${terms.join("")}` };
 }
 
 /**

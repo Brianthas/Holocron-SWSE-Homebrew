@@ -17,6 +17,7 @@ const FIXED_TEXT: Record<string, string> = {
 };
 const FLAG_TEXT: Record<string, string> = {
   extendedCapacity: "Light and Kit slots doubled", ancientKnowledge: "-2 instead of -5 with weapons you are not proficient with",
+  ataru: "DEX with a Lightsaber held in two hands, twice for damage",
 };
 
 /** What a bonus or dice change applies to, or null for a key outside the grammar's known shapes. */

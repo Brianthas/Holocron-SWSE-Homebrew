@@ -4,14 +4,15 @@
   "name": "Crystal Macuahuitl",
   "type": "weapon",
   "system": {
-    "description": "<p>Damage is 2d8 one-handed or 2d10 two-handed (use the Attack dialog's custom damage die for two-handed use).</p><p>Damage is 2d8 (1 handed) or 2d10 (2 handed)</p>",
+    "description": "<p>Damage is 2d8 one-handed or 2d10 two-handed.</p>",
     "category": "melee",
     "group": "simple",
     "damage": "2d8",
+    "damageTwoHanded": "2d10",
     "damageTypes": [
       "Physical"
     ],
-    "twoHanded": false,
+    "hands": "either",
     "thrown": false,
     "halfOnMiss": false,
     "area": false,

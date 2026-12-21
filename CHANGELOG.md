@@ -322,6 +322,27 @@
   Armor's speed penalty waits for speed, which the sheet does not show yet. The Armor Proficiency
   feat's text states this rule in place of the book's. The "grant" changes for weapon and armor
   proficiency, which nothing read, are gone.
+- Weapon sheet (mockup 4). A weapon's name on Play, in the Inventory or in the compendium browser
+  opens it. On a character: Attack and Damage with every term, value first ("+4 (STR x2 (2))"), and
+  a button to roll each; the ability for the attack and for the damage; one hand or two; the damage
+  type, any type, with those the weapon lists first; its own blade or bolt colour, or the
+  character's; and where it is carried. It follows the character as the character changes. The
+  padlock opens the edit view: name, group, melee or ranged, damage, hands, damage types, size,
+  thrown, half damage on a miss, area, and the text. From a compendium it is read-only, with a button that
+  adds the weapon to the character the browser was opened from, or to the player's own.
+- The compendium browser's checkbox filters work with the browser detached into its own window.
+- Someone who can see a character but not edit it can open a weapon's sheet, and a power's,
+  technique's or secret's text; those buttons were off.
+- The Lightsaber, Vibroblade, Crystal Macuahuitl and Staff can be held in one hand or two. In two,
+  the weapon uses STR, adds it twice to damage and takes both hands; the Macuahuitl rolls 2d10
+  instead of 2d8, and the Staff 1d8 instead of 1d6. Two hands, or putting a weapon in hands, is
+  refused when other items in hands leave too few free, and the notice names them. Opening a world
+  made with v0.0.1 updates the copies characters already have.
+- Melee and thrown weapons, and Unarmed attacks, use the better of STR and DEX unless an ability is
+  picked. Melee weapons and Unarmed attacks used STR, and the Grenade DEX.
+- Ataru lets a Lightsaber held in two hands use DEX, added twice to damage.
+- A damage type picked on the sheet that the weapon does not list shows as the weapon's tag on Play;
+  a click on the tag returns to the weapon's own types.
 
 ## 0.0.1 - 2026-11-01
 

@@ -5,10 +5,11 @@ import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import { actionTag } from "../dice/force.ts";
 import { SLOT_LABELS, type SlotSize } from "../rules/inventory.ts";
 import { addItem } from "../sheets/add-item.ts";
+import { WeaponSheet } from "../sheets/weapon-sheet.ts";
 import { accessibleTrees, accessibleTreesFor, type AccessInput } from "../rules/talent-access.ts";
 import { SLOT_KIND_LABELS, type SlotKind } from "../rules/slots.ts";
 import { prereqHtml, traditionTreeMap, unmet, type PrereqCharacter, type PrereqNode } from "../rules/prerequisites.ts";
-import { ABILITIES } from "../config/abilities.ts";
+import { ABILITIES, ABILITY_NAMES } from "../config/abilities.ts";
 import { SKILLS, SKILL_KEYS } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 
@@ -32,7 +33,7 @@ export type BrowseTarget = ForceSub | EquipSub | "species";
 interface Row { uuid: string; name: string; [key: string]: unknown }
 /** A result row as the template shows it; `line` is HTML; `add` shows Add instead of Drag. */
 interface RowView {
-  uuid: string; name: string; tags: string[]; cost: string; costTitle: string; badges: { cls: string; text: string }[];
+  uuid: string; name: string; sheet: boolean; tags: string[]; cost: string; costTitle: string; badges: { cls: string; text: string }[];
   line: string; open: boolean; description: string; add: boolean;
 }
 interface Data {
@@ -81,7 +82,6 @@ export function registerBrowserSettings(): void {
   game.settings.register("holocron", ONLY_QUALIFIED, { scope: "client", config: false, type: Boolean, default: false });
 }
 const escape = (s: string) => foundry.utils.escapeHTML(s);
-const ABILITY_NAMES = { str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma" } as const;
 
 /** What the prerequisite check reads off a character (rules/prerequisites.ts). */
 function prereqCharacter(actor: Actor.Implementation, traditionTrees: Map<string, string>): PrereqCharacter {
@@ -343,7 +343,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   #row(r: Row, extra: { tags?: string[]; cost?: string; costTitle?: string; badges?: { cls: string; text: string }[]; line?: string; kind?: RowKind; addable?: boolean }): RowView {
     const open = this.#opened.has(r.uuid);
     return {
-      uuid: r.uuid, name: r.name, tags: extra.tags ?? [], cost: extra.cost ?? "", costTitle: extra.costTitle ?? "", badges: extra.badges ?? [], line: extra.line ?? "",
+      uuid: r.uuid, name: r.name, sheet: extra.kind === "weapons", tags: extra.tags ?? [], cost: extra.cost ?? "", costTitle: extra.costTitle ?? "", badges: extra.badges ?? [], line: extra.line ?? "",
       open, description: open ? this.#descriptions.get(r.uuid) ?? "" : "",
       add: Boolean(extra.kind && extra.addable !== false && this.#canAdd(extra.kind)),
     };
@@ -458,14 +458,15 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       else if (name === "traitQ") { this.#traitQ = input.value; this.#refocus = name; void this.render({ parts: ["filters"] }); }
     });
     root.addEventListener("change", async (event) => {
-      const input = event.target as HTMLInputElement | HTMLSelectElement;
+      // Told apart by name, never instanceof: a detached window's controls can belong to either window.
+      const input = event.target as HTMLInputElement;
       const set = input.name === "tree" ? this.#trees : input.name === "source" ? this.#sources : null;
-      if (set && input instanceof HTMLInputElement) {
+      if (set) {
         if (input.checked) set.add(input.value); else set.delete(input.value);
       } else if (input.name === "prestige") await this.#setClassTag(input.value || null, true);
-      else if (input.name === "showDenied" && input instanceof HTMLInputElement) this.#showDenied = input.checked;
-      else if (input.name === "onlyMine" && input instanceof HTMLInputElement) await game.settings.set("holocron", ONLY_MINE, input.checked);
-      else if (input.name === "onlyQualified" && input instanceof HTMLInputElement) await game.settings.set("holocron", ONLY_QUALIFIED, input.checked);
+      else if (input.name === "showDenied") this.#showDenied = input.checked;
+      else if (input.name === "onlyMine") await game.settings.set("holocron", ONLY_MINE, input.checked);
+      else if (input.name === "onlyQualified") await game.settings.set("holocron", ONLY_QUALIFIED, input.checked);
       else return;
       await this.render({ parts: ["filters", "results"] });
     });
@@ -522,9 +523,14 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     await this.render({ parts: ["results"] });
   }
 
-  /** A row's name opens its text, read from the compendium the first time. */
+  /** A weapon's name opens its sheet (mockup 4); any other row's its text, read from the compendium the first time. */
   static async #open(this: CompendiumBrowser, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const uuid = target.dataset["uuid"] ?? "";
+    if (target.dataset["sheet"]) {
+      const weapon = await fromUuid(uuid) as Item.Implementation | null;
+      if (weapon) await WeaponSheet.open(weapon, this.#character);
+      return;
+    }
     if (this.#opened.delete(uuid)) return void this.render({ parts: ["results"] });
     if (!this.#descriptions.has(uuid)) {
       const doc = await fromUuid(uuid) as Item.Implementation | null;

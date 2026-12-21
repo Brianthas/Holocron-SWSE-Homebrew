@@ -15,6 +15,8 @@ import { registerMigrations } from "./migrations.ts";
 import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
 import { CharacterSheet } from "./sheets/character-sheet.ts";
 import { DebugSheet } from "./sheets/debug-sheet.ts";
+import { redrawAttacks } from "./sheets/attack-buttons.ts";
+import { WeaponSheet } from "./sheets/weapon-sheet.ts";
 import { registerTokens } from "./tokens.ts";
 
 /** System-wide configuration, read by tools/verify-live.ts to confirm which build the client loaded. */
@@ -55,6 +57,11 @@ Hooks.once("init", () => {
       makeDefault: false,
       label: "Holocron debug sheet (development)",
     });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "holocron", WeaponSheet as never, {
+      types: ["weapon"],
+      makeDefault: true,
+      label: "Holocron weapon sheet",
+    });
   });
   // The combat tracker rolls initiative with this; without it Foundry's formula is unset.
   register("initiative", () => {
@@ -82,18 +89,15 @@ Hooks.once("init", () => {
   // Attacks of Opportunity: the count starts again at the start of the actor's turn, and open sheets
   // redraw their switch when the turn, or who is fighting, changes (dice/opportunity.ts).
   register("attacks of opportunity", () => {
-    const redraw = () => {
-      for (const app of foundry.applications.instances.values()) if (app instanceof CharacterSheet) void app.render({ parts: ["play"] });
-    };
     Hooks.on("combatTurnChange", (combat: Combat.Implementation, _previous: unknown, current: { combatantId?: string | null }) => {
       void onOpportunityTurn(combat, current);
-      redraw();
+      redrawAttacks();
     });
-    Hooks.on("createCombatant", redraw);
-    Hooks.on("deleteCombatant", redraw);
+    Hooks.on("createCombatant", redrawAttacks);
+    Hooks.on("deleteCombatant", redrawAttacks);
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => {
       if (game.users.activeGM?.isSelf) void resetOpportunities(combat.combatants.contents.flatMap((c) => (c.actor ? [c.actor as Actor.Implementation] : [])));
-      redraw();
+      redrawAttacks();
     });
   });
   // Combat Trance: Battle Strike's bonus comes back each round, or ends (dice/buffs.ts).

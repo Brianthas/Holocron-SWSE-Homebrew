@@ -6,7 +6,7 @@ import type { GrantFlag } from "../../effects/selectors.ts";
 import { TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
-import { weaponAttack, weaponDamage } from "../../rules/attacks.ts";
+import { weaponAbilities, weaponAttack, weaponDamage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
 import { slotsUsed, type CarriedItem } from "../../rules/inventory.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
@@ -19,8 +19,11 @@ import {
 import { skill } from "../../rules/skills.ts";
 import { unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
-/** The weapon fields an attack reads. `unarmed`: the unarmed attack, which takes `*.unarmed` changes too. */
-export interface WeaponData { category: string; group: string; damage: string; twoHanded?: boolean; unarmed?: boolean }
+/**
+ * The weapon fields an attack reads. `damageTwoHanded`: its dice held in two hands, when they differ.
+ * `unarmed`: the unarmed attack, which takes `*.unarmed` changes too.
+ */
+export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean }
 
 const fields = foundry.data.fields;
 const int = (initial: number, min?: number) =>
@@ -197,9 +200,13 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return this.weaponSelectors("damage", weapon, opportunity).flatMap((selector) => this.dice[selector] ?? []).reduce((n, d) => n + d.value, 0);
   }
 
-  /** Ranged weapons use DEX; melee weapons STR until the per-weapon ability choice exists (src/rules/attacks.ts). */
-  private weaponAbility(weapon: WeaponData) {
-    const a: AbilityKey = weapon.category === "ranged" ? "dex" : "str";
+  /** The abilities this character's attack and damage with the weapon use (src/rules/attacks.ts). */
+  abilitiesFor(weapon: WieldedWeapon): ReturnType<typeof weaponAbilities> {
+    const mods = Object.fromEntries(ABILITIES.map((a) => [a, this.scores[a].mod])) as Record<AbilityKey, number>;
+    return weaponAbilities(weapon, mods, this.hasFlag("ataru"));
+  }
+
+  private abilityTerm(a: AbilityKey) {
     return { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
   }
 
@@ -210,18 +217,19 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
   /** `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
   attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.weaponAbility(weapon), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...extra] });
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...extra] });
   }
 
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
-  damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number; opportunity?: boolean } = {}): { flat: Breakdown; formula: string } {
+  damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number; opportunity?: boolean } = {}): ReturnType<typeof weaponDamage> {
+    const { damage, doubled, twoHanded } = this.abilitiesFor(weapon);
     return weaponDamage({
-      dice: weapon.damage,
-      ability: this.weaponAbility(weapon),
+      dice: (twoHanded && weapon.hands === "either" && weapon.damageTwoHanded) || weapon.damage,
+      ability: this.abilityTerm(damage),
       heroicLevel: this.heroicLevel,
       bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...(extra.bonuses ?? [])],
       extraDice: this.weaponExtraDice(weapon, extra.opportunity) + (extra.dice ?? 0),
-      twoHanded: weapon.twoHanded === true && weapon.category === "melee",
+      doubled,
     });
   }
 

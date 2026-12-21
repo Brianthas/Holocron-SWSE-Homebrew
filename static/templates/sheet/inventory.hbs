@@ -11,7 +11,7 @@
   <div class="list" data-list="{{kind}}">
     {{#each rows}}
     <div class="list-row" data-item-id="{{id}}">
-      <div class="main"><span class="nm">{{name}}</span>
+      <div class="main">{{#if (eq ../kind "weapons")}}<button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button>{{else}}<span class="nm">{{name}}</span>{{/if}}
         {{#if (and @root.editMode (eq ../kind "equipment"))}}<button type="button" class="tag size-cycle" data-action="cycleSize" data-item-id="{{id}}" data-tooltip="Size: none, Light, Kit">{{#if size}}{{size}}{{else}}No size{{/if}}</button>
         {{else}}{{#if size}}<span class="tag">{{size}}</span>{{/if}}{{/if}}{{#if integrated}}<span class="tag">Integrated</span>{{/if}}{{#if quantity}}<span class="meta">x{{quantity}}</span>{{/if}}</div>
       <div class="end">

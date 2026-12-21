@@ -4,7 +4,8 @@ import { DROID_SYSTEM_GROUP_KEYS } from "../../config/droids.ts";
 import { FORCE_DESCRIPTOR_KEYS } from "../../config/force.ts";
 import { SIZES } from "../../config/sizes.ts";
 import { WEAPON_GROUP_KEYS } from "../../config/weapons.ts";
-import { CARRY_STATES, SLOT_SIZES } from "../../rules/inventory.ts";
+import { OTHER_ABILITIES } from "../../rules/attacks.ts";
+import { CARRY_STATES, SLOT_SIZES, WEAPON_HANDS } from "../../rules/inventory.ts";
 
 // Item models. The converter fills them from the fork's packs; fields hold what the house tables and
 // the fork's data carry, and the character's derivation reads them.
@@ -156,6 +157,9 @@ export class FeatureModel extends foundry.abstract.TypeDataModel<ReturnType<type
   }
 }
 
+/** An ability for a weapon's attack or damage; blank is the automatic one. */
+const weaponAbility = () => new fields.StringField({ required: true, blank: true, initial: "", choices: ["", "str", "dex", ...OTHER_ABILITIES] });
+
 function weaponSchema() {
   return {
     description: new fields.HTMLField(),
@@ -165,10 +169,15 @@ function weaponSchema() {
     /** Damage dice, e.g. "3d6". */
     damage: new fields.StringField({ required: true, blank: false, initial: "1d6" }),
     damageTypes: strings(),
-    /** The damage type in use, switched on the Play tab (mockup 1); blank or not listed means the first. */
+    /** Its dice held in two hands, for a weapon made for either; blank for the same dice. */
+    damageTwoHanded: new fields.StringField({ required: true, blank: true, initial: "" }),
+    /** The damage type in use, picked on its sheet or switched on the Play tab; blank means the first. */
     damageType: new fields.StringField({ required: true, blank: true, initial: "" }),
-    /** Two-handed melee weapons use STR only and add STR x 2 to damage (episode-vii). */
-    twoHanded: new fields.BooleanField({ initial: false }),
+    /** The hands it is made for, and how one made for either is held (rules/attacks.ts, weaponAbilities). */
+    hands: new fields.StringField({ required: true, blank: false, initial: "one", choices: [...WEAPON_HANDS] }),
+    grip: new fields.StringField({ required: true, blank: false, initial: "one", choices: ["one", "two"] }),
+    attackAbility: weaponAbility(),
+    damageAbility: weaponAbility(),
     thrown: new fields.BooleanField({ initial: false }),
     /**
      * "Half damage on a miss" (episode-vii weapon tables: Grenade, Blaster Carbine, Flamethrower,
@@ -188,6 +197,12 @@ function weaponSchema() {
 export class WeaponModel extends foundry.abstract.TypeDataModel<ReturnType<typeof weaponSchema>, Item.Implementation> {
   static override defineSchema() {
     return weaponSchema();
+  }
+
+  /** v0.0.1 stored `twoHanded`, a switch; weapons made for either hand are migration 2's (src/migrations.ts). */
+  static override migrateData(source: Record<string, unknown>) {
+    if ("twoHanded" in source && !("hands" in source)) source["hands"] = source["twoHanded"] ? "two" : "one";
+    return super.migrateData(source as never);
   }
 }
 

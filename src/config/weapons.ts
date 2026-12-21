@@ -14,3 +14,6 @@ export const WEAPON_GROUPS = {
 
 export type WeaponGroupKey = keyof typeof WEAPON_GROUPS;
 export const WEAPON_GROUP_KEYS = Object.keys(WEAPON_GROUPS) as WeaponGroupKey[];
+
+/** Damage types (fork v1.4.1, alphabetical). */
+export const DAMAGE_TYPES = ["Burn", "Energy", "Ion", "Physical", "Sonic", "Stun"];

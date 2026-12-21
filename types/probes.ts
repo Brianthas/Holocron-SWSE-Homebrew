@@ -40,12 +40,12 @@ class ProbeModel extends foundry.abstract.TypeDataModel<ReturnType<typeof define
 }
 void ProbeModel;
 
-// 4. ApplicationV2 actor sheet. fvtt-types 14.366 beta reports TS2321 (excessive stack depth) on
-// a subclass of HandlebarsApplicationMixin(ActorSheetV2), even an empty one; the ItemSheetV2 and
-// ApplicationV2 forms compile. The checker reports it once per compile, on the first such class it
-// meets, and src/ is checked before types/: so the suppression sits on src/sheets/character-sheet.ts,
-// the first actor sheet in src/sheets, and the others compile clean behind it. When fvtt-types fixes the defect, that suppression goes
-// unused and typecheck fails there. If src/ ever has no actor sheet, move the suppression back here.
+// 4. ApplicationV2 document sheet. fvtt-types 14.366 beta reports TS2321 (excessive stack depth) on
+// a subclass of HandlebarsApplicationMixin over ActorSheetV2 or ItemSheetV2; the ApplicationV2 form
+// compiles. The checker reports it once per compile, on the first such class it meets, and src/ is
+// checked before types/: so the suppression sits on src/sheets/weapon-sheet.ts, which the character
+// sheet imports, and the others compile clean behind it. When fvtt-types fixes the defect, that
+// suppression goes unused and typecheck fails there. If src/ ever has no document sheet, move it here.
 // Members stay typed either way, which the two inner checks prove.
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 class ProbeActorSheet extends HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {

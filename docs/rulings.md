@@ -128,6 +128,16 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 ## Attacks
 
 - Attack and damage may use STR, DEX, INT, WIS or CHA, as feats and Force talents allow.
+- **A weapon left on Automatic uses the higher of the abilities it allows by itself**: STR or DEX for
+  a melee or thrown weapon ("Melee weapons can use STR or DEX for attack and damage", episode-vii,
+  Weapons), DEX for the other ranged ones, STR for one held in two hands. A tie goes to STR.
+- **Held in two hands, a melee weapon uses STR and adds it twice to damage** ("Two-handed weapons
+  cannot use DEX but provide STR x 2 damage instead of STR", episode-vii, Weapons). INT, WIS and CHA
+  are never added twice.
+- **Ataru lets a Lightsaber held in two hands use DEX, and adds DEX twice to damage** (Bryan,
+  2026-12-20: "I believe ataru (talent) lets you 2h and do dex, but thats it. it also adds 2x dex to
+  damage"). No other weapon gets this. DEX on a Lightsaber in one hand needs no talent (Bryan,
+  2026-12-20: "homebrew tho they do dex to damage for free so the talent just grants that extra perk").
 - **A weapon the character is not proficient with takes -5 to attack rolls** (core rulebook, page 89).
   Proficiency comes from every class taken and from Weapon Proficiency. A Rakata takes -2 (Ancient
   Knowledge).

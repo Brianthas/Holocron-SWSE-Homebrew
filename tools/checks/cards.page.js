@@ -160,24 +160,24 @@ try {
     && a1.el.querySelector(".message-header img.hc-token") && a1.el.querySelector('button[data-hc="damage"]')?.textContent.trim() === "Roll damage",
     { rows: r1, total: a1.message.rolls[0]?.total, bonus: saberBonus, token: a1.el.querySelector(".hc-token")?.getAttribute("src") });
 
-  // 2. Its damage: 3d8 forced to 15, + STR 0 + half level 0. Lightsabers bypass Battle Armor; the miss deals nothing.
+  // 2. Its damage: 3d8 forced to 15, + DEX 2 (over STR 0) + half level 0. Lightsabers bypass Battle Armor; the miss deals nothing.
   force(8, 5, 5, 5);
   const d1 = await press(a1.el, 'button[data-hc="damage"]', "createChatMessage");
   let el = await shown(d1);
   let r = rows(el);
-  check("damage card: the trooper takes 15 through Battle Armor (bypassed by lightsabers); the missed droid takes 0 with no Apply",
-    d1.rolls[0]?.total === 15 && r[0]?.n === "15" && r[0].chips.includes("Battle Armor DR 2: bypassed by lightsabers") && r[0].button === "Apply"
+  check("damage card: the trooper takes 17 through Battle Armor (bypassed by lightsabers); the missed droid takes 0 with no Apply",
+    d1.rolls[0]?.total === 17 && r[0]?.n === "17" && r[0].chips.includes("Battle Armor DR 2: bypassed by lightsabers") && r[0].button === "Apply"
     && r[1]?.n === "0" && r[1].chips.includes("Miss: no damage") && r[1].button === null,
     { total: d1.rolls[0]?.total, rows: r });
   check("with no token selected, the selected row asks for one", el.querySelector(".sel-row")?.textContent.includes("Select a token on the canvas"), { row: el.querySelector(".sel-row")?.textContent.trim() });
 
-  // 3. Apply: temporary hit points first (5), then 10 from 30. Undo gives both back.
+  // 3. Apply: temporary hit points first (5), then 12 from 30. Undo gives both back.
   await press(el, `button[data-hc="apply"][data-uuid="${tokenOf(trooper).document.uuid}"]`);
   el = await shown(d1);
   r = rows(el);
   const afterApply = hp(trooper);
-  check("Apply takes 5 temporary then 10 hit points (30 to 20), and the row reads Took 15 (HP 30 to 20) with Undo",
-    afterApply.hp === 20 && afterApply.temp === 0 && r[0].chips.includes("Took 15 (HP 30 to 20)") && r[0].button === "Undo",
+  check("Apply takes 5 temporary then 12 hit points (30 to 18), and the row reads Took 17 (HP 30 to 18) with Undo",
+    afterApply.hp === 18 && afterApply.temp === 0 && r[0].chips.includes("Took 17 (HP 30 to 18)") && r[0].button === "Undo",
     { trooper: afterApply, row: r[0] });
   await press(el, `button[data-hc="undo"][data-uuid="${tokenOf(trooper).document.uuid}"]`);
   el = await shown(d1);
@@ -316,12 +316,15 @@ try {
   // there before this right-click: an old one belongs to another card.
   // The card is found by its message id at the moment of the right-click, and right-clicked again if
   // a re-render has replaced it: a detached element's event never reaches the chat log's listener.
-  // A previous menu's animated close can still be pending in a hidden tab; when it ends, its _close
-  // removes the menu element of the moment, which can be the new one (core context-menu.mjs close,
-  // _close). So wait for the old one to go, and right-click again if no menu has appeared.
+  // A hidden tab never ends a menu's animated close: the menu stays, and so does the card's "context"
+  // class, with which a right-click closes instead of opening (core context-menu.mjs _onActivate). So
+  // end the animation, as a visible tab does; its _close then removes the menu. Right-click again if
+  // no menu has appeared.
   const menuEntry = async (card) => {
     const id = card.dataset.messageId;
-    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end;) await tick();
+    for (const end = Date.now() + 5000; document.querySelector("#context-menu") && Date.now() < end; await tick()) {
+      for (const animation of document.querySelector("#context-menu").getAnimations()) animation.finish();
+    }
     const before = new Set(document.querySelectorAll("#context-menu"));
     let clicked = null;
     let sent = 0;
@@ -362,10 +365,10 @@ try {
   const a4el = await shown(a4.message);
   el = await shown(d4);
   const after4 = rows(a4el), dmg4 = rows(el);
-  check(`Force Point reroll of a missed attack to a natural 20: both targets Critical, tagged "Rerolled, was ${was4}", one Force Point spent; the damage card's rows turn to Hit (15, Apply), not doubled`,
+  check(`Force Point reroll of a missed attack to a natural 20: both targets Critical, tagged "Rerolled, was ${was4}", one Force Point spent; the damage card's rows turn to Hit (17, Apply), not doubled`,
     entry && before4.every((r) => r.result === "Miss" && r.n === "0") && after4.every((r) => r.result === "Critical") && tagsOf(a4el).includes(`Rerolled, was ${was4}`)
     && fp() === fp4 - 1 && a4el.querySelector('[data-hc="damage"]')?.textContent.trim() === "Roll critical damage" && a4el.querySelector(".hc-live .hint")?.textContent.includes(REROLL)
-    && dmg4[0]?.result === "Hit" && dmg4[0].n === "15" && dmg4[0].button === "Apply" && d4.rolls[0].total === 15,
+    && dmg4[0]?.result === "Hit" && dmg4[0].n === "17" && dmg4[0].button === "Apply" && d4.rolls[0].total === 17,
     { entry: Boolean(entry), before: before4, after: after4, damage: dmg4, tags: tagsOf(a4el), fp: [fp4, fp()] });
 
   // A Force power: the first total reaches the 15 band only; the reroll reaches 20, so the bands move.

@@ -3,12 +3,12 @@
 // pack-docs: weapons/lightsaber, weapons/blaster-pistol, weapons/vibroaxe, armor/power-armor, armor/battle-armor, armor/mesh-armor, equipment/comlink, equipment/tool-kit, equipment/computer-spike, feats/armor-proficiency, feats/weapon-proficiency, weapons/blaster-rifle, species/rakata
 //
 //   Gear Probe: Jedi 1, STR 10, DEX 14, CON 10.
-//   Lightsaber (melee, STR): Attack +1 (BAB 1 + STR 0), Damage 3d8.
+//   Lightsaber (melee, the better of STR and DEX): Attack +3 (BAB 1 + DEX 2), Damage 3d8 + 2.
 //   Blaster Pistol (ranged, DEX): Attack +3 (BAB 1 + DEX 2), Damage 3d6 + 2.
 //   Vibroaxe (two-handed): Damage 3d10.
 //   No armor worn: STR 10, Reflex 10 + 1 + DEX 2 = 13.
 //   Power Armor worn: STR 12 (its +2 applies only while worn), Reflex 10 + 1 + 4 = 15, and the
-//   two-handed Vibroaxe adds STR x 2: Damage 3d10 + 2; the one-handed Lightsaber 3d8 + 1.
+//   two-handed Vibroaxe adds STR x 2: Damage 3d10 + 2; the one-handed Lightsaber keeps DEX, once.
 //   Battle Armor worn instead: STR 10, Reflex 15. Mesh Armor worn instead: Reflex 16.
 //
 //   Proficiency Probe, on the character sheet: a Jedi (no Rifles, no Armor Proficiency), STR 10, DEX 14.
@@ -69,13 +69,13 @@ const wear = async (name) => {
 };
 
 const none = await read();
-check("weapons: Lightsaber +1 / 3d8, Blaster Pistol +3 / 3d6 + 2, Vibroaxe 3d10", none.lightsaber.attack === "Attack +1" && none.lightsaber.damage === "Damage 3d8"
+check("weapons: Lightsaber +3 / 3d8 + 2 (DEX over STR), Blaster Pistol +3 / 3d6 + 2, Vibroaxe 3d10", none.lightsaber.attack === "Attack +3" && none.lightsaber.damage === "Damage 3d8 + 2"
   && none.pistol.attack === "Attack +3" && none.pistol.damage === "Damage 3d6 + 2" && none.vibroaxe.damage === "Damage 3d10", none);
 check("no armor worn: STR 10, Reflex 13 (Power Armor's +2 STR suppressed)", none.str === "10" && none.reflex === "13", none);
 await wear("Power Armor");
 const power = await read();
 check("Power Armor worn: STR 12, Reflex 15", power.str === "12" && power.reflex === "15", power);
-check("two-handed Vibroaxe adds STR x 2 (3d10 + 2), one-handed Lightsaber STR once (3d8 + 1)", power.vibroaxe.damage === "Damage 3d10 + 2" && power.lightsaber.damage === "Damage 3d8 + 1", power);
+check("two-handed Vibroaxe adds STR x 2 (3d10 + 2), one-handed Lightsaber DEX once (3d8 + 2)", power.vibroaxe.damage === "Damage 3d10 + 2" && power.lightsaber.damage === "Damage 3d8 + 2", power);
 await wear("Battle Armor");
 const battle = await read();
 check("Battle Armor worn instead: STR back to 10, Reflex 15", battle.str === "10" && battle.reflex === "15", battle);
@@ -118,9 +118,9 @@ const pressWorn = async (name) => {
 const PENALIZED = ["acrobatics", "athletics", "endurance", "initiative", "stealth"];
 const lowered = (from, to, by) => Object.keys(from).every((k) => to[k] === from[k] - (PENALIZED.includes(k) ? by : 0));
 const p0 = await probeState();
-check("a Jedi's Blaster Rifle: -2, its breakdown and tag say Not proficient (-5); the pistol (+3) and unarmed (+1) carry neither",
+check("a Jedi's Blaster Rifle: -2, its breakdown and tag say Not proficient (-5); the pistol and unarmed (+3) carry neither",
   p0.rifle.attack === "-2" && p0.rifle.terms && p0.rifle.tag?.includes("-5 to the attack") && p0.pistol.attack === "+3" && !p0.pistol.terms && p0.pistol.tag === null
-  && p0.unarmed.attack === "+1" && !p0.unarmed.terms && p0.unarmed.tag === null, p0);
+  && p0.unarmed.attack === "+3" && !p0.unarmed.terms && p0.unarmed.tag === null, p0);
 await pressWorn("Power Armor");
 const p1 = await probeState();
 check("Power Armor worn without Armor Proficiency: tagged, STR 10 and Reflex 13 unchanged, -2 on the five skills and no other",

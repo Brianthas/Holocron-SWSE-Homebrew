@@ -8,11 +8,12 @@
     "category": "ranged",
     "group": "rifles",
     "damage": "3d8",
+    "damageTwoHanded": "",
     "damageTypes": [
       "Energy",
       "Stun"
     ],
-    "twoHanded": false,
+    "hands": "one",
     "thrown": false,
     "halfOnMiss": false,
     "area": false,

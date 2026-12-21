@@ -26,6 +26,7 @@ npm run verify:gear     # converted weapons and armor: attack, damage, worn armo
 npm run verify:droids   # converted droid systems embed; the Translator Unit installed and removed
 npm run verify:packs    # the built compendiums load, and every item embeds and prepares cleanly
 npm run verify:sheet    # the character sheet, driven through its own controls
+npm run verify:items    # the weapon sheet, driven through its own controls: abilities, hands, types, rolls, editing
 npm run verify:browser  # the compendium browser: search, filters, Add from a sheet, drag onto one
 npm run verify:cards    # chat cards, with forced dice: results, DR, immunity, Apply and Undo, rerolls, 3D dice waits, Dueling Stance
 npm run verify:tokens   # token size, defaults and bars, the size link in core's token config, blade and bolt colours
@@ -40,7 +41,7 @@ use another. `verify:live` needs Foundry started with `--remote-debugging-port=9
 open. The `verify:` checks in `tools/checks/` refuse any world but `holocron-testing`: each creates
 its own test documents there, marked with a `flags.holocron` fixture flag, and deletes the previous
 run's. Their characters open the debug sheet (`flags.core.sheetClass`), whose layout the engine
-checks read; `verify:sheet`, `verify:browser`, `verify:cards` and `verify:tokens` drive the character sheet. `verify:rest` also creates one player user, since New Day only rests player-owned
+checks read; `verify:sheet`, `verify:items`, `verify:browser`, `verify:cards` and `verify:tokens` drive the character sheet. `verify:rest` also creates one player user, since New Day only rests player-owned
 characters.
 
 ### Content

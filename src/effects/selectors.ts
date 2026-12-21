@@ -50,7 +50,8 @@ export const isGrantKind = (key: string): key is GrantKind => (GRANT_KINDS as re
 
 /**
  * The "flag" grants the character reads: "extendedCapacity" doubles carrying (episode-vii);
- * "ancientKnowledge" is the Rakata's smaller penalty for an unfamiliar weapon (rules/proficiency.ts).
+ * "ancientKnowledge" is the Rakata's smaller penalty for an unfamiliar weapon (rules/proficiency.ts);
+ * "ataru" lets a Lightsaber held in two hands use DEX (rules/attacks.ts).
  */
-export const GRANT_FLAGS = ["extendedCapacity", "ancientKnowledge"] as const;
+export const GRANT_FLAGS = ["extendedCapacity", "ancientKnowledge", "ataru"] as const;
 export type GrantFlag = (typeof GRANT_FLAGS)[number];
