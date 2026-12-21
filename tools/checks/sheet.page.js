@@ -1,4 +1,4 @@
-/* global document, game, ui, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
+/* global document, game, ui, setTimeout, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
 // The character sheet (mockup 1, first slice), driven through its own controls on the rendered DOM.
 // pack-docs: species/bothan, species/jawa, classes/jedi, weapons/blaster-pistol
 //
@@ -186,6 +186,20 @@ check("the padlock opens Edit mode: steppers and the name field appear, none in 
 await act('[data-action="abilityStep"][data-ability="str"][data-delta="1"]');
 const pb = text(".pb-count");
 check("raising STR from 10 to 11 sets the base to 11 and point buy to 1 / 25", actor._source.system.abilities.str.base === 11 && pb === "Point buy 1 / 25", { str: actor._source.system.abilities.str.base, pb });
+// Two clicks before the first is saved: both count.
+{
+  let saves = 0;
+  const both = new Promise((resolve) => {
+    const id = Hooks.on("updateActor", () => { if (++saves === 2) { Hooks.off("updateActor", id); resolve(); } });
+    setTimeout(resolve, 3000);
+  });
+  const raise = el().querySelector('[data-action="abilityStep"][data-ability="str"][data-delta="1"]');
+  raise.click();
+  raise.click();
+  await both;
+  await sheet.render();
+  check("two quick clicks on + raise STR by 2, from 11 to 13", actor._source.system.abilities.str.base === 13, { str: actor._source.system.abilities.str.base, saves });
+}
 await write({ system: { abilities: { str: { base: 18 }, dex: { base: 18 }, con: { base: 1 } } } });
 const raiseAt18 = el().querySelector('[data-action="abilityStep"][data-ability="str"][data-delta="1"]').disabled;
 const lowerAt1 = el().querySelector('[data-action="abilityStep"][data-ability="con"][data-delta="-1"]').disabled;

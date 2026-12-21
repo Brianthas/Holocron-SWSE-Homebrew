@@ -2,6 +2,7 @@ import { describeChange, targetText } from "../effects/describe.ts";
 import { phaseOf } from "../effects/selectors.ts";
 import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, targetGroups, type ChangeKind } from "../effects/targets.ts";
 import { capital, changesOf, type StoredChange } from "./feat-info.ts";
+import { inTurn } from "./in-turn.ts";
 import { HolocronItemSheet } from "./item-sheet.ts";
 
 export const option = (value: string, label: string, current: string) => ({ value, label, selected: value === current });
@@ -30,20 +31,23 @@ export abstract class ChangesSheet extends HolocronItemSheet {
     });
   }
 
-  /** Writes one change, or with null takes it away; an effect left with none goes too. */
+  /**
+   * Writes one change, or with null takes it away; an effect left with none goes too. If one has been
+   * taken away since the click, the rows have moved and this one is no longer known, so nothing changes.
+   */
   async #writeChange(id: string, patch: Partial<StoredChange> | null): Promise<void> {
     const [effectId = "", index] = id.split(".");
-    const effect = this.item.effects.get(effectId);
-    if (!effect) return;
-    const { changes } = effect.toObject().system as unknown as { changes: StoredChange[] };
-    const change = changes[Number(index)];
-    if (!patch) changes.splice(Number(index), 1);
-    else if (change) {
-      Object.assign(change, patch);
-      change.phase = phaseOf(change.type, change.key);
-    }
-    if (changes.length) await effect.update({ "system.changes": changes } as never);
-    else await effect.delete();
+    const stored = () => (this.item.effects.get(effectId)?.toObject().system as unknown as { changes: StoredChange[] } | undefined)?.changes ?? [];
+    const shown = stored().length;
+    await inTurn(this.item, async () => {
+      const changes = stored();
+      const change = changes[Number(index)];
+      const effect = this.item.effects.get(effectId);
+      if (!effect || !change || changes.length < shown) return;
+      if (patch) Object.assign(change, patch, { phase: phaseOf(patch.type ?? change.type, patch.key ?? change.key) });
+      else changes.splice(Number(index), 1);
+      await (changes.length ? effect.update({ "system.changes": changes } as never) : effect.delete());
+    });
   }
 
   protected override async saveField(input: HTMLInputElement): Promise<void> {
@@ -81,9 +85,11 @@ export abstract class ChangesSheet extends HolocronItemSheet {
   static async #addChange(this: ChangesSheet): Promise<void> {
     const { bonus } = NEW_CHANGE;
     const change = { ...bonus, phase: phaseOf(bonus.type, bonus.key), bonusType: "", condition: "" };
-    const effect = this.item.effects.contents.at(-1);
-    if (effect) await effect.update({ "system.changes": [...(effect.toObject().system as unknown as { changes: StoredChange[] }).changes, change] } as never);
-    else await this.item.createEmbeddedDocuments("ActiveEffect", [{ name: this.item.name, img: "icons/svg/aura.svg", transfer: true, system: { changes: [change] } }] as never);
+    await inTurn(this.item, async () => {
+      const effect = this.item.effects.contents.at(-1);
+      if (effect) await effect.update({ "system.changes": [...(effect.toObject().system as unknown as { changes: StoredChange[] }).changes, change] } as never);
+      else await this.item.createEmbeddedDocuments("ActiveEffect", [{ name: this.item.name, img: "icons/svg/aura.svg", transfer: true, system: { changes: [change] } }] as never);
+    });
   }
 
   static async #removeChange(this: ChangesSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {

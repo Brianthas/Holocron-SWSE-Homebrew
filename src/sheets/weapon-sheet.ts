@@ -8,6 +8,7 @@ import { CARRY_LABELS, handsFor, handsFree, SLOT_LABELS, type Carry, type Carrie
 import type { Breakdown } from "../rules/modifiers.ts";
 import { attackButton, damageButton } from "./attack-buttons.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
+import { inTurn } from "./in-turn.ts";
 import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
 import { FX_PRESETS } from "./settings.ts";
 
@@ -132,9 +133,8 @@ export class WeaponSheet extends HolocronItemSheet {
   protected override async saveField(input: HTMLInputElement): Promise<void> {
     const { field, damageType } = input.dataset;
     if (damageType) {
-      const types = DAMAGE_TYPES.filter((t) => (t === damageType ? input.checked : this.#weapon.damageTypes.includes(t)));
-      await this.item.update({ "system.damageTypes": types } as never);
-      return;
+      const { checked } = input;
+      return inTurn(this.item, () => this.item.update({ "system.damageTypes": DAMAGE_TYPES.filter((t) => (t === damageType ? checked : this.#weapon.damageTypes.includes(t))) } as never));
     }
     const value = input.value.trim();
     const dice = field === "system.damage" || field === "system.damageTwoHanded";

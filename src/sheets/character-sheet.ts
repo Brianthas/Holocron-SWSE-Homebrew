@@ -32,6 +32,7 @@ import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts"
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
 import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
+import { inTurn } from "./in-turn.ts";
 import { openSheetSettings } from "./settings.ts";
 import { askTable, enteredDice, rollsAtTable } from "../dice/table.ts";
 import { accentOf, applyAccent } from "../appearance.ts";
@@ -106,7 +107,6 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
-  #progressionWrites: Promise<void> = Promise.resolve();
   /** Force powers, techniques, secrets, talents, feats and armor shown open, by item id. */
   #expanded = new Set<string>();
   /** Play mode: the pickers for languages still to be chosen are open, until none is left. */
@@ -648,17 +648,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
   }
 
-  /**
-   * Changes the levels. An update replaces the whole list, so changes wait for each other: two quick ones would
-   * otherwise start from the same list and the second would undo the first. `change` returns false for no change.
-   */
+  /** Changes the levels, which an update replaces as a whole. `change` returns false for no change. */
   #editProgression(change: (progression: ReturnType<CharacterModel["toObject"]>["progression"]) => boolean): Promise<void> {
-    const write = this.#progressionWrites.then(async () => {
+    return inTurn(this.actor, async () => {
       const progression = (this.actor.system as CharacterModel).toObject().progression;
       if (this.isEditable && change(progression)) await this.actor.update({ "system.progression": progression } as never);
     });
-    this.#progressionWrites = write.catch(() => undefined);
-    return write;
   }
 
   /** Adds this level: the class item from the compendium if the character does not have it, then the progression entry. */
@@ -865,9 +860,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #abilityStep(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const a = target.dataset["ability"] as AbilityKey | undefined;
     if (!a || !ABILITIES.includes(a)) return;
-    const base = (this.actor.system as CharacterModel).abilities[a].base;
-    const next = base + Number(target.dataset["delta"]);
-    if (next >= 1 && next <= POINT_BUY_MAX && next !== base) await this.actor.update({ [`system.abilities.${a}.base`]: next });
+    await inTurn(this.actor, async () => {
+      const next = (this.actor.system as CharacterModel).abilities[a].base + Number(target.dataset["delta"]);
+      if (next >= 1 && next <= POINT_BUY_MAX) await this.actor.update({ [`system.abilities.${a}.base`]: next });
+    });
   }
 
   static async #abilityEntry(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
@@ -889,11 +885,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #defenseStep(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const d = target.dataset["defense"] as DefenseKey | undefined;
     if (!d || !DEFENSES.includes(d)) return;
-    const s = this.actor.system as CharacterModel;
-    const limits = defensePointLimits(s.level);
-    const next = s.defensePoints[d] + Number(target.dataset["delta"]);
-    const others = DEFENSES.filter((x) => x !== d).reduce((n, x) => n + s.defensePoints[x], 0);
-    if (next >= 0 && next <= limits.each && others + next <= limits.total) await this.actor.update({ [`system.defensePoints.${d}`]: next });
+    await inTurn(this.actor, async () => {
+      const s = this.actor.system as CharacterModel;
+      const limits = defensePointLimits(s.level);
+      const next = s.defensePoints[d] + Number(target.dataset["delta"]);
+      const others = DEFENSES.filter((x) => x !== d).reduce((n, x) => n + s.defensePoints[x], 0);
+      if (next >= 0 && next <= limits.each && others + next <= limits.total) await this.actor.update({ [`system.defensePoints.${d}`]: next });
+    });
   }
 
   /** Marks or clears a trained skill. Over the allowance is shown, not blocked. */
@@ -908,33 +906,38 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #toggleTree(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const tree = target.dataset["tree"] ?? "";
     if (!this.#editMode || !this.isEditable || !tree) return;
-    const removed = (this.actor.system as CharacterModel).talentAccess.removed;
-    await this.actor.update({ "system.talentAccess.removed": removed.includes(tree) ? removed.filter((t) => t !== tree) : [...removed, tree] } as never);
+    await inTurn(this.actor, () => {
+      const removed = (this.actor.system as CharacterModel).talentAccess.removed;
+      return this.actor.update({ "system.talentAccess.removed": removed.includes(tree) ? removed.filter((t) => t !== tree) : [...removed, tree] } as never);
+    });
   }
 
   static async #unaddTree(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const tree = target.dataset["tree"] ?? "";
     if (!this.#editMode || !this.isEditable || !tree) return;
-    const added = (this.actor.system as CharacterModel).talentAccess.added;
-    await this.actor.update({ "system.talentAccess.added": added.filter((t) => t !== tree) } as never);
+    await inTurn(this.actor, () => this.actor.update({ "system.talentAccess.added": (this.actor.system as CharacterModel).talentAccess.added.filter((t) => t !== tree) } as never));
   }
 
   /** Edit mode: adds the tree chosen in the card's select (Bryan: no note, no badge; mockup 1). */
   static async #addTree(this: CharacterSheet): Promise<void> {
     const tree = this.element.querySelector<HTMLSelectElement>("select.add-tree")?.value ?? "";
     if (!this.#editMode || !this.isEditable || !tree) return;
-    const added = (this.actor.system as CharacterModel).talentAccess.added;
-    if (!added.includes(tree)) await this.actor.update({ "system.talentAccess.added": [...added, tree] } as never);
+    await inTurn(this.actor, async () => {
+      const added = (this.actor.system as CharacterModel).talentAccess.added;
+      if (!added.includes(tree)) await this.actor.update({ "system.talentAccess.added": [...added, tree] } as never);
+    });
   }
 
   /** Pins or unpins a row; a new pin goes last. */
   async #pin(id: string): Promise<void> {
     if (!this.isEditable || !id) return;
-    const pins = [...(this.actor.system as CharacterModel).pins];
-    const at = pins.indexOf(id);
-    if (at >= 0) pins.splice(at, 1);
-    else pins.push(id);
-    await this.actor.update({ "system.pins": pins } as never);
+    await inTurn(this.actor, () => {
+      const pins = [...(this.actor.system as CharacterModel).pins];
+      const at = pins.indexOf(id);
+      if (at >= 0) pins.splice(at, 1);
+      else pins.push(id);
+      return this.actor.update({ "system.pins": pins } as never);
+    });
   }
 
   static async #togglePin(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
@@ -980,10 +983,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #powerPip(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item?.type !== "forcePower" || !this.isEditable) return;
-    const d = item.system as unknown as { copies: number; ready: number };
-    const lit = Number(target.dataset["index"]) < d.ready;
-    const next = Math.max(0, Math.min(d.copies, d.ready + (lit ? -1 : 1)));
-    if (next !== d.ready) await item.update({ "system.ready": next } as never);
+    await inTurn(item, async () => {
+      const d = item.system as unknown as { copies: number; ready: number };
+      const lit = Number(target.dataset["index"]) < d.ready;
+      const next = Math.max(0, Math.min(d.copies, d.ready + (lit ? -1 : 1)));
+      if (next !== d.ready) await item.update({ "system.ready": next } as never);
+    });
   }
 
   static async #readyPowers(this: CharacterSheet): Promise<void> {
@@ -995,9 +1000,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (!this.#editMode || !this.isEditable) return;
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item?.type !== "forcePower") return;
-    const d = item.system as unknown as { copies: number; ready: number };
-    if (d.copies <= 1) await item.deleteDialog();
-    else await item.update({ "system.copies": d.copies - 1, "system.ready": Math.min(d.ready, d.copies - 1) } as never);
+    const power = () => item.system as unknown as { copies: number; ready: number };
+    if (power().copies <= 1) return void await item.deleteDialog();
+    await inTurn(item, async () => {
+      const { copies, ready } = power();
+      if (copies > 1) await item.update({ "system.copies": copies - 1, "system.ready": Math.min(ready, copies - 1) } as never);
+    });
   }
 
   /** A power's check, through the check dialog; Shift+click rolls straight away, as skills do. */
@@ -1041,10 +1049,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #pip(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const key = target.dataset["resource"] as PipResource | undefined;
     if (!key || !(key in PIP_RESOURCES)) return;
-    const s = this.actor.system as CharacterModel;
-    const value = s[key].value;
-    const lit = Number(target.dataset["index"]) < value;
-    const next = Math.max(0, Math.min(PIP_RESOURCES[key].max(s), value + (lit ? -1 : 1)));
-    if (next !== value) await this.actor.update({ [`system.${key}.value`]: next });
+    await inTurn(this.actor, async () => {
+      const s = this.actor.system as CharacterModel;
+      const value = s[key].value;
+      const lit = Number(target.dataset["index"]) < value;
+      const next = Math.max(0, Math.min(PIP_RESOURCES[key].max(s), value + (lit ? -1 : 1)));
+      if (next !== value) await this.actor.update({ [`system.${key}.value`]: next });
+    });
   }
 }

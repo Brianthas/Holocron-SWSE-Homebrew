@@ -152,6 +152,20 @@ press('[data-band="1"] [data-action="removeBand"]');
 await until(() => move.system.bands.length === 5 && sheet.element.querySelectorAll(".band-row").length === 5);
 check("Add a DC adds one 5 above the highest, its result saves, and the x removes the one beside it", added.dc === 45 && added.text === "Can move a moon." && dcs() === "20,30,35,40,45", { added, dcs: dcs() });
 
+// The same before the last change is saved: a result typed and a DC added at once, then a double click on an x.
+enter('[data-band="0"] [data-part="text"]', "Can move a feather.");
+press('[data-action="addBand"]');
+await until(() => move.system.bands.length === 6);
+const quick = { first: move.system.bands[0].text, dcs: dcs() };
+const x = at('[data-band="0"] [data-action="removeBand"]');
+x.click();
+x.click();
+await until(() => move.system.bands.length < 6);
+// A third change, saved after both clicks have been dealt with.
+enter('[data-band="0"] [data-part="text"]', "Can move a chair.");
+await until(() => move.system.bands[0].text === "Can move a chair.");
+check("a result typed just before Add a DC is kept, and a double click on an x removes one", quick.first === "Can move a feather." && quick.dcs === "20,30,35,40,45,50" && dcs() === "30,35,40,45,50", { quick, dcs: dcs() });
+
 sheet.setPosition({ height: 260 });
 const body = at(".hc-item-body");
 body.scrollTop = 40;

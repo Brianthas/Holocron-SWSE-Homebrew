@@ -288,6 +288,19 @@ const emptied = { effects: tough.effects.size, hp: actor.system.hpMax.total };
 press(sheet, '[data-action="addChange"]');
 await until(() => tough.effects.size === 1 && sheet.element.querySelectorAll(".change").length === 1);
 check("removing every bonus leaves no effect behind, and Add a bonus makes one named for the feat", emptied.effects === 0 && emptied.hp === hp - 8 && tough.effects.contents[0]?.name === "Hardy" && tough.effects.contents[0].transfer, emptied);
+// Changes made before the last one is saved: a bonus typed and another added at once, then a double click on an x.
+enter(sheet, `${row(1)} [data-part="amount"]`, "3");
+press(sheet, '[data-action="addChange"]');
+await until(() => sheet.element.querySelectorAll(".change").length === 2);
+const quick = changesOf(tough).map((c) => c.value);
+const x = sheet.element.querySelector(`${row(1)} [data-action="removeChange"]`);
+x.click();
+x.click();
+await until(() => changesOf(tough).length < 2);
+// A third change, saved after both clicks have been dealt with.
+enter(sheet, `${row(1)} [data-part="condition"]`, "at night");
+await until(() => changesOf(tough)[0]?.condition === "at night");
+check("an amount typed just before Add a bonus is kept, and a double click on an x removes one bonus", quick.join() === "3,1" && changesOf(tough).map((c) => c.value).join() === "1", { quick, left: changesOf(tough).map((c) => c.value) });
 enter(sheet, '[data-field="system.repeatable"]', false);
 await until(() => tough.system.repeatable === false);
 check("Can be taken more than once saves", tough.system.repeatable === false);

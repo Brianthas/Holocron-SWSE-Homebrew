@@ -1,5 +1,6 @@
 import { FORCE_DESCRIPTORS, FORCE_DESCRIPTOR_KEYS } from "../config/force.ts";
 import type { Band } from "../rules/force.ts";
+import { inTurn } from "./in-turn.ts";
 import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
 import { powerInfo, type PowerFields } from "./power-info.ts";
 
@@ -31,18 +32,30 @@ export class PowerSheet extends HolocronItemSheet {
   }
 
   /** Bands are kept lowest first, as the card and the check read them. */
-  async #writeBands(change: (bands: Band[]) => void): Promise<void> {
-    const bands = this.#power.bands.map((b) => ({ ...b }));
-    change(bands);
-    await this.item.update({ "system.bands": bands.sort((a, b) => a.dc - b.dc) } as never);
+  #writeBands(change: (bands: Band[]) => void): Promise<void> {
+    return inTurn(this.item, () => {
+      const bands = this.#power.bands.map((b) => ({ ...b }));
+      change(bands);
+      return this.item.update({ "system.bands": bands.sort((a, b) => a.dc - b.dc) } as never);
+    });
+  }
+
+  /** Changes the row a control is in, or with null removes it. A new DC can move rows, so it is found by what it showed. */
+  async #writeBand(control: HTMLElement, patch: Partial<Band> | null): Promise<void> {
+    const shown = this.#power.bands[Number(control.closest<HTMLElement>("[data-band]")?.dataset["band"])];
+    if (!shown) return;
+    const { dc, text } = shown;
+    await this.#writeBands((bands) => {
+      const at = bands.findIndex((b) => b.dc === dc && b.text === text);
+      if (at >= 0) bands.splice(at, 1, ...(patch ? [{ dc, text, ...patch }] : []));
+    });
   }
 
   protected override async saveField(input: HTMLInputElement): Promise<void> {
     const { descriptor, part } = input.dataset;
     if (descriptor) {
-      const on = FORCE_DESCRIPTOR_KEYS.filter((k) => (k === descriptor ? input.checked : this.#power.descriptors.includes(k)));
-      await this.item.update({ "system.descriptors": on } as never);
-      return;
+      const { checked } = input;
+      return inTurn(this.item, () => this.item.update({ "system.descriptors": FORCE_DESCRIPTOR_KEYS.filter((k) => (k === descriptor ? checked : this.#power.descriptors.includes(k))) } as never));
     }
     if (!part) return super.saveField(input);
     const value = input.value.trim();
@@ -51,8 +64,7 @@ export class PowerSheet extends HolocronItemSheet {
       await this.render();
       return;
     }
-    const at = Number(input.closest<HTMLElement>("[data-band]")?.dataset["band"]);
-    await this.#writeBands((bands) => { Object.assign(bands[at] ?? {}, part === "dc" ? { dc: Number(value) } : { text: value }); });
+    await this.#writeBand(input, part === "dc" ? { dc: Number(value) } : { text: value });
   }
 
   static async #addBand(this: PowerSheet): Promise<void> {
@@ -60,6 +72,6 @@ export class PowerSheet extends HolocronItemSheet {
   }
 
   static async #removeBand(this: PowerSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    await this.#writeBands((bands) => { bands.splice(Number(target.closest<HTMLElement>("[data-band]")?.dataset["band"]), 1); });
+    await this.#writeBand(target, null);
   }
 }

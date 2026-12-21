@@ -1,5 +1,6 @@
 import type { SlotKind } from "../rules/slots.ts";
 import { askChoice, choiceListOf } from "./choice.ts";
+import { inTurn } from "./in-turn.ts";
 
 /**
  * The level each copy of a Force power was taken at, for the copies that filled a level slot. Never
@@ -23,9 +24,11 @@ export async function addItem(actor: Actor.Implementation, source: Item.Implemen
   if (source.type === "forcePower") {
     const known = actor.items.find((i) => i.type === "forcePower" && i.name === source.name);
     if (known) {
-      const d = known.system as unknown as { copies: number; ready: number };
-      const [first, ...more] = [...powerLevels(known), ...(slot ? [slot.level] : [])];
-      await known.update({ "system.copies": d.copies + 1, "system.ready": d.ready + 1, ...(slot && { "flags.holocron.slot": { level: first, kind: "power", more } }) } as never);
+      await inTurn(known, () => {
+        const d = known.system as unknown as { copies: number; ready: number };
+        const [first, ...more] = [...powerLevels(known), ...(slot ? [slot.level] : [])];
+        return known.update({ "system.copies": d.copies + 1, "system.ready": d.ready + 1, ...(slot && { "flags.holocron.slot": { level: first, kind: "power", more } }) } as never);
+      });
       return known as Item.Implementation;
     }
   }

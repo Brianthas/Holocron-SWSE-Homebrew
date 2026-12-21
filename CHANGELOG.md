@@ -392,6 +392,9 @@
 - A bonus to an ability score made in a talent's or feat's window never counted. It does now.
 - In Edit mode each level after the first in Progression has its hit points in a box, with buttons to take the
   average or roll again. A level with none set says so; it read 0.
+- Quick changes one after another are all kept: ability and Defense point steps, pips, pins, talent
+  trees, copies of a power, and the lists in the talent, feat, armor, Force power and weapon windows.
+  A second one made before the first was saved undid it.
 - Kinetic Combat has its action and target, which the converted power had left blank. A copy a
   character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.
