@@ -62,11 +62,14 @@
     <div class="list" data-list="droidSystems">
       {{#each inventory.droidSystems}}
       <div class="list-row" data-item-id="{{id}}">
-        <div class="main"><span class="nm">{{name}}</span></div>
+        <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>
+          <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button></div>
         <div class="end">
+          <button type="button" class="btn icon" data-action="useItem" data-item-id="{{id}}" aria-label="Send {{name}} to chat" data-tooltip="Send to chat"><i class="fa-solid fa-comment" inert></i></button>{{#if @root.editMode}}<button type="button" class="btn icon" data-action="openItem" data-item-id="{{id}}" aria-label="Edit {{name}}" data-tooltip="Edit"><i class="fa-solid fa-pen" inert></i></button>{{/if}}
           <button type="button" class="btn{{#if installed}} primary{{/if}}" data-action="toggleInstalled" data-item-id="{{id}}" aria-pressed="{{#if installed}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>{{#if installed}}Installed{{else}}Removed{{/if}}</button>
           {{#if @root.editMode}}<button type="button" class="btn remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
         </div>
+        {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/gear-info.hbs" info}}</div>{{/if}}
       </div>
       {{else}}
       <div class="empty-note">None.</div>

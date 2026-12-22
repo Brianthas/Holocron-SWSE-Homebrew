@@ -7,6 +7,10 @@ export const ITEM_TEMPLATES = "systems/holocron/templates/item";
 
 /** The band's drawings, one per item type that has a window: each path on a 24 by 24 grid. */
 const ICONS: Record<string, string[]> = {
+  species: ["M12 4a4 4 0 1 0 0 8 4 4 0 1 0 0-8", "M4 21c0-4 3.500-6.500 8-6.500s8 2.500 8 6.500"],
+  class: ["M12 3l9 5-9 5-9-5z", "M3 12.500l9 5 9-5M3 17l9 5 9-5"],
+  droidSystem: ["M7 7h10v10H7z", "M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"],
+  feature: ["M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18", "M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8"],
   armor: ["M12 3l8 3v5.500c0 4.800-3.300 8-8 9.500-4.700-1.500-8-4.700-8-9.500V6z"],
   equipment: ["M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z", "M9 8V5h6v3M4 13h16"],
   weapon: ["M4 20l5-5M7 13l4 4M10 14L20 4", "M6 18l-2 2"],
@@ -68,10 +72,15 @@ export abstract class HolocronItemSheet extends HandlebarsApplicationMixin(found
   /** The words under the name. */
   protected abstract tags(): string[];
 
+  /** Whether the Add button can give this item to a character. */
+  protected get givable(): boolean {
+    return true;
+  }
+
   /** Who the Add button gives the item to: a character this user owns, for an item no one has. */
   get #receiver(): Actor.Implementation | null {
     const actor = this.#recipient ?? (game.user.character as Actor.Implementation | null);
-    return !this.owner && actor?.type === "character" && actor.isOwner ? actor : null;
+    return this.givable && !this.owner && actor?.type === "character" && actor.isOwner ? actor : null;
   }
 
   override async _prepareContext(options: never) {

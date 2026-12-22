@@ -1,4 +1,5 @@
 <div class="feat-info">
+  {{#if (or facts.length quantity unproficient)}}
   <section class="block" data-block="facts">
     <div class="section-head"><h3>{{heading}}</h3></div>
     {{#if unproficient}}<span class="warn">{{unproficient}} does not have Armor Proficiency, so this armor gives no benefit. Its penalties still apply.</span>{{/if}}
@@ -6,10 +7,17 @@
       <button type="button" class="step" data-action="stepQuantity" data-item-id="{{itemId}}" data-step="-1" aria-label="One fewer" {{#if quantity.none}}disabled{{/if}} {{#unless @root.editable}}disabled{{/unless}}>-</button> <b>{{quantity.value}}</b>
       <button type="button" class="step" data-action="stepQuantity" data-item-id="{{itemId}}" data-step="1" aria-label="One more" {{#unless @root.editable}}disabled{{/unless}}>+</button></dd>{{/if}}{{#each facts}}<dt>{{label}}</dt><dd>{{text}}{{#if hint}} <span class="hint">{{hint}}</span>{{/if}}</dd>{{/each}}</dl>
   </section>
+  {{/if}}
   {{#if adds.length}}
   <section class="block" data-block="adds">
     <div class="section-head"><h3>What it adds</h3></div>
     <ul class="marks">{{#each adds}}<li><span class="mark{{#if counts}} ok{{/if}}">{{#if counts}}&#10003;{{else}}&#8226;{{/if}}</span><span>{{text}}{{#if why}} <span class="hint">{{why}}</span>{{/if}}</span></li>{{/each}}</ul>
+  </section>
+  {{/if}}
+  {{#if traits.length}}
+  <section class="block" data-block="traits">
+    <div class="section-head"><h3>Traits</h3></div>
+    {{#each traits}}<div class="text"><b>{{name}}</b>{{{text}}}</div>{{/each}}
   </section>
   {{/if}}
   {{#if text}}

@@ -12,6 +12,7 @@ import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem, powerLevels } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
 import { equipmentInfo, stepQuantity } from "./equipment-info.ts";
+import { recordInfo } from "./record-info.ts";
 import { featInfo } from "./feat-info.ts";
 import { featureInfo, powerInfo, type PowerFields } from "./power-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
@@ -108,7 +109,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
-  /** Force powers, techniques, secrets, talents, feats, armor and equipment shown open, by item id. */
+  /** Force powers, techniques, secrets, talents, feats, armor, equipment and droid systems shown open, by item id. */
   #expanded = new Set<string>();
   /** Play mode: the pickers for languages still to be chosen are open, until none is left. */
   #pickingLanguage = false;
@@ -413,7 +414,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         id: i.id, name: i.name, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient,
         info: this.#expanded.has(i.id ?? "") ? await armorInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))),
-      droidSystems: droid ? of("droidSystem").map((i) => ({ id: i.id, name: i.name, installed: (i.system as { installed?: boolean }).installed === true })) : null,
+      droidSystems: droid ? await Promise.all(of("droidSystem").map(async (i) => ({
+        id: i.id, name: i.name, installed: (i.system as { installed?: boolean }).installed === true,
+        info: this.#expanded.has(i.id ?? "") ? await recordInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
+      }))) : null,
       credits: s.credits,
     };
   }

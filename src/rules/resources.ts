@@ -119,7 +119,7 @@ export function languages(intScore: number, bonuses: readonly Modifier[] = []): 
 export interface SpeciesSpeech { name: string; language: string; droid: boolean }
 
 /** The species language (episode-vii, Languages); a droid's is Binary. */
-const speciesLanguage = (species: SpeciesSpeech | null) => (species ? species.language || (species.droid ? "Binary" : species.name) : "");
+export const speciesLanguage = (species: SpeciesSpeech | null): string => (species ? species.language || (species.droid ? "Binary" : species.name) : "");
 
 export const TRADE_LANGUAGES = ["Galactic Basic", "Huttese", "Ryl"];
 

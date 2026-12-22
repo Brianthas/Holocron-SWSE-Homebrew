@@ -111,7 +111,7 @@ check("ticking Alter shows only Alter; the Soldier tag lists only Soldier's tree
   JSON.stringify(alterOnly.groups) === '["Alter"]' && treeList.length === soldierTrees.length && treeList.every((t) => soldierTrees.includes(t))
   && !el().querySelector('input[name="tree"][value="Alter"]') && groups.length > 0 && groups.every((g) => soldierTrees.includes(g)), { alterOnly, treeList, groups, soldierTrees });
 
-// Collapse a group, open a row's text, then the flat A to Z order.
+// Collapse a group, open a row, then the flat A to Z order.
 const firstGroup = groups[0];
 await click(`[data-action="group"][data-group="${firstGroup}"]`);
 const collapsed = { expanded: el().querySelector(`[data-group="${firstGroup}"]`).getAttribute("aria-expanded"), count: text(`[data-group="${firstGroup}"] .gcount`) };

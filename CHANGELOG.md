@@ -403,6 +403,16 @@
   bonus on equipment counts while it is carried or in hands, and on gloves while they are worn.
 - Bacta, Bacta Tank, Basic Datapad and Datapad have their paragraphs back; Darth Krayt's Holocron no
   longer opens with a notice about another wiki page.
+- Species, classes, droid systems and Force techniques, secrets and regimens opened from the compendium
+  showed an empty window. Each now opens to what it is: a species' size, language, rarity, bonuses and
+  traits; a class's Hit Die, level-1 numbers, proficiencies, starting feat, talent trees and Force
+  levels; a droid system's type, cost and bonus; a technique's power; and the text. On a copy that can
+  be edited, the padlock edits its name, bonuses and text.
+- A row opened in the compendium browser shows the same as the item's window, not its text alone: a
+  Force power's action, target and DCs, armor's and equipment's lines, a talent's or feat's bonuses and
+  prerequisites, a species' traits.
+- A click on a droid system's name on the Inventory tab opens it in place, a button sends it to chat,
+  and in Edit mode the pencil opens its window.
 - Kinetic Combat has its action and target, which the converted power had left blank. A copy a
   character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.

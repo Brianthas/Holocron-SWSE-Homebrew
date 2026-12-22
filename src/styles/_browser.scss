@@ -50,6 +50,7 @@
     gap: 14px;
     align-content: start;
   }
+  .cb-filters, .cb-results, .tree-list { scrollbar-width: thin; scrollbar-color: var(--hc-border) transparent; }
   .cb-results { overflow-y: auto; min-height: 0; padding: 10px 14px 20px; }
   .fgroup { display: grid; gap: 6px; }
   .fgroup > .label { display: flex; justify-content: space-between; align-items: center; }

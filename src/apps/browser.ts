@@ -5,6 +5,7 @@ import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import { actionTag } from "../config/actions.ts";
 import { SLOT_LABELS, type SlotSize } from "../rules/inventory.ts";
 import { addItem } from "../sheets/add-item.ts";
+import { infoHtml } from "../sheets/item-info.ts";
 import { HolocronItemSheet } from "../sheets/item-sheet.ts";
 import { accessibleTrees, accessibleTreesFor, type AccessInput } from "../rules/talent-access.ts";
 import { SLOT_KIND_LABELS, type SlotKind } from "../rules/slots.ts";
@@ -56,6 +57,8 @@ const TARGET_TAB: Record<BrowseTarget, Tab> = {
 const TARGET_NOUN: Record<BrowseTarget, string> = {
   powers: "Force powers", techniques: "Force techniques", secrets: "Force secrets", weapons: "inventory", armor: "inventory", equipment: "inventory", droid: "droid systems", species: "species",
 };
+/** "1 feat", "2 feats". */
+const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 /** A level slot the browser fills (rules/slots.ts), with the class whose level earned it. */
 export interface Slot { level: number; kind: SlotKind; cls: string }
 /** The rows Add can serve: a Browse target's, or the feats and talents a level slot takes. */
@@ -358,7 +361,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
           line: t.prereq ? `Needs: ${prereqHtml(t.prereq, miss, escape)}` : "", kind: "talents",
         });
       };
-      count = `${list.length} talents${this.#classTag ? ` · in ${this.#classTag} trees` : ""}${onlyMine ? " · in your trees" : ""}${onlyQualified ? " · you qualify for" : ""}`;
+      count = `${counted(list.length, "talent")}${this.#classTag ? ` · in ${this.#classTag} trees` : ""}${onlyMine ? " · in your trees" : ""}${onlyQualified ? " · you qualify for" : ""}`;
       if (this.#order === "name") group("", list.map(row), false);
       else {
         // Trees the character can use come first, each marked Yours (mockup 3).
@@ -368,11 +371,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     } else if (this.#tab === "feats") {
       // A taken feat is hidden unless it can be taken again (mockup 3, Feats).
       const list = data.feats.filter((f) => this.#match(f.name) && (f.repeatable || !this.#has("feat", f.name)));
-      count = `${list.length} feats`;
+      count = counted(list.length, "feat");
       group("", list.map((f) => this.#row(f, { badges: this.#has("feat", f.name) ? [{ cls: "taken", text: "Taken, can repeat" }] : [], line: f.prereq ? `Needs: ${prereqHtml(f.prereq, [], escape)}` : "", kind: "feats" })), false);
     } else if (this.#tab === "force" && this.#forceSub === "powers") {
       const list = data.powers.filter((p) => this.#match(p.name) && (!this.#sources.size || p.tags.some((t) => this.#sources.has(t))));
-      count = `${list.length} Force powers`;
+      count = counted(list.length, "Force power");
       group("", list.map((p) => {
         const copies = this.#character?.items.find((i) => i.type === "forcePower" && i.name === p.name)?.system as { copies?: number } | undefined;
         const n = copies?.copies ?? 0;
@@ -385,7 +388,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       // A taken technique or secret is hidden unless it can be taken again (Force Power Mastery).
       const list = source.filter((t) => this.#match(t.name) && (t.repeatable || !takenCount(t.name)));
       const row = (t: (typeof list)[number]) => this.#row(t, { tags: t.power ? [t.power] : [], badges: takenCount(t.name) ? [{ cls: "taken", text: "Taken, can repeat" }] : [], kind });
-      count = `${list.length} Force ${kind}`;
+      count = counted(list.length, `Force ${kind.slice(0, -1)}`);
       if (kind === "techniques") {
         // Grouped by the power a technique improves: powers the character knows first (mockup 3, v45).
         const known = new Set(this.#character?.items.filter((i) => i.type === "forcePower").map((i) => i.name) ?? []);
@@ -396,7 +399,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       const sub = this.#equipSub;
       const rows: (Row & { group?: string; size?: string })[] = data[sub];
       const list = rows.filter((r) => this.#match(r.name) && (!this.#sources.size || (sub !== "weapons" && sub !== "droid") || this.#sources.has(r.group ?? "")));
-      count = `${list.length} ${{ weapons: "weapons", armor: "armor", equipment: "items", droid: "droid systems" }[sub]}`;
+      count = sub === "armor" ? `${list.length} armor` : counted(list.length, { weapons: "weapon", equipment: "item", droid: "droid system" }[sub]);
       group("", list.map((r) => this.#row(r, { tags: [r.group, r.size].filter((t): t is string => Boolean(t)), kind: sub })), false);
     } else {
       const current = this.#character?.items.find((i) => i.type === "species")?.name;
@@ -501,7 +504,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     await this.render({ parts: ["results"] });
   }
 
-  /** A weapon's name opens its sheet (mockup 4); any other row's its text, read from the compendium the first time. */
+  /** A weapon's name opens its sheet (mockup 4); any other row opens to what its window shows, read from the compendium the first time. */
   static async #open(this: CompendiumBrowser, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const uuid = target.dataset["uuid"] ?? "";
     if (target.dataset["sheet"]) {
@@ -512,8 +515,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     if (this.#opened.delete(uuid)) return void this.render({ parts: ["results"] });
     if (!this.#descriptions.has(uuid)) {
       const doc = await fromUuid(uuid) as Item.Implementation | null;
-      const html = (doc?.system as { description?: string } | undefined)?.description ?? "";
-      this.#descriptions.set(uuid, await foundry.applications.ux.TextEditor.implementation.enrichHTML(html));
+      if (doc) this.#descriptions.set(uuid, await infoHtml(doc));
     }
     this.#opened.add(uuid);
     await this.render({ parts: ["results"] });

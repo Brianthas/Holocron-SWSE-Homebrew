@@ -1,0 +1,11 @@
+<section class="hc-item-body">
+  {{#if edit}}
+  {{> "systems/holocron/templates/item/changes.hbs"}}
+  <section class="block" data-block="text">
+    <div class="section-head"><h3>Text</h3></div>
+    <prose-mirror name="system.description" value="{{description.source}}" toggled>{{{description.enriched}}}</prose-mirror>
+  </section>
+  {{else}}
+  {{> "systems/holocron/templates/item/gear-info.hbs" info}}
+  {{/if}}
+</section>

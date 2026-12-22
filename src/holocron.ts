@@ -15,6 +15,7 @@ import { registerMigrations } from "./migrations.ts";
 import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
 import { ArmorSheet } from "./sheets/armor-sheet.ts";
 import { EquipmentSheet } from "./sheets/equipment-sheet.ts";
+import { RecordSheet } from "./sheets/record-sheet.ts";
 import { CharacterSheet } from "./sheets/character-sheet.ts";
 import { DebugSheet } from "./sheets/debug-sheet.ts";
 import { redrawAttacks } from "./sheets/attack-buttons.ts";
@@ -85,6 +86,11 @@ Hooks.once("init", () => {
       types: ["equipment"],
       makeDefault: true,
       label: "Holocron equipment sheet",
+    });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "holocron", RecordSheet as never, {
+      types: ["species", "class", "droidSystem", "feature"],
+      makeDefault: true,
+      label: "Holocron species, class, droid system and feature sheet",
     });
   });
   // The combat tracker rolls initiative with this; without it Foundry's formula is unset.
