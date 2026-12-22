@@ -24,6 +24,7 @@ import { redrawAttacks } from "./sheets/attack-buttons.ts";
 import { FeatSheet } from "./sheets/feat-sheet.ts";
 import { PowerSheet } from "./sheets/power-sheet.ts";
 import { WeaponSheet } from "./sheets/weapon-sheet.ts";
+import { registerTokenArt } from "./token-art.ts";
 import { registerTokens } from "./tokens.ts";
 
 /** System-wide configuration, read by tools/verify-live.ts to confirm which build the client loaded. */
@@ -102,6 +103,7 @@ Hooks.once("init", () => {
   register("tokens", registerTokens);
   register("hit point statuses", registerHpStates);
   register("health labels", () => Hooks.once("ready", () => void addHealthLabels()));
+  register("token art", registerTokenArt);
   register("appearance", registerAppearanceSettings);
   register("chat cards", () => {
     Hooks.on("renderChatMessageHTML", (message: ChatMessage.Implementation, html: HTMLElement) => renderCard(message, html));

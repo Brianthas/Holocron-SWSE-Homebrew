@@ -1,4 +1,4 @@
-/* global game, canvas, foundry, Actor, Scene, CONST, Event, MessageChannel */
+/* global game, canvas, document, foundry, Actor, MouseEvent, Scene, CONST, Event, MessageChannel */
 // Token defaults, bars and size (src/tokens.ts), evaluated inside the running client by
 // tools/checks/run.ts. Sizes are read back off the placed token and the prototype token; the size
 // link is switched in core's own token config windows, through their checkbox and Save button.
@@ -36,6 +36,7 @@ const dims = (t) => [t.width, t.height, t.depth].join("x");
 const species = (name, size) => ({ name, type: "species", system: { size } });
 
 const before = game.scenes.viewed?.id;
+const settingsBefore = [["smallTokenArt", game.settings.get("holocron", "smallTokenArt")]];
 try {
   const jediId = foundry.utils.randomID();
   const system = { abilities: { con: { base: 10 } }, progression: [{ class: jediId }], hp: { value: 12 }, forcePoints: { value: 1 } };
@@ -211,11 +212,77 @@ try {
     && reopened.saber === "Green" && reopened.bolt === "" && reopened.input === "#123456"
     && reset.saber === "Default" && reset.saberColor === null && reset.boltColor === "#123456", { fresh, picked, reopened, reset });
 
+  // Small art, read off what is drawn. A hidden window draws no frames of its own.
+  const drawn = (test) => until(() => {
+    if (document.hidden) canvas.app.ticker.update();
+    return test();
+  });
+  const near = (a, b) => Math.abs(a - b) < 0.5;
+  const nib = await Actor.create({ name: "Tokens Nib", type: "character", flags: FLAG, items: [species("Tokens Little", "small")] });
+  const kin = await Actor.create({ name: "Tokens Kin", type: "character", flags: FLAG, items: [species("Human", "medium")] });
+  const small = await place(nib, 600, 1200);
+  const medium = await place(kin, 900, 1200);
+  const art = (t) => t.object?.mesh?.width;
+  const widths = {};
+  // Each step is what is drawn once it arrives, or what it stayed at when it never does.
+  const width = async (key, t, wanted) => {
+    await drawn(() => near(art(t), wanted));
+    widths[key] = [art(t), wanted];
+  };
+  await width("medium", medium, 100);
+  await width("small", small, 80);
+  const little = nib.items.getName("Tokens Little");
+  await little.update({ "system.size": "medium" });
+  await width("grown to Medium", small, 100);
+  await little.update({ "system.size": "small" });
+  await width("Small again", small, 80);
+  await small.update({ "texture.scaleX": -1.5, "texture.scaleY": 1.5 });
+  await width("own scale 1.5, mirrored", small, 120);
+  const mirrored = small.object.mesh.scale.x < 0 && small.object.mesh.scale.y > 0;
+  await small.update({ "texture.scaleX": 1, "texture.scaleY": 1 });
+  await game.settings.set("holocron", "smallTokenArt", 60);
+  await width("setting 60", small, 60);
+  await width("Medium at 60", medium, 100);
+  await game.settings.set("holocron", "smallTokenArt", 100);
+  await width("setting 100", small, 100);
+  await game.settings.set("holocron", "smallTokenArt", 80);
+  await width("setting 80", small, 80);
+  await small.update({ "flags.holocron.linkToActorSize": false });
+  await width("size by hand", small, 100);
+  await small.update({ "flags.holocron.linkToActorSize": true });
+  await width("linked again", small, 80);
+  check("a Small character's art is drawn at 80% of a Medium one's, on top of the token's own scale; it follows the species, the world setting and the size link, and is not stored",
+    Object.values(widths).every(([got, wanted]) => near(got, wanted)) && mirrored && small._source.texture.scaleX === 1 && small.width === 1, { widths, mirrored, stored: small._source.texture.scaleX });
+
+  // The character image and the token image are two pictures, and changing one leaves the other.
+  const people = "icons/environment/people/";
+  const [face, map, newFace] = ["commoner.webp", "archer.webp", "infantry.webp"].map((f) => people + f);
+  await nib.update({ img: face, "prototypeToken.texture.src": map });
+  await small.update({ "texture.src": map });
+  await nib.update({ img: newFace });
+  await drawn(() => small.object?.texture?.baseTexture?.resource?.src?.endsWith(map) || small.object?.mesh?.texture?.baseTexture?.cacheId?.endsWith(map));
+  await nib.sheet.render({ force: true });
+  const count = game.messages.size;
+  nib.sheet.element.querySelector('[data-action="rollSkill"][data-skill="perception"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
+  await until(() => game.messages.size > count);
+  const said = game.messages.contents.at(-1);
+  const images = {
+    sheet: nib.sheet.element.querySelector("img.portrait").getAttribute("src"),
+    chat: (await said.renderHTML()).querySelector(".hc-token")?.getAttribute("src"),
+    onMap: small.object.mesh.texture.baseTexture.cacheId ?? small.object.mesh.texture.baseTexture.resource?.src,
+    newToken: (await nib.getTokenDocument()).texture.src,
+  };
+  await said.delete();
+  await nib.sheet.close();
+  check("the sheet shows the character image, and the map, a skill card and a new token the token image; a new character image leaves the token's alone",
+    images.sheet === newFace && images.chat === map && images.onMap?.endsWith(map) && images.newToken === map, images);
+
   const old = [...game.actors.map((a) => a.prototypeToken), ...game.scenes.contents.flatMap((s) => s.tokens.contents)].filter((t) => t.bar2.attribute === "resources.forcePoints").length;
   check("no token in the world keeps v0.0.1's Force Point bar path", old === 0 && game.settings.get("holocron", "migrationVersion") >= 1, { old, version: game.settings.get("holocron", "migrationVersion") });
 } catch (error) {
   check("the run finished", false, String(error.stack ?? error));
 } finally {
+  for (const [key, value] of settingsBefore) if (String(game.settings.get("holocron", key)) !== String(value)) await game.settings.set("holocron", key, value);
   for (const app of foundry.applications.instances.values()) if (app.element?.querySelector(".hc-token-size")) await app.close();
   if (before && game.scenes.get(before)) await game.scenes.get(before).view();
 }

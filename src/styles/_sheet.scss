@@ -77,7 +77,9 @@
     width: 132px;
     max-width: 100%;
     aspect-ratio: 1;
+    // A tall picture keeps its top, where the face is.
     object-fit: cover;
+    object-position: top;
     border-radius: 50%;
     border: 2px solid var(--hc-accent-line);
     background: var(--hc-raised);

@@ -336,6 +336,12 @@ check("Soldier 1 from the compendium, rolled: the class item is added, the roll 
   const hpAt = (n) => actor._source.system.progression[n - 1].hitPoints;
   const box = () => el().querySelector('[data-level-hp="3"]');
   const type = (value) => { box().value = value; box().dispatchEvent(new Event("change", { bubbles: true })); };
+  // A typed number equal to the stored one saves nothing, so a rolled die is replaced by a known one first.
+  const store = async (hitPoints) => {
+    await actor.update({ "system.progression": actor.system.toObject().progression.map((e, i) => (i === 2 ? { ...e, hitPoints } : e)) });
+    await sheet.render();
+  };
+  await store(1);
   // The update itself is awaited: a redraw left over from the roll above can come first.
   const updated = once("updateActor");
   type("9");
@@ -354,8 +360,7 @@ check("Soldier 1 from the compendium, rolled: the class item is added, the roll 
   await act('[data-action="setLevelHp"][data-mode="average"][data-level="3"]');
   const average = [hpAt(3), actor.system.hpMax.total];
   const again = once("createChatMessage");
-  await actor.update({ "system.progression": actor.system.toObject().progression.map((e, i) => (i === 2 ? { ...e, hitPoints: 0 } : e)) });
-  await sheet.render();
+  await store(0);
   const blank = box().value;
   await act('[data-action="setLevelHp"][data-mode="roll"][data-level="3"]');
   const reroll = await again;
@@ -364,6 +369,7 @@ check("Soldier 1 from the compendium, rolled: the class item is added, the roll 
     && reroll.flavor === "Level 3 hit points (Soldier)" && reroll.rolls[0].total === hpAt(3) && hpAt(3) >= 1 && actor.system.hpMax.total === 36 + hpAt(3) && !el().querySelector('[data-level-hp="1"]') && hpAt(2) === 6,
     { typed, warned, kept, average, blank, reroll: [reroll.flavor, reroll.rolls[0].total, hpAt(3)] });
   await reroll.delete();
+  await store(1);
   // Two levels changed before either is saved: both are kept.
   let saves = 0;
   const both = new Promise((resolve) => {
@@ -398,6 +404,8 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
   let w = once("renderCharacterSheet");
   await sheet2.render({ force: true });
   await w;
+  const portrait = getComputedStyle(sheet2.element.querySelector("img.portrait")).objectPosition;
+  check("the portrait keeps the top of a tall picture", portrait === "50% 0%", { portrait });
   w = once("renderCharacterSheet");
   sheet2.element.querySelector('[data-action="toggleMode"]').click();
   await w;

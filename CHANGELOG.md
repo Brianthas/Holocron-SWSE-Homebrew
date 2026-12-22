@@ -449,6 +449,11 @@
 - The Languages card has one Speaks line: the species language, which it left out, the trade language
   and any the GM grants. Each species in the compendium has its language, and existing characters'
   species take theirs from it. The controls for the other two show in Edit mode.
+- A Small character's token art is drawn at 80% of its square, so it reads as smaller than a Medium
+  one; the token still fills the square. The world setting "Small token art" takes 60 to 100%. It
+  adds to the scale in the token's own config, and a token whose size is set by hand is left alone.
+- The sheet's portrait and the token image on chat cards keep the top of a tall picture. They showed its
+  middle, so a full-body picture lost its face.
 
 ## 0.0.1 - 2026-11-01
 

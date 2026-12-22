@@ -46,6 +46,7 @@ declare module "fvtt-types/configuration" {
     "holocron.browserOnlyMine": boolean;
     "holocron.browserOnlyQualified": boolean;
     "holocron.accent": string;
+    "holocron.smallTokenArt": number;
   }
 
   interface FlagConfig {
