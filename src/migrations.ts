@@ -75,11 +75,11 @@ async function migrateSpeciesLanguages(): Promise<void> {
   }));
 }
 
-/** Migration 6: weapon and armor copies still showing Foundry's placeholder take the compendium's picture, by name. */
-async function migratePictures(): Promise<void> {
+/** Migrations 6 and 7: copies still showing Foundry's placeholder take the compendium's picture, by name. */
+const migratePictures = (...packs: [pack: string, type: string][]) => async (): Promise<void> => {
   const placeholder = foundry.documents.BaseItem.DEFAULT_ICON;
   const pictures = new Map<string, string>();
-  for (const [pack, type] of [["holocron.weapons", "weapon"], ["holocron.armor", "armor"]] as const) {
+  for (const [pack, type] of packs) {
     for (const e of (await game.packs?.get(pack)?.getIndex() ?? []) as Iterable<{ name: string; img?: string }>) {
       if (e.img && e.img !== placeholder) pictures.set(`${type}|${e.name}`, e.img);
     }
@@ -88,7 +88,7 @@ async function migratePictures(): Promise<void> {
     const img = item._source.img === placeholder ? pictures.get(`${item.type}|${item.name}`) : undefined;
     return img ? [{ _id: item.id, img }] : [];
   }));
-}
+};
 
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
@@ -97,7 +97,8 @@ const MIGRATIONS: Migration[] = [
   { version: 3, label: "actions of talents and feats", run: migrateActions },
   { version: 4, label: "languages of species", run: migrateSpeciesLanguages },
   { version: 5, label: "statuses at 0 hit points and below", run: migrateHpStates },
-  { version: 6, label: "pictures of weapons and armor", run: migratePictures },
+  { version: 6, label: "pictures of weapons and armor", run: migratePictures(["holocron.weapons", "weapon"], ["holocron.armor", "armor"]) },
+  { version: 7, label: "pictures of Force powers", run: migratePictures(["holocron.force-powers", "forcePower"]) },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

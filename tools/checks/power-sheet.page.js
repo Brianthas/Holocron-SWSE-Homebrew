@@ -51,6 +51,12 @@ const block = (root, name) => root?.querySelector(`[data-block="${name}"]`);
 const facts = (root, name) => [...block(root, name)?.querySelectorAll("dt") ?? []].map((dt) => [squash(dt), squash(dt.nextElementSibling)]);
 const blocks = (root) => [...root.querySelectorAll(".feat-info > [data-block]")];
 
+const shown = (img) => (img?.complete && img.naturalWidth === 256 ? img.getAttribute("src").split("/").at(-1) : null);
+const powerNames = ["Assured Strike", "Force Slam", "Move Object"];
+const rowPictures = () => powerNames.map((name) => shown(rowOf(name).querySelector(".item-img"))).join();
+await until(() => rowPictures() === "assured-strike.webp,force-slam.webp,move-object.webp");
+check("each power's row has its own picture, loaded, and a technique, which has none yet, shows none",
+  rowPictures() === "assured-strike.webp,force-slam.webp,move-object.webp" && !rowOf("Extended Move Object").querySelector("img"), { rowPictures: rowPictures() });
 check("every row starts closed", !own('[data-tab="force"] .detail'));
 const opened = await expand("Move Object");
 const using = Object.fromEntries(facts(opened, "using"));
@@ -102,6 +108,9 @@ await until(() => sheet.rendered && sheet.element?.querySelector(".hc-item-body"
 const at = (selector) => sheet.element.querySelector(selector);
 check("its window shows the same sections as its row, and its descriptor under its name", blocks(sheet.element).map(squash).join("|") === blocks(detail("Move Object")).map(squash).join("|") && blocks(sheet.element).length === 3
   && squash(at(".hc-item-band .tags")) === "Telekinetic", { blocks: blocks(sheet.element).map((b) => b.dataset.block), tags: squash(at(".hc-item-band .tags")) });
+
+await until(() => shown(at(".hc-item-band img")));
+check("its window has its picture", shown(at(".hc-item-band img")) === "move-object.webp", { picture: at(".hc-item-band img")?.getAttribute("src") });
 
 const enter = (selector, value) => {
   const input = at(selector);

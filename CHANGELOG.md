@@ -316,6 +316,8 @@
   has its blade in the weapon's own colour, else the character's, else blue, purple and green in that
   order; a custom colour uses the nearest preset. A picture the player picked is left alone. The
   first GM to open an existing world gives its weapons and armor their pictures, by name.
+- Pictures for the 85 Force powers, drawn for Holocron: on the Force tab, in a power's window and in the
+  compendium browser. An existing world's powers get theirs the same way.
 - A sheet detached into its own browser window (Detach Window, in its header menu) opens its dialogs
   there; they opened in the main window.
 - Weapon proficiency counts: an attack with a weapon outside the groups of the character's classes and

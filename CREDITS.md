@@ -30,7 +30,7 @@ The files are in `static/fonts`, each with its licence and copyright notice.
 
 ## Pictures
 
-The weapon and armor pictures in `static/icons` were drawn in code for Holocron and contain no
+The weapon, armor and Force power pictures in `static/icons` were drawn in code for Holocron and contain no
 third-party art. The unarmed attack's picture is one of Foundry's own, used from Foundry.
 
 ## Code

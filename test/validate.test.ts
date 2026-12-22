@@ -60,11 +60,12 @@ describe("the validator's document checks", () => {
       "feats/toughness.json: top-level keys _id,_key,effects,flags,folder,name,ownership,sort,system,type, expected _id,_key,effects,flags,folder,name,sort,system,type",
     ]);
   });
-  it("rejects a weapon with no picture, one whose file is missing, and a picture on another type", () => {
+  it("rejects a weapon or a Force power with no picture, one whose file is missing, and a picture on another type", () => {
     const keys = "_id,_key,effects,flags,folder,name,sort,system,type";
     const withImg = "_id,_key,effects,flags,folder,img,name,sort,system,type";
     const img = "systems/holocron/icons/weapons/lightsaber-pink.webp";
     expect(broken("weapons/staff.json", (d) => { delete d.img; })).toEqual([`weapons/staff.json: top-level keys ${keys}, expected ${withImg}`]);
+    expect(broken("force-powers/move-object.json", (d) => { delete d.img; })).toEqual([`force-powers/move-object.json: top-level keys ${keys}, expected ${withImg}`]);
     expect(broken("weapons/staff.json", (d) => { d.img = img; })).toEqual([`weapons/staff.json: no picture "${img}" in static/icons`]);
     expect(broken(TOUGHNESS, (d) => { d.img = "systems/holocron/icons/dying.svg"; })).toEqual([`feats/toughness.json: top-level keys ${withImg}, expected ${keys}`]);
   });

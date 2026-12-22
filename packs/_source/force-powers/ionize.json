@@ -3,6 +3,7 @@
   "_key": "!items!PPHjKXjOHfRg7dYd",
   "name": "Ionize",
   "type": "forcePower",
+  "img": "systems/holocron/icons/force-powers/ionize.webp",
   "system": {
     "description": "<p>You call upon The Force to overload electrical systems and&nbsp;Droids, damaging or even destroying the unit. </p><p><b>Time:</b>&nbsp;Standard Action </p><p><b>Targets:</b>&nbsp;One target within 6 squares and within line of sight </p><p><b>Make a&nbsp;Use the Force&nbsp;check.&nbsp;</b>Compare the result of the check to the target's&nbsp;Reflex Defense. If the check equals or exceeds the target's&nbsp;Reflex Defense, the target sustains damage as determined by the results of your check: </p><table> \n <tbody>\n  <tr> \n   <th>DC </th> \n   <th> </th> \n   <th>EFFECT </th>\n  </tr> \n  <tr> \n   <td>20 </td> \n   <td> </td> \n   <td>The target takes 4d6 points of Ion damage. </td>\n  </tr> \n  <tr> \n   <td>25 </td> \n   <td> </td> \n   <td>The target takes 5d6 points of Ion damage. </td>\n  </tr> \n  <tr> \n   <td>30 </td> \n   <td> </td> \n   <td>The target takes 6d6 points of Ion damage. </td>\n  </tr>\n </tbody>\n</table><p><b>Special:&nbsp;</b>You can spend a&nbsp;Force Point&nbsp;to increase the Ion damage dealt by this Force Power by an additional 2d6 points of Ion damage.</p>",
     "descriptors": [],

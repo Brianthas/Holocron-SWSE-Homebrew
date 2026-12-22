@@ -17,7 +17,7 @@ import { recordInfo } from "./record-info.ts";
 import { featInfo } from "./feat-info.ts";
 import { featureInfo, powerInfo, type PowerFields } from "./power-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
-import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
+import { HolocronItemSheet, ITEM_TEMPLATES, ownPicture } from "./item-sheet.ts";
 import { choiceListOf, nameWithChoice } from "./choice.ts";
 import { CompendiumBrowser, type BrowseTarget } from "../apps/browser.ts";
 import { FORCE_DESCRIPTORS } from "../config/force.ts";
@@ -465,7 +465,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const powers = await Promise.all(items("forcePower").map(async (p) => {
       const d = p.system as unknown as PowerFields;
       return {
-        id: p.id, name: p.name, level: levelLabel(taken.get(p.id ?? "")), copies: d.copies, pinned: s.pins.includes(p.id ?? ""),
+        id: p.id, name: p.name, img: ownPicture(p.img), level: levelLabel(taken.get(p.id ?? "")), copies: d.copies, pinned: s.pins.includes(p.id ?? ""),
         pips: Array.from({ length: d.copies }, (_, i) => ({ index: i, number: i + 1, on: i < d.ready })),
         tags: d.descriptors.map((k) => FORCE_DESCRIPTORS[k]), action: actionTag(d.action), actionTitle: d.action,
         info: this.#expanded.has(p.id ?? "") ? await powerInfo(p, actor) : null,
