@@ -3,6 +3,7 @@
   "_key": "!items!x1fopANJnfYc4eBn",
   "name": "Heavy-Duty Actuators",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/5th-degree-droid.webp",
   "system": {
     "description": "Your <b>Heavy-Duty Actuators</b> allow you to release your power and speed in a quick burst. You can double your Strength bonus to your melee and Unarmed damage rolls.",
     "tree": "5th-Degree Droid",

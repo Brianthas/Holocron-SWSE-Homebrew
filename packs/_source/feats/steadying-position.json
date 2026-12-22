@@ -3,6 +3,7 @@
   "_key": "!items!XxA1uSHt2kZbcX0q",
   "name": "Steadying Position",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/steadying-position.webp",
   "system": {
     "description": "<p>You know how to fire from the optimal position, using the ground to steady your aim.</p><p><b>Prerequisite:</b> Careful Shot</p><p><b>Effect:</b> When you are Prone and Aim before making a ranged attack, your target does not benefit from its Dexterity bonus to its Reflex Defense.</p>",
     "prerequisite": {

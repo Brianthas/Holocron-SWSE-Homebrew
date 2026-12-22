@@ -3,6 +3,7 @@
   "_key": "!items!LPVQXpYtk0rj7cXw",
   "name": "Armored Augmentation I",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-armor.webp",
   "system": {
     "description": "Once per encounter, you may spend a Force Point as a Swift Action to augment your own ability to withstand damage by imbuing the Armor you are wearing with The Force. This allows you to add your Armor bonus to your Reflex Defense to your Damage Threshold until the end of the encounter.",
     "tree": "Knight's Armor",

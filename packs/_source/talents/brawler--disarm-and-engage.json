@@ -3,6 +3,7 @@
   "_key": "!items!qHbMmGjENdx9YGvP",
   "name": "Disarm and Engage",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "When you successfully Disarm an opponent, you can make an immediate free attack with the disarmed weapon at a -5 penalty. If you are not proficient with the weapon, you take the penalty for nonproficiency as well.",
     "tree": "Brawler",

@@ -3,6 +3,7 @@
   "_key": "!items!YXBESL2XU3baZeol",
   "name": "Bone Crusher",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/bone-crusher.webp",
   "system": {
     "description": "<p>You are skilled at dealing lasting damage to Grappled opponents.</p><p><b>Prerequisites:</b> Crush, Pin</p><p><b>Effect:</b> When you deal damage to a Grappled opponent, the opponent also moves -1 step along the Condition Track.</p>",
     "prerequisite": {

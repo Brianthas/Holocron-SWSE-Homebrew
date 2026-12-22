@@ -3,6 +3,7 @@
   "_key": "!items!sHiISNbPeQWzVVd4",
   "name": "Unclouded Judgement",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-investigator.webp",
   "system": {
     "description": "Whenever you are the target of a Mind-Affecting Force Power or Force Talent, you can spend a Force Point as a Reaction to negate the effects of that Force Power or Force Talent (no Skill Check required).",
     "tree": "Jedi Investigator",

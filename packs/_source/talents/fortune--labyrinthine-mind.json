@@ -3,6 +3,7 @@
   "_key": "!items!TXWJcSieutE8dbLY",
   "name": "Labyrinthine Mind",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "Once per encounter, as a Reaction, you become immune to all Mind-Affecting effects until the end of your next turn (you can choose to ignore this for beneficial effects).<br><br>Any Mind-Affecting effects currently afflicting you are also removed, though you can choose to retain any beneficial effects you currently have.",
     "tree": "Fortune",

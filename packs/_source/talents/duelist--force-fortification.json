@@ -3,6 +3,7 @@
   "_key": "!items!w9TVEVetNqyzPQfu",
   "name": "Force Fortification",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/duelist.webp",
   "system": {
     "description": "As a Reaction, you can spend a Force Point to negate a Critical Hit scored against you, and take normal damage instead. You can spend this Force Point even if you've already spent a Force Point earlier in the round.",
     "tree": "Duelist",

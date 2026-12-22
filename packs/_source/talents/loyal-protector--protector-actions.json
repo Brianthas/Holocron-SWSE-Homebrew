@@ -3,6 +3,7 @@
   "_key": "!items!tmWKyN0Yk7ez1Gst",
   "name": "Protector Actions",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/loyal-protector.webp",
   "system": {
     "description": "You and your Followers have learned to work together to great effect, ensuring that you remain safe while allowing them to do their duty. You can use any of the following actions on your turn:",
     "tree": "Loyal Protector",

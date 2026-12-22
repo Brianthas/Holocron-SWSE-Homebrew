@@ -3,6 +3,7 @@
   "_key": "!items!4Bt8WgKZEj1lfgoj",
   "name": "Swift Shot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "Once per encounter, you can make a single ranged attack with a handheld weapon as a Swift Action instead of a Standard Action. However, you cannot use your remaining Actions for an attack.",
     "tree": "Gunslinger",

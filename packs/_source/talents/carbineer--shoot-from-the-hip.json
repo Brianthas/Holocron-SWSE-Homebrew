@@ -3,6 +3,7 @@
   "_key": "!items!r159gVhh3UUDfc0m",
   "name": "Shoot from the Hip",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/carbineer.webp",
   "system": {
     "description": "You can always use a Rifle to make Attacks of Opportunity.",
     "tree": "Carbineer",

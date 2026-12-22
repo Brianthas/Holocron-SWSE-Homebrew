@@ -3,6 +3,7 @@
   "_key": "!items!MhUDZXQYdVhtxkr0",
   "name": "Black Market Buyer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/procurement.webp",
   "system": {
     "description": "When seeking an item from the Black Market, you do not need to make a Gather Information check to locate a Black Market merchant; you automatically succeed.",
     "tree": "Procurement",

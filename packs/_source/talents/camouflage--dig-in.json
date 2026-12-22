@@ -3,6 +3,7 @@
   "_key": "!items!DggyYDQzge3gmPk7",
   "name": "Dig In",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
     "description": "When Prone, you can spend a Swift Action to gain Concealment until the start of your next turn. If you stand up or move, you lose this benefit.",
     "tree": "Camouflage",

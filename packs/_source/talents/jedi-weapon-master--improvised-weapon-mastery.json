@@ -3,6 +3,7 @@
   "_key": "!items!XbZqqybOgmwMczb5",
   "name": "Improvised Weapon Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-weapon-master.webp",
   "system": {
     "description": "You take no penalty on attack rolls made with Improvised Weapons.",
     "tree": "Jedi Weapon Master",

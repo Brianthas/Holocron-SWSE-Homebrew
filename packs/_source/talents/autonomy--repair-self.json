@@ -3,6 +3,7 @@
   "_key": "!items!lNfNirDPHCHo0ZZ8",
   "name": "Repair Self",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/autonomy.webp",
   "system": {
     "description": "When you Repair yourself, your Repair 1 additional Hit Point for each point by which your Mechanics check exceeds the DC.",
     "tree": "Autonomy",

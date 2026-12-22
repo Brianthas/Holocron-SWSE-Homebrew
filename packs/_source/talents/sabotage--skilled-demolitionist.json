@@ -3,6 +3,7 @@
   "_key": "!items!L3iFl2drqWnjEOgh",
   "name": "Skilled Demolitionist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sabotage.webp",
   "system": {
     "description": "You can set a Detonator as a Swift Action, and your Explosives never go off as the Detonator is being placed, even if you fail the check by 10 or more. You must still roll to determine if the charge otherwise goes off as planned (see Handle Explosives).",
     "tree": "Sabotage",

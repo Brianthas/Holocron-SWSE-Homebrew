@@ -3,6 +3,7 @@
   "_key": "!items!TIUlXnQEiQbhSCP9",
   "name": "Twin Attack (Lightsabers)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/duelist.webp",
   "system": {
     "description": "You take no penalty on your attack roll when using the Rapid Strike feat with Lightsabers.",
     "tree": "Duelist",

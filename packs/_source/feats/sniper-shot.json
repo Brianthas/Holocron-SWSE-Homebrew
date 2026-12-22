@@ -3,6 +3,7 @@
   "_key": "!items!S82t2jihhDdzZJAm",
   "name": "Sniper Shot",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/sniper-shot.webp",
   "system": {
     "description": "<p>You make a precision attack at the expense of your own defense.</p><p><b>Effect:</b> When wielding only ranged weapons with which you are proficient, you gain a +2 bonus on all your ranged attacks until the beginning of your next turn, but you take a -5 penalty to Reflex Defense.</p><p><b>Special:</b> This Feat cannot be used with Vehicle Weapons or Heavy Weapons.</p>",
     "prerequisite": {

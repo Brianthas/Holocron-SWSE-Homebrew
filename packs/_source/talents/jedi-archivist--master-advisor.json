@@ -3,6 +3,7 @@
   "_key": "!items!Y5gnWXOu2UOtmI2p",
   "name": "Master Advisor",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-archivist.webp",
   "system": {
     "description": "When you use the <b>Skilled Advisor</b> Talent, the ally you aid gains one temporary Force Point at the end of their next turn. If the Force Point is not spent before the end of the encounter, it is lost.",
     "tree": "Jedi Archivist",

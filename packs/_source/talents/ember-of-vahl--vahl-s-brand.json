@@ -3,6 +3,7 @@
   "_key": "!items!rexf7xqCgWCxT3Gf",
   "name": "Vahl's Brand",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ember-of-vahl.webp",
   "system": {
     "description": "Any additional damage you deal with an <b>Empowered Weapon</b> is considered to be Fire damage.",
     "tree": "Ember of Vahl",

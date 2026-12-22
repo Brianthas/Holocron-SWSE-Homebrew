@@ -3,6 +3,7 @@
   "_key": "!items!iiopjx2dTQEB6gDy",
   "name": "Inspire Zeal",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/inspiration.webp",
   "system": {
     "description": "Whenever an ally within line of sight of you makes an attack that moves an opponent down the Condition Track (such as dealing damage that equals of exceeds the target's Damage Threshold), that ally moves the target an additional -1 step down the Condition Track.",
     "tree": "Inspiration",

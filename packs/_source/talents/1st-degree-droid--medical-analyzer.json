@@ -3,6 +3,7 @@
   "_key": "!items!viYBE6Z9kiFGS3kU",
   "name": "Medical Analyzer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/1st-degree-droid.webp",
   "system": {
     "description": "You use your medical knowledge and advanced Droid processor to improve your treatment of medical conditions. When making a Treat Injury check to Treat Disease, Treat Poison, or Treat Radiation, you can also add your Intelligence modifier to your roll.",
     "tree": "1st-Degree Droid",

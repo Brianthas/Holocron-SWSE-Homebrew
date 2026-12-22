@@ -3,6 +3,7 @@
   "_key": "!items!xoFZFrFwPCm2YAl7",
   "name": "Instinctive Navigation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "You can substitute your Use the Force skill for any Use Computer check made to Astrogate or Use Sensors while you are the Pilot of a Vehicle.",
     "tree": "Sense",

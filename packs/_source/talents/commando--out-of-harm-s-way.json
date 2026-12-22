@@ -3,6 +3,7 @@
   "_key": "!items!2C05UKvNwd3Lck7B",
   "name": "Out of Harm's Way",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "As a Reaction, when you use the <b>Harm's Way</b> Talent (which still requires a Swift Action to activate), you can move into the square of the ally you are protecting, and move the ally to any legal square adjacent to you. This movement does not provoke Attacks of Opportunity.",
     "tree": "Commando",

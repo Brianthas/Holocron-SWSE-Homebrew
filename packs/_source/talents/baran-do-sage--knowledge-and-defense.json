@@ -3,6 +3,7 @@
   "_key": "!items!37hKJtlfSmCjm5pk",
   "name": "Knowledge and Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/baran-do-sage.webp",
   "system": {
     "description": "You add your Wisdom bonus to your Reflex Defense whenever your Dexterity bonus would normally be denied to you.",
     "tree": "Baran Do Sage",

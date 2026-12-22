@@ -3,6 +3,7 @@
   "_key": "!items!Jfo2ha5DhqYfaOt2",
   "name": "Juke",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "When you Fly Defensively as the Pilot of a Vehicle, you may negate a weapon hit on your Vehicle using the Vehicular Combat feat one additional time per round.",
     "tree": "Expert Pilot",

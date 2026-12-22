@@ -3,6 +3,7 @@
   "_key": "!items!uMkTn6vPL6bAsNnL",
   "name": "Waveform",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/order-of-shasa.webp",
   "system": {
     "description": "Taking cues from Manaan's oceans, you know how to emulate wave action using The Force. As a Swift Action, when you use a Telekinetic Force Power (that is, a Force Power with the [<i>Telekinetic</i>] descriptor), you manipulate the particles of the environment around you to add to the force of the impact, allowing you to add your Charisma modifier to any damage dealt (minimum +1).",
     "tree": "Order of Shasa",

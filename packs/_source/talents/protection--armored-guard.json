@@ -3,6 +3,7 @@
   "_key": "!items!AraYSYC2nyARtOc2",
   "name": "Armored Guard",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/protection.webp",
   "system": {
     "description": "When you use the <b>Ward</b> Talent, your ally's Cover bonus to their Reflex Defense is increased by one-half the Armor bonus of any Natural Armor you possess as well as any Armor you are wearing.",
     "tree": "Protection",

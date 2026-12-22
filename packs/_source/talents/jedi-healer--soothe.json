@@ -3,6 +3,7 @@
   "_key": "!items!W43E8bc37NbQVCo1",
   "name": "Soothe",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-healer.webp",
   "system": {
     "description": "When using <i>Vital Transfer</i> to heal somebody, you can move the target +1 step on the Condition Track instead of healing damage. When doing so, you move -1 step on the Condition Track.",
     "tree": "Jedi Healer",

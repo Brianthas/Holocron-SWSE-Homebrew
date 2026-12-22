@@ -3,6 +3,7 @@
   "_key": "!items!UU9vgizle5RSvlmQ",
   "name": "Advanced Intel",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/surveillance.webp",
   "system": {
     "description": "If you are not Surprised at the beginning of combat, you can use the <b>Spotter</b> talent as a Free Action on your first turn, including during the Surprise Round.",
     "tree": "Surveillance",

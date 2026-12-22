@@ -3,6 +3,7 @@
   "_key": "!items!CrhAXmRvfGUHDz1i",
   "name": "Veteran Spacer",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/veteran-spacer.webp",
   "system": {
     "description": "<p>Your people are among the oldest explorers to chart the stars, and you benefit from eons of collected knowledge about space travel.</p><p><b>Prerequisite:</b> Duros</p><p><b>Effect:</b> You gain a +5 Species bonus to Use Computer checks made to Astrogate aboard a Starship.</p>",
     "prerequisite": {

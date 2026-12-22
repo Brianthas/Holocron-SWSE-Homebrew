@@ -3,6 +3,7 @@
   "_key": "!items!syWpRFqqOgxuG75k",
   "name": "Clip",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "When you use the Ram Action, you reduce the size of your Vehicle by two categories for the purposes of taking Collision damage. The Rammed Vehicle takes damage appropriate to the actual size of your Vehicle.",
     "tree": "Expert Pilot",

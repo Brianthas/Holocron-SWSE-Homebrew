@@ -3,6 +3,7 @@
   "_key": "!items!15OhgT4rfK5zeZtY",
   "name": "Extra Second Wind",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/extra-second-wind.webp",
   "system": {
     "description": "<p>You tend to come back from the edge of oblivion more often.</p><p><b>Prerequisite:</b> Trained in Endurance</p><p><b>Effect:</b> You can catch your Second Wind one additional time per day, but you can still only catch a Second Wind once per encounter.</p><p><b>Normal:</b> A hero can normally catch his or her Second Wind only once per day.</p><p><b>Special:</b> You can take this Feat multiple times; each time you take this Feat, you can catch a Second Wind one additional time per day. A Nonheroic character that takes this Feat for the first time can catch a Second Wind once per day.</p>",
     "prerequisite": {

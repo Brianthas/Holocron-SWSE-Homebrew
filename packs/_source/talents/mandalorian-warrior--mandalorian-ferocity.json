@@ -3,6 +3,7 @@
   "_key": "!items!i3SdISRYWbGJtPl2",
   "name": "Mandalorian Ferocity",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mandalorian-warrior.webp",
   "system": {
     "description": "Mandalorians can be ferocious fighters. Select one weapon group or Exotic Weapon you are proficient with. Once per encounter, when making more than one attack in a round, you can add one damage die to each successful hit with the selected weapon group or Exotic Weapon.<br><br>You can take this Talent more than once, selecting a different Exotic Weapon or weapon group each time.",
     "tree": "Mandalorian Warrior",

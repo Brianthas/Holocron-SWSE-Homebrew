@@ -3,6 +3,7 @@
   "_key": "!items!IdLeFuS0tyrOVuL9",
   "name": "Fade Away",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/unpredictable.webp",
   "system": {
     "description": "Once per turn when you are damaged by an enemy's attack, as a Reaction you can move up to half your speed. This movement does not provoke Attacks of Opportunity.",
     "tree": "Unpredictable",

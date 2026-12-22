@@ -3,6 +3,7 @@
   "_key": "!items!MQqQ4qwVIr85c7om",
   "name": "Staggering Attack",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/staggering-attack.webp",
   "system": {
     "description": "<p>You can deliver nasty attacks that leave your opponents gasping.</p><p><b>Prerequisite:</b> <b>Sneak Attack</b> or Rapid Shot or Rapid Strike</p><p><b>Effect:</b> Any time you would deal additional damage from a Feat or Talent that grants one or more extra dice of damage, you can forgo the extra damage to move the target 2 squares per extra die sacrificed. This movement does not provoke Attacks of Opportunity.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!3CvTgfwA13PR6nI6",
   "name": "Search and Destroy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squad-leader.webp",
   "system": {
     "description": "As a Move Action, you give all Squad members a +2 morale bonus to Perception checks until the end of your next turn.",
     "tree": "Squad Leader",

@@ -3,6 +3,7 @@
   "_key": "!items!drenK1SAtKrNRP7t",
   "name": "Only the Finest",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/procurement.webp",
   "system": {
     "description": "Whenever you purchase goods through the Black Market, you can obtain items that have been modified with the Tech Specialist feat without increasing the base value of the items.",
     "tree": "Procurement",

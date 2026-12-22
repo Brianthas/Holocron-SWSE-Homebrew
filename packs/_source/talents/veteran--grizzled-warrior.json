@@ -3,6 +3,7 @@
   "_key": "!items!0eoZ0zABWeunivAO",
   "name": "Grizzled Warrior",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/veteran.webp",
   "system": {
     "description": "You can draw upon your extensive battlefield experience to encourage your comrades and drive your enemies before you. You can use each of the following Actions once per encounter as a Standard Action:",
     "tree": "Veteran",

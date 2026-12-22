@@ -3,6 +3,7 @@
   "_key": "!items!FqgCBaYogBliZVhS",
   "name": "Enshroud",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side.webp",
   "system": {
     "description": "Whenever your character moves 3 or more squares in a round you gain Concealment; you may choose not to use this Talent when you move.",
     "tree": "Dark Side",

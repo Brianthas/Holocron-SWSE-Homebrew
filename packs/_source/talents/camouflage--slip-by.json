@@ -3,6 +3,7 @@
   "_key": "!items!zKTe4RBO4uA0RAes",
   "name": "Slip By",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
     "description": "When you would normally provoke an Attack of Opportunity by moving out of a Threatened Area, you can roll a Stealth check, replacing your Reflex Defense with the results of your Stealth check if it is higher.",
     "tree": "Camouflage",

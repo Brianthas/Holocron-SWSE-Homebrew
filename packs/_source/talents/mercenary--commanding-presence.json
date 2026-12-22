@@ -3,6 +3,7 @@
   "_key": "!items!LbrIPQM4ALMLuymU",
   "name": "Commanding Presence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "Once per encounter, you can activate this Talent as a Swift Action. Until the end of the encounter, all your opponents within 6 squares of you take a -2 penalty to their Will Defense. This is a Mind-Affecting Fear effect.<br><br>Additionally, Persuasion is now considered a Class Skill for you.",
     "tree": "Mercenary",

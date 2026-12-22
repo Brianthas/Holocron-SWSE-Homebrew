@@ -3,6 +3,7 @@
   "_key": "!items!W5YEqx5dsOIFFPe5",
   "name": "Pursuit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/enforcement.webp",
   "system": {
     "description": "When Running, you are not restricted to a straight line; and you can reroll Endurance checks, keeping the better of the two results, while Running.",
     "tree": "Enforcement",

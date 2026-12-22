@@ -3,6 +3,7 @@
   "_key": "!items!CYfNY96DIMkZOr2U",
   "name": "Anointed Hunter",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/anointed-hunter.webp",
   "system": {
     "description": "<p>You have been anointed as a hunter for your tribe and possess skills few other Nelvaanians do.</p><p><b>Prerequisite:</b> Nelvaanian</p><p><b>Effect:</b> If you end your Move at least 2 squares from where you started, you gain a +1 competence bonus on attacks made with Thrown Weapons until the end of your turn.</p>",
     "prerequisite": {

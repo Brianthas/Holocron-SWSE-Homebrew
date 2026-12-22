@@ -3,6 +3,7 @@
   "_key": "!items!FLC4qRKfNCruc2PI",
   "name": "Attune Weapon",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-item.webp",
   "system": {
     "description": "You may spend a Force Point to attune a melee weapon. Attuning the weapon takes a Full-Round Action. From that point forward, whenever you wield the attuned weapon, you gain a +1 Force bonus on attack rolls.<br><br>The weapon is attuned to you alone; others who wield the weapon do not gain the Force bonus.",
     "tree": "Force Item",

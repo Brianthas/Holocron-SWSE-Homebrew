@@ -3,6 +3,7 @@
   "_key": "!items!yHMVE7A6HvmXDPsM",
   "name": "Dark Side Savant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side.webp",
   "system": {
     "description": "Once per encounter as a Swift Action, you can return one Force Power with the [<i>Dark Side</i>] descriptor to your Force Power Suite without spending a Force Point. You can select this Talent multiple times. Each time you select it, you can use it one additional time per encounter.",
     "tree": "Dark Side",

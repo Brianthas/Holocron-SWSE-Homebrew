@@ -3,6 +3,7 @@
   "_key": "!items!ar8cWAv8vyF8Sdoy",
   "name": "Light Side Slicer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
     "description": "You may grant a +2 bonus to a computer's Will Defense against Use Computer checks to Improve Access. If the attacking slicer fails their Use Computer check by 5 or more, the Attitude of the computer moves 2 steps toward Hostile (Instead of the normal 1 step towards Hostile).",
     "tree": "Slicer",

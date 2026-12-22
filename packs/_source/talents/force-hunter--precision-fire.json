@@ -3,6 +3,7 @@
   "_key": "!items!khKpaXYTvHrdMLQ6",
   "name": "Precision Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-hunter.webp",
   "system": {
     "description": "The Jedi are skilled at blocking and deflecting ranged attacks with their Lightsabers, and you are able to compensate for this to some degree by taking careful shots. Whenever you Aim before making a ranged attack, you increase the difficulty of <b>Deflect</b> attempts to negate your attack by +5.",
     "tree": "Force Hunter",

@@ -3,6 +3,7 @@
   "_key": "!items!YlRncyg0i2fXTZ5Q",
   "name": "Make Do",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "When fighting with an Improvised Weapon, you take no penalty on your attack rolls.",
     "tree": "Brawler",

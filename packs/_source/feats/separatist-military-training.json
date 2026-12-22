@@ -3,6 +3,7 @@
   "_key": "!items!7bHqSJOEmKsIGtgM",
   "name": "Separatist Military Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/separatist-military-training.webp",
   "system": {
     "description": "<p>You have received extensive training from the military of The Confederacy of Independent Systems and are familiar with its practices.</p><p><b>Effect:</b> While you are adjacent to at least one of your allies, you gain a +1 circumstance bonus on any one attack roll you make on your turn.</p>",
     "prerequisite": {

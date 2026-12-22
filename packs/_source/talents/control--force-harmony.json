@@ -3,6 +3,7 @@
   "_key": "!items!zixWti6lBHnhC5E8",
   "name": "Force Harmony",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "Once per encounter, you can activate one Force Talent that requires a Force Point to use without spending a Force Point.",
     "tree": "Control",

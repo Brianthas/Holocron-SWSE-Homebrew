@@ -3,6 +3,7 @@
   "_key": "!items!0TAl5d1tXnwe2M4u",
   "name": "Deadly Repercussions",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/genoharadan.webp",
   "system": {
     "description": "When you reduce a target to 0 Hit Points or move the target to the bottom of the Condition Track, all your opponents within line of sight of both you and your target take a -2 penalty on attack rolls until the beginning of your next turn.",
     "tree": "GenoHaradan",

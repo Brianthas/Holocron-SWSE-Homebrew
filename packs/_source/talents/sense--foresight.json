@@ -3,6 +3,7 @@
   "_key": "!items!rFmRW7j9uOdyDlok",
   "name": "Foresight",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "You may spend a Force Point to reroll an Initiative check, keeping the better of the two rolls. Additionally, if you roll a natural 20 on the Initiative check reroll, you immediately regain the Force Point spent to activate this talent.",
     "tree": "Sense",

@@ -3,6 +3,7 @@
   "_key": "!items!BNc7cwBtuqEwsc1T",
   "name": "Meat Shield",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/meat-shield.webp",
   "system": {
     "description": "<p>You are adept at using an opponent's defense to your own advantage.</p><p><b>Prerequisites:</b> Point-Blank Shot, Precise Shot, Base Attack Bonus +4</p><p><b>Effect:</b> Whenever an opponent attacks you while in Cover provided by another character, creature, or Droid, you are treated as being in Cover from attacks by that opponent.</p>",
     "prerequisite": {

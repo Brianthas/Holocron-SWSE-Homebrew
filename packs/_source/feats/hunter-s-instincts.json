@@ -3,6 +3,7 @@
   "_key": "!items!0br21lS1EH9E5P0H",
   "name": "Hunter's Instincts",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/hunter-s-instincts.webp",
   "system": {
     "description": "<p>You have a sixth sense that allows you to spot your prey under almost any circumstances.</p><p><b>Prerequisite:</b> Rodian</p><p><b>Effect:</b>&nbsp;Whenever you reroll a Perception check, you always keep the better result, even if you have multiple reroll abilities.</p>",
     "prerequisite": {

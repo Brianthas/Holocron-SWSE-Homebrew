@@ -3,6 +3,7 @@
   "_key": "!items!ICfn6fcx8TtK1r1c",
   "name": "Armored Mandalorian",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mandalorian-warrior.webp",
   "system": {
     "description": "Mandalorians wear armor constantly and learn to adjust to take an impact on the strongest section of their armor. You add your armor's Fortitude Defense bonus as an Equipment bonus to your Elite Trooper Damage Reduction (with a maximum bonus equal to your base Elite Trooper DR).<br><br>Additionally, if a Lightsaber does not ignore the DR of the armor you are wearing (such as Cortosis Weave/Phrik Alloy General Template), a Lightsaber does not ignore your Elite Trooper Damage Reduction.",
     "tree": "Mandalorian Warrior",

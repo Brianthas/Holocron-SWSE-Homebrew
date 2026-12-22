@@ -3,6 +3,7 @@
   "_key": "!items!U6EalXY5zpJyV1xN",
   "name": "Skirmisher",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "If you move at least 2 squares before you attack and end your move in a different square from where you started, you gain a +1 bonus on attack rolls until the start of your next turn. You gain the benefit of this Talent with Weapon Systems only if you are the Vehicle's Pilot.",
     "tree": "Misfortune",

@@ -3,6 +3,7 @@
   "_key": "!items!t8WLpUldLUZ3V2jO",
   "name": "Shien",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "Whenever you redirect a deflected blaster bolt (see the <b>Redirect Shot</b> Talent), you gain a +5 bonus on your ranged attack roll.",
     "tree": "Lightsaber Forms",

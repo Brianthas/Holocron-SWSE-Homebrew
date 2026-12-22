@@ -3,6 +3,7 @@
   "_key": "!items!4Wx2ezhyxMrhwp0K",
   "name": "Connections",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lineage.webp",
   "system": {
     "description": "You are able to obtain Licensed, Restricted, Military, or Illegal equipment without having to pay a licensing fee or endure a background check, provided the total cost of the desired Equipment is equal to or less than your Character Level x 1,000 credits.<br><br>In addition, when obtaining Equipment or Services through the Black Market, you reduce the black market cost multiplier by 1.",
     "tree": "Lineage",

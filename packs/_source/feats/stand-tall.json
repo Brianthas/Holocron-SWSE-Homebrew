@@ -3,6 +3,7 @@
   "_key": "!items!N8o28hh7EIMXEPJi",
   "name": "Stand Tall",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/stand-tall.webp",
   "system": {
     "description": "<p>Your courage under fire inspires those around you to acts of bravery.</p><p><b>Effect:</b> Once per encounter when you take damage, all allies who are within 6 squares of you and within your line of sight can, as a Reaction, make a single attack on the target that damaged you.</p>",
     "prerequisite": {

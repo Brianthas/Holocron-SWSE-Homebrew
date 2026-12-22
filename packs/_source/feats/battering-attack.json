@@ -3,6 +3,7 @@
   "_key": "!items!BfDd0laEcw44VFDJ",
   "name": "Battering Attack",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/battering-attack.webp",
   "system": {
     "description": "<p>You know how to use your strength to batter an opponent to the ground, knocking him or her Prone.</p><p><b>Prerequisites:</b> Bantha Rush, Trip</p><p><b>Effect:</b> Whenever you successfully move a creature with the Bantha Rush Feat, you also knock that target Prone.</p>",
     "prerequisite": {

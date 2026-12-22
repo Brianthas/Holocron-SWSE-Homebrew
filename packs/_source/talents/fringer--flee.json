@@ -3,6 +3,7 @@
   "_key": "!items!C3QEnUCKHGQp9tNS",
   "name": "Flee",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fringer.webp",
   "system": {
     "description": "As a Standard Action, you can designate a single opponent and move up to your Speed away from that opponent; this movement does not provoke Attacks of Opportunity from that opponent, though it might provoke as normal for all other opponents.<br><br>In addition, your Speed increases by 2 until the end of your next turn.",
     "tree": "Fringer",

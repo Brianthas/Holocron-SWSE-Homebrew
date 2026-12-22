@@ -3,6 +3,7 @@
   "_key": "!items!RQxbvGxYkzYey9Cg",
   "name": "Mandalorian Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/mandalorian-training.webp",
   "system": {
     "description": "<p>You are trained in Mandalorian fighting techniques, giving you an advantage in many types of combat.</p><p><b>Prerequisite:</b> Charging Fire</p><p><b>Effect:</b> When using the Charging Fire Feat, you gain a +2 bonus to a ranged attack made at the end of a Charge. As with a normal Charge, you still take a -2 penalty to your Reflex Defense, but you also gain a +2 morale bonus to your Will Defense until the beginning of your next turn.</p><p><b>Normal:</b> You gain no bonus to a ranged attack make at the end of a Charge with the Charging Fire Feat.</p>",
     "prerequisite": {

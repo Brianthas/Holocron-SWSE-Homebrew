@@ -3,6 +3,7 @@
   "_key": "!items!r6ZZbKVYD3vDu2iA",
   "name": "Soften the Target",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "Whenever you damage a target with a ranged attack, you may designate one ally within your line of sight as a Swift Action. The ally you designate ignores the target's Damage Reduction and Shield Rating (if any) until the start of your next turn.",
     "tree": "Vanguard",

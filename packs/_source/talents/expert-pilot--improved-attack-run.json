@@ -3,6 +3,7 @@
   "_key": "!items!aUrAjfgmDgtp0Jfq",
   "name": "Improved Attack Run",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "You do not have to move in a straight line when using the Attack Run Action.",
     "tree": "Expert Pilot",

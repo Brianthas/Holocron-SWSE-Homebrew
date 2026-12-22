@@ -3,6 +3,7 @@
   "_key": "!items!1gGAnXigUvqO7qYc",
   "name": "Intentional Crash",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/enforcement.webp",
   "system": {
     "description": "You know how to intentionally crash an opponent's moving Vehicle. When you successfully deal damage to a Vehicle by Ramming it, your Vehicle takes half damage from the Ram. Additionally, if the target Vehicle is the same size as your Vehicle or smaller, that Vehicle cannot move in the following round.",
     "tree": "Enforcement",

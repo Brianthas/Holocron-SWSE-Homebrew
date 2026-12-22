@@ -3,6 +3,7 @@
   "_key": "!items!eyFar70PrvLfxnC7",
   "name": "Regroup",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
     "description": "Once per encounter as a Standard Action, you can move all Vehicles in your squadron +1 step on their Condition Tracks.",
     "tree": "Squadron Leader",

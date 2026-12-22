@@ -3,6 +3,7 @@
   "_key": "!items!0VEo8qTRWlCDj8f2",
   "name": "Dark Presence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side.webp",
   "system": {
     "description": "As a Standard Action, you grant yourself and all allies within 6 squares of you a +1 Force bonus to all Defenses until the end of the encounter. These bonuses are lost if you fall unconscious or die. Affected allies that move out of range lose the benefits for as long as they remain out of range.",
     "tree": "Dark Side",

@@ -3,6 +3,7 @@
   "_key": "!items!WojhXrCAoZK8XfeC",
   "name": "Focused Warrior",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "Your training makes you confident and disciplined in combat. When you successfully deal damage to an opponent in combat, you gain a +5 morale bonus to Will Defense until the start of your next turn. You lose this bonus to Will Defense if you are Surprised or Flat-Footed for any reason.",
     "tree": "Mercenary",

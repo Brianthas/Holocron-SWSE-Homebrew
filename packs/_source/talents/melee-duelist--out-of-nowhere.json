@@ -3,6 +3,7 @@
   "_key": "!items!ZgfLaSq3AkFG0lJz",
   "name": "Out of Nowhere",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/melee-duelist.webp",
   "system": {
     "description": "Once per encounter, as a Free Action on your turn, you can make an attack with a light melee weapon or Lightsaber after a successful Feint.",
     "tree": "Melee Duelist",

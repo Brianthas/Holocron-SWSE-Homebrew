@@ -3,6 +3,7 @@
   "_key": "!items!XJVKlbdMFXEi1zGp",
   "name": "Slowing Stun",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/enforcement.webp",
   "system": {
     "description": "When you move a target at least -1 step along the Condition Track with an attack, its speed is halved until all conditions are removed.",
     "tree": "Enforcement",

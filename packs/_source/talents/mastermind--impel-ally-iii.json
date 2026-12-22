@@ -3,6 +3,7 @@
   "_key": "!items!Zr8RcbIJQpGv9Sqk",
   "name": "Impel Ally III",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "Once per encounter, you can spend three Swift Actions on consecutive turns to grant one ally the ability to take a Standard Action and a Move Action. The ally must act immediately on your turn when the final Swift Action is spent, before you do anything else, or the opportunity is wasted.",
     "tree": "Mastermind",

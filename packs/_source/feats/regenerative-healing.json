@@ -3,6 +3,7 @@
   "_key": "!items!TZ7BRoCvrmQOVTnO",
   "name": "Regenerative Healing",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/regenerative-healing.webp",
   "system": {
     "description": "<p>Your natural regeneration can help you recuperate from wounds more quickly.</p><p><b>Prerequisite:</b> Trandoshan</p><p><b>Effect:</b>&nbsp;Once per day when you catch a Second Wind, you can regain no Hit Points immediately and instead regain 5 Hit Points at the end of each of your turns until you reach full Hit Points or until the end of the encounter (whichever comes first).</p>",
     "prerequisite": {

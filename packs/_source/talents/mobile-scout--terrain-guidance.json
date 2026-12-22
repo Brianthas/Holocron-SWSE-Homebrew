@@ -3,6 +3,7 @@
   "_key": "!items!tQBVeFuxwrWeTdk6",
   "name": "Terrain Guidance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mobile-scout.webp",
   "system": {
     "description": "You effectively guide your mount through rough terrain. When in control of your mount, you can make a DC 20 Ride check as a Swift Action to negate the effect of Difficult Terrain on your mount's Speed.",
     "tree": "Mobile Scout",

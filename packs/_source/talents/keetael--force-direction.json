@@ -3,6 +3,7 @@
   "_key": "!items!2rZNvGsWW84XteLX",
   "name": "Force Direction",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/keetael.webp",
   "system": {
     "description": "You can use The Force to guide your ranged attacks to their target. Whenever you spend a Force Point to add to a ranged attack roll, you can always add +3 (or +4, if you roll d8s for Force Points) instead of rolling the die.",
     "tree": "Keetael",

@@ -3,6 +3,7 @@
   "_key": "!items!FwJ7xaCMx9DuB0V3",
   "name": "Logic Upgrade: Tactician",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/logic-upgrade-tactician.webp",
   "system": {
     "description": "<p>You have learned to use your systems and equipment to arm yourself.</p><p><b>Prerequisites:</b> Droid, Base Attack Bonus +4</p><p><b>Effect:</b> Once per encounter, you can use the Aid Another action to grant a single ally a +5 bonus to their next attack roll against an opponent.</p><p><b>Normal:</b> Successfully aiding an attack roll grants a +2 bonus to the ally's next attack roll against the opponent.</p>",
     "prerequisite": {

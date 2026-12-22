@@ -145,7 +145,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const abilities = (await Promise.all(actor.items.filter((i) => i.type === "talent" || i.type === "feat").map(async (i) => {
       const { tree = "", action = "" } = i.system as { tree?: string; action?: string };
       const info = this.#expanded.has(i.id ?? "") ? await featInfo(i as Item.Implementation, actor) : null;
-      return { id: i.id, type: i.type, name: nameWithChoice(i), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), needsChoice: needsChoice(i), info };
+      return { id: i.id, type: i.type, name: nameWithChoice(i), img: ownPicture(i.img), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), needsChoice: needsChoice(i), info };
     }))).sort((a, b) => a.name.localeCompare(b.name));
     // Build's slots are the record of when each thing was taken; the other tabs read it from them.
     const levelSlots = this.#levelSlotsContext(editMode);

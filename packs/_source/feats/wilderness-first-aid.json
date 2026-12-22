@@ -3,6 +3,7 @@
   "_key": "!items!rmUSI1xTrlB6Tnm6",
   "name": "Wilderness First Aid",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/wilderness-first-aid.webp",
   "system": {
     "description": "<p>You know how to treat wounds in the wilderness, using only the natural materials around you.</p><p><b>Prerequisite:</b> Trained in Survival.</p><p><b>Effect:</b> Once per day, you can make a DC 20 Survival check. If the check is successful, when you use the Basic Survival application of the Survival skill, you are considered to have a Medpac for any Treat Injury checks made until the end of the day.</p><p><b>Special:</b> The Gamemaster can adjust the DC for the current environment, raising it for harsh or desert climates or lowering it for diverse locales.</p>",
     "prerequisite": {

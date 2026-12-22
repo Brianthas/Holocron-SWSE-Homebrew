@@ -3,6 +3,7 @@
   "_key": "!items!Sa1URFcK6KJP5Jxs",
   "name": "Strong Grab",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "When you successfully Grab an opponent, they must use a Full-Round Action instead of a Standard Action to break the Grab.",
     "tree": "Brawler",

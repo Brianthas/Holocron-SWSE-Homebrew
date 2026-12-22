@@ -3,6 +3,7 @@
   "_key": "!items!6rnQcl2zA8bnFcy4",
   "name": "Speedclimber",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-scout.webp",
   "system": {
     "description": "You do not suffer penalties when using the Accelerated Climbing application of the Climb Skill.",
     "tree": "Master Scout",

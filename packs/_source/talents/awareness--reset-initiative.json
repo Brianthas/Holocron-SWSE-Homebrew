@@ -3,6 +3,7 @@
   "_key": "!items!mSLINHGyojtGQQP7",
   "name": "Reset Initiative",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/awareness.webp",
   "system": {
     "description": "Once per encounter, at any time after the first round (that is, the first full round after the Surprise Round, if one occurs), you can set your Initiative Count to your current Initiative +5.",
     "tree": "Awareness",

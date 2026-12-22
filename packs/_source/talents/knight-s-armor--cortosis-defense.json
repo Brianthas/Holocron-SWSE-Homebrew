@@ -3,6 +3,7 @@
   "_key": "!items!dJJTAGWiiOAAv5pJ",
   "name": "Cortosis Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-armor.webp",
   "system": {
     "description": "You are adept at using a Cortosis Gauntlet to parry Lightsaber attacks. You gain a +2 bonus when making an opposed Unarmed melee attack roll against a Lightsaber attack.",
     "tree": "Knight's Armor",

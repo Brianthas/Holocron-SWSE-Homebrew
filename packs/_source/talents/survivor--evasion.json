@@ -3,6 +3,7 @@
   "_key": "!items!R5DffYzUUAnlWCmy",
   "name": "Evasion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/survivor.webp",
   "system": {
     "description": "If you are hit by an Area Attack, you take half damage if the attack hit you. If the area attack misses you, you take no damage. If you are the Pilot, this talent applies to your Vehicle.",
     "tree": "Survivor",

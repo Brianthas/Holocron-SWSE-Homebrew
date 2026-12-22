@@ -3,6 +3,7 @@
   "_key": "!items!b3VPblYKojVUlnZY",
   "name": "Prime Targets",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "When you hit a target with a Lightsaber attack, if the target has not been attacked since the end of your last turn, you deal +1 die of damage.",
     "tree": "Jedi Sentinel",

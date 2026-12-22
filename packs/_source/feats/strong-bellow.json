@@ -3,6 +3,7 @@
   "_key": "!items!Yih90Mct5fDLnraA",
   "name": "Strong Bellow",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/strong-bellow.webp",
   "system": {
     "description": "<p>You can use your lungs to Bellow without growing fatigued.</p><p><b>Prerequisite:</b> Ithorian</p><p><b>Effect:</b>&nbsp;Once per encounter when you use your Bellow ability, you move one less step down the Condition Track.</p>",
     "prerequisite": {

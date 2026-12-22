@@ -3,6 +3,7 @@
   "_key": "!items!KI27kYtBVxnp01tR",
   "name": "Strength of the Empire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-resolve.webp",
   "system": {
     "description": "When an ally within 12 squares of you and in your line of sight hits with a Lightsaber attack, you deal +1 die of damage with the next Lightsaber attack you make before the end of your next turn.",
     "tree": "Knight's Resolve",

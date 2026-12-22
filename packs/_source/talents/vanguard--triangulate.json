@@ -3,6 +3,7 @@
   "_key": "!items!RxQLmDpQksiQmffd",
   "name": "Triangulate",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "If you and at least one other ally have line of sight to and are aware of a target, you and all allies that can hear and understand you can reroll one ranged attack roll against that target, accepting the second result even if it is worse. You and your allies can only gain the benefits of this Talent once per encounter.",
     "tree": "Vanguard",

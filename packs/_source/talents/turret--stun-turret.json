@@ -3,6 +3,7 @@
   "_key": "!items!2L8nNFG6geBEXBQ1",
   "name": "Stun Turret",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/turret.webp",
   "system": {
     "description": "You can construct a nonlethal Turret. The Turret deals Stun damage instead of normal damage.",
     "tree": "Turret",

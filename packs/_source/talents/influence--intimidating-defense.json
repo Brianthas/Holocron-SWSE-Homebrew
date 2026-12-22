@@ -3,6 +3,7 @@
   "_key": "!items!ghUxa1IsVMhRYZ0X",
   "name": "Intimidating Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/influence.webp",
   "system": {
     "description": "Once per encounter, as a Reaction, you can make a Persuasion check to Intimidate one creature that is making a melee or ranged attack against you, and is within your line of sight. If you succeed, you impose a -5 penalty to that attack roll. If the target is a higher level than you, it gains a +5 bonus to its Will Defense against the Intimidate check.<br><br>This is a Mind-Affecting effect.",
     "tree": "Influence",

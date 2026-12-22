@@ -3,6 +3,7 @@
   "_key": "!items!d9pQDTnwJ53I4JBd",
   "name": "Hailfire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pistoleer.webp",
   "system": {
     "description": "When you are wielding two Pistols, as a Standard Action you can make an Autofire attack with one of the Pistols as though the Weapon were set to Autofire, even if the Pistol would not normally be capable of Autofire.<br><br>The normal penalties for Autofire still apply to this attack roll, and you may split the number of shots consumed between the two Pistols.",
     "tree": "Pistoleer",

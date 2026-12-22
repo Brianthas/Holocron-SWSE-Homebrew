@@ -3,6 +3,7 @@
   "_key": "!items!Tn5xQo8IZXl2bcSg",
   "name": "Damage Reduction 10",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "You can spend a Force Point as a Standard Action to gain Damage Reduction 10 for 1 minute.",
     "tree": "Control",

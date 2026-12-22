@@ -3,6 +3,7 @@
   "_key": "!items!srT2FMBlgtUH1118",
   "name": "Telekinetic Savant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "Once per encounter as a Swift Action, you may return one Force Power with the [<i>Telekinetic</i>] descriptor to your suite without spending a Force Point. You may take this Talent multiple times. Each time you select it, you may use this Talent one additional time per encounter.",
     "tree": "Alter",

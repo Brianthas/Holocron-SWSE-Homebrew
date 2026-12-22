@@ -3,6 +3,7 @@
   "_key": "!items!7I3h01uhzR1HS7m8",
   "name": "Inborn Resilience",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/inborn-resilience.webp",
   "system": {
     "description": "<p>You come from a hardy Species, but some of your people are better than others at avoiding certain kinds of harm.</p><p><b>Prerequisite:</b> Zabrak</p><p><b>Effect:</b> You can reduce your Species bonus to any one Defense to +0 and increase your Species bonus to another Defense to +2. Once you change your Species bonuses in this way, they cannot be changed back.</p>",
     "prerequisite": {

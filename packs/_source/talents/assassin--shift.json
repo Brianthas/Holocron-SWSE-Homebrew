@@ -3,6 +3,7 @@
   "_key": "!items!YIfrdrvR1pj45N5D",
   "name": "Shift",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/assassin.webp",
   "system": {
     "description": "As a Move Action, you can move 1 square without provoking an Attack of Opportunity.",
     "tree": "Assassin",

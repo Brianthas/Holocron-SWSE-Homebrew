@@ -3,6 +3,7 @@
   "_key": "!items!I12mi2XbAWgja9gR",
   "name": "Droid Expert",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "When you Repair a Droid, you Repair 1 additional Hit Point for each point by which your Mechanics check beats the base DC of 20.",
     "tree": "Military Engineer",

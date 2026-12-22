@@ -3,6 +3,7 @@
   "_key": "!items!Hn614YthKu8w708e",
   "name": "Rebound Leap",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/warden-of-the-sky.webp",
   "system": {
     "description": "Whenever you reduce an opponent to 0 Hit Points with an Unarmed attack, you can make a Jump check as a Free Action, moving a distance as determined by the results of your Jump check. You can use the <i>Surge</i> Force Power as normal to enhance this Jump check, increasing the distance you move.",
     "tree": "Warden of the Sky",

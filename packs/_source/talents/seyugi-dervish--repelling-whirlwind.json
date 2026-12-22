@@ -3,6 +3,7 @@
   "_key": "!items!O4JiHRieVaNxf8or",
   "name": "Repelling Whirlwind",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/seyugi-dervish.webp",
   "system": {
     "description": "You gain a +2 circumstance bonus to your Reflex Defense against any target hit by your Whirlwind Attack until the start of your next turn.",
     "tree": "Seyugi Dervish",

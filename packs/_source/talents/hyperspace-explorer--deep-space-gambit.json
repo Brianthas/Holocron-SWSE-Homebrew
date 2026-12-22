@@ -3,6 +3,7 @@
   "_key": "!items!UeAB3o0TvT5KNpJw",
   "name": "Deep-Space Gambit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/hyperspace-explorer.webp",
   "system": {
     "description": "Once per encounter, when you or a Vehicle you occupy are the target of an attack roll, you can force your opponent to reroll the attack. The opponent must keep the worse of the two results.",
     "tree": "Hyperspace Explorer",

@@ -3,6 +3,7 @@
   "_key": "!items!ncmjWw5WVlHDirpS",
   "name": "Hunter's Mark",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "If you Aim before making a ranged attack, you move the target character -1 step along the Condition Track if the attack deals damage. This Talent can be used only against characters, not objects or Vehicles.",
     "tree": "Bounty Hunter",

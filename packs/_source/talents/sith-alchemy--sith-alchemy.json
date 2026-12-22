@@ -3,6 +3,7 @@
   "_key": "!items!fi2zfjhGSxSfX0ne",
   "name": "Sith Alchemy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith-alchemy.webp",
   "system": {
     "description": "Your knowledge of <b>Sith Alchemy</b> allows you to imbue certain objects with the power of the Dark Side. You can perform any of the following Alchemical Transformations, though each time you do so, increase your Dark Side Score by 1.",
     "tree": "Sith Alchemy",

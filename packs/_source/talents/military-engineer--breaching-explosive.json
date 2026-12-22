@@ -3,6 +3,7 @@
   "_key": "!items!DDh3l7tYNhlE7Cgz",
   "name": "Breaching Explosive",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "You ignore the Damage Threshold of doors and walls when using Mines and fixed (non-Grenade) Explosives.",
     "tree": "Military Engineer",

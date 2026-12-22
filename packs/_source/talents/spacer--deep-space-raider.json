@@ -3,6 +3,7 @@
   "_key": "!items!6qM65dweMEvxBN6d",
   "name": "Deep Space Raider",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spacer.webp",
   "system": {
     "description": "Whether you are taking on military targets on behalf of a resistance movement or you are out for personal gain, you are experienced at raiding Starships and similar targets. You can use each if the following Actions once per encounter:",
     "tree": "Spacer",

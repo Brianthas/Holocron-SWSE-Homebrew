@@ -3,6 +3,7 @@
   "_key": "!items!ZkcTPa1BPL08xkQm",
   "name": "Twin Weapon Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-weapon-master.webp",
   "system": {
     "description": "Whenever you use the <b>Twin Weapon Style</b> Talent, you can move 2 squares between each attack. This movement does not provoke Attacks of Opportunity.",
     "tree": "Jedi Weapon Master",

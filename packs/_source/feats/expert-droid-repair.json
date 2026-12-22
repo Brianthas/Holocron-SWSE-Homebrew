@@ -3,6 +3,7 @@
   "_key": "!items!ThapYmOFbMCumKTI",
   "name": "Expert Droid Repair",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/expert-droid-repair.webp",
   "system": {
     "description": "<p>You can repair multiple Droids simultaneously.</p><p><b>Prerequisite:</b> Trained in Mechanics</p><p><b>Effect:</b> You can use Repair Droid to a number of Droids equal to your Intelligence modifier (Minimum 2) simultaneously. You make Mechanics checks for each Droid as normal.</p>",
     "prerequisite": {

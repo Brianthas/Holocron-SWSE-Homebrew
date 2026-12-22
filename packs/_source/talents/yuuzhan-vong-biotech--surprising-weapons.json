@@ -3,6 +3,7 @@
   "_key": "!items!yV1pAUcA96UvFh2N",
   "name": "Surprising Weapons",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/yuuzhan-vong-biotech.webp",
   "system": {
     "description": "Whenever you successfully hit an enemy with an Amphistaff, Thud Bug, or Razor Bug, and your attack roll also exceeds the target’s Will Defense, that target is considered Flat-Footed against you until the end of your next turn.",
     "tree": "Yuuzhan Vong Biotech",

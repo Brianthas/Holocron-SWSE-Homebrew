@@ -3,6 +3,7 @@
   "_key": "!items!HCWHOLzE7tWkVShn",
   "name": "Notorious",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infamy.webp",
   "system": {
     "description": "Your reputation as a Crime Lord is known throughout the galaxy, even on fringe worlds. When you are not Disguised, you may reroll any Persuasion checks made to Intimidate, keeping the better of the two results.",
     "tree": "Infamy",

@@ -3,6 +3,7 @@
   "_key": "!items!ioZCTH9IweVGy93g",
   "name": "Expedient Mending",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shaper.webp",
   "system": {
     "description": "You can temporarily mend a damaged or disabled Biotech device using the Treat Injury Skill as a Standard Action instead of a Full-Round Action.",
     "tree": "Shaper",

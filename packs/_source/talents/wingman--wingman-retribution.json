@@ -3,6 +3,7 @@
   "_key": "!items!xn2u0S0GYTc64bHY",
   "name": "Wingman Retribution",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/wingman.webp",
   "system": {
     "description": "When a Vehicle of Colossal size or smaller that is Piloted by an ally is damaged by an attack, once per round as a Reaction you can make a Vehicle Weapon attack with a -5 penalty against your ally's attacker.",
     "tree": "Wingman",

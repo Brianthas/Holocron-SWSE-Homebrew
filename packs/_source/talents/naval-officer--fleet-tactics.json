@@ -3,6 +3,7 @@
   "_key": "!items!cNUD6osvVjuQMDms",
   "name": "Fleet Tactics",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/naval-officer.webp",
   "system": {
     "description": "As a Standard Action, you may designate a single Vehicle as the target of a large-scale assault. If you succeed on a DC 15 Knowledge (Tactics) check, all allied Gunners within line of sight deal 1 additional die of damage to the target with each successful ranged attack until the start of your next turn.<br><br>This is a Mind-Affecting effect.",
     "tree": "Naval Officer",

@@ -3,6 +3,7 @@
   "_key": "!items!cvrenD3ryw304gMY",
   "name": "Force Fighter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bando-gora-captain.webp",
   "system": {
     "description": "Whenever you spend a Force Point to add to an attack roll, you heal a number of Hit Points equal to the Force Point result if the attack hits.",
     "tree": "Bando Gora Captain",

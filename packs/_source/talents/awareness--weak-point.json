@@ -3,6 +3,7 @@
   "_key": "!items!l3oe679aP6Tlgd4h",
   "name": "Weak Point",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/awareness.webp",
   "system": {
     "description": "Once per encounter, you can use a Swift Action to ignore the Damage Reduction of a single target within your line of sight for the rest of your turn.",
     "tree": "Awareness",

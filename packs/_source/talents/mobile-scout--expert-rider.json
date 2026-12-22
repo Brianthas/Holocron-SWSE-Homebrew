@@ -3,6 +3,7 @@
   "_key": "!items!RABxG18g3Z0mTXhg",
   "name": "Expert Rider",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mobile-scout.webp",
   "system": {
     "description": "You can reroll any Ride check, but the result of the reroll must be accepted, even if it is worse.",
     "tree": "Mobile Scout",

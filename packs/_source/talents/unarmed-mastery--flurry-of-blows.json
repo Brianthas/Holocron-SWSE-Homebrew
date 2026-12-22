@@ -3,6 +3,7 @@
   "_key": "!items!GwG0ULl6GC7cS7q2",
   "name": "Flurry of Blows",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/unarmed-mastery.webp",
   "system": {
     "description": "When you make multiple Unarmed attacks as a Full Attack Action, you reduce the penalty to your attack roll by 2. You can take this Talent multiple times. Each time you take this Talent, you reduce the penalty to your attack rolls by an additional 2.",
     "tree": "Unarmed Mastery",

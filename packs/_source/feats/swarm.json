@@ -3,6 +3,7 @@
   "_key": "!items!o6xt06HOpGGOh7et",
   "name": "Swarm",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/swarm.webp",
   "system": {
     "description": "<p>You are trained to fight with allies en masse.</p><p><b>Prerequisite:</b> Coordinated Attack</p><p><b>Effect:</b> You gain a +1 circumstance bonus on melee attack rolls for each allied character adjacent to your target.</p>",
     "prerequisite": {

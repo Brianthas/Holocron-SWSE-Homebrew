@@ -3,6 +3,7 @@
   "_key": "!items!QRtIbYuEeSfvVG2f",
   "name": "Dull the Pain",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/1st-degree-droid.webp",
   "system": {
     "description": "As a Full-Round Action, you can make a DC 15 Treat Injury check on an adjacent living creature to move it +1 step along the Condition Track.",
     "tree": "1st-Degree Droid",

@@ -3,6 +3,7 @@
   "_key": "!items!w1wKaw64NZsmV5EG",
   "name": "Precise Redirect",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-combat.webp",
   "system": {
     "description": "Whenever you successfully Redirect a blaster bolt and hit your target, the redirected attack deals +1 die of damage.",
     "tree": "Lightsaber Combat",

@@ -3,6 +3,7 @@
   "_key": "!items!c2k7cdnbt5rns8VG",
   "name": "Supervising Droid",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
     "description": "You are programmed to oversee other Droids. You can use each of the following actions once per encounter:",
     "tree": "3rd-Degree Droid",

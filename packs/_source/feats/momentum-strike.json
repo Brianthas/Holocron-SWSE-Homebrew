@@ -3,6 +3,7 @@
   "_key": "!items!k9DlWPIt1OganlHI",
   "name": "Momentum Strike",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/momentum-strike.webp",
   "system": {
     "description": "<p>You know how to put the full weight of your momentum into attacks while riding a Mount or a Speeder Bike.</p><p><b>Prerequisite:</b> Trained in Pilot or Ride</p><p><b>Effect:</b> When riding a Beast as a Mount or on a Speeder Bike (as a passenger or a Pilot), you add +1 die of damage to any melee attacks if your Mount or Vehicle has already moved at least its speed this turn.</p>",
     "prerequisite": {

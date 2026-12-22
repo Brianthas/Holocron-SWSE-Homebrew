@@ -3,6 +3,7 @@
   "_key": "!items!zeZKvPBitLzEgv6Z",
   "name": "Master Slicer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
     "description": "You may choose to reroll any Use Computer check made to Improve Access on a computer, keeping the better of the two results.",
     "tree": "Slicer",

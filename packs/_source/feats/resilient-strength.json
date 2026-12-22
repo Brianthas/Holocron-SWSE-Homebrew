@@ -3,6 +3,7 @@
   "_key": "!items!rd4N7qQqxJKsj632",
   "name": "Resilient Strength",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/resilient-strength.webp",
   "system": {
     "description": "<p>Your brute strength and physical conditioning allow you to shrug off effects that would debilitate others.</p><p><b>Prerequisite:</b> Strength 13</p><p><b>Effect:</b> You can use either your Strength modifier or your Constitution modifier to determine your Fortitude Defense.</p>",
     "prerequisite": {

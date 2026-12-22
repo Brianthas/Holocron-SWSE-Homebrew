@@ -3,6 +3,7 @@
   "_key": "!items!Ow6Drs6oIX5BNjf8",
   "name": "Twin Weapon Style",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-weapon-master.webp",
   "system": {
     "description": "As a Standard Action, whenever you are wielding two Weapons (or a Double Weapon), you can make one attack with each Weapon (or each end of a Double Weapon). Each attack must be against a different target.",
     "tree": "Jedi Weapon Master",

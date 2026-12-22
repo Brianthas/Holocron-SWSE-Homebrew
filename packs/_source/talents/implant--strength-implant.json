@@ -3,6 +3,7 @@
   "_key": "!items!msTdRXqy9u7CWadG",
   "name": "Strength Implant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/implant.webp",
   "system": {
     "description": "Once per encounter as a Standard Action, you can give one adjacent living creature a <b>Strength Implant</b>. The target must be willing to receive this Implant, which allows the target to deal +1 die of damage whenever it hits with a melee attack until the end of the encounter.",
     "tree": "Implant",

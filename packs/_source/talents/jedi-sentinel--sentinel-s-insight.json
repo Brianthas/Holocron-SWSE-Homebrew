@@ -3,6 +3,7 @@
   "_key": "!items!OlUcJerzURHDT0U7",
   "name": "Sentinel's Insight",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "You may reroll Perception checks made to Avoid Surprise or Search, keeping the better of the two results.",
     "tree": "Jedi Sentinel",

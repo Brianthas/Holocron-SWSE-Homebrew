@@ -3,6 +3,7 @@
   "_key": "!items!gMmbl0sXdOWBWVXQ",
   "name": "Face the Foe",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gambling-leader.webp",
   "system": {
     "description": "If you do not have Cover from a target, you gain a +1 morale bonus to attack rolls against that target.",
     "tree": "Gambling Leader",

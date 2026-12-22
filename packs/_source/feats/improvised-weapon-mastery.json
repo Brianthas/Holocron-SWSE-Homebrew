@@ -3,6 +3,7 @@
   "_key": "!items!uKoT3HhrwSznF9RK",
   "name": "Improvised Weapon Mastery",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/improvised-weapon-mastery.webp",
   "system": {
     "description": "<p>You use Improvised Weapons with true skill.</p><p><b>Prerequisite:</b> Weapon Proficiency (Simple Weapons)</p><p><b>Effect:</b> You treat all Improvised Weapons as Simple Weapons, and you can use them without penalty and with Talents and Feats designed for use with Simple Weapons. You also deal an additional 1d6 points of damage on a successful hit.</p>",
     "prerequisite": {

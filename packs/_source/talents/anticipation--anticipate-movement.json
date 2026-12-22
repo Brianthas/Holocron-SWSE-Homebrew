@@ -3,6 +3,7 @@
   "_key": "!items!wc9pf2nJ7HapWhB1",
   "name": "Anticipate Movement",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/anticipation.webp",
   "system": {
     "description": "Once per round, as a Reaction to an enemy within your line of sight moving, you can enable one ally within your line of sight to move up to his or her speed as a Free Action.",
     "tree": "Anticipation",

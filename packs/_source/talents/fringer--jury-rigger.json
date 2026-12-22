@@ -3,6 +3,7 @@
   "_key": "!items!MPxpC0vU5XoXTxUA",
   "name": "Jury-Rigger",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fringer.webp",
   "system": {
     "description": "You may reroll any Mechanics check made to Jury-Rig. You must, however, accept the result of the reroll, even if it is worse.",
     "tree": "Fringer",

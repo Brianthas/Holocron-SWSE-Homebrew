@@ -3,6 +3,7 @@
   "_key": "!items!UkdP5QPpc6b50HVu",
   "name": "Regional Expertise",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/hyperspace-explorer.webp",
   "system": {
     "description": "Select a particular region of space, not including Wild Space. When making a Use Computer check to Astrogate within that region, the DC is reduced by 5. In addition, you may Take 10 on the check, even if conditions would not normally allow it. If this check fails, you immediately know and may attempt to try again.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different region of space.",
     "tree": "Hyperspace Explorer",

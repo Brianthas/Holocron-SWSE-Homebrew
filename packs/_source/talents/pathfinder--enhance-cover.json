@@ -3,6 +3,7 @@
   "_key": "!items!dG8iT1fWa53PdNg5",
   "name": "Enhance Cover",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pathfinder.webp",
   "system": {
     "description": "As a Swift Action, you can designate a single ally within your line of sight who has Cover from one or more enemies. That ally is considered instead to have Improved Cover against those enemies until the start of your next turn as long as the ally still has Cover.",
     "tree": "Pathfinder",

@@ -3,6 +3,7 @@
   "_key": "!items!vjT6hardK5HbcozI",
   "name": "Emergency Team",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advanced-medicine.webp",
   "system": {
     "description": "You are skilled at working on and managing an emergency medical team. Allies automatically succeed on Aid Another attempts when assisting you with Treat Injury checks.",
     "tree": "Advanced Medicine",

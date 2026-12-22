@@ -3,6 +3,7 @@
   "_key": "!items!ldU5EFNIQNPj8kHE",
   "name": "Master of Elegance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/melee-duelist.webp",
   "system": {
     "description": "You may add your Dexterity bonus (instead of your Strength bonus) on damage rolls when wielding a light melee weapon. When you wield a light melee weapon two-handed, you may apply double your Dexterity bonus (instead of double your Strength bonus) to the damage.",
     "tree": "Melee Duelist",

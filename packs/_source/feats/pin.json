@@ -3,6 +3,7 @@
   "_key": "!items!N9gbJizFNsspNk82",
   "name": "Pin",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/pin.webp",
   "system": {
     "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
     "prerequisite": {

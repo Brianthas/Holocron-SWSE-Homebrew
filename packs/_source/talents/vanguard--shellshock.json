@@ -3,6 +3,7 @@
   "_key": "!items!Mdryq05Ip1ZggyUv",
   "name": "Shellshock",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "Whenever you damage a target that is unaware of you with an Area Attack, that target is considered Flat-Footed until the start of your next turn.",
     "tree": "Vanguard",

@@ -3,6 +3,7 @@
   "_key": "!items!K3UvnH4twkoYNVs2",
   "name": "Trailblazer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advance-patrol.webp",
   "system": {
     "description": "During your turn, you can spend a Swift Action to allow all allies within 6 square of you and within your line of sight to count the first square of Difficult Terrain as normal terrain each time they move.",
     "tree": "Advance Patrol",

@@ -3,6 +3,7 @@
   "_key": "!items!wLWt9tugpbqasS01",
   "name": "Vehicle Mechanic",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/2nd-degree-droid.webp",
   "system": {
     "description": "Once per day you can spend three Swift Actions in successive rounds to make a DC 20 Mechanics check to restore 1d8 Hit Points to a Vehicle and move it +1 step along the Condition Track. You also restore 1 Hit Point to the Vehicle for every point by which you exceed the Mechanics DC.",
     "tree": "2nd-Degree Droid",

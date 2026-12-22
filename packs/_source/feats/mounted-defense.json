@@ -3,6 +3,7 @@
   "_key": "!items!B9mTGzhwDg5yUbMF",
   "name": "Mounted Defense",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/mounted-defense.webp",
   "system": {
     "description": "<p>You are able to react to incoming attacks, using your Mount or Speeder Bike to absorb attacks against you.</p><p><b>Prerequisite:</b> Trained in Pilot or Ride</p><p><b>Effect:</b> When riding a Beast as a Mount or on a Speeder Bike (As a passenger or a Pilot), once per encounter you can redirect any attack made against you at your Mount or Vehicle instead. The decision to redirect the attack is made after the result of the attack roll is determined but before damage or other effects are resolved.</p>",
     "prerequisite": {

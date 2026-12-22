@@ -3,6 +3,7 @@
   "_key": "!items!z7yuP435SrAsfeOm",
   "name": "Ultra Resilient",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/elite-droid.webp",
   "system": {
     "description": "You have advanced subroutines that make you more resistant to the effect of damage. Once per encounter, as a Reaction, you can increase your Damage Threshold with a bonus equal to your Independent Droid level.",
     "tree": "Elite Droid",

@@ -3,6 +3,7 @@
   "_key": "!items!SrpbqTryTf6JGfra",
   "name": "Disarming Charm",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/disarming-charm.webp",
   "system": {
     "description": "<p>Like many among your Species, you know how to blend in with galactic society, using your natural gregarious disposition to keep others off guard.</p><p><b>Prerequisite:</b> Sullustan</p><p><b>Effect:</b>&nbsp;Whenever you successfully use the Change Attitude application of the Persuasion Skill to change a target's Attitude, you gain a +2 circumstance bonus to all Deception or Persuasion checks against that target for the next 24 hours.</p>",
     "prerequisite": {

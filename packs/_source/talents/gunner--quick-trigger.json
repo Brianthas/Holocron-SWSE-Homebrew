@@ -3,6 +3,7 @@
   "_key": "!items!YjLsQdeGfWRjDPWS",
   "name": "Quick Trigger",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunner.webp",
   "system": {
     "description": "Whenever an enemy Vehicle moves out of your square, or an adjacent square, you may make a single attack against that Vehicle as an Attack of Opportunity.",
     "tree": "Gunner",

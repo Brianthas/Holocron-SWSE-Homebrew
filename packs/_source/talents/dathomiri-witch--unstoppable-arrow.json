@@ -3,6 +3,7 @@
   "_key": "!items!0tcxwd0DttNbgDQV",
   "name": "Unstoppable Arrow",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dathomiri-witch.webp",
   "system": {
     "description": "As a Standard Action, you may make a single attack with an Energy Bow against a target you sensed through the Sense Surroundings aspect of the Use the Force skill since the beginning of your turn. That attack ignores all Concealment and Cover from any source that is not resistant to Lightsaber attacks. Attacks made in this way that pass through Cover to reach the target deal one less die of damage.",
     "tree": "Dathomiri Witch",

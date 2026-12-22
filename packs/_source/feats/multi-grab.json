@@ -3,6 +3,7 @@
   "_key": "!items!NN8ycHxGXdS5hHey",
   "name": "Multi-Grab",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/multi-grab.webp",
   "system": {
     "description": "<p>You may Grab two opponents at once.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> As a Standard Action, you may make a Grab attack against two targets adjacent to you (roll a separate attack against each target). You must have two empty hands to use this Feat.</p>",
     "prerequisite": {

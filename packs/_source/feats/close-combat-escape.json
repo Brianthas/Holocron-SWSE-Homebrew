@@ -3,6 +3,7 @@
   "_key": "!items!tElQFz2MEOjfo05G",
   "name": "Close Combat Escape",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/close-combat-escape.webp",
   "system": {
     "description": "<p>When you slip free from your opponent, you can deliver a parting attack.</p><p><b>Prerequisite:</b> Trained in Acrobatics</p><p><b>Effect:</b> When you successfully use Acrobatics to escape a Grapple, you can spend a Swift Action to make a single attack with a melee weapon or an Unarmed attack against the opponent that had Grappled you. If the attack hits, it deals normal damage, and your opponent is considered Flat-Footed until the start of its next turn.</p>",
     "prerequisite": {

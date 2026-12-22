@@ -3,6 +3,7 @@
   "_key": "!items!YKq2B974m1vaWE2s",
   "name": "Virus",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
     "description": "You can substitute a Use Computer check for a Mechanics check when disabling a computerized device. The effort takes 1 minute and the DC is equal to the computer's Will Defense. In addition, whenever anyone accesses the afflicted computer using a Droid or another computer, that computer or Droid's Attitude immediately becomes Unfriendly.",
     "tree": "Slicer",

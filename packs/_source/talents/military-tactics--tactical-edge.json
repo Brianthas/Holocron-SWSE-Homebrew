@@ -3,6 +3,7 @@
   "_key": "!items!XvLFh26ZZrqLSgcC",
   "name": "Tactical Edge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-tactics.webp",
   "system": {
     "description": "You can use the <b>Assault Tactics</b>, <b>Deployment Tactics</b>, or <b>Field Tactics</b> Talent as a Swift Action, instead of a Move Action (provided you have the Talent in question).",
     "tree": "Military Tactics",

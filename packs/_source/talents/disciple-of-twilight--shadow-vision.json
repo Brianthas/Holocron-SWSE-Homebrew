@@ -3,6 +3,7 @@
   "_key": "!items!DqUqCUFCHLvQjgx6",
   "name": "Shadow Vision",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/disciple-of-twilight.webp",
   "system": {
     "description": "As a Swift Action, you gain Low-Light Vision, allowing you to ignore Concealment (but not Total Concealment) from darkness. This benefit lasts for 5 minutes or until the end of the encounter, whichever comes first.",
     "tree": "Disciple of Twilight",

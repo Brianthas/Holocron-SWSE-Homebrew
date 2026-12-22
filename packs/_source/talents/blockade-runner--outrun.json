@@ -3,6 +3,7 @@
   "_key": "!items!rnrRFNdDCu78bJbp",
   "name": "Outrun",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/blockade-runner.webp",
   "system": {
     "description": "Whenever you use the All-Out Movement Action as the Pilot of a Vehicle, your Vehicle gains a +2 dodge bonus to its Reflex Defense.",
     "tree": "Blockade Runner",

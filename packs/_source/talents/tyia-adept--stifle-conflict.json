@@ -3,6 +3,7 @@
   "_key": "!items!snWfx6vJ90wiFCCp",
   "name": "Stifle Conflict",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/tyia-adept.webp",
   "system": {
     "description": "You can choose to have any Force Power you activate deal Stun Damage instead of normal damage.",
     "tree": "Tyia Adept",

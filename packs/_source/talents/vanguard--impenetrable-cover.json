@@ -3,6 +3,7 @@
   "_key": "!items!dKhtGQiRdO36wqUQ",
   "name": "Impenetrable Cover",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "Whenever you have Cover against a target, you gain Damage Reduction equal to your Class Level against that target until the start of your next turn, provided you still have Cover from the target at the time the attack is made.",
     "tree": "Vanguard",

@@ -3,6 +3,7 @@
   "_key": "!items!hQd2PVL1hdMDAoee",
   "name": "Undetectable Poison",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/malkite-poisoner.webp",
   "system": {
     "description": "The Treat Injury DC needed to cure a Poison you have use against a target increases by 5.",
     "tree": "Malkite Poisoner",

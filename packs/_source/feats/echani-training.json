@@ -3,6 +3,7 @@
   "_key": "!items!aXmcbEJ9jxeAh6MB",
   "name": "Echani Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/echani-training.webp",
   "system": {
     "description": "<p>You are trained in Echani unarmed fighting techniques, giving you an advantage in hand-to-hand combat.</p><p><b>Prerequisites:</b> Dexterity 13, Martial Arts I</p><p><b>Effect:</b> You can double the damage bonus provided by your Strength modifier to Unarmed Attacks (minimum +1) provided you make only one Unarmed attack this turn.</p><p>Once per encounter when you deal damage to a target with an Unarmed Attack you may make an immediate Unarmed Attack against the target's Fortitude Defense as a Free Action; if successful, you knock your opponent to the ground (Prone) in their current square, provided they are no more than one size larger than you.</p><h2>Additional Echani Training Effects</h2><p>If you have the <b>Echani Expertise</b> Talent, whenever you score a Critical Hit with an Unarmed attack, the target is immediately knocked to the ground (Prone) in its current square, provided that the target is no more than one size larger than you</p>",
     "prerequisite": {

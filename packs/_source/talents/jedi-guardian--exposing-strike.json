@@ -3,6 +3,7 @@
   "_key": "!items!s9xndQz9pv4mJAYT",
   "name": "Exposing Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "When you use a Lightsaber to deal damage to a target, you can spend a Force Point to make that target Flat-Footed until the end of your next turn.",
     "tree": "Jedi Guardian",

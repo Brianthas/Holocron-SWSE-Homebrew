@@ -3,6 +3,7 @@
   "_key": "!items!AKXDOcvFwKowBs2O",
   "name": "Counterpunch",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "When you Fight Defensively, any adjacent creature that attacks you provokes an Attack of Opportunity from you.",
     "tree": "Brawler",

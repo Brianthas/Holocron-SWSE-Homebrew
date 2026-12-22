@@ -3,6 +3,7 @@
   "_key": "!items!w0XUySYA1pRXJeSU",
   "name": "Force Stealth",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "You can make a Use the Force check in place of a Stealth check. You are considered Trained in the Stealth skill for purposes of using this Talent. If you are entitled to a&nbsp;Stealth check reroll, you can reroll your&nbsp;Use the Force&nbsp;check instead (subject to the same circumstances and limitations).",
     "tree": "Control",

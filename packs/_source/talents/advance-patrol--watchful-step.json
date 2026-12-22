@@ -3,6 +3,7 @@
   "_key": "!items!CL6BVgJwAxcvxxQh",
   "name": "Watchful Step",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advance-patrol.webp",
   "system": {
     "description": "You can use your Perception check modifier instead of your Initiative modifier when making Initiative checks. If you are entitled to an Initiative check reroll, you can reroll your Perception check instead (subject to the same circumstances and limitations). You are considered to be Trained in Initiative.",
     "tree": "Advance Patrol",

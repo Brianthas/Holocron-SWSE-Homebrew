@@ -3,6 +3,7 @@
   "_key": "!items!18eXt3x0zoTcHdsn",
   "name": "Controlled Burst",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/weapon-master.webp",
   "system": {
     "description": "Your penalty when making an Autofire attack or using the Burst Fire feat is reduced to -2. In addition, if you Brace an Autofire-only weapon, you have no penalty on your attack roll.",
     "tree": "Weapon Master",

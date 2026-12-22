@@ -3,6 +3,7 @@
   "_key": "!items!PW4bYlp6eqH2XCw6",
   "name": "Master Manipulator",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-intrigue.webp",
   "system": {
     "description": "You are a master of making things happen the way you want them to. You can use each of the following Actions once per encounter as a Swift Action on your turn:",
     "tree": "Master of Intrigue",

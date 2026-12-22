@@ -3,6 +3,7 @@
   "_key": "!items!kYnSeEFvfmfhdbAq",
   "name": "Lose Pursuit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/wingman.webp",
   "system": {
     "description": "When a Vehicle that you are Piloting is adjacent to a Vehicle of Colossal size or smaller that is Piloted by an ally, both you and your ally gain a +5 circumstance bonus to Pilot checks to avoid being pulled into a Dogfight as an Attack of Opportunity.",
     "tree": "Wingman",

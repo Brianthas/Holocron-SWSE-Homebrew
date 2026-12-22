@@ -3,6 +3,7 @@
   "_key": "!items!odF2pEx9kEDsfNBh",
   "name": "Load Launcher",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/5th-degree-droid.webp",
   "system": {
     "description": "You are considered proficient with Improvised Thrown Weapons when making a ranged attack by throwing an object. Objects up to one size category larger than you can be Thrown up to a number of squares equal to 2 x your Strength bonus (minimum 1 square). Additionally, you add your Strength bonus to any damage dealt.",
     "tree": "5th-Degree Droid",

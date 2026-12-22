@@ -3,6 +3,7 @@
   "_key": "!items!LvIOLZMOeranRtnp",
   "name": "Opportunistic Trickery",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/opportunistic-trickery.webp",
   "system": {
     "description": "<p>When your opponent lets down its guard, you know how to set it off balance for several moments.</p><p><b>Prerequisites:</b> Combat Reflexes, <b>Sneak Attack</b></p><p><b>Effect:</b> Whenever an opponent provokes an Attack of Opportunity from you, once per turn you can sacrifice that attack to reduce the target's Reflex Defense by 2 for the following round.</p>",
     "prerequisite": {

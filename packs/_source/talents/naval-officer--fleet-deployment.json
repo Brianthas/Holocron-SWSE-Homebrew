@@ -3,6 +3,7 @@
   "_key": "!items!oHid6OLfbwAG5Nkj",
   "name": "Fleet Deployment",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/naval-officer.webp",
   "system": {
     "description": "As a Full-Round Action, you can designate a number of Vehicles equal to your Officer Class Level and within your line of sight. Those Vehicles may immediately move a number of squares equal to their speed.",
     "tree": "Naval Officer",

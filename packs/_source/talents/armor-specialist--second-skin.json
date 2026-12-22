@@ -3,6 +3,7 @@
   "_key": "!items!4jVyRdK1LLkhcvUH",
   "name": "Second Skin",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/armor-specialist.webp",
   "system": {
     "description": "When wearing Armor with which you are proficient, your Armor bonus to your Reflex Defense and Equipment bonus to your Fortitude Defense each increases by +1.",
     "tree": "Armor Specialist",

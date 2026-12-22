@@ -3,6 +3,7 @@
   "_key": "!items!YlZvT4xC2ldNbEWl",
   "name": "Sadistic Strike",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/sadistic-strike.webp",
   "system": {
     "description": "<p>By dispatching a Helpless creature, you terrify opponents around you.</p><p><b>Effect:</b> When you deliver a Coup de Grace to a Helpless creature, all opponents within line of sight move -1 step on the Condition Track until the end of encounter.</p>",
     "prerequisite": {

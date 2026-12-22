@@ -3,6 +3,7 @@
   "_key": "!items!WRJXwrtiJIXkQkYi",
   "name": "Soothing Presence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
     "description": "Whenever you encounter a Beast with an Unfriendly Attitude toward you, you automatically shift its Attitude to Indifferent (no Skill Check required).",
     "tree": "Beastwarden",

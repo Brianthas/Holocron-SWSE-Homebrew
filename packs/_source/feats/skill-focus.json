@@ -3,6 +3,7 @@
   "_key": "!items!4OnvLw7UOwTu7QH1",
   "name": "Skill Focus",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/skill-focus.webp",
   "system": {
     "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
     "prerequisite": {

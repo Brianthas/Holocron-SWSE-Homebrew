@@ -3,6 +3,7 @@
   "_key": "!items!UtX8OHQ5G6pCXsDz",
   "name": "Uncanny Luck",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "Once per encounter, you can consider any single d20 roll of 16 or higher to be a Natural 20.",
     "tree": "Fortune",

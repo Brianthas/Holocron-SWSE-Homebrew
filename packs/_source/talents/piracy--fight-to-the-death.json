@@ -3,6 +3,7 @@
   "_key": "!items!F7GYIf07ELhvHnvt",
   "name": "Fight to the Death",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/piracy.webp",
   "system": {
     "description": "Once per encounter, as a Swift Action, you can fill your companions with renewed vigor. All allies within 6 squares of you heal damage equal to your Heroic Level.",
     "tree": "Piracy",

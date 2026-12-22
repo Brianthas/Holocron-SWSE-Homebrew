@@ -3,6 +3,7 @@
   "_key": "!items!UqZtTZo8IKfhkcXl",
   "name": "Telekinetic Resistance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-hunter.webp",
   "system": {
     "description": "Whenever you are targeted by a Force Power that moves you, you reduce the distance you are moved by half.",
     "tree": "Force Hunter",

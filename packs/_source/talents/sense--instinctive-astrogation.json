@@ -3,6 +3,7 @@
   "_key": "!items!7Nb1U43XoxEx0TpN",
   "name": "Instinctive Astrogation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "You can use your Use the Force check modifier instead of your Use Computer check modifier to Astrogate. You are considered Trained in the Use Computer skill. If you are entitled to a Use Computer check reroll, you may reroll your Use the Force check instead (subject to the same circumstances and limitations).",
     "tree": "Sense",

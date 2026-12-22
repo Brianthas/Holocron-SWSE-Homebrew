@@ -3,6 +3,7 @@
   "_key": "!items!qM6EjEFtbM27fWUj",
   "name": "Crush",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/crush.webp",
   "system": {
     "description": "<p>You can deal damage to a target that you've Grappled.</p><p><b>Prerequisites:</b> Pin, Base Attack Bonus +1</p><p><b>Effect:</b> If you successfully Pin an opponent with a Grapple attack (see Pin Feat for more details), you can immediately deal bludgeoning damage to it equal to your Unarmed damage or claw damage, whichever is greater.</p>",
     "prerequisite": {

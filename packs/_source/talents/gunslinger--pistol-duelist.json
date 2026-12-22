@@ -3,6 +3,7 @@
   "_key": "!items!u7ITnqfDUoZKqqE4",
   "name": "Pistol Duelist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "You are a master of the elegant, if archaic, custom of dueling with Pistols. You can use each of the following Actions once per encounter as a Standard Action:",
     "tree": "Gunslinger",

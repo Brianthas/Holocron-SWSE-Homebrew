@@ -3,6 +3,7 @@
   "_key": "!items!Q37ZgPXIWH06BR5U",
   "name": "Cunning Attack",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/cunning-attack.webp",
   "system": {
     "description": "<p>You are skilled at attacking unprepared opponents.</p><p><b>Effect:</b> You gain a +2 bonus on attack rolls against a Flat-Footed enemy or one who is denied its Dexterity bonus to its Reflex Defense.</p>",
     "prerequisite": {

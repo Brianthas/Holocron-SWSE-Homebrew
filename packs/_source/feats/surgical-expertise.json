@@ -3,6 +3,7 @@
   "_key": "!items!mruKcjrm19kT0XHB",
   "name": "Surgical Expertise",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/surgical-expertise.webp",
   "system": {
     "description": "<p>You can perform skillful surgical procedures quickly.</p><p><b>Prerequisite:</b> Trained in Treat Injury</p><p><b>Effect:</b> You can perform Surgery in 10 minutes.</p><p><b>Normal:</b> Performing Surgery typically takes 1 hour.</p>",
     "prerequisite": {

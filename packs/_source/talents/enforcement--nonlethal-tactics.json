@@ -3,6 +3,7 @@
   "_key": "!items!jNS3kVu6F9Rbbnm0",
   "name": "Nonlethal Tactics",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/enforcement.webp",
   "system": {
     "description": "When you are using a ranged weapon set to Stun, Stun Grenades, Nets, Riot Shields, or Stun Batons, you gain a +1 bonus on your attack roll and deal +1 die of Stun Damage.",
     "tree": "Enforcement",

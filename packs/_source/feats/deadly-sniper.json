@@ -3,6 +3,7 @@
   "_key": "!items!pmtuOVGLcu7Wrb9b",
   "name": "Deadly Sniper",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/deadly-sniper.webp",
   "system": {
     "description": "<p>You are adept at staying out of sight when attacking from hidden positions.</p><p><b>Prerequisites:</b> Sniper, Trained in Stealth, Base Attack Bonus +9</p><p><b>Effect:</b> When you make a ranged attack against a target that is unaware of you, you gain a +2 bonus on your attack roll and deal +1 die of damage on the first attack each turn.</p>",
     "prerequisite": {

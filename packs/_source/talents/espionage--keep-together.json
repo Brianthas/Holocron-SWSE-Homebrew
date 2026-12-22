@@ -3,6 +3,7 @@
   "_key": "!items!aCBHUGsnM25XwOJd",
   "name": "Keep Together",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/espionage.webp",
   "system": {
     "description": "Whenever you are hit or missed by a melee or ranged attack, you can move up to your speed as a Reaction, provided that you end your movement adjacent to an ally. This movement does not provoke Attacks of Opportunity.",
     "tree": "Espionage",

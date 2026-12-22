@@ -3,6 +3,7 @@
   "_key": "!items!Y1MevCKqxDt4mCBM",
   "name": "Cortosis Retaliation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-armor.webp",
   "system": {
     "description": "Whenever you successfully use a Cortosis Gauntlet to parry an attack made with a Lightsaber, you may make an immediate Attack of Opportunity against the attacker.",
     "tree": "Knight's Armor",

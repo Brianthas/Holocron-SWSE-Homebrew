@@ -3,6 +3,7 @@
   "_key": "!items!MXxhroxDBTt8r0es",
   "name": "Coordinated Leadership",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/leadership.webp",
   "system": {
     "description": "You coordinate your actions with other leaders. Choose one Talent you possess from the Leadership Talent Tree. The bonuses you provide with this Talent are now considered to be untyped bonuses, allowing them to stack with the bonuses granted by your allies.",
     "tree": "Leadership",

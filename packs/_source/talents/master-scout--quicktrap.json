@@ -3,6 +3,7 @@
   "_key": "!items!WLMoOaJzEwAnZ3p4",
   "name": "Quicktrap",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-scout.webp",
   "system": {
     "description": "You can use the <b>Tripwire</b> Talent as a Move Action instead of a Standard Action.",
     "tree": "Master Scout",

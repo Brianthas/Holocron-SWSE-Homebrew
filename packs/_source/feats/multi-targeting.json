@@ -3,6 +3,7 @@
   "_key": "!items!EBlSm447ke4hBwZs",
   "name": "Multi-Targeting",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/multi-targeting.webp",
   "system": {
     "description": "<p>Your targeting system allows you to track multiple targets over time, negating Cover bonuses.</p><p><b>Prerequisites:</b> Droid, Intelligence 13</p><p><b>Effect:</b> You can use Swift Actions across more than one round to Aim at a target with a weapon with which you are proficient. You can attack different targets prior to the completion of your Aim Action. If the subject of your Aim is out of your line of sight for any reason, you lose your Aim and must start again.</p><p><b>Normal:</b> You must normally use two consecutive Swift Actions in the same round to Aim.</p>",
     "prerequisite": {

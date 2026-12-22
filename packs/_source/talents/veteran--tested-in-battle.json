@@ -3,6 +3,7 @@
   "_key": "!items!OXuE5np87jfOpFS0",
   "name": "Tested in Battle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/veteran.webp",
   "system": {
     "description": "When you catch a Second Wind, you move +2 steps on the Condition Track in addition to regaining Hit Points.",
     "tree": "Veteran",

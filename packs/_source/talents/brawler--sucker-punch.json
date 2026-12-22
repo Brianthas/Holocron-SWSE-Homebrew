@@ -3,6 +3,7 @@
   "_key": "!items!gITJXxfrv5mxaXTf",
   "name": "Sucker Punch",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "When your melee attack damages an opponent that is denied its Dexterity bonus to its Reflex Defense, that opponent cannot take Attacks of Opportunity until the end of its next turn.",
     "tree": "Brawler",

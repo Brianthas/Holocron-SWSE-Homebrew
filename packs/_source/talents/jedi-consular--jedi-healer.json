@@ -3,6 +3,7 @@
   "_key": "!items!3xyLKLbUyBEan0DG",
   "name": "Jedi Healer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "You are Trained in the Treat Injury skill. Additionally, patients under your care move +1 step along the Condition Track as a result of a successful Treat Injury check or activation of the <i>Vital Transfer</i> Force Power.",
     "tree": "Jedi Consular",

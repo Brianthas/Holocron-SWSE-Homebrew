@@ -3,6 +3,7 @@
   "_key": "!items!psaZfAeZSNVTdbqr",
   "name": "Acrobatic Strike",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/acrobatic-strike.webp",
   "system": {
     "description": "<p>Your dexterous maneuvers and skilled Acrobatics allow you to slip past a foe's defenses and deliver an accurate strike against them.</p><p><b>Prerequisite:</b> Trained in Acrobatics</p><p><b>Effect:</b> If you succeed in Tumbling to avoid an Attack of Opportunity, you gain a +2 competence bonus on the next attack roll you make against that foe as long as the attack occurs before the end of your current turn.</p>",
     "prerequisite": {

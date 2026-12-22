@@ -3,6 +3,7 @@
   "_key": "!items!qAfWa2H2kd1QdQUq",
   "name": "Shift Sense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "You can spend a Force Point to gain Low-Light Vision (see Visibility) for 1 minute or until the end of the encounter, whichever is longer.",
     "tree": "Sense",

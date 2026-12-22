@@ -3,6 +3,7 @@
   "_key": "!items!G5a3VDYM1ayWS99q",
   "name": "Unlikely Shot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "Once per encounter, you can reroll the damage of one attack, keeping the better of the two results.",
     "tree": "Fortune",

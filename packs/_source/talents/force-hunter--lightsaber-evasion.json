@@ -3,6 +3,7 @@
   "_key": "!items!j3v07WXMuLej30KT",
   "name": "Lightsaber Evasion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-hunter.webp",
   "system": {
     "description": "Whenever an enemy misses you with a melee attack with a Lightsaber, you may move up to 2 squares in any direction. This movement does not provoke Attacks of Opportunity.",
     "tree": "Force Hunter",

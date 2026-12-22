@@ -3,6 +3,7 @@
   "_key": "!items!nDSfT8SrhIDdahuP",
   "name": "Sense Deception",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-investigator.webp",
   "system": {
     "description": "Whenever someone makes a Deception or Persuasion Skill Check against your Will Defense, you can make a Use the Force check, replacing your Will Defense with the result of your Use the Force check if it is higher.",
     "tree": "Jedi Investigator",

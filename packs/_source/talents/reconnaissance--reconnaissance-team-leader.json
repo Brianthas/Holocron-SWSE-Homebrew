@@ -3,6 +3,7 @@
   "_key": "!items!bqVOVWUpaOfE4ifB",
   "name": "Reconnaissance Team Leader",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/reconnaissance.webp",
   "system": {
     "description": "You gain a single Follower. Choose either the Aggressive, Defensive, or Utility Follower Template for your Follower, generating the follower's statistics using the Followers rules. This Follower gains the Skill Training (Perception) and Skill Training (Stealth) Feats. Additionally, whenever you use the Stealth skill, all your Followers can also make Stealth checks as a part of the same Action if they are able to.<br><br>You can select this Talent up to three times. Each time you do, you gain one additional Follower.",
     "tree": "Reconnaissance",

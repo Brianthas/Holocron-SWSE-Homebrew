@@ -3,6 +3,7 @@
   "_key": "!items!zo9C1fOGzGjB1rvs",
   "name": "Flurry",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/flurry.webp",
   "system": {
     "description": "<p>You attack using a series of quick strikes, sacrificing defense in the process.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> When wielding only Light weapons or Lightsabers, you can make a flurry of attacks. You take a -5 penalty to your Reflex Defense, but you gain a +2 bonus on your melee attack rolls. This bonus on attacks and penalty to Reflex Defense apply until the start of your next turn.</p><p><b>Special:</b> You can use this Feat in place of the Point-Blank Shot Feat to qualify for the Elite Trooper Prestige Class.</p>",
     "prerequisite": {

@@ -45,13 +45,15 @@ async function migrateWeaponHands(): Promise<void> {
   }));
 }
 
+/** What finds an item's compendium entry: a talent's name can repeat across trees, so its tree counts. */
+const key = (i: { name?: string | null; type?: string; system?: unknown }) => [i.type, (i.system as { tree?: string } | undefined)?.tree ?? "", i.name].join("|");
+
 /**
  * Migration 3: v0.0.1 stored no action on a talent or feat. Copies take theirs from the compendium, by
  * name and tree; without it the Play tab would list none of them.
  */
 async function migrateActions(): Promise<void> {
-  interface Fields { action?: string; tree?: string }
-  const key = (i: { name?: string | null; type?: string; system?: unknown }) => [i.type, (i.system as Fields).tree ?? "", i.name].join("|");
+  interface Fields { action?: string }
   const actions = new Map<string, string>();
   for (const pack of ["holocron.talents", "holocron.feats"]) {
     for (const entry of await game.packs?.get(pack)?.getIndex({ fields: ["system.action", "system.tree"] } as never) ?? []) {
@@ -75,17 +77,17 @@ async function migrateSpeciesLanguages(): Promise<void> {
   }));
 }
 
-/** Migrations 6 and 7: copies still showing Foundry's placeholder take the compendium's picture, by name. */
-const migratePictures = (...packs: [pack: string, type: string][]) => async (): Promise<void> => {
+/** Migrations 6 to 8: copies still showing Foundry's placeholder take the compendium's picture. */
+const migratePictures = (...packs: string[]) => async (): Promise<void> => {
   const placeholder = foundry.documents.BaseItem.DEFAULT_ICON;
   const pictures = new Map<string, string>();
-  for (const [pack, type] of packs) {
-    for (const e of (await game.packs?.get(pack)?.getIndex() ?? []) as Iterable<{ name: string; img?: string }>) {
-      if (e.img && e.img !== placeholder) pictures.set(`${type}|${e.name}`, e.img);
+  for (const pack of packs) {
+    for (const e of (await game.packs?.get(pack)?.getIndex({ fields: ["system.tree"] } as never) ?? []) as Iterable<{ name: string; type?: string; img?: string }>) {
+      if (e.img && e.img !== placeholder) pictures.set(key(e), e.img);
     }
   }
   await updateCopies((items) => [...items].flatMap((item) => {
-    const img = item._source.img === placeholder ? pictures.get(`${item.type}|${item.name}`) : undefined;
+    const img = item._source.img === placeholder ? pictures.get(key(item)) : undefined;
     return img ? [{ _id: item.id, img }] : [];
   }));
 };
@@ -97,8 +99,9 @@ const MIGRATIONS: Migration[] = [
   { version: 3, label: "actions of talents and feats", run: migrateActions },
   { version: 4, label: "languages of species", run: migrateSpeciesLanguages },
   { version: 5, label: "statuses at 0 hit points and below", run: migrateHpStates },
-  { version: 6, label: "pictures of weapons and armor", run: migratePictures(["holocron.weapons", "weapon"], ["holocron.armor", "armor"]) },
-  { version: 7, label: "pictures of Force powers", run: migratePictures(["holocron.force-powers", "forcePower"]) },
+  { version: 6, label: "pictures of weapons and armor", run: migratePictures("holocron.weapons", "holocron.armor") },
+  { version: 7, label: "pictures of Force powers", run: migratePictures("holocron.force-powers") },
+  { version: 8, label: "pictures of feats and talents", run: migratePictures("holocron.feats", "holocron.talents") },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

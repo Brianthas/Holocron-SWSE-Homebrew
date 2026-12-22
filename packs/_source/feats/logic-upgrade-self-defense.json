@@ -3,6 +3,7 @@
   "_key": "!items!RzqePOCqFj3UBcGd",
   "name": "Logic Upgrade: Self-Defense",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/logic-upgrade-self-defense.webp",
   "system": {
     "description": "<p>You can use your acquired knowledge and experiences to increase your Defenses.</p><p><b>Prerequisite:</b> Droid</p><p><b>Effect:</b> Once per encounter, as a Reaction, you can grant yourself a +2 morale bonus to the Defense score of your choice until the end of your next turn.</p>",
     "prerequisite": {

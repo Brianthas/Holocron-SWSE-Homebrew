@@ -3,6 +3,7 @@
   "_key": "!items!h3XcGuGZMEjxG4Qn",
   "name": "Temporal Awareness",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gand-findsman.webp",
   "system": {
     "description": "Timing is crucial to a Findsman. Once per encounter, as a Reaction to any enemy's attack, you can move up to your speed.",
     "tree": "Gand Findsman",

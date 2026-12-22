@@ -3,6 +3,7 @@
   "_key": "!items!l4FZg6VaIzvXfTUX",
   "name": "Tag",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "Whenever you damage an opponent whom you selected for your <b>Hunter's Target</b>, all allies gain a +2 bonus on their next attack roll against that opponent until the start of your next turn.",
     "tree": "Bounty Hunter",

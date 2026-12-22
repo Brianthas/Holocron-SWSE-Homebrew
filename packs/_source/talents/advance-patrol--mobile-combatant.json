@@ -3,6 +3,7 @@
   "_key": "!items!hmhnN4aNF275jK6D",
   "name": "Mobile Combatant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advance-patrol.webp",
   "system": {
     "description": "You know that the key to winning a fight is keeping your enemies from pinning you down. You can use each of the following Actions once per encounter:",
     "tree": "Advance Patrol",

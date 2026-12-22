@@ -3,6 +3,7 @@
   "_key": "!items!oft3aHLxmkKVxKEE",
   "name": "Blowback",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/carbineer.webp",
   "system": {
     "description": "When you make an attack with a Rifle that deals damage in excess of your target's Damage Threshold, you can choose to push the target 1 square away from you.",
     "tree": "Carbineer",

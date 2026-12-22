@@ -3,6 +3,7 @@
   "_key": "!items!RegiEcHNTAWMrpLH",
   "name": "Force Revive",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-battlemaster.webp",
   "system": {
     "description": "When an ally affected by your <b>Battle Meditation</b> is reduced to 0 hit points, you can spend a Force Point as a Reaction, allowing that ally to take its Second Wind as a Reaction immediately (though the target still falls Unconscious before the Second Wind is triggered).",
     "tree": "Jedi Battlemaster",

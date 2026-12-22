@@ -3,6 +3,7 @@
   "_key": "!items!Y5NJTJmysmwR3UMT",
   "name": "Make a Break for It",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spacer.webp",
   "system": {
     "description": "Once per encounter, while on or in a Vehicle, you can move up to one-half your speed, or move the Vehicle up to one-half its speed if you are the Pilot, as a Swift Action. This movement does not provoke Attacks of Opportunity.",
     "tree": "Spacer",

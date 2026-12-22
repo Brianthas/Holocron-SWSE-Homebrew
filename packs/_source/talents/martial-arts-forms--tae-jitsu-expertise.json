@@ -3,6 +3,7 @@
   "_key": "!items!691O7QvPKAXID4wX",
   "name": "Tae-Jitsu Expertise",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/martial-arts-forms.webp",
   "system": {
     "description": "Once per turn, when you damage a creature or Droid with an Unarmed attack, compare your attack roll to the target's Damage Threshold. If your attack roll equals or exceeds the target's Damage Threshold, the target is moved -1 step on the Condition Track, regardless of the damage result of your attack.",
     "tree": "Martial Arts Forms",

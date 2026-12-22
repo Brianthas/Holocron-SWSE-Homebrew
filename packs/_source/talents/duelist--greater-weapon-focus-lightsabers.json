@@ -3,6 +3,7 @@
   "_key": "!items!QglSFI3MSOwUOBx0",
   "name": "Greater Weapon Focus (Lightsabers)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/duelist.webp",
   "system": {
     "description": "You gain a +1 bonus on melee attack rolls with Lightsabers. This bonus stacks with the bonus granted by the Weapon Focus (Lightsabers) feat.",
     "tree": "Duelist",

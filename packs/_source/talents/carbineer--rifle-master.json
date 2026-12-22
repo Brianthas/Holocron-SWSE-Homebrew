@@ -3,6 +3,7 @@
   "_key": "!items!gbEIzjTiSXD9ykKF",
   "name": "Rifle Master",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/carbineer.webp",
   "system": {
     "description": "You treat all Rifles as though they were Accurate Weapons, taking no penalty when firing at targets at Short Range.",
     "tree": "Carbineer",

@@ -3,6 +3,7 @@
   "_key": "!items!OO2TPcFubO4Dkc45",
   "name": "Keep Them Honest",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "When using the Aid Another Action to Suppress an Enemy, the enemy instead takes a -5 penalty to all attack rolls until the end of your next turn.",
     "tree": "Gunslinger",

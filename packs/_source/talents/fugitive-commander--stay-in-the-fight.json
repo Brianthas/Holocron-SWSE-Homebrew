@@ -3,6 +3,7 @@
   "_key": "!items!0wtAGGvDfErcbIhm",
   "name": "Stay in the Fight",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fugitive-commander.webp",
   "system": {
     "description": "As a Swift Action, you remove one Mind-Affecting or Fear effect currently affecting an ally within 12 squares of you and in your line of sight. When you do so, you also grant the target a number of bonus Hit Points equal to 10 + your Class Level.",
     "tree": "Fugitive Commander",

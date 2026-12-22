@@ -3,6 +3,7 @@
   "_key": "!items!BwK6Zok4Gtd8MfxI",
   "name": "Shoulder to Shoulder",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/republic-commando.webp",
   "system": {
     "description": "Whenever you begin your turn adjacent to an ally, you gain a number of bonus Hit Points equal to your Heroic Level. Damage is subtracted from the bonus Hit Points first, and any bonus Hit Points remaining at the end of the encounter go away. Bonus Hit Points from various sources do not stack.",
     "tree": "Republic Commando",

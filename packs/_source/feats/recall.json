@@ -3,6 +3,7 @@
   "_key": "!items!mNdYB0zrXP3H1CZx",
   "name": "Recall",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/recall.webp",
   "system": {
     "description": "<p>You know a lot of details in your area of knowledge, but don't always remember them immediately.</p><p><b>Prerequisite:</b> Trained in at least one Knowledge Skill</p><p><b>Effect:</b> Once per day, you can reroll any check for a Knowledge Skill that you are Trained in, using the better result.</p>",
     "prerequisite": {

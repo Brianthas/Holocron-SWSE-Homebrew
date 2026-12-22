@@ -3,6 +3,7 @@
   "_key": "!items!5YdkiMdlpN2l2kyR",
   "name": "Disarming Attack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/weapon-specialist.webp",
   "system": {
     "description": "Choose a single Exotic Weapon or weapon group with which you are proficient. You ignore a target's armor bonus to Reflex Defense when Disarming with such a weapon. Additionally, as a Free Action, once per encounter, you can grant yourself a +10 bonus on your attack roll when attempting to Disarm an opponent while using such a weapon.",
     "tree": "Weapon Specialist",

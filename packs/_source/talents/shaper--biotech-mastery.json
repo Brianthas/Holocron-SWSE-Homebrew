@@ -3,6 +3,7 @@
   "_key": "!items!9ilpd7lFJPSUZrFv",
   "name": "Biotech Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shaper.webp",
   "system": {
     "description": "When using the Biotech Specialist Feat to modify Biotech, you are able to make the appropriate modification in half of the normal time for half the normal cost. In addition, you can Take 10 on the Mechanics check (even when distracted or threatened), but you cannot Take 20.",
     "tree": "Shaper",

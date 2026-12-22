@@ -3,6 +3,7 @@
   "_key": "!items!uF08geo1ybF0FQUh",
   "name": "Dark Deception",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-shadow.webp",
   "system": {
     "description": "You can cloak your intentions with a veil of anger and hate. When another character attempts to sense you through The Force in any way, you can choose to act as though your Dark Side Score equals your Wisdom score.<br><br>Additionally, Deception is now a Class Skill for you.",
     "tree": "Jedi Shadow",

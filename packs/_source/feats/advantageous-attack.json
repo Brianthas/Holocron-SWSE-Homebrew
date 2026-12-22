@@ -3,6 +3,7 @@
   "_key": "!items!igWycmK1vZLNoeOJ",
   "name": "Advantageous Attack",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/advantageous-attack.webp",
   "system": {
     "description": "<p>You know how to take advantage of slow-moving enemies in combat.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> When you make a successful attack against an enemy who has not yet acted in combat, you add your full Heroic Level to damage rolls.</p><p><b>Normal:</b> Typically you add only one-half your Heroic Level to damage rolls.</p>",
     "prerequisite": {

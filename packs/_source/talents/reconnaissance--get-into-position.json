@@ -3,6 +3,7 @@
   "_key": "!items!AUqRO9urCBf5e6SV",
   "name": "Get Into Position",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/reconnaissance.webp",
   "system": {
     "description": "As a Move Action, you can cause one of your Followers to move up to his or her speed +2 squares.",
     "tree": "Reconnaissance",

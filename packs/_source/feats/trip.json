@@ -3,6 +3,7 @@
   "_key": "!items!ITxxAObQo0wBCI9F",
   "name": "Trip",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/trip.webp",
   "system": {
     "description": "<p>You are skilled at Tripping Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, it falls Prone in its space and is no longer considered Grappled. A Prone opponent takes a -5 penalty on melee attack rolls. Melee attacks made against a Prone target gain a +5 bonus, while ranged attack made against a prone target take a -5 penalty.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats in the same round.</p>",
     "prerequisite": {

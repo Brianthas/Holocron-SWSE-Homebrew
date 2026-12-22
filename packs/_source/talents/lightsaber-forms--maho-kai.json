@@ -3,6 +3,7 @@
   "_key": "!items!SJa8IRf9cKPptsqh",
   "name": "Maho-Kai",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "<i>Maho-Kai Lightsaber Form Talent created by Wikia user SirenEyes.</i><br><br>Whenever you make multiple attacks with any type of&nbsp;Lightsaber&nbsp;as part of a Full Attack, you may choose to forgo an attack and instead activate a Force Power that requires a&nbsp;Standard Action&nbsp;or&nbsp;Move Action to activate. When activating a Force Power in this manner, apply the attack roll penalty to the Use the Force check to activate the Force Power. You may only activate one Force Power in this manner each Round.",
     "tree": "Lightsaber Forms",

@@ -3,6 +3,7 @@
   "_key": "!items!MDi291HJvBeJbiPS",
   "name": "Extra Rage",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/extra-rage.webp",
   "system": {
     "description": "<p>You can fly into a Rage more often.</p><p><b>Prerequisite:</b> Rage Species Trait</p><p><b>Effect:</b> You can Rage one additional time per day.</p><p><b>Special:</b> You can take this Feat multiple times; each time you take this Feat, you can Rage one additional time per day.</p>",
     "prerequisite": {

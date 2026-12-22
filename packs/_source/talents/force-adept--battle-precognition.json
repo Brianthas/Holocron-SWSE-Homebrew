@@ -3,6 +3,7 @@
   "_key": "!items!PKTyaTLUiRxwlaze",
   "name": "Battle Precognition",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-adept.webp",
   "system": {
     "description": "You may substitute your Wisdom modifier in place of your Dexterity modifier when determining your Reflex Defense.",
     "tree": "Force Adept",

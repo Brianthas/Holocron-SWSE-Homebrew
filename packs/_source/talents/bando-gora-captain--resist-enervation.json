@@ -3,6 +3,7 @@
   "_key": "!items!T4fgZlh1PVbATNlv",
   "name": "Resist Enervation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bando-gora-captain.webp",
   "system": {
     "description": "Whenever an effect would move you down the Condition Track, you can spend a Force Point to negate that movement down the Condition Track.",
     "tree": "Bando Gora Captain",

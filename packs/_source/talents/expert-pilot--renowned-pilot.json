@@ -3,6 +3,7 @@
   "_key": "!items!wKv5saYhaeOWcthY",
   "name": "Renowned Pilot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "Your reputation as a skilled pilot precedes you and bolsters the resolve of your allies. All allies within 6 squares of a Vehicle you Pilot can reroll one Pilot check, keeping the better of the two results.<br><br>Once an ally has used this ability, that same ally cannot gain this Talent's benefit during the same encounter.",
     "tree": "Expert Pilot",

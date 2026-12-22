@@ -3,6 +3,7 @@
   "_key": "!items!fQdZ6FJykb87iCoa",
   "name": "Traceless Tampering",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spy.webp",
   "system": {
     "description": "Spies specialize in leaving no evidence of their presence when they tamper with advanced electronics or basic mechanical systems. When using Mechanics to Disable Device, you automatically leave no trace when tampering (with no DC increase), and you must fail by 10 or more (instead of 5 or more) before something goes wrong.",
     "tree": "Spy",

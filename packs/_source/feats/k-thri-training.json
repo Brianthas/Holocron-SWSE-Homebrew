@@ -3,6 +3,7 @@
   "_key": "!items!GoPPuA9TBQJd9Tk5",
   "name": "K'thri Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/k-thri-training.webp",
   "system": {
     "description": "<p>You are trained in the K'thri style of Unarmed fighting, striking with flashy moves and incredible speed.</p><p><b>Prerequisites:</b> Dual Weapon Mastery I, Martial Arts I</p><p><b>Effect:</b> Once per round, you can spend a Swift Action to make a single Unarmed Attack against one enemy within Reach, dealing your base Unarmed damage with no bonus to the damage roll from your Strength or Heroic Level.</p><p>Once per encounter, when you make an Unarmed Attack that misses the target, you deal half damage to the target.</p><p>You must be wearing Light Armor or no Armor to gain the benefits of this Feat.</p><p><b>Special:</b> If you have the <b>K'thri Expertise</b> Talent, once per encounter when making a Full Attack, you can reroll one of your Unarmed attack rolls; however, you must accept the result of the reroll, even if it is worse. You must be wearing Light Armor or no Armor to gain this special benefit.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!4hhI6ikp1WhBJ4R2",
   "name": "Nowhere to Hide",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "You may choose to reroll any Gather Information checks made to Locate Individual, but you must accept the result of the reroll, even if it is worse.",
     "tree": "Bounty Hunter",

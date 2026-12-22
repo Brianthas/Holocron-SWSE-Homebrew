@@ -3,6 +3,7 @@
   "_key": "!items!XxKyVqmUOA36DuNf",
   "name": "Frighten",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infamy.webp",
   "system": {
     "description": "Once per encounter, you can designate a minion as a Free Action to spread fear among your enemies. At any point before the end of the encounter, you can activate this ability to force all enemies adjacent to your minion to move 1 square away from the minion. This movement does not provoke Attacks of Opportunity. This is a Mind-Affecting effect.",
     "tree": "Infamy",

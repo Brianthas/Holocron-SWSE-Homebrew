@@ -3,6 +3,7 @@
   "_key": "!items!ofq2SQdO2vDZ6U24",
   "name": "Automated Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/droid-commander.webp",
   "system": {
     "description": "As a Swift Action, you can make a DC 15 Knowledge (Tactics) check. If successful, all Droid allies able to hear and understand you gain the benefits of the Double Attack Feat for one Weapon Group with which you are proficient until the end of your next turn.",
     "tree": "Droid Commander",

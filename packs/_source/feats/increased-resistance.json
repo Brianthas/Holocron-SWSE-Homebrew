@@ -3,6 +3,7 @@
   "_key": "!items!NrORec4VC974FGL7",
   "name": "Increased Resistance",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/increased-resistance.webp",
   "system": {
     "description": "<p>You remain resilient against attacks that target your vitality, making it difficult for enemies to sap your strength.</p><p><b>Prerequisite:</b> Gamorrean</p><p><b>Effect:</b> Whenever an attack or Skill Check targets your Fortitude Defense and fails to equal or exceed it, you gain a +2 circumstance bonus to your Fortitude Defense until the start of your next turn.&nbsp;&nbsp;</p>",
     "prerequisite": {

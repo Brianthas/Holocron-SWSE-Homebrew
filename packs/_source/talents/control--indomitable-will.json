@@ -3,6 +3,7 @@
   "_key": "!items!tVvAbf125gzHn5ZF",
   "name": "Indomitable Will",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "You can spend a Force Point as a Standard Action to become immune to all Mind-Affecting effects for 1 minute.",
     "tree": "Control",

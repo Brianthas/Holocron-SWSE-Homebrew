@@ -3,6 +3,7 @@
   "_key": "!items!175sWrRfQieILRCn",
   "name": "Opportunity Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/carbineer.webp",
   "system": {
     "description": "You gain a +2 bonus on Attacks of Opportunity made with Rifles.",
     "tree": "Carbineer",

@@ -3,6 +3,7 @@
   "_key": "!items!MkWeNJxG89OWBrJS",
   "name": "Punishing Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/unarmed-mastery.webp",
   "system": {
     "description": "When you score a Critical Hit with an Unarmed attack, you can make an immediate Unarmed attack (in addition to other effects of a Critical Hit) against a single target within reach. You can use this Talent only once per turn and only while wearing Light Armor or no Armor.",
     "tree": "Unarmed Mastery",

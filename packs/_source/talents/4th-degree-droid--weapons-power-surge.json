@@ -3,6 +3,7 @@
   "_key": "!items!9vz1dV3ZBhLjNZVC",
   "name": "Weapons Power Surge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/4th-degree-droid.webp",
   "system": {
     "description": "Once per encounter, as a Free Action, you can increase the damage dealt by one of your weapons by 1 or 2 damage dice in exchange for moving -1 step down the Condition Track for each die increased. The weapon must be permanently mounted to your chassis (as a Tool), and it must use your internal power supply. Handheld weapons, such as Blaster Rifles, do not qualify for this Talent.",
     "tree": "4th-Degree Droid",

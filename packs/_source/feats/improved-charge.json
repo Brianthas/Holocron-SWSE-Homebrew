@@ -3,6 +3,7 @@
   "_key": "!items!UjxlJ3DIuXTxNhGn",
   "name": "Improved Charge",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/improved-charge.webp",
   "system": {
     "description": "<p>You can Charge around obstacles.</p><p><b>Prerequisites:</b> Dexterity 13, Dodge, Mobility</p><p><b>Effect:</b> You can make a Charge without having to move in a straight line, and you can alter your direction when making a Charge to avoid obstacles. All other Charge rules apply.</p><p><b>Normal:</b> A character must Charge in an unobstructed straight line.</p>",
     "prerequisite": {

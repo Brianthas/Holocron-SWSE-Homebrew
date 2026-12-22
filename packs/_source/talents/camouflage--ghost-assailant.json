@@ -3,6 +3,7 @@
   "_key": "!items!e1PM3aI650VunZCx",
   "name": "Ghost Assailant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
     "description": "If you start your turn with Total Concealment or Total Cover from a target, during that turn you can make a Stealth check as a Swift Action, opposed by the target's Perception check. If you succeed, the target is considered Flat-Footed against you until the end of your turn.",
     "tree": "Camouflage",

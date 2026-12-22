@@ -3,6 +3,7 @@
   "_key": "!items!UREZVpWUAa0c3POc",
   "name": "Shield Expert",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/armor-specialist.webp",
   "system": {
     "description": "You are an expert in using Energy Shields for maximum effectiveness. Once per encounter, you can spend a Swift Action to regain 10 points of SR (up to the shield's maximum) on an active Energy Shield.",
     "tree": "Armor Specialist",

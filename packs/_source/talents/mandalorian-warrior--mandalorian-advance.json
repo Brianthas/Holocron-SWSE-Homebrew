@@ -3,6 +3,7 @@
   "_key": "!items!j5EDaG0u8ZjJFnIG",
   "name": "Mandalorian Advance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mandalorian-warrior.webp",
   "system": {
     "description": "Veteran Mandalorians know how to move on the battlefield. Once per encounter, on your turn, you can Move up to your Speed as a Free Action before any other Action.",
     "tree": "Mandalorian Warrior",

@@ -3,6 +3,7 @@
   "_key": "!items!pF7BVH6mqAwd4Ggp",
   "name": "Dastardly Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "Whenever you make a successful attack against an opponent that is denied its Dexterity bonus to Reflex Defense, the target moves -1 step along the Condition Track. This Talent can be used only against characters, not objects or Vehicles.",
     "tree": "Misfortune",

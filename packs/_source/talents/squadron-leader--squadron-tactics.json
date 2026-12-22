@@ -3,6 +3,7 @@
   "_key": "!items!dTtkEikYuRL8mBiC",
   "name": "Squadron Tactics",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
     "description": "Once per encounter, when you use a non-attack pattern Starship Maneuver, you grant all ships in your squadron the ability to use the same Starship Maneuver once on their next turn. The Pilot of each ship that chooses to use the Starship Maneuver must make any Pilot checks or attack rolls the Starship Maneuver requires- your success or failure with the Starship Maneuver has no bearing on the success of other units in your squadron.",
     "tree": "Squadron Leader",

@@ -3,6 +3,7 @@
   "_key": "!items!hrxJB0Kmaseyjtrd",
   "name": "Wrruushi Expertise",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/martial-arts-forms.webp",
   "system": {
     "description": "Once per turn, when you damage a creature or Droid with an Unarmed attack, you can make an attack against the target's Fortitude Defense as a Free Action. If that attack is successful, the target can only take a single Swift Action on their next turn. You can use this Talent only while wearing Light Armor or no Armor.",
     "tree": "Martial Arts Forms",

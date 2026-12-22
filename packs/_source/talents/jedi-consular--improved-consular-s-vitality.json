@@ -3,6 +3,7 @@
   "_key": "!items!jOgU7aMgwrbWmOt4",
   "name": "Improved Consular's Vitality",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "Whenever you damage a target with a successful Lightsaber attack, you may use the <b>Consular's Vitality</b> Talent as a Free Action instead of a Swift Action until the start of your next turn.",
     "tree": "Jedi Consular",

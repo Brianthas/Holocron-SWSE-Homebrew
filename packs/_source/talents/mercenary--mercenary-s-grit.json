@@ -3,6 +3,7 @@
   "_key": "!items!vFQPe5B6w3qeM8Ed",
   "name": "Mercenary's Grit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "When you are affected by any debilitating condition, you can convert the condition's modifier from a penalty to a bonus for 1 round as a Swift Action. At the end of your next turn, move -1 step along the Condition Track.",
     "tree": "Mercenary",

@@ -3,6 +3,7 @@
   "_key": "!items!8tKS1ljsREC04KmF",
   "name": "Preternatural Senses",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outlaw.webp",
   "system": {
     "description": "Once per encounter, as a Reaction, you can add one-half your Class Level to the Defense Score of your choice.",
     "tree": "Outlaw",

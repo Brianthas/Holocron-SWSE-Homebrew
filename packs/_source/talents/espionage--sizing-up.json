@@ -3,6 +3,7 @@
   "_key": "!items!VcCaRoo8DkCM4zcq",
   "name": "Sizing Up",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/espionage.webp",
   "system": {
     "description": "Once per encounter, you can make a Perception check against the Will Defense of a single target that is within 6 squares of you and within your line of sight. If you succeed, you gain a +2 insight bonus to all Skill Checks and attack rolls against the target until the end of the encounter.",
     "tree": "Espionage",

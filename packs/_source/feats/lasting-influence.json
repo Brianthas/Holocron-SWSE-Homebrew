@@ -3,6 +3,7 @@
   "_key": "!items!aLBIctRqBRKDOSha",
   "name": "Lasting Influence",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/lasting-influence.webp",
   "system": {
     "description": "<p>When you penetrate the mind of your enemy, you can keep your barbs there for a long time.</p><p><b>Prerequisite:</b> Bothan</p><p><b>Effect:</b> Whenever you make a successful Persuasion check against a target's Will Defense, you gain Favourable Circumstances on future Persuasion checks against that target for the next 24 hours.</p>",
     "prerequisite": {

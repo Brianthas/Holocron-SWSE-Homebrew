@@ -3,6 +3,7 @@
   "_key": "!items!oYBGapJxXZDr85LU",
   "name": "Adept Assistant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/2nd-degree-droid.webp",
   "system": {
     "description": "When you successfully Aid Another character on a Mechanics, Pilot, or Use Computer check, you add +5 to the check result (rather than the normal +2).",
     "tree": "2nd-Degree Droid",

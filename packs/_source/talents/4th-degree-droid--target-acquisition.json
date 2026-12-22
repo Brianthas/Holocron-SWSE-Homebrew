@@ -3,6 +3,7 @@
   "_key": "!items!jifL9WHo9jeUpTHq",
   "name": "Target Acquisition",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/4th-degree-droid.webp",
   "system": {
     "description": "Once per encounter, as a Swift Action, designate an enemy target within line of sight as an acquired target. You gain a +1 circumstance bonus to attack rolls and damage rolls for all attacks against that target until the end of the encounter, as long as the target remains within your line of sight.",
     "tree": "4th-Degree Droid",

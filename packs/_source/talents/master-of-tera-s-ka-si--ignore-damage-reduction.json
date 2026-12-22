@@ -3,6 +3,7 @@
   "_key": "!items!aOoQzERWi2yAgL7Z",
   "name": "Ignore Damage Reduction",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-tera-s-ka-si.webp",
   "system": {
     "description": "When you make an Unarmed attack against a target that has Damage Reduction, and you deal more damage than the target's DR, you ignore the target's DR completely.",
     "tree": "Master of Teräs Käsi",

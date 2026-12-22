@@ -3,6 +3,7 @@
   "_key": "!items!I8iYEJVfTGFclHBd",
   "name": "Guardian Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "Whenever you use a Lightsaber to deal damage to a target, that target takes a -2 penalty on attack rolls against any target other than you until the beginning of your next turn.",
     "tree": "Jedi Guardian",

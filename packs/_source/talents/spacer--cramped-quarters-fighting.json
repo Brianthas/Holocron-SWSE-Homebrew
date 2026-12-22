@@ -3,6 +3,7 @@
   "_key": "!items!0eaMf18bt61XTgAQ",
   "name": "Cramped Quarters Fighting",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spacer.webp",
   "system": {
     "description": "When adjacent to an obstacle or barrier, you gain a +2 Cover bonus to your Reflex Defense.",
     "tree": "Spacer",

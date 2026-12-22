@@ -3,6 +3,7 @@
   "_key": "!items!x1GKrYvCcCsyStJm",
   "name": "Keep Them Reeling",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ambusher.webp",
   "system": {
     "description": "Once per turn as a Swift Action, you can make an Initiative check, opposed by the Initiative check of your Prime Target. If your check result equals or exceeds your Prime Target's check result, your target is Flat-Footed against all attacks you make before the end of your turn.",
     "tree": "Ambusher",

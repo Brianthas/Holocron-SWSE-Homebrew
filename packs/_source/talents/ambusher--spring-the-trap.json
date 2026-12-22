@@ -3,6 +3,7 @@
   "_key": "!items!E2ohdUHNqlAGN0VH",
   "name": "Spring the Trap",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ambusher.webp",
   "system": {
     "description": "If you and all your allies roll higher Initiative checks to start combat than do all your opponents, you automatically gain a Surprise Round, even if the opponents are aware of you when combat begins.",
     "tree": "Ambusher",

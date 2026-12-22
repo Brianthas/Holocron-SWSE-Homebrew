@@ -3,6 +3,7 @@
   "_key": "!items!6TbblVbf7BgqxRSJ",
   "name": "Get Into Position",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-intrigue.webp",
   "system": {
     "description": "Once per encounter, at the start of your first turn, choose two allies within 12 squares and in your line of sight. Each ally can immediately move up to their Speed as a Reaction.",
     "tree": "Master of Intrigue",

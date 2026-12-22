@@ -3,6 +3,7 @@
   "_key": "!items!woqcYB0E2wwbajK8",
   "name": "Call Out",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gladiatorial-combat.webp",
   "system": {
     "description": "When you use the <b>Personal Vendetta</b> Talent, you may designate one target of that Talent to take a -5 penalty to attacks against targets other than you, instead of the normal -2 penalty.",
     "tree": "Gladiatorial Combat",

@@ -3,6 +3,7 @@
   "_key": "!items!ZexOzbNRngSCxZyt",
   "name": "Master of Disguise",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/master-of-disguise.webp",
   "system": {
     "description": "<p>You are adept at creating convincing disguises in remarkably short periods of time.</p><p><b>Prerequisites:</b> Trained in Deception, Charisma 13</p><p><b>Effect:</b> You gain a +5 insight bonus to your Deception check when creating a Deceptive Appearance. In addition, you can rush the process by taking a -2 penalty to the Deception check.</p><p><b>Normal:</b> When you rush the creation of a Deceptive Appearance, you take a -10 penalty to your Deception check.</p>",
     "prerequisite": {

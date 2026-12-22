@@ -3,6 +3,7 @@
   "_key": "!items!DSKbySoatmJzhaUf",
   "name": "Make an Example",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/revolutionary.webp",
   "system": {
     "description": "Whenever you hit with an attack and deal enough damage to exceed a target’s Damage Threshold, that target takes a -5 penalty to attack rolls against you until the end of your next turn. This is a Mind-Affecting effect.",
     "tree": "Revolutionary",

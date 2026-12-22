@@ -3,6 +3,7 @@
   "_key": "!items!cR8u9BbDnRedRcPZ",
   "name": "Improved Sentinel's Gambit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-shadow.webp",
   "system": {
     "description": "You can use <b>Sentinel's Gambit</b> an additional number of times equal to half your Class Level (minimum 1).",
     "tree": "Jedi Shadow",

@@ -3,6 +3,7 @@
   "_key": "!items!B9BiyI8BqnThgcsi",
   "name": "Insight of the Force",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-archivist.webp",
   "system": {
     "description": "You can make a Use the Force check in place of a Knowledge check for any Knowledge skill you are not Trained in. You are considered Trained in that Knowledge skill for the purposes of using this Talent. If you are entitled to a Knowledge check reroll, you can reroll your Use the Force check instead (subject to the same circumstances and limitations).",
     "tree": "Jedi Archivist",

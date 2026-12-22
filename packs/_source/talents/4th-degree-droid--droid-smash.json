@@ -3,6 +3,7 @@
   "_key": "!items!eqv2xAki4ZFOAcui",
   "name": "Droid Smash",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/4th-degree-droid.webp",
   "system": {
     "description": "You can use your mechanical strength when wielding a melee weapon. You add 2 x your Strength bonus to melee damage rolls when wielding a weapon in one hand.",
     "tree": "4th-Degree Droid",

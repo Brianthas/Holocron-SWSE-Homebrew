@@ -3,6 +3,7 @@
   "_key": "!items!oMaffvMFyrfUJFkB",
   "name": "Surefooted",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/survivor.webp",
   "system": {
     "description": "Your Speed is not reduced by Difficult Terrain.",
     "tree": "Survivor",

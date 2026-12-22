@@ -3,6 +3,7 @@
   "_key": "!items!RqSkMrMAAp4IRz4M",
   "name": "Blast of Hatred",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side.webp",
   "system": {
     "description": "You can create balls of unnatural energy, enabling you to make a ranged attack roll against the Reflex Defense of one target within 12 squares and line of sight, dealing 2d6 points of energy damage to the target on a successful attack. Using this Talent increases your Dark Side Score by 1.",
     "tree": "Dark Side",

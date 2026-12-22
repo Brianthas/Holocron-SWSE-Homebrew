@@ -3,6 +3,7 @@
   "_key": "!items!Nskg3J4JYwCpPsXQ",
   "name": "Reduce Mobility",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/critical-master.webp",
   "system": {
     "description": "When you score a Critical Hit with a melee or ranged attack, you reduce the target's speed by half until it is fully healed (at maximum Hit Points).",
     "tree": "Critical Master",

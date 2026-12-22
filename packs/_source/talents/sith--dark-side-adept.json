@@ -3,6 +3,7 @@
   "_key": "!items!cTNUOz8i0kgFRq2W",
   "name": "Dark Side Adept",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
     "description": "Force Powers that are strongly tied to The Dark Side flow through you more easily. You can reroll any Use the Force check made when activating Force Powers with the [<i>Dark Side</i>] descriptor, but you must keep the result of the reroll, even if it is worse.",
     "tree": "Sith",

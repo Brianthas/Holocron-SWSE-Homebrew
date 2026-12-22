@@ -3,6 +3,7 @@
   "_key": "!items!PWKjgdeCdbiIQ4Sn",
   "name": "Steel Mind",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-hunter.webp",
   "system": {
     "description": "If you resist the effects of a [<i>Mind-Affecting</i>] Force Power, the user of that Force Power cannot attempt to use the same Force Power against you for the remainder of the encounter.",
     "tree": "Force Hunter",

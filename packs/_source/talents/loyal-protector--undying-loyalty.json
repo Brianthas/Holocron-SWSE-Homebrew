@@ -3,6 +3,7 @@
   "_key": "!items!y5RhUWKdo8dznlcJ",
   "name": "Undying Loyalty",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/loyal-protector.webp",
   "system": {
     "description": "Each of your Followers gains the Toughness Feat.",
     "tree": "Loyal Protector",

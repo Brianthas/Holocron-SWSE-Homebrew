@@ -3,6 +3,7 @@
   "_key": "!items!edBojmnWAHxVsigH",
   "name": "Unarmed Parry",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-tera-s-ka-si.webp",
   "system": {
     "description": "When you Fight Defensively, as a Reaction you can negate a melee attack by making a successful Unarmed attack roll. If your attack roll equals or exceeds the attack roll of the incoming melee attack, the attack is negated. You must be aware of the attack, and not be Flat-Footed, and you take a cumulative -2 penalty to all attack rolls for each attack roll made since the beginning of your last turn.",
     "tree": "Master of Teräs Käsi",

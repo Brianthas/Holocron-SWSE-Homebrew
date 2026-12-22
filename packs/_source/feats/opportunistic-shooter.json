@@ -3,6 +3,7 @@
   "_key": "!items!HfInZHYttELuoiB8",
   "name": "Opportunistic Shooter",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/opportunistic-shooter.webp",
   "system": {
     "description": "<p>You are quick to react when nearby enemies expose themselves to your attacks.</p><p><b>Effect:</b> You gain a +2 bonus on Attacks of Opportunity with ranged weapons.</p>",
     "prerequisite": {

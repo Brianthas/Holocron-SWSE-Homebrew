@@ -3,6 +3,7 @@
   "_key": "!items!30tz2uh7L7Q8mbrc",
   "name": "Darkness Dweller",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/darkness-dweller.webp",
   "system": {
     "description": "<p>You have lived underground for so long that you can spot sneaky enemies easily and make it hard for them to slip past your allies.</p><p><b>Prerequisite:</b> Sullustan</p><p><b>Effect:</b>&nbsp;Any enemy that makes a Stealth check within 10 squares of you takes a -2 penalty to the check. This penalty does not stack with the same penalty imposed by other characters with this Feat.</p>",
     "prerequisite": {

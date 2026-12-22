@@ -3,6 +3,7 @@
   "_key": "!items!WanTceP0SrwFLKG7",
   "name": "Ruthless Negotiator",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "When Haggling over the price of a bounty, you can reroll your Persuasion check, keeping the better result.",
     "tree": "Bounty Hunter",

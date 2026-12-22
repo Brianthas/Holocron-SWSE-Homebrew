@@ -3,6 +3,7 @@
   "_key": "!items!JsyohhkWG44EcZ4c",
   "name": "Force Boon",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/force-boon.webp",
   "system": {
     "description": "<p>You are able to draw upon The Force more often than less skilled users.</p><p><b>Prerequisite:</b> None. Anyone can take Force Boon, including characters without Force Sensitivity and Droids.</p><p><b>Effect:</b> You gain 2 additional Force Points per day. This also raises your Destiny Point cap, which equals your Force Points per day.</p><p><b>Special:</b> You can take Force Boon only once.</p>",
     "prerequisite": {

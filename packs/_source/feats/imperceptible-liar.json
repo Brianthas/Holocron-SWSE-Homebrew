@@ -3,6 +3,7 @@
   "_key": "!items!tiD1NHVIGj8YGrqP",
   "name": "Imperceptible Liar",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/imperceptible-liar.webp",
   "system": {
     "description": "<p>You have worked hard to eliminate your behavioral tells, making it almost impossible to discern when you are lying.</p><p><b>Prerequisite:</b> Twi'lek</p><p><b>Effect:</b>&nbsp;Whenever you spend a&nbsp;Force Point&nbsp;to add to a&nbsp;Deception check, increase the die type by two steps (From d6 to d10, or from d8 to d12).</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!S52ghMUkiq1jJ4K4",
   "name": "Hit the Deck",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/recklessness.webp",
   "system": {
     "description": "Whenever you make an Area Attack, each ally in the area takes no damage if your attack roll fails to overcome his or her Reflex Defense, and takes half damage if the attack hits.",
     "tree": "Recklessness",

@@ -3,6 +3,7 @@
   "_key": "!items!idxHvbEMIq9bBTZb",
   "name": "Elder's Knowledge",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/elder-s-knowledge.webp",
   "system": {
     "description": "<p>You have gained the wisdom of elders, whether through your own experiences or by learning from their instruction.</p><p><b>Prerequisite:</b> Skill Focus (Knowledge (Galactic Lore)) or Skill Focus (Knowledge (Social Sciences))</p><p><b>Effect:</b> Once per encounter, you can substitute a Knowledge (Galactic Lore) or Knowledge (Social Sciences) check for a Wisdom or Wisdom-related check.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!V5Mj2oblpUNe5EUx",
   "name": "Flanking Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pistoleer.webp",
   "system": {
     "description": "Whenever you are Flanked by two (or more) opponents and are wielding two Pistols, you can make a Full Attack Action as a Standard Action instead of a Full-Round Action. This is provided that you target only opponents that Flank you and attack at least two targets.",
     "tree": "Pistoleer",

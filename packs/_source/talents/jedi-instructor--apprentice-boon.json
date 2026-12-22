@@ -3,6 +3,7 @@
   "_key": "!items!h4pP2NVo42qxv2Op",
   "name": "Apprentice Boon",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-instructor.webp",
   "system": {
     "description": "Whenever an ally within 12 squares with a lower Use the Force skill bonus than you makes a Use the Force check, you can spend a Force Point as a Reaction to add to that Use the Force check.<br><br>Use your level to determine how many dice to roll for the Force Point.",
     "tree": "Jedi Instructor",

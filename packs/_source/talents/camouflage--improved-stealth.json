@@ -3,6 +3,7 @@
   "_key": "!items!EflsiRRNM6TmsAfH",
   "name": "Improved Stealth",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
     "description": "You may choose to reroll any Stealth check, but the result of the reroll must be accepted, even if it is worse. This Talent applies to Stealth checks made while Piloting a Starship (see Starship Stealth).",
     "tree": "Camouflage",

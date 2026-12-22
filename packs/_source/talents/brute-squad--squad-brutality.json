@@ -3,6 +3,7 @@
   "_key": "!items!SrSb2y92zAda8Cu7",
   "name": "Squad Brutality",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brute-squad.webp",
   "system": {
     "description": "When you succeed on a melee attack against a target that has one or more of your allies adjacent to it, you may reroll your damage roll, keeping the better of the two results.",
     "tree": "Brute Squad",

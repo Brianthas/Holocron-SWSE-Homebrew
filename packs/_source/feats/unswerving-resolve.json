@@ -3,6 +3,7 @@
   "_key": "!items!BHXypaerOugZ1bpz",
   "name": "Unswerving Resolve",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/unswerving-resolve.webp",
   "system": {
     "description": "<p>You stand your ground in the face of terrifying or domineering opposition.</p><p><b>Prerequisite:</b> Base Attack Bonus +2</p><p><b>Effect:</b> Whenever you are targeted by a Fear effect or Mind-Affecting effect that fails to affect you, you gain a temporary Force Point. If this Force Point is not used before the end of your next turn, it goes away. If you negate the contingent effect in any way, you do not gain the benefit of this Feat.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!sFhKwHJJobzxaaOl",
   "name": "Gimmick",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
     "description": "You can Issue Routine Command to a computer as a Swift Action.",
     "tree": "Slicer",

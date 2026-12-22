@@ -3,6 +3,7 @@
   "_key": "!items!RyHJThBjqWvWKAc9",
   "name": "Wary",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outsider.webp",
   "system": {
     "description": "Your outsider status makes you cautious, observant, and ready for action. If an enemy fails a Stealth or a Deception check opposed by your Perception check, you can take one Move Action as a Reaction. If multiple enemies fail on the same turn (such as when you detect several enemies sneaking up on you), the number of Move Actions you take cannot exceed your Dexterity modifier (minimum 1).",
     "tree": "Outsider",

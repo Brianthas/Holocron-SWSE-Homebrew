@@ -3,6 +3,7 @@
   "_key": "!items!c0ZQr9U7PbfgOz2u",
   "name": "Relocate",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pathfinder.webp",
   "system": {
     "description": "You can dismiss your <b>Safe Zone</b> as a Swift Action, ending its current effects. Any allies in the space your <b>Safe Zone</b> was occupying gain a +2 bonus to their Speed until the start of your next turn. When you use this Talent, you cannot create a new <b>Safe Zone</b> until the start of your next turn.",
     "tree": "Pathfinder",

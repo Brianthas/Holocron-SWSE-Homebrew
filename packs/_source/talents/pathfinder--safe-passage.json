@@ -3,6 +3,7 @@
   "_key": "!items!ofPUmCiLodHIUFu4",
   "name": "Safe Passage",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pathfinder.webp",
   "system": {
     "description": "Once per turn, you can spend a Move Action to allow one ally within line of sight to move up to its speed as a Reaction. If a target makes an Attack of Opportunity against the ally during its movement, you can make an Attack of Opportunity against that target.",
     "tree": "Pathfinder",

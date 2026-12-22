@@ -3,6 +3,7 @@
   "_key": "!items!O58qMFXg7HlxeyhF",
   "name": "Demoralizing Strike",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/demoralizing-strike.webp",
   "system": {
     "description": "<p>You know how to dishearten your opponents when they least expect it.</p><p><b>Prerequisite:</b> Charisma 13</p><p><b>Effect:</b> When you successfully deal damage to an opponent with an Attack of Opportunity, you can immediately make a Persuasion check to Intimidate the opponent as a Free Action.</p>",
     "prerequisite": {

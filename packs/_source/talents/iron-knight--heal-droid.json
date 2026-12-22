@@ -3,6 +3,7 @@
   "_key": "!items!TWkr5ObfCXesr1wh",
   "name": "Heal Droid",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/iron-knight.webp",
   "system": {
     "description": "You can use the <i>Vital Transfer</i> Force Power to heal Droids (including Shard-inhabited Droids), which are normally immune to this Force Power.",
     "tree": "Iron Knight",

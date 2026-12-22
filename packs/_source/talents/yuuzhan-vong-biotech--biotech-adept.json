@@ -3,6 +3,7 @@
   "_key": "!items!jotJ9A977FffdGCW",
   "name": "Biotech Adept",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/yuuzhan-vong-biotech.webp",
   "system": {
     "description": "You can reroll any Knowledge (Life Science) check, or Treat Injury checks made for Biotech Repair, but you must accept the result of the reroll, even if it is worse.",
     "tree": "Yuuzhan Vong Biotech",

@@ -3,6 +3,7 @@
   "_key": "!items!6Mt6zvqCPDk0cAd4",
   "name": "Earth Buckle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shaper-of-kro-var.webp",
   "system": {
     "description": "You can spend a Force Point as a Swift Action to create a 3x3 square area of Difficult Terrain centered on you. You ignore any penalties for moving on Difficult Terrain that you create using this Talent.",
     "tree": "Shaper of Kro Var",

@@ -3,6 +3,7 @@
   "_key": "!items!vhTE6jB6OQ1x4vMQ",
   "name": "Guaranteed Boon",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/skill-challenge.webp",
   "system": {
     "description": "Whenever you spend a Force Point to add to a Skill Check in a Skill Challenge and accrue a failure for that Skill Check, you regain that Force Point.",
     "tree": "Skill Challenge",

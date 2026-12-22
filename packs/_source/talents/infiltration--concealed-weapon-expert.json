@@ -3,6 +3,7 @@
   "_key": "!items!bx1A1wr12LJn5get",
   "name": "Concealed Weapon Expert",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infiltration.webp",
   "system": {
     "description": "You are deadly with an Unarmed strike, Hold-Out Blaster Pistol, Knife, Vibrodagger, or other small concealable weapons (as determined by the Gamemaster). Once per round you can use a Swift Action to reroll an attack using one of these weapons, but you must accept the result of the reroll, even if it is worse.",
     "tree": "Infiltration",

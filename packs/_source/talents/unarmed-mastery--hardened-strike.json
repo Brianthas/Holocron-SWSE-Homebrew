@@ -3,6 +3,7 @@
   "_key": "!items!UrcXkFciwYtatxs3",
   "name": "Hardened Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/unarmed-mastery.webp",
   "system": {
     "description": "If you deal damage with an Unarmed attack to a creature or Droid that has Damage Reduction, you reduce the value of that Damage Reduction by 1 until the end of the encounter. Cumulative attacks against the same target do not stack.",
     "tree": "Unarmed Mastery",

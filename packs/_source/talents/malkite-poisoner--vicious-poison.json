@@ -3,6 +3,7 @@
   "_key": "!items!B26GEXnWNvwB3frx",
   "name": "Vicious Poison",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/malkite-poisoner.webp",
   "system": {
     "description": "Any Poisons you have used against a target gain a +2 bonus to their attack rolls made against that target's Fortitude Defense.",
     "tree": "Malkite Poisoner",

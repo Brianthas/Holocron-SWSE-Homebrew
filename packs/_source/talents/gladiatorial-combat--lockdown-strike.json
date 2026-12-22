@@ -3,6 +3,7 @@
   "_key": "!items!ntTZZncABNikeKur",
   "name": "Lockdown Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gladiatorial-combat.webp",
   "system": {
     "description": "When you hit a moving opponent that is one size category larger than you or smaller with an Attack of Opportunity, you immediately end its current movement.",
     "tree": "Gladiatorial Combat",

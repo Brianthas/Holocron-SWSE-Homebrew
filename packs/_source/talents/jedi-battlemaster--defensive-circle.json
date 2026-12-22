@@ -3,6 +3,7 @@
   "_key": "!items!Iki6eFX9WcAG4786",
   "name": "Defensive Circle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-battlemaster.webp",
   "system": {
     "description": "As a Swift Action, you and any allies affected by your <b>Battle Meditation</b> gain a +2 insight bonus to their Reflex Defense, lasting as long as they are affected by your <b>Battle Meditation</b>. Additionally, you gain a +1 bonus to your Use the Force checks to <b>Block</b> and <b>Deflect</b> (as per the Talents) for each adjacent ally wielding a Lightsaber.",
     "tree": "Jedi Battlemaster",

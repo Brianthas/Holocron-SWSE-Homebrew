@@ -3,6 +3,7 @@
   "_key": "!items!3e3IQwyEcwojB91u",
   "name": "Sly Combatant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brigand.webp",
   "system": {
     "description": "You quickly move about the battlefield, taking advantage of the chaos of battle. You can use each of the following Actions once per encounter as a Standard Action:",
     "tree": "Brigand",

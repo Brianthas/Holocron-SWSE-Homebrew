@@ -3,6 +3,7 @@
   "_key": "!items!niGpLVExx6Qk2BT8",
   "name": "Disruptive",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "By spending two Swift Actions, you can use your knack for causing trouble and instigating chaos to disrupt your enemies. Until the start of your next turn, you suppress all morale and insight bonuses applied to enemies in your line of sight.",
     "tree": "Misfortune",

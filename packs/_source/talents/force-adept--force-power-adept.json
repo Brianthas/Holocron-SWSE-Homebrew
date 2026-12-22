@@ -3,6 +3,7 @@
   "_key": "!items!LcxOZoObpVhsEOOt",
   "name": "Force Power Adept",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-adept.webp",
   "system": {
     "description": "You are skilled at using a particular Force Power. Select one Force Power you know. When using that Force Power, you have the option of spending a Force Point to make two Use the Force checks, keeping the better result.<br><br>This Talent may be selected multiple times. Its effects do not stack. Each time you select this Talent, you must choose a different Force Power.",
     "tree": "Force Adept",

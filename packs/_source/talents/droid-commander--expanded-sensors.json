@@ -3,6 +3,7 @@
   "_key": "!items!YBy4AbeqAKJaCa1Q",
   "name": "Expanded Sensors",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/droid-commander.webp",
   "system": {
     "description": "If you or any of your Droid allies has line of sight to, and is aware of, a target, all Droid allies that can hear and understand you are also considered to have line of sight (but not necessarily line of effect) to that target.",
     "tree": "Droid Commander",

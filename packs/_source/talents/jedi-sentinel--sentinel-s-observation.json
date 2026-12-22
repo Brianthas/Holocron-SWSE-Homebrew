@@ -3,6 +3,7 @@
   "_key": "!items!zpBmLixBJYf3L0RI",
   "name": "Sentinel's Observation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "If you have Concealment against a target, you gain a +2 circumstance bonus on attack rolls against that target.",
     "tree": "Jedi Sentinel",

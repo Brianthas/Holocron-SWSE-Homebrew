@@ -3,6 +3,7 @@
   "_key": "!items!VghXH3HTtI1jhSup",
   "name": "Armored Augmentation II",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-armor.webp",
   "system": {
     "description": "Whenever you use the <b>Armored Augmentation I</b> Talent, you also gain Damage Reduction equal to 2 x your Armor's Equipment bonus to your Fortitude Defense.",
     "tree": "Knight's Armor",

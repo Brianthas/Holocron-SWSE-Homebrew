@@ -3,6 +3,7 @@
   "_key": "!items!ICJ6O4Ny5ScGh2L3",
   "name": "Mystical Link",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-adept.webp",
   "system": {
     "description": "The Force guides you in unexpected ways. As a Standard Action, make a DC 30 Use the Force check. If the check is successful, you gain one of the following benefits, as selected by the Gamemaster:",
     "tree": "Force Adept",

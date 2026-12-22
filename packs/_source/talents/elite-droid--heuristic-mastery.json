@@ -3,6 +3,7 @@
   "_key": "!items!uAiZCULKVTw35IoW",
   "name": "Heuristic Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/elite-droid.webp",
   "system": {
     "description": "You understand the subtleties and limitations of your Heuristic Processor. You can reroll any Untrained Skill Check (except Use the Force), but the result of the reroll must be accepted, even if it is worse. Once per encounter, you can spend a Force Point to reroll any Skill Check (Trained or Untrained), keeping the better of the two results.",
     "tree": "Elite Droid",

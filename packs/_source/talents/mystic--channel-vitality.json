@@ -3,6 +3,7 @@
   "_key": "!items!nrStxFN7sEmQxffS",
   "name": "Channel Vitality",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mystic.webp",
   "system": {
     "description": "You can fuel your mastery of The Force with your own vitality. As a Swift Action, you can move -1 step down the Condition Track to gain a temporary Force Point. This temporary Force Point lasts until the end of your turn, at which point it is lost if it has not been used.",
     "tree": "Mystic",

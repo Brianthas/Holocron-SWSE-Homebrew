@@ -3,6 +3,7 @@
   "_key": "!items!yGmuMHJ5P5Jo7KHB",
   "name": "Advantageous Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/melee-duelist.webp",
   "system": {
     "description": "You take advantage of your opponent's haste. You gain a +5 bonus on Attacks of Opportunity with melee weapons you are proficient with.",
     "tree": "Melee Duelist",

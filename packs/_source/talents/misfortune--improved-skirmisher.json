@@ -3,6 +3,7 @@
   "_key": "!items!idyaEQ6yKGg2Kd6l",
   "name": "Improved Skirmisher",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "When you move at least 2 squares before your attack and end your move in a different square from where you started, you gain a +1 bonus to all your Defenses until the start of your next turn.",
     "tree": "Misfortune",

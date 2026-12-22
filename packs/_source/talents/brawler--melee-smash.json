@@ -3,6 +3,7 @@
   "_key": "!items!yhLitg1xEUWmlmLE",
   "name": "Melee Smash",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "You deal +1 point of damage with melee attacks.",
     "tree": "Brawler",

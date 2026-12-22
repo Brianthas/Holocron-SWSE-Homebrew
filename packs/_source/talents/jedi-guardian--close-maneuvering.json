@@ -3,6 +3,7 @@
   "_key": "!items!9GGQoE6f01XfpEhX",
   "name": "Close Maneuvering",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "Once per turn, you can use a Swift Action to designate a target. Until the start of your next turn, your movement does not provoke Attacks of Opportunity from that target, provided that you end your movement adjacent to that target.",
     "tree": "Jedi Guardian",

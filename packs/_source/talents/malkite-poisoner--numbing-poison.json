@@ -3,6 +3,7 @@
   "_key": "!items!J8H2aDuQBjWqPmD6",
   "name": "Numbing Poison",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/malkite-poisoner.webp",
   "system": {
     "description": "Any target you Poison is automatically denied its Dexterity bonus to its Reflex Defense, for a long as it remains Poisoned.",
     "tree": "Malkite Poisoner",

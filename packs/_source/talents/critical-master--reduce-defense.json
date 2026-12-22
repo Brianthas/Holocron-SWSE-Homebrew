@@ -3,6 +3,7 @@
   "_key": "!items!ERV5BBsDaOfRTdJD",
   "name": "Reduce Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/critical-master.webp",
   "system": {
     "description": "When you score a Critical Hit with a melee or ranged attack, your target takes a -2 penalty to their Reflex Defense until it is fully healed (at maximum Hit Points).",
     "tree": "Critical Master",

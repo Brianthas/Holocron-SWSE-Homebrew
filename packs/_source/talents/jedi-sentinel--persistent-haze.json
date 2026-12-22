@@ -3,6 +3,7 @@
   "_key": "!items!uwknYBHooDgj0uh2",
   "name": "Persistent Haze",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "Whenever anyone concealed by your use of the <b>Force Haze</b> Talent attacks, you maintain Total Concealment without having to make another Use the Force check. Only those who do not attack remain concealed; the attacker no longer has Total Concealment, even when using his Talent.",
     "tree": "Jedi Sentinel",

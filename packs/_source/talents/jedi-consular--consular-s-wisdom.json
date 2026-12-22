@@ -3,6 +3,7 @@
   "_key": "!items!bRky0aEk4tbSAmMU",
   "name": "Consular's Wisdom",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "Once per encounter as a Swift Action, you can choose one ally within your line of sight that can hear and understand you. Until the end of the encounter, that ally adds your Wisdom bonus to its Will Defense against Mind-Affecting effects.",
     "tree": "Jedi Consular",

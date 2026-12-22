@@ -3,6 +3,7 @@
   "_key": "!items!OzprsOUsP9WseFTu",
   "name": "Lightning Draw",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/lightning-draw.webp",
   "system": {
     "description": "<p>You can draw and fire in one smooth action.</p><p><b>Prerequisite:</b> Quick Draw</p><p><b>Effect:</b> Once per encounter, you can draw a holstered weapon and attack as a single Standard Action.</p><p><b>Normal:</b> With the Quick Draw feat, drawing or holstering a weapon is a Swift Action.</p>",
     "prerequisite": {

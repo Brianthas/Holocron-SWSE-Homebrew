@@ -3,6 +3,7 @@
   "_key": "!items!YeXnalNgJrOEAJGc",
   "name": "Jedi Hunter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "You are skilled at fighting Jedi and other Force-users. You gain a +1 insight bonus to your Fortitude Defense and Will Defense, and deal +1 die of damage against characters who have the Force Sensitivity feat.",
     "tree": "Bounty Hunter",

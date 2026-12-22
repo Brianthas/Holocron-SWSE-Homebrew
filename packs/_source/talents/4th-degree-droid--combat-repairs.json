@@ -3,6 +3,7 @@
   "_key": "!items!xryYuOwEXKTDHYM3",
   "name": "Combat Repairs",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/4th-degree-droid.webp",
   "system": {
     "description": "Once per day, as a Full-Round Action, you can use the Mechanics Skill to repair yourself (using the Repair Droid application of the Skill), as opposed to the normal 1 hour.",
     "tree": "4th-Degree Droid",

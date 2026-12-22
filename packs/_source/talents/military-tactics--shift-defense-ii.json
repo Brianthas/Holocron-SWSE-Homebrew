@@ -3,6 +3,7 @@
   "_key": "!items!tsfBcmVYcwXVZ1qh",
   "name": "Shift Defense II",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-tactics.webp",
   "system": {
     "description": "As a Swift Action, you can take a -5 penalty to one Defense (Reflex, Fortitude, or Will) to gain a +2 competence bonus to another Defense until the start of your next turn.",
     "tree": "Military Tactics",

@@ -3,6 +3,7 @@
   "_key": "!items!rzOXOjXqC9EM0tob",
   "name": "Learn from Mistakes",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/skill-challenge.webp",
   "system": {
     "description": "Whenever you accrue a failure in a Skill Challenge, you grant the next ally to take an Action in the Skill Challenge a +2 insight bonus to a Skill Check, provided that the ally takes a different Action (and uses a different Skill) than you did.",
     "tree": "Skill Challenge",

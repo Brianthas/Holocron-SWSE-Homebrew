@@ -3,6 +3,7 @@
   "_key": "!items!fa1MfGCuPJp5raFC",
   "name": "Imperial Military Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/imperial-military-training.webp",
   "system": {
     "description": "<p>You have been instilled with the sense of discipline and loyalty demanded by the Empire.</p><p><b>Effect:</b> Once per encounter, as a Free Action on your turn, you can negate any one Mind-Affecting effect targeting or currently affecting you.</p>",
     "prerequisite": {

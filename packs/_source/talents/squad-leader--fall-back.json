@@ -3,6 +3,7 @@
   "_key": "!items!P7yvGxsnc8L5M3rr",
   "name": "Fall Back",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squad-leader.webp",
   "system": {
     "description": "As a Move Action, you can enable each member of your Squad to immediately move two squares. This movement does not provoke an Attack of Opportunity.",
     "tree": "Squad Leader",

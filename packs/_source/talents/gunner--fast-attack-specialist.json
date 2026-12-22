@@ -3,6 +3,7 @@
   "_key": "!items!Km4K1A5jeLT8cx0g",
   "name": "Fast Attack Specialist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunner.webp",
   "system": {
     "description": "Once per encounter, when Piloting a Vehicle of Gargantuan size or smaller, you can make a Full Attack as a Standard Action. You can spend a Force Point to use this Talent one additional time in an encounter.",
     "tree": "Gunner",

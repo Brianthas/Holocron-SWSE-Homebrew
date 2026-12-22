@@ -3,6 +3,7 @@
   "_key": "!items!ufYfkRuYPK9IEFmr",
   "name": "Whirlwind Attack",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/whirlwind-attack.webp",
   "system": {
     "description": "<p>You can strike nearby opponents in an amazing, spinning melee attack.</p><p><b>Prerequisites:</b> Dexterity 13, Intelligence 13, Melee Defense, Base Attack Bonus +4</p><p><b>Effect:</b> As a Full-Round Action, you can make an Area Attack with your melee weapon, striking every target within your reach. This Whirlwind Attack uses the Area Attack rules; you make one attack roll and apply the result to every target in range.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!octGmbKXuDh57ZgD",
   "name": "Demolitionist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "When you use the Mechanics skill to Handle Explosives, the explosion deals +2 dice of damage. You may take this Talent multiple times; its effects stack.",
     "tree": "Commando",

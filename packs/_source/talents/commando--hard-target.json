@@ -3,6 +3,7 @@
   "_key": "!items!i8BkxiE8as2wneeS",
   "name": "Hard Target",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "You can Catch a Second Wind as a Reaction, instead of as a Swift Action.",
     "tree": "Commando",

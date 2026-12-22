@@ -3,6 +3,7 @@
   "_key": "!items!W2yaMLejIKwePKRb",
   "name": "Shrewd Bargainer",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/shrewd-bargainer.webp",
   "system": {
     "description": "<p>You know how to break down the defenses of your opponents, ensuring that you gain the upper hand in any negotiation.</p><p><b>Prerequisite:</b> Quarren</p><p><b>Effect:</b>&nbsp;Whenever you make Persuasion checks against a target's Will Defense, the target does not receive the benefit of insight or morale bonuses to its Will Defense.</p>",
     "prerequisite": {

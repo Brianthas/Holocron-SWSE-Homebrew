@@ -3,6 +3,7 @@
   "_key": "!items!qsgWZwemLP7tBHMy",
   "name": "Melded Squadron",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
     "description": "Once per encounter, you may make a DC 20 Use the Force check as a Swift Action. Success indicates that as a Reaction, you may grant all members of your squadron a +2 Force bonus on attack rolls and a +2 Force bonus to their Reflex Defense for a number of rounds equal to 1 + your Charisma modifier (minimum 2 rounds).",
     "tree": "Squadron Leader",

@@ -3,6 +3,7 @@
   "_key": "!items!WAkep83Bc98E0UNr",
   "name": "Electronic Forgery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
     "description": "You can use your Use Computer modifier in place of your Deception modifier to create a deceptive appearance with forged electronic documents.",
     "tree": "Slicer",

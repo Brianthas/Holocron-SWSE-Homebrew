@@ -3,6 +3,7 @@
   "_key": "!items!VFYFhT12HosVM3cW",
   "name": "Competitive Edge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/corporate-power.webp",
   "system": {
     "description": "When you and your allies are not Surprised, you and a number of allies equal to your Charisma modifier (minimum 1), which you designate on your first turn, gain the benefits of the Quick Draw feat for the remainder of the encounter.",
     "tree": "Corporate Power",

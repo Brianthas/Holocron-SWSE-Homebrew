@@ -3,6 +3,7 @@
   "_key": "!items!C5TU7E8Won9B9Bmk",
   "name": "Accelerated Strike",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/accelerated-strike.webp",
   "system": {
     "description": "<p>Your melee attack is exceptionally quick.</p><p><b>Prerequisite:</b> Base Attack Bonus +6</p><p><b>Effect:</b> Once per encounter, when using only weapons with which you are proficient, you can take a Full Attack Action as a Standard Action.</p>",
     "prerequisite": {

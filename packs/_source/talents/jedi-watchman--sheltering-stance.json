@@ -3,6 +3,7 @@
   "_key": "!items!ChIKzEcXRqrwWZ2S",
   "name": "Sheltering Stance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-watchman.webp",
   "system": {
     "description": "Whenever you are adjacent to an ally, you may use the <b>Block</b> or <b>Deflect</b> Talents on attacks that target that ally without the need to spend a Force Point.",
     "tree": "Jedi Watchman",

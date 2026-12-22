@@ -3,6 +3,7 @@
   "_key": "!items!ef0a53ao9RGa1nat",
   "name": "Mercenary's Determination",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "As a Free Action, on your turn, you can spend a Force Point to double your speed for 1 round. You must wait 5 rounds between each use of this ability.",
     "tree": "Mercenary",

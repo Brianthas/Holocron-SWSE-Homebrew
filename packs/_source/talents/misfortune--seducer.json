@@ -3,6 +3,7 @@
   "_key": "!items!LAgJu8VaOGuSpFWt",
   "name": "Seducer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "You excel at seduction through deception. If you fail a Persuasion check to change a target's Attitude, you can immediately reroll the check using your Deception skill in lieu of your Persuasion skill. You must accept the result of the reroll, even if it is worse.",
     "tree": "Misfortune",

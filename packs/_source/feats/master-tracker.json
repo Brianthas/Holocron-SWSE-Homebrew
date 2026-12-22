@@ -3,6 +3,7 @@
   "_key": "!items!JmaWSwHq4deyh5yB",
   "name": "Master Tracker",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/master-tracker.webp",
   "system": {
     "description": "<p>You can follow a shadow on a moonless night and survive in the wilderness with nothing but your wits to protect you.</p><p><b>Prerequisite:</b> Rodian</p><p><b>Effect:</b>&nbsp;Whenever you spend a&nbsp;Force Point&nbsp;to add to a&nbsp;Survival check, increase the die type by two steps (From d6 to d10, or from d8 to d12).</p>",
     "prerequisite": {

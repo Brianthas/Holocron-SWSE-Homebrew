@@ -3,6 +3,7 @@
   "_key": "!items!hKJUOJ6A2fBJNfiN",
   "name": "Tactical Genius",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/tactical-genius.webp",
   "system": {
     "description": "<p>You are a master at using multiple starship tactics over the course of long space combats.</p><p><b>Prerequisites:</b> Starship Tactics, Vehicular Combat, Trained in Pilot</p><p><b>Effect:</b> You regain all spent Starship Maneuvers at the end of any round in which you roll a Natural 20 on an attack roll.</p><p><b>Normal:</b> Only a Natural 20 rolled on a Pilot check to activate a Starship Maneuver restores all Starship Maneuvers.</p>",
     "prerequisite": {

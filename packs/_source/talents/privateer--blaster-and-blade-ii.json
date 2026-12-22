@@ -3,6 +3,7 @@
   "_key": "!items!uf9HQr8yqEjHWO6S",
   "name": "Blaster and Blade II",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/privateer.webp",
   "system": {
     "description": "When you are wielding both an Advanced Melee Weapon and a Pistol, you treat the Advanced Melee Weapon as though you were wielding it two-handed (including doubling your Strength bonus on damage rolls).",
     "tree": "Privateer",

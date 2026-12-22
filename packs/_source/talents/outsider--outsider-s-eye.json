@@ -3,6 +3,7 @@
   "_key": "!items!wmguV5Z21WUtV0JT",
   "name": "Outsider's Eye",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outsider.webp",
   "system": {
     "description": "Your status as an outsider gives you an objective view of enemies and acquaintances. Once per encounter, you can make a DC 20 Perception check as a Standard Action. If the check is successful, you gain your choice of one of the following pieces of information:",
     "tree": "Outsider",

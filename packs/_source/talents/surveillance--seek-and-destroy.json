@@ -3,6 +3,7 @@
   "_key": "!items!Gfym2QdqrXYZADVi",
   "name": "Seek and Destroy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/surveillance.webp",
   "system": {
     "description": "If you make a Charge attack against a target that is unaware of you, that target cannot make a Perception check to notice you until after the attack is resolved, even if you move away from Cover or Concealment.",
     "tree": "Surveillance",

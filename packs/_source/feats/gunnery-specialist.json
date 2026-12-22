@@ -3,6 +3,7 @@
   "_key": "!items!RNBfGmPgjZWh6dE2",
   "name": "Gunnery Specialist",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/gunnery-specialist.webp",
   "system": {
     "description": "<p>You are right at home in the Gunner's seat and use heavy artillery to great effect.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> While you are the Gunner of a Vehicle, you are considered proficient with Vehicle Weapons. Additionally, once per encounter, you can reroll an attack roll made with a Vehicle Weapon, though you must keep the second result, even if it is worse. You can declare this reroll after you learn the result of the attack roll, but before damage is resolved.</p><p><b>Special:</b> Taking this Feat satisfies the prerequisites for the Starship Tactics Feat; however, unless you are Trained in Pilot and have the Vehicular Combat Feat, you may only take [<i>Gunner</i>] Maneuvers when you select Starship Maneuvers for Starship Tactics.</p>",
     "prerequisite": {

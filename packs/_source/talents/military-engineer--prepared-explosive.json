@@ -3,6 +3,7 @@
   "_key": "!items!a5WCqiaCiS5WY9pv",
   "name": "Prepared Explosive",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "When you use a Mine or other fixed (non-Grenade) Explosive, you can choose to have the Burst radius of the Explosive become Difficult Terrain after the Explosive has detonated. Alternatively, if you plant a Mine or fixed Explosive in an area of Difficult Terrain, you can have the Explosive deal no damage and instead turn the Difficult Terrain into normal terrain.",
     "tree": "Military Engineer",

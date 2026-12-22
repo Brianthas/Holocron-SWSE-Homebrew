@@ -3,6 +3,7 @@
   "_key": "!items!FOsvJWTserCDEvY7",
   "name": "Backstabber",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "You can take advantage of your adversary's distractions, no matter how momentary or fleeting. Once per turn, when you Flank a target, you can treat that target as if they were Flat-Footed for one of your attacks.",
     "tree": "Misfortune",

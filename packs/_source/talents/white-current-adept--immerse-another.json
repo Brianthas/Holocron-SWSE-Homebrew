@@ -3,6 +3,7 @@
   "_key": "!items!khSvcJVJv3viOsW0",
   "name": "Immerse Another",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/white-current-adept.webp",
   "system": {
     "description": "Whenever you make a Stealth check to Sneak, you can use your check result in place of one adjacent ally's Stealth check to Sneak (additionally, if you have the <b>Force Immersion</b> Talent, that Talent applies to the designated ally as well).<br><br>Similarly, you can use your Use the Force check result in the place of an adjacent ally's Use the Force check result to avoid detection by the Sense Force application of the skill. You can spend a Force Point to have this ability apply to all adjacent allies instead of just one.",
     "tree": "White Current Adept",

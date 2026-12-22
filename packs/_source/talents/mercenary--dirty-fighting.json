@@ -3,6 +3,7 @@
   "_key": "!items!pmAa2XWzb2wr6LWy",
   "name": "Dirty Fighting",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "Once per encounter, if you successfully damage an opponent with a melee or ranged attack, you reduce the target's Damage Threshold by 2 points for the remainder of the encounter.",
     "tree": "Mercenary",

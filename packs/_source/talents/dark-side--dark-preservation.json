@@ -3,6 +3,7 @@
   "_key": "!items!LVtDvpkq4dMizCKF",
   "name": "Dark Preservation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side.webp",
   "system": {
     "description": "Whenever an effect would normally move you down the Condition Track, you may spend a Force Point and increase your Dark Side Score by 1 to negate that movement down the Condition Track.",
     "tree": "Dark Side",

@@ -3,6 +3,7 @@
   "_key": "!items!xmRlx7P8evivUQpa",
   "name": "Bodyguard II",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "When you redirect an attack to a minion using the <b>Bodyguard I</b> Talent, that minion's relevant Defense Score gains a bonus equal to half your Class Level.",
     "tree": "Mastermind",

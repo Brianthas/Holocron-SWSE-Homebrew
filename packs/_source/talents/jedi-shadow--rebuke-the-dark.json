@@ -3,6 +3,7 @@
   "_key": "!items!NkJVSlagJkJ4sY6R",
   "name": "Rebuke the Dark",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-shadow.webp",
   "system": {
     "description": "When using the <i>Rebuke</i> Force Power against a Force Power with the [<i>Dark Side</i>] descriptor, roll two dice for the <i>Rebuke</i> attempt, keeping the better of the two results.",
     "tree": "Jedi Shadow",

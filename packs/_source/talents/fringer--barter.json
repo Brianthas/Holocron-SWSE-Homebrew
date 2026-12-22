@@ -3,6 +3,7 @@
   "_key": "!items!idGMCrQonMaSCiFm",
   "name": "Barter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fringer.webp",
   "system": {
     "description": "You may reroll any Persuasion check made to Haggle. You must, however, accept the results of the reroll, even if it is worse.",
     "tree": "Fringer",

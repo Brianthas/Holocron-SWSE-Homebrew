@@ -3,6 +3,7 @@
   "_key": "!items!aZ4GqfacVGkYe5ZD",
   "name": "Reactive Stealth",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/espionage.webp",
   "system": {
     "description": "When you are missed by a ranged attack and have Concealment or Cover from the attacker, you can move up to half your Speed as a Reaction and make a Stealth check to become hidden from your attacker, provided you still have Concealment or Cover at the end of your movement.",
     "tree": "Espionage",

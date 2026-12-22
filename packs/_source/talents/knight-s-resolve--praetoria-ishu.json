@@ -3,6 +3,7 @@
   "_key": "!items!41OnKZJgLSKej6wp",
   "name": "Praetoria Ishu",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-resolve.webp",
   "system": {
     "description": "You can use the <b>Block</b> Talent to negate a melee attack made against an adjacent ally. In addition, you can use the <b>Deflect</b> Talent to negate a ranged attack made against an adjacent ally.",
     "tree": "Knight's Resolve",

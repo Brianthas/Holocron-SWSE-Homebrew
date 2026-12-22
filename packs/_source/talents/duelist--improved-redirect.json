@@ -3,6 +3,7 @@
   "_key": "!items!34sy1SOXOHj9ISuC",
   "name": "Improved Redirect",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/duelist.webp",
   "system": {
     "description": "Once per turn, when you successfully Redirect an attack using the <b>Redirect Shot</b> Talent, you do not count the <b>Deflect</b> Talent use that triggered the redirected attack (thus, you take no cumulative penalty to Use the Force checks from that <b>Deflect</b> attempt).<br><br>Subsequent <b>Deflect</b> attempts before the beginning of your next turn impose these penalties as normal.",
     "tree": "Duelist",

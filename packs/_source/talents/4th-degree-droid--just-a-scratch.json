@@ -3,6 +3,7 @@
   "_key": "!items!7mxZ7wC8dOibLWjx",
   "name": "Just a Scratch",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/4th-degree-droid.webp",
   "system": {
     "description": "Once per encounter, as a Reaction, you can reduce the damage from a single attack that targets your Reflex Defense by an amount equal to your Fortitude Defense.",
     "tree": "4th-Degree Droid",

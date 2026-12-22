@@ -3,6 +3,7 @@
   "_key": "!items!W6epvEbPVOQxXcJa",
   "name": "Quick Modifications",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "When you create a Field-Created Weapon, you can choose one Weapon Modification from the Tech Specialist feat to apply to the created Weapon at the time of creation.",
     "tree": "Military Engineer",

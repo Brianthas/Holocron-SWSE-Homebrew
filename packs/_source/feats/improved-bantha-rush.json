@@ -3,6 +3,7 @@
   "_key": "!items!WjjoBfyYpYGWXv1J",
   "name": "Improved Bantha Rush",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/improved-bantha-rush.webp",
   "system": {
     "description": "<p>When using the Bantha Rush Feat, you push your opponent additional squares away from you.</p><p><b>Prerequisites:</b> Strength 15, Bantha Rush, Base Attack Bonus +1</p><p><b>Effect:</b> When making a Bantha Rush, you push your opponent a number of additional squares away from you equal to half your Strength modifier (Round down, minimum 2 squares pushed total).</p><p><b>Normal:</b> When using Bantha Rush, you normally push your opponent only 1 square away from you.</p>",
     "prerequisite": {

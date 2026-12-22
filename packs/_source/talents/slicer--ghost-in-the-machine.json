@@ -3,6 +3,7 @@
   "_key": "!items!ksSm5dE9JSfhVsoI",
   "name": "Ghost in the Machine",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
     "description": "When making a Use Computer check to Access Information, Disable or Erase Program, Improve Access, or Issue Routine Command, you may make a DC 25 Use Computer check before making the command. If successful, the effects of Cover Tracks are automatically applied regardless of the actual check DC.",
     "tree": "Slicer",

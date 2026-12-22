@@ -3,6 +3,7 @@
   "_key": "!items!DhMyyV1HlRqkTe6F",
   "name": "Multiattack Proficiency (Exotic Weapons)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gladiatorial-combat.webp",
   "system": {
     "description": "Whenever you make multiple attacks with Exotic Weapons as a Full Attack Action, you reduce the penalty on your attack rolls by 2 points.<br><br>You can take this Talent multiple times; each time you take this Talent, you reduce the penalty on your attack rolls by an additional 2 points.",
     "tree": "Gladiatorial Combat",

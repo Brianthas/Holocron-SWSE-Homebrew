@@ -3,6 +3,7 @@
   "_key": "!items!mmpfbms8UQhYg4xJ",
   "name": "Skilled Advisor",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "You can spend a Full-Round Action advising an ally, thereby granting them a +5 bonus on their next Skill Check. If you spend a Force Point, the bonus increases to +10. The target must be able to (and willing) to hear and understand your voice. You cannot advise yourself. This is a Mind-Affecting effect.",
     "tree": "Jedi Consular",

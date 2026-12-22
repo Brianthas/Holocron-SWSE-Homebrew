@@ -3,6 +3,7 @@
   "_key": "!items!zBmjzOd6YGsXnptX",
   "name": "Force Regimen Mastery",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/force-regimen-mastery.webp",
   "system": {
     "description": "<p>You learn one or more Force Regimens, which you can use to enhance your regular training.</p><p><b>Prerequisites:</b> Force Sensitivity, Trained in Use the Force</p><p><b>Effect:</b> You learn a number of Force Regimens equal to 1 + your Intelligence modifier (minimum 1).</p><p><b>Special:</b> You can take this Feat more than once. Each time you take this Feat, you learn a number of additional Force Regimens equal to 1 + your Intelligence modifier (minimum 1). If your Intelligence modifier permanently increases, you immediately gain a number of Force Regimens equal to the number of Force Regimen Mastery Feats you have taken.</p>",
     "prerequisite": {

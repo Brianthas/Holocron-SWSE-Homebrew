@@ -3,6 +3,7 @@
   "_key": "!items!HODtSX8YQCjDqnYR",
   "name": "Initiate of Vahl",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ember-of-vahl.webp",
   "system": {
     "description": "Having been formally initiated into Vahl's priesthood, you are resistant to the effects of Fire and Extreme Heat. You take half damage from attacks that deal Fire damage, or no damage on a miss (if the Fire damage is part of an Area Attack).",
     "tree": "Ember of Vahl",

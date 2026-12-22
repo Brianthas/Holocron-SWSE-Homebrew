@@ -3,6 +3,7 @@
   "_key": "!items!66X58W1t1eYNqhIb",
   "name": "Sabotage Device",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "As a Swift Action, you can sabotage any object or weapon that is powered by an Energy Cell or Power Pack so that it becomes a Grenade. The object or Weapon is then considered to be a Frag Grenade in all ways, but it can be turned back into its original form with another Swift Action.",
     "tree": "Military Engineer",

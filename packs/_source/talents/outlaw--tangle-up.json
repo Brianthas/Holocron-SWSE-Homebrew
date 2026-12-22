@@ -3,6 +3,7 @@
   "_key": "!items!5DhorNxRTrb1GW5C",
   "name": "Tangle Up",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outlaw.webp",
   "system": {
     "description": "As a Standard Action, you can make a non-Area Attack melee or ranged attack against an opponent within Range. If the attack hits, you deal half your normal damage (minimum 1 point), but your opponent loses its next Move Action.",
     "tree": "Outlaw",

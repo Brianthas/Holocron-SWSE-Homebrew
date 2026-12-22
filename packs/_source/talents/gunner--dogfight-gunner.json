@@ -3,6 +3,7 @@
   "_key": "!items!mH5JGzkfYiDxj2RR",
   "name": "Dogfight Gunner",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunner.webp",
   "system": {
     "description": "While your Vehicle is engaged in a Dogfight, you take no penalty on your attack rolls with Vehicle Weapons, even if you are not the Pilot.",
     "tree": "Gunner",

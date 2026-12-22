@@ -693,9 +693,9 @@
   // Effects tab: an expired, disabled or suppressed effect (unworn armor) stays listed, dimmed.
   .list-row.inactive { opacity: 0.6; }
 
-  // Too narrow for a picture and an attack's numbers side by side.
+  // Play's columns are too narrow here for a picture beside an attack's numbers or a feat's name.
   @container (max-width: 860px) {
-    .attack .item-img { display: none; }
+    .attack .item-img, [data-list="usable"] .item-img { display: none; }
   }
   @container (max-width: 640px) {
     .play-grid { grid-template-columns: minmax(0, 1fr); }

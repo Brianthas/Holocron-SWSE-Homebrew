@@ -3,6 +3,7 @@
   "_key": "!items!rTdjPNFQpQYFcbe2",
   "name": "Roll With It",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/protection.webp",
   "system": {
     "description": "Whenever you take damage on behalf of an ally through the use of a Talent (including <b>Harm's Way</b>), you gain Damage Reduction equal to your Class Level until the end of your next turn.",
     "tree": "Protection",

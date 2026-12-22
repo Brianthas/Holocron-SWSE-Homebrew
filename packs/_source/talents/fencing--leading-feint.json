@@ -3,6 +3,7 @@
   "_key": "!items!iMvl06djCmugB9Fx",
   "name": "Leading Feint",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fencing.webp",
   "system": {
     "description": "Whenever you successfully damage an opponent with a melee attack, you can make a Deception check to Feint against that target as a Swift Action. If successful, you designate an ally within 12 squares; your target is designated Flat-Footed against the first attack that ally makes against your target before the beginning of your next turn.",
     "tree": "Fencing",

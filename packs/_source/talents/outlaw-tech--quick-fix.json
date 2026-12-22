@@ -3,6 +3,7 @@
   "_key": "!items!incMCyWJLgYWlPLz",
   "name": "Quick Fix",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outlaw-tech.webp",
   "system": {
     "description": "Once per encounter, you may Jury-Rig an object or Vehicle that is not Disabled. All normal benefits and penalties for Jury-Rigging still apply.",
     "tree": "Outlaw Tech",

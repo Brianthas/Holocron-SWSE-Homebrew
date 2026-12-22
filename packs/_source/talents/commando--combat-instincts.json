@@ -3,6 +3,7 @@
   "_key": "!items!EQOhvcxA2NAd4c4z",
   "name": "Combat Instincts",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "When one or more allies uses the Aid Another Action to give you a bonus to your attack roll, you gain a circumstance bonus equal to the total bonus provided to your damage roll.",
     "tree": "Commando",

@@ -3,6 +3,7 @@
   "_key": "!items!LEXzRXKp6awvZxso",
   "name": "Soft to Solid",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/matukai-adept.webp",
   "system": {
     "description": "As a Reaction when you are damaged by an attack, you can spend a Force Point to increase the rigidity of your skin, gaining Damage Reduction 10 until the end of your next turn.",
     "tree": "Matukai Adept",

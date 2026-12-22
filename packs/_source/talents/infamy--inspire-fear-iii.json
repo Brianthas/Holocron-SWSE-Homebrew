@@ -3,6 +3,7 @@
   "_key": "!items!HAKqkuZm7MZ4ar5q",
   "name": "Inspire Fear III",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infamy.webp",
   "system": {
     "description": "As <b>Inspire Fear I</b>, except that the penalty increases to -5.",
     "tree": "Infamy",

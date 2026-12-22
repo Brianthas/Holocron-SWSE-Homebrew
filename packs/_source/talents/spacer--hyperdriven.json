@@ -3,6 +3,7 @@
   "_key": "!items!cnESBdZWsbquEZNM",
   "name": "Hyperdriven",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spacer.webp",
   "system": {
     "description": "Once per day while aboard a Starship, you can add your Class Level as a bonus on a single attack roll, Skill Check, or Ability Check. The decision to add this bonus can be made after the result of the check is known.",
     "tree": "Spacer",

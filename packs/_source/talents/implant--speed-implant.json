@@ -3,6 +3,7 @@
   "_key": "!items!Sz9EVGpzC4bveGHN",
   "name": "Speed Implant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/implant.webp",
   "system": {
     "description": "Once per encounter as a Standard Action, you can give one adjacent living creature a <b>Speed Implant</b>. The target must be willing to receive this Implant, which increases the target's base Speed by 2 until the end of the encounter.",
     "tree": "Implant",

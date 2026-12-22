@@ -3,6 +3,7 @@
   "_key": "!items!BcSLDynu7ZWv8FTH",
   "name": "Trench Warrior",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/trench-warrior.webp",
   "system": {
     "description": "<p>You have experience fighting in the trenches, and you know how to use cover to your attack advantage.</p><p><b>Effect:</b> When you are adjacent to a wall or object that provides you with Cover from your target's ranged attacks, you gain a +1 circumstance bonus on your attack rolls against that target.</p>",
     "prerequisite": {

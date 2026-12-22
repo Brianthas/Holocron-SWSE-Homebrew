@@ -3,6 +3,7 @@
   "_key": "!items!J1fV42ML35NVA7HX",
   "name": "Adapt and Survive",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/versatility.webp",
   "system": {
     "description": "When an enemy within 24 squares of you and in your line of sight receives a morale or insight bonus of any kind, you also gain the benefits of that bonus until the end of your next turn.",
     "tree": "Versatility",

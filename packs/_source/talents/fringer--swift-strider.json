@@ -3,6 +3,7 @@
   "_key": "!items!BfQrKZlBNewaayw5",
   "name": "Swift Strider",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fringer.webp",
   "system": {
     "description": "You are skilled at maneuvering on the battlefield thanks to your experience surviving in dangerous places. You can use each of the following actions once per encounter:",
     "tree": "Fringer",

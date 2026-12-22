@@ -3,6 +3,7 @@
   "_key": "!items!50gUTf4ukSM7bxg9",
   "name": "Sharp Senses",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/sharp-senses.webp",
   "system": {
     "description": "<p>Your senses have been honed to the point where you can spot things that others could never see.</p><p><b>Prerequisite:</b> Mon Calamari</p><p><b>Effect:</b>&nbsp;Whenever you spend a&nbsp;Force Point&nbsp;to add to a&nbsp;Perception&nbsp;check, increase the die type by two steps (From d6 to d10, or from d8 to d12).</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!bqVHj0Z76mdF67Ec",
   "name": "Grabber",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "You do not take a -5 penalty when using the Grab Action.",
     "tree": "Brawler",

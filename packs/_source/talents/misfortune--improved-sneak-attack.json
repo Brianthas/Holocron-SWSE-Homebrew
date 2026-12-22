@@ -3,6 +3,7 @@
   "_key": "!items!ugrTFUe74s5Um9ep",
   "name": "Improved Sneak Attack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "You can use the <b>Sneak Attack</b> Talent against a target within 12 squares, instead of within 6 squares.",
     "tree": "Misfortune",

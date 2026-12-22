@@ -3,6 +3,7 @@
   "_key": "!items!f4xvf9QOFaVdK1Zs",
   "name": "Fast Talker",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/smuggling.webp",
   "system": {
     "description": "Smugglers must be quick to explain discrepancies in their cover stories. Once per day, you can Take 20 on a Deception check as a Standard Action when attempting to Deceive.",
     "tree": "Smuggling",

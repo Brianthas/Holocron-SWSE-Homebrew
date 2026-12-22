@@ -3,6 +3,7 @@
   "_key": "!items!JDmeLPqpGp7zhJEZ",
   "name": "Cortosis Gauntlet Block",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-combat.webp",
   "system": {
     "description": "You have received additional training in the use of Cortosis Gauntlets. You can use the <b>Block</b> Talent, even when not armed with a Lightsaber, provided you are wearing a Cortosis Gauntlet. If you successfully <b>Block</b> an attack with a Lightsaber while wearing a Cortosis Gauntlet, the attacking Lightsaber is deactivated.",
     "tree": "Lightsaber Combat",

@@ -3,6 +3,7 @@
   "_key": "!items!7Xl4Et7WJVciOyhv",
   "name": "Sith Alchemy Specialist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith-alchemy.webp",
   "system": {
     "description": "You can modify an object with Sith Alchemy so that it gains a specific trait. Specific traits are listed in the Sith Alchemy Table, below. You can only perform one modification at a time. Unless otherwise noted, you cannot grant more than one benefit to a single object, and you cannot apply the same benefit more than once. You must spend a Force Point and devote 1 hour of uninterrupted work to apply a trait to the relevant object, and when you do so, you increase your Dark Side Score by 1.",
     "tree": "Sith Alchemy",

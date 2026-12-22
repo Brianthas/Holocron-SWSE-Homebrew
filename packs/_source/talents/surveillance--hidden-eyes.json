@@ -3,6 +3,7 @@
   "_key": "!items!04KXqw9cZ9cbWJcl",
   "name": "Hidden Eyes",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/surveillance.webp",
   "system": {
     "description": "If you have Concealment from a target, you gain a +5 circumstance bonus on all Perception checks made against that target.",
     "tree": "Surveillance",

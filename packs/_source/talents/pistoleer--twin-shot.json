@@ -3,6 +3,7 @@
   "_key": "!items!DgHMoI57iwwYdOh0",
   "name": "Twin Shot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pistoleer.webp",
   "system": {
     "description": "When you are wielding two Pistols, you gain a +2 bonus to damage rolls when using the Rapid Shot feat.",
     "tree": "Pistoleer",

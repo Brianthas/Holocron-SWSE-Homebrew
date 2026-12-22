@@ -3,6 +3,7 @@
   "_key": "!items!sxUec4Ja8MdhEYhL",
   "name": "Cut the Red Tape",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/cut-the-red-tape.webp",
   "system": {
     "description": "<p>You know how to work the bureaucratic system to get information you need.</p><p><b>Prerequisite:</b> Trained in Knowledge (Bureaucracy)</p><p><b>Effect:</b> You can use your Knowledge (Bureaucracy) modifier instead of your Gather Information modifier when making Gather Information checks. If you are entitled to a Gather Information check reroll, you can reroll your Knowledge (Bureaucracy) check instead (subject to the same circumstances and limitations). You are considered Trained in the Gather Information skill for the purposes of this check.</p>",
     "prerequisite": {

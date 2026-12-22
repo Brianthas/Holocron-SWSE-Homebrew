@@ -3,6 +3,7 @@
   "_key": "!items!KAv3Tc1dwbjvCkb3",
   "name": "Gambler",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "You gain a +2 competence bonus on Wisdom checks when you Gamble. You can select this Talent multiple times; each time you take this Talent, the competence bonus increases by +2.",
     "tree": "Fortune",

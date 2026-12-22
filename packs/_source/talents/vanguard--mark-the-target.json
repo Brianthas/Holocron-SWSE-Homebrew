@@ -3,6 +3,7 @@
   "_key": "!items!NxshofbhhUKkdfNY",
   "name": "Mark the Target",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "Whenever you damage a target with a non-Area Attack ranged attack, you may designate one ally within your line of sight as a Swift Action. Your target is considered Flat-Footed against that ally's first attack made before the start of your next turn.",
     "tree": "Vanguard",

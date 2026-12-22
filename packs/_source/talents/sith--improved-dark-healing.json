@@ -3,6 +3,7 @@
   "_key": "!items!Nt3qKqPjPZazRn41",
   "name": "Improved Dark Healing",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
     "description": "Your <b>Dark Healing</b> Talent improves. The range of this ability increases to 12 squares, and even if that attack fails, the target takes half damage, while you heal an equal amount of damage.",
     "tree": "Sith",

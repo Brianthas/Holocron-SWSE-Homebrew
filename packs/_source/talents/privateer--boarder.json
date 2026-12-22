@@ -3,6 +3,7 @@
   "_key": "!items!QU6BhAhuwSGWT5sD",
   "name": "Boarder",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/privateer.webp",
   "system": {
     "description": "You are skilled at boarding hostile vessels. You ignore Cover (but not Improved Cover) with your Character Scale ranged attacks while aboard a Starship or Space Station.",
     "tree": "Privateer",

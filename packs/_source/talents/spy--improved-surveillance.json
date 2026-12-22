@@ -3,6 +3,7 @@
   "_key": "!items!W3a8jGs13L6U71qe",
   "name": "Improved Surveillance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spy.webp",
   "system": {
     "description": "When you successfully use the <b>Surveillance</b> Talent, you grant yourself and your allies a +1 insight bonus to all Defenses against the target.",
     "tree": "Spy",

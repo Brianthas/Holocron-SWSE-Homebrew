@@ -3,6 +3,7 @@
   "_key": "!items!Ou4DjoPC7MsVJ7VO",
   "name": "Fluster",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/influence.webp",
   "system": {
     "description": "You get under an opponent's skin. Once per encounter, make a Persuasion check to Intimidate one creature within line of sight as a Standard Action. On a success, instead of the normal effect of an Intimidate application of the Persuasion skill, the affected creature can take only a single Swift Action on its next turn. If the target is a higher level than you, it gains a +5 bonus to its Will Defense against the Intimidate check.<br><br>This is a Mind-Affecting effect.",
     "tree": "Influence",

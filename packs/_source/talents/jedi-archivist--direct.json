@@ -3,6 +3,7 @@
   "_key": "!items!a12ej3tmoAbURmqa",
   "name": "Direct",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-archivist.webp",
   "system": {
     "description": "As a Standard Action, you can return one spent Force Power to the Force Power Suite of any ally within 6 squares of you and in your line of sight. The Force Power must have been spent by the ally you designate.",
     "tree": "Jedi Archivist",

@@ -3,6 +3,7 @@
   "_key": "!items!TEdTbcpWgMizgyyJ",
   "name": "Wilderness Specialists",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/wilderness-specialists.webp",
   "system": {
     "description": "<p>You and your allies have been trained to survive in the wild and can live off the land.</p><p><b>Prerequisite:</b> Trained in Survival</p><p><b>Effect:</b> You gain a +3 competence bonus on Survival checks. At the time you make a check, for each ally within 12 squares of you who also has this Feat, the competence bonus increases by +1 (to a maximum of +7).</p><p>Additionally, when you use the Aid Another Action to assist an ally who has this Feat with a Survival check, you provide a bonus of +4 instead of +2.</p>",
     "prerequisite": {

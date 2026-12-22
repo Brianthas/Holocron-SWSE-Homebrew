@@ -3,6 +3,7 @@
   "_key": "!items!eDio9jBLoaspb7ir",
   "name": "Crushing Assault",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/weapon-specialist.webp",
   "system": {
     "description": "You use your attacks to beat down your opponents' defenses. When you successfully damage an opponent using a Bludgeoning weapon that you have the <b>Weapon Specialization</b> Talent for, your next attack against that opponent made before the end of the encounter gains a +2 bonus on the attack roll and to the damage roll. The effects of multiple <b>Crushing Assaults</b> do not stack.",
     "tree": "Weapon Specialist",

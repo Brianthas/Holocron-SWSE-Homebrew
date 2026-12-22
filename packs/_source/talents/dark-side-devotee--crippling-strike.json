@@ -3,6 +3,7 @@
   "_key": "!items!ZzPALRBs28B57Oft",
   "name": "Crippling Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side-devotee.webp",
   "system": {
     "description": "Whenever you score a Critical Hit, you may spend a Force Point to also reduce the target's Speed by half until they are fully healed (that is, restored to maximum Hit Points).",
     "tree": "Dark Side Devotee",

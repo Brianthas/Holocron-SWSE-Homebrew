@@ -3,6 +3,7 @@
   "_key": "!items!BnyZNahzRZx4RNYg",
   "name": "Acute Senses",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/awareness.webp",
   "system": {
     "description": "You may reroll any Perception check, but the result of the reroll must be accepted, even if it is worse. This Talent applies to Use Computer checks made to perceive enemy ships (see Use Sensors).",
     "tree": "Awareness",

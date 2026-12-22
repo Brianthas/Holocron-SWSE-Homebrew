@@ -3,6 +3,7 @@
   "_key": "!items!Vf6Q0yiHrXBdJUsc",
   "name": "Avert Disaster",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "Once per encounter, you can turn a Critical Hit against you into a normal hit.",
     "tree": "Fortune",

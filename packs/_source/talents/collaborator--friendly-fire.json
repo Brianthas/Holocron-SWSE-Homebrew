@@ -3,6 +3,7 @@
   "_key": "!items!cIrgrZf97xmikmda",
   "name": "Friendly Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/collaborator.webp",
   "system": {
     "description": "If you are engaged in melee combat with an adjacent enemy and are the target of a ranged attack that misses you, compare the attack roll to the Reflex Defense of one adjacent enemy; if the attack equals or exceeds the target's Reflex Defense, that enemy becomes the new target of the attack, which is resolved as normal.",
     "tree": "Collaborator",

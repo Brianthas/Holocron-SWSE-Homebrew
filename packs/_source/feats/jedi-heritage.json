@@ -3,6 +3,7 @@
   "_key": "!items!RzdrwGiXSvoQvWHs",
   "name": "Jedi Heritage",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/jedi-heritage.webp",
   "system": {
     "description": "<p>You come from a clan that has produced many Jedi, and you have overcome your Species' impulsiveness by becoming a master of The Force.</p><p><b>Prerequisites:</b> Twi'lek, Force Sensitivity</p><p><b>Effect:</b>&nbsp;Your Wisdom score is considered to be 4 points higher for the purpose of determining how many Force Powers you gain from the Force Training Feat, granting you two extra Force Powers for each Force Training Feat.</p>",
     "prerequisite": {

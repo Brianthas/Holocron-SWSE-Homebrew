@@ -3,6 +3,7 @@
   "_key": "!items!TPFuQ8KykzP5XaMv",
   "name": "Incognito",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spy.webp",
   "system": {
     "description": "Spies are adept at concealing their identities, even if not using a physical disguise. You can reroll any Deception check for the purpose of creating a Deceptive Appearance, keeping the better of the two results.",
     "tree": "Spy",

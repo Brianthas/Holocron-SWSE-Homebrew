@@ -3,6 +3,7 @@
   "_key": "!items!YpI8bC9OGHeO5by6",
   "name": "Empower Siang Lance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/kilian-ranger.webp",
   "system": {
     "description": "You can spend a Force Point to empower a Siang Lance, which takes a Full-Round Action. After the Siang Lance in empowered, it deals an additional die of damage when you wield it. Others who wield the weapon do not gain the bonus damage die.",
     "tree": "Kilian Ranger",

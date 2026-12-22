@@ -3,6 +3,7 @@
   "_key": "!items!5OqoriPXb98ujEYQ",
   "name": "Obscuring Defenses",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pathfinder.webp",
   "system": {
     "description": "Enemies that fire into your <b>Safe Zone</b> take a -2 penalty to attack rolls.",
     "tree": "Pathfinder",

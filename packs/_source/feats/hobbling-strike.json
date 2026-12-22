@@ -3,6 +3,7 @@
   "_key": "!items!WteeBU3M9YVJjVkt",
   "name": "Hobbling Strike",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/hobbling-strike.webp",
   "system": {
     "description": "<p>You know where to hit your enemy to slow it down.</p><p><b>Prerequisite:</b> <b>Sneak Attack</b> or Rapid Shot or Rapid Strike.</p><p><b>Effect:</b> Whenever you would deal extra damage by using <b>Sneak Attack</b>, Rapid Shot, or Rapid Strike, you can reduce the target's Speed by 1 square until the end of the encounter, instead of dealing the extra damage.</p>",
     "prerequisite": {

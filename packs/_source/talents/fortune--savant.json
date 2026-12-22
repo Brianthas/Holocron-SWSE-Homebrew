@@ -3,6 +3,7 @@
   "_key": "!items!eDBb9m40PoQzpNQA",
   "name": "Savant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "Select one of the following Skills: Knowledge (Any), Mechanics, Perception, or Use Computer. When making a reroll for that Skill, you may keep the better result.",
     "tree": "Fortune",

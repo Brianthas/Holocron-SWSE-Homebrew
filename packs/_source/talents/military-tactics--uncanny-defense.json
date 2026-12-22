@@ -3,6 +3,7 @@
   "_key": "!items!AxnqwyI2Notwgau8",
   "name": "Uncanny Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-tactics.webp",
   "system": {
     "description": "Once per day, you can add one-half your Officer Class Level to all your Defenses for one round. You must declare that you are using this Talent at the beginning of your turn. The benefits last until the beginning of your next turn.",
     "tree": "Military Tactics",

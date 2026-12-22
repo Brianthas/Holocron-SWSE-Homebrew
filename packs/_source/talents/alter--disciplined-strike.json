@@ -3,6 +3,7 @@
   "_key": "!items!9t6df8AbmvocRwC1",
   "name": "Disciplined Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "Whenever you use a Force Power that has an Area Effect (such as <i>Force Slam</i>), you may exclude a certain number of targets from the effects of that power. The number of targets you may exclude in this manner is equal to your Wisdom modifier (minimum of 1).",
     "tree": "Alter",

@@ -3,6 +3,7 @@
   "_key": "!items!ew0MyWeAAFQ5XFMl",
   "name": "Uncanny Dodge II",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/awareness.webp",
   "system": {
     "description": "You cannot be Flanked. You can react to opponents on opposite sides of you as easily as you can react to a single attacker.<br><br>If you are the Pilot, this Talent applies to your Vehicle.",
     "tree": "Awareness",

@@ -3,6 +3,7 @@
   "_key": "!items!CADDUaBcX47UC2Kj",
   "name": "Distress to Discord",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/provocateur.webp",
   "system": {
     "description": "You encourage your allies to sow discord among your enemies by fighting with renewed vigor. Whenever an ally within your line of sight takes its Second Wind, all enemies within 2 squares of that ally lose their Dexterity bonuses to their Reflex Defense until the end of your next turn.",
     "tree": "Provocateur",

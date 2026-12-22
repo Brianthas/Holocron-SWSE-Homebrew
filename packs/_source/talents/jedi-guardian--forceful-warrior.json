@@ -3,6 +3,7 @@
   "_key": "!items!7xBKgShz2ML8MtfS",
   "name": "Forceful Warrior",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "When you score a Critical Hit with a Lightsaber, you gain 1 temporary Force Point. If the Force Point is not used before the end of the encounter, it is lost.",
     "tree": "Jedi Guardian",

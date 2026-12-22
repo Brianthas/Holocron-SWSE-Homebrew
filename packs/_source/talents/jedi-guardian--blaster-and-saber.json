@@ -3,6 +3,7 @@
   "_key": "!items!8te78D8fQBERaS7W",
   "name": "Blaster and Saber",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "Whenever you make a single attack with a Lightsaber as a Standard Action, you can immediately make an attack with a Pistol as a Free Action, provided you have both weapons in hand when you make the Lightsaber attack. The normal penalties for using two weapons apply to both attacks.",
     "tree": "Jedi Guardian",

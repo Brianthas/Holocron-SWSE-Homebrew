@@ -3,6 +3,7 @@
   "_key": "!items!FXlbRHZDZX2XFYNO",
   "name": "Maximize Cover",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "When an opponent uses the Aim Action to negate your Cover, you can make a Stealth check opposed by the attacker's Initiative check. If successful, you retain your Cover bonus.",
     "tree": "Vanguard",

@@ -3,6 +3,7 @@
   "_key": "!items!fggmfOXgzdFNdv8H",
   "name": "Quick Modification",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-artisan.webp",
   "system": {
     "description": "You can spend 1 minute modifying a Lightsaber you have built, removing one Lightsaber Accessory or Lightsaber Modification and putting a different one its place.<br><br>Gamemasters may rule that some modifications cannot be added or removed in this way due to rarity of materials or the difficulty of the Lightsaber Modification (such as adding or removing the Electrum Detail).",
     "tree": "Jedi Artisan",

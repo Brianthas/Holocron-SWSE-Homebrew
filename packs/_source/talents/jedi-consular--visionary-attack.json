@@ -3,6 +3,7 @@
   "_key": "!items!Qp8eHytjlXwa1PNo",
   "name": "Visionary Attack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "As a Reaction, you can make a Use the Force check after you or an ally within 12 squares misses with a melee or ranged attack, removing one use of the <i>Farseeing</i> Force Power from your active Force Power Suite (as though you had activated the Force Power). If your check result equals or exceeds the Will Defense of the target of that missed attack, the attacker can reroll the missed attack roll.<br><br>This counts as using the <i>Farseeing</i> Force Power against the target, but this Talent replaces the normal rules and effects of <i>Farseeing</i>. Any attack can only be affected by this Talent once (thus, multiple characters cannot use this Talent on the same attack to allow multiple rerolls).<br><br>You take a cumulative -5 penalty on Use the Force checks until the beginning of your next turn when you use this Talent.",
     "tree": "Jedi Consular",

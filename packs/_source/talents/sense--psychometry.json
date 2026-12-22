@@ -3,6 +3,7 @@
   "_key": "!items!kskphBuvKngUH1qg",
   "name": "Psychometry",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "When you use the <i>Farseeing</i> Force Power, you can choose to target an object you hold instead of a character or creature. You can look into the targeted item's past, up to a maximum of 5 years per your Character Level.<br><br>Any information gained about the object's past is based on the thoughts and emotions of the person holding or carrying the object at the time you perceive, which can skew the results of the vision.",
     "tree": "Sense",

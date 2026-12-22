@@ -3,6 +3,7 @@
   "_key": "!items!q6wyXy4v8SPjq2BC",
   "name": "Medical Droid",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/1st-degree-droid.webp",
   "system": {
     "description": "When you use a Medpac to perform First Aid with the Treat Injury skill, the creature gains 2 Hit Points for every point by which your check exceeds the DC (rather than the normal 1 Hit Point).",
     "tree": "1st-Degree Droid",

@@ -3,6 +3,7 @@
   "_key": "!items!5sFNOqNd0pAUlzVk",
   "name": "Gambler's Fortune",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "<i>Gambler's Fortune Talent data created by Sterling Hershey (source).</i><br><br>You may reroll any Wisdom check when you Gamble, but must take the second result, even if it is worse. When Gambling against other characters, you must decide to reroll before the results of your opponents are revealed.",
     "tree": "Fortune",

@@ -3,6 +3,7 @@
   "_key": "!items!2mjwfRxtmBSFubUe",
   "name": "Sith Military Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/sith-military-training.webp",
   "system": {
     "description": "<p>You are trained in Sith military fighting techniques, giving you an advantage in melee combat. This training is generally given to rank and file military members of The Sith Empire regardless of their Force training.</p><p><b>Effect:</b> Once per encounter, as a Reaction when you reduce a target to 0 Hit Points or deal damage that exceeds the target's Damage Threshold, you can activate this Feat to cause all enemies within 6 squares of that target to take a -2 penalty to all Defenses until the end of your next turn. This is a Mind-Affecting effect.</p>",
     "prerequisite": {

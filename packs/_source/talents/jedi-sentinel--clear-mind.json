@@ -3,6 +3,7 @@
   "_key": "!items!ZXse8f2xcDoaRFy9",
   "name": "Clear Mind",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "You may reroll any opposed Use the Force check made to oppose Sense Force checks. You must take the result of the reroll, even if it is worse.",
     "tree": "Jedi Sentinel",

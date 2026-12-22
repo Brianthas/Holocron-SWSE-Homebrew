@@ -3,6 +3,7 @@
   "_key": "!items!ISth1K5TGPjxftZm",
   "name": "Summon Aid",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/anticipation.webp",
   "system": {
     "description": "Once per round, as a Reaction, when an enemy moves adjacent to you, you can enable one ally within your line of sight to immediately make a Charge attack against the triggering enemy. The ally you choose must be able to Charge the enemy from his or her current square under normal Charge rules.",
     "tree": "Anticipation",

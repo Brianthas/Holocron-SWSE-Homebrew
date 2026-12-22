@@ -3,6 +3,7 @@
   "_key": "!items!xdwhFMxFa1jky9ez",
   "name": "Perfect Intuition",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/perfect-intuition.webp",
   "system": {
     "description": "<p>Your insights serve you well, giving you some of the fastest reaction times among members of your Species.</p><p><b>Prerequisite:</b> Cerean</p><p><b>Effect:</b> Whenever you reroll an Initiative check, you always keep the better result, even if you have multiple reroll abilities.</p>",
     "prerequisite": {

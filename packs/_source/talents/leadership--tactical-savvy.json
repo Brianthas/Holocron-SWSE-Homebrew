@@ -3,6 +3,7 @@
   "_key": "!items!87yXQekLxnIRu61q",
   "name": "Tactical Savvy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/leadership.webp",
   "system": {
     "description": "When an ally whom you can see spends a Force Point to enhance an attack roll, the ally gains a bonus to the Force Point roll equal to your Intelligence modifier.",
     "tree": "Leadership",

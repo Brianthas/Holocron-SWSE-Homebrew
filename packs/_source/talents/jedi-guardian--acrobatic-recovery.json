@@ -3,6 +3,7 @@
   "_key": "!items!Fe78JbUpHQ5Ko1gh",
   "name": "Acrobatic Recovery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "If any effect causes you to fall Prone, you can make a DC 20 Acrobatics check to remain on your feet.",
     "tree": "Jedi Guardian",

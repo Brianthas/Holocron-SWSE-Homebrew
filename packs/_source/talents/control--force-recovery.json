@@ -3,6 +3,7 @@
   "_key": "!items!bh6pe5LhVOTgt2av",
   "name": "Force Recovery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "Whenever you use your Second Wind, you regain a number of additional Hit Points equal to 1d6 per Force Point you possess (maximum 10d6).",
     "tree": "Control",

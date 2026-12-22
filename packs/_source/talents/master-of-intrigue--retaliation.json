@@ -3,6 +3,7 @@
   "_key": "!items!YpyxmQEZUNOrF7Tt",
   "name": "Retaliation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-intrigue.webp",
   "system": {
     "description": "Whenever you move down the Condition Track as a result of taking damage that equals or exceeds your Damage Threshold, the next time you hit and damage a creature or a Droid with a melee or a ranged attack before the end of your next turn, you automatically move the target -1 step on the Condition Track.",
     "tree": "Master of Intrigue",

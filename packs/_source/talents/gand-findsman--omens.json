@@ -3,6 +3,7 @@
   "_key": "!items!H4RDMExeuG4QFN87",
   "name": "Omens",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gand-findsman.webp",
   "system": {
     "description": "You see <b>Omens</b> in both success and failure. Whenever an ally within 10 squares and line of sight of you rolls a Natural 1 or a Natural 20 on an attack roll, you gain a +2 insight bonus to either your next attack roll made before the end of your next turn, or a +2 insight bonus to your Reflex Defense until the end of your next turn (your choice).",
     "tree": "Gand Findsman",

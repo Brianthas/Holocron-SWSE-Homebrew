@@ -3,6 +3,7 @@
   "_key": "!items!aO1P4xFNNMTz0dZA",
   "name": "Weapon Specialization (Lightsabers)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-combat.webp",
   "system": {
     "description": "You gain a +2 bonus on melee damage rolls with Lightsabers.",
     "tree": "Lightsaber Combat",

@@ -3,6 +3,7 @@
   "_key": "!items!cw2plTvwYDwvpdUT",
   "name": "Dark Side Manipulation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/krath.webp",
   "system": {
     "description": "Your Sith sorcery experimentation has provided you with a method of manipulating the Dark Side. Once per encounter, when using a Force Point in an act that would increase your Dark Side Score, you may treat the Force Point as if you had rolled the maximum on the die.",
     "tree": "Krath",

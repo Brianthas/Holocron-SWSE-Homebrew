@@ -3,6 +3,7 @@
   "_key": "!items!uYQba0RAqkYBwyGa",
   "name": "Thunderclap",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shaper-of-kro-var.webp",
   "system": {
     "description": "When you use a Force Power that deals damage, you can use the Bantha Rush feat against that target as though you had made a melee attack.",
     "tree": "Shaper of Kro Var",

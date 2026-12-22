@@ -3,6 +3,7 @@
   "_key": "!items!9SaaOZVoNXkAIbfp",
   "name": "Expert Tracker",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/awareness.webp",
   "system": {
     "description": "You take no penalty on Survival checks made to Follow Tracks while moving your normal Speed.",
     "tree": "Awareness",

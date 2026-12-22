@@ -3,6 +3,7 @@
   "_key": "!items!CD52iudFHrFgS7h6",
   "name": "Combustion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shaper-of-kro-var.webp",
   "system": {
     "description": "You can spend a Force Point as a Swift Action to add 1d6 points of Fire damage to any Force Power that causes damage to a single target. A target that takes Fire damage also catches on Fire.",
     "tree": "Shaper of Kro Var",

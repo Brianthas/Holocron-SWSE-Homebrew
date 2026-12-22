@@ -3,6 +3,7 @@
   "_key": "!items!8KOIj18RGuGr0IgA",
   "name": "Extended Threat",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/weapon-master.webp",
   "system": {
     "description": "When using a ranged weapon eligible to make Attacks of Opportunity, you Threaten all squares within a 2-square radius.",
     "tree": "Weapon Master",

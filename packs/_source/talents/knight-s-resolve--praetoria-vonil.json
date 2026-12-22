@@ -3,6 +3,7 @@
   "_key": "!items!btSujC94U0yG8wty",
   "name": "Praetoria Vonil",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-resolve.webp",
   "system": {
     "description": "You have mastered the offensive Lightsaber style favored by The Imperial Knights. When wielding a single Lightsaber with two hands, you deal +1 die of damage if you move at least 1 square on your turn before making the attack.",
     "tree": "Knight's Resolve",

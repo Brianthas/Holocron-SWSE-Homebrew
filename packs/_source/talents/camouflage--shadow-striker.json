@@ -3,6 +3,7 @@
   "_key": "!items!BXg2h5FIEHZF60YI",
   "name": "Shadow Striker",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
     "description": "You excel at fighting from the shadows, hitting your opponents when they least expect it. You can use each of the following actions once per encounter as a Standard Action:",
     "tree": "Camouflage",

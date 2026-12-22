@@ -3,6 +3,7 @@
   "_key": "!items!g9LwH1WaCIpvVUlv",
   "name": "Improved Stunning Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/melee-specialist.webp",
   "system": {
     "description": "When you damage an opponent with a melee attack that moves the target down the Condition Track, the target cannot take any Action requiring a Standard Action or a Full-Round Action on its next turn.",
     "tree": "Melee Specialist",

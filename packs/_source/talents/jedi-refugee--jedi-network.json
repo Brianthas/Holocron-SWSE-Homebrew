@@ -3,6 +3,7 @@
   "_key": "!items!Z1B6FvCPGXdkiU1t",
   "name": "Jedi Network",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-refugee.webp",
   "system": {
     "description": "You have access to a network of Jedi sympathizers. While in a civilized area, you can call upon this network of allies once per game session for one of the following purposes:",
     "tree": "Jedi Refugee",

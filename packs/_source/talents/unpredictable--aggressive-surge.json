@@ -3,6 +3,7 @@
   "_key": "!items!900jCnp2vmnHmVkI",
   "name": "Aggressive Surge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/unpredictable.webp",
   "system": {
     "description": "Once per encounter when you catch a Second Wind, you can make a Charge attack as a Free Action, provided that you can make a charge attack against a legal target at the time you catch a Second Wind.",
     "tree": "Unpredictable",

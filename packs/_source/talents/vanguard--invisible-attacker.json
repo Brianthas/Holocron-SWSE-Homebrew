@@ -3,6 +3,7 @@
   "_key": "!items!XMBoatfRI9fYT7aS",
   "name": "Invisible Attacker",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "If your target is unaware of you, your ranged attacks deal +1 die of damage against that target.",
     "tree": "Vanguard",

@@ -3,6 +3,7 @@
   "_key": "!items!wxUWVqqaUOq7Buba",
   "name": "Combined Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "You gain a +2 bonus to damage rolls on attacks against targets that have been damaged by an ally since the end of your last turn.",
     "tree": "Mercenary",

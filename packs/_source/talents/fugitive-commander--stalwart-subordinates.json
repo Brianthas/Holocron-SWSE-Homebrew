@@ -3,6 +3,7 @@
   "_key": "!items!jWZHkWUyknAW3XFj",
   "name": "Stalwart Subordinates",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fugitive-commander.webp",
   "system": {
     "description": "When any ally within 12 squares of you and in your line of sight is targeted by a Skill Check against its Will Defense, the source of that Skill Check (whether a Hazard, a creature, a Droid, or whatever) must roll the Skill Check twice, and take the lowest result.",
     "tree": "Fugitive Commander",

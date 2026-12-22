@@ -3,6 +3,7 @@
   "_key": "!items!WG9MsBi8udJ0JCgy",
   "name": "Impose Hesitation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/corporate-power.webp",
   "system": {
     "description": "As a Standard Action, make a Persuasion check targeting all opponents within a 6-Square Cone. If you equal or exceed the target's Will Defense, the target loses a Swift Action on its next turn, and cannot take Full-Round Actions.<br><br>Targets need to see, hear, and understand you to be affected by this attack. This is a Mind-Affecting effect.",
     "tree": "Corporate Power",

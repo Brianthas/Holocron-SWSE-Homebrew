@@ -3,6 +3,7 @@
   "_key": "!items!GNblYJDcsnwJKgGe",
   "name": "Strong in the Force",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/strong-in-the-force.webp",
   "system": {
     "description": "<p>You have a particularly strong connection to The Force.</p><p><b>Effect:</b> When you spend a Force Point to adjust the result of an attack roll, Skill Check, or Ability Check, you roll d8s instead of d6s.</p>",
     "prerequisite": {

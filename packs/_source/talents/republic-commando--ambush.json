@@ -3,6 +3,7 @@
   "_key": "!items!vpAWdXxev1H1aBHC",
   "name": "Ambush",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/republic-commando.webp",
   "system": {
     "description": "When you successfully hit an opponent that has not yet acted in combat, you deal +2 dice of damage with the attack.",
     "tree": "Republic Commando",

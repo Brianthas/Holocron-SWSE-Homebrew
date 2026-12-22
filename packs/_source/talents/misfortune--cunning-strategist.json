@@ -3,6 +3,7 @@
   "_key": "!items!kU7K23I6rI6zh9JD",
   "name": "Cunning Strategist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "You can create opportunities to chip away at our opponents' defenses. You can use each of the following actions once per encounter as a Standard Action:",
     "tree": "Misfortune",

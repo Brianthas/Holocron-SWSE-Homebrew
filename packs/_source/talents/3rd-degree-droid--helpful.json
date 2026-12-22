@@ -3,6 +3,7 @@
   "_key": "!items!Zzk7EfjzVGBbfA0n",
   "name": "Helpful",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
     "description": "Once per turn you can use the Aid Another Action to assist any adjacent ally on a Skill Check as a Swift Action instead of a Standard Action.",
     "tree": "3rd-Degree Droid",

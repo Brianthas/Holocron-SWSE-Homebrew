@@ -3,6 +3,7 @@
   "_key": "!items!iKKK6s2osBRoGFgR",
   "name": "Teräs Käsi Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-tera-s-ka-si.webp",
   "system": {
     "description": "If you make only Unarmed attacks during a Full Attack Action, you can take the Full Attack Action as a Standard Action, instead of a Full-Round Action.",
     "tree": "Master of Teräs Käsi",

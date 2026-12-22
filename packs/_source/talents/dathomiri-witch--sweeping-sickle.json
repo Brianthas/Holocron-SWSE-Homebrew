@@ -3,6 +3,7 @@
   "_key": "!items!d4dWZ1plB0v7DmSW",
   "name": "Sweeping Sickle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dathomiri-witch.webp",
   "system": {
     "description": "When you miss with an attack made with a Chain Sickle, or fail a Grapple attempt made with one, the target of that attack or attempt takes damage equal to your Dexterity modifier (minimum +1).",
     "tree": "Dathomiri Witch",

@@ -3,6 +3,7 @@
   "_key": "!items!x3B1iNawCf0qQkBl",
   "name": "Forceful Blast",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/forceful-blast.webp",
   "system": {
     "description": "<p>You can position your Grenade attacks such that they blast creatures away from the center of the explosion.</p><p><b>Prerequisites:</b> Weapon Proficiency (Simple Weapons), Base Attack Bonus +1</p><p><b>Effect:</b> When you damage a Large or smaller creature with a Grenade or Thermal Detonator, compare the result of your attack roll to the target's Fortitude Defense. If your result equals or exceeds the target's Fortitude Defense, you can move the target 1 square in any direction as a Free Action.</p><p>If the Grenade deals damage to multiple eligible creatures, you can use this benefit against all of them. You can't move a target that's being Grabbed or Grappled, and you can't move a target into a solid object or into another creature's Fighting Space.</p>",
     "prerequisite": {

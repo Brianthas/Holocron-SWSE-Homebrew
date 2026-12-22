@@ -3,6 +3,7 @@
   "_key": "!items!35TU11a6mDkhbQ2l",
   "name": "Blaster and Blade I",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/privateer.webp",
   "system": {
     "description": "When you make a single attack with an Advanced Melee Weapon as a Standard Action, you can immediately make an attack with a Pistol as a Free Action, provided you have both the Advanced Melee Weapon and the Pistol in your hands when the melee attack is made. You apply the normal penalties for fighting with two weapons to both of these attacks.",
     "tree": "Privateer",

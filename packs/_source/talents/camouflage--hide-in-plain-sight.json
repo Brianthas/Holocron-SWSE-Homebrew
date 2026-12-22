@@ -3,6 +3,7 @@
   "_key": "!items!1s70x5AAdK4R38iR",
   "name": "Hide in Plain Sight",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
     "description": "Once per encounter, when you are within 2 squares of Cover or Concealment, you can move to that Cover or Concealment and make a Stealth check to hide as a single Move Action.",
     "tree": "Camouflage",

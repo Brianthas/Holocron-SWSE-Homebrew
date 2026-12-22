@@ -3,6 +3,7 @@
   "_key": "!items!8MIRYcj7QNxmA6Ib",
   "name": "Beloved",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/inspiration.webp",
   "system": {
     "description": "Your allies hold you in such esteem that when you are threatened or injured, you can impel them to action. You can use each of the following actions once per encounter:",
     "tree": "Inspiration",

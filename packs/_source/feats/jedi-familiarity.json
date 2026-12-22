@@ -3,6 +3,7 @@
   "_key": "!items!6bhvDmDMrqjwM5dc",
   "name": "Jedi Familiarity",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/jedi-familiarity.webp",
   "system": {
     "description": "<p>You have worked alongside Jedi or other Force-users and have developed an excellent rapport.</p><p><b>Effect:</b> Once per encounter, when you are targeted or affected by a Force Power or Force Talent originating from an ally, you gain one temporary Force Point, which must be spent before the end of the encounter or it goes away. If the Force Power or Force Talent damages you or moves you down the Condition Track, you do not gain the benefit of this Feat.</p>",
     "prerequisite": {

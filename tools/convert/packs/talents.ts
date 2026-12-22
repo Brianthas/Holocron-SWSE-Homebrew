@@ -14,6 +14,7 @@ import {
 import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
+import { pictureFor } from "../lib/pictures.ts";
 
 const PACK = "talents";
 
@@ -149,9 +150,10 @@ export const HOUSE_TALENTS = [
 function houseTalent(entry: (typeof HOUSE_TALENTS)[number], report: Report): OutputDoc {
   const seed = `${PACK}:${slugify(entry.tree)}:${slugify(entry.name)}`;
   const id = idFor(seed);
+  const img = pictureFor("talent", entry.name, entry.tree);
   report.note("house talents", `${entry.tree}/${entry.name}: ${entry.source}`);
   return {
-    _id: id, _key: `!items!${id}`, name: entry.name, type: "talent", effects: [], folder: null, sort: 0,
+    _id: id, _key: `!items!${id}`, name: entry.name, type: "talent", ...(img ? { img } : {}), effects: [], folder: null, sort: 0,
     system: { description: entry.description, tree: entry.tree, prerequisite: entry.prerequisite, repeatable: false, maxTimes: 0, choice: "", choiceList: "", action: actionCost(entry.name, entry.description) },
     flags: { holocron: { sourceBook: entry.sourceBook } },
   };

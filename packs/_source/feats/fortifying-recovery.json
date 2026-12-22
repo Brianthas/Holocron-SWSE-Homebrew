@@ -3,6 +3,7 @@
   "_key": "!items!pNqGC9dEtpCfDdat",
   "name": "Fortifying Recovery",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/fortifying-recovery.webp",
   "system": {
     "description": "<p>Even as you reel from attacks, you can get yourself back into the fight and make a difference.</p><p><b>Prerequisite:</b> Constitution 13</p><p><b>Effect:</b> When you take the Recover Action, you also gain a number of Bonus Hit Points equal to 2 x your Constitution bonus (Minimum 2). Damage is subtracted from the Bonus Hit Points first, and any Bonus Hit Points remaining at the end of encounter are lost. Bonus Hit Points do not stack.</p>",
     "prerequisite": {

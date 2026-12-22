@@ -3,6 +3,7 @@
   "_key": "!items!BUJYbzuLP2v0OMfS",
   "name": "Crucial Advice",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/guardian-spirit.webp",
   "system": {
     "description": "Once per encounter, when you fail a Skill Check, you can reroll the Skill Check with a +2 circumstance bonus. (In the case of Skill Checks with multiple possible results, such as when activating a Force Power with multiple effects, failing a Skill Check is defined as achieving less than the minimum DC for that check.)",
     "tree": "Guardian Spirit",

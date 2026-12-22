@@ -3,6 +3,7 @@
   "_key": "!items!W3zbtEsyQFF9Mf2a",
   "name": "Keep Them Reeling",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/piracy.webp",
   "system": {
     "description": "As a Standard Action, you can make a single melee attack against a target within Reach. If the attack hits, you deal no damage, but your target must Move or Withdraw away from you on its next turn.",
     "tree": "Piracy",

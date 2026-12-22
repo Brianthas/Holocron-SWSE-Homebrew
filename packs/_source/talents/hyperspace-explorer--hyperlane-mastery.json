@@ -3,6 +3,7 @@
   "_key": "!items!JnlvjwYv1dHeKgAE",
   "name": "Hyperlane Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/hyperspace-explorer.webp",
   "system": {
     "description": "Select a major route through the galaxy. When making a Use Computer check to Astrogate within that region, the DC is reduced by 5. In addition, you may Take 10 on the check, even if conditions would not normally allow it. If this check fails, you immediately know and may attempt to try again.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different route through the galaxy.",
     "tree": "Hyperspace Explorer",

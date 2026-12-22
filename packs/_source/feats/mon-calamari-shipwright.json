@@ -3,6 +3,7 @@
   "_key": "!items!EyVvxUnKeSoKtjXv",
   "name": "Mon Calamari Shipwright",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/mon-calamari-shipwright.webp",
   "system": {
     "description": "<p>You have intimate knowledge of the workings of Starships and other Vehicles and can keep them running no matter what.</p><p><b>Prerequisite:</b> Mon Calamari</p><p><b>Effect:</b>&nbsp;You need spend only two Swift Actions to move a Vehicle you occupy +1 step on the Condition Track. In addition, you automatically succeed on Mechanics checks to Reroute Power.</p><p><b>Normal:</b> It takes three Swift Actions to use the Reroute Power Action.</p>",
     "prerequisite": {

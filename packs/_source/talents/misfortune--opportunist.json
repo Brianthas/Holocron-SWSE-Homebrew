@@ -3,6 +3,7 @@
   "_key": "!items!RVGK7ykzr9Qgjyew",
   "name": "Opportunist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "At the start of your turn, you may spend a Force Point. Until the start of your next turn, you can make an Attack of Opportunity against a single opponent that has just taken damage from another character.",
     "tree": "Misfortune",

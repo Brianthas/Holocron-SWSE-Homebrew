@@ -3,6 +3,7 @@
   "_key": "!items!JhbL9q24OWDyJfAP",
   "name": "Esoteric Technique",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mystic.webp",
   "system": {
     "description": "When you spend a Force Point to activate a Force Technique or Force Secret, you gain Bonus Hit Points equal to 10 + your Class Level until the end of the encounter.",
     "tree": "Mystic",

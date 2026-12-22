@@ -3,6 +3,7 @@
   "_key": "!items!Wjkp6maRDrf0Nx68",
   "name": "Sith Alchemy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
     "description": "Your knowledge of Sith sorcery allows you to imbue talismans and other objects with the power of the Dark Side.",
     "tree": "Sith",

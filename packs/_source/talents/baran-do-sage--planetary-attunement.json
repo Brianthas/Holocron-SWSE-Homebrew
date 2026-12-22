@@ -3,6 +3,7 @@
   "_key": "!items!O1dyixuPsJ1RRnRS",
   "name": "Planetary Attunement",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/baran-do-sage.webp",
   "system": {
     "description": "Whenever you arrive on a new planet, you can spend 10 minutes and a Force Point to acclimate yourself to the planet's unique ebb and flow of Force energy.<br><br>While on the planet, you gain a +2 Force bonus to all Defenses against naturally occurring Hazards on the world, your Speed increases by 1 square, and you can sense what the weather will be like to the immediate area up to 24 hours in advance as a Full-Round Action.",
     "tree": "Baran Do Sage",

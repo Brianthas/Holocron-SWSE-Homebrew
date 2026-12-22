@@ -3,6 +3,7 @@
   "_key": "!items!ncaIDusQzvaSnMvV",
   "name": "Wind Vortex",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shaper-of-kro-var.webp",
   "system": {
     "description": "You can spend a Force Point as a Swift Action to surround yourself with whirling winds. You gain Concealment from all other targets and gain a +2 circumstance bonus to your Reflex Defense against Thrown Weapons. This effect lasts until the end of the encounter.",
     "tree": "Shaper of Kro Var",

@@ -3,6 +3,7 @@
   "_key": "!items!0dftwyBxsFanxjGa",
   "name": "Commander's Prerogative",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-tactics.webp",
   "system": {
     "description": "During the first round of combat in an encounter (after the Surprise Round, if any), you can take your turn before any of your allies, but you must use either the Share Talent Prestige Class ability or a Talent from one of the following Talent Trees as part of your turn: Commando Talent Tree, Leadership Talent Tree, or Military Tactics Talent Tree. On the subsequent round, you return to your normal place in the Initiative Order.",
     "tree": "Military Tactics",

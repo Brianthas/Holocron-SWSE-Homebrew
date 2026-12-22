@@ -3,6 +3,7 @@
   "_key": "!items!fPj3fBptWBkGa3Vd",
   "name": "Single Weapon Flourish I",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/melee-duelist.webp",
   "system": {
     "description": "When you wield only a single light melee weapon, or a single Lightsaber, and use the Full Attack Action, once per turn; you can Move up to your Speed as a Free Action at any time during your turn.",
     "tree": "Melee Duelist",

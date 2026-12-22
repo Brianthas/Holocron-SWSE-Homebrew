@@ -3,6 +3,7 @@
   "_key": "!items!dyYdDmIP9W6lHXJ0",
   "name": "Nimble Dodge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shockboxer.webp",
   "system": {
     "description": "If an enemy misses you with a melee attack, as a Reaction you can move up to 2 squares, but you must end your movement adjacent to your attacker.",
     "tree": "Shockboxer",

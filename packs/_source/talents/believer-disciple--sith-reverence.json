@@ -3,6 +3,7 @@
   "_key": "!items!RmHp4X4CtywLnXjA",
   "name": "Sith Reverence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/believer-disciple.webp",
   "system": {
     "description": "You gain a +1 morale bonus on your attack rolls while you are within 20 squares and in line of sight of an ally with a Dark Side Score equal to or greater than your own.",
     "tree": "Believer Disciple",

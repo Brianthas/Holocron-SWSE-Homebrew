@@ -3,6 +3,7 @@
   "_key": "!items!pFV7fi5o8SkI5Z5y",
   "name": "Talkdroid",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
     "description": "You know how to subtly massage translations. When one of your allies is attempting to use the Persuasion skill to change the Attitude of a creature that does not understand your ally, you add +2 to the ally's Persuasion check results if you perform the translation.",
     "tree": "3rd-Degree Droid",

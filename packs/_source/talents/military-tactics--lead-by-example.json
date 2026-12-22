@@ -3,6 +3,7 @@
   "_key": "!items!sljskEX7QXuQwVsr",
   "name": "Lead by Example",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-tactics.webp",
   "system": {
     "description": "If you have already used a Talent in an encounter before granting the same Talent to an ally with your Share Talent special quality in the same encounter, any character who benefits from Share Talent gains one of the following bonuses when using that talent (if the Talent can be affected by more than one effect, the character using the Talent selects the desired effect):",
     "tree": "Military Tactics",

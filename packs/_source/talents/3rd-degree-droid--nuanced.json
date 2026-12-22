@@ -3,6 +3,7 @@
   "_key": "!items!ZiaSanq25z6fRRcx",
   "name": "Nuanced",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
     "description": "You are skilled in the nuances of diplomatic speech and gestures. Once per encounter, you can add your Wisdom bonus to a Persuasion check in addition to your Charisma bonus.",
     "tree": "3rd-Degree Droid",

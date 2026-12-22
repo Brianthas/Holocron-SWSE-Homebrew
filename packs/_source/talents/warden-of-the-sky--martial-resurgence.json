@@ -3,6 +3,7 @@
   "_key": "!items!nfw2AXsbkNSzAM7k",
   "name": "Martial Resurgence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/warden-of-the-sky.webp",
   "system": {
     "description": "You recover all spent Force Powers, adding them to your Force Power Suite again, whenever you roll a Natural 20 on an Unarmed attack.",
     "tree": "Warden of the Sky",

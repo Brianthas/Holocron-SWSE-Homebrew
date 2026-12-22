@@ -3,6 +3,7 @@
   "_key": "!items!mW7oQjCwnTXtpMvd",
   "name": "Hammerblow",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "If you are Unarmed and holding no items, you double your Strength bonus to Unarmed attack rolls.",
     "tree": "Brawler",

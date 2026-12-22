@@ -3,6 +3,7 @@
   "_key": "!items!AafzX2fqCiIXFPHD",
   "name": "Simultaneous Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/warden-of-the-sky.webp",
   "system": {
     "description": "As a Standard Action, you can make two Unarmed attacks, each against different targets.",
     "tree": "Warden of the Sky",

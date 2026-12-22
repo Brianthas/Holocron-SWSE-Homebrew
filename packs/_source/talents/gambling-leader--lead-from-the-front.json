@@ -3,6 +3,7 @@
   "_key": "!items!QjLVJPylY8ydcsMm",
   "name": "Lead From the Front",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gambling-leader.webp",
   "system": {
     "description": "If you do not have Cover from a target that you damaged with a ranged attack, all your allies gain a +2 morale bonus to attack rolls against that target and a +5 circumstance bonus to opposed Initiative checks against that target until the start of your next turn.",
     "tree": "Gambling Leader",

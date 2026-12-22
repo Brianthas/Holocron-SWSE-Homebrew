@@ -3,6 +3,7 @@
   "_key": "!items!BpcziXShwfYcdN0J",
   "name": "Natural Healing",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advanced-medicine.webp",
   "system": {
     "description": "Your extensive knowledge of Natural Healing allows you to make First Aid, Treat Disease, and Treat Poison checks without a Medical Kit, if you have access to appropriate natural substitutes (as determined by the Gamemaster).",
     "tree": "Advanced Medicine",

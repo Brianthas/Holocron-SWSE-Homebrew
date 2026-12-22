@@ -3,6 +3,7 @@
   "_key": "!items!ImUG2vRd4nJtKri7",
   "name": "Multiattack Proficiency (Advanced Melee)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/privateer.webp",
   "system": {
     "description": "Whenever you make multiple attacks with any type of&nbsp;Advanced Melee Weapon&nbsp;as a&nbsp;Full-Round Action&nbsp;(see&nbsp;Full Attack), you reduce the penalty on your attack rolls by 2.<br><br>You can take this Talent multiple times; each time you take this Talent, you reduce the penalty on your attack rolls by an additional 2.",
     "tree": "Privateer",

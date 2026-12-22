@@ -3,6 +3,7 @@
   "_key": "!items!VPSkiiLn46fu2j8o",
   "name": "Grenadier",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "You add an additional die of damage when attacking with any weapon that has a Burst radius.",
     "tree": "Commando",

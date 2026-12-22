@@ -3,6 +3,7 @@
   "_key": "!items!H8fACGTAbNLVmV5E",
   "name": "Breach Cover",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "When you fire or throw a Weapon with a Burst or Splash radius at a target with Cover, you ignore that Cover.",
     "tree": "Military Engineer",

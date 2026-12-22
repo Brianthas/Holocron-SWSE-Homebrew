@@ -3,6 +3,7 @@
   "_key": "!items!n62EhMVuxnLon2Ir",
   "name": "Full Control",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/override.webp",
   "system": {
     "description": "As a Full-Round Action, you allow one Droid that can hear and understand you to take the Full Attack Action. The Droid can replace its relevant Ability Score modifier to its attack roll with your Intelligence modifier.",
     "tree": "Override",

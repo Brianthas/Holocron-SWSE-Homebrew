@@ -3,6 +3,7 @@
   "_key": "!items!rFFOhzPChiofg0d1",
   "name": "Unarmed Counterstrike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-tera-s-ka-si.webp",
   "system": {
     "description": "When you successfully Parry a melee attack with the <b>Unarmed Parry</b> Talent, you can immediately make an Unarmed attack as a Reaction against that target.",
     "tree": "Master of Teräs Käsi",

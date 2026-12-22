@@ -3,6 +3,7 @@
   "_key": "!items!RYBGfvMd5eyDxAds",
   "name": "Bloodthirsty",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/piracy.webp",
   "system": {
     "description": "You can perform a Coup de Grace as a Move Action. Whenever you successfully perform a Coup de Grace Action and kill the target, all allies within your line of sight gain a +2 morale bonus on attack rolls for the duration of the encounter.",
     "tree": "Piracy",

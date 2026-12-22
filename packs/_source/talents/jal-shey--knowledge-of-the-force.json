@@ -3,6 +3,7 @@
   "_key": "!items!fmd7cUF8no8STWBg",
   "name": "Knowledge of the Force",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jal-shey.webp",
   "system": {
     "description": "You can use your scholarly knowledge of The Force to help others reach their full potential. You can spend a Force Point as a Reaction to Aid Another ally within 6 squares on a Use the Force check, following the normal rules for the Aid Another Action as usual.",
     "tree": "Jal Shey",

@@ -3,6 +3,7 @@
   "_key": "!items!qfFnNSOv6Dedtz1O",
   "name": "Improved Defenses",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/improved-defenses.webp",
   "system": {
     "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
     "prerequisite": {

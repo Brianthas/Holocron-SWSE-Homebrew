@@ -3,6 +3,7 @@
   "_key": "!items!NFZhMeEdlkiRbwcb",
   "name": "Repel Discord",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/tyia-adept.webp",
   "system": {
     "description": "Whenever you are targeted by a Force Power with the [<i>Dark Side</i>] descriptor, you can spend a Force Point as a Reaction to give the creature that used that Force Power against you a penalty on its Use the Force check to activate the power equal to its Dark Side Score.",
     "tree": "Tyia Adept",

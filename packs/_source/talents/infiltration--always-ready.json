@@ -3,6 +3,7 @@
   "_key": "!items!jdo7kz6bWKs8cLPX",
   "name": "Always Ready",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infiltration.webp",
   "system": {
     "description": "You are accustomed to operating in response to enemy actions. When your Readied Action is triggered, it does not change your Initiative Count.",
     "tree": "Infiltration",

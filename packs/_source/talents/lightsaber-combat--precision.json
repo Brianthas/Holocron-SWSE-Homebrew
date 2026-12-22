@@ -3,6 +3,7 @@
   "_key": "!items!EglL42e3LnL2btjY",
   "name": "Precision",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-combat.webp",
   "system": {
     "description": "As a Standard Action, you can make a melee attack with a Lightsaber against an adjacent opponent. If the attack hits, it deals normal damage and also reduces the target's speed to 2 squares until the end of your next turn.",
     "tree": "Lightsaber Combat",

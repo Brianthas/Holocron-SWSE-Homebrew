@@ -3,6 +3,7 @@
   "_key": "!items!cbqJeUJOlv85yIsr",
   "name": "Defensive Position",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "Whenever you have the benefit of Cover, you can spend two Swift Actions to treat it as Improved Cover until the start of your next turn.",
     "tree": "Commando",

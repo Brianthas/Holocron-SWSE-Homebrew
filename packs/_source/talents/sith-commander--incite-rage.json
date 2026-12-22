@@ -3,6 +3,7 @@
   "_key": "!items!wcjuMNbia2wHPhtC",
   "name": "Incite Rage",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith-commander.webp",
   "system": {
     "description": "Once per encounter as a Swift Action, you can channel your anger and hatred into your allies. All allies within 12 squares of you and in your line of sight gain a +1 rage bonus on attack rolls, but take a -2 penalty to their Reflex Defense. This effect lasts until the encounter ends, or until you are knocked unconscious or killed.",
     "tree": "Sith Commander",

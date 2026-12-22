@@ -3,6 +3,7 @@
   "_key": "!items!ADKlKoxvKOKihd7o",
   "name": "Flash and Clear",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/flash-and-clear.webp",
   "system": {
     "description": "<p>You can use the smoke, noise, light, and confusion caused by your Grenade attacks to move unseen near your foes.</p><p><b>Effect:</b> When you damage a target with a Burst or Splash weapon, you gain Concealment against that target until the beginning of your next turn.</p>",
     "prerequisite": {

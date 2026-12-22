@@ -3,6 +3,7 @@
   "_key": "!items!py8TSuhDUmspF47c",
   "name": "Persuasive",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/influence.webp",
   "system": {
     "description": "You receive a +2 competence bonus to all Deception and Persuasion checks. Additionally, you are also considered Trained in those skill if not already.",
     "tree": "Influence",

@@ -3,6 +3,7 @@
   "_key": "!items!PksuMx9LZhpR04Ln",
   "name": "Cover Escape",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "When you successfully spend a Force Point to negate a attack against an adjacent ally with the <b>Block</b> or <b>Deflect</b> Talents, that ally can move up to 2 squares as a Free Action. This movement does not provoke Attacks of Opportunity.",
     "tree": "Jedi Guardian",

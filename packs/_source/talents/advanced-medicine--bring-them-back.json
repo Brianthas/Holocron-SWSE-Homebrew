@@ -3,6 +3,7 @@
   "_key": "!items!4NFbgGOY4xleCXOb",
   "name": "Bring Them Back",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advanced-medicine.webp",
   "system": {
     "description": "You can use the Revivify application of the Treat Injury skill on a target that has died anytime within a number of rounds equal to one-half your Heroic Level.",
     "tree": "Advanced Medicine",

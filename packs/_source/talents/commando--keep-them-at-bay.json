@@ -3,6 +3,7 @@
   "_key": "!items!eIvjDTq8Vzh1O7fu",
   "name": "Keep Them at Bay",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "When you use the Aid Another Action to Suppress an Enemy, that enemy takes a -5 penalty on its next attack instead of the normal -2 penalty. Only 1 character may gain the benefits of this Talent against a given target at a time.",
     "tree": "Commando",

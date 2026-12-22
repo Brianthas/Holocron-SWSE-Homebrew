@@ -3,6 +3,7 @@
   "_key": "!items!6sI5BaGa8eyq6jee",
   "name": "Transfer Force",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "Once per encounter as a Swift Action, you can expend one of your Force Points to give one ally within line of sight a temporary Force Point. If this Force Point is not used by the end of the encounter, it is lost.",
     "tree": "Alter",

@@ -3,6 +3,7 @@
   "_key": "!items!vhXDKeYoZwv7LBT8",
   "name": "Jar'Kai",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "When you use the <b>Lightsaber Defense </b> Talent, you gain twice the normal deflection bonus to your Reflex Defense when you are wielding two Lightsabers.",
     "tree": "Lightsaber Forms",

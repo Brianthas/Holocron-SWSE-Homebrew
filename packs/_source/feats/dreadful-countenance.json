@@ -3,6 +3,7 @@
   "_key": "!items!oq5ACZR2RZWSMmfR",
   "name": "Dreadful Countenance",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/dreadful-countenance.webp",
   "system": {
     "description": "<p>Marked as Sith, your appearance inspires awe, dread, and fear in all who view it.</p><p><b>Prerequisites:</b> Charisma 13, Member of The Sith</p><p><b>Effect:</b> Whenever you make a Persuasion check or a Use the Force check to activate a Fear effect, you may reroll the check, but the result of the reroll must be accepted, even if it is worse.</p>",
     "prerequisite": {

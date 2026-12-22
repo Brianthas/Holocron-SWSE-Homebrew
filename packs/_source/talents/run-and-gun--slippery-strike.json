@@ -3,6 +3,7 @@
   "_key": "!items!TOzH5kpS9u2Fko4B",
   "name": "Slippery Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/run-and-gun.webp",
   "system": {
     "description": "Once per encounter, you can designate an opponent you have just damaged as a Reaction; that opponent cannot make Attacks of Opportunity against you until the end of your next turn.<br><br>You may use this in conjunction with the <b>Strike and Run</b> Talent, allowing you to benefit from both Talents as a single Reaction.",
     "tree": "Run and Gun",

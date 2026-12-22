@@ -3,6 +3,7 @@
   "_key": "!items!He4eoNobMrGeRXAw",
   "name": "Fast Swimmer",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/fast-swimmer.webp",
   "system": {
     "description": "<p>You are naturally gifted at swimming and move through the water more quickly than do others of your Species.</p><p><b>Prerequisite:</b> Mon Calamari</p><p><b>Effect:</b>&nbsp;Your Swim Speed increases by 2 squares.</p>",
     "prerequisite": {

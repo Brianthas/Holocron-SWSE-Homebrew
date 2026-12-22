@@ -3,6 +3,7 @@
   "_key": "!items!SfyrK5m7jLddlSPH",
   "name": "Walk the Line",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "As a Standard Action, you can do or say something that catches your enemies off guard. All opponents within 6 squares of you, and within your line of sight take a -2 penalty to their Defenses until the start of your next turn. The penalty is negated if line of sight is broken.<br><br>This Talent has a range of 6 squares at Starship Scale.",
     "tree": "Misfortune",

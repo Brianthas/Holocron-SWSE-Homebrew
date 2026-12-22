@@ -3,6 +3,7 @@
   "_key": "!items!ZWzEHiFXHT5HdMLO",
   "name": "Duck and Cover",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/duck-and-cover.webp",
   "system": {
     "description": "<p>When exposed to an Area Attack, you can dive for cover.</p><p><b>Prerequisite:</b> Trained in Stealth</p><p><b>Effect:</b> Whenever you are the target of an Area Attack that misses, once per turn you can Move 2 squares as a Reaction. This movement does not provoke Attacks of Opportunity.</p>",
     "prerequisite": {

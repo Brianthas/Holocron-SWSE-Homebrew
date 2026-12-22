@@ -3,6 +3,7 @@
   "_key": "!items!XtJ8LAFdBh1Rrrti",
   "name": "Force Crush",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
     "description": "Whenever you successfully activate a Force Power with the [<i>Dark Side</i>] descriptor that causes the target to move down the Condition Track, they gain a Persistent Condition, which can only be removed if the target receives Surgery (for living beings) or Repairs (for Droids, Vehicles, and objects).",
     "tree": "Sith",

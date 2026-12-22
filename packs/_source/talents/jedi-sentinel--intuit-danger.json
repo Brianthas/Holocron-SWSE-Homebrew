@@ -3,6 +3,7 @@
   "_key": "!items!NpDcVh62HSvbhXet",
   "name": "Intuit Danger",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "You may substitute your Wisdom modifier for your Dexterity modifier when determining your Reflex Defense. Any condition that would cause you to be denied your Dexterity modifier to Reflex Defense causes you to be denied your Wisdom modifier as well.",
     "tree": "Jedi Sentinel",

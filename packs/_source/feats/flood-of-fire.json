@@ -3,6 +3,7 @@
   "_key": "!items!63hCNReYkX941Yrb",
   "name": "Flood of Fire",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/flood-of-fire.webp",
   "system": {
     "description": "<p>You fill the air with weapon fire, keeping your opponents from escaping the barrage.</p><p><b>Effect:</b> When you make an Area Attack with a weapon set on Autofire, and you are proficient with that weapon, all targets in the area lose all dodge or deflection bonuses to Reflex Defense against the Autofire attack.</p>",
     "prerequisite": {

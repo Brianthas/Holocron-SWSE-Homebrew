@@ -3,6 +3,7 @@
   "_key": "!items!hBfeENYb8TDwhi53",
   "name": "Droid Duelist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/iron-knight.webp",
   "system": {
     "description": "Whenever you are wielding a Lightsaber, you can spend a Force Point as a Swift Action to cause an opponent to be Flat-Footed against your next attack made with a Lightsaber before the end of your turn.",
     "tree": "Iron Knight",

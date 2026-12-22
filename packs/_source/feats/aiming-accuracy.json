@@ -3,6 +3,7 @@
   "_key": "!items!c5TNg9mQi3k3hue1",
   "name": "Aiming Accuracy",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/aiming-accuracy.webp",
   "system": {
     "description": "<p>When you have time to analyze your shot, your shooting accuracy has a precision that only a machine can achieve.</p><p><b>Prerequisites:</b> Droid, Point-Blank Shot, Precise Shot</p><p><b>Effect:</b> If you Aim at a target as a Full-Round Action (instead of two Swift Actions), you gain a +5 bonus to your next attack made with a weapon with which you are proficient in the following round against that target. The target must remain in your line of sight.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!DSvjcYxFtq7tfPpD",
   "name": "Ride the Current",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/white-current-adept.webp",
   "system": {
     "description": "As a Reaction to being damaged by an attack or Force Power, you can spend a Force Point to gain Total Concealment from all targets until the end of your next turn. Additionally, if you have not yet taken your Second Wind, you can do so immediately as part of this Reaction.",
     "tree": "White Current Adept",

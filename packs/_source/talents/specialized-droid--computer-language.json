@@ -3,6 +3,7 @@
   "_key": "!items!aqnTrxhkWHIDzyts",
   "name": "Computer Language",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/specialized-droid.webp",
   "system": {
     "description": "You can use your Persuasion modifier instead of your Use Computer modifier when making Use Computer checks. You are considered Trained in the Use Computer skill for the purpose of using this Talent. If you are entitled to a Use Computer check reroll, you can reroll your Persuasion check instead (subject to the same circumstances and limitations).",
     "tree": "Specialized Droid",

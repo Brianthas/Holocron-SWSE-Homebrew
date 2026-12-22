@@ -3,6 +3,7 @@
   "_key": "!items!XVpopbNewXw0fCzl",
   "name": "Slashing Charge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-battlemaster.webp",
   "system": {
     "description": "Once per encounter, while making a Charge, you take no cumulative penalty to Use the Force checks for each <b>Block</b> attempt you make during the Charge. When performing <b>Slashing Charge</b>, you can apply the attack bonus granted by the Charge to all <b>Riposte</b> attacks as well. You can declare the use of this ability after you begin the Charge, but must do so before you make your first <b>Riposte</b> attack.",
     "tree": "Jedi Battlemaster",

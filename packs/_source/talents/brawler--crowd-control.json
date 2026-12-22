@@ -3,6 +3,7 @@
   "_key": "!items!pC1fXxqAyiglGhU1",
   "name": "Crowd Control",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "You can Grab two adjacent creatures at a time.",
     "tree": "Brawler",

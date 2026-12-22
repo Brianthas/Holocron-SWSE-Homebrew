@@ -3,6 +3,7 @@
   "_key": "!items!B35hXlavEKtEt5AK",
   "name": "Know Weakness",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "Whenever you use <b>Adversary Lore</b> on a target successfully, that target also takes an additional 1d6 points of damage from any successful attack made against it by you or an ally who can hear and understand you until the end of your next turn.",
     "tree": "Jedi Consular",

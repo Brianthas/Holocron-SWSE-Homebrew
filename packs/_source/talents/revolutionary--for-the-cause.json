@@ -3,6 +3,7 @@
   "_key": "!items!R7pj9TsgEMu2WFRs",
   "name": "For the Cause",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/revolutionary.webp",
   "system": {
     "description": "Whenever you or an ally within 6 squares of you takes damage that exceeds that character’s Damage Threshold, you and all allies within 6 squares of you gain a +2 bonus to attack rolls and damage rolls until the end of your next turn.",
     "tree": "Revolutionary",

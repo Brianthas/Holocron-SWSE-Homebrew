@@ -3,6 +3,7 @@
   "_key": "!items!qJGwWa0khvBkFdsI",
   "name": "Rancor Crush",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/rancor-crush.webp",
   "system": {
     "description": "<p>Your crushing hold on an enemy can knock it unconcious.</p><p><b>Prerequisites:</b> Strength 15, Crush, Pin, Base Attack Bonus +1</p><p><b>Effect:</b> When you successfully Pin an enemy with the Pin Feat and use the Crush Feat at the same time, the enemy moves -1 step down the Condition Track in addition to taking damage.</p><p><b>Normal:</b> The Crush Feat deals damage to a Grappled enemy but does not move the enemy down the Condition Track.</p>",
     "prerequisite": {

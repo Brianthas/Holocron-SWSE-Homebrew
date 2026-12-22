@@ -3,6 +3,7 @@
   "_key": "!items!KeZTmgKDWU3xWS3R",
   "name": "Wicked Strike",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/wicked-strike.webp",
   "system": {
     "description": "<p>Your melee attacks can catch bystanders.</p><p><b>Prerequisite:</b> Rapid Strike</p><p><b>Effect:</b> When you damage a target with a single, non-Area Attack using the Rapid Strike Feat, once per turn on your turn, you can immediately make a second attack at a -2 penalty against a second target within your reach. If this attack hits, you deal half of the original attack's damage to that target.</p>",
     "prerequisite": {

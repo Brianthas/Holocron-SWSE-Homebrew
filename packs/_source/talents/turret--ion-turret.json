@@ -3,6 +3,7 @@
   "_key": "!items!Qx30a0hMAoyNf2Jy",
   "name": "Ion Turret",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/turret.webp",
   "system": {
     "description": "You can construct a Turret that is highly effective against Droids. The Turret deals Ion damage instead of normal damage.",
     "tree": "Turret",

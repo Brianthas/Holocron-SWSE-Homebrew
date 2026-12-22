@@ -3,6 +3,7 @@
   "_key": "!items!k1V9sviL4jS4qCXR",
   "name": "Tactical Advantage",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/tactical-advantage.webp",
   "system": {
     "description": "<p>You can shift your position to take advantage of openings your opponent offers you.</p><p><b>Prerequisite:</b> Combat Reflexes</p><p><b>Effect:</b> When you successfully damage an opponent using an Attack of Opportunity, you can immediately move 1 square in any direction. This movement does not provoke Attacks of Opportunity.</p>",
     "prerequisite": {

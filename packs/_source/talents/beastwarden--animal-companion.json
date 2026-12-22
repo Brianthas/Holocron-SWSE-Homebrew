@@ -3,6 +3,7 @@
   "_key": "!items!698EMZCi9Q9eMdxo",
   "name": "Animal Companion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
     "description": "You gain the service of a loyal <b>Animal Companion</b>. This Beast is generated using the Standard Score Package, has levels of the Beast class equal to one-half your Character Level (rounded down, minimum of 1), a Natural Armor bonus of +1, a single type of natural attack, and a single Beast Trait.<br><br>The <b>Animal Companion</b> may be any size up to Large. Unlike normal Beasts, the <b>Animal Companion</b> adds its Beast Class Level to Defenses.",
     "tree": "Beastwarden",

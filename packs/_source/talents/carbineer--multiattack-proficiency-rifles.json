@@ -3,6 +3,7 @@
   "_key": "!items!Uto1cY0IMW8fJjdi",
   "name": "Multiattack Proficiency (Rifles)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/carbineer.webp",
   "system": {
     "description": "Whenever you make multiple attacks with any type of Rifle as a Full-Round Action (see Full Attack), you reduce the penalty on your attack rolls by 2. You can take this Talent multiple times; each time you take this Talent, you reduce the penalty on your attack rolls by an additional 2.",
     "tree": "Carbineer",

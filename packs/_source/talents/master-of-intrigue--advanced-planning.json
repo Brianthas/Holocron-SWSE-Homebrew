@@ -3,6 +3,7 @@
   "_key": "!items!Jpu5agspWWs72n8S",
   "name": "Advanced Planning",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-intrigue.webp",
   "system": {
     "description": "When you roll Initiative for combat, choose one willing ally within your line of sight. You and that ally swap Initiative results.",
     "tree": "Master of Intrigue",

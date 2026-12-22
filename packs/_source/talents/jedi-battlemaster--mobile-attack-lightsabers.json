@@ -3,6 +3,7 @@
   "_key": "!items!o9kvViJuyY7sGgsX",
   "name": "Mobile Attack (Lightsabers)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-battlemaster.webp",
   "system": {
     "description": "Immediately after making a Full Attack where you attacked with two Lightsabers (or both ends of a Double-Bladed Lightsaber), you may Move up to your Speed as a Free Action.",
     "tree": "Jedi Battlemaster",

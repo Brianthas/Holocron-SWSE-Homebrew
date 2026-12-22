@@ -3,6 +3,7 @@
   "_key": "!items!FUOXM8B9ytXcQu76",
   "name": "Destructive Ambusher",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ambusher.webp",
   "system": {
     "description": "After you designate a Prime Target, you deal +1 die of damage on attacks against the Prime Target until the end of the encounter.",
     "tree": "Ambusher",

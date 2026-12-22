@@ -3,6 +3,7 @@
   "_key": "!items!21qUAHgVxI1BKnEt",
   "name": "Disciplined Trickery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fugitive-commander.webp",
   "system": {
     "description": "Once per turn as a Reaction, you allow one ally within 12 squares of you and within your line of sight to reroll one Deception or Stealth check, but the ally must accept the result of the reroll, even if it is worse.",
     "tree": "Fugitive Commander",

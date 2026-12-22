@@ -3,6 +3,7 @@
   "_key": "!items!yHwrz3GbVULfsdqT",
   "name": "High Impact",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/believer-disciple.webp",
   "system": {
     "description": "As a Swift Action, make a DC 15 Use the Force check. If your check succeeds, double your Strength bonus to the next melee damage roll you make before the end of your turn.",
     "tree": "Believer Disciple",

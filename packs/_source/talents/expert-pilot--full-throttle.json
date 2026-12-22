@@ -3,6 +3,7 @@
   "_key": "!items!a5Z6IMGMYmmRb6M3",
   "name": "Full Throttle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "You can Take 10 on Pilot checks made to Increase Vehicle Speed. In addition, when you use the All-Out Movement Action, your Vehicle moves up to five times its normal Speed (instead of the normal four times).",
     "tree": "Expert Pilot",

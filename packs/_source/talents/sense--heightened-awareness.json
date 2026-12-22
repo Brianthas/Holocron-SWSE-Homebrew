@@ -3,6 +3,7 @@
   "_key": "!items!r70IkFVd81NDsthF",
   "name": "Heightened Awareness",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "You can spend a Force Point to add your Charisma bonus to your Perception check. You can select this Talent multiple times. Each time you select this Talent, you add your Charisma bonus an additional time.",
     "tree": "Sense",

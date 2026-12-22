@@ -3,6 +3,7 @@
   "_key": "!items!2ETkJZHhRFVlFy8v",
   "name": "Seen It All",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/veteran.webp",
   "system": {
     "description": "You have seen more action in more places than most people know exist, and little in the galaxy gets you rattled. Any character using a Fear effect on you must roll twice, keeping the lower result on any Skill Checks and attack rolls.",
     "tree": "Veteran",

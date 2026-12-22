@@ -3,6 +3,7 @@
   "_key": "!items!UVDVy0nBJQGxh9oW",
   "name": "Mandalorian Glory",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mandalorian-warrior.webp",
   "system": {
     "description": "Above everything else, Mandalorians fight for glory in battle. Once per encounter, when you reduce an opponent's Hit Points to 0, you gain a +5 attack bonus with your next attack roll during the same encounter.",
     "tree": "Mandalorian Warrior",

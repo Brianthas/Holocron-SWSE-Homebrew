@@ -3,6 +3,7 @@
   "_key": "!items!P9p411uSXsW4KoUR",
   "name": "Target Visions",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gand-findsman.webp",
   "system": {
     "description": "You have visions that tell you what your enemies are likely to do even before they do it. Once per encounter, when an enemy creature moves within 6 squares of you, you may make a melee or ranged attack against that target as a Reaction to their movement.",
     "tree": "Gand Findsman",

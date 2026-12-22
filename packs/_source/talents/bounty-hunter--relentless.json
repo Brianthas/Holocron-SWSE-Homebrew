@@ -3,6 +3,7 @@
   "_key": "!items!axFNlFAswGyGkaIu",
   "name": "Relentless",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "This Talent applies only to an opponent you've designated as your Hunter's Target. Any attack or effect originating from the target that would normally move you along the Condition Track does not, in fact, move you along the Condition Track.",
     "tree": "Bounty Hunter",

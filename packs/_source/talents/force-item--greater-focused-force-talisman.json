@@ -3,6 +3,7 @@
   "_key": "!items!XNVhKt1EluDn0PaU",
   "name": "Greater Focused Force Talisman",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-item.webp",
   "system": {
     "description": "As the <b>Focused Force Talisman</b> Talent, except that a Force Point spent to immediately recover the selected Force Power does not count against the \"one per turn\" restriction on spending Force Points.",
     "tree": "Force Item",

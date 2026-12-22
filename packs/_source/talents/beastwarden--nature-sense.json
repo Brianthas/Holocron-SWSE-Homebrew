@@ -3,6 +3,7 @@
   "_key": "!items!VvsXM6ckH93UNa20",
   "name": "Nature Sense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
     "description": "You may Take 10 on any Survival check made for Basic Survival.",
     "tree": "Beastwarden",

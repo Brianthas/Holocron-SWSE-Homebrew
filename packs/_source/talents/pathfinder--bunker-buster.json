@@ -3,6 +3,7 @@
   "_key": "!items!OxltlSp4uLd0bIAq",
   "name": "Bunker Buster",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pathfinder.webp",
   "system": {
     "description": "If you are adjacent to an object that can provide you with Cover from a target, you can Aim at that target as a Move Action.",
     "tree": "Pathfinder",

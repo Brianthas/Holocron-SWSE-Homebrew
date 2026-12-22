@@ -3,6 +3,7 @@
   "_key": "!items!pKEpSH0TK2St4itq",
   "name": "Friend or Foe",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/provocateur.webp",
   "system": {
     "description": "Whenever an ally within your line of sight is missed by a ranged attack, you can (as a Reaction, once per turn) designate one enemy adjacent to that ally. Compare the attack roll of the missed attack to the Reflex Defense of that enemy; if the attack would hit, the attack targets that enemy and is resolved as normal.",
     "tree": "Provocateur",

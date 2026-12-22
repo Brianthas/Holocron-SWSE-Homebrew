@@ -3,6 +3,7 @@
   "_key": "!items!AQxcG825dD204Gsh",
   "name": "Flawless Pilot",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/flawless-pilot.webp",
   "system": {
     "description": "<p>You know how to handle a Starship better than practically anyone else in the galaxy, and you can make any Vehicle do exactly what you want it to do.</p><p><b>Prerequisite:</b> Duros</p><p><b>Effect:</b> Whenever you reroll a Pilot check, you always keep the better result, even if you have multiple reroll abilities.</p>",
     "prerequisite": {

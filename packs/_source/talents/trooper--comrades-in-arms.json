@@ -3,6 +3,7 @@
   "_key": "!items!iAGv7kwmfWjOGtpn",
   "name": "Comrades in Arms",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trooper.webp",
   "system": {
     "description": "Whenever you are within 3 squares of an ally, you gain a +1 circumstance bonus on all melee and ranged attack rolls.",
     "tree": "Trooper",

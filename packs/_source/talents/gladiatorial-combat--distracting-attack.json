@@ -3,6 +3,7 @@
   "_key": "!items!MNltDiRZtfkOcE1j",
   "name": "Distracting Attack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gladiatorial-combat.webp",
   "system": {
     "description": "When you deal damage to a target with a melee or ranged attack, compare the attack roll to the targets' Will Defense. If the attack roll also meets or exceeds the target's Will Defense, the target takes a -2 penalty to their Reflex Defense until the end of your next turn.",
     "tree": "Gladiatorial Combat",

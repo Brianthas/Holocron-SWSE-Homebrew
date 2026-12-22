@@ -3,6 +3,7 @@
   "_key": "!items!XgJUwxlY5M9wm1QO",
   "name": "Vahl's Flame",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ember-of-vahl.webp",
   "system": {
     "description": "As a Swift Action, you can use The Force to call forth the sparks of your goddess, wreathing your weapon in flames. Until the beginning of your next turn, any successful attack you make with a Melee Weapon deals an additional 1d6 points of Fire damage.",
     "tree": "Ember of Vahl",

@@ -3,6 +3,7 @@
   "_key": "!items!lV6cdwtmXxZTbeoZ",
   "name": "Blend In",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-intrigue.webp",
   "system": {
     "description": "You know how to blend into a variety of cultures and groups with ease. As a Swift Action, you gain Total Concealment when adjacent to at least two other creatures. This benefit does not apply to attacks from adjacent creatures.",
     "tree": "Master of Intrigue",

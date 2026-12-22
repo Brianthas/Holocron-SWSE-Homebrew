@@ -3,6 +3,7 @@
   "_key": "!items!dZcmMSp5KhfrPfNy",
   "name": "Focused Targeting",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trooper.webp",
   "system": {
     "description": "When you damage a target with a melee or ranged attack, all allies within 3 squares gain a +2 bonus on damage rolls against that target until the beginning of your next turn.",
     "tree": "Trooper",

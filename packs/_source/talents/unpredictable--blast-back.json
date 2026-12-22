@@ -3,6 +3,7 @@
   "_key": "!items!PVXMQlgM7O2HJM8v",
   "name": "Blast Back",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/unpredictable.webp",
   "system": {
     "description": "Once per round when you are damaged by an enemy's Area Attack, as a Reaction you can make an immediate melee or ranged attack against the source of the Area Attack, provided that you have line of sight to the attacker and the target is within your melee or ranged reach.",
     "tree": "Unpredictable",

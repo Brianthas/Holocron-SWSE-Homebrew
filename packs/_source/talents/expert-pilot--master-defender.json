@@ -3,6 +3,7 @@
   "_key": "!items!A2prgLNtFatrwAww",
   "name": "Master Defender",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "When you Fight Defensively, either your Vehicle gains a +5 dodge bonus to its Reflex Defense if you and your Gunners take a -2 penalty to attack rolls, or it gains a +10 dodge bonus if you and your Gunners take a -5 penalty to attack rolls.",
     "tree": "Expert Pilot",

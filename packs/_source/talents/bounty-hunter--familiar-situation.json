@@ -3,6 +3,7 @@
   "_key": "!items!dul203cJRCac4dhE",
   "name": "Familiar Situation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "You can apply your Familiar Foe bonus to your Fortitude Defense and Will Defense against attacks and actions taken against you by the target of your Familiar Foe special quality.",
     "tree": "Bounty Hunter",

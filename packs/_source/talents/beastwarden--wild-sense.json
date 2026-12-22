@@ -3,6 +3,7 @@
   "_key": "!items!NBbbksW0CSRTcmda",
   "name": "Wild Sense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
     "description": "As a Swift Action once per turn, you can make a Use the Force check to touch the mind of a Beast with an Indifferent or better Attitude toward you, provided it is within 12 squares of you and in your line of sight. When you do so, the Beast makes an immediate active Perception check, and you are considered to perceive everything the Beast does, including noticing targets, as though you had made the check.<br><br>Additionally, until the end of your turn, you are considered to have line of sight to anything the Beast has line of sight to.",
     "tree": "Beastwarden",

@@ -3,6 +3,7 @@
   "_key": "!items!Xd41IfLasfwZ865l",
   "name": "Shared Aptitude",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
     "description": "Your <b>Animal Companion</b> gains the use of a select few of your Talents. The <b>Animal Companion</b> may make use of a number of Talents equal to its Wisdom modifier (minimum 1).",
     "tree": "Beastwarden",

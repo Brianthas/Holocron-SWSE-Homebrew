@@ -3,6 +3,7 @@
   "_key": "!items!4b02vkbyJKISY0YD",
   "name": "Increased Agility",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/increased-agility.webp",
   "system": {
     "description": "<p>Due to your own natural abilities or specific training, you move faster or farther than normal when climbing, jumping, and swimming.</p><p><b>Prerequisite:</b> Conditioning</p><p><b>Effect:</b> You increase your Climb Speed, Swim Speed and Jump distance by +2 squares and do not lose your Dexterity bonus to Reflex Defense when climbing.</p>",
     "prerequisite": {

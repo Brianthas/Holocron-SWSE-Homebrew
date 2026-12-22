@@ -3,6 +3,7 @@
   "_key": "!items!2lXPZcrS6ZGi8sXr",
   "name": "Combat Trance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-weapon-master.webp",
   "system": {
     "description": "Whenever you use the <i>Battle Strike</i> Force Power, you gain the Force Power's bonus on attack rolls on your first melee attack made each round until the end of the encounter. If you do not attack in a round, this effect ends.",
     "tree": "Jedi Weapon Master",

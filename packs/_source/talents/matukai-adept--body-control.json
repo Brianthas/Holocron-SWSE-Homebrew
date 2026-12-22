@@ -3,6 +3,7 @@
   "_key": "!items!LumwOVihav963xse",
   "name": "Body Control",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/matukai-adept.webp",
   "system": {
     "description": "You can add your Charisma modifier instead of your Constitution modifier to your Fortitude Defense. Additionally, you can spend a Force Point as a Swift Action to become immune to Poison, Radiation, and Disease until the end of the encounter.",
     "tree": "Matukai Adept",

@@ -3,6 +3,7 @@
   "_key": "!items!gjEpJcZEjXWb2qvB",
   "name": "Defensive Electronics",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/autonomy.webp",
   "system": {
     "description": "You defend your independence from all. When someone tries to Reprogram you, add your Independent Droid Class Level to your Will Defense.",
     "tree": "Autonomy",

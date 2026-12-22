@@ -3,6 +3,7 @@
   "_key": "!items!irvpGWircwxbzhz9",
   "name": "Interrogator",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/1st-degree-droid.webp",
   "system": {
     "description": "You can create an aura of unliving, emotionless, menace that no biological creature can match, and combine it with the cruel application of medical knowledge. You can use your Treat Injury modifier on a Persuasion check made to change a creature's Attitude, or to Intimidate. You must be adjacent to your target to use this ability, in addition to the normal requirements for these uses of the Persuasion Skill.",
     "tree": "1st-Degree Droid",

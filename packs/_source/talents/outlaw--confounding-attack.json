@@ -3,6 +3,7 @@
   "_key": "!items!Re5R97KMiUmYFHoq",
   "name": "Confounding Attack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outlaw.webp",
   "system": {
     "description": "Once per encounter, whenever you would use <b>Uncanny Instincts</b>, you can forgo the movement to make an immediate melee or ranged attack against the opponent that hit you. If your attack is a melee attack that hits and deals damage, you and your opponent immediately switch places; assuming both you and your opponent can end in a legal space.",
     "tree": "Outlaw",

@@ -3,6 +3,7 @@
   "_key": "!items!xiRqdwCQRaIsbRxR",
   "name": "Educated",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lineage.webp",
   "system": {
     "description": "Thanks to your well-rounded education, you may make any Knowledge check Untrained.",
     "tree": "Lineage",

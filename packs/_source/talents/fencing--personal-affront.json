@@ -3,6 +3,7 @@
   "_key": "!items!4fTJfrfErdBKhNmd",
   "name": "Personal Affront",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fencing.webp",
   "system": {
     "description": "Once per encounter, as a Reaction, you can make a single melee attack against an adjacent enemy who just damaged you.",
     "tree": "Fencing",

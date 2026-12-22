@@ -3,6 +3,7 @@
   "_key": "!items!q7B0T8tUjhkItvlM",
   "name": "Channel Energy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "Whenever you use the <i>Negate Energy</i> Force Power to successfully negate the damage from an Energy Weapon attack, you can spend a Force Point as a Reaction to immediately activate any Force Power currently in your Force Power Suite.",
     "tree": "Control",

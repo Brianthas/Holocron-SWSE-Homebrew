@@ -3,6 +3,7 @@
   "_key": "!items!OXx3C8FljKBUCi7a",
   "name": "Feared Warrior",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "Your abilities on the battlefield are well known and feared. When you reduce an opponent to 0 Hit Points with an attack, you can make a Persuasion check as a Free Action against all targets within 6 squares. If your Persuasion check exceeds the target's Will Defense, that target takes a -2 penalty on attack rolls for the remainder of the encounter.<br><br>This Talent affects any given target only once per encounter. This is a Mind-Affecting Fear effect.",
     "tree": "Mercenary",

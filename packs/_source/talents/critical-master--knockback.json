@@ -3,6 +3,7 @@
   "_key": "!items!5FvXYVaYWYBvChu6",
   "name": "Knockback",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/critical-master.webp",
   "system": {
     "description": "When you score a Critical Hit against a target no more than two size categories larger than you are, you can choose to move that opponent 1 square in any direction as a Free Action.<br><br>You cannot use this Talent on an opponent that is being Grabbed or Grappled, and you cannot move your target into a solid object or into another creature's Fighting Space.",
     "tree": "Critical Master",

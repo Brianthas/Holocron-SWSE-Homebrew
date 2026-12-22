@@ -3,6 +3,7 @@
   "_key": "!items!OEuy3hp4bihze9Be",
   "name": "Champion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/warrior.webp",
   "system": {
     "description": "You fight for protection, honor, or glory for yourself and others. You can use each of the following Actions once per encounter:",
     "tree": "Warrior",

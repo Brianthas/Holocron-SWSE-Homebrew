@@ -3,6 +3,7 @@
   "_key": "!items!cRYgFl12j7pPmWdY",
   "name": "Wealth",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lineage.webp",
   "system": {
     "description": "Each time you gain a level (including the level at which you select this Talent), you receive an amount of credits equal to 5,000 x your Class Level. You can spend these credits as you see fit.<br><br>The credits appear in a civilized, accessible location of your choice or in your private bank account.",
     "tree": "Lineage",

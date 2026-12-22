@@ -3,6 +3,7 @@
   "_key": "!items!s5eb0dQc0LrWIddO",
   "name": "Stava Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/stava-training.webp",
   "system": {
     "description": "<p>You are trained in the Stava Unarmed fighting style of the Noghri and can subdue an enemy with ease.</p><p><b>Prerequisites:</b> Martial Arts I, Running Attack</p><p><b>Effect:</b> When making a Grab attack, you are considered to be one size category larger for the purpose of determining the size of the opponent that you can Grab. If you are capable of making a Grapple attack, you are considered to be one size category larger for the purpose of determining your size modifier to Grapple checks.</p><p>When making an Unarmed Attack against a target while Charging an opponent, if your attack roll is successful, you can make an immediate Grab attack against that target as a Free Action.</p><p>You must be wearing Light Armor or no Armor to gain the benefit of this feat.</p><p><b>Special:</b> If you have the <b>Stava Expertise</b> Talent, you can add your Strength modifier and your Dexterity modifier to Grapple checks. You must be wearing Light Armor or no Armor to gain this special benefit.</p>",
     "prerequisite": {

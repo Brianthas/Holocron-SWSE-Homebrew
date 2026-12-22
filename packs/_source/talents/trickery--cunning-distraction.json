@@ -3,6 +3,7 @@
   "_key": "!items!D4ScCLtiGV8nKWZ9",
   "name": "Cunning Distraction",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trickery.webp",
   "system": {
     "description": "When you successfully Feint an opponent in combat, you can immediately move up to one-half your speed.",
     "tree": "Trickery",

@@ -3,6 +3,7 @@
   "_key": "!items!xPHA2KzoTlLefnOa",
   "name": "Improved Healing Boost",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-healer.webp",
   "system": {
     "description": "When healing somebody through <i>Vital Transfer</i>, the amount of damage healed increases by 2 points per your Class Level.",
     "tree": "Jedi Healer",

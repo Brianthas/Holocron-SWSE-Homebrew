@@ -3,6 +3,7 @@
   "_key": "!items!PG4CSfidZCjmJOqM",
   "name": "Leader of Droids",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/leader-of-droids.webp",
   "system": {
     "description": "<p>You are experienced in leading Droids, and you know how to direct them tactically.</p><p><b>Effect:</b> Whenever you provide a beneficial, Mind-Affecting effect to your allies, you may select from among these allies a number of Droids equal to your Intelligence modifier (minimum 1). The Droids you designate ignore their Mind-Affecting immunity with regards to this effect, provided they are willing to ignore this immunity.</p>",
     "prerequisite": {

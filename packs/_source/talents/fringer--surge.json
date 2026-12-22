@@ -3,6 +3,7 @@
   "_key": "!items!MINkO5kVP2YpVrYu",
   "name": "Surge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fringer.webp",
   "system": {
     "description": "Once per encounter, you can use a Swift Action to move up to your Speed.",
     "tree": "Fringer",

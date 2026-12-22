@@ -64,6 +64,14 @@ const expand = async (name, tab = "talents") => {
 /** Something with the blocks of a row's detail, read as the window is. */
 const asSheet = (name, tab) => ({ get element() { return rowOf(name, tab).querySelector(".detail"); } });
 const noPencil = !own('[data-tab="talents"] [data-action="openItem"]');
+const pictured = (img) => (img?.complete && img.naturalWidth === 256 ? img.getAttribute("src").split("/").slice(-2).join("/") : null);
+const rowPicture = (name) => pictured(rowOf(name).querySelector(".item-img"));
+await until(() => rowPicture("Toughness") && rowPicture("Dueling Stance") && rowPicture("Aggressive Negotiator"));
+const rowPictures = { feat: rowPicture("Toughness"), talent: rowPicture("Dueling Stance"), other: rowPicture("Aggressive Negotiator"),
+  play: [...actor.sheet.element.querySelectorAll('[data-list="usable"] [data-item-id]')].filter((r) => r.matches(".list-row")).map((r) => pictured(r.querySelector(".item-img"))) };
+check("a feat's row has its own picture and a talent's its tree's, loaded, on Talents & Feats and on Play",
+  rowPictures.feat === "feats/toughness.webp" && rowPictures.talent === "talents/lightsaber-combat.webp" && rowPictures.other === "talents/jedi-consular.webp"
+  && rowPictures.play.length > 0 && rowPictures.play.every(Boolean), rowPictures);
 own('[data-action="toggleMode"]').click();
 await until(() => own('[data-tab="talents"] [data-action="openItem"]'));
 /** Opens a feat or talent's window by the pencil on its row. */

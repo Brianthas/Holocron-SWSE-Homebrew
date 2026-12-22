@@ -3,6 +3,7 @@
   "_key": "!items!oRLuEwkjOCniDy5B",
   "name": "Stunning Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "When you damage an opponent with a melee attack, your opponents move an additional -1 step along the Condition Track if your damage roll result equals or exceeds the target's Damage Threshold.",
     "tree": "Brawler",

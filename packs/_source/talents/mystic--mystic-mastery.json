@@ -3,6 +3,7 @@
   "_key": "!items!pzcCzMCfzWxpibaO",
   "name": "Mystic Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mystic.webp",
   "system": {
     "description": "Whenever you gain a level, you also gain a number of additional Force Points equal to the number of Force Talents you possess (maximum +6).",
     "tree": "Mystic",

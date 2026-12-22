@@ -3,6 +3,7 @@
   "_key": "!items!VmBNgJaSBRpzRmMr",
   "name": "Fade Out",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/espionage.webp",
   "system": {
     "description": "You know how to make yourself scarce when dealing with suspicious or hostile beings. You can use your Stealth skill, not Deception, to Create a Diversion to Hide. If you are Trained in the Deception skill, you gain a +5 bonus to your skill check for the purpose to Create a Diversion to Hide.",
     "tree": "Espionage",

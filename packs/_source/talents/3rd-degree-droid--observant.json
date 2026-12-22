@@ -3,6 +3,7 @@
   "_key": "!items!DVPFGhfK48xO1CBT",
   "name": "Observant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
     "description": "You enhance your persuasiveness by applying data obtained through observation. Whenever you would fail a Persuasion check, you can roll a Perception check as a Free Action, with a DC equal to the DC of the Persuasion check. If you succeed, add +5 to the original Persuasion check result.",
     "tree": "3rd-Degree Droid",

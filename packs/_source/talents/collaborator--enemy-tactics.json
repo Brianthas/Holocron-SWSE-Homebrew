@@ -3,6 +3,7 @@
   "_key": "!items!BszlRG1GwaboTpwV",
   "name": "Enemy Tactics",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/collaborator.webp",
   "system": {
     "description": "Whenever an enemy within 12 squares of you and in your line of sight receives an insight or morale bonus from any source, you can also gain that bonus, subject to all the same limitations as the bonus provided to that enemy.",
     "tree": "Collaborator",

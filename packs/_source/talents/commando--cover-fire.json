@@ -3,6 +3,7 @@
   "_key": "!items!cQciaXLKOferypOR",
   "name": "Cover Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "When you make a ranged attack with a Pistol or Rifle, all allies within 6 squares of you when you made the attack gain a +1 bonus to Reflex Defense until the start of your next turn. Allies within range don't need to be within your line of sight to gain the bonus.",
     "tree": "Commando",

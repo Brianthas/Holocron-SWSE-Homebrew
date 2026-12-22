@@ -3,6 +3,7 @@
   "_key": "!items!12KAhgKRJG9tMELz",
   "name": "Pick a Fight",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "During the Surprise Round, you and all allies within 6 squares of you gain a +1 morale bonus on attack rolls. Additionally, until the end of the encounter, you retain this bonus to attack rolls against any target you or your allies damage during the Surprise Round.",
     "tree": "Brawler",

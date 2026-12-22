@@ -3,6 +3,7 @@
   "_key": "!items!bMHDGR6Dh1PE9Fu2",
   "name": "Bomb Thrower",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/revolutionary.webp",
   "system": {
     "description": "You are skilled in making and handling impromptu Explosives. You gain a +5 bonus to Mechanics checks to Handle Explosives. In addition, you can spend a Full-Round Action to craft the equivalent of a Frag Grenade from spare parts you have on hand. You must have access to the appropriate supplies, such as an old blaster, a Tool Kit, or materials found inside a hangar bay.",
     "tree": "Revolutionary",

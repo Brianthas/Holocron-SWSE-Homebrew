@@ -3,6 +3,7 @@
   "_key": "!items!imlTRgoCD6aiauHP",
   "name": "Slip By",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/opportunist.webp",
   "system": {
     "description": "When you damage a target, until the beginning of your next turn, you can move through that target's space. Moving through the target's space might still provoke Attacks of Opportunity as normal, and you must end your movement in a legal space.",
     "tree": "Opportunist",

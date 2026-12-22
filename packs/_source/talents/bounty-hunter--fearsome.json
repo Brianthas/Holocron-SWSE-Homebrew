@@ -3,6 +3,7 @@
   "_key": "!items!sXjzraqFPPdh35Vf",
   "name": "Fearsome",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "Your reputation precedes you, striking fear in your target. Any opponent within 6 squares whose level is equal to or less than your Heroic Level takes a -1 penalty on attack rolls made against you.",
     "tree": "Bounty Hunter",

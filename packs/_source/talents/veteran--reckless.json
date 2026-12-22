@@ -3,6 +3,7 @@
   "_key": "!items!q07WalxhALO5bBbn",
   "name": "Reckless",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/veteran.webp",
   "system": {
     "description": "You know from first-hand experience that victory goes to those willing to take a chance. You can add your Wisdom bonus (minimum +1) to the damage roll when you make a successful Charge attack.",
     "tree": "Veteran",

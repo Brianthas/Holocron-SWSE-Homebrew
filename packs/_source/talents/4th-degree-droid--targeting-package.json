@@ -3,6 +3,7 @@
   "_key": "!items!90reGwbfbDVVAp6N",
   "name": "Targeting Package",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/4th-degree-droid.webp",
   "system": {
     "description": "You can take two consecutive Swift Actions in the same round to activate special targeting software. When you do so, you gain a +2 bonus on attack rolls and damage rolls on your next attack if your target is at Point-Blank Range (or within reach for melee attacks) and within line of sight. You lose the benefit of this Talent if you lose line of sight to your target or if you take any other action before making your attack. The effect of this Talent stacks with that of the Point-Blank Shot Feat.",
     "tree": "4th-Degree Droid",

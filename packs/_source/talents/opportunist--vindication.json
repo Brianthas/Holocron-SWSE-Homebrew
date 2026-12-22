@@ -3,6 +3,7 @@
   "_key": "!items!qYvbeVtaoAha7F0X",
   "name": "Vindication",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/opportunist.webp",
   "system": {
     "description": "When an enemy you have damaged is reduced to 0 Hit Points or moved to the bottom of the Condition Track, your next attack made before the end of the encounter deals +1 die of damage.",
     "tree": "Opportunist",

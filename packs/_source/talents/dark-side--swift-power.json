@@ -3,6 +3,7 @@
   "_key": "!items!QqiUrNfZonMTYMdX",
   "name": "Swift Power",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side.webp",
   "system": {
     "description": "Once per day, you can use a Force Power that normally takes a Standard Action or a Move Action as a Swift Action.",
     "tree": "Dark Side",

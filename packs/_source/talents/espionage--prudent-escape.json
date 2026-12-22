@@ -3,6 +3,7 @@
   "_key": "!items!uNpmNGymWDNGwDmc",
   "name": "Prudent Escape",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/espionage.webp",
   "system": {
     "description": "Whenever you reduce a target to 0 Hit Points or otherwise render a creature unconscious, you can choose two allies within 6 squares of you and within your line of sight. You and the allies you chose can immediately move up to their Speeds as a Reaction. This movement does not provoke Attacks of Opportunity.",
     "tree": "Espionage",

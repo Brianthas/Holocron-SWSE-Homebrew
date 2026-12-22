@@ -3,6 +3,7 @@
   "_key": "!items!vTcXqy32ImAtUdso",
   "name": "Lucky Stop",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "A successful hit against you is mitigated by an item you just happen to be wearing or carrying, or glances off your armor or clothing in just the right way. Once per encounter, as a Reaction, you can negate the damage from a single attack that would normally reduce you to 0 Hit Points.",
     "tree": "Fortune",

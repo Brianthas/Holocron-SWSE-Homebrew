@@ -3,6 +3,7 @@
   "_key": "!items!FMUeG6EE9f0a1toe",
   "name": "Reverse Strength",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "You know how to use an opponent's strength against it. Whenever you successfully Grapple an opponent, you deal damage equal to the opponent's Strength modifier (minimum 1 point).",
     "tree": "Brawler",

@@ -3,6 +3,7 @@
   "_key": "!items!E9wOitAPs03VCWNa",
   "name": "Battlefield Medic",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advanced-medicine.webp",
   "system": {
     "description": "You can use the First Aid application of the Treat Injury skill on a creature as a Standard Action instead of a Full-Round Action.",
     "tree": "Advanced Medicine",

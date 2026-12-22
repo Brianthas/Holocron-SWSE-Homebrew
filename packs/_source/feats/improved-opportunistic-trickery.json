@@ -3,6 +3,7 @@
   "_key": "!items!w0mo4Lt1WK25OWHW",
   "name": "Improved Opportunistic Trickery",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/improved-opportunistic-trickery.webp",
   "system": {
     "description": "<p>When your opponent lets down its guard, you open it up to additional attacks.</p><p><b>Prerequisites:</b> Combat Reflexes, Opportunistic Trickery</p><p><b>Effect:</b> Whenever an opponent provokes an Attack of Opportunity from you, once per turn you can sacrifice the attack to reduce the target's Reflex Defense by 5 until the end of the target's next turn.</p>",
     "prerequisite": {

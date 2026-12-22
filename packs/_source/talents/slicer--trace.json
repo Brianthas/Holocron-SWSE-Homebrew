@@ -3,6 +3,7 @@
   "_key": "!items!XjhieLlAdHMm1bMU",
   "name": "Trace",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
     "description": "You can substitute your Use Computer Skill for any Gather Information check as long as you have access to a computer network.",
     "tree": "Slicer",

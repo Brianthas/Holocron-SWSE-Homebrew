@@ -3,6 +3,7 @@
   "_key": "!items!XzidgIGmvM10vGD3",
   "name": "Mercenary's Teamwork",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mercenary.webp",
   "system": {
     "description": "You gain a +2 bonus to damage rolls for each ally that has damaged your target since the end of your last turn (to a maximum of +10).",
     "tree": "Mercenary",

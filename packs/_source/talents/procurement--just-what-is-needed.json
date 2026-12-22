@@ -3,6 +3,7 @@
   "_key": "!items!mXPNmQ9RSxEp203F",
   "name": "Just What is Needed",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/procurement.webp",
   "system": {
     "description": "You have a knack for finding the best quality replacement parts for broken Equipment. Whenever you use the Repair application of the Mechanics skill, you restore an extra 1d8 Hit Points with a successful Mechanics check, in addition to what you would normally restore.<br><br>If you use the Aid Another Action to assist an ally with Repairs, that ally also Repairs an extra 1d8 Hit Points with a successful Mechanics check. Any ally can only benefit from this Talent once per Mechanics check, regardless of how many allies with this Talent aid on the check.",
     "tree": "Procurement",

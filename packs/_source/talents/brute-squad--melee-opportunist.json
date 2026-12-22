@@ -3,6 +3,7 @@
   "_key": "!items!a5Vs1l3ektzf0Ar7",
   "name": "Melee Opportunist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brute-squad.webp",
   "system": {
     "description": "Once per encounter, when an ally makes a successful melee attack against a target adjacent to you, you can make a melee attack against that target as a Reaction, with a +2 bonus on the attack roll.",
     "tree": "Brute Squad",

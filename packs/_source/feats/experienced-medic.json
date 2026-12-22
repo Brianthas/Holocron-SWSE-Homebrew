@@ -3,6 +3,7 @@
   "_key": "!items!NLzOPXi3jyRHpv6l",
   "name": "Experienced Medic",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/experienced-medic.webp",
   "system": {
     "description": "<p>You have spent so much time on the battlefield that patching up wounded allies has become second nature to you.</p><p><b>Prerequisite:</b> Trained in Treat Injury</p><p><b>Effect:</b> You can perform Surgery on a number of creatures equal to your Intelligence modifier (minimum 2) simultaneously. You make Treat Injury checks for each individual creature as normal.</p>",
     "prerequisite": {

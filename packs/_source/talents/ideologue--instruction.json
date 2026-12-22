@@ -3,6 +3,7 @@
   "_key": "!items!Gp6MVrzlAQpB9r02",
   "name": "Instruction",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ideologue.webp",
   "system": {
     "description": "Once per encounter, as a Standard Action, you can boost the competence of one of your allies within 6 squares. That individual gains the ability to make a single Skill Check using your Skill modifier (except Use the Force); this Skill Check must be made before the end of the encounter, or the benefit is lost.<br><br>You can select this Talent multiple times. Each time you do so, you gain one additional use of this Talent per encounter.",
     "tree": "Ideologue",

@@ -3,6 +3,7 @@
   "_key": "!items!dgc9ltFpluGGn2jv",
   "name": "Vengeful Spirits",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
     "description": "Once per encounter, you can spend a Force Point as a Standard Action to call upon the vengeful spirits of the ancient Sith. Doing so grants you 3 Followers with the Vengeful Spirit Template. These Followers appear in any unoccupied square adjacent to you, and last until the end of the encounter (at which point they vanish).",
     "tree": "Sith",

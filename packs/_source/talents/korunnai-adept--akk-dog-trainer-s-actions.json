@@ -3,6 +3,7 @@
   "_key": "!items!e0K1oPvqxUEBJlOG",
   "name": "Akk Dog Trainer's Actions",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/korunnai-adept.webp",
   "system": {
     "description": "You and your Akk Dog have bonded through The Force and can fight in concert. You can use any of the followers Actions on your turn:",
     "tree": "Korunnai Adept",

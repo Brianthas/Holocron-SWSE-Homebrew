@@ -3,6 +3,7 @@
   "_key": "!items!9wnl3K6fVvhBOUsF",
   "name": "Impel Ally II",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "You can spend two Swift Actions to grant one ally the ability to take a Standard Action or Move Action. The ally must move immediately on your turn, before you do anything else, or else the opportunity is wasted.",
     "tree": "Mastermind",

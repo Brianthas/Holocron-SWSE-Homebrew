@@ -3,6 +3,7 @@
   "_key": "!items!KpZKrgh8bJDaq4sk",
   "name": "Psychic Defenses",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/telepath.webp",
   "system": {
     "description": "Whenever another creature targets you with a Force Power with the [<i>Mind-Affecting</i>] descriptor, it automatically takes Force damage equal to 1d6 x your Wisdom modifier (minimum x1).",
     "tree": "Telepath",

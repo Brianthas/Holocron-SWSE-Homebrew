@@ -3,6 +3,7 @@
   "_key": "!items!v60bHW4l1zGP1DVB",
   "name": "Presence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/influence.webp",
   "system": {
     "description": "You can make a Persuasion check to Intimidate a creature as a Standard Action (instead of a Full-Round Action).",
     "tree": "Influence",

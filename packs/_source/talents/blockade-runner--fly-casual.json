@@ -3,6 +3,7 @@
   "_key": "!items!5fxrcXdbk7GVbJqF",
   "name": "Fly Casual",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/blockade-runner.webp",
   "system": {
     "description": "When making a Deception check to perform Starship Deception, you may reroll the check, keeping the better of the two results.",
     "tree": "Blockade Runner",

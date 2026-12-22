@@ -3,6 +3,7 @@
   "_key": "!items!9fFyH740Uyuq7Syr",
   "name": "Allure",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/influence.webp",
   "system": {
     "description": "You may reroll any Deception check to activate <b>Seducer</b> or any Persuasion check to Change Attitude, but the result of the reroll must be accepted, even if it is worse.",
     "tree": "Influence",

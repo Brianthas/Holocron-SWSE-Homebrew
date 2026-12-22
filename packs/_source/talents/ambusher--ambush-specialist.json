@@ -3,6 +3,7 @@
   "_key": "!items!p3AqfFPqbbA6FcRN",
   "name": "Ambush Specialist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ambusher.webp",
   "system": {
     "description": "If you are not Surprised on the first round of combat in an encounter, you can treat the first round of combat as if it were the Surprise Round for the purposes of Talents and Feats that trigger only during the Surprise Round.<br><br>Additionally, during the Surprise Round as a Free Action you can designate a target as your Prime Target. You gain a +2 morale bonus to attack rolls against your Prime Target until the end of the encounter.",
     "tree": "Ambusher",

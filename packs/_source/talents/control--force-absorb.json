@@ -3,6 +3,7 @@
   "_key": "!items!rdAfO9AbDkaaOBbc",
   "name": "Force Absorb",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "Whenever you successfully negate a Force Power using the <i>Rebuke</i> power, you immediately gain one temporary Force Point which can only be used to regain a spent Force Power or to activate a Force Talent.",
     "tree": "Control",

@@ -3,6 +3,7 @@
   "_key": "!items!PgrsVFpyTiS2Yhlt",
   "name": "Linked Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jensaarai-defender.webp",
   "system": {
     "description": "As a Swift Action, you can take a penalty of up to -5 on your attack roll and add the same number (up to +5) as a Force bonus to an ally's Reflex Defense, provided the ally is within your line of sight when you activate this talent.<br><br>The bonus you confer cannot exceed your Base Attack Bonus. The changes to your attack rolls and your ally's Reflex Defense last until the start of your next turn.",
     "tree": "Jensaarai Defender",

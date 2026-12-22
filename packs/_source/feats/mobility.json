@@ -3,6 +3,7 @@
   "_key": "!items!gC2FyfG2sDVeeOYE",
   "name": "Mobility",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/mobility.webp",
   "system": {
     "description": "<p>You are skilled at moving past opponents and avoiding opportunistic attacks.</p><p><b>Prerequisites:</b> Dexterity 13, Dodge</p><p><b>Effect:</b> You get a +5 dodge bonus to Reflex Defense against Attacks of Opportunity caused when you move out of or into a threatened area.</p><p><b>Special:</b> A situation that makes you lose your Dexterity bonus to Reflex Defense (If any) also makes you lose dodge bonuses. Dodge bonuses also stack with each other, unlike most other types of bonuses.</p>",
     "prerequisite": {

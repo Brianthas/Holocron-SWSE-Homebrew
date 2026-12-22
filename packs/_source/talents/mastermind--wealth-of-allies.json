@@ -3,6 +3,7 @@
   "_key": "!items!0wdO9ye6eztFtBC9",
   "name": "Wealth of Allies",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "Whenever one of your minions is killed, he or she is replaced by another minion of the same level. This replacement occurs 24 hours later.",
     "tree": "Mastermind",

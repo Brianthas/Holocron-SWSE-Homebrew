@@ -3,6 +3,7 @@
   "_key": "!items!wwhLl2sbLGNPpbHA",
   "name": "Exotic Weapon Proficiency",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/exotic-weapon-proficiency.webp",
   "system": {
     "description": "<p>You are skilled at wielding an unusual weapon with ease, allowing you to utilize it in combat more effectively.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> Select a single weapon from either the Exotic Weapons (Melee) or Exotic Weapons (Ranged) weapon groups; you make attack rolls with the selected weapon without penalty.</p><p><b>Normal:</b> A character who uses a weapon without being proficient with it takes a -5 penalty to attack rolls.</p><p><b>Special:</b> You can gain this Feat multiple times. Each time you take this Feat, it applies to a different Exotic Weapon.</p>",
     "prerequisite": {

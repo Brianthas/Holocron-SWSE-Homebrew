@@ -3,6 +3,7 @@
   "_key": "!items!h5rTNQ463GweIWTi",
   "name": "Gang Leader",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brute-squad.webp",
   "system": {
     "description": "Once per encounter, when you make a Persuasion check to Intimidate, you gain a +1 bonus on the check for every ally within 6 squares of you and in the target's line of sight (maximum +5 bonus).",
     "tree": "Brute Squad",

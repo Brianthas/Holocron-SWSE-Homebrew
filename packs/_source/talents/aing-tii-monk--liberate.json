@@ -3,6 +3,7 @@
   "_key": "!items!8n0HfGSVdOVM2UyK",
   "name": "Liberate",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/aing-tii-monk.webp",
   "system": {
     "description": "You can spend a Force Point as a Swift Action to designate one ally within 12 squares of you and in your line of sight that is currently Grabbed, Grappled, or Immobilized; that target automatically escapes from the Grab or Grapple (or the Immobilization effect is removed), and the target can move up to half its Speed immediately as a Reaction.<br><br>This movement does not provoke Attacks of Opportunity.",
     "tree": "Aing-Tii Monk",

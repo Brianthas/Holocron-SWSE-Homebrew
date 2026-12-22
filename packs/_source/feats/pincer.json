@@ -3,6 +3,7 @@
   "_key": "!items!giNI3setznw2nnAd",
   "name": "Pincer",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/pincer.webp",
   "system": {
     "description": "<p>You use your mechanical strength to restrain and damage enemies.</p><p><b>Prerequisites:</b> Droid, Claw or Hand Appendage, Base Attack Bonus +1, Pin, Crush</p><p><b>Effect:</b> When you successfully Pin an enemy, you can maintain the Pin beyond 1 round and can make subsequent Grapple checks against the Pinned enemy as a Swift Action. You can apply the Crush Feat whenever your subsequent checks are successful.</p><p><b>Normal:</b> Grapple checks are a Standard Action. The Pin Feat must be rerolled each round as a new Grapple check.</p><p><b>Special:</b> You must have a Claw or Hand Appendage to use this Feat.</p>",
     "prerequisite": {

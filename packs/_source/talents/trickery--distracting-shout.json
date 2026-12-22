@@ -3,6 +3,7 @@
   "_key": "!items!3qYGG0V7KgvSuqNr",
   "name": "Distracting Shout",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trickery.webp",
   "system": {
     "description": "Once per encounter, as a Reaction to one of your allies being attacked, you can make a Deception check, replacing the Defense Scores of that ally with the result of your Deception check for the resolution of that attack. If any Defense Scores are higher than the Deception check result, your ally can use that Defense Score instead. If the attack still hits, this does not count as the one use per encounter aspect of this Talent.",
     "tree": "Trickery",

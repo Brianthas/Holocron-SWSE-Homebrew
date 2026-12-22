@@ -3,6 +3,7 @@
   "_key": "!items!DXJ86ddfMZpg6V4U",
   "name": "Wary Defender",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/wary-defender.webp",
   "system": {
     "description": "<p>Even in the heat of battle you can bolster yourself against nearly anything that comes your way.</p><p><b>Effect:</b> When you use the Fight Defensively Action, you gain a +2 competence bonus to your Fortitude Defense and Will Defense until the beginning of your next turn.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!PzfgyzTCPGCnSF4v",
   "name": "Rapid Reload",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/republic-commando.webp",
   "system": {
     "description": "You can retrieve a stored Energy Cell or Power Pack and reload your Weapon as a single Swift Action.",
     "tree": "Republic Commando",

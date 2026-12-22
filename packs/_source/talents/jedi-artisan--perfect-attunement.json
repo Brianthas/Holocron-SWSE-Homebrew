@@ -3,6 +3,7 @@
   "_key": "!items!kxeDVGSdMcXxQbhB",
   "name": "Perfect Attunement",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-artisan.webp",
   "system": {
     "description": "Whenever you spend a Force Point to add to a Lightsaber attack roll made with a Lightsaber you built, you can add that same amount to the damage roll if the attack hits.",
     "tree": "Jedi Artisan",

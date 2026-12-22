@@ -3,6 +3,7 @@
   "_key": "!items!zueaYFFb8EWRyWct",
   "name": "Hardiness",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/believer-disciple.webp",
   "system": {
     "description": "You can spend a Force Point to reduce the number of Swift Actions it takes you to move +1 step along to Condition Track by one.",
     "tree": "Believer Disciple",

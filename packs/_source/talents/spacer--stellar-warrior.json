@@ -3,6 +3,7 @@
   "_key": "!items!weRTDHE2RpOxhJsI",
   "name": "Stellar Warrior",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spacer.webp",
   "system": {
     "description": "Whenever you roll a Natural 20 on an attack roll made aboard a Starship, you gain one temporary Force Point. If the Force Point is not used before the end of the encounter, it is lost. This Talent works with both Weapon Systems and personal weapons used aboard a Starship.",
     "tree": "Spacer",

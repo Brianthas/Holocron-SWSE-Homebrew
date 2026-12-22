@@ -3,6 +3,7 @@
   "_key": "!items!HyyKMnMYzLoNp72J",
   "name": "Improved Companion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
     "description": "Your <b>Animal Companion</b> gains an additional Beast Trait or natural weapon, or may raise a single Ability Score or Natural Armor bonus by one point.",
     "tree": "Beastwarden",

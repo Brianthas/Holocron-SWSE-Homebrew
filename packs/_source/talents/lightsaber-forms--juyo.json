@@ -3,6 +3,7 @@
   "_key": "!items!tvXdehTYauuhXonu",
   "name": "Juyo",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "Once per encounter, you may spend a Force Point as a Swift Action to designate a single opponent in your line of sight. For the remainder of the encounter, you may reroll your first attack roll each round against that opponent, keeping the better of the two results.",
     "tree": "Lightsaber Forms",

@@ -3,6 +3,7 @@
   "_key": "!items!hdDMvQSZeTtM3Tq3",
   "name": "Shield Gauntlet Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/kilian-ranger.webp",
   "system": {
     "description": "Once per turn as a Reaction, you can gain a +2 deflection bonus to your Reflex Defense against any one ranged attack. To use this Talent, you must be wearing an active Shield Gauntlet, you must be aware of the attack, and you must not be Flat-Footed.",
     "tree": "Kilian Ranger",

@@ -3,6 +3,7 @@
   "_key": "!items!M5iCClbHgZblMMOk",
   "name": "Silicon Mind",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/iron-knight.webp",
   "system": {
     "description": "Other Force-users have a difficult time knowing how to influence you. You can spend a Force Point as a Reaction to gain a bonus to your Will Defense equal to your Charisma modifier (minimum +1) against all Use the Force checks until the end of your next turn.",
     "tree": "Iron Knight",

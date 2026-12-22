@@ -3,6 +3,7 @@
   "_key": "!items!hL8mqVw8NLGTayHT",
   "name": "Melee Brute",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brute-squad.webp",
   "system": {
     "description": "When you make a melee attack against a target that has one or more of your allies adjacent to it, compare the result to the target's Fortitude Defense as well as its Reflex Defense. If the attack hits both Defenses, the target's Speed is reduced by 2 squares and it takes a -2 penalty to its Reflex Defense until the end of your next turn.",
     "tree": "Brute Squad",

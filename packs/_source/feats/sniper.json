@@ -3,6 +3,7 @@
   "_key": "!items!khJpTxrFaHQEEC5O",
   "name": "Sniper",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/sniper.webp",
   "system": {
     "description": "<p>You are particularly adept at hitting the right target in a crowd.</p><p><b>Prerequisites:</b> Point-Blank Shot, Precise Shot, Base Attack Bonus +4</p><p><b>Effect:</b> You always ignore Soft Cover (that is, Cover provided by a character, creature, or Droid) when you make a ranged attack.</p><p><b>Normal:</b> You can only ignore Cover if you Aim before making a ranged attack.</p>",
     "prerequisite": {

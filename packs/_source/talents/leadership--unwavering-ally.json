@@ -3,6 +3,7 @@
   "_key": "!items!cyAS0BQxwURtIQnj",
   "name": "Unwavering Ally",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/leadership.webp",
   "system": {
     "description": "Once per turn, as a Swift Action, you can designate one ally within your line of sight who can hear and understand you. Until the start of your next turn, that ally becomes immune to all effects that render the ally Flat-Footed or that deny the ally a Dexterity bonus to his or her Reflex Defense.",
     "tree": "Leadership",

@@ -3,6 +3,7 @@
   "_key": "!items!qT9hgBKXen3XIAdi",
   "name": "Bothan Will",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/bothan-will.webp",
   "system": {
     "description": "<p>You epitomize the legendary willpower and resolve of the Bothan people.</p><p><b>Prerequisite:</b> Bothan</p><p><b>Effect:</b> Whenever an attack or Skill Check targets your Will Defense and fails to equal or exceed it, you gain a +2 circumstance bonus to your Will Defense until the start of your next turn</p>",
     "prerequisite": {

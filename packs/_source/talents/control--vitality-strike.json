@@ -3,6 +3,7 @@
   "_key": "!items!25o3XZ6reMrSeO8r",
   "name": "Vitality Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "Whenever you score a Critical Hit on an attack, you gain Bonus Hit Points equal to your Character Level. Bonus Hit Points are consumed before normal Hit Points, and unused Bonus Hit Points go away at the end of the encounter. Bonus Hit Points from multiple sources do not stack.",
     "tree": "Control",

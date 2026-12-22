@@ -3,6 +3,7 @@
   "_key": "!items!QUsAC45M7vYfmOkn",
   "name": "Bolstered Numbers",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/rebel-recruiter.webp",
   "system": {
     "description": "Whenever you successfully use <b>Recruit Enemy</b> on a target, you and all allies within line of sight gain a +2 morale bonus to attack rolls until the end of the encounter.",
     "tree": "Rebel Recruiter",

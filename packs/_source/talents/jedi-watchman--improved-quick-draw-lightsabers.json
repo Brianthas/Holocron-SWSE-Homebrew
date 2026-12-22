@@ -3,6 +3,7 @@
   "_key": "!items!ML2EFRA0cvjIzJT5",
   "name": "Improved Quick Draw (Lightsabers)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-watchman.webp",
   "system": {
     "description": "If you are carrying a Lightsaber (either in your hand or at your belt), you can draw the Lightsaber, ignite it, and make a single attack during the Surprise Round, even if you are Surprised. If you are not Surprised, you can take any single Action of your choice, as normal.<br><br>Additionally, once per turn you may draw and ignite a Lightsaber as a Free Action on your turn.",
     "tree": "Jedi Watchman",

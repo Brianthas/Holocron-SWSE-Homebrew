@@ -3,6 +3,7 @@
   "_key": "!items!Q7ogZaOKKfEwsfTg",
   "name": "Piercing Hit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-scout.webp",
   "system": {
     "description": "You are skilled at fighting armored characters, taking advantage of their weaknesses. You can use each of the following Actions once per encounter:",
     "tree": "Master Scout",

@@ -3,6 +3,7 @@
   "_key": "!items!VOznQW9ZutaXY3n0",
   "name": "Synchronized Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunner.webp",
   "system": {
     "description": "Once per encounter, you may ready to fire a single weapon at the same target as an ally, and you coordinate with a single weapon of your ally.<br><br>If both attacks hit, you add the damage of the two weapons together before applying the target's Shield Rating or Damage Reduction, and treat it as a single attack for purposes of exceeding the target's Damage Threshold.",
     "tree": "Gunner",

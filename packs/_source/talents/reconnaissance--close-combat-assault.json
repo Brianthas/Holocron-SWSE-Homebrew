@@ -3,6 +3,7 @@
   "_key": "!items!219ktuBroxTJDO7w",
   "name": "Close-Combat Assault",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/reconnaissance.webp",
   "system": {
     "description": "Each of your Followers gains the Point-Blank Shot Feat.",
     "tree": "Reconnaissance",

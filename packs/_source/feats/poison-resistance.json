@@ -3,6 +3,7 @@
   "_key": "!items!8z2QJ3HfVqhYs599",
   "name": "Poison Resistance",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/poison-resistance.webp",
   "system": {
     "description": "<p>You are naturally more resistant to the effects of Poison.</p><p><b>Prerequisite:</b> Constitution 13</p><p><b>Effect:</b> You gain a +5 bonus to your Fortitude Defense when attacked by Poison. If the attack succeeds, you take only half damage.</p>",
     "prerequisite": {

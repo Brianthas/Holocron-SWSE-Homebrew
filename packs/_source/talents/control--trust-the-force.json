@@ -3,6 +3,7 @@
   "_key": "!items!kLCbqmjCDTnZOnJc",
   "name": "Trust the Force",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "Once per day, you can spend a Force Point as a Free Action to treat the next attack roll or skill check you make during your current turn as a modified 20, in effect Taking 20 on the roll, even if you would normally be prevented from doing so.",
     "tree": "Control",

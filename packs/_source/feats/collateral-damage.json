@@ -3,6 +3,7 @@
   "_key": "!items!EbdpPveh1vNftmFt",
   "name": "Collateral Damage",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/collateral-damage.webp",
   "system": {
     "description": "<p>Your hail of fire can catch secondary targets in your firing arc.</p><p><b>Prerequisites:</b> Rapid Shot, Base Attack Bonus +6</p><p><b>Effect:</b> When you deal damage with a single, non-Area Attack using the Rapid Shot Feat, once per turn on your turn, you can immediately make a second attack at a -2 penalty against a second target within 2 squares of the first. If this attack hits, you deal half the original attack's damage to that target.</p>",
     "prerequisite": {

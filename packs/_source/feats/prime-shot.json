@@ -3,6 +3,7 @@
   "_key": "!items!Mrxrx0Tfj4qiuGeg",
   "name": "Prime Shot",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/prime-shot.webp",
   "system": {
     "description": "<p>You know how to handle an enemy when none of your allies is closer.</p><p><b>Prerequisite:</b> Point-Blank Shot</p><p><b>Effect:</b> If none of your allies are closer to your target than you are when you make a ranged attack, you gain a +1 circumstance bonus to the attack roll. Your target must be at Short Range or closer to gain this bonus.</p>",
     "prerequisite": {

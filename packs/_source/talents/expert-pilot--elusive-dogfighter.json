@@ -3,6 +3,7 @@
   "_key": "!items!SMvMDJHdXP806gcu",
   "name": "Elusive Dogfighter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "When engaged in a Dogfight, any enemy pilot engaged in the same Dogfight takes a -10 penalty on attack rolls when you succeed on the opposed Pilot check.",
     "tree": "Expert Pilot",

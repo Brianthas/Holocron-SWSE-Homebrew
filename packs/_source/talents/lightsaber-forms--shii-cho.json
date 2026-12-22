@@ -3,6 +3,7 @@
   "_key": "!items!VfBjhqZ2aP14dv0l",
   "name": "Shii-Cho",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "When using the <b>Block</b> or <b>Deflect</b> Talents, you only take a -2 penalty on your Use the Force check for every previous <b>Block</b> or <b>Deflect</b> attempt since your last turn.",
     "tree": "Lightsaber Forms",

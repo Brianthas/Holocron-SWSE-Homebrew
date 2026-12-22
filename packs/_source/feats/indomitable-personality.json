@@ -3,6 +3,7 @@
   "_key": "!items!hIpOd04rCGXTuLw9",
   "name": "Indomitable Personality",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/indomitable-personality.webp",
   "system": {
     "description": "<p>Your powerful personality helps you cope with attacks that assault your will.</p><p><b>Prerequisite:</b> Charisma 13</p><p><b>Effect:</b> Once per encounter, you can add your Charisma modifier to your Will Defense as a Reaction; this benefit lasts until the end of your next turn.</p>",
     "prerequisite": {

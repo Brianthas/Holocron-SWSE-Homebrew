@@ -3,6 +3,7 @@
   "_key": "!items!hfPVDZC3yBhmlfa0",
   "name": "Risk for Reward",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/recklessness.webp",
   "system": {
     "description": "Once per turn, when an enemy damages you with an Attack of Opportunity, you can make a single melee or ranged attack against a target in range as a Reaction.",
     "tree": "Recklessness",

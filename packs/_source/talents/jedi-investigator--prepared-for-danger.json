@@ -3,6 +3,7 @@
   "_key": "!items!p8fSdnkfnWtDZePh",
   "name": "Prepared for Danger",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-investigator.webp",
   "system": {
     "description": "Whenever you have at least one unspent <i>Farseeing</i> Force Power in your Force Power Suite, you can spend that <i>Farseeing</i> Force Power to regain any one other Force Power as a Swift Action.",
     "tree": "Jedi Investigator",

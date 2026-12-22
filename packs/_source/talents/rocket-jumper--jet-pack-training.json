@@ -3,6 +3,7 @@
   "_key": "!items!SeqQaYe37afoCE2i",
   "name": "Jet Pack Training",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/rocket-jumper.webp",
   "system": {
     "description": "You can activate a Jet Pack as a Free Action on your turn. You need not make Pilot checks to land safely with a Jet Pack.",
     "tree": "Rocket Jumper",

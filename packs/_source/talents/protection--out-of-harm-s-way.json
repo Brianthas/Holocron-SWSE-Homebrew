@@ -3,6 +3,7 @@
   "_key": "!items!TfBAYpdy8cQaotu4",
   "name": "Out of Harm's Way",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/protection.webp",
   "system": {
     "description": "As a Move Action, you allow one ally within 6 squares of you to move up to its Speed, provided the ally ends its movement adjacent to you. This movement does not provoke Attacks of Opportunity.",
     "tree": "Protection",

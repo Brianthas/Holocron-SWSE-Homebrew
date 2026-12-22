@@ -3,6 +3,7 @@
   "_key": "!items!LmBWkk0CEwjD3A5q",
   "name": "Recovering Surge",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/recovering-surge.webp",
   "system": {
     "description": "<p>When you get back into the fight, you do not let your wounds hamper you.</p><p><b>Effect:</b> When you catch a Second Wind, you move +1 step on the Condition Track.</p>",
     "prerequisite": {

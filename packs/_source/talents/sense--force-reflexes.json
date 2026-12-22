@@ -3,6 +3,7 @@
   "_key": "!items!hptYBwgi661O8UGD",
   "name": "Force Reflexes",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "When activating a Starship Maneuver, you may spend a Force Point to reroll your Pilot check, keeping the better of the two results.",
     "tree": "Sense",

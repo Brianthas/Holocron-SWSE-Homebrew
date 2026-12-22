@@ -3,6 +3,7 @@
   "_key": "!items!G3V8HS1Ki3cgU66I",
   "name": "Personal Vendetta",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gladiatorial-combat.webp",
   "system": {
     "description": "As a Swift Action, you can taunt all opponents within 12 squares and line of sight; on their next turn, these opponents take a -2 penalty on attack rolls made against any target other than you.<br><br>This is a Mind-Affecting effect.",
     "tree": "Gladiatorial Combat",

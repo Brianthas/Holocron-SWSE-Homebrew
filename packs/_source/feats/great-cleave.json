@@ -3,6 +3,7 @@
   "_key": "!items!kMagrBynnQhU1Pvh",
   "name": "Great Cleave",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/great-cleave.webp",
   "system": {
     "description": "<p>You can wield a melee weapon with such power that you can strike multiple times when you drop your opponents.</p><p><b>Prerequisites:</b> Strength 13, Cleave, Power Attack, Base Attack Bonus +4.</p><p><b>Effect:</b> As the Cleave Feat, except that you have no limit to the number of times you can use it per round.</p>",
     "prerequisite": {

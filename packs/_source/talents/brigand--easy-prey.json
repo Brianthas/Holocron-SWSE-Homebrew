@@ -3,6 +3,7 @@
   "_key": "!items!GJjsNv6cAgCSLo6B",
   "name": "Easy Prey",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brigand.webp",
   "system": {
     "description": "When you make an attack as a Standard Action and successfully hit an enemy, you can choose to reduce the damage you deal by half. That target is then denied its Dexterity bonus to its Reflex Defense against your attacks until the end of your next turn.",
     "tree": "Brigand",

@@ -3,6 +3,7 @@
   "_key": "!items!ZDJzaMZ6EZZQABkf",
   "name": "Greater Weapon Specialization (Lightsabers)",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/duelist.webp",
   "system": {
     "description": "You gain a +2 bonus on melee damage rolls with Lightsabers. This bonus stacks with the bonus granted by the <b>Weapon Specialization (Lightsabers)</b> Talent.",
     "tree": "Duelist",

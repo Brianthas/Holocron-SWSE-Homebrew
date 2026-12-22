@@ -3,6 +3,7 @@
   "_key": "!items!uguhALpB1p0hJqfa",
   "name": "Renew Vision",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "Once per encounter, you can regain all expended uses of the <i>Farseeing</i> Force Power as a Swift Action.",
     "tree": "Jedi Consular",

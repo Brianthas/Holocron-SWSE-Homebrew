@@ -3,6 +3,7 @@
   "_key": "!items!KSX1fzpAs9bCCLej",
   "name": "Impart Knowledge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-archivist.webp",
   "system": {
     "description": "You can Aid Another on the Knowledge checks of an ally within 6 squares of you as a Reaction for Knowledge skills you are Trained in.",
     "tree": "Jedi Archivist",

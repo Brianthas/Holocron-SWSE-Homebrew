@@ -3,6 +3,7 @@
   "_key": "!items!ru3Wy9Gnb8HLabi0",
   "name": "Knowledge is Strength",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bothan-spynet.webp",
   "system": {
     "description": "As a Swift Action, you can designate a single target within line of sight and make a Knowledge (Galactic Lore) check against a DC equal to 15 + the target's CL. If the check is successful, for the remainder of the encounter you gain a +2 morale bonus on attack rolls against that target.",
     "tree": "Bothan SpyNet",

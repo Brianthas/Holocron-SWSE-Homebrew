@@ -3,6 +3,7 @@
   "_key": "!items!N2HDxp0BzbEdDYqg",
   "name": "Wicked Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
     "description": "When you score a critical hit with a Lightsaber, you may spend a Force Point to move the target -2 steps along the Condition Track.",
     "tree": "Sith",

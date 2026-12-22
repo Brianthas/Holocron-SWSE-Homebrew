@@ -3,6 +3,7 @@
   "_key": "!items!c4iZW0wAdyNOLLij",
   "name": "Find Openings",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/recklessness.webp",
   "system": {
     "description": "Whenever you are missed by an attack, you gain a +2 morale bonus to your next attack roll before the end of your next turn.",
     "tree": "Recklessness",

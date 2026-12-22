@@ -3,6 +3,7 @@
   "_key": "!items!r6r1bjqEw7iXCM2P",
   "name": "Better Lucky than Dead",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "Once per encounter, as a Reaction, you gain a +5 luck bonus to any one Defense until the start of your next turn.",
     "tree": "Fortune",

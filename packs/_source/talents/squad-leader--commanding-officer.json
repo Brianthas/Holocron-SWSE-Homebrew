@@ -3,6 +3,7 @@
   "_key": "!items!fxrzjaLYb9LOONRt",
   "name": "Commanding Officer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squad-leader.webp",
   "system": {
     "description": "<i>Y</i> ou gain a single Follower. Choose either the Aggressive, Defensive, or Utility Follower Template for your Follower, generating the follower's statistics using the rules found in the Followers page. This Follower gains one Armor Proficiency Feat of your choice and Weapon Proficiency (Rifles), in addition to those provided by the Follower Templates. The Follower must meet the prerequisites for the Armor Proficiency Feat you select.<br><br>You can select this Talent multiple times. Each time you do, you gain one additional Follower (maximum of three Followers).",
     "tree": "Squad Leader",

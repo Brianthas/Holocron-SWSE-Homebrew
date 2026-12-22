@@ -3,6 +3,7 @@
   "_key": "!items!CB5UQvZmSIBd6DRl",
   "name": "Ready and Willing",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/versatility.webp",
   "system": {
     "description": "When you Ready an Action, you can choose at any time before the start of your next turn to take your Readied Action at the end of the current turn, after the acting creature, Droid, or Vehicle completes its Action.",
     "tree": "Versatility",

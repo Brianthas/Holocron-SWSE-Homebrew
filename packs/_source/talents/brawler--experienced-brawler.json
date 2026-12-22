@@ -3,6 +3,7 @@
   "_key": "!items!uBSihF4bSvl4zAoc",
   "name": "Experienced Brawler",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "You know how to fight when the odds are against you. You can use each of the following actions as a Standard Action once per encounter:",
     "tree": "Brawler",

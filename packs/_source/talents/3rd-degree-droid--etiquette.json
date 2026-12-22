@@ -3,6 +3,7 @@
   "_key": "!items!u2lafQaIU1XT0VoG",
   "name": "Etiquette",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
     "description": "When you succeed on a Persuasion check to change a character's Attitude, you adjust the target's Attitude by one additional step.",
     "tree": "3rd-Degree Droid",

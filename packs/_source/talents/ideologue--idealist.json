@@ -3,6 +3,7 @@
   "_key": "!items!k4BI1p3ETMK8Pigl",
   "name": "Idealist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ideologue.webp",
   "system": {
     "description": "Your confidence empowers you, giving you the ability to withstand the harmful influence of others. You can add your Charisma modifier in place of your Wisdom modifier to your Will Defense.",
     "tree": "Ideologue",

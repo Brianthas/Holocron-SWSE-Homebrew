@@ -3,6 +3,7 @@
   "_key": "!items!7A3pUih6Z0ErXBY7",
   "name": "Force Veil",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-refugee.webp",
   "system": {
     "description": "Your ability to conceal yourself from other Force-users allows you to reduce the radius within which you can be detected to 10 kilometers (instead of 100 kilometers).",
     "tree": "Jedi Refugee",

@@ -3,6 +3,7 @@
   "_key": "!items!9x36MPEICESlEE7a",
   "name": "Knack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "Once per day, you can reroll a Skill Check and take the better result. You can select this Talent multiple times; each time you select this Talent, you can use it one additional time per day.",
     "tree": "Fortune",

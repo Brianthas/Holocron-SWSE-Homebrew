@@ -3,6 +3,7 @@
   "_key": "!items!Jbcl8SsQ0Six4aMy",
   "name": "Take the Hit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/protection.webp",
   "system": {
     "description": "Whenever you take damage on behalf of an ally through the use of a Talent (including <b>Harm's Way</b>), your Damage Threshold is increased by 5 points.",
     "tree": "Protection",

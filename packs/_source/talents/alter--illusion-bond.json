@@ -3,6 +3,7 @@
   "_key": "!items!W06QT6KJo34XbnNE",
   "name": "Illusion Bond",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "Whenever you create an <b>Illusion</b> of a humanoid using the Illusion Talent, you are able to see and hear as though you were standing in the space occupied by your <b>Illusion</b>.",
     "tree": "Alter",

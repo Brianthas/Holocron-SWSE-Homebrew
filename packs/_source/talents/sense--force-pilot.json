@@ -3,6 +3,7 @@
   "_key": "!items!0uzLHDUdGwGQVKUh",
   "name": "Force Pilot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "You can use your Use the Force check modifier instead of your Pilot check modifier when making Pilot checks. You are considered Trained in the Pilot skill. If you are entitled to a Pilot check reroll, you may reroll your Use the Force check instead (subject to the same circumstances and limitations).",
     "tree": "Sense",

@@ -3,6 +3,7 @@
   "_key": "!items!DiXo1ljrsX4jANv0",
   "name": "Hidden Attacker",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/hyperspace-explorer.webp",
   "system": {
     "description": "Your shots seem to come from nowhere. Whenever you use the Snipe application of the Stealth skill, you do so as a Swift Action instead of a Move Action.",
     "tree": "Hyperspace Explorer",

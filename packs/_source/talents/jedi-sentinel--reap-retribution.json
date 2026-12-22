@@ -3,6 +3,7 @@
   "_key": "!items!N3IYDJKgN0aBrJvA",
   "name": "Reap Retribution",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "If you take damage from the use of a Force Power, until the end of the encounter you deal an extra 2 points of damage against the creature that used the Force Power against you.",
     "tree": "Jedi Sentinel",

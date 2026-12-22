@@ -3,6 +3,7 @@
   "_key": "!items!liEmlKcTj3V1m0R8",
   "name": "Trigger Work",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "You take no penalty on your attack roll when using the Rapid Shot feat.",
     "tree": "Gunslinger",

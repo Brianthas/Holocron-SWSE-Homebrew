@@ -3,6 +3,7 @@
   "_key": "!items!8Xv28AAEasHf9tWi",
   "name": "Creeping Approach",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infiltration.webp",
   "system": {
     "description": "As a Swift Action, you can designate a single opponent within 12 squares that is unaware of you as the target of this Talent. Until the beginning of your next turn, that target may not make Perception checks to notice you, even if you enter the target's line of sight. If you or any of your allies attack the target, the effect of this Talent ends.",
     "tree": "Infiltration",

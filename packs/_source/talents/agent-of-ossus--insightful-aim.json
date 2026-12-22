@@ -3,6 +3,7 @@
   "_key": "!items!ZcFVd3Mfec5mUJCR",
   "name": "Insightful Aim",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/agent-of-ossus.webp",
   "system": {
     "description": "You can spend a Force Point as a Swift Action to substitute your Use the Force modifier for your ranged attack bonus when making attacks with a ranged weapon until the beginning of your next turn.",
     "tree": "Agent of Ossus",

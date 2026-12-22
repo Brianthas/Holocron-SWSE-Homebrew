@@ -3,6 +3,7 @@
   "_key": "!items!g0cqwraurKv8dGIb",
   "name": "Mechanics Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/2nd-degree-droid.webp",
   "system": {
     "description": "You can always Take 10 on a Mechanics check, even if distractions or hazardous circumstances would normally prevent you from doing so.",
     "tree": "2nd-Degree Droid",

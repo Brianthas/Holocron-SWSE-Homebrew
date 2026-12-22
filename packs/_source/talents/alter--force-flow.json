@@ -3,6 +3,7 @@
   "_key": "!items!noeQBIBqwtGwXdKX",
   "name": "Force Flow",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "For reasons unknown to you, The Living Force flows through you in an irregular fashion. Whenever you roll a natural 1 on an attack roll or Use the Force check, you gain one temporary Force Point. If you do not spend this Force Point before the end of the encounter, it is lost.",
     "tree": "Alter",

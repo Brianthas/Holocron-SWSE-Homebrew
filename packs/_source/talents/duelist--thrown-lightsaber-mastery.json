@@ -3,6 +3,7 @@
   "_key": "!items!7yk5sU0SpQXmI289",
   "name": "Thrown Lightsaber Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/duelist.webp",
   "system": {
     "description": "Any target successfully struck by a Lightsaber you Throw moves at half Speed (round down) until the beginning of your next turn.",
     "tree": "Duelist",

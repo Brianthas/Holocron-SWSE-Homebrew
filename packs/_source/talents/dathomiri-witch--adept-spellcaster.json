@@ -3,6 +3,7 @@
   "_key": "!items!cZ6eldqSHFZt2KgD",
   "name": "Adept Spellcaster",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dathomiri-witch.webp",
   "system": {
     "description": "You may use any Force Power that normally requires a Swift Action, Move Action, or Standard Action as a Full-Round Action instead. If you choose to do so, you may reroll your Use the Force check to activate that power, but you must accept the result of the reroll, even if it is worse.",
     "tree": "Dathomiri Witch",

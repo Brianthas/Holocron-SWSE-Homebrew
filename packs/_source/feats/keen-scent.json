@@ -3,6 +3,7 @@
   "_key": "!items!fQGDPAMj1TvjGMbm",
   "name": "Keen Scent",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/keen-scent.webp",
   "system": {
     "description": "<p>You can smell trouble coming from a much greater distance.</p><p><b>Prerequisite:</b> Ewok</p><p><b>Effect:</b> The range of your Scent ability increases to 20 squares.&nbsp;&nbsp;</p>",
     "prerequisite": {

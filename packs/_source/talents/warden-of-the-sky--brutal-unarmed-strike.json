@@ -3,6 +3,7 @@
   "_key": "!items!eEudy51lgKjlU4af",
   "name": "Brutal Unarmed Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/warden-of-the-sky.webp",
   "system": {
     "description": "Whenever you roll the damage for an Unarmed attack, you reroll any dice that come up with a result of 1.",
     "tree": "Warden of the Sky",

@@ -3,6 +3,7 @@
   "_key": "!items!w1sXeiN6sAhApzBo",
   "name": "Heavy Gunner",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/weapon-master.webp",
   "system": {
     "description": "When attacking with an Autofire-capable weapon, you may deal +1 die of damage. This increased damage die stacks with the increased damage from the Burst Fire and Rapid Shot Feats.",
     "tree": "Weapon Master",

@@ -3,6 +3,7 @@
   "_key": "!items!2nYno69Dg9HV8aQZ",
   "name": "Fira Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/order-of-shasa.webp",
   "system": {
     "description": "<i>Fira Mastery Talent created by Wikia user Chellewalker (formally Wikia user Lukewarner).</i><br><br>You treat a Fira as a Simple Weapon (Melee) instead of as an Exotic Weapon (Melee). Additionally, you gain a +1 bonus to attack rolls with a Fira. This Talent counts as the Weapon Focus (Fira) feat for the purpose of satisfying prerequisites.<br><br>If you also have the Weapon Focus (Simple Weapons) feat, the attack bonus provided by this Talent does not stack with the attack bonus provided by Weapon Focus (Simple Weapons).",
     "tree": "Order of Shasa",

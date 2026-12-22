@@ -3,6 +3,7 @@
   "_key": "!items!lqSBpKOBQvMrTwSR",
   "name": "Conditioning",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/conditioning.webp",
   "system": {
     "description": "<p>You are in excellent physical condition, enabling you to extend physical activities. You might not have great strength, but you have a lot of stamina.</p><p><b>Prerequisites:</b> Strength 13, Constitution 13</p><p><b>Effect:</b> You can reroll any Strength- or Constitution-based Skill Checks for Skills that you are Trained in. The result of the reroll must be accepted even if it is worse. Additionally, once per encounter you can add your Strength modifier to your Fortitude Defense as a Reaction; this bonus lasts until the beginning of your next turn.</p>",
     "prerequisite": {

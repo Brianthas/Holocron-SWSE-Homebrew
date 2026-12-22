@@ -3,6 +3,7 @@
   "_key": "!items!ytMVSq6FAGsDFT5F",
   "name": "Linguist",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/linguist.webp",
   "system": {
     "description": "<p>You pick up languages quickly and easily.</p><p><b>Prerequisite:</b> Intelligence 13</p><p><b>Effect:</b> You gain a number of additional Languages equal to 1 + your Intelligence modifier (Minimum 1).</p><p><b>Special:</b> You can take this Feat more than once. Each time you take this Feat, you gain a number of additional languages equal to 1 + your Intelligence modifier (Minimum 1). If your Intelligence modifier increases so does the number of languages granted by this Feat.</p>",
     "prerequisite": {

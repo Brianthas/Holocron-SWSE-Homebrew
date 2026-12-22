@@ -3,6 +3,7 @@
   "_key": "!items!IPvxAOjo0ym1scaI",
   "name": "Master of the Great Hunt",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "You gain a +1 Force bonus on attack rolls and deal +1 die of damage on Lightsaber attacks made against a Beast with a Dark Side Score of 1+.",
     "tree": "Jedi Sentinel",

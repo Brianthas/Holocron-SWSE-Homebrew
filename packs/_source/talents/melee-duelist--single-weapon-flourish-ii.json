@@ -3,6 +3,7 @@
   "_key": "!items!8fQnc2Ctt7YuRHUT",
   "name": "Single Weapon Flourish II",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/melee-duelist.webp",
   "system": {
     "description": "When you wield only a single light melee weapon, or a single Lightsaber, once per turn on your turn, you can make a Full Attack Action as a Standard Action, instead of a Full-Round Action.",
     "tree": "Melee Duelist",

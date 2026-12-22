@@ -3,6 +3,7 @@
   "_key": "!items!bYxKIeXlwRgG0vzN",
   "name": "Adrenaline Surge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/survivor.webp",
   "system": {
     "description": "You can spend a Swift Action to gain a +1 morale bonus to your attack rolls and Defenses until the end of your next turn, at which time you move -1 step along the Condition Track.",
     "tree": "Survivor",

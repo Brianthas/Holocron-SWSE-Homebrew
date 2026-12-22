@@ -3,6 +3,7 @@
   "_key": "!items!3bfKe14iDYoJ07p3",
   "name": "Sniping Master",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/assassin.webp",
   "system": {
     "description": "By taking only a single Swift Action, you can Aim at a target that is not within Point-Blank Range.",
     "tree": "Assassin",

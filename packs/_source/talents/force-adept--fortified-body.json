@@ -3,6 +3,7 @@
   "_key": "!items!Ych8nrjbb9SeQbHc",
   "name": "Fortified Body",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-adept.webp",
   "system": {
     "description": "The Force shields you against ailments, toxins, and radiation poisoning, making you immune to Disease, Poison, and Radiation.",
     "tree": "Force Adept",

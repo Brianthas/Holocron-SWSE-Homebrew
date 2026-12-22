@@ -3,6 +3,7 @@
   "_key": "!items!DTKI6lMR6BPgzZf3",
   "name": "Gungan Weapon Master",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/gungan-weapon-master.webp",
   "system": {
     "description": "<p>You have learned to master the ancestral weapons of your people and can penetrate even the staunchest defenses.</p><p><b>Prerequisite:</b> Gungan</p><p><b>Effect:</b> Whenever you spend a Force Point to add to an attack roll with an Atlatl or a Cesta, increase the die type by one step (From d6 to d8, or from d8 to d10).&nbsp;&nbsp;</p>",
     "prerequisite": {

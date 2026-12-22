@@ -3,6 +3,7 @@
   "_key": "!items!b9cTKzlQIZtoraTd",
   "name": "Battle Mount",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mobile-scout.webp",
   "system": {
     "description": "You know how to fight from a living mount. You can use each of the following Actions once per encounter:",
     "tree": "Mobile Scout",

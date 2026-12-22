@@ -3,6 +3,7 @@
   "_key": "!items!5NX0Z76QJhoJ08Km",
   "name": "Force Persuasion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "You can use your Use the Force modifier instead of your Persuasion check modifier when making a Persuasion check. You are considered Trained in the Persuasion skill. If you are entitled to a Persuasion check reroll, you may reroll your Use the Force check instead (subject to the same circumstances and limitations).",
     "tree": "Jedi Consular",

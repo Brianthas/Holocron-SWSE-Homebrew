@@ -3,6 +3,7 @@
   "_key": "!items!PTJaFxdtT39exXtO",
   "name": "Engineer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lineage.webp",
   "system": {
     "description": "You are Trained in the Mechanics skill. Additionally, when installing new systems into a Vehicle, the efficiency of your designs reduces the time it takes to install the system by 25%.",
     "tree": "Lineage",

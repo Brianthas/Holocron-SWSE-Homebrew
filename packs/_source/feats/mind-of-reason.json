@@ -3,6 +3,7 @@
   "_key": "!items!4Wq0fC6RuGpCDj88",
   "name": "Mind of Reason",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/mind-of-reason.webp",
   "system": {
     "description": "<p>You have learnt to consider all sides of an issue carefully before making a decision, allowing you to reason out information that may not be readily apparent.</p><p><b>Prerequisite:</b> Cerean</p><p><b>Effect:</b> You may use your Wisdom bonus instead of your Intelligence bonus for all Intelligence-based Skill Checks.</p>",
     "prerequisite": {

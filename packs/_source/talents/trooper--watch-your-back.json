@@ -3,6 +3,7 @@
   "_key": "!items!BD8PWCRE5HSyeEDb",
   "name": "Watch Your Back",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trooper.webp",
   "system": {
     "description": "If you are adjacent to at least one ally, enemies gain no benefit from Flanking you or any adjacent allies.",
     "tree": "Trooper",

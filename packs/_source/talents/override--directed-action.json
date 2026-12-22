@@ -3,6 +3,7 @@
   "_key": "!items!3FdAlqc0Zvu6hvaY",
   "name": "Directed Action",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/override.webp",
   "system": {
     "description": "As a Standard Action, you allow one Droid that can hear and understand you to make a Deception, Mechanics, Persuasion, Pilot, Ride, Treat Injury, or Use Computer check immediately as a Free Action. The Droid can replace its relevant Ability Score modifier for that check with your Intelligence modifier.",
     "tree": "Override",

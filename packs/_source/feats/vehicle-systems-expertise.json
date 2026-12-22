@@ -3,6 +3,7 @@
   "_key": "!items!yYgdrmcLEcEER0OI",
   "name": "Vehicle Systems Expertise",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/vehicle-systems-expertise.webp",
   "system": {
     "description": "<p>You may use your technical expertise to manipulate a Vehicle's systems more quickly than usual.</p><p><b>Prerequisites:</b> Tech Specialist, Trained in Mechanics.</p><p><b>Effect:</b> You may use the Recharge Shields or Reroute Power Actions by spending two Swift Actions. Also, once per encounter, you may attempt to use either of these Actions as a single Swift Action by making a DC 30 Mechanics check.</p><p><b>Normal:</b> The Recharge Shields and Reroute Power Actions normally requires you to spend three Swift Actions.</p>",
     "prerequisite": {

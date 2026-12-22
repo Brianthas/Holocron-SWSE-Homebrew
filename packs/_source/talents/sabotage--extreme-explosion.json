@@ -3,6 +3,7 @@
   "_key": "!items!FToPa5eNRJvQ8wQu",
   "name": "Extreme Explosion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sabotage.webp",
   "system": {
     "description": "You know how to set large charges and use dozens of charges for extremely large explosives. You increase the Burst radius of any Mines or Explosives by 1 square.",
     "tree": "Sabotage",

@@ -3,6 +3,7 @@
   "_key": "!items!yIZf3rUvyhgwgJHO",
   "name": "Full Advance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squad-leader.webp",
   "system": {
     "description": "As a Move Action, you give all Squad members a +2 morale bonus to damage rolls until the end of your next turn.",
     "tree": "Squad Leader",

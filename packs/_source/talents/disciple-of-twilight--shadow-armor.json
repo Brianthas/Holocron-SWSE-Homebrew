@@ -3,6 +3,7 @@
   "_key": "!items!482TAbKk7fqCm7fX",
   "name": "Shadow Armor",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/disciple-of-twilight.webp",
   "system": {
     "description": "You use The Force to bend light around yourself, wrapping you in shadows and making it difficult for enemies to tell where you end and the shadows begin. As a Swift Action, you grant yourself a +1 Force bonus to your Reflex Defense until the start of your next turn.<br><br>You may select this Talent multiple times. Each time you select it, the Force bonus it provides increases by +1 (to a maximum of +4).",
     "tree": "Disciple of Twilight",

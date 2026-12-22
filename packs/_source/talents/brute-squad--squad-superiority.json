@@ -3,6 +3,7 @@
   "_key": "!items!Yl0XrihqY0IO0Lmz",
   "name": "Squad Superiority",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brute-squad.webp",
   "system": {
     "description": "Whenever you and at least two allies are adjacent to the same target, that target is considered Flat-Footed against you.",
     "tree": "Brute Squad",

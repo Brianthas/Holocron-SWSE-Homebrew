@@ -3,6 +3,7 @@
   "_key": "!items!qvQkPAs4SjRcavzb",
   "name": "Justice Seeker",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/justice-seeker.webp",
   "system": {
     "description": "<p>You are willing to take the law into your own hands to bring justice to those who harm your allies.</p><p><b>Prerequisite:</b> Kel Dor</p><p><b>Effect:</b>&nbsp;You gain a +2 bonus to damage rolls for attacks against targets that have damaged one of your allies since the end of your last turn.</p>",
     "prerequisite": {

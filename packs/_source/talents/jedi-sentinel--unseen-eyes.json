@@ -3,6 +3,7 @@
   "_key": "!items!YkXSHKJOsTeTnyUt",
   "name": "Unseen Eyes",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "Whenever you use the <b>Force Haze</b> Talent, allies hidden by the <b>Force Haze</b> can reroll any Perception check, keeping the better of the two results. Additionally, allies hidden by the <b>Force Haze</b> gain a +2 bonus on all damage rolls against foes that are unaware of them.",
     "tree": "Jedi Sentinel",

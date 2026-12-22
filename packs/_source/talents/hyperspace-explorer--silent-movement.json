@@ -3,6 +3,7 @@
   "_key": "!items!qDX7UeytbIae7Amo",
   "name": "Silent Movement",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/hyperspace-explorer.webp",
   "system": {
     "description": "You know how to move silently in almost any environment. You never suffer from unfavorable circumstances from environmental effects associated with noise when you Sneak using the Stealth skill. Once per round, when you make a Stealth check, you can automatically use the Aid Another Action on one ally's Stealth check.",
     "tree": "Hyperspace Explorer",

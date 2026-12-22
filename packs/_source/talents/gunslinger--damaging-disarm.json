@@ -3,6 +3,7 @@
   "_key": "!items!IrZUB7aReW0FTqOa",
   "name": "Damaging Disarm",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "If you successfully Disarm an opponent using a ranged attack, the target also takes half damage from the attack.",
     "tree": "Gunslinger",

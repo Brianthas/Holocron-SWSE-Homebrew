@@ -3,6 +3,7 @@
   "_key": "!items!fDOMItp0F8NcP9gB",
   "name": "Instinctive Attack",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/instinctive-attack.webp",
   "system": {
     "description": "<p>Your accuracy improves when you act on instinct. Though you might call it luck, The Force is with you.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> When you use a Force Point when making an attack with a weapon with which you are proficient, you can reroll the attack and take the better result. Apply the results of the die from the Force Point to the better result.</p>",
     "prerequisite": {

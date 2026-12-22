@@ -3,6 +3,7 @@
   "_key": "!items!Q7Rda9F78bHb6bEn",
   "name": "Reactionary Attack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/leadership.webp",
   "system": {
     "description": "Once per encounter, as a Reaction to an attack made against you or an ally, you can direct an ally within 6 squares to make an immediate attack as a Reaction against the attacking enemy. The ally you choose must be capable of making an attack against the target.",
     "tree": "Leadership",

@@ -3,6 +3,7 @@
   "_key": "!items!jdkgtWXRSccevMbI",
   "name": "Enhanced Vision",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/vanguard.webp",
   "system": {
     "description": "When actively looking for hidden enemies, you can make a Perception check as a Swift Action instead of a Standard Action.",
     "tree": "Vanguard",

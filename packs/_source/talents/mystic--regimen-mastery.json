@@ -3,6 +3,7 @@
   "_key": "!items!wS2ZuUEBsgx9oQOj",
   "name": "Regimen Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mystic.webp",
   "system": {
     "description": "You gain a +5 Force bonus on Skill Checks made to perform a Force Regimen.",
     "tree": "Mystic",

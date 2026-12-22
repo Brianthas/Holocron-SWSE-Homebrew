@@ -3,6 +3,7 @@
   "_key": "!items!9BaD9UXYu9uQ8abE",
   "name": "Skill Challenge: Last Resort",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/skill-challenge-last-resort.webp",
   "system": {
     "description": "<p>When failure threatens, you throw everything you have at the Skill Challenge to prevent disaster.</p><p><b>Effect:</b> Once per Skill Challenge, when you or an ally accrues a third Failure (Which would normally end the Skill Challenge), you or the ally can reroll the attempt, keeping the better result.</p><p><b>Special:</b> This Feat is allowed only in campaigns that use Skill Challenges.</p>",
     "prerequisite": {

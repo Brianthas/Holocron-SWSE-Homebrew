@@ -3,6 +3,7 @@
   "_key": "!items!R8vzatTleOgLIvli",
   "name": "Force Immersion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/white-current-adept.webp",
   "system": {
     "description": "You can use the Sneak application of the Stealth skill to hide from electronic surveillance and sensors. Any opponent attempting to detect you with sensors or electronic surveillance must beat your Stealth check with a Use Computer check.<br><br>You need only roll a single Stealth check to avoid both electronic notice and notice by conventional means, using the same result as the DC for both Perception checks and Use Computer checks made to detect you.",
     "tree": "White Current Adept",

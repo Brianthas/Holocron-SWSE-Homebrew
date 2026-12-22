@@ -3,6 +3,7 @@
   "_key": "!items!iI3jT6wBOBvvonDP",
   "name": "Reconnaissance Actions",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/reconnaissance.webp",
   "system": {
     "description": "You and your reconnaissance team have learned to work together as a cohesive unit and have an established set of tactics, which you have practiced to perfection. You can use any of the following actions on your turn:",
     "tree": "Reconnaissance",

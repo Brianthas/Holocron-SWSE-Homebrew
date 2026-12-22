@@ -3,6 +3,7 @@
   "_key": "!items!mVeII3gqmDdwxevY",
   "name": "Competitive Drive",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/corporate-power.webp",
   "system": {
     "description": "You are driven to compete and succeed. Once per encounter, you can reroll any Wisdom-, Intelligence-, or Charisma-based Skill Check (except Use the Force), keeping the better of the two results.",
     "tree": "Corporate Power",

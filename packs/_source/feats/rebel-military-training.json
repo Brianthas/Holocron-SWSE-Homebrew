@@ -3,6 +3,7 @@
   "_key": "!items!q8iHClIoGRfMU40U",
   "name": "Rebel Military Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/rebel-military-training.webp",
   "system": {
     "description": "<p>You are well versed in the hit-and-run tactics used by The Rebel Alliance and know how to use your mobility to avoid retribution.</p><p><b>Prerequisite:</b> Running Attack</p><p><b>Effect:</b> Whenever you use the Running Attack feat to move both before and after making an attack, you gain a +2 dodge bonus to your Reflex Defense until the start of your next turn.</p>",
     "prerequisite": {

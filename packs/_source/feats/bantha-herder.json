@@ -3,6 +3,7 @@
   "_key": "!items!pS7Y6ozHpI0ux7xg",
   "name": "Bantha Herder",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/bantha-herder.webp",
   "system": {
     "description": "<p>You know how to frame your targets with your ranged attacks, moving the targets where you want them to go.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> When you damage a Large or smaller creature with a ranged attack with a weapon you are proficient with, compare the result of your attack roll to the target's Will Defense. If your result equals or exceeds the target's Will Defense, you can move the target 1 square in any direction as a Free Action.</p><p>If your ranged attack deals damage to multiple eligible creatures, you can use this benefit against all of them. You can't move a target that's being Grabbed or Grappled, and you can't move a target into a solid object or into another creature's Fighting Space.</p>",
     "prerequisite": {

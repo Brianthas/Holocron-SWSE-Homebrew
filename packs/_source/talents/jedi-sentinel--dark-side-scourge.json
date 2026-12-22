@@ -3,6 +3,7 @@
   "_key": "!items!J0QTdaKBydVjuQVF",
   "name": "Dark Side Scourge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "Against creatures with a Dark Side Score of 1 or higher, you deal extra damage on melee attacks equal to your Charisma bonus (minimum +1).",
     "tree": "Jedi Sentinel",

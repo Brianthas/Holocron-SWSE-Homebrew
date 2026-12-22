@@ -3,6 +3,7 @@
   "_key": "!items!Fq5nXoFn9uMi8dbd",
   "name": "Second Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/unpredictable.webp",
   "system": {
     "description": "Once per encounter when you miss a target with a single melee or ranged attack, as a Free Action you can move up to half your speed and make a second attack of the same type against a different target. This movement doesn't provoke Attacks of Opportunity.<br><br>If you have the Combat Reflexes feat, you may use this Talent a number of times per encounter equal to your Dexterity bonus (minimum 1). You may still only use this Talent once per round.",
     "tree": "Unpredictable",

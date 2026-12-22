@@ -3,6 +3,7 @@
   "_key": "!items!X0eyGhLhfvvVCbj7",
   "name": "Band Together",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/exile.webp",
   "system": {
     "description": "You can inspire disparate beings to temporarily ally for a common cause. You can use each of the following Actions once per encounter:",
     "tree": "Exile",

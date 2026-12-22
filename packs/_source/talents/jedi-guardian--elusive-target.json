@@ -3,6 +3,7 @@
   "_key": "!items!VHBkYB45Ue9HRFwz",
   "name": "Elusive Target",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "When fighting an opponent or multiple opponents in melee, other opponents attempting to target you with ranged attacks take a -5 penalty. This penalty is in addition to the normal -5 penalty for firing into melee, making the penalty to target you -10.",
     "tree": "Jedi Guardian",

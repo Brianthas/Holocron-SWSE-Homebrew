@@ -3,6 +3,7 @@
   "_key": "!items!FeDnqcnr1T4FyTuJ",
   "name": "Sprint",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/survivor.webp",
   "system": {
     "description": "When you use the Run action, you can move up to five times your Speed (instead of up to four times).",
     "tree": "Survivor",

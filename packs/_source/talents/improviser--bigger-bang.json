@@ -3,6 +3,7 @@
   "_key": "!items!0eV8AgT952TpiWX2",
   "name": "Bigger Bang",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/improviser.webp",
   "system": {
     "description": "Whenever you create a Grenade with the <b>Improvised Device</b> Talent, the Grenade deals an additional die of damage when used.",
     "tree": "Improviser",

@@ -3,6 +3,7 @@
   "_key": "!items!KOaSvKNoKWpo1UUV",
   "name": "Phantasm",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/disciple-of-twilight.webp",
   "system": {
     "description": "Whenever you successfully use a Force Power with the [<i>Mind-Affecting</i>] descriptor against a target, any time before the end of encounter you can spend a Force Point as a Swift Action to create illusory phantoms around that target.<br><br>When you do this, you and all of your allies within the target's line of sight have Concealment from the target until the end of your next turn.",
     "tree": "Disciple of Twilight",

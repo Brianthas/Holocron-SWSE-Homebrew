@@ -3,6 +3,7 @@
   "_key": "!items!wJY36dEb5t30fznB",
   "name": "Keep it Together",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "Once per encounter, when a Vehicle you're Piloting takes damage that equals or exceeds its Damage Threshold, your Vehicle avoids moving down the Condition Track.",
     "tree": "Expert Pilot",

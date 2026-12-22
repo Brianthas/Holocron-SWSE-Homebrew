@@ -3,6 +3,7 @@
   "_key": "!items!q1n1KGQhA9diYX1X",
   "name": "Superior Ichor Crafter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-item.webp",
   "system": {
     "description": "Items you create through the <i>Ichor Creation</i> Force Power gain one applicable benefit as though enhanced by the Superior Tech feat.",
     "tree": "Force Item",

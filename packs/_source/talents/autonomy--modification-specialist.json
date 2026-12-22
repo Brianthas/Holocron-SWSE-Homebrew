@@ -3,6 +3,7 @@
   "_key": "!items!9DcJ0tS9wCsw1rqK",
   "name": "Modification Specialist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/autonomy.webp",
   "system": {
     "description": "You have become skilled at Reprogramming and modifying your own Droid Systems. You do not incur the normal -5 penalty on Mechanics and Use Computer checks to Reprogram yourself or perform self-modifications.",
     "tree": "Autonomy",

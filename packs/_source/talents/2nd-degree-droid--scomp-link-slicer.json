@@ -3,6 +3,7 @@
   "_key": "!items!UC6EKfyWtiDGbe3M",
   "name": "Scomp Link Slicer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/2nd-degree-droid.webp",
   "system": {
     "description": "Your inherent speed and advanced skill reduce the danger of slicing computer systems. You must be physically linked to the system you are slicing. You can use each of the following actions once per encounter:",
     "tree": "2nd-Degree Droid",

@@ -3,6 +3,7 @@
   "_key": "!items!bqWBAeXD1z1am6lK",
   "name": "Cantina Brawler",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "While Flanked, you gain a +2 bonus on Unarmed attack rolls and damage rolls.",
     "tree": "Brawler",

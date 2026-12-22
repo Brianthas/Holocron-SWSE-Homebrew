@@ -3,6 +3,7 @@
   "_key": "!items!dYKROlNfneVr98Za",
   "name": "Draw a Bead",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sharpshooter.webp",
   "system": {
     "description": "Once per round, you can spend a single Swift Action to designate a single enemy who is not within Point-Blank Range. When you make a successful ranged attack roll that deals damage against the designated enemy, add your Dexterity bonus (minimum +1) to the damage roll.<br><br>This effect lasts until the target is unconscious, dead, or leaves your line of sight. You can have only one enemy designated in this manner.",
     "tree": "Sharpshooter",

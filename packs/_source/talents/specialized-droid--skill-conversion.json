@@ -3,6 +3,7 @@
   "_key": "!items!6l2iVNPc56vSVKyX",
   "name": "Skill Conversion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/specialized-droid.webp",
   "system": {
     "description": "When you Reprogram yourself, you can sacrifice a single Trained Skill for a bonus Skill Focus Feat. You must meet the prerequisites for the Feat (you must be Trained in the Skill you choose to gain Skill Focus for), and you can do this only once per Reprogramming.",
     "tree": "Specialized Droid",

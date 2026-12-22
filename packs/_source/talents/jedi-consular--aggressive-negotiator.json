@@ -3,6 +3,7 @@
   "_key": "!items!K9kVfExWgKW2UxHo",
   "name": "Aggressive Negotiator",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "Whenever you damage an opponent with a Lightsaber attack, you can Take 10 on any Persuasion checks you make before the end of your next turn, even if you would not normally be able to.",
     "tree": "Jedi Consular",

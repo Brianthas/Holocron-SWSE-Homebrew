@@ -3,6 +3,7 @@
   "_key": "!items!MXaZ6SBipQq373Oh",
   "name": "Force Focus",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/control.webp",
   "system": {
     "description": "As a Full-Round Action, you may make a DC 15 Use the Force check. If the check succeeds, you regain one spent Force Power of your choice.",
     "tree": "Control",

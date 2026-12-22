@@ -3,6 +3,7 @@
   "_key": "!items!ufa7h5ho1YHJqbPV",
   "name": "Suppression Fire",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/suppression-fire.webp",
   "system": {
     "description": "<p>You can lay down a hail of blaster fire to pin your enemies.</p><p><b>Prerequisites:</b> Strength 13, Burst Fire, Weapon Proficiency (Heavy Weapons)</p><p><b>Effect:</b> When you use the Aid Another action to impose a penalty to an enemy's attack rolls and your attack roll exceeds the target's Will Defense, that enemy must end its next turn in a position where it has Cover from you if possible. Targets whose level is equal to or higher than your Character Level are immune to the effect of Suppression Fire. This is a Mind-Affecting Fear effect.</p>",
     "prerequisite": {

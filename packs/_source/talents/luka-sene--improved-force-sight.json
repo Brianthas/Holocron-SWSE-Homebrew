@@ -3,6 +3,7 @@
   "_key": "!items!zEUypU29TV9DLGak",
   "name": "Improved Force Sight",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/luka-sene.webp",
   "system": {
     "description": "Your natural Force Sight is more precise than that of your fellow Miraluka. You can use the Search application of the Perception skill as a Swift Action. Additionally, you always succeed when using the Sense Surroundings application of the Use the Force skill (no roll required).",
     "tree": "Luka Sene",

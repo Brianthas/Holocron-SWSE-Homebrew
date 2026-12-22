@@ -3,6 +3,7 @@
   "_key": "!items!nYBUwVhmm3vlhoxv",
   "name": "Skill Confidence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/superior-skills.webp",
   "system": {
     "description": "When you select this Talent, choose one Trained Skill. Whenever you roll a Natural 19 or a Natural 20 on a Skill Check with that Skill, you gain the benefits of the <b>Critical Skill Success</b> Talent and also gain Bonus Hit Points equal to your Charisma modifier. You can select this Talent multiple times. Each time you do so, you must choose a different Skill to gain the benefits of this Talent.",
     "tree": "Superior Skills",

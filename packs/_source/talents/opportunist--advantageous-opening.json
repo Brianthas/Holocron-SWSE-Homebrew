@@ -3,6 +3,7 @@
   "_key": "!items!h9pcXt60BZGYBcjQ",
   "name": "Advantageous Opening",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/opportunist.webp",
   "system": {
     "description": "When an enemy or ally in your line of sight rolls a Natural 1 on an attack roll, you can make a melee or ranged attack against a single target within Range.",
     "tree": "Opportunist",

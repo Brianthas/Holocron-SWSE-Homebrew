@@ -3,6 +3,7 @@
   "_key": "!items!UzH2TaPDFh6B0dLq",
   "name": "Phalanx",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trooper.webp",
   "system": {
     "description": "Whenever you provide Soft Cover to an ally within 3 squares, you are considered to be providing Improved Cover.",
     "tree": "Trooper",

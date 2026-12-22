@@ -3,6 +3,7 @@
   "_key": "!items!BVnAzwnDYK2IYsXL",
   "name": "Reactive Precognition",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "Once per encounter, you may spend a Force Point to gain a +1 insight bonus to your Reflex Defense and Will Defense for the remainder of the encounter, or until you are knocked unconscious.",
     "tree": "Sense",

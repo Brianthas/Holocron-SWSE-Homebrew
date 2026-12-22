@@ -3,6 +3,7 @@
   "_key": "!items!7Nf1wPOkMZtGEzrb",
   "name": "Improved Damage Threshold",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/improved-damage-threshold.webp",
   "system": {
     "description": "<p>You are harder to take down in a fight.</p><p><b>Effect:</b> You increase your Damage Threshold by 5 points.</p><p><b>Normal:</b> A creature without this Feat has a Damage Threshold equal to its Fortitude Defense plus its size modifier (+5 for Large, +10 for Huge, +20 for Gargantuan, +50 for Colossal).</p><p><b>Special:</b> You may take this Feat more than once. It's effects stack. Each time you take this Feat, increase your Damage Threshold by 5 points.</p>",
     "prerequisite": {

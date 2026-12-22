@@ -3,6 +3,7 @@
   "_key": "!items!Xg22W0W8XRfoPvCx",
   "name": "Fast Surge",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/fast-surge.webp",
   "system": {
     "description": "<p>You can return to the fight in the blink of an eye, giving your enemies no time to find an opening.</p><p><b>Effect:</b> On your turn, you can catch a Second Wind as a Free Action instead of a Swift Action.</p>",
     "prerequisite": {

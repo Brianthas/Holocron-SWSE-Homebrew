@@ -3,6 +3,7 @@
   "_key": "!items!cJ964pkqy2r26SeK",
   "name": "White Current Adept",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/white-current-adept.webp",
   "system": {
     "description": "You can make a Use the Force check in place of a Stealth check. You are considered Trained in the Stealth skill. If you are entitled to a Stealth check reroll, you can reroll your Use the Force check instead (subject to the same circumstances and limitations).",
     "tree": "White Current Adept",

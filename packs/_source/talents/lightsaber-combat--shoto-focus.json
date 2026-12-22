@@ -3,6 +3,7 @@
   "_key": "!items!b4hCn5lLV4wM5SC1",
   "name": "Shoto Focus",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-combat.webp",
   "system": {
     "description": "Whenever you wield both a one-handed Lightsaber and a Short Lightsaber (or Guard Shoto), you gain a +2 competence bonus on attack rolls made with the Short Lightsaber (or Guard Shoto).",
     "tree": "Lightsaber Combat",

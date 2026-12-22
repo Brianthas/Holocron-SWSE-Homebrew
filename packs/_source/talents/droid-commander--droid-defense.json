@@ -3,6 +3,7 @@
   "_key": "!items!MWGbm2towih2rJ4z",
   "name": "Droid Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/droid-commander.webp",
   "system": {
     "description": "As a Standard Action, you can transmit tactical information to all Droid allies that can hear and understand you, granting them a bonus equal to your Intelligence modifier to one of their Defenses (your choice) until the beginning of your next turn.",
     "tree": "Droid Commander",

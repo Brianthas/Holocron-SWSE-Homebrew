@@ -3,6 +3,7 @@
   "_key": "!items!CbZ1ewZ9dT1jXZYb",
   "name": "Resilience",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "You can spend a Full-Round Action to move +2 steps up the Condition Track.",
     "tree": "Jedi Guardian",

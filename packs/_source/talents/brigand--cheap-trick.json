@@ -3,6 +3,7 @@
   "_key": "!items!MZkWbeMoAipKSF4t",
   "name": "Cheap Trick",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brigand.webp",
   "system": {
     "description": "When you make a Deception check to Feint against an enemy within 6 squares of you, you can roll twice, keeping the better of the two results.",
     "tree": "Brigand",

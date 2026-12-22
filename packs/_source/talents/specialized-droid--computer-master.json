@@ -3,6 +3,7 @@
   "_key": "!items!6qdBnmDdAVx4FYyA",
   "name": "Computer Master",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/specialized-droid.webp",
   "system": {
     "description": "You can reroll any opposed Use Computer check, keeping the better of the two results.",
     "tree": "Specialized Droid",

@@ -3,6 +3,7 @@
   "_key": "!items!eUphqXk8JvuV9VdW",
   "name": "Healing Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-consular.webp",
   "system": {
     "description": "You may reroll any Treat Injury check, but the result of the reroll must be accepted, even if it is worse. In addition, you can use the First Aid, Treat Disease, Treat Poison, and Treat Radiation applications without the requisite Medical Kit or Medpac.",
     "tree": "Jedi Consular",

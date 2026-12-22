@@ -3,6 +3,7 @@
   "_key": "!items!aSSt0eLDwDuHD6aN",
   "name": "Bando Gora Surge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bando-gora-captain.webp",
   "system": {
     "description": "Whenever you move up the Condition Track by any means, you gain Bonus Hit Points equal to 5 + your Heroic Level. Bonus Hit Points are consumed before regular Hit Points, and unused Bonus Hit Points go away at the end of the encounter. Bonus Hit Points from multiple sources do not stack.",
     "tree": "Bando Gora Captain",

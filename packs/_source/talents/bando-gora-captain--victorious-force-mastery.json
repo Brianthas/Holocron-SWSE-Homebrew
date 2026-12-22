@@ -3,6 +3,7 @@
   "_key": "!items!PnO1JTZdsWPyWW9l",
   "name": "Victorious Force Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bando-gora-captain.webp",
   "system": {
     "description": "Whenever an enemy you have damaged in this encounter is reduced to 0 Hit Points, you may automatically return one spent Force Power to your Force Power Suite as a Free Action.",
     "tree": "Bando Gora Captain",

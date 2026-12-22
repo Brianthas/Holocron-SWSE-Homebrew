@@ -3,6 +3,7 @@
   "_key": "!items!iNTf6MUx7DcMUxWs",
   "name": "Watch This",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/blockade-runner.webp",
   "system": {
     "description": "You can move into or through a space occupied by a Vehicle of Colossal (Frigate) size or larger without causing a Collision. Additionally, if you Pilot a Colossal or smaller Vehicle, you can occupy the same space as a Vehicle of Colossal (Frigate) size or larger.",
     "tree": "Blockade Runner",

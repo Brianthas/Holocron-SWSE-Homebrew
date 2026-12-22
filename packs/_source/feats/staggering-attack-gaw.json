@@ -3,6 +3,7 @@
   "_key": "!items!iIic5dOWVoPBBSTt",
   "name": "Staggering Attack (GaW)",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/staggering-attack-gaw.webp",
   "system": {
     "description": "<p>You can deliver punishing blows to your enemies, distracting them and keeping them from focusing their efforts.</p><p><b>Prerequisites:</b> Base Attack Bonus +1</p><p><b>Effect:</b> When using a melee weapon with which you are proficient, you can make an attack that disrupts an enemy's concentration. You take a -2 penalty on your attack roll, and if your attack deals damage, the target takes a -2 penalty to Skill Checks until the end of your next turn. Alternatively, you can take a -5 penalty to your attack roll, and if your attack deals damage, the target takes a -5 penalty to Skill Checks until end of your next turn.</p>",
     "prerequisite": {

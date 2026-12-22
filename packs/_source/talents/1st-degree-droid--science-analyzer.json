@@ -3,6 +3,7 @@
   "_key": "!items!1O5CaZvYXAIfCfSZ",
   "name": "Science Analyzer",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/1st-degree-droid.webp",
   "system": {
     "description": "You use your extensive databanks to better analyze scientific data. You can add double your Intelligence modifier to your Knowledge (Life Sciences) and Knowledge (Physical Sciences) skill checks.",
     "tree": "1st-Degree Droid",

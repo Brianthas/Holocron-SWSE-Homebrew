@@ -3,6 +3,7 @@
   "_key": "!items!xf1nN1SDDX37IB5j",
   "name": "Channel Aggression",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side-devotee.webp",
   "system": {
     "description": "If you succeed on an attack against a Flanked opponent, or any target that is denied its Dexterity bonus to Reflex Defense, you may spend a Force Point as a Free Action to deal additional damage to the target equal to 1d6 per Class Level (maximum 10d6).",
     "tree": "Dark Side Devotee",

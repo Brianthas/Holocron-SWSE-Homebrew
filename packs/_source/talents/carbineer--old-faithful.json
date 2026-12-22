@@ -3,6 +3,7 @@
   "_key": "!items!bu0Ln35UAKPlZyw8",
   "name": "Old Faithful",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/carbineer.webp",
   "system": {
     "description": "The Trusty Sidearm Class Feature of the Gunslinger Prestige Class also applies to any Rifle or Carbine that you use.",
     "tree": "Carbineer",

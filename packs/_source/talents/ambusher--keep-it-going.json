@@ -3,6 +3,7 @@
   "_key": "!items!QL8TmFPdeYwalzQD",
   "name": "Keep It Going",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ambusher.webp",
   "system": {
     "description": "If you reduce your Prime Target to 0 Hit Points, as a Free Action you can designate another target within your line of sight as your new Prime Target. This new target remains your Prime Target until the end of the encounter.",
     "tree": "Ambusher",

@@ -3,6 +3,7 @@
   "_key": "!items!FiF5oCk6CRGeapzX",
   "name": "Perceptive Ambusher",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/ambusher.webp",
   "system": {
     "description": "You gain a +5 circumstance bonus to Perception checks against your Prime Target until the end of the encounter.",
     "tree": "Ambusher",

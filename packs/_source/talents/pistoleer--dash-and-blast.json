@@ -3,6 +3,7 @@
   "_key": "!items!ebGR2m8woM0e04ca",
   "name": "Dash and Blast",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pistoleer.webp",
   "system": {
     "description": "Once per encounter as a Full-Round Action, when you are wielding two Pistols, you may move up to twice your speed and make a ranged attack with each Pistol. The normal penalties for attacking with two Weapons apply to these attacks.",
     "tree": "Pistoleer",

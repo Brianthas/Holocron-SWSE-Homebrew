@@ -3,6 +3,7 @@
   "_key": "!items!Z4dLoJT7UnRbvjkz",
   "name": "Thick Skin",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/thick-skin.webp",
   "system": {
     "description": "<p>Your thick hide protects you from damage and fends off toxins and other hazards.</p><p><b>Prerequisite:</b> Trandoshan</p><p><b>Effect:</b>&nbsp;You gain a +2 Species bonus to your Fortitude Defense.</p>",
     "prerequisite": {

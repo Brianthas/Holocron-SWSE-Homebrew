@@ -3,6 +3,7 @@
   "_key": "!items!ReCVa6U8f70J38eV",
   "name": "Advantageous Positioning",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/assassin.webp",
   "system": {
     "description": "Any opponent that you are Flanking is considered Flat-Footed and is denied its Dexterity bonus to its Reflex Defense against you.",
     "tree": "Assassin",

@@ -3,6 +3,7 @@
   "_key": "!items!dhFNcJgdVY1comCM",
   "name": "Tech Savant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "As a Standard Action, you can increase the speed of one adjacent Droid or Vehicle that you occupy by 1 square (applied to any method of Locomotion) until the end of your next turn. Any Droid or Vehicle can only benefit from this Talent once per round.",
     "tree": "Military Engineer",

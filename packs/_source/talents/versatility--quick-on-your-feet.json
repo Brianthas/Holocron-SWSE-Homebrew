@@ -3,6 +3,7 @@
   "_key": "!items!hWKXzmbX5Z8eejpY",
   "name": "Quick on Your Feet",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/versatility.webp",
   "system": {
     "description": "Once per encounter, you may move up to your Speed as a Reaction.",
     "tree": "Versatility",

@@ -3,6 +3,7 @@
   "_key": "!items!2wMlWNYSGMBOpOKT",
   "name": "Team Recruiting",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/rebel-recruiter.webp",
   "system": {
     "description": "You can use your <b>Recruit Enemy</b> Talent whenever you or an ally would deal enough damage to kill a target, instead of only when you do.",
     "tree": "Rebel Recruiter",

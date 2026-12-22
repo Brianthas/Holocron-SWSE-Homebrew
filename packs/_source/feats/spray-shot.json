@@ -3,6 +3,7 @@
   "_key": "!items!3tPmko8hrjXj07Lk",
   "name": "Spray Shot",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/spray-shot.webp",
   "system": {
     "description": "<p>You can fire a short burst at an enemy while protecting nearby allies from errant shots.</p><p><b>Effect:</b> When you have a weapon set on Autofire, you can reduce the area targeted by your Autofire attack to 1 square.</p>",
     "prerequisite": {

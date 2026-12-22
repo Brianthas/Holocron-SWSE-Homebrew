@@ -3,6 +3,7 @@
   "_key": "!items!udH0RX936q8LOxW5",
   "name": "Two-Faced",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/disgrace.webp",
   "system": {
     "description": "You have mastered the art of saying one thing and doing another, allowing you to deceive your enemies to keep your machinations hidden. You can use each of the following actions once per encounter as a Standard Action:",
     "tree": "Disgrace",

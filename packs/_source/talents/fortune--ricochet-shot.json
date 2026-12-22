@@ -3,6 +3,7 @@
   "_key": "!items!KJt7aCeWaKl7mkkL",
   "name": "Ricochet Shot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "When making a ranged attack against a target with Cover, you can choose to reduce the benefit of that target's Cover by one step, from Improved Cover to Cover, or Cover to no Cover.<br><br>You deal only half damage with this attack.",
     "tree": "Fortune",

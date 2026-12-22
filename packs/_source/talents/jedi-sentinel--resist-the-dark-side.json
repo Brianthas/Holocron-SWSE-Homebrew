@@ -3,6 +3,7 @@
   "_key": "!items!sCXCub7zIrndG1Mh",
   "name": "Resist the Dark Side",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "You gain a +5 Force bonus to all Defense scores against Force Powers with the [<i>Dark Side</i>] descriptor, and Force Powers originating from any dark Force-user (that is, any Force-use whose Dark Side Score equals their Wisdom score).",
     "tree": "Jedi Sentinel",

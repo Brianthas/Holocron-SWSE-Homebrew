@@ -3,6 +3,7 @@
   "_key": "!items!jCr9rMP4iejSGLgS",
   "name": "Akk Dog Attack Training",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/korunnai-adept.webp",
   "system": {
     "description": "Your Akk Dog Follower gains the Powerful Charge feat.",
     "tree": "Korunnai Adept",

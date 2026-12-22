@@ -3,6 +3,7 @@
   "_key": "!items!HSFJxOf05eoehrtX",
   "name": "Quick Astrogation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/2nd-degree-droid.webp",
   "system": {
     "description": "Your speedy electronic Astrogation-calculation routines allow you to cut calculation time in half. Additionally, when attempting a Use Computer check to Astrogate, you can make the calculation as a Standard Action instead of a Full-Round Action.",
     "tree": "2nd-Degree Droid",

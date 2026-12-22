@@ -3,6 +3,7 @@
   "_key": "!items!7MctaJXfbcvnbF2V",
   "name": "Quick Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "When attacking with a Light Melee weapon, a Lightsaber, or any other weapon that benefits from the Weapon Finesse Feat, you may add an additional point of damage on a successful attack.",
     "tree": "Misfortune",

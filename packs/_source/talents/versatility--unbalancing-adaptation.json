@@ -3,6 +3,7 @@
   "_key": "!items!311dxhtyXwP4KaDA",
   "name": "Unbalancing Adaptation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/versatility.webp",
   "system": {
     "description": "When you use the <b>Adapt and Survive</b> Talent, you also deny the target the bonus that triggered the Talent to one enemy within your line of sight.",
     "tree": "Versatility",

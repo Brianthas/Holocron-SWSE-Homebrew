@@ -3,6 +3,7 @@
   "_key": "!items!QzPqKMLvIcRhuxjx",
   "name": "Ion Resistance 10",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/autonomy.webp",
   "system": {
     "description": "You gain Damage Reduction 10 against Ion damage.",
     "tree": "Autonomy",

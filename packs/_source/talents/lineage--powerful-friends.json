@@ -3,6 +3,7 @@
   "_key": "!items!zTBTjR2OStAVjPWA",
   "name": "Powerful Friends",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lineage.webp",
   "system": {
     "description": "You have a powerful contact who has an extended sphere of influence. The contact could be an Imperial Senator, a high-level military officer, a regional governor, an infamous crime lord, or another person of similar significance.<br><br>Once per encounter, you can invoke the name or office of your powerful contact and Take 20 on one Persuasion check, with no increase in the time needed to make the check.",
     "tree": "Lineage",

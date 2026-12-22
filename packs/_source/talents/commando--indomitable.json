@@ -3,6 +3,7 @@
   "_key": "!items!YLVYaCczEcUOsbMP",
   "name": "Indomitable",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "Once per day as a Swift Action, you can move +5 steps on the Condition Track. This does not remove any Persistent Conditions that may be affecting you. This Talent does not affect the Condition Track of a Vehicle.<br><br>You can select this talent multiple times. Each time you select this Talent, you can use it one additional time per day.",
     "tree": "Commando",

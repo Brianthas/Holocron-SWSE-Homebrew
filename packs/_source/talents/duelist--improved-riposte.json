@@ -3,6 +3,7 @@
   "_key": "!items!mAZWQ0migq3Sqa0Y",
   "name": "Improved Riposte",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/duelist.webp",
   "system": {
     "description": "When you successfully make a <b>Riposte</b> attack using the <b>Riposte</b> Talent, you do not count the <b>Block</b> Talent use that triggered the <b>Riposte</b> (thus, you take no cumulative penalty to Use the Force checks from that <b>Block</b> attempt).<br><br>Subsequent <b>Block</b> attempts before the beginning of your next turn impose these penalties as normal.",
     "tree": "Duelist",

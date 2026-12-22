@@ -3,6 +3,7 @@
   "_key": "!items!IutWibnsP2qACKdf",
   "name": "Returning Bug",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/returning-bug.webp",
   "system": {
     "description": "<p>You have mastered the art of using Yuuzhan Vong Thrown Weapons and can cause them to return to your hand.</p><p><b>Prerequisite:</b> Weapon Proficiency (Simple Weapons)</p><p><b>Effect:</b> When you miss with a Razor Bug or a Thud Bug, the weapon returns to your hand immediately.</p>",
     "prerequisite": {

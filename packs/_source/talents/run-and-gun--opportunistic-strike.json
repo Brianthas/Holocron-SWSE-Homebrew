@@ -3,6 +3,7 @@
   "_key": "!items!mqxX95wiMvqmfUAP",
   "name": "Opportunistic Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/run-and-gun.webp",
   "system": {
     "description": "Once per encounter, you can make an Attack of Opportunity against an opponent within Point-Blank Range (even using a ranged weapon), if that opponent provokes an Attack of Opportunity from one of your allies.",
     "tree": "Run and Gun",

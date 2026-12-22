@@ -3,6 +3,7 @@
   "_key": "!items!6jUIjhYzJjDz1dSr",
   "name": "Befuddle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
     "description": "If you succeed on a Deception check against a target's Will Defense as a Swift Action, until the start of your next turn you can move though the Threatened Area of that target as part of your Move Action without provoking an Attack of Opportunity.<br><br>Each Threatened square that you move through counts as 2 squares of movement.",
     "tree": "Misfortune",

@@ -3,6 +3,7 @@
   "_key": "!items!29GJ5vSykENfzgao",
   "name": "Ichor Crafter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dathomiri-witch.webp",
   "system": {
     "description": "Items you create through the <i>Ichor Creation</i> Force Power gain one applicable benefit as though enhanced by the Tech Specialist feat.",
     "tree": "Dathomiri Witch",

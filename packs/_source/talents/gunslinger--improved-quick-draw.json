@@ -3,6 +3,7 @@
   "_key": "!items!ifwDmYzf0Xn1JZeH",
   "name": "Improved Quick Draw",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "If you are carrying a Pistol (either in your hand or in a holster), you may draw the Pistol and make a single attack during a Surprise Round, even if you are Surprised.<br><br>If you are not Surprised, you may take any single Action of your choice, as normal.",
     "tree": "Gunslinger",

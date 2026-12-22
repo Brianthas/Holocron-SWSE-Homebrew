@@ -3,6 +3,7 @@
   "_key": "!items!wPa3FtfaoIfdhmWE",
   "name": "Trakata",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "By harnessing the unique characteristics of a Lightsaber, you can catch your opponent off guard by quickly shutting off and reigniting the blade. When wielding a Lightsaber, you may spend two Swift Actions to make a Deception check to Feint in combat.",
     "tree": "Lightsaber Forms",

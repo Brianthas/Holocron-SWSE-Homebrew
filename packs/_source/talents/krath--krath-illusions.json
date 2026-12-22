@@ -3,6 +3,7 @@
   "_key": "!items!NgWk55idKAXMARtf",
   "name": "Krath Illusions",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/krath.webp",
   "system": {
     "description": "As a Swift Action, you can reduce the penalty for large <b>Illusion</b> by one half (rounded down, minimum -1).",
     "tree": "Krath",

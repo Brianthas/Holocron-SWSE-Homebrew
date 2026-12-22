@@ -3,6 +3,7 @@
   "_key": "!items!UwGl6cYo2PPBrlit",
   "name": "Impaling Assault",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/weapon-specialist.webp",
   "system": {
     "description": "You can hit your opponents to slow them down. Whenever you successfully damage an opponent using a Piercing weapon that you have the <b>Weapon Specialization</b> Talent for, your opponent reduces its speed by 2 squares until the end of your next turn. The effects of multiple <b>Impaling Assaults</b> do not stack.",
     "tree": "Weapon Specialist",

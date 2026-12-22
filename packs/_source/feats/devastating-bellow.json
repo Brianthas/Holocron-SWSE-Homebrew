@@ -3,6 +3,7 @@
   "_key": "!items!RNLWQM4OdCAAKxrB",
   "name": "Devastating Bellow",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/devastating-bellow.webp",
   "system": {
     "description": "<p>Your bellow produces greater sonic energy than do the bellows of other members of your species.</p><p><b>Prerequisite:</b> Ithorian</p><p><b>Effect:</b> Your bellow attack deals 4d6 points of damage on a hit and half damage on a miss.&nbsp;&nbsp;</p><p><b>Normal:</b> Without this feat, your bellow attack deals 3d6 points of damage on a hit.&nbsp;&nbsp;</p>",
     "prerequisite": {

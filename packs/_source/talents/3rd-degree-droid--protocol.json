@@ -3,6 +3,7 @@
   "_key": "!items!ZGg7R3VY6LZtJWIX",
   "name": "Protocol",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
     "description": "You always succeed on attempts to Aid Another on Deception, Knowledge, and Persuasion checks (no roll required).",
     "tree": "3rd-Degree Droid",

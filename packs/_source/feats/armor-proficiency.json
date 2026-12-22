@@ -3,6 +3,7 @@
   "_key": "!items!YwVAGv3I9aWkkgWT",
   "name": "Armor Proficiency",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/armor-proficiency.webp",
   "system": {
     "description": "<p>You are proficient with armor.</p><p><b>Effect:</b> You gain the benefits of the armor you wear: its Reflex number, its Damage Reduction and its special properties. Its speed and Armor Check Penalties still apply.</p><p><b>Normal:</b> Without this feat, armor you wear gives you no benefit, and its penalties still apply.</p>",
     "prerequisite": {

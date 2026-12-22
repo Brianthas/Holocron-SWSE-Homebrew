@@ -3,6 +3,7 @@
   "_key": "!items!j9Rv9syabycsnoxM",
   "name": "Steady Under Pressure",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advanced-medicine.webp",
   "system": {
     "description": "You can choose to reroll any Treat Injury check, keeping the better of the two results.",
     "tree": "Advanced Medicine",

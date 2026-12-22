@@ -3,6 +3,7 @@
   "_key": "!items!swgcujqQjsovAIiZ",
   "name": "Scripted Routines",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/elite-droid.webp",
   "system": {
     "description": "Your extensive experience allows you to preset specific routines that give you an advantage in some situations. Once per encounter you can use each of the following Actions:",
     "tree": "Elite Droid",

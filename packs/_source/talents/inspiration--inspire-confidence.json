@@ -3,6 +3,7 @@
   "_key": "!items!hAhhn3si9Et2FV53",
   "name": "Inspire Confidence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/inspiration.webp",
   "system": {
     "description": "As a Standard Action, you can inspire confidence in all allies in your line of sight, granting them a +1 morale bonus on attack rolls, and a +1 morale bonus on Skill Checks for the rest of the encounter, or until you're unconscious or dead. Once <b>Inspired</b>, your allies don't need to remain within line of sight of you.<br><br>You can't <b>Inspire Confidence</b> in yourself.",
     "tree": "Inspiration",

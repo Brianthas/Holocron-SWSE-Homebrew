@@ -3,6 +3,7 @@
   "_key": "!items!oLvARelWDgJ8rIar",
   "name": "Find an Opening",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outlaw.webp",
   "system": {
     "description": "Whenever you would use <b>Seize the Moment</b>, you can forgo the Swift Action to be able to Aim as a single Swift Action on your turn.",
     "tree": "Outlaw",

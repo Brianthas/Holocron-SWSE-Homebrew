@@ -3,6 +3,7 @@
   "_key": "!items!XOh1rBhSyr9VIo8a",
   "name": "Soresu",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "You may reroll a failed Use the Force check when using the <b>Block</b> or <b>Deflect</b> Talents.",
     "tree": "Lightsaber Forms",

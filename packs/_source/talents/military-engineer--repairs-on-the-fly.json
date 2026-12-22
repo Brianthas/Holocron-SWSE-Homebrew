@@ -3,6 +3,7 @@
   "_key": "!items!6DkF3I05G87yNQVX",
   "name": "Repairs on the Fly",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/military-engineer.webp",
   "system": {
     "description": "You can use the Repair application of the Mechanics skill to Repair Droid or Repair Object as a Standard Action. You can gain the benefits of this Talent only once per day per Droid, object, or Vehicle Repaired.",
     "tree": "Military Engineer",

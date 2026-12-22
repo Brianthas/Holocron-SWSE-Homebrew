@@ -3,6 +3,7 @@
   "_key": "!items!rquUwjQcOY3IHr4a",
   "name": "Notorious",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "Your skill as a Bounty Hunter is known throughout the galaxy, even on fringe worlds. When you are not Disguised, you may reroll any Persuasion checks made to Intimidate, keeping the better of the two results.",
     "tree": "Bounty Hunter",

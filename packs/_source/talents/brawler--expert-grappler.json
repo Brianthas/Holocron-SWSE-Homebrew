@@ -3,6 +3,7 @@
   "_key": "!items!ZMgBipiEiz91BlrL",
   "name": "Expert Grappler",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
     "description": "You gain a +2 competence bonus on Grapple attacks.",
     "tree": "Brawler",

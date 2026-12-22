@@ -3,6 +3,7 @@
   "_key": "!items!PYwCEqUfq3mascp4",
   "name": "Shelter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "Whenever you are adjacent to a Minion, you increase any Cover bonus to your Reflex Defense by +2.",
     "tree": "Mastermind",

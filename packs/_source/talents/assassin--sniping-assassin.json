@@ -3,6 +3,7 @@
   "_key": "!items!8I3fDgcOAgG4etYC",
   "name": "Sniping Assassin",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/assassin.webp",
   "system": {
     "description": "When you make a ranged attack against a target that is not at Point-Blank Range, you add half your Class Level to your damage roll.",
     "tree": "Assassin",

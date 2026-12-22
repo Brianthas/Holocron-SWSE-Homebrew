@@ -3,6 +3,7 @@
   "_key": "!items!8jibEvKxG4YG9H85",
   "name": "Lightsaber Specialist",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-artisan.webp",
   "system": {
     "description": "Whenever you are armed with a Lightsaber that you built, you gain a +2 morale bonus on Use the Force checks made to use the <b>Block</b> and <b>Deflect</b> Talents.",
     "tree": "Jedi Artisan",

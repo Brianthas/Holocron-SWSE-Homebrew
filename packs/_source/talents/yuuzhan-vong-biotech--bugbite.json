@@ -3,6 +3,7 @@
   "_key": "!items!TZWlMwwEDzQhcOSm",
   "name": "Bugbite",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/yuuzhan-vong-biotech.webp",
   "system": {
     "description": "You deal +1 die of damage on attacks made with Razor Bugs and Thud Bugs.",
     "tree": "Yuuzhan Vong Biotech",

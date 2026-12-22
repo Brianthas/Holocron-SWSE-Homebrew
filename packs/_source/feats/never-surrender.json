@@ -3,6 +3,7 @@
   "_key": "!items!AUSqLenrCBkoqI3i",
   "name": "Never Surrender",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/never-surrender.webp",
   "system": {
     "description": "<p>You can fight your way back from the blackness of death and unconsciousness, staying alive in combat.</p><p><b>Prerequisite:</b> Trained in Endurance</p><p><b>Effect:</b> The first time you would be reduced to 0 Hit Points in an encounter, you can make an Endurance check as a Reaction, with a DC equal to the number of points of damage being dealt to you. If your check succeeds, you are instead reduced to 1 Hit Point.</p>",
     "prerequisite": {

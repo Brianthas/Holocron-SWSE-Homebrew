@@ -3,6 +3,7 @@
   "_key": "!items!GEQyCNMfVE5fGWws",
   "name": "Motion of the Future",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "As a Swift Action, you can peer into the future in search of signs of danger, removing one use of the <i>Farseeing</i> Force Power from your active Force Power Suite (as though you had just activated the Force Power).<br><br>Any time before the end of your next turn when you are the target of an attack or Force Power, you can force your attacker to reroll the attack roll (or Use the Force check) against you, keeping the second result. This counts as using the <i>Farseeing</i> Force Power against the attacker, but this Talent replaces the normal rules and effect of that Force Power.",
     "tree": "Sense",

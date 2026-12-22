@@ -3,6 +3,7 @@
   "_key": "!items!kQ0ZeZJJEgAeAFvT",
   "name": "Watchman's Advance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-watchman.webp",
   "system": {
     "description": "When acting in the Surprise Round, you and your allies can take an extra Move Action. Any character can gain only one extra Move Action during the Surprise Round, regardless of the number of characters with this Talent in your group.",
     "tree": "Jedi Watchman",

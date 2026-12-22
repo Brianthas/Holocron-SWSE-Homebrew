@@ -3,6 +3,7 @@
   "_key": "!items!9uEmNiTTstpPTCl9",
   "name": "Autofire Assault",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/weapon-specialist.webp",
   "system": {
     "description": "When making an Autofire attack, you can Brace a Weapon that is not restricted to Autofire-only. You must be proficient with the Weapon being used to activate this Talent.",
     "tree": "Weapon Specialist",

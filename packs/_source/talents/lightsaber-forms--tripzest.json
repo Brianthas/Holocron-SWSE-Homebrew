@@ -3,6 +3,7 @@
   "_key": "!items!PC7f7UngzEUEsRY0",
   "name": "Tripzest",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "<i>Tripzest Lightsaber Form Talent created by Wikia user Droidscotty.</i><br><br>You know how to take advantage of your capacity to hit and fly. When wielding a Lightsaber while flying around your opponents, you gain a +2 bonus to your attack rolls but a -1 penalty to your Defenses. You lose this bonus when landing.",
     "tree": "Lightsaber Forms",

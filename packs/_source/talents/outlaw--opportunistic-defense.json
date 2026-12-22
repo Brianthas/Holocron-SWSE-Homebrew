@@ -3,6 +3,7 @@
   "_key": "!items!UWUVt4C23accydlP",
   "name": "Opportunistic Defense",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/outlaw.webp",
   "system": {
     "description": "Once per encounter, whenever you would use <b>Uncanny Instincts</b>, you can forgo this extra movement and instead increase your Reflex Defense by 5 until the end of your next turn.",
     "tree": "Outlaw",

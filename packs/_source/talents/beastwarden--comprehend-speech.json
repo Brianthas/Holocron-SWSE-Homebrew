@@ -3,6 +3,7 @@
   "_key": "!items!2x4ehfSyfyNVw1Uf",
   "name": "Comprehend Speech",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
     "description": "You gain the ability to comprehend any spoken language. This does not grant you the ability to speak an unfamiliar language, only to understand them through The Force.",
     "tree": "Beastwarden",

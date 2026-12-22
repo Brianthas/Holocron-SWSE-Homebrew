@@ -3,6 +3,7 @@
   "_key": "!items!5UhvhgeUFcI5aiHq",
   "name": "Impose Confusion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/corporate-power.webp",
   "system": {
     "description": "Increase the area of <b>Impose Hesitation</b> to a 12-Square Cone. Also, once per encounter, after making the Persuasion check for <b>Impose Hesitation</b>, you can instead choose to have the targets lose a Standard Action on their next turn.",
     "tree": "Corporate Power",

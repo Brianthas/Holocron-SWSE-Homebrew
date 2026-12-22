@@ -3,6 +3,7 @@
   "_key": "!items!CDTzhL9UjZcc3Ja1",
   "name": "Dark Dream",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side.webp",
   "system": {
     "description": "Whenever you use the <i>Farseeing</i> Force Power on a sleeping target, you can spend a Force Point and extend the casting time to a Full-Round Action. Doing so allows you to impose nightmares upon the target in the form of present or upcoming disasters. These nightmares are disguised as premonitions in The Force, and can take any form you choose (such as a loved one dying in childbirth, or a betrayal by a close friend).<br><br>When the target awakens from these nightmares, he or she moves -1 Persistent step down the Condition Track, which can only be removed by resting for 8 hours without being further interrupted by the use of this Talent. The use of this Talent increases your Dark Side Score by 1.",
     "tree": "Dark Side",

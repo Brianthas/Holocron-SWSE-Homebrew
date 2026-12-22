@@ -3,6 +3,7 @@
   "_key": "!items!EdGebrx6GSUsDDMy",
   "name": "Vehicle Sneak",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/hyperspace-explorer.webp",
   "system": {
     "description": "You know how to fly and operate your Vehicle in order to hide its approach visually, decrease the noise it produces, and minimize its sensor signature. Treat your ship as two size categories smaller when attempting Stealth checks.",
     "tree": "Hyperspace Explorer",

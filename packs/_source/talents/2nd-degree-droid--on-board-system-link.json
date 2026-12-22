@@ -3,6 +3,7 @@
   "_key": "!items!F56780rMxuUy8q47",
   "name": "On-Board System Link",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/2nd-degree-droid.webp",
   "system": {
     "description": "While aboard a Starship or Vehicle and plugged into the ship's systems by Scomp Link, Droid Socket, or basic data port, you can Reroute Power or Recharge Shields as two Swift Actions instead of three.",
     "tree": "2nd-Degree Droid",

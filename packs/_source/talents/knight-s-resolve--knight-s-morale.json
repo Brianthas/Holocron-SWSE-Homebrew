@@ -3,6 +3,7 @@
   "_key": "!items!xzqsRI5mk8vgNNCr",
   "name": "Knight's Morale",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/knight-s-resolve.webp",
   "system": {
     "description": "When an ally within 12 squares of you and within your line of sight hits with a Lightsaber attack, you gain a +1 morale bonus to all your Defenses until the end of your next turn.",
     "tree": "Knight's Resolve",

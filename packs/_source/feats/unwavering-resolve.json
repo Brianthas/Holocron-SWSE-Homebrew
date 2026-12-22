@@ -3,6 +3,7 @@
   "_key": "!items!M0gq6ReXTuBmOkRW",
   "name": "Unwavering Resolve",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/unwavering-resolve.webp",
   "system": {
     "description": "<p>You are not easily swayed by the words of others, and can see through deceptions thanks to your keen mind.</p><p><b>Prerequisite:</b> Trained in Perception</p><p><b>Effect:</b> You gain a +5 insight bonus to Will Defense against Deception and Persuasion checks.</p>",
     "prerequisite": {

@@ -3,6 +3,7 @@
   "_key": "!items!YsNCMsQfdeu5vWzP",
   "name": "Distant Command",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/leadership.webp",
   "system": {
     "description": "Any ally who gains the benefit of your <b>Born Leader</b> Talent does not lose the benefit if their line of sight to you is broken.",
     "tree": "Leadership",

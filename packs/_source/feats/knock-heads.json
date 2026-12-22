@@ -3,6 +3,7 @@
   "_key": "!items!f5tmcuYKZASl802l",
   "name": "Knock Heads",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/knock-heads.webp",
   "system": {
     "description": "<p>You knock two opponents' heads together in unarmed combat.</p><p><b>Prerequisites:</b> Strength 13, Dexterity 13, Multi-Grab</p><p><b>Effect:</b> After successfully using the Multi-Grab Feat against two targets that are both adjacent to you and each other, you can immediately knock their heads together, dealing automatic bludgeoning damage to each creature equal to 1d6 plus your Strength modifier. When comparing the damage to each creature's Damage Threshold, treat their Damage Thresholds as if they were 5 points lower. Both creatures are still considered Grabbed at the end of using this Feat.</p>",
     "prerequisite": {

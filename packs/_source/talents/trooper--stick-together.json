@@ -3,6 +3,7 @@
   "_key": "!items!3TsQ0TEY4KA5zoeg",
   "name": "Stick Together",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trooper.webp",
   "system": {
     "description": "You can spend a Move Action to activate this Talent. Until the beginning of your next turn, if an ally Moves you can immediately move up to your speed, provided you end your movement within 3 squares of that ally.",
     "tree": "Trooper",

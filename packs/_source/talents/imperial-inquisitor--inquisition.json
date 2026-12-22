@@ -3,6 +3,7 @@
   "_key": "!items!YFY7xnEUplh2eTug",
   "name": "Inquisition",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/imperial-inquisitor.webp",
   "system": {
     "description": "You are particularly adept at dealing with Force-sensitive foes. You gain a +1 bonus on attack rolls and deal +1 die of damage against targets that have the Force Sensitivity feat.",
     "tree": "Imperial Inquisitor",

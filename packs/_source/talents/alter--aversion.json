@@ -3,6 +3,7 @@
   "_key": "!items!HoAHhdACsw07dG8X",
   "name": "Aversion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "As a Swift Action, you can spend a Force Point to radiate an invisible aura that makes other beings want to avoid you. Until the end of the encounter, all squares within 2 squares of you are considered Difficult Terrain for your enemies. This is a Mind-Affecting effect.",
     "tree": "Alter",

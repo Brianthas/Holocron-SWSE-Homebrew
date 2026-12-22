@@ -3,6 +3,7 @@
   "_key": "!items!USbwNoOktS2nNpVB",
   "name": "Machine Empathy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sense.webp",
   "system": {
     "description": "You can use your Use the Force check modifier instead of your Mechanics check modifier. You are considered Trained in the Mechanics skill. If you are entitled to a Mechanics check reroll, you may reroll your Use the Force check instead (subject to the same circumstances and limitations).",
     "tree": "Sense",

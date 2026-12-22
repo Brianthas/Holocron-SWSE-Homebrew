@@ -3,6 +3,7 @@
   "_key": "!items!wMbrzO179bMfk5dW",
   "name": "Knife Trick",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/knife-trick.webp",
   "system": {
     "description": "<p>You can use a concealed weapon to deadly effect.</p><p><b>Prerequisites:</b> Lightning Draw, Quick Draw, Trained in Stealth</p><p><b>Effect:</b> If you have a concealed weapon, you Threaten squares as though armed with a melee weapon. When you can make an Attack of Opportunity, you can draw a weapon you have successfully concealed on your person and make a single attack against the target.</p><p>If you choose not to draw your concealed weapon and attack with it, you cannot make the Attack of Opportunity unless you would otherwise normally be able to do so.</p><p><b>Normal:</b> With the Quick Draw feat, drawing or holstering a weapon is a Swift Action.</p>",
     "prerequisite": {

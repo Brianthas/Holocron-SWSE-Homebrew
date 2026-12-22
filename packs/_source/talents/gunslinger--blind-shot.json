@@ -3,6 +3,7 @@
   "_key": "!items!xwdaKs9A3bC0eFIE",
   "name": "Blind Shot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "You ignore the penalties on your ranged attack rolls when a target has Concealment or Total Concealment.",
     "tree": "Gunslinger",

@@ -3,6 +3,7 @@
   "_key": "!items!qS6nDIwsahCF7Xj9",
   "name": "Fleet-Footed",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/fleet-footed.webp",
   "system": {
     "description": "<p>You gain a burst of speed when you attack while running.</p><p><b>Prerequisite:</b> Running Attack</p><p><b>Effect:</b> If you Move both before and after you make an attack using the Running Attack Feat, your Speed is increased by 2 squares until the end of your turn.</p>",
     "prerequisite": {

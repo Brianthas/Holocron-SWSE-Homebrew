@@ -3,6 +3,7 @@
   "_key": "!items!qfCZDJhBWUePmHJB",
   "name": "Just a Droid",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/autonomy.webp",
   "system": {
     "description": "You are adept at passing yourself off as an ordinary Droid. You can use each of the following Actions once per encounter.",
     "tree": "Autonomy",

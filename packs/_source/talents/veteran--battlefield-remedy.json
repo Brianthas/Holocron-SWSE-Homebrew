@@ -3,6 +3,7 @@
   "_key": "!items!qa2xbZJsHQiP4ocu",
   "name": "Battlefield Remedy",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/veteran.webp",
   "system": {
     "description": "You have learned a variety of different ways to treat combat injuries in the field. When you succeed on a Treat Injury check to administer First Aid, the tended creature also moves +1 step on the Condition Track.",
     "tree": "Veteran",

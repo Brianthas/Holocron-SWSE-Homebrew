@@ -3,6 +3,7 @@
   "_key": "!items!uOyeMgJEBqiSyB8C",
   "name": "Galactic Alliance Military Training",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/galactic-alliance-military-training.webp",
   "system": {
     "description": "<p>Service in The Galactic Alliance has honed your toughness.</p><p><b>Effect:</b> You do not move down the Condition Track the first time an attack exceeds your Damage Threshold in an encounter.</p>",
     "prerequisite": {

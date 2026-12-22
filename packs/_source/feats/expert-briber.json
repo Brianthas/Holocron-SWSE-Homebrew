@@ -3,6 +3,7 @@
   "_key": "!items!tZedMwaVqUtAbtk1",
   "name": "Expert Briber",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/expert-briber.webp",
   "system": {
     "description": "<p>You are adept at greasing the palms of contacts to minimize the amount of the Bribe normally required.</p><p><b>Prerequisite:</b> Charisma 13</p><p><b>Effect:</b> When using the Haggle or Bribery applications of the Persuasion skill, you reduce the DC to reduce the price of the item haggled over by 10.</p>",
     "prerequisite": {

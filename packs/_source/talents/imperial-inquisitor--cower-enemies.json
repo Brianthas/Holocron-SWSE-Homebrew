@@ -3,6 +3,7 @@
   "_key": "!items!AuttMrKgRzpIjXL1",
   "name": "Cower Enemies",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/imperial-inquisitor.webp",
   "system": {
     "description": "When you use the Persuasion skill to Intimidate, you can Intimidate all targets in a 6-Square Cone (originating from your square) instead of Intimidating a single target. All other limitations to the Intimidation use of the Persuasion skill still apply.",
     "tree": "Imperial Inquisitor",

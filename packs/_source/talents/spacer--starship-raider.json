@@ -3,6 +3,7 @@
   "_key": "!items!SQmdnusUjkRKez5i",
   "name": "Starship Raider",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/spacer.webp",
   "system": {
     "description": "You gain a +1 bonus on attack rolls made while aboard a Starship. This bonus applies to attacks made with Starship Weapons, as well as personal weapons used aboard a Starship.",
     "tree": "Spacer",

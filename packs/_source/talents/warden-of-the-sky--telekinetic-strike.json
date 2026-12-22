@@ -3,6 +3,7 @@
   "_key": "!items!P1hBoHOtOmPeOAHq",
   "name": "Telekinetic Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/warden-of-the-sky.webp",
   "system": {
     "description": "Whenever you make a successful Unarmed attack, you can add the result of a Force Point roll to the damage roll instead of the attack roll.",
     "tree": "Warden of the Sky",

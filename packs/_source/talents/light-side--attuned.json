@@ -3,6 +3,7 @@
   "_key": "!items!huDlw2zXIbO2i815",
   "name": "Attuned",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/light-side.webp",
   "system": {
     "description": "When you roll a Natural 20 on an attack roll against a target with a Dark Side Score of 1 or higher, you can activate a single Force Power with the [<i>Light Side</i>] descriptor immediately as a Free Action.",
     "tree": "Light Side",

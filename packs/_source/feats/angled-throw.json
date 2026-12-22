@@ -3,6 +3,7 @@
   "_key": "!items!gGexwb0sgzbD6VxP",
   "name": "Angled Throw",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/angled-throw.webp",
   "system": {
     "description": "<p>Your amazing throws bounce Grenades off walls into open hatches or through congested battle zones.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> When throwing a Grenade or grenadelike weapon, you can attempt to bounce it off a wall or other surface close to your target. If you attack roll exceeds a Reflex Defense of 15, you ignore Cover and Improved Cover (but not Total Cover) with your attack.</p>",
     "prerequisite": {

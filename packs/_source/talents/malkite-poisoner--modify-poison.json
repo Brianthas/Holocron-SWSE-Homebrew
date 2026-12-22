@@ -3,6 +3,7 @@
   "_key": "!items!nX984MlDjgjeh11x",
   "name": "Modify Poison",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/malkite-poisoner.webp",
   "system": {
     "description": "You can modify the deliver method of a Poison (Contact, Ingested, Inhaled) to another delivery method by succeeding in a Knowledge (Life Science) check (DC equal to the Poison's Treat Injury DC). The Poison's capabilities and specific effects are unchanged.",
     "tree": "Malkite Poisoner",

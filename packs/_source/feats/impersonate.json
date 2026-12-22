@@ -3,6 +3,7 @@
   "_key": "!items!hi4bIpIhuwFwOUgZ",
   "name": "Impersonate",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/impersonate.webp",
   "system": {
     "description": "<p>You can alter your appearance to resemble a specific person.</p><p><b>Prerequisites:</b> Shapeshift Species Trait, Skill Focus (Deception)</p><p><b>Effect:</b> You can make a Deception check to alter your features to that of a specific person. This Feat also allows you to change your voice to match the target's. You always treat impersonating a person as a Moderate Deception.</p>",
     "prerequisite": {

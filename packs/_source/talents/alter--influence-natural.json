@@ -3,6 +3,7 @@
   "_key": "!items!KwmCJJWx0Qxrl98w",
   "name": "Influence Natural",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "You possess a natural affinity for using The Force to influence others. Once per encounter, you may spend a Force Point as a Free Action to place any Force Power with the [<i>Mind-Affecting</i>] descriptor into your Force Power Suite, even if you do not normally have that Force Power. If the Force Power is not used before the end of the encounter, it is lost.&nbsp;<br><br>You may select this Talent multiple times. Each time you select it, you may use this Talent one additional time per encounter.",
     "tree": "Alter",

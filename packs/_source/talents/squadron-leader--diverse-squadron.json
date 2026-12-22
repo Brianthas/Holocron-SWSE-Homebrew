@@ -3,6 +3,7 @@
   "_key": "!items!t2G8Ah8aHNEcWOeP",
   "name": "Diverse Squadron",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
     "description": "When you use the <b>Squadron Maneuvers</b> Talent, you may choose Talents that you possess from the Blockade Runner Talent Tree, and the Wingman Talent Tree as well as the Expert Pilot Talent Tree and Gunner Talent Tree.",
     "tree": "Squadron Leader",

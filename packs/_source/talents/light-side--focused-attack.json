@@ -3,6 +3,7 @@
   "_key": "!items!9ohOEgViU7BbMQ9c",
   "name": "Focused Attack",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/light-side.webp",
   "system": {
     "description": "You can spend a Force Point to reroll an attack against a creature with a Dark Side Score of 1 or higher, keeping the better of the two results.",
     "tree": "Light Side",

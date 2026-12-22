@@ -3,6 +3,7 @@
   "_key": "!items!ArJSVyUQkuCfkgHp",
   "name": "Heavy Fire Zone",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/anticipation.webp",
   "system": {
     "description": "Once per turn, as a Swift Action, designate a 3x3 square area within your line of sight. Until the end of your next turn, if a target moves into that area you can enable one ally within your line of sight to make an Attack of Opportunity against that target. The ally you choose must be armed with a Weapon capable of making Attacks of Opportunity, and this counts toward the ally's normal limitations for Attacks of Opportunity made in a round.",
     "tree": "Anticipation",

@@ -3,6 +3,7 @@
   "_key": "!items!k7ISkFOpAacNbf8e",
   "name": "Dedicated Guardian",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "You can use each of the following Actions once per encounter:",
     "tree": "Commando",

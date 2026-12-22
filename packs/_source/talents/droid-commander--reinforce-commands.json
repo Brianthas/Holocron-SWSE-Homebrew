@@ -3,6 +3,7 @@
   "_key": "!items!3zp2qU6F4W13aACg",
   "name": "Reinforce Commands",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/droid-commander.webp",
   "system": {
     "description": "When you use an ability that grants a Droid ally a morale or insight bonus, increase the value of that bonus by 1.",
     "tree": "Droid Commander",

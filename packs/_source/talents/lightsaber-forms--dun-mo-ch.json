@@ -3,6 +3,7 @@
   "_key": "!items!Wu5PLZqmAGeE5YfD",
   "name": "Dun Möch",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "You may make a Deception check as a Swift Action (instead of a Standard Action) when attempting to Feint in combat.",
     "tree": "Lightsaber Forms",

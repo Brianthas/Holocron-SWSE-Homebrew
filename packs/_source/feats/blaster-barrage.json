@@ -3,6 +3,7 @@
   "_key": "!items!dWcjoLjS7dsukHCX",
   "name": "Blaster Barrage",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/blaster-barrage.webp",
   "system": {
     "description": "<p>You and your allies engulf an area with dense blaster fire.</p><p><b>Prerequisite:</b> Coordinated Attack</p><p><b>Effect:</b> When you make an attack with a weapon set on Autofire that deals damage to at least one target within the designated area, you grant a +2 circumstance bonus on any of your allies' Autofire attacks made against that same target until the beginning of your next turn.</p>",
     "prerequisite": {

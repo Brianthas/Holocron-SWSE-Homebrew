@@ -3,6 +3,7 @@
   "_key": "!items!9Qf0oBYGSIa1tRfG",
   "name": "Silent Takedown",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infiltration.webp",
   "system": {
     "description": "You are skilled at quietly knocking out or eliminating guards and others when they are caught unaware. If you damage an opponent that is unaware of you, that opponent cannot speak or make other noises until the end of your next turn. This is a Stun effect.",
     "tree": "Infiltration",

@@ -3,6 +3,7 @@
   "_key": "!items!7YiRp9ZpEHpqa0uq",
   "name": "Soft Reset",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/autonomy.webp",
   "system": {
     "description": "You are adept at rerouting your internal electronics. If you are moved to the bottom of the Condition Track by any means other than taking damage exceeding your Damage Threshold, you automatically move +1 step along the Condition Track after being disabled for 2 rounds.",
     "tree": "Autonomy",

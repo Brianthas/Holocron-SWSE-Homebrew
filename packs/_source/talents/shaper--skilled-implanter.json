@@ -3,6 +3,7 @@
   "_key": "!items!I7v3dP0hySjIlWMp",
   "name": "Skilled Implanter",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shaper.webp",
   "system": {
     "description": "Whenever you use the Biotech Surgery Feat to install a Bio-Implant, the Bio-Implant's attack bonus against the recipient's Fortitude Defense is halved.",
     "tree": "Shaper",

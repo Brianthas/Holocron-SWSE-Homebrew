@@ -3,6 +3,7 @@
   "_key": "!items!lWISrc6NRq6LB98E",
   "name": "Psychiatric Caregiver",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advanced-medicine.webp",
   "system": {
     "description": "When making a Knowledge (Social Sciences) check to Mentop (see Complications), if you beat the target’s Will Defense by 5 or more, you can decrease their disorder’s attack bonus an additional point.",
     "tree": "Advanced Medicine",

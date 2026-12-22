@@ -3,6 +3,7 @@
   "_key": "!items!g1zCU6AIrurVWHXq",
   "name": "Blaster Turret III",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/turret.webp",
   "system": {
     "description": "<p>Your Turret has the capabilities of Blaster Turret II and can fire twice per round.</p>",
     "tree": "Turret",

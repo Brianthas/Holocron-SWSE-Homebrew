@@ -3,6 +3,7 @@
   "_key": "!items!rcv0eBWlDhJRCVfk",
   "name": "Action Exchange",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jal-shey.webp",
   "system": {
     "description": "Whenever you successfully use <b>Force Delay</b>, you can grant one ally within 6 squares, and line of sight the ability to trade a Move Action for another Standard Action on their next turn.",
     "tree": "Jal Shey",

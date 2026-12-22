@@ -3,6 +3,7 @@
   "_key": "!items!A8gPxXlxvMuZa3t5",
   "name": "Snap Shot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/carbineer.webp",
   "system": {
     "description": "You do not provoke Attacks of Opportunity while using the Aim Action with a Rifle or Carbine with its Retractable Stock extended.",
     "tree": "Carbineer",

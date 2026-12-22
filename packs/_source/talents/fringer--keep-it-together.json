@@ -3,6 +3,7 @@
   "_key": "!items!SZs6LyICfUuDJ8Mp",
   "name": "Keep it Together",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fringer.webp",
   "system": {
     "description": "Whenever you successfully Jury-Rig a device or Vehicle, the item does not move -5 steps along the Condition Track at the end of the encounter, though it does move -2 Persistent steps down the Condition Track.",
     "tree": "Fringer",

@@ -3,6 +3,7 @@
   "_key": "!items!PeFH8u2Fcm8Ym5tV",
   "name": "Stava Expertise",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/martial-arts-forms.webp",
   "system": {
     "description": "When you successfully Grab an enemy, he or she must make an opposed Grab check to break free of your Grab. If you are initiating a Grapple, you can reroll your Grapple check. However, you must accept the result of the reroll, even if it is worse. You can use this Talent only while wearing Light Armor or no Armor.",
     "tree": "Martial Arts Forms",

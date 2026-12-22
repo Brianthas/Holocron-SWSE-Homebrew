@@ -3,6 +3,7 @@
   "_key": "!items!hkgJ3bgx2EhlhDXv",
   "name": "Telekinetic Throw",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/warden-of-the-sky.webp",
   "system": {
     "description": "Whenever you successfully use the Throw feat, your opponent falls Prone in any space you desire up to 3 squares beyond your reach.",
     "tree": "Warden of the Sky",

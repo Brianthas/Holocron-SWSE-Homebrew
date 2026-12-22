@@ -3,6 +3,7 @@
   "_key": "!items!zBUobvKQP0vVHwwe",
   "name": "Legendary Commander",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/naval-officer.webp",
   "system": {
     "description": "When you are the Commander of a Capital Ship, calculate its Reflex Defense using your Heroic Level plus one-half the ship's armor bonus (rounded down), the Pilot's Heroic Level, or the ship's Armor bonus, whichever is highest.<br><br>In addition, all Gunners on your ship add one-half your Heroic Level, or one-half their Heroic Level, whichever is more, to damage rolls with Vehicle Weapons. Finally, you treat any generic crew as being one quality level higher (maximum of Ace, see Crew Quality).",
     "tree": "Naval Officer",

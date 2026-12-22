@@ -3,6 +3,7 @@
   "_key": "!items!7uDOHIaMJs843hNP",
   "name": "Tough as Nails",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "You can catch a Second Wind one extra time per day. If you have this Talent and the Extra Second Wind feat, you can catch your Second Wind a total of three times per day.",
     "tree": "Commando",

@@ -3,6 +3,7 @@
   "_key": "!items!LwGncasMKWIuodza",
   "name": "Hijkata Expertise",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/martial-arts-forms.webp",
   "system": {
     "description": "When you damage a creature or Droid with an Unarmed attack, the target takes a penalty to its next attack roll equal to your Strength bonus.",
     "tree": "Martial Arts Forms",

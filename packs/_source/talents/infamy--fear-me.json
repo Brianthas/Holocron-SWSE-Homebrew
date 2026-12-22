@@ -3,6 +3,7 @@
   "_key": "!items!eduoCCAgzgQNUJeN",
   "name": "Fear Me",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infamy.webp",
   "system": {
     "description": "Such is the fear you instill in your minions that when in your presence, they would rather die than disappoint you. Once per encounter, as a Reaction to one of your minions being moved down the Condition Track, you can reduce the number of steps the minion moves down the Condition Track by 1. Additionally, the target regains Hit Points equal to your Heroic Level. If the target is reduced to 0 Hit Points or moved to the bottom of the Condition Track, you cannot use this Talent on that target.",
     "tree": "Infamy",

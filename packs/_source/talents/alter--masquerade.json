@@ -3,6 +3,7 @@
   "_key": "!items!c5Lzdgh1qaU9rJBN",
   "name": "Masquerade",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/alter.webp",
   "system": {
     "description": "You can use the <b>Illusion</b> Talent to create a disguise for yourself. You use the result of your Use the Force check made to create the <b>Illusion</b> for the purposes of creating a Deceptive Appearance, as per the application of the Deception Skill. All other rules and restrictions for using the <b>Illusion</b> Talent still apply.",
     "tree": "Alter",

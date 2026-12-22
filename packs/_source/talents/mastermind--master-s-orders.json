@@ -3,6 +3,7 @@
   "_key": "!items!T5wTLUAnek5rse8Y",
   "name": "Master's Orders",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "When an ally uses an Action granted to him or her by you, the ally can reroll any attack or check made during that Action, taking the better result.",
     "tree": "Mastermind",

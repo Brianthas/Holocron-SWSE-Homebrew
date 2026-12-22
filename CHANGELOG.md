@@ -316,6 +316,11 @@
   has its blade in the weapon's own colour, else the character's, else blue, purple and green in that
   order; a custom colour uses the nearest preset. A picture the player picked is left alone. The
   first GM to open an existing world gives its weapons and armor their pictures, by name.
+- Pictures for the 346 feats, and one for each of the 176 talent trees, which its talents share: on the
+  Talents & Feats and Play tabs, in their windows and in the compendium browser. The colour says the kind:
+  orange for attacks, blue for defense and Jedi, teal for movement and stealth, gold for skills and leading,
+  cyan for tech, green for body and healing, indigo for ships, lime for luck, violet for the Force and red
+  for the dark side. An existing world's feats and talents get theirs the same way.
 - Pictures for the 85 Force powers, drawn for Holocron: on the Force tab, in a power's window and in the
   compendium browser. An existing world's powers get theirs the same way.
 - A sheet detached into its own browser window (Detach Window, in its header menu) opens its dialogs

@@ -3,6 +3,7 @@
   "_key": "!items!9qfrgQ905EyQ2TbV",
   "name": "Turret Self-Destruct",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/turret.webp",
   "system": {
     "description": "Your Turret self-destructs automatically when it reaches 0 Hit Points. It explodes in a 2-Square radius, dealing its normal damage. If you are adjacent to the Turret, you can disable this feature as a Reaction.",
     "tree": "Turret",

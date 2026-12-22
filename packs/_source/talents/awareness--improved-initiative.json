@@ -3,6 +3,7 @@
   "_key": "!items!ag9DIhnFcDWyMCwU",
   "name": "Improved Initiative",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/awareness.webp",
   "system": {
     "description": "You may choose to reroll any Initiative check, but the result of the reroll must be accepted, even if it is worse.",
     "tree": "Awareness",

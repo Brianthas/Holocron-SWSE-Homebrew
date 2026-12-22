@@ -3,6 +3,7 @@
   "_key": "!items!Dy7YmaKNa3AVVZiP",
   "name": "Total Concealment",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
     "description": "Any situation that would give you Concealment grants you Total Concealment instead.",
     "tree": "Camouflage",

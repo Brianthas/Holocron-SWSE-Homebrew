@@ -3,6 +3,7 @@
   "_key": "!items!CvuiOporf0Ffc0Kq",
   "name": "Attract Superior Minion",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "You attract a particularly skilled and powerful Minion. The Minion is a Nonheroic character with a Class Level equal to your Character Level. This Talent otherwise functions as the <b>Attract Minion</b> Talent.",
     "tree": "Mastermind",

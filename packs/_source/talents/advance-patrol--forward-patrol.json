@@ -3,6 +3,7 @@
   "_key": "!items!bjDLEzRw9S0YCCxM",
   "name": "Forward Patrol",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advance-patrol.webp",
   "system": {
     "description": "At the start of a Surprise Round in which you are not caught by Surprise, you can designate one ally within 6 squares of you as able to retain his or her Dexterity bonus to Reflex Defense during the Surprise Round.",
     "tree": "Advance Patrol",

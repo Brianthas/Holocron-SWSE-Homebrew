@@ -3,6 +3,7 @@
   "_key": "!items!RaXF4q8VffACg6mi",
   "name": "Field Detection",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/luka-sene.webp",
   "system": {
     "description": "As a Swift Action, make a DC 15 Use the Force check. If the check succeeds, you can detect the presence, general strength, and origin (or direction of origin if the source is out of range) of electromagnetic and energy fields within 12 squares of you. You can also determine the type of field, allowing you to detect Communications Devices, Detection and Surveillance Devices, and other electronic Equipment.<br><br>When dealing damage to a person or Droid using a personal shield, or to a Vehicle with shields active, a successful check allows you to detect minute fluctuations in the shield, reducing their Shield Rating by -5 against your attacks until the end of your turn.",
     "tree": "Luka Sene",

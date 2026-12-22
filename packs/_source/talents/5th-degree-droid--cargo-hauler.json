@@ -3,6 +3,7 @@
   "_key": "!items!rLyOzu6WfanGZ93Y",
   "name": "Cargo Hauler",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/5th-degree-droid.webp",
   "system": {
     "description": "You gain a +5 bonus on Strength-based Skill Checks. Additionally, you double your Carrying Capacity.",
     "tree": "5th-Degree Droid",

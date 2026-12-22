@@ -3,6 +3,7 @@
   "_key": "!items!VXCGQtWWCyvyBuQX",
   "name": "Close Scrape",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
     "description": "Whenever you are Piloting a Vehicle of Colossal size or smaller, you may make a Pilot check as a Reaction to turn a Critical Hit into a normal hit. The DC for the Pilot check is equal to the attack roll total of the Critical Hit.<br><br>If you are successful, the damage from the attack is not doubled (though it is still considered an automatic hit).",
     "tree": "Expert Pilot",

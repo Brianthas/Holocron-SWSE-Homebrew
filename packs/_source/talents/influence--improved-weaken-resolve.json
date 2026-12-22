@@ -3,6 +3,7 @@
   "_key": "!items!fzwv6VXCrfn9Irqm",
   "name": "Improved Weaken Resolve",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/influence.webp",
   "system": {
     "description": "As <b>Weaken Resolve</b>, except that the target doesn't stop fleeing from you if it is wounded.",
     "tree": "Influence",

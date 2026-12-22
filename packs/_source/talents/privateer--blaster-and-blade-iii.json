@@ -3,6 +3,7 @@
   "_key": "!items!Jhz3lhEagfa9hGHM",
   "name": "Blaster and Blade III",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/privateer.webp",
   "system": {
     "description": "When you are wielding both an Advanced Melee Weapon and a Pistol, you can make a Full Attack as a Standard Action instead of a Full-Round Action, provided you attack with both weapons.",
     "tree": "Privateer",

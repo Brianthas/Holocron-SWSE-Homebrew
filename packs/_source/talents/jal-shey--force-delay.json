@@ -3,6 +3,7 @@
   "_key": "!items!AyyxNMbEo2eXc8Zh",
   "name": "Force Delay",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jal-shey.webp",
   "system": {
     "description": "Jal Shey verbally startle opponents with a little help from The Force. Once per encounter, you can make a Persuasion check against the Will Defense of a target with an Intelligence score of 3 or higher, that can understand you, as a Reaction. If successful, the target loses its Move Action on its next turn. If you choose to spend a Force Point, the target instead loses its Standard Action.",
     "tree": "Jal Shey",

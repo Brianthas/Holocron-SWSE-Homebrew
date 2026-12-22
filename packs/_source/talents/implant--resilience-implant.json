@@ -3,6 +3,7 @@
   "_key": "!items!yjdlqmeToUI9aR6e",
   "name": "Resilience Implant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/implant.webp",
   "system": {
     "description": "Once per encounter as a Standard Action, you can give one adjacent living creature a <b>Resilience Implant</b>. The target must be willing to receive this Implant, which grants the target a +5 Equipment bonus to it's Damage Threshold until the end of the encounter.",
     "tree": "Implant",

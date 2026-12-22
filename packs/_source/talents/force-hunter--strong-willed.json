@@ -3,6 +3,7 @@
   "_key": "!items!rjjagWFNdQ00Q4Ks",
   "name": "Strong-Willed",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/force-hunter.webp",
   "system": {
     "description": "You are trained to resist Jedi mind tricks. You add your Class Level to your Will Defense against Use the Force checks.",
     "tree": "Force Hunter",

@@ -3,6 +3,7 @@
   "_key": "!items!HE9LDrKLk2Fmi6zu",
   "name": "Force Commander",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
     "description": "Whenever you use the <b>Begin Attack Run</b> Talent, make a DC 20 Use the Force check as a Free Action. Success indicates that in addition to the regular benefit of <b>Begin Attack Run</b>, Vehicles in your squadron deal +1 die of damage against the designated target.",
     "tree": "Squadron Leader",

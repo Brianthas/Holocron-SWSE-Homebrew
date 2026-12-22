@@ -3,6 +3,7 @@
   "_key": "!items!gcj18Mz8idmLXFZ7",
   "name": "K'thri Expertise",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/martial-arts-forms.webp",
   "system": {
     "description": "Any enemy that begins its turn adjacent to you takes damage equal to your Strength modifier (minimum 1 point) if you are able to make an Attack of Opportunity against them. You can use this Talent only while wearing Light Armor or no Armor.",
     "tree": "Martial Arts Forms",

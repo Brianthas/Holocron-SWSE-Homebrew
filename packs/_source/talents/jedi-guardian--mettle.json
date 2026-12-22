@@ -3,6 +3,7 @@
   "_key": "!items!5XfONAuuzsffhJw0",
   "name": "Mettle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "Once per encounter, when using the <b>Resilience</b> Talent or the Recover Action and you are at one-half your total Hit Points or less, you regain a number of Hit Points equal to your Character Level.",
     "tree": "Jedi Guardian",

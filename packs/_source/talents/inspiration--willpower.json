@@ -3,6 +3,7 @@
   "_key": "!items!PRo9pTyRL4sv959E",
   "name": "Willpower",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/inspiration.webp",
   "system": {
     "description": "You can share your strength of will with your allies. Once per encounter as a Swift Action, you can grant all allies within line of sight a +2 morale bonus to their Will Defense. This bonus lasts for the remainder of the encounter, and once it is granted your allies need not remain within line of sight of you to retain this bonus.<br><br>You can not use <b>Willpower</b> on yourself.",
     "tree": "Inspiration",

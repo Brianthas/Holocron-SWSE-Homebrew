@@ -3,6 +3,7 @@
   "_key": "!items!VxlRvHgyy570w4dv",
   "name": "Terrify",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/infamy.webp",
   "system": {
     "description": "As a Standard Action, you can make a Persuasion check against a target that is within your line of sight and that is also affected by your <b>Inspire Fear</b> Talent. If you equal or exceed the target's Will Defense, then on its next turn the target must spend at least one Move Action to move away from you. If the target is somehow prevented from doing so, then the penalty from the <b>Inspire Fear</b> Talent doubles until the start of your next turn. This is a Mind-Affecting Fear effect.",
     "tree": "Infamy",

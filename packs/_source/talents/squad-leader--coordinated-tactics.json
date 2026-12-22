@@ -3,6 +3,7 @@
   "_key": "!items!gwZdqrWzgG1heCUi",
   "name": "Coordinated Tactics",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squad-leader.webp",
   "system": {
     "description": "Each of your Followers gains the Coordinated Attack Feat, provided he or she meets the prerequisite. If your Follower later meets the prerequisite for the Feat, they gain the Feat at that time.",
     "tree": "Squad Leader",

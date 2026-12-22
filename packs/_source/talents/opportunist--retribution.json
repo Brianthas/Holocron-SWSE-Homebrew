@@ -3,6 +3,7 @@
   "_key": "!items!nQihzgrOxbywOT71",
   "name": "Retribution",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/opportunist.webp",
   "system": {
     "description": "When a target moves one of your allies in your line of sight down the Condition Track by any means, you gain a +2 insight bonus to your attack rolls against that target until the end of your next turn.",
     "tree": "Opportunist",

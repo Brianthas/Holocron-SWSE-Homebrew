@@ -3,6 +3,7 @@
   "_key": "!items!cDmUmYZfaT1ylfnr",
   "name": "Fire at Will",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/squad-leader.webp",
   "system": {
     "description": "As a Full-Round Action, you and one of your Followers can make a ranged attack against one target (each) in line of sight. You each take a -5 penalty to your attack rolls.",
     "tree": "Squad Leader",

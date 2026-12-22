@@ -3,6 +3,7 @@
   "_key": "!items!4sfhCQRehX1mUP0y",
   "name": "Defensive Jab",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shockboxer.webp",
   "system": {
     "description": "When you are Unarmed and take the Fight Defensively Action, you can make a single Unarmed attack as a Free Action against an adjacent target.",
     "tree": "Shockboxer",

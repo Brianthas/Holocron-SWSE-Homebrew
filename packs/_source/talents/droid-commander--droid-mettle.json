@@ -3,6 +3,7 @@
   "_key": "!items!EhxltGqYIXQtavqt",
   "name": "Droid Mettle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/droid-commander.webp",
   "system": {
     "description": "As a Swift Action once per turn, you can designate a single Droid ally within your line of sight. That Droid ally gains bonus Hit Points equal to 10 + your Class Level.",
     "tree": "Droid Commander",

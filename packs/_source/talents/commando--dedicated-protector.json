@@ -3,6 +3,7 @@
   "_key": "!items!DKb82yFZ4MFKjZIP",
   "name": "Dedicated Protector",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
     "description": "Once per encounter, you can designate one ally within 6 squares of you. Until the end of the encounter, that ally gains a +1 morale bonus to their Reflex Defense as long as it remains adjacent to you. Any individual can only be the target of this Talent once per encounter.",
     "tree": "Commando",

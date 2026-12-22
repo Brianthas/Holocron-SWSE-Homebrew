@@ -3,6 +3,7 @@
   "_key": "!items!kwKU0k7oxrwchIS1",
   "name": "Bodyguard III",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "When you redirect an attack to a minion using the <b>Bodyguard I</b> Talent, that minion can make an immediate melee or ranged attack against your attacker, if the attacker is within Range. Additionally, the bonus provided by the <b>Bodyguard II</b> Talent increases to your full Class Level.",
     "tree": "Mastermind",

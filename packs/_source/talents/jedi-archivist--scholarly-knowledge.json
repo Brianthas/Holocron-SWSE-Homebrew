@@ -3,6 +3,7 @@
   "_key": "!items!CpeLJzqT0BHMgnVW",
   "name": "Scholarly Knowledge",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-archivist.webp",
   "system": {
     "description": "As a Swift Action, you can reroll a Knowledge check and keep the better of the two results. This can be used with any Knowledge skill you are Trained in.",
     "tree": "Jedi Archivist",

@@ -3,6 +3,7 @@
   "_key": "!items!K8GD21TkGfagkJ05",
   "name": "Inspire Competence",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/droid-commander.webp",
   "system": {
     "description": "As a Swift Action once per turn, you can grant one Droid ally within your line of sight a competence bonus on it's next attack roll made before the start of your next turn equal to half your Class Level. Additionally, any Droid designated as the target of your Network Mind Class Feature is considered to have a Heuristic Processor whenever it is beneficial, even if it does not actually have a Heuristic Processor.",
     "tree": "Droid Commander",

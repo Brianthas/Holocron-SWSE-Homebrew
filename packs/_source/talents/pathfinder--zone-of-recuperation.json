@@ -3,6 +3,7 @@
   "_key": "!items!1upG2vgl3QJZBV7S",
   "name": "Zone of Recuperation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pathfinder.webp",
   "system": {
     "description": "Any ally who catches a Second Wind while within your <b>Safe Zone</b> regains a number of additional Hit Points equal to your Class Level.",
     "tree": "Pathfinder",

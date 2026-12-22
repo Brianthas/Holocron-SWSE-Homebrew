@@ -3,6 +3,7 @@
   "_key": "!items!egs18FSMDL7pPW60",
   "name": "Target Lock",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/4th-degree-droid.webp",
   "system": {
     "description": "You lock onto the target designated by the <b>Target Acquisition</b> Talent. If the target leaves your line of sight, you automatically reacquire the <b>Target Lock</b> as a Reaction if the target comes back within your line of sight. You also gain a +5 bonus to your Perception skill when opposing the target's Stealth checks.",
     "tree": "4th-Degree Droid",

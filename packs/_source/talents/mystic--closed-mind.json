@@ -3,6 +3,7 @@
   "_key": "!items!KYGzhzRGGlq7kiR5",
   "name": "Closed Mind",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mystic.webp",
   "system": {
     "description": "Whenever a creature uses a Mind-Affecting effect on you that targets your Will Defense, it must roll the attack roll or Skill Check twice, taking the lower result.",
     "tree": "Mystic",

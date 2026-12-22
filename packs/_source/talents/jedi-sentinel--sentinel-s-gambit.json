@@ -3,6 +3,7 @@
   "_key": "!items!3HIaHh8NEcluB6yY",
   "name": "Sentinel's Gambit",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "Once per encounter, as a Swift Action, you can designate an adjacent opponent with a Dark Side Score of 1 or higher as the target of this Talent. The designated opponent loses its Dexterity bonus to Reflex Defense against your attacks until the end of your next turn.",
     "tree": "Jedi Sentinel",

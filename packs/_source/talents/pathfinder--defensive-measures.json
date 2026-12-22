@@ -3,6 +3,7 @@
   "_key": "!items!dbq0HDEm2Ypa3vyF",
   "name": "Defensive Measures",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/pathfinder.webp",
   "system": {
     "description": "All enemies treat your <b>Safe Zone</b> as Difficult Terrain.",
     "tree": "Pathfinder",

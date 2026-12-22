@@ -3,6 +3,7 @@
   "_key": "!items!fHzrE0DkMRFFDPob",
   "name": "Findsman's Foresight",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gand-findsman.webp",
   "system": {
     "description": "The visions you receive sometimes provide clues about dangerous situations. Whenever you make a Perception check to avoid Surprise, you may roll twice, keeping the better of the two results.",
     "tree": "Gand Findsman",

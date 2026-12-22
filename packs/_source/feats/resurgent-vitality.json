@@ -3,6 +3,7 @@
   "_key": "!items!fLcH4seUQOkDIsdh",
   "name": "Resurgent Vitality",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/resurgent-vitality.webp",
   "system": {
     "description": "<p>Though your Species heals quickly over time, you can push through your pain in the short term and return to fighting form.</p><p><b>Prerequisite:</b> Wookiee</p><p><b>Effect:</b> Whenever you catch a Second Wind, you regain an additional number of Hit Points equal to twice your Constitution bonus (minimum +2).</p>",
     "prerequisite": {

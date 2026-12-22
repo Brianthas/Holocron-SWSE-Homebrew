@@ -3,6 +3,7 @@
   "_key": "!items!JgheEeXhqxZYzj7n",
   "name": "Precision Shot",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sharpshooter.webp",
   "system": {
     "description": "When using the Aim Action, you gain the benefit of the Point-Blank Shot feat against your target, regardless of Range category.",
     "tree": "Sharpshooter",

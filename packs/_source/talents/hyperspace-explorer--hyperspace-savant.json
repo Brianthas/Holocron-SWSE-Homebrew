@@ -3,6 +3,7 @@
   "_key": "!items!ctNua0phLJ2FNtdn",
   "name": "Hyperspace Savant",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/hyperspace-explorer.webp",
   "system": {
     "description": "You can substitute your Pilot skill for the Use Computer check made to Astrogate, or Use Sensors while you are the Pilot of a Vehicle.",
     "tree": "Hyperspace Explorer",

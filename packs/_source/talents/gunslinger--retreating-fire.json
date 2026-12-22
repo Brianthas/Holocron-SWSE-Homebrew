@@ -3,6 +3,7 @@
   "_key": "!items!hFsPXAKGusjvp1Ke",
   "name": "Retreating Fire",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
     "description": "When moving away from a pursuing target, if you either Run or use two Move Actions during this turn, you can make a single ranged attack with a -5 penalty as part of your Move Action.<br><br>You can spend a Force Point to avoid the penalty.",
     "tree": "Gunslinger",

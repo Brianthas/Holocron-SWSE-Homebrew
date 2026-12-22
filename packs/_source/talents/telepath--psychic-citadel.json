@@ -3,6 +3,7 @@
   "_key": "!items!Ygeni4GvqOz1CFA6",
   "name": "Psychic Citadel",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/telepath.webp",
   "system": {
     "description": "You gain a Force bonus to your Will Defense equal to your Class Level.",
     "tree": "Telepath",

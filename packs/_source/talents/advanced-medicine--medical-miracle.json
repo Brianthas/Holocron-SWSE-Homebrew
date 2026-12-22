@@ -3,6 +3,7 @@
   "_key": "!items!UugXcoXSjnL0KRcz",
   "name": "Medical Miracle",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/advanced-medicine.webp",
   "system": {
     "description": "As a Standard Action, you can make a DC 20 Treat Injury check on an adjacent target. If the check is successful, that target immediately uses its Second Wind, even if it is above half Hit Points. If the target has already expended all of its Second Winds for the day, this Talent has no effect.",
     "tree": "Advanced Medicine",

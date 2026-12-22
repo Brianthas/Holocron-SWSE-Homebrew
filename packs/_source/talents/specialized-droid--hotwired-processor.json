@@ -3,6 +3,7 @@
   "_key": "!items!mLqcdaQhb1kIkgQq",
   "name": "Hotwired Processor",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/specialized-droid.webp",
   "system": {
     "description": "You gain temporary processing power, enhancing your mental attributes. When you <b>Hotwire</b> your Processor (a Swift Action), you gain a +5 circumstance bonus on Intelligence and Wisdom based Skill Checks, and a +1 circumstance bonus on ranged attack rolls. A <b>Hotwiring</b> lasts for a number of rounds equal to one-half your Heroic Level (rounded down). When the <b>Hotwiring</b> ends, you move -1 Persistent step along the Condition Track. The penalties imposed by this condition persist until you receive Repairs.",
     "tree": "Specialized Droid",

@@ -3,6 +3,7 @@
   "_key": "!items!LNZbe3MaFktaSscw",
   "name": "Willful Resolve",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/corporate-power.webp",
   "system": {
     "description": "Once per encounter, you can negate the effects of a single attack roll or Skill Check made against you that targets your Will Defense.",
     "tree": "Corporate Power",

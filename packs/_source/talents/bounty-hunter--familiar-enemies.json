@@ -3,6 +3,7 @@
   "_key": "!items!SW6vRe8ddxxR7XEP",
   "name": "Familiar Enemies",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "You can apply your Familiar Foe bonus against a second enemy. If you can see both enemies simultaneously in the same round, you need to spend only a single Full-Round Action observing them.<br><br>Otherwise, you must spend a separate Full-Round Action on each enemy.",
     "tree": "Bounty Hunter",

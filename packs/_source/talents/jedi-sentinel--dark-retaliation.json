@@ -3,6 +3,7 @@
   "_key": "!items!2yWJcHV8zcsDgCCi",
   "name": "Dark Retaliation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "Once per encounter, you can spend a Force Point to activate a Force Power as a Reaction to being targeted by a Force Power with the [<i>Dark Side</i>] descriptor.",
     "tree": "Jedi Sentinel",

@@ -3,6 +3,7 @@
   "_key": "!items!apfHk6bbq3m27hKY",
   "name": "Revelation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/disciple-of-twilight.webp",
   "system": {
     "description": "As a Standard Action, you can make a Use the Force check against the Will Defense of an enemy that has Concealment from you or any of your allies. If successful, the enemy is silhouetted by a faint shimmering light that belies their location. Your target loses any Concealment bonuses to Reflex Defense until the end of your next turn.",
     "tree": "Disciple of Twilight",

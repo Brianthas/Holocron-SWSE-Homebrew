@@ -3,6 +3,7 @@
   "_key": "!items!ZkbI29UixgVV3ZaU",
   "name": "Skill Challenge: Catastrophic Avoidance",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/skill-challenge-catastrophic-avoidance.webp",
   "system": {
     "description": "<p>Your luck is such that catastrophe occurs less frequently for you when you are engaged in stressful situations.</p><p><b>Effect:</b> Once per Skill Challenge that has a chance of Catastrophic Failure, this Failure occurs only if you fail a Skill Check by 15 or more. In addition, when a Catastrophic Failure occurs, you accrue one Failure in the Skill Challenge, not two.</p><p><b>Special:</b> This Feat is allowed only in campaigns that use Skill Challenges.</p>",
     "prerequisite": {

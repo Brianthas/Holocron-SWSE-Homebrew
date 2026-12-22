@@ -3,6 +3,7 @@
   "_key": "!items!FI58gcnSk9xMxhAr",
   "name": "Urgency",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "Once per encounter, you can spend three Swift Actions on consecutive turns to increase the speed of all allies within your line of sight of you by 2. The increased speed lasts until the start of your next turn after the third Swift Action is spent.",
     "tree": "Mastermind",

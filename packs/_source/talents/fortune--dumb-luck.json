@@ -3,6 +3,7 @@
   "_key": "!items!8ey5qnbzbdHBMJE3",
   "name": "Dumb Luck",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
     "description": "You are possessed of incredible luck and an uncanny ability to succeed where others would fail. You can use each of the following actions once per encounter as a Standard Action:",
     "tree": "Fortune",

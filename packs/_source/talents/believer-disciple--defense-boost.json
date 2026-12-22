@@ -3,6 +3,7 @@
   "_key": "!items!StdubC0W4fBQpp6V",
   "name": "Defense Boost",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/believer-disciple.webp",
   "system": {
     "description": "As a Swift Action, you can make a DC 15 Use the Force check. If the check succeeds, you gain a +1 Force bonus to your Fortitude Defense until the end of the encounter. Before you make your Use the Force check, you can increase the target number to DC 20 to gain a +1 Force bonus to all your Defenses.",
     "tree": "Believer Disciple",

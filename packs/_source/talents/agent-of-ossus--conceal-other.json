@@ -3,6 +3,7 @@
   "_key": "!items!zQwzirhUUT4I5Nse",
   "name": "Conceal Other",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/agent-of-ossus.webp",
   "system": {
     "description": "When you use either the <b>Buried Presence</b> Talent or the <b>Vanish</b> Talent, you affect one other willing adjacent target, granting it the effect of that Talent as well. You can select this Talent multiple times. Each time you do so, it increases the number of adjacent willing targets you affect by one.",
     "tree": "Agent of Ossus",

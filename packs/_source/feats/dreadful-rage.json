@@ -3,6 +3,7 @@
   "_key": "!items!v7ZSitvmOMc9efky",
   "name": "Dreadful Rage",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/dreadful-rage.webp",
   "system": {
     "description": "<p>You deal horrendous damage while raging.</p><p><b>Prerequisites:</b> Rage Species Trait, Base Attack Bonus +1</p><p><b>Effect:</b> While Raging, your Rage bonus on melee attack rolls and melee damage rolls increases to +5.</p><p><b>Normal:</b> A character with the Rage Species Trait gains a +2 bonus on melee attack rolls and melee damage rolls while Raging.</p>",
     "prerequisite": {

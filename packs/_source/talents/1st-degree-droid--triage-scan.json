@@ -3,6 +3,7 @@
   "_key": "!items!W6wl1wnMGMsdbYCs",
   "name": "Triage Scan",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/1st-degree-droid.webp",
   "system": {
     "description": "As a Standard Action, you can make a DC 20 Treat Injury check. If the check succeeds, you know if the organic characters within 6 squares and within your line of sight are below one half of their Hit Points and at what step they are along the Condition Track.",
     "tree": "1st-Degree Droid",

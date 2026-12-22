@@ -3,6 +3,7 @@
   "_key": "!items!q3OiBxdNou5Du1pf",
   "name": "Contingency Plan",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "Once per encounter, if you fail an attack roll, a Skill Check, or the use of a Talent that requires an opposed check, you can move up to your Speed as a Reaction.",
     "tree": "Mastermind",

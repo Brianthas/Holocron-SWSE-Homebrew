@@ -3,6 +3,7 @@
   "_key": "!items!96z8hTHyXVN9sl8e",
   "name": "Retaliation Jab",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/shockboxer.webp",
   "system": {
     "description": "If an enemy misses you with a melee attack, as a Reaction you can automatically deal damage equal to your Strength modifier (minimum 1 point of damage) to your attacker, if the attacker is within your Reach.",
     "tree": "Shockboxer",

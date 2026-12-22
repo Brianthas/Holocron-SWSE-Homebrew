@@ -3,6 +3,7 @@
   "_key": "!items!80ZUbnOfTayoTSFj",
   "name": "Tactical Superiority",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/mastermind.webp",
   "system": {
     "description": "Spend two Swift Actions to select two allies. Each ally can move 2 squares as a Reaction. This movement does not provoke Attacks of Opportunity.",
     "tree": "Mastermind",

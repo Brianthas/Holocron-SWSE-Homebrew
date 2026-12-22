@@ -3,6 +3,7 @@
   "_key": "!items!9gxkhmwjRlkJr1JO",
   "name": "Assured Attack",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/assured-attack.webp",
   "system": {
     "description": "<p>You have become so practiced with your attacks that you always deal significant damage.</p><p><b>Effect:</b> Whenever you deal damage to a target with an attack and you roll multiple damage dice, you can reroll the lowest damage die but must keep the second result, even if it is worse.</p>",
     "prerequisite": {

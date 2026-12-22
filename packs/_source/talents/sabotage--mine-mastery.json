@@ -3,6 +3,7 @@
   "_key": "!items!YCCbw4WDIMCB9S5V",
   "name": "Mine Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/sabotage.webp",
   "system": {
     "description": "You can place a Mine as a Standard Action instead of a Full-Round Action.",
     "tree": "Sabotage",

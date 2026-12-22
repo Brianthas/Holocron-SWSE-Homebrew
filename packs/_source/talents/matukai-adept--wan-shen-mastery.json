@@ -3,6 +3,7 @@
   "_key": "!items!Q7HyW25NlmIWHWHQ",
   "name": "Wan-Shen Mastery",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/matukai-adept.webp",
   "system": {
     "description": "As a Standard Action, you make two attacks with your Wan-Shen, each one against a different target within your reach. You must have your Wan-Shen in hand to use this Talent.",
     "tree": "Matukai Adept",

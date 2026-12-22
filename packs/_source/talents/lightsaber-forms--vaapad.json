@@ -3,6 +3,7 @@
   "_key": "!items!sISnFjcaojpd9H1B",
   "name": "Vaapad",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "When attacking with a Lightsaber, you score a critical hit on a natural roll of 19 or 20. However, a natural 19 is not considered an automatic hit; if you roll a natural 19 and still miss the target, you do not score a critical hit.",
     "tree": "Lightsaber Forms",

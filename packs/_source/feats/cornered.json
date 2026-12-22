@@ -3,6 +3,7 @@
   "_key": "!items!JNRwtkmMas2h9xqB",
   "name": "Cornered",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/cornered.webp",
   "system": {
     "description": "<p>You are vicious when cornered.</p><p><b>Effect:</b> Whenever you are Threatened by an opponent and unable to take the Withdraw Action, you gain a +2 bonus on attack rolls against opponents that threaten you.</p>",
     "prerequisite": {

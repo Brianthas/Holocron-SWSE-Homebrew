@@ -3,6 +3,7 @@
   "_key": "!items!NinysmneJ7E7wfgI",
   "name": "Sokan",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/lightsaber-forms.webp",
   "system": {
     "description": "You may Take 10 on Acrobatics checks to Tumble, even when distracted or threatened. Additionally, each threatened or occupied square that you Tumble through only counts as 1 square of movement.",
     "tree": "Lightsaber Forms",

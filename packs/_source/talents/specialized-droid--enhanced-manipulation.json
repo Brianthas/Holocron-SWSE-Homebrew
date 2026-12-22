@@ -3,6 +3,7 @@
   "_key": "!items!xBHW6iZ78J2gebTV",
   "name": "Enhanced Manipulation",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/specialized-droid.webp",
   "system": {
     "description": "You have improved appendage manipulation routines. You can Take 10 when making any Dexterity-based Skill Check, even if you are threatened or would not normally be able to Take 10.",
     "tree": "Specialized Droid",

@@ -3,6 +3,7 @@
   "_key": "!items!DcuaeZYcTYyFLgbj",
   "name": "Leading Skill",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/skill-challenge.webp",
   "system": {
     "description": "Whenever you earn a success in a Skill Challenge, you gain a +2 insight bonus to your next Skill Check made with a different Skill in the same Skill Challenge.",
     "tree": "Skill Challenge",

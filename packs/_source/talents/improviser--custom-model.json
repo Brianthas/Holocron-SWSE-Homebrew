@@ -3,6 +3,7 @@
   "_key": "!items!9MH9tZ2tAp2p8EsQ",
   "name": "Custom Model",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/improviser.webp",
   "system": {
     "description": "Whenever you create a device with the <b>Improvised Device</b> Talent, you can apply one modification granted by the Tech Specialist Feat to the device. This customization does not affect the value of the item being created.",
     "tree": "Improviser",

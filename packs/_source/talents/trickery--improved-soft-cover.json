@@ -3,6 +3,7 @@
   "_key": "!items!1BsRaRF0ySOOU2Md",
   "name": "Improved Soft Cover",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/trickery.webp",
   "system": {
     "description": "While you occupy a square adjacent to another creature, you can use a Swift Action to gain a +2 Cover bonus to your Reflex Defense until the start of your next turn or until you are no longer adjacent to another creature, whichever comes first.",
     "tree": "Trickery",

@@ -3,6 +3,7 @@
   "_key": "!items!ek9Aifx0w87vxOzq",
   "name": "Extreme Effort",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/survivor.webp",
   "system": {
     "description": "You can spend two Swift Actions to gain a +5 bonus on a single Strength check or Strength-based Skill Check made during the same round.",
     "tree": "Survivor",

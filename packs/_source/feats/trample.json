@@ -3,6 +3,7 @@
   "_key": "!items!EgRvXmvJvhwXZtiI",
   "name": "Trample",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/trample.webp",
   "system": {
     "description": "<p>When charging, your living Mount can flatten smaller targets between you and your target.</p><p><b>Prerequisite:</b> Trained in Ride</p><p><b>Effect:</b> When you use the Mounted Charge Action, your Mount can make a single melee attack as a Free Action. While Charging, compare the result to the Reflex Defense of each enemy whose square you Charge through. Each enemy hit by the attack takes Claw, Gore, or Slam damage from the Mount's Natural Weapons plus the Mount's Strength modifier. You or your Mount still can make a regular attack at the end of the Charge.</p><p><b>Special:</b> You can use this Feat if either you or your Mount has taken it. Mounts with this Feat do not require the prerequisite.</p>",
     "prerequisite": {

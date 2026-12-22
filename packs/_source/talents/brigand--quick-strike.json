@@ -3,6 +3,7 @@
   "_key": "!items!HIPccR0hEXKN1shY",
   "name": "Quick Strike",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/brigand.webp",
   "system": {
     "description": "During the initial round of combat, if you successfully damage an enemy who has not yet acted in the combat, you can make an immediate attack as a Free Action against a different target within 6 squares of the first target.",
     "tree": "Brigand",

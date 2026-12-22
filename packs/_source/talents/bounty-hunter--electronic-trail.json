@@ -3,6 +3,7 @@
   "_key": "!items!jlv4mrJJ8aleoaZm",
   "name": "Electronic Trail",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/bounty-hunter.webp",
   "system": {
     "description": "Once you have located a target using Gather Information, you can track its electronic presence. Once per day, you receive a catalog of the target's <b>Electronic Trail</b>, which includes the amount and location of credits spent, the routes of any public transportation taken, and the sites viewed on the HoloNet while the target was logged in using its primary identity.<br><br>To receive this information, you must have access to a computer or Datapad plus access to a network or The HoloNet. This <b>Electronic Trail</b> does not reveal bank balances or other secret information, which requires a separate Gather Information check.",
     "tree": "Bounty Hunter",

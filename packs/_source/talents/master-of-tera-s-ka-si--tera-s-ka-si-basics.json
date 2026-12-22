@@ -3,6 +3,7 @@
   "_key": "!items!XcgauiB8dRavwHTE",
   "name": "Teräs Käsi Basics",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/master-of-tera-s-ka-si.webp",
   "system": {
     "description": "You deal an additional die of damage with your Unarmed attacks.",
     "tree": "Master of Teräs Käsi",

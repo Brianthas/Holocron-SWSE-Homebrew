@@ -3,6 +3,7 @@
   "_key": "!items!6q62bn8S0GF9kzEN",
   "name": "Embrace the Dark Side",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/dark-side-devotee.webp",
   "system": {
     "description": "Whenever you use a Force Power with the [<i>Dark Side</i>] descriptor, you may reroll your Use the Force check, but you must accept the result of the reroll, even if it is worse.<br><br>Upon choosing this Talent, you can no longer use Force Powers with the [<i>Light Side</i>] descriptor.",
     "tree": "Dark Side Devotee",

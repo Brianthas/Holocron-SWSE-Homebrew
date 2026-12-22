@@ -3,6 +3,7 @@
   "_key": "!items!i1Se9lfEA305s1SJ",
   "name": "Jedi Ready",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-guardian.webp",
   "system": {
     "description": "You can spend a Swift Action when you are Fighting Defensively to gain a +2 competence bonus on Attacks of Opportunity as well as Use the Force checks made to activate the <b>Block</b> and <b>Deflect</b> Talents.",
     "tree": "Jedi Guardian",

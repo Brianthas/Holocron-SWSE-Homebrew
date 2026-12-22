@@ -3,6 +3,7 @@
   "_key": "!items!8eVfaYZedqW2sep1",
   "name": "Droid Hunter",
   "type": "feat",
+  "img": "systems/holocron/icons/feats/droid-hunter.webp",
   "system": {
     "description": "<p>You have learned to target the delicate parts of your Droid opponents, taking advantage of their mechanical frailties.</p><p><b>Effect:</b> While wielding a weapon with which you are proficient, you gain a +2 bonus on damage rolls against Droid enemies, or +4 if you are using a weapon that deals Ion Damage.</p>",
     "prerequisite": {

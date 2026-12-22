@@ -3,6 +3,7 @@
   "_key": "!items!9QAIjrGGEdyZXb4N",
   "name": "Strength in Numbers",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/republic-commando.webp",
   "system": {
     "description": "If you are within 10 squares of an ally, you can add +2 to your Damage Reduction.",
     "tree": "Republic Commando",

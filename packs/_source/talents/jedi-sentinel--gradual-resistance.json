@@ -3,6 +3,7 @@
   "_key": "!items!i9XQKe8abGlWqFqD",
   "name": "Gradual Resistance",
   "type": "talent",
+  "img": "systems/holocron/icons/talents/jedi-sentinel.webp",
   "system": {
     "description": "If you take damage from the use of a Force Power, until the end of the encounter you gain a +2 Force bonus to all Defenses against that Force Power.",
     "tree": "Jedi Sentinel",
