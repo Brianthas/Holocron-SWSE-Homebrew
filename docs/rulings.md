@@ -233,10 +233,14 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   Fluid Riposte and Makashi Riposte have no bands: their attack follows the comparison with the
   incoming attack with no condition of its own ("You can then immediately move ... and make a single
   melee attack"; "Additionally, you can make a single melee attack"), so it is offered on any result.
-  Contentious Opportunity's dice go on the Attack of Opportunity it is used with. Makashi's "+2 Force
-  bonus on Attacks of Opportunity (including this one) until the end of your next turn" needs a band
-  reached, as Sokan's die does (my reading). Used before the caster's turn this round, the "next turn"
-  is this round's; used after it, the next round's.
+  Contentious Opportunity's dice go on the Attack of Opportunity it is used with. Used before the
+  caster's turn this round, the "next turn" is this round's; used after it, the next round's.
+- **A Force power whose check misses its first DC does nothing**, its Lightsaber Form line included
+  (core rulebook, page 95: "If your Use the Force check is too low to activate the Force power's
+  baseline effect, nothing happens and the action is wasted."). So Makashi's "+2 Force bonus on
+  attacks of opportunity (including this one) until the end of your next turn" needs Contentious
+  Opportunity's DC 20 (Jedi Academy Training Manual, page 29), and Sokan's "+1 die of damage with
+  attacks of opportunity until the start of your next turn" needs High Ground Defense's DC 15 (page 32).
 - **Dark Rage is a buff on every melee attack, unarmed included** (Bryan, 2026-12-09: "Dark rage
   applies to all melee attacks, unarmed included"), as its text says: "a +2 Rage bonus on melee
   attack rolls and melee damage rolls until the end of your turn".
