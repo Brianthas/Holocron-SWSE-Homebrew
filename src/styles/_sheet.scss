@@ -329,6 +329,8 @@
 
     &:hover { border-color: var(--hc-accent); }
     &.primary { background: var(--hc-accent); color: var(--hc-on-accent); border-color: var(--hc-accent); }
+    // Foundry switches off every button on a sheet its viewer does not own.
+    &:disabled { opacity: 0.5; cursor: default; border-color: var(--hc-border); }
   }
   .empty-note { font-size: 13px; color: var(--hc-muted); padding: 8px 6px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start; }

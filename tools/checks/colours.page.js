@@ -100,6 +100,12 @@ for (const el of card.querySelectorAll("[data-text]")) {
   }
   check(`card: ${el.dataset.text} reaches 4.5:1 on parchment`, worst.ratio >= 4.5, worst);
 }
+const sheet = build(`<div class="holocron hc-sheet themed theme-light"><button type="button" class="btn primary" data-off disabled>Use</button><button type="button" class="btn primary" data-on>Use</button>
+  <div class="feat-info"><dl class="facts"><dt>Size</dt><dd>Medium</dd></dl></div></div>`);
+const look = (el) => { const s = getComputedStyle(el); return { opacity: s.opacity, cursor: s.cursor, shadow: s.textShadow }; };
+const [off, on, term] = ["[data-off]", "[data-on]", "dt"].map((s) => look(sheet.querySelector(s)));
+check("a button that is off is dimmed with no hand cursor, one that is on is not; a line's label has no shadow",
+  off.opacity === "0.5" && off.cursor === "default" && on.opacity === "1" && on.cursor === "pointer" && term.shadow === "none", { off, on, term });
 host.remove();
 return JSON.stringify({ world: game.world.id, build: globalThis.CONFIG.HOLOCRON?.buildId, results });
 })()

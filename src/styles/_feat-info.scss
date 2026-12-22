@@ -40,7 +40,8 @@
   ul.marks li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 6px; margin: 0; font-size: 14px; line-height: 1.4; }
   // A Force power's action and target, and its DCs with what each gives.
   .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; margin: 0; font-size: 14px; line-height: 1.4; }
-  .facts dt { color: var(--hc-muted); font-weight: 600; }
+  // Foundry gives every dt a black shadow, a smudge behind the label on a light background.
+  .facts dt { color: var(--hc-muted); font-weight: 600; text-shadow: none; }
   .facts dd { margin: 0; }
   .mark { color: var(--hc-muted); font-weight: 700; text-align: center; }
   .mark.ok { color: var(--hc-success); }

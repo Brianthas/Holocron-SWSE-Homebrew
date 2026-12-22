@@ -418,6 +418,8 @@
 - A Force power used on another creature's turn no longer ends with that creature's turn: its bonus
   lasts to its caster's turn, as the text says.
 - Advantageous Strike's +5 counts only with a melee weapon the character is proficient with.
+- On a sheet you can only view, the buttons that do nothing are dimmed; they looked ready to press.
+- The labels of an item's lines (Size, Quantity, DC 15) had a black shadow behind them in the light theme.
 - Kinetic Combat has its action and target, which the converted power had left blank. A copy a
   character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.
