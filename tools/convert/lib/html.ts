@@ -3,7 +3,7 @@
 // The wiki is not a source for Holocron, so the lines and links go; the link text stays, and the
 // book name is kept for errata matching. Fan material the wiki appends to an official page (a
 // "Homebrew ..." section carrying one of the wiki's fan-content notices) is left out (rulings.md, Content), and
-// so is the notice pointing at a fan page of the same name.
+// so is a notice pointing at another page of the same name.
 
 export interface CleanedDescription {
   html: string;
@@ -31,7 +31,7 @@ const HOUSE_LABEL_INLINE = /<i>\s*Homebrew[^<]*\(tovec\.wikidot\.com\/episode-vi
 const HOUSE_LABEL_BARE = /<p>\s*<i>\s*Homebrew(?: [A-Za-z]+)?\s*<\/i>\s*<\/p>/g;
 // Bryan's own form on merged house text: "<b>Homebrew:</b> Murderous Arts I and II have been ...".
 const HOUSE_LABEL_BOLD = /<b>\s*Homebrew:\s*<\/b>\s*([a-z])?/g;
-const FAN_PAGE_NOTICE = /<table\b[^>]*>(?:(?!<\/table>)[\s\S])*?You may be looking for(?:(?!<\/table>)[\s\S])*<\/table>\s*/g;
+const OTHER_PAGE_NOTICE = /<table\b[^>]*>(?:(?!<\/table>)[\s\S])*?(?:You may be looking for|For other uses, see)(?:(?!<\/table>)[\s\S])*<\/table>\s*/g;
 // The wiki's two notices on fan material, matched on plain text because "Untested" is a link.
 const FAN_NOTICES = [/has not been reviewed in a meaningful manner/, /has been Tested per the Untested guidelines/];
 const HEADING = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g;
@@ -41,6 +41,7 @@ const WIKI_CLASS = / class="(?:wikitable|mw-[^"]*)"/g;
 const BARE_SPAN = /<span(?: id="[^"]*")?>([\s\S]*?)<\/span>/g;
 const EMPTY_PARAGRAPH = /<p>\s*<\/p>/g;
 const TAG = /<[^>]+>/g;
+const BLOCK = /<(?:p|br|table|ul|ol|h[1-6])\b/;
 // Built from code points so this file carries neither character (tools/lint-text.ts).
 const EM_DASH = new RegExp(`\\s*${String.fromCharCode(0x2014)}\\s*`, "g");
 const EN_DASH = new RegExp(String.fromCharCode(0x2013), "g");
@@ -122,7 +123,7 @@ export function cleanDescription(source: string): CleanedDescription {
   const removedSections: string[] = [];
   const unclearSections: string[] = [];
   let html = source.replace(WIKI_WRAPPER, "$1");
-  html = removeFanSections(html, removedSections, unclearSections).replace(FAN_PAGE_NOTICE, "");
+  html = removeFanSections(html, removedSections, unclearSections).replace(OTHER_PAGE_NOTICE, "");
   let sourceBook = "";
   html = html.replace(LABELLED_LINE, (_line, label: string, value: string) => {
     if (label === "Reference Book" && !sourceBook) sourceBook = plain(value);
@@ -140,5 +141,7 @@ export function cleanDescription(source: string): CleanedDescription {
   html = html.replace(WIKI_CLASS, "").replace(BARE_SPAN, "$1").replace(EMPTY_PARAGRAPH, "");
   // The repo carries no en or em dashes (tools/lint-text.ts): a range becomes a hyphen, an aside " - ".
   html = html.replace(EM_DASH, " - ").replace(EN_DASH, "-");
+  // Text typed with blank lines and no paragraphs (the fork's Bacta and Datapads) would run together.
+  if (!BLOCK.test(html) && /\n\s*\n/.test(html.trim())) html = html.trim().split(/\n\s*\n/).map((p) => `<p>${p.trim()}</p>`).join("");
   return { html: html.trim(), sourceBook, links, removedSections, unclearSections };
 }

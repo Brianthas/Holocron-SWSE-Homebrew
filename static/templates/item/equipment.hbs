@@ -1,0 +1,24 @@
+<section class="hc-item-body">
+  {{#if edit}}
+  <section class="block" data-block="facts">
+    <div class="section-head"><h3>The item</h3></div>
+    <div class="field"><label for="{{rootId}}-quantity">Quantity</label><input id="{{rootId}}-quantity" type="text" inputmode="numeric" data-field="system.quantity" value="{{edit.quantity}}"></div>
+    <div class="field"><label for="{{rootId}}-size">Size</label>
+      <select id="{{rootId}}-size" data-field="system.slot">{{#each edit.sizes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="field"><span class="l">Rules</span>
+      <div class="checks"><label><input type="checkbox" id="{{rootId}}-integrated" data-field="system.integrated" {{#if edit.integrated}}checked{{/if}}> Integrated: uses twice the slots</label></div></div>
+    <div class="field"><label for="{{rootId}}-cost">Cost</label><input id="{{rootId}}-cost" type="text" inputmode="numeric" data-field="system.cost" value="{{edit.cost}}">
+      <span class="hint">In credits. Blank if it varies and the text gives it.</span></div>
+    <div class="field"><label for="{{rootId}}-unarmed">Unarmed</label>
+      <select id="{{rootId}}-unarmed" data-field="system.unarmed"><option value="">Not gloves</option>{{#each edit.types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <span class="hint">Worn gloves add a die to unarmed attacks and set their damage type.</span></div>
+  </section>
+  {{> "systems/holocron/templates/item/changes.hbs"}}
+  <section class="block" data-block="text">
+    <div class="section-head"><h3>Text</h3></div>
+    <prose-mirror name="system.description" value="{{description.source}}" toggled>{{{description.enriched}}}</prose-mirror>
+  </section>
+  {{else}}
+  {{> "systems/holocron/templates/item/gear-info.hbs" info}}
+  {{/if}}
+</section>

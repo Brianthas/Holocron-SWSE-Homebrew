@@ -11,14 +11,17 @@
   <div class="list" data-list="{{kind}}">
     {{#each rows}}
     <div class="list-row" data-item-id="{{id}}">
-      <div class="main">{{#if (eq ../kind "weapons")}}<button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button>{{else}}<span class="nm">{{name}}</span>{{/if}}
+      <div class="main">{{#if (eq ../kind "weapons")}}<button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button>{{else}}<button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>
+          <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{/if}}
         {{#if (and @root.editMode (eq ../kind "equipment"))}}<button type="button" class="tag size-cycle" data-action="cycleSize" data-item-id="{{id}}" data-tooltip="Size: none, Light, Kit">{{#if size}}{{size}}{{else}}No size{{/if}}</button>
-        {{else}}{{#if size}}<span class="tag">{{size}}</span>{{/if}}{{/if}}{{#if integrated}}<span class="tag">Integrated</span>{{/if}}{{#if quantity}}<span class="meta">x{{quantity}}</span>{{/if}}</div>
+        {{else}}{{#if size}}<span class="tag">{{size}}</span>{{/if}}{{/if}}{{#if integrated}}<span class="tag">Integrated</span>{{/if}}{{#if quantity}}<span class="meta">x{{quantity}}</span>{{else if (eq quantity 0)}}<span class="meta">None left</span>{{/if}}</div>
       <div class="end">
+        {{#if (eq ../kind "equipment")}}<button type="button" class="btn icon" data-action="useItem" data-item-id="{{id}}" aria-label="Send {{name}} to chat" data-tooltip="Send to chat"><i class="fa-solid fa-comment" inert></i></button>{{#if @root.editMode}}<button type="button" class="btn icon" data-action="openItem" data-item-id="{{id}}" aria-label="Edit {{name}}" data-tooltip="Edit"><i class="fa-solid fa-pen" inert></i></button>{{/if}}{{/if}}
         {{#if gloves}}<button type="button" class="btn{{#if worn}} primary{{/if}}" data-action="toggleWorn" data-item-id="{{id}}" aria-pressed="{{#if worn}}true{{else}}false{{/if}}" data-tooltip="Worn gloves add a die to unarmed attacks and set their damage type; hands stay free" {{#unless @root.editable}}disabled{{/unless}}>{{#if worn}}Worn{{else}}Not worn{{/if}}</button>{{/if}}
         <button type="button" class="btn carry {{carry}}" data-action="cycleCarry" data-item-id="{{id}}" {{#unless @root.editable}}disabled{{/unless}}>{{carryLabel}}</button>
         {{#if @root.editMode}}<button type="button" class="btn remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
       </div>
+      {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/gear-info.hbs" info}}</div>{{/if}}
     </div>
     {{else}}
     <div class="empty-note">None.</div>
@@ -42,7 +45,7 @@
           <button type="button" class="btn{{#if worn}} primary{{/if}}" data-action="toggleWorn" data-item-id="{{id}}" aria-pressed="{{#if worn}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>{{#if worn}}Worn{{else}}Not worn{{/if}}</button>
           {{#if @root.editMode}}<button type="button" class="btn remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}"><i class="fa-solid fa-trash" inert></i></button>{{/if}}
         </div>
-        {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/armor-info.hbs" info}}</div>{{/if}}
+        {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/gear-info.hbs" info}}</div>{{/if}}
       </div>
       {{else}}
       <div class="empty-note">None.</div>

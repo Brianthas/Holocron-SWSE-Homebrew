@@ -1,6 +1,27 @@
 // What a talent, a feat or a Force power says about itself (templates/item/feat-info.hbs and
 // power-info.hbs), in its window and in a row opened on the character sheet.
 
+// One fewer, the number, one more: here and on the character sheet.
+.holocron:is(.hc-sheet, .hc-item) {
+  .stepper-cell { display: inline-flex; align-items: center; gap: 4px; }
+  .stepper-cell b { min-width: 2ch; text-align: center; font-family: var(--hc-font-num); }
+  button.step {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 4px;
+    border: 1px solid var(--hc-border);
+    background: var(--hc-raised);
+    color: var(--hc-text);
+    font: 700 12px var(--hc-font-num);
+    cursor: pointer;
+
+    &:disabled { opacity: 0.35; cursor: default; }
+  }
+}
+
 // Sections and rules text, here and in every item window.
 .holocron :is(.hc-item-body, .feat-info) {
   .block { display: grid; gap: 8px; }

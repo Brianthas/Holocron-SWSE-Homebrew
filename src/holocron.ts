@@ -14,6 +14,7 @@ import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
 import { registerMigrations } from "./migrations.ts";
 import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
 import { ArmorSheet } from "./sheets/armor-sheet.ts";
+import { EquipmentSheet } from "./sheets/equipment-sheet.ts";
 import { CharacterSheet } from "./sheets/character-sheet.ts";
 import { DebugSheet } from "./sheets/debug-sheet.ts";
 import { redrawAttacks } from "./sheets/attack-buttons.ts";
@@ -79,6 +80,11 @@ Hooks.once("init", () => {
       types: ["armor"],
       makeDefault: true,
       label: "Holocron armor sheet",
+    });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "holocron", EquipmentSheet as never, {
+      types: ["equipment"],
+      makeDefault: true,
+      label: "Holocron equipment sheet",
     });
   });
   // The combat tracker rolls initiative with this; without it Foundry's formula is unset.

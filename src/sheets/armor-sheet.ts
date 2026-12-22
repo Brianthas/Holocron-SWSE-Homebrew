@@ -14,7 +14,7 @@ const NUMBERS: Record<string, string> = {
 export class ArmorSheet extends ChangesSheet {
   static override PARTS = {
     band: { template: `${ITEM_TEMPLATES}/band.hbs` },
-    body: { template: `${ITEM_TEMPLATES}/armor.hbs`, templates: [`${ITEM_TEMPLATES}/armor-info.hbs`, `${ITEM_TEMPLATES}/changes.hbs`], scrollable: [""] },
+    body: { template: `${ITEM_TEMPLATES}/armor.hbs`, templates: [`${ITEM_TEMPLATES}/gear-info.hbs`, `${ITEM_TEMPLATES}/changes.hbs`], scrollable: [""] },
   };
 
   get #armor(): ArmorFields {

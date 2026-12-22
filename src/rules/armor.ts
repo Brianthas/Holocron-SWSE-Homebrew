@@ -8,17 +8,18 @@ export interface ArmorFields {
   description: string; reflex: { ability: AbilityKey | ""; flat: number }; damageReduction: number; drBypass: string;
   speedPenalty: number; armorCheckPenalty: number; worn: boolean;
 }
-export interface ArmorFact { label: string; text: string; hint?: string }
+/** One line about an item: armor's here, equipment's in rules/equipment.ts. */
+export interface ItemFact { label: string; text: string; hint?: string }
 
 const signed = (n: number) => (n < 0 ? String(n) : `+${n}`);
 const groupName = (key: string) => WEAPON_GROUPS[key as WeaponGroupKey] ?? key;
 const penaltySkills = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(CHECK_PENALTY_SKILLS.map((k) => SKILLS[k].label));
 
 /** What armor does while worn, a line for each field. `mods`: the ability modifiers of the character that has it, or null. */
-export function armorFacts(armor: ArmorFields, mods: Readonly<Record<AbilityKey, number>> | null): ArmorFact[] {
+export function armorFacts(armor: ArmorFields, mods: Readonly<Record<AbilityKey, number>> | null): ItemFact[] {
   const { ability, flat } = armor.reflex;
   const named = (a: AbilityKey) => `${ABILITY_NAMES[a]}${mods ? ` (${signed(mods[a])})` : ""}`;
-  const facts: ArmorFact[] = [{ label: "Reflex Defense", text: `${ability ? named(ability) : signed(flat)} in place of ${named("dex")}` }];
+  const facts: ItemFact[] = [{ label: "Reflex Defense", text: `${ability ? named(ability) : signed(flat)} in place of ${named("dex")}` }];
   if (armor.damageReduction) facts.push({ label: "Damage Reduction", text: `${armor.damageReduction}${armor.drBypass ? `, not against ${groupName(armor.drBypass)}` : ""}` });
   if (armor.speedPenalty) facts.push({ label: "Speed", text: `${armor.speedPenalty} feet slower`, hint: "The sheet does not track speed." });
   if (armor.armorCheckPenalty) facts.push({ label: "Check penalty", text: `-${armor.armorCheckPenalty} to ${penaltySkills}` });

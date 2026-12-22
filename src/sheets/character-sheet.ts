@@ -11,6 +11,7 @@ import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { addItem, powerLevels } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
+import { equipmentInfo, stepQuantity } from "./equipment-info.ts";
 import { featInfo } from "./feat-info.ts";
 import { featureInfo, powerInfo, type PowerFields } from "./power-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
@@ -80,7 +81,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       toggleStance: CharacterSheet.#toggleStance, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
-      fillSlot: CharacterSheet.#fillSlot, setLevelHp: CharacterSheet.#setLevelHp, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
+      fillSlot: CharacterSheet.#fillSlot, setLevelHp: CharacterSheet.#setLevelHp, stepQuantity: CharacterSheet.#stepQuantity, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
     },
   };
 
@@ -92,7 +93,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     force: { template: `${TEMPLATES}/force.hbs`, templates: [`${ITEM_TEMPLATES}/power-info.hbs`], scrollable: [""] },
     talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
     build: { template: `${TEMPLATES}/build.hbs`, scrollable: [""] },
-    inventory: { template: `${TEMPLATES}/inventory.hbs`, templates: [`${ITEM_TEMPLATES}/armor-info.hbs`], scrollable: [""] },
+    inventory: { template: `${TEMPLATES}/inventory.hbs`, templates: [`${ITEM_TEMPLATES}/gear-info.hbs`], scrollable: [""] },
     effects: { template: `${TEMPLATES}/effects.hbs`, scrollable: [""] },
     notes: { template: `${TEMPLATES}/notes.hbs`, scrollable: [""] },
   };
@@ -107,7 +108,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
   #increasePicks = new Map<number, AbilityKey[]>();
-  /** Force powers, techniques, secrets, talents, feats and armor shown open, by item id. */
+  /** Force powers, techniques, secrets, talents, feats, armor and equipment shown open, by item id. */
   #expanded = new Set<string>();
   /** Play mode: the pickers for languages still to be chosen are open, until none is left. */
   #pickingLanguage = false;
@@ -358,7 +359,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     redrawAttacks();
   }
 
-  /** A weapon's name opens its window, and in Edit mode the pencil on a talent, feat, Force power or armor does. */
+  /** A weapon's name opens its window, and in Edit mode the pencil on anything else does. */
   static async #openItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item) await HolocronItemSheet.open(item as Item.Implementation);
@@ -405,7 +406,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       light: bar(s.slotsUsed.light, s.slots.light, "Light slots"),
       kit: bar(s.slotsUsed.kit, s.slots.kit, "Kit slots"),
       weapons: of("weapon").map((i) => carried(i as Item.Implementation)),
-      equipment: of("equipment").map((i) => carried(i as Item.Implementation)),
+      equipment: await Promise.all(of("equipment").map(async (i) => ({
+        ...carried(i as Item.Implementation), info: this.#expanded.has(i.id ?? "") ? await equipmentInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
+      }))),
       armor: await Promise.all(of("armor").map(async (i) => ({
         id: i.id, name: i.name, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient,
         info: this.#expanded.has(i.id ?? "") ? await armorInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
@@ -806,6 +809,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const sys = item.system as unknown as CarriedItem;
     const others = this.actor.items.filter((i) => i.id !== item.id && ["weapon", "equipment"].includes(i.type)).map((i) => i.system as unknown as CarriedItem);
     await item.update({ "system.carry": nextCarry(sys.carry, handsFor(sys), handsFree(others)) } as never);
+  }
+
+  static async #stepQuantity(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    const item = this.actor.items.get(target.dataset["itemId"] ?? "");
+    if (this.isEditable && item?.type === "equipment") await stepQuantity(item as Item.Implementation, Number(target.dataset["step"]));
   }
 
   /** Edit mode: an equipment item's size, none, Light, Kit (src/rules/inventory.ts, nextSize). */

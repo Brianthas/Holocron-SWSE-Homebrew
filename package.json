@@ -32,6 +32,7 @@
     "verify:items": "node tools/checks/run.ts items",
     "verify:feat-sheet": "node tools/checks/run.ts feat-sheet",
     "verify:armor-sheet": "node tools/checks/run.ts armor-sheet",
+    "verify:equipment-sheet": "node tools/checks/run.ts equipment-sheet",
     "verify:power-sheet": "node tools/checks/run.ts power-sheet",
     "verify:browser": "node tools/checks/run.ts browser",
     "verify:cards": "node tools/checks/run.ts cards",

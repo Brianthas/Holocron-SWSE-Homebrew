@@ -283,3 +283,6 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Translator Unit** (Bryan, 2026-11-01: "use the house translator unit"): one droid system, not
   the book's four DC variants. 5000 credits and 50-credit translation packs per `episode-vii`; the
   droids page's 10 000 and 100 lose (General). +4 INT for languages while installed.
+- **A bonus on equipment counts while it is carried or in hands**, not while it is stowed or used up;
+  on gloves, while they are worn (my reading, 2026-12-21, for Bryan to confirm). No item in the
+  compendium stores a bonus; this is for ones added by hand.

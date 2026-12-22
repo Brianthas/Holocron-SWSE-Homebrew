@@ -8,6 +8,7 @@ export const ITEM_TEMPLATES = "systems/holocron/templates/item";
 /** The band's drawings, one per item type that has a window: each path on a 24 by 24 grid. */
 const ICONS: Record<string, string[]> = {
   armor: ["M12 3l8 3v5.500c0 4.800-3.300 8-8 9.500-4.700-1.500-8-4.700-8-9.500V6z"],
+  equipment: ["M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z", "M9 8V5h6v3M4 13h16"],
   weapon: ["M4 20l5-5M7 13l4 4M10 14L20 4", "M6 18l-2 2"],
   talent: ["M12 3l2.6 5.8 6.4.7-4.8 4.2 1.4 6.3L12 16.7 6.4 20l1.4-6.3L3 9.5l6.4-.7z"],
   forcePower: ["M12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6", "M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"],

@@ -395,6 +395,14 @@
 - Quick changes one after another are all kept: ability and Defense point steps, pips, pins, talent
   trees, copies of a power, and the lists in the talent, feat, armor, Force power and weapon windows.
   A second one made before the first was saved undid it.
+- A click on equipment's name on the Inventory tab opens it in place: how many, with a button for one
+  fewer and one more, its size and the slots it uses now, its cost, its bonuses and whether they
+  count, and its text. The last one used stays on the sheet as None left. A button sends it to chat.
+- In Edit mode the pencil on equipment opens its window, which shows the same and also opens from the
+  compendium. The padlock there edits quantity, size, Integrated, cost, gloves, bonuses and text. A
+  bonus on equipment counts while it is carried or in hands, and on gloves while they are worn.
+- Bacta, Bacta Tank, Basic Datapad and Datapad have their paragraphs back; Darth Krayt's Holocron no
+  longer opens with a notice about another wiki page.
 - Kinetic Combat has its action and target, which the converted power had left blank. A copy a
   character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.
