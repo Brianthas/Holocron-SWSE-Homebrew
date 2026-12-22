@@ -3,6 +3,7 @@
   "_key": "!items!KLW8JP17yJeM9FqT",
   "name": "Lightsaber",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/lightsaber-blue.webp",
   "system": {
     "description": "<p>May be wielded one- or two-handed.</p>",
     "category": "melee",

@@ -3,6 +3,7 @@
   "_key": "!items!C4qT0mDGVdhK7Jks",
   "name": "Shotosaber",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/shotosaber-green.webp",
   "system": {
     "description": "<p>Cannot be wielded two-handed. Reduces dual-wielding penalties by 2, min 0.</p>",
     "category": "melee",

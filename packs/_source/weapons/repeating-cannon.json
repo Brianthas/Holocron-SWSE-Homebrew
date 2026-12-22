@@ -3,6 +3,7 @@
   "_key": "!items!prGkH1dvyJqA7kIe",
   "name": "Repeating Cannon",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/repeating-cannon.webp",
   "system": {
     "description": "<p>Requires a power generator. Half damage on a miss. 1-square burst is at -5.</p>",
     "category": "ranged",

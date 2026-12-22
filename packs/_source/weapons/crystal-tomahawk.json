@@ -3,6 +3,7 @@
   "_key": "!items!VdFPMd6WCfQIQZfl",
   "name": "Crystal Tomahawk",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/crystal-tomahawk.webp",
   "system": {
     "description": "<p>Can be thrown.</p><p>Can be thrown. Reduces penalties for dual-wielding by 2, min 0.</p>",
     "category": "melee",

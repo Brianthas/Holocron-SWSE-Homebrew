@@ -3,6 +3,7 @@
   "_key": "!items!hCwB9t08sH6d58Na",
   "name": "Sniper Rifle",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/sniper-rifle.webp",
   "system": {
     "description": "<p>Must aim. Provokes attacks of opportunity in melee range. Also comes in Ion and Stun varieties.</p>",
     "category": "ranged",

@@ -3,6 +3,7 @@
   "_key": "!items!b8iLBXOue7nR1byd",
   "name": "Pulse Rifle",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/pulse-rifle.webp",
   "system": {
     "description": "",
     "category": "ranged",

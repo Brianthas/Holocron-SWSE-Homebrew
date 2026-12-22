@@ -3,6 +3,7 @@
   "_key": "!items!1zpj4B8RKED8kJmM",
   "name": "Bow and Crystal Arrows",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/bow-and-crystal-arrows.webp",
   "system": {
     "description": "",
     "category": "ranged",

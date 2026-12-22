@@ -165,6 +165,7 @@
 
     &:hover { background: var(--hc-accent-soft); }
     .rn { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .item-img { flex: none; width: 32px; height: 32px; border: 0; border-radius: 4px; object-fit: cover; background: #1b1a22; }
     .rname { justify-content: flex-start; border: 0; background: none; color: var(--hc-text); font: 600 13.5px var(--hc-font-body); padding: 0; cursor: pointer; text-align: left; }
     .prq { font-size: 12px; color: var(--hc-muted); margin-top: 2px; }
     .prq .miss { color: var(--hc-failure); font-weight: 600; text-decoration: underline dotted; }

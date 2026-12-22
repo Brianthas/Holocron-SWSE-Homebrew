@@ -1,0 +1,20 @@
+// The picture each converted item shows, drawn for Holocron and kept in static/icons. Only weapons and
+// armor have them so far. A lightsaber has one per sheet colour; the pack names the one shown while
+// neither the weapon nor its character has a colour (src/rules/blades.ts).
+
+import { fileURLToPath } from "node:url";
+import { slugify } from "./ids.ts";
+
+/** Item types whose every document has a picture, and its folder. */
+export const PICTURE_FOLDERS: Record<string, string> = { weapon: "weapons", armor: "armor" };
+
+/** Red is left for a player to pick: it is the Sith colour (Bryan, 2026-12-22). */
+const BLADES: Record<string, string> = { "Lightsaber": "blue", "Lightsaber Staff": "purple", "Shotosaber": "green" };
+
+export function pictureFor(type: string, name: string): string | null {
+  const folder = PICTURE_FOLDERS[type];
+  return folder ? `systems/holocron/icons/${folder}/${slugify(name)}${name in BLADES ? `-${BLADES[name]}` : ""}.webp` : null;
+}
+
+/** The file in this repo that a pack's `img` names. */
+export const pictureFile = (img: string): string => fileURLToPath(new URL(`../../../static/${img.replace(/^systems\/holocron\//, "")}`, import.meta.url));

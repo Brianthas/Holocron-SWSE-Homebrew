@@ -3,6 +3,7 @@
   "_key": "!items!HThJLGFCfTSYM2c7",
   "name": "Tactical Cannon",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/tactical-cannon.webp",
   "system": {
     "description": "<p>Requires a power generator. Must be placed on a tripod as a Standard Action before use.</p>",
     "category": "ranged",

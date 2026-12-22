@@ -3,6 +3,7 @@
   "_key": "!items!sZ75CY8NbDDdcTHV",
   "name": "Vibroblade",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/vibroblade.webp",
   "system": {
     "description": "<p>May be wielded one- or two-handed.</p>",
     "category": "melee",

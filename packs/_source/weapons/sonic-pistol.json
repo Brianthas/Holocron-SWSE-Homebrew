@@ -3,6 +3,7 @@
   "_key": "!items!agSBuLiY8P8GVp7O",
   "name": "Sonic Pistol",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/sonic-pistol.webp",
   "system": {
     "description": "<p>Sonic damage cannot be deflected. Has shorter range.</p>",
     "category": "ranged",

@@ -6,7 +6,7 @@ import { actionTag } from "../config/actions.ts";
 import { SLOT_LABELS, type SlotSize } from "../rules/inventory.ts";
 import { addItem } from "../sheets/add-item.ts";
 import { infoHtml } from "../sheets/item-info.ts";
-import { HolocronItemSheet } from "../sheets/item-sheet.ts";
+import { HolocronItemSheet, ownPicture } from "../sheets/item-sheet.ts";
 import { accessibleTrees, accessibleTreesFor, type AccessInput } from "../rules/talent-access.ts";
 import { SLOT_KIND_LABELS, type SlotKind } from "../rules/slots.ts";
 import { prereqHtml, traditionTreeMap, unmet, type PrereqNode } from "../rules/prerequisites.ts";
@@ -29,10 +29,10 @@ type EquipSub = "weapons" | "armor" | "equipment" | "droid";
 /** What Add puts on the character: one kind of row. */
 export type BrowseTarget = ForceSub | EquipSub | "species";
 
-interface Row { uuid: string; name: string; [key: string]: unknown }
+interface Row { uuid: string; name: string; img: string; [key: string]: unknown }
 /** A result row as the template shows it; `line` is HTML; `add` shows Add instead of Drag. */
 interface RowView {
-  uuid: string; name: string; sheet: boolean; tags: string[]; cost: string; costTitle: string; badges: { cls: string; text: string }[];
+  uuid: string; name: string; img: string; sheet: boolean; tags: string[]; cost: string; costTitle: string; badges: { cls: string; text: string }[];
   line: string; open: boolean; description: string; add: boolean;
 }
 interface Data {
@@ -88,10 +88,10 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 async function loadData(): Promise<Data> {
   const index = async (pack: string, fields: string[]) => {
     const p = game.packs?.get(`holocron.${pack}`);
-    return p ? [...await p.getIndex({ fields } as never)] as unknown as ({ uuid: string; name: string; system: Record<string, unknown> })[] : [];
+    return p ? [...await p.getIndex({ fields } as never)] as unknown as ({ uuid: string; name: string; img: string; system: Record<string, unknown> })[] : [];
   };
   const sys = <T>(e: { system?: Record<string, unknown> }, path: string, fallback: T): T => (foundry.utils.getProperty(e.system ?? {}, path) as T | undefined) ?? fallback;
-  const base = (e: { uuid: string; name: string }) => ({ uuid: e.uuid, name: e.name });
+  const base = (e: { uuid: string; name: string; img: string }) => ({ uuid: e.uuid, name: e.name, img: ownPicture(e.img) });
   const [talents, feats, powers, techniques, secrets, weapons, armor, equipment, droid, species, classes] = await Promise.all([
     index("talents", ["system.tree", "system.prerequisite.text", "system.prerequisite.nodes"]),
     index("feats", ["system.prerequisite.text", "system.repeatable"]),
@@ -324,7 +324,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   #row(r: Row, extra: { tags?: string[]; cost?: string; costTitle?: string; badges?: { cls: string; text: string }[]; line?: string; kind?: RowKind; addable?: boolean }): RowView {
     const open = this.#opened.has(r.uuid);
     return {
-      uuid: r.uuid, name: r.name, sheet: extra.kind === "weapons", tags: extra.tags ?? [], cost: extra.cost ?? "", costTitle: extra.costTitle ?? "", badges: extra.badges ?? [], line: extra.line ?? "",
+      uuid: r.uuid, name: r.name, img: r.img, sheet: extra.kind === "weapons", tags: extra.tags ?? [], cost: extra.cost ?? "", costTitle: extra.costTitle ?? "", badges: extra.badges ?? [], line: extra.line ?? "",
       open, description: open ? this.#descriptions.get(r.uuid) ?? "" : "",
       add: Boolean(extra.kind && extra.addable !== false && this.#canAdd(extra.kind)),
     };

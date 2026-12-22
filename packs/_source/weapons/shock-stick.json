@@ -3,6 +3,7 @@
   "_key": "!items!pKOvqGBpwkK3l4xT",
   "name": "Shock Stick",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/shock-stick.webp",
   "system": {
     "description": "<p>Requires two hands. Switch between Physical and Stun damage as a Swift Action.</p>",
     "category": "melee",

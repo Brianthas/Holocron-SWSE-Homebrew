@@ -3,6 +3,7 @@
   "_key": "!items!XyafMBUn8UVOKoGp",
   "name": "Assault Cannon",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/assault-cannon.webp",
   "system": {
     "description": "<p>Requires a power generator. May deal half damage on a miss at -5.</p>",
     "category": "ranged",

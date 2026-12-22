@@ -110,8 +110,10 @@ const power = item("Power Armor");
 const sheet = power.sheet;
 await until(() => sheet.rendered && sheet.element?.querySelector(".hc-item-body"));
 const at = (selector) => sheet.element.querySelector(selector);
-check("its window shows the same sections as its row, and Worn under its name", blocks(sheet.element).map(squash).join("|") === blocks(detail("Power Armor")).map(squash).join("|") && blocks(sheet.element).length === 3
-  && [...at(".hc-item-band .tags").children].map(squash).join() === "Armor,Worn" && at(".hc-item-band svg path"), { blocks: blocks(sheet.element).map((b) => b.dataset.block), tags: squash(at(".hc-item-band .tags")) });
+await until(() => at(".hc-item-band img")?.naturalWidth);
+check("its window shows the same sections as its row, its picture, and Worn under its name", blocks(sheet.element).map(squash).join("|") === blocks(detail("Power Armor")).map(squash).join("|") && blocks(sheet.element).length === 3
+  && [...at(".hc-item-band .tags").children].map(squash).join() === "Armor,Worn"
+  && at(".hc-item-band img")?.getAttribute("src").endsWith("/power-armor.webp") && at(".hc-item-band img").naturalWidth === 256, { picture: at(".hc-item-band img")?.getAttribute("src"), blocks: blocks(sheet.element).map((b) => b.dataset.block), tags: squash(at(".hc-item-band .tags")) });
 
 const enter = (selector, value) => {
   const input = at(selector);

@@ -3,6 +3,7 @@
   "_key": "!items!clhtHB0Kx2VsPf5T",
   "name": "Blaster Pistol",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/blaster-pistol.webp",
   "system": {
     "description": "<p>Switch between Energy and Stun damage as a Swift Action.</p>",
     "category": "ranged",

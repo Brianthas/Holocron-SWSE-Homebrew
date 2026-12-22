@@ -4,13 +4,13 @@ import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { damageTypeOf } from "../dice/attack.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
 import { OTHER_ABILITIES } from "../rules/attacks.ts";
+import { FX_PRESETS, pictureColour } from "../rules/blades.ts";
 import { CARRY_LABELS, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type WeaponHands } from "../rules/inventory.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { attackButton, damageButton } from "./attack-buttons.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { inTurn } from "./in-turn.ts";
 import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
-import { FX_PRESETS } from "./settings.ts";
 
 const DICE = /^\d+d\d+$/;
 const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", either: "One or two" };
@@ -97,7 +97,7 @@ export class WeaponSheet extends HolocronItemSheet {
     const variants: string[] = w.damageTypes.includes("Energy") ? other.filter((t) => t === "Ion" || t === "Stun") : [];
     const kind = colourKind(w);
     const colour = String(w.fx.color ?? "").toLowerCase();
-    const inherited = kind ? String((actor.system as unknown as { fx: Record<string, string | null> }).fx[kind] ?? FX_PRESETS[0]![0]) : "";
+    const inherited = kind ? String((actor.system as unknown as { fx: Record<string, string | null> }).fx[kind] ?? pictureColour(this.item._source.img ?? "") ?? FX_PRESETS[0]![0]) : "";
     return {
       owner: actor.name, opportunity,
       attack: { total: signed(attack.total), terms: termsLine(attack), tooltip: breakdownHtml("Attack", attack) },
@@ -109,7 +109,7 @@ export class WeaponSheet extends HolocronItemSheet {
       grips: w.hands === "either" ? [["one", "One"], ["two", "Two"]].map(([value, label]) => ({ value, label, on: w.grip === value })) : null,
       types: { own: types(w.damageTypes), variants: types(variants), other: types(other.filter((t) => !variants.includes(t))) },
       colour: kind ? {
-        label: kind === "saberColor" ? "Blade colour" : "Bolt colour", inherited, shown: colour || inherited, own: Boolean(colour),
+        label: kind === "saberColor" ? "Blade colour" : "Bolt colour", hint: kind === "saberColor" ? "The colour of its picture." : "For attack animations, which are not built yet.", inherited, shown: colour || inherited, own: Boolean(colour),
         presets: FX_PRESETS.map(([hex, name]) => ({ hex, name, on: hex === colour })),
       } : null,
       carry: (Object.keys(CARRY_LABELS) as Carry[]).map((value) => ({ value, label: CARRY_LABELS[value], on: w.carry === value })),

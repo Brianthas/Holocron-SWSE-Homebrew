@@ -308,8 +308,14 @@
   field that does not exist, and the hit point bar had no maximum, so neither was drawn. A number
   typed on the hit point bar can take it below 0. The first GM to open a world made with v0.0.1
   corrects its characters and tokens.
-- Sheet settings: lightsaber blade and blaster bolt colours, seven presets or any other. They are
-  stored for attack animations, which are not built yet.
+- Sheet settings: lightsaber blade and blaster bolt colours, seven presets or any other. The blade
+  colour is used in the character's lightsaber pictures; the bolt colour is stored for attack
+  animations, which are not built yet.
+- Pictures for the 31 weapons and 4 armors, drawn for Holocron: on the Play and Inventory tabs, in the
+  weapon and armor windows, and in the compendium browser. A Lightsaber, Lightsaber Staff or Shotosaber
+  has its blade in the weapon's own colour, else the character's, else blue, purple and green in that
+  order; a custom colour uses the nearest preset. A picture the player picked is left alone. The
+  first GM to open an existing world gives its weapons and armor their pictures, by name.
 - A sheet detached into its own browser window (Detach Window, in its header menu) opens its dialogs
   there; they opened in the main window.
 - Weapon proficiency counts: an attack with a weapon outside the groups of the character's classes and

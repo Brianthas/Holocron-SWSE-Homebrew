@@ -8,7 +8,7 @@ import { readyAllPowers, rollPower } from "../dice/force.ts";
 import { actionTag } from "../config/actions.ts";
 import { postItem } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
-import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
+import { UNARMED_ID, UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { sabersMissing } from "../dice/strike.ts";
 import { addItem, powerLevels } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
@@ -200,9 +200,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       },
       // Weapons, then the unarmed attack (dice/unarmed.ts), which every character has.
       attacks: [
-        ...actor.items.filter((i) => i.type === "weapon").map((w) => ({ id: w.id ?? "", name: w.name, data: w.system as WeaponData & { damageTypes?: string[]; damageType?: string } })),
-        ...(s.unarmed ? [{ id: UNARMED_ID, name: unarmedName(s.unarmed), data: s.unarmed }] : []),
-      ].map(({ id, name, data }) => {
+        ...actor.items.filter((i) => i.type === "weapon").map((w) => ({ id: w.id ?? "", name: w.name, img: w.img, data: w.system as WeaponData & { damageTypes?: string[]; damageType?: string } })),
+        ...(s.unarmed ? [{ id: UNARMED_ID, name: unarmedName(s.unarmed), img: UNARMED_PICTURE, data: s.unarmed }] : []),
+      ].map(({ id, name, img, data }) => {
         const attack = s.attackFor(data, [], opportunity.on);
         const damage = s.damageFor(data, { opportunity: opportunity.on });
         const type = damageTypeOf(data);
@@ -210,7 +210,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         // Worn gloves switch on and off from the Unarmed row's tag, Combat Gloves too, which are Physical either way.
         const gloves = id === UNARMED_ID && Boolean(s.unarmed?.gloveId);
         return {
-          id, name, unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: damage.formula, damageTooltip: breakdownHtml("Damage", damage.flat),
+          id, name, img, unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: damage.formula, damageTooltip: breakdownHtml("Damage", damage.flat),
           type, typeClass: type.toLowerCase(), opens: id !== UNARMED_ID, switchable: gloves || types.length > 1 || (types.length === 1 && !types.includes(type)), pinned: pins.has(id),
           switchTooltip: gloves ? "Gloves: click to switch them on or off" : `Damage type: click to switch (${types.join(", ")})`,
         };
@@ -408,12 +408,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     return {
       light: bar(s.slotsUsed.light, s.slots.light, "Light slots"),
       kit: bar(s.slotsUsed.kit, s.slots.kit, "Kit slots"),
-      weapons: of("weapon").map((i) => carried(i as Item.Implementation)),
+      weapons: of("weapon").map((i) => ({ ...carried(i as Item.Implementation), img: i.img })),
       equipment: await Promise.all(of("equipment").map(async (i) => ({
         ...carried(i as Item.Implementation), info: this.#expanded.has(i.id ?? "") ? await equipmentInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))),
       armor: await Promise.all(of("armor").map(async (i) => ({
-        id: i.id, name: i.name, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient,
+        id: i.id, name: i.name, img: i.img, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient,
         info: this.#expanded.has(i.id ?? "") ? await armorInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))),
       droidSystems: droid ? await Promise.all(of("droidSystem").map(async (i) => ({

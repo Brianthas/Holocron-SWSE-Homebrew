@@ -3,6 +3,7 @@
   "_key": "!items!xvKvUFS7jMZ6Z9sS",
   "name": "Laser Axe",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/laser-axe.webp",
   "system": {
     "description": "<p>Requires two hands.</p>",
     "category": "melee",

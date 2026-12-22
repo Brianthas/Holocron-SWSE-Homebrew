@@ -3,6 +3,7 @@
   "_key": "!items!Afbfx9X9omc6xdXB",
   "name": "Vibroaxe",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/vibroaxe.webp",
   "system": {
     "description": "<p>Requires two hands.</p>",
     "category": "melee",

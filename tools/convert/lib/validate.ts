@@ -1,12 +1,13 @@
 // Checks packs/_source as it stands, whoever wrote it: the converter, a hand edit, a merge. Each check
 // tests one thing and names the file it found it in. CI runs it on every push.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
 import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, phaseOf } from "../../../src/effects/selectors.ts";
 import { BANNED_TREES, REMOVED_POWERS } from "../rules.ts";
 import { fileName } from "./pack.ts";
+import { PICTURE_FOLDERS, pictureFile } from "./pictures.ts";
 import { classTable } from "./rules-tables.ts";
 
 export interface PackFile { pack: string; file: string; doc: unknown }
@@ -25,6 +26,8 @@ export const SYSTEM = JSON.parse(readFileSync(SYSTEM_JSON, "utf8")) as SystemMan
 const folderPacks = (folders: PackFolder[] = []): string[] => folders.flatMap((f) => [...(f.packs ?? []), ...folderPacks(f.folders)]);
 const ID = /^[A-Za-z0-9]{16}$/;
 const DOC_KEYS = "_id,_key,effects,flags,folder,name,sort,system,type";
+/** With a picture: every weapon and armor, and nothing else yet. */
+const PICTURE_KEYS = "_id,_key,effects,flags,folder,img,name,sort,system,type";
 const EFFECT_KEYS = "_id,_key,disabled,duration,flags,img,name,system,transfer,type";
 const CHANGE_KEYS = "bonusType,condition,key,phase,type,value";
 /** The effect type src/holocron.ts registers HolocronEffectModel for. */
@@ -72,7 +75,9 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
     const fail = (message: string) => problems.push(`${at}: ${message}`);
     if (!isObject(doc) || !isObject(doc["system"]) || !isObject(doc["flags"]) || !Array.isArray(doc["effects"])) { fail("not an item document"); continue; }
     const system = doc["system"];
-    if (keys(doc) !== DOC_KEYS) fail(`top-level keys ${keys(doc)}, expected ${DOC_KEYS}`);
+    const docKeys = String(doc["type"]) in PICTURE_FOLDERS ? PICTURE_KEYS : DOC_KEYS;
+    if (keys(doc) !== docKeys) fail(`top-level keys ${keys(doc)}, expected ${docKeys}`);
+    if ("img" in doc && !existsSync(pictureFile(String(doc["img"])))) fail(`no picture ${JSON.stringify(doc["img"])} in static/icons`);
     const id = String(doc["_id"]);
     if (!ID.test(id)) fail(`_id "${id}" is not 16 letters and digits`);
     if (doc["_key"] !== `!items!${id}`) fail(`_key ${JSON.stringify(doc["_key"])} does not match _id`);

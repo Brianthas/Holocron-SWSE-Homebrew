@@ -184,17 +184,46 @@ try {
 check("the character sheet's Attack of Opportunity switch counts for this sheet's Attack, which clears it on both",
   opportunity?.before === "true" && opportunity.flag === true && opportunity.after === "false" && opportunity.shownAfter === "Attack", opportunity);
 
-// Blade colour, and the character's own.
+// Blade colour, and the character's own. The pictures follow it: the file each place shows, once loaded.
+const file = (img) => (img?.complete && img.naturalWidth === 256 ? img.getAttribute("src").split("/").at(-1) : `not loaded: ${img?.getAttribute("src")}`);
+const pictures = (name) => ({
+  play: file(playRow(name).querySelector(".item-img")),
+  inventory: file(actor.sheet.element.querySelector(`[data-list="weapons"] [data-item-id="${item(name).id}"] .item-img`)),
+});
+const shows = async (name, wanted) => {
+  await until(() => Object.values(pictures(name)).every((f) => f === wanted));
+  return pictures(name);
+};
+const all = (shown, wanted) => Object.values(shown).every((f) => f === wanted);
+const stock = { ...await shows("Lightsaber", "lightsaber-blue.webp"), shoto: (await shows("Shotosaber", "shotosaber-green.webp")).play };
 press(sheet, '[data-action="setValue"][data-value="#ff3b30"]');
 await until(() => saber.system.fx.color);
 await until(() => sheet.element.querySelector('.swatch[aria-pressed="true"]'));
 const red = { stored: String(saber.system.fx.color), shown: sheet.element.querySelector(".blade").style.getPropertyValue("--blade") };
+const redPictures = { ...await shows("Lightsaber", "lightsaber-red.webp"), window: (await until(() => file(sheet.element.querySelector(".hc-item-band img")) === "lightsaber-red.webp"), file(sheet.element.querySelector(".hc-item-band img"))) };
+const redShoto = pictures("Shotosaber").play;
 press(sheet, "button.same");
 await until(() => saber.system.fx.color === null);
 await actor.update({ "system.fx.saberColor": "#35d04f" });
 await until(() => sheet.element.querySelector(".blade").style.getPropertyValue("--blade") === "#35d04f");
 check("a blade colour of its own is stored, and The character's goes back to following the character", red.stored === "#ff3b30" && red.shown === "#ff3b30" && saber.system.fx.color === null
   && sheet.element.querySelector(".blade").style.getPropertyValue("--blade") === "#35d04f" && sheet.element.querySelector("button.same").getAttribute("aria-pressed") === "true", red);
+
+const green = { saber: await shows("Lightsaber", "lightsaber-green.webp"), shoto: await shows("Shotosaber", "shotosaber-green.webp"), stored: saber._source.img, vibroblade: pictures("Vibroblade").play };
+await actor.update({ "system.fx.saberColor": "#cc33ff" });
+const custom = await shows("Lightsaber", "lightsaber-purple.webp");
+await item("Shotosaber").update({ img: "icons/svg/sword.svg" });
+await until(() => playRow("Shotosaber").querySelector(".item-img").getAttribute("src") === "icons/svg/sword.svg");
+const picked = playRow("Shotosaber").querySelector(".item-img").getAttribute("src");
+await actor.update({ "system.fx.saberColor": null });
+const back = await shows("Lightsaber", "lightsaber-blue.webp");
+await actor.update({ "system.fx.saberColor": "#35d04f" });
+check("a lightsaber's picture has its own colour, else the character's, else the one it came with; a picture the player picked, and other weapons', stay",
+  all({ play: stock.play, inventory: stock.inventory }, "lightsaber-blue.webp") && stock.shoto === "shotosaber-green.webp"
+    && all(redPictures, "lightsaber-red.webp") && redShoto === "shotosaber-green.webp"
+    && all(green.saber, "lightsaber-green.webp") && all(green.shoto, "shotosaber-green.webp") && green.stored.endsWith("/lightsaber-blue.webp") && green.vibroblade === "vibroblade.webp"
+    && all(custom, "lightsaber-purple.webp") && picked === "icons/svg/sword.svg" && all(back, "lightsaber-blue.webp"),
+  { stock, redPictures, redShoto, green, custom, picked, back });
 
 // Hands: what else is held stops a second hand, and a third thing.
 press(sheet, '[data-action="setCarry"][data-value="hands"]');

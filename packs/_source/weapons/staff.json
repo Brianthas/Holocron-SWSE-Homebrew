@@ -3,6 +3,7 @@
   "_key": "!items!e2JTZVEFsAftlyhI",
   "name": "Staff",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/staff.webp",
   "system": {
     "description": "<p>1d6/1d6 as a double weapon, or 1d8 wielded two-handed.</p>",
     "category": "melee",

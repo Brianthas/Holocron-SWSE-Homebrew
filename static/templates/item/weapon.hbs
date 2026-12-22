@@ -43,7 +43,7 @@
         {{#each presets}}<button type="button" class="swatch" data-action="setValue" data-field="system.fx.color" data-value="{{hex}}" style="background:{{hex}}" aria-label="{{name}}" data-tooltip="{{name}}" aria-pressed="{{on}}"></button>{{/each}}
         <input type="color" data-field="system.fx.color" value="{{shown}}" aria-label="Another colour">
       </span>
-      <span class="hint">For attack animations, which are not built yet.</span></div>
+      <span class="hint">{{hint}}</span></div>
     <div class="blade" style="--blade:{{shown}}"></div>
     {{/with}}
     <div class="field"><span class="l">Carried</span>{{> segment label="Carried" key="carry" action="setCarry" options=play.carry}}</div>

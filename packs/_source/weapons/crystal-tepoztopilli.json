@@ -3,6 +3,7 @@
   "_key": "!items!GMsHgcLkcHj9G6g9",
   "name": "Crystal Tepoztopilli",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/crystal-tepoztopilli.webp",
   "system": {
     "description": "<p>Damage becomes 2d10 if using a launcher (separate kit).</p>",
     "category": "melee",

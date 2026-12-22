@@ -3,6 +3,7 @@
   "_key": "!items!zZpd3z1XPZMjoUZY",
   "name": "Stun Baton",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/stun-baton.webp",
   "system": {
     "description": "<p>Switch between Physical and Stun damage as a Swift Action.</p>",
     "category": "melee",

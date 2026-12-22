@@ -1,5 +1,5 @@
 <header class="hc-item-band">
-  <svg viewBox="0 0 24 24" aria-hidden="true">{{#each icon}}<path d="{{this}}"/>{{/each}}</svg>
+  {{#if picture}}<img src="{{picture}}" alt="">{{else}}<svg viewBox="0 0 24 24" aria-hidden="true">{{#each icon}}<path d="{{this}}"/>{{/each}}</svg>{{/if}}
   <div>
     {{#if editMode}}
     <input class="item-name" type="text" name="name" value="{{name}}" aria-label="Name">

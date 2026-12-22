@@ -3,6 +3,7 @@
   "_key": "!items!gHxcN14PRBfkA7Ln",
   "name": "Flamethrower",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/flamethrower.webp",
   "system": {
     "description": "<p>Requires a fuel tank. 30-foot line. Half damage on a miss.</p>",
     "category": "ranged",

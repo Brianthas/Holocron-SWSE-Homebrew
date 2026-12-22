@@ -3,6 +3,7 @@
   "_key": "!items!oCfWp59YGegTTwBu",
   "name": "Grenade",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/grenade.webp",
   "system": {
     "description": "<p>Half damage on a miss. 2-square burst is at -5.</p>",
     "category": "ranged",

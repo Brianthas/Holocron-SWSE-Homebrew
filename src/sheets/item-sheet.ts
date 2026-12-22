@@ -19,6 +19,9 @@ const ICONS: Record<string, string[]> = {
   feat: ["M12 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 1 0 0-11", "M8.5 13.5L7 21l5-3 5 3-1.500-7.500"],
 };
 
+/** An item's picture, or "" for Foundry's own placeholder. */
+export const ownPicture = (img: string | null | undefined): string => (img && img !== foundry.documents.BaseItem.DEFAULT_ICON ? img : "");
+
 /** The options a window here sets; Foundry merges a subclass's into its parent's. */
 interface ItemSheetOptions {
   classes?: string[];
@@ -87,7 +90,7 @@ export abstract class HolocronItemSheet extends HandlebarsApplicationMixin(found
     const context = await super._prepareContext(options);
     const description = (this.item.system as { description?: string }).description ?? "";
     return Object.assign(context, {
-      name: this.item.name, editable: this.isEditable, editMode: this.editing, receiver: this.#receiver?.name ?? "", tags: this.tags(), icon: ICONS[this.item.type] ?? [],
+      name: this.item.name, editable: this.isEditable, editMode: this.editing, receiver: this.#receiver?.name ?? "", tags: this.tags(), picture: ownPicture(this.item.img), icon: ICONS[this.item.type] ?? [],
       description: { source: description, enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(description, { relativeTo: this.item } as never) },
     });
   }

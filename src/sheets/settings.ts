@@ -1,16 +1,12 @@
 import { dialogWindow } from "../apps/window.ts";
 import { accentOf, applyAccent } from "../appearance.ts";
+import { FX_PRESETS } from "../rules/blades.ts";
 
 /** Mockup 1's presets. Purple is the world default unless the GM changes it. */
 export const ACCENT_PRESETS: [string, string][] = [
   ["#7b4fd6", "Purple"], ["#1fa39a", "Teal"], ["#c23b4e", "Crimson"], ["#e0a526", "Amber"], ["#3a7bd5", "Blue"], ["#f2d15c", "Pale yellow"],
 ];
 export const PORTRAIT_SHAPES = ["round", "square", "token"] as const;
-
-/** Blade and bolt colours to pick from; any other through the colour input. */
-export const FX_PRESETS: [string, string][] = [
-  ["#3f8cff", "Blue"], ["#35d04f", "Green"], ["#ffd93b", "Yellow"], ["#a259ff", "Purple"], ["#ff3b30", "Red"], ["#ff9130", "Orange"], ["#f4f7ff", "White"],
-];
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -33,7 +29,7 @@ export async function openSheetSettings(actor: Actor.Implementation): Promise<vo
       <div class="set-row"><span>Portrait shape</span><span class="minseg">${PORTRAIT_SHAPES.map((shape) => `<button type="button" data-shape="${shape}" aria-pressed="${shape === s.appearance.portrait}">${capitalise(shape)}</button>`).join("")}</span></div>
       <div class="label">Weapon colours</div>
       ${FX_ROWS.map(([key, label]) => `<div class="set-row"><span>${label}</span><span class="swatches" data-fx="${key}"><button type="button" class="swatch none" data-colour="" aria-label="Default" data-tooltip="Default"></button>${FX_PRESETS.map(([hex, name]) => `<button type="button" class="swatch" data-colour="${hex}" style="background:${hex}" aria-label="${name}" data-tooltip="${name}"></button>`).join("")}<input type="color" value="${escape(String(s.fx[key] ?? FX_PRESETS[0]![0]))}" aria-label="Custom ${label.toLowerCase()}"></span></div>`).join("")}
-      <p class="hint">For attack animations, which are not built yet.</p>
+      <p class="hint">The blade colour is used in the pictures of this character's lightsabers. The bolt colour is for attack animations, which are not built yet.</p>
       <div class="label">Rolling</div>
       <label class="set-row"><span>Enter my own roll results<br><span class="hint">Dice rolled at the table; initiative still rolls in Foundry</span></span><input type="checkbox" name="rollAtTable" ${s.settings.rollAtTable ? "checked" : ""}></label>
       <p class="hint">Light or dark: Foundry's own setting (Configure Settings, User Interface), or this sheet's Sheet Configuration.</p>

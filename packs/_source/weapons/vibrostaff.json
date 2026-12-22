@@ -3,6 +3,7 @@
   "_key": "!items!N0RzWBZjaIlfmY5A",
   "name": "Vibrostaff",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/vibrostaff.webp",
   "system": {
     "description": "<p>3d6/3d6 as a double weapon (base damage set to one head's value). Reduces dual-wielding penalties by 2, min 0.</p>",
     "category": "melee",

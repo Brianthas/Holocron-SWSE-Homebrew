@@ -11,7 +11,7 @@
   <div class="list" data-list="{{kind}}">
     {{#each rows}}
     <div class="list-row" data-item-id="{{id}}">
-      <div class="main">{{#if (eq ../kind "weapons")}}<button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button>{{else}}<button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>
+      <div class="main">{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}{{#if (eq ../kind "weapons")}}<button type="button" class="nm" data-action="openItem" data-item-id="{{id}}">{{name}}</button>{{else}}<button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>
           <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{/if}}
         {{#if (and @root.editMode (eq ../kind "equipment"))}}<button type="button" class="tag size-cycle" data-action="cycleSize" data-item-id="{{id}}" data-tooltip="Size: none, Light, Kit">{{#if size}}{{size}}{{else}}No size{{/if}}</button>
         {{else}}{{#if size}}<span class="tag">{{size}}</span>{{/if}}{{/if}}{{#if integrated}}<span class="tag">Integrated</span>{{/if}}{{#if quantity}}<span class="meta">x{{quantity}}</span>{{else if (eq quantity 0)}}<span class="meta">None left</span>{{/if}}</div>
@@ -38,7 +38,7 @@
     <div class="list" data-list="armor">
       {{#each inventory.armor}}
       <div class="list-row" data-item-id="{{id}}">
-        <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>
+        <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button><img class="item-img" src="{{img}}" alt="">
           <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{#if unproficient}}<span class="tag unproficient" data-tooltip="Without Armor Proficiency, worn armor gives no benefit. Its penalties still apply.">Not proficient</span>{{/if}}</div>
         <div class="end">
           <button type="button" class="btn icon" data-action="useItem" data-item-id="{{id}}" aria-label="Send {{name}} to chat" data-tooltip="Send to chat"><i class="fa-solid fa-comment" inert></i></button>{{#if @root.editMode}}<button type="button" class="btn icon" data-action="openItem" data-item-id="{{id}}" aria-label="Edit {{name}}" data-tooltip="Edit"><i class="fa-solid fa-pen" inert></i></button>{{/if}}

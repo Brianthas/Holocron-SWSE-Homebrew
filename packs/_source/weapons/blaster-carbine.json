@@ -3,6 +3,7 @@
   "_key": "!items!t884cSNL5S8gaC8B",
   "name": "Blaster Carbine",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/blaster-carbine.webp",
   "system": {
     "description": "<p>Half damage on a miss.</p>",
     "category": "ranged",

@@ -3,6 +3,7 @@
   "_key": "!items!jFwrYbZCsHkfadAc",
   "name": "Fire Blade",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/fire-blade.webp",
   "system": {
     "description": "<p>Provides +5 to Stealth checks to conceal.</p>",
     "category": "melee",

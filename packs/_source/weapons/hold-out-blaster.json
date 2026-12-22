@@ -3,6 +3,7 @@
   "_key": "!items!VVytwzV20v2fohkk",
   "name": "Hold-out Blaster",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/hold-out-blaster.webp",
   "system": {
     "description": "<p>Provides +5 to Stealth checks to conceal.</p>",
     "category": "ranged",

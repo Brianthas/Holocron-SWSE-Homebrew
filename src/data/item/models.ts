@@ -5,6 +5,7 @@ import { FORCE_DESCRIPTOR_KEYS } from "../../config/force.ts";
 import { SIZES } from "../../config/sizes.ts";
 import { WEAPON_GROUP_KEYS } from "../../config/weapons.ts";
 import { OTHER_ABILITIES } from "../../rules/attacks.ts";
+import { bladePicture } from "../../rules/blades.ts";
 import { CARRY_STATES, SLOT_SIZES, WEAPON_HANDS } from "../../rules/inventory.ts";
 
 // Item models. The converter fills them from the fork's packs; fields hold what the house tables and
@@ -206,6 +207,17 @@ function weaponSchema() {
 export class WeaponModel extends foundry.abstract.TypeDataModel<ReturnType<typeof weaponSchema>, Item.Implementation> {
   static override defineSchema() {
     return weaponSchema();
+  }
+
+  /**
+   * A lightsaber's picture has its blade in the weapon's own colour, else the character's. Only the
+   * prepared `img` changes: the stored one, which a player may have picked, stays as it is.
+   */
+  override prepareBaseData() {
+    super.prepareBaseData();
+    const item = this.parent;
+    const own = this.fx.color ?? (item.actor?.system as { fx?: { saberColor?: string | null } } | undefined)?.fx?.saberColor;
+    item.img = bladePicture(item._source.img ?? "", own ? String(own) : null) as typeof item.img;
   }
 
   /** v0.0.1 stored `twoHanded`, a switch; weapons made for either hand are migration 2's (src/migrations.ts). */

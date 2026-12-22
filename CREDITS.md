@@ -28,6 +28,11 @@ fan content left out, official errata applied, and text cleaned of wiki markup.
 Chakra Petch, Roboto and Roboto Mono, by their project authors, under the SIL Open Font License 1.1.
 The files are in `static/fonts`, each with its licence and copyright notice.
 
+## Pictures
+
+The weapon and armor pictures in `static/icons` were drawn in code for Holocron and contain no
+third-party art. The unarmed attack's picture is one of Foundry's own, used from Foundry.
+
 ## Code
 
 Holocron's code is original and released under the MIT licence in `LICENSE`.

@@ -3,6 +3,7 @@
   "_key": "!items!s7kfD14BOXBlAK2v",
   "name": "Crystal Macuahuitl",
   "type": "weapon",
+  "img": "systems/holocron/icons/weapons/crystal-macuahuitl.webp",
   "system": {
     "description": "<p>Damage is 2d8 one-handed or 2d10 two-handed.</p>",
     "category": "melee",
