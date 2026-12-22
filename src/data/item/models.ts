@@ -193,7 +193,7 @@ function weaponSchema() {
      */
     halfOnMiss: new fields.BooleanField({ initial: false }),
     area: new fields.BooleanField({ initial: false }),
-    /** A double weapon, "3d6/3d6" in the weapon tables. A Lightsaber that is one counts as two for Force powers (rulings.md, The Force). */
+    /** A double weapon, "3d6/3d6" in the weapon tables. A Lightsaber that is one counts as two for powers and talents (rulings.md, The Force). */
     double: new fields.BooleanField({ initial: false }),
     /** Its own blade or bolt colour, one per weapon ("No dual/multi-colour lightsaber crystals", episode-vii). Unset: the character's. */
     fx: new fields.SchemaField({ color: new fields.ColorField({ nullable: true, initial: null }) }),
