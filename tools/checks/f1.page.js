@@ -1,4 +1,4 @@
-/* global game, canvas, foundry, Actor, Scene, Hooks */
+/* global game, canvas, foundry, Actor, Scene, __ONCE__ */
 // F1 acceptance, evaluated inside the running client by tools/checks/run.ts. It builds the slice (a
 // Human Jedi 1 and a target), then reads every result off what the user sees: the rendered sheet,
 // the rendered chat card, the roll. Each check reports pass or fail.
@@ -12,6 +12,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 const FLAG = { holocron: { f1Fixture: true } };
@@ -89,7 +90,7 @@ const stealth = sheet.element.querySelector('[data-skill="stealth"] .total')?.te
 check("sheet Stealth is +7", stealth === "+7", { shown: stealth });
 
 // 5. Attack: click the sheet's button, then read the card as the chat log renders it.
-const attackMessage = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const attackMessage = once("createChatMessage");
 sheet.element.querySelector('[data-action="attack"]').click();
 const attack = await attackMessage;
 const flag = attack.getFlag("holocron", "attack");
@@ -103,7 +104,7 @@ const hitRule = flag && (flag.natural === 20 || (flag.natural !== 1 && flag.tota
 check("hit or miss follows the roll", flag?.targets?.[0]?.hit === hitRule, { natural: flag?.natural, total: flag?.total, hit: flag?.targets?.[0]?.hit });
 
 // 6. Damage: 3d6 + 2 (DEX; half of level 1 is 0).
-const damageMessage = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const damageMessage = once("createChatMessage");
 sheet.element.querySelector('[data-action="damage"]').click();
 const damage = await damageMessage;
 const roll = damage.rolls[0];

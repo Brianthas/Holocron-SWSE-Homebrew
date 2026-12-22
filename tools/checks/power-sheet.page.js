@@ -1,4 +1,4 @@
-/* global game, ui, document, Actor, ChatMessage, Event, Hooks, MessageChannel, getComputedStyle, __PACK_DOCS__ */
+/* global game, ui, document, Actor, ChatMessage, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // Force powers, techniques and secrets: the row a name opens on the Force tab, Send to chat, and the window (mockup 4) a power's pencil opens in Edit mode, driven through their own controls.
 // pack-docs: force-powers/move-object, force-powers/force-slam, force-powers/assured-strike, force-techniques/extended-move-object, force-secrets/distant-power
 //
@@ -11,6 +11,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 const DOCS = __PACK_DOCS__;
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 
@@ -78,7 +79,7 @@ check("a technique's and a secret's name open their text", features.every((f) =>
 // Send to chat, on a power and on a technique.
 const sent = [];
 for (const name of ["Move Object", "Extended Move Object"]) {
-  const made = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+  const made = once("createChatMessage");
   rowOf(name).querySelector('[data-action="useItem"]').click();
   const message = await made;
   const post = document.createElement("div");

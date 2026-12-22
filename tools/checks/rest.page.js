@@ -1,4 +1,4 @@
-/* global game, foundry, Actor, User, Hooks, CONFIG, ChatMessage, setTimeout */
+/* global game, foundry, Actor, User, CONFIG, ChatMessage, setTimeout, __ONCE__ */
 // F2 rest check, evaluated inside the running client by tools/checks/run.ts (rulings.md, Rest).
 //
 //   Rest Probe: Jedi 1 (level-1 HP 30), CON 12 (+1): HP max 31. Force Sensitivity: 2 Force Points per
@@ -22,6 +22,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 const FLAG = { holocron: { restFixture: true } };
@@ -79,7 +80,7 @@ const defense = (key) => Number(sheet.element.querySelector(`[data-defense="${ke
 const before = { hp: shown("hp"), fp: shown("forcePointsLeft"), sw: shown("secondWind") };
 const defensesBefore = { will: defense("will"), fortitude: defense("fortitude"), reflex: defense("reflex") };
 
-const restMessage = () => new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const restMessage = () => once("createChatMessage");
 let posted = restMessage();
 sheet.element.querySelector('[data-action="rest"]').click();
 const first = await posted;
@@ -120,7 +121,7 @@ check("New Day rests the player's character and not the unowned one", party.syst
 const [playerEffect] = await party.createEmbeddedDocuments("ActiveEffect", [
   { name: "Until Rest", duration: { expiry: "rest" }, system: { changes: [bonus("defense.will", 2)] } },
 ]);
-const expired = new Promise((resolve) => Hooks.once("updateActiveEffect", resolve));
+const expired = once("updateActiveEffect");
 const timeout = new Promise((resolve) => setTimeout(() => resolve("timeout"), 3000));
 await ChatMessage.create({ author: player.id, speaker: { actor: party.id }, flavor: "Long rest", content: "<p>Nothing to restore.</p>",
   flags: { holocron: { rest: [] } } });

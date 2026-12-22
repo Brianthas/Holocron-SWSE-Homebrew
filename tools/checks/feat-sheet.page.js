@@ -1,4 +1,4 @@
-/* global game, foundry, ui, document, Actor, Event, Hooks, MessageChannel, getComputedStyle, __PACK_DOCS__ */
+/* global game, foundry, ui, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // Talents and feats: the row a name opens on the character sheet, and the window (mockup 4) its pencil opens in Edit mode, driven through their own controls.
 // pack-docs: feats/weapon-focus, feats/toughness, feats/skill-focus, feats/dual-weapon-mastery-iii, talents/lightsaber-combat--dueling-stance, talents/jedi-consular--adept-negotiator, talents/jedi-consular--aggressive-negotiator, talents/bothan-spynet--spynet-agent, talents/weapon-master--greater-weapon-focus, talents/sabotage--malicious-glitches, weapons/lightsaber
 //
@@ -13,6 +13,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 const DOCS = __PACK_DOCS__;
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 
@@ -140,7 +141,7 @@ await expand("Dueling Stance", "play");
 {
   await item("Weapon Focus").update({ "system.choice": "pistols" });
   await until(() => squash(rowOf("Weapon Focus").querySelector(".nm")) === "Weapon Focus (Pistols)");
-  const posted = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+  const posted = once("createChatMessage");
   rowOf("Weapon Focus").querySelector('[data-action="useItem"][aria-label^="Send"]').click();
   const message = await posted;
   const html = await message.renderHTML();

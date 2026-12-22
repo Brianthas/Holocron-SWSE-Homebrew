@@ -2,7 +2,7 @@ import { POWER_CHECKS } from "../config/power-checks.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { DefenseKey } from "../rules/defenses.ts";
 import { versus, type Breakdown } from "../rules/modifiers.ts";
-import { combatOf } from "./buffs.ts";
+import { castStart } from "./buffs.ts";
 import type { PowerFlag } from "./force.ts";
 
 /**
@@ -86,7 +86,7 @@ export async function denyDexterity(message: ChatMessage.Implementation, uuid: s
     name: `${flag.name}: ${target.name} loses its Dexterity bonus to your next attack`,
     img: caster.items.get(flag.itemId)?.img,
     duration: durationOf(1),
-    start: ActiveEffect.getEffectStart(combatOf(caster)),
+    start: castStart(caster),
     flags: { holocron: { denial } },
   }] as never);
   await message.update({ "flags.holocron.power.denied": uuid } as never);

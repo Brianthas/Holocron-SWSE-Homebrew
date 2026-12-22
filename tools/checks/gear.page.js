@@ -1,4 +1,4 @@
-/* global game, foundry, Actor, Hooks, __PACK_DOCS__ */
+/* global game, foundry, Actor, __PACK_DOCS__, __ONCE__ */
 // Converted weapons and armor on a character, read off the rendered sheet.
 // pack-docs: weapons/lightsaber, weapons/blaster-pistol, weapons/vibroaxe, armor/power-armor, armor/battle-armor, armor/mesh-armor, equipment/comlink, equipment/tool-kit, equipment/computer-spike, feats/armor-proficiency, feats/weapon-proficiency, weapons/blaster-rifle, species/rakata
 //
@@ -21,6 +21,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 const DOCS = __PACK_DOCS__;
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 // The fixtures open the debug sheet, whose DOM these checks read (src/sheets/debug-sheet.ts).
@@ -111,7 +112,7 @@ const probeState = async () => {
   };
 };
 const pressWorn = async (name) => {
-  const updated = new Promise((resolve) => Hooks.once("updateItem", resolve));
+  const updated = once("updateItem");
   probe.sheet.element.querySelector(`[data-action="toggleWorn"][data-item-id="${probe.items.getName(name).id}"]`).click();
   await updated;
 };

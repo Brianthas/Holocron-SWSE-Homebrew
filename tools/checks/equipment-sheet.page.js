@@ -1,4 +1,4 @@
-/* global game, ui, document, Actor, Event, Hooks, MessageChannel, getComputedStyle, __PACK_DOCS__ */
+/* global game, ui, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // Equipment: the row a name opens on the Inventory tab, its quantity, Send to chat, the window (mockup 4) its pencil opens in Edit mode, and when its bonuses count, driven through their own controls.
 // pack-docs: equipment/all-temperature-cloak, equipment/computer-spike, equipment/glow-rod, equipment/power-gloves, equipment/security-kit
 //
@@ -10,6 +10,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 const DOCS = __PACK_DOCS__;
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 
@@ -95,7 +96,7 @@ check("gloves say their die and type, that they count while worn, and when they 
   gloves[0] === "+1 die, Energy damage Counts while worn." && gloves[1] === "+1 die, Energy damage" && gloves[2].startsWith("+1 die, Energy damage Switched off: Physical damage") && !block(detail("Power Gloves"), "text"), { gloves });
 
 // Send to chat.
-const made = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const made = once("createChatMessage");
 rowOf("Security Kit").querySelector('[data-action="useItem"]').click();
 const message = await made;
 const post = document.createElement("div");

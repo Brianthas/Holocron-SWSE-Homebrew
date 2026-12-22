@@ -192,9 +192,14 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return [...kinds.map((k) => `${roll}.${k}`), ...(opportunity ? kinds.map((k) => `${roll}.opportunity.${k}`) : [])];
   }
 
-  /** The bonuses an attack or damage roll with this weapon collects (weaponSelectors). */
+  /**
+   * The bonuses an attack or damage roll with this weapon collects (weaponSelectors). Advantageous Strike:
+   * "a +5 bonus on Attacks of Opportunity with melee weapons you are proficient with".
+   */
   weaponModifiers(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): Modifier[] {
-    return this.weaponSelectors(roll, weapon, opportunity).flatMap((selector) => this.modifiers[selector] ?? []);
+    const proficient = isProficient(weapon, this.weaponGroups);
+    return this.weaponSelectors(roll, weapon, opportunity).flatMap((selector) => this.modifiers[selector] ?? [])
+      .filter((m) => proficient || m.label !== "Advantageous Strike");
   }
 
   /** Extra damage dice of the weapon's size, from damage.* dice changes (weaponSelectors). */

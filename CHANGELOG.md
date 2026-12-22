@@ -413,6 +413,11 @@
   prerequisites, a species' traits.
 - A click on a droid system's name on the Inventory tab opens it in place, a button sends it to chat,
   and in Edit mode the pencil opens its window.
+- Contentious Opportunity with the Makashi talent puts +2 Force on your Attacks of Opportunity, the one
+  it is used with included, until the end of your next turn. It needs a check of 20, its first DC.
+- A Force power used on another creature's turn no longer ends with that creature's turn: its bonus
+  lasts to its caster's turn, as the text says.
+- Advantageous Strike's +5 counts only with a melee weapon the character is proficient with.
 - Kinetic Combat has its action and target, which the converted power had left blank. A copy a
   character already has keeps the blank ones, and its text still gives both.
 - "Any two Talents from the Sabotage Talent Tree" was met by one talent. It takes two.

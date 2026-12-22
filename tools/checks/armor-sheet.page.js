@@ -1,4 +1,4 @@
-/* global game, ui, document, Actor, Event, Hooks, MessageChannel, getComputedStyle, __PACK_DOCS__ */
+/* global game, ui, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // Armor: the row a name opens on the Inventory tab, Send to chat, and the window (mockup 4) its pencil opens in Edit mode, driven through their own controls.
 // pack-docs: armor/assault-armor, armor/battle-armor, armor/mesh-armor, armor/power-armor, feats/armor-proficiency
 //
@@ -11,6 +11,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 const DOCS = __PACK_DOCS__;
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 
@@ -88,7 +89,7 @@ check("Power Armor's +2 STR says why it does not count, then counts once worn wi
   told.join("|") === "•+2 STR Counts while worn|•+2 STR Needs Armor Proficiency|✓+2 STR" && !detail("Battle Armor").querySelector(".warn") && idleStr === 12 && actor.system.scores.str.value === 14 && reflex() === before + 2, { told, idleStr, str: actor.system.scores.str.value, reflex: [before, reflex()] });
 
 // Send to chat.
-const made = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const made = once("createChatMessage");
 rowOf("Power Armor").querySelector('[data-action="useItem"]').click();
 const message = await made;
 const post = document.createElement("div");

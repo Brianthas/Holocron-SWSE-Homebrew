@@ -1,4 +1,4 @@
-/* global game, document, Actor, Event, Hooks, MessageChannel, getComputedStyle, __PACK_DOCS__ */
+/* global game, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // The window of a species, class, droid system and Force technique, secret or regimen, opened from the compendium; a droid system's row on the Inventory tab, Send to chat, and its window's edit view; and the compendium browser's rows, which open to the same lines.
 // pack-docs: droid-systems/translator-unit, droid-systems/vocabulator, species/bothan
 
@@ -8,6 +8,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 const DOCS = __PACK_DOCS__;
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 
@@ -90,7 +91,7 @@ await until(() => translator.system.installed && adds(detail())[0] !== told[0]);
 told.push(adds(detail())[0]);
 check("its name opens its row, whose bonus counts once it is installed", facts(detail()).Cost === "5,000 credits" && told.join("|") === "•+4 INT for languages Counts while installed|✓+4 INT for languages", { told, facts: facts(detail()) });
 
-const made = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const made = once("createChatMessage");
 row().querySelector('[data-action="useItem"]').click();
 const message = await made;
 const post = document.createElement("div");

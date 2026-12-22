@@ -1,4 +1,4 @@
-/* global document, game, ui, setTimeout, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__ */
+/* global document, game, ui, setTimeout, Actor, Hooks, getComputedStyle, Event, DataTransfer, DragEvent, MouseEvent, Roll, Scene, Combat, CONFIG, fromUuid, MessageChannel, __PACK_DOCS__, __ONCE__ */
 // The character sheet (mockup 1, first slice), driven through its own controls on the rendered DOM.
 // pack-docs: species/bothan, species/jawa, classes/jedi, weapons/blaster-pistol
 //
@@ -13,6 +13,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
 }
 const DOCS = __PACK_DOCS__;
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 const FLAG = { holocron: { sheetFixture: true } };
@@ -35,7 +36,7 @@ const actor = await Actor.create({
 
 const sheet = actor.sheet;
 check("the default character sheet is CharacterSheet", sheet.constructor.name === "CharacterSheet", { sheet: sheet.constructor.name });
-const rendered = () => new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+const rendered = () => once("renderCharacterSheet");
 let wait = rendered();
 await sheet.render({ force: true });
 await wait;
@@ -94,7 +95,7 @@ check("band: name, Bothan · Medium, Jedi 1, Level 1, BAB +1", text(".hc-band .c
 // Hit point box: -n, +n, a total, and text it cannot read.
 const hpBox = async (typed, expectUpdate = true) => {
   const input = el().querySelector("input.hp-input");
-  const updated = expectUpdate ? new Promise((resolve) => Hooks.once("updateActor", resolve)) : null;
+  const updated = expectUpdate ? once("updateActor") : null;
   wait = rendered();
   input.value = typed;
   input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -111,7 +112,7 @@ await write({ system: { hp: { value: 30 } } });
 
 // Pips: a lit pip spends one, an empty pip restores one, never past the cap.
 const pip = async (resource, index) => {
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   wait = rendered();
   el().querySelector(`.pip[data-resource="${resource}"][data-index="${index}"]`).click();
   await updated;
@@ -128,7 +129,7 @@ check("pooled Force: 3 pips; the third empty pip restores one, to 1", pooledPips
 
 // Temp HP goes through the form (submitOnChange).
 {
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   wait = rendered();
   const temp = el().querySelector('input[name="system.hp.temp"]');
   temp.value = "5";
@@ -155,7 +156,7 @@ check("tabs: Play first; Build shows WIS 10 and the language tier; Notes holds t
 
 // Attack posts a card.
 {
-  const posted = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+  const posted = once("createChatMessage");
   el().querySelector('.list-row [data-action="attack"]').click();
   const message = await posted;
   // Core leaves a roll out of a card with content of its own, so the card must carry it.
@@ -169,7 +170,7 @@ check("tabs: Play first; Build shows WIS 10 and the language tier; Notes holds t
 // render hook can catch an earlier one (adding a class item renders before the progression update).
 // An item's own buttons (carry, size, worn) update the item, which fires updateItem instead.
 const act = async (selector, hook = "updateActor") => {
-  const updated = new Promise((resolve) => Hooks.once(hook, resolve));
+  const updated = once(hook);
   el().querySelector(selector).click();
   await updated;
   await sheet.render();
@@ -211,7 +212,7 @@ await write({ system: { abilities: { str: { base: 10 }, dex: { base: 10 }, con: 
 // Entered scores.
 await act('[data-action="abilityEntry"][data-mode="enter"]');
 {
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   wait = rendered();
   const input = el().querySelector('input[name="system.abilities.wis.base"]');
   input.value = "20";
@@ -229,11 +230,11 @@ await act('[data-action="speciesPick"][data-ability="dex"]');
 check("Bothan: +2 on DEX gives DEX 12", actor._source.system.speciesChoice === "dex" && el().querySelector('[data-ability="dex"] .score').textContent.trim() === "12",
   { choice: actor._source.system.speciesChoice, dex: el().querySelector('[data-ability="dex"] .score')?.textContent.trim() });
 const jawa = await Actor.create({ name: "Sheet Probe Jawa", type: "character", flags: FLAG, system: { progression: [{ class: jedi }] }, items: [item("species/jawa"), item("classes/jedi")] });
-wait = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+wait = once("renderCharacterSheet");
 await jawa.sheet.render({ force: true });
 await wait;
 jawa.sheet.element.querySelector('[data-action="toggleMode"]').click();
-await new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+await once("renderCharacterSheet");
 const jawaDex = jawa.sheet.element.querySelector('[data-action="speciesPick"][data-ability="dex"]');
 const jawaStr = jawa.sheet.element.querySelector('[data-action="speciesPick"][data-ability="str"]');
 check("Jawa (Small): the DEX +2 is disabled, STR's is not", jawaDex?.disabled === true && jawaStr?.disabled === false, { dex: jawaDex?.disabled, str: jawaStr?.disabled });
@@ -263,7 +264,7 @@ check("trained: 4 / 4 is not over and Stealth reads +6; a fifth gives 5 / 4, ove
 
 // Name and languages through the form, then back to Play.
 {
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   wait = rendered();
   const name = el().querySelector('.hc-band input[name="name"]');
   name.value = "Sheet Probe Renamed";
@@ -273,7 +274,7 @@ check("trained: 4 / 4 is not over and Stealth reads +6; a fifth gives 5 / 4, ove
 }
 await showTab("build");
 {
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   wait = rendered();
   const select = el().querySelector('select[name="system.languages.alsoSpeaks"]');
   select.value = "Huttese";
@@ -321,7 +322,7 @@ await clickAndRender('[data-action="levelUpStart"]');
   await wait;
   await sheet.render();
 }
-const posted = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const posted = once("createChatMessage");
 await act('[data-action="levelHp"][data-mode="roll"]');
 const hpRoll = await posted;
 const soldier = actor.items.find((i) => i.type === "class" && i.name === "Soldier");
@@ -336,7 +337,7 @@ check("Soldier 1 from the compendium, rolled: the class item is added, the roll 
   const box = () => el().querySelector('[data-level-hp="3"]');
   const type = (value) => { box().value = value; box().dispatchEvent(new Event("change", { bubbles: true })); };
   // The update itself is awaited: a redraw left over from the roll above can come first.
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   type("9");
   await updated;
   await sheet.render();
@@ -352,7 +353,7 @@ check("Soldier 1 from the compendium, rolled: the class item is added, the roll 
   const kept = [hpAt(3), box().value];
   await act('[data-action="setLevelHp"][data-mode="average"][data-level="3"]');
   const average = [hpAt(3), actor.system.hpMax.total];
-  const again = new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+  const again = once("createChatMessage");
   await actor.update({ "system.progression": actor.system.toObject().progression.map((e, i) => (i === 2 ? { ...e, hitPoints: 0 } : e)) });
   await sheet.render();
   const blank = box().value;
@@ -394,17 +395,17 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
 {
   const blank = await Actor.create({ name: "Sheet Probe Blank", type: "character", flags: FLAG, items: [item("species/bothan")] });
   const sheet2 = blank.sheet;
-  let w = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+  let w = once("renderCharacterSheet");
   await sheet2.render({ force: true });
   await w;
-  w = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+  w = once("renderCharacterSheet");
   sheet2.element.querySelector('[data-action="toggleMode"]').click();
   await w;
   sheet2.changeTab("build", "primary");
-  w = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+  w = once("renderCharacterSheet");
   sheet2.element.querySelector('[data-action="levelUpStart"]').click();
   await w;
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   const select = sheet2.element.querySelector("select.level-class");
   select.value = [...select.options].find((o) => o.textContent === "Jedi").value;
   select.dispatchEvent(new Event("change", { bubbles: true }));
@@ -418,7 +419,7 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
 // Items, added the way a player adds them: a compendium entry dropped on the sheet.
 const uuidOf = (pack, name) => game.packs.get(`holocron.${pack}`).index.getName(name)?.uuid;
 const drop = async (uuid) => {
-  const created = new Promise((resolve) => Hooks.once("createItem", resolve));
+  const created = once("createItem");
   const data = new DataTransfer();
   data.setData("text/plain", JSON.stringify({ type: "Item", uuid }));
   el().querySelector("section.tab.active").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
@@ -491,8 +492,8 @@ await act(`[data-action="cycleSize"][data-item-id="${medpac.id}"]`, "updateItem"
 const sized = { size: medpac.system.slot, cap: cap() };
 check("Medpac converts with no size; the size button makes it Light, adding one Light slot (3 / 12)", sizeStart === "No size" && sized.size === "light" && sized.cap.light === "3 / 12", { sizeStart, sized });
 
-const deleted = new Promise((resolve) => Hooks.once("deleteItem", resolve));
-const dialogShown = new Promise((resolve) => Hooks.once("renderDialogV2", (app) => resolve(app)));
+const deleted = once("deleteItem");
+const dialogShown = once("renderDialogV2");
 el().querySelector(`[data-action="deleteItem"][data-item-id="${glow.id}"]`).click();
 const dialog = await dialogShown;
 dialog.element.querySelector('[data-action="yes"]').click();
@@ -509,19 +510,19 @@ const onPlay = [...el().querySelectorAll('[data-list="usable"] [data-item-id].li
 check("a dropped feat and talent are listed on Talents & Feats, the talent with its action and tree; only Dueling Stance, a Reaction, is on Play", featListed && talentRow === "▸GrantedDueling StanceReactionLightsaber Combat" && onPlay.join() === "▸Dueling StanceReaction Use", { featListed, talentRow, onPlay });
 
 // The old species is deleted after the new one is created, so wait for the delete too.
-let replaced = new Promise((resolve) => Hooks.once("deleteItem", resolve));
+let replaced = once("deleteItem");
 const jawaSpecies = await drop(uuidOf("species", "Jawa"));
 await replaced;
 const species = actor.items.filter((i) => i.type === "species").map((i) => i.name);
 check("dropping a species replaces the one the character has", JSON.stringify(species) === '["Jawa"]' && jawaSpecies.parent === actor && actor.system.size === "small", { species, size: actor.system.size });
-replaced = new Promise((resolve) => Hooks.once("deleteItem", resolve));
+replaced = once("deleteItem");
 await drop(uuidOf("species", "Bothan"));
 await replaced;
 
 // Rolls. Expected totals are read off the roll and the character's own skill totals.
 await ensureMode("play");
 await showTab("play");
-const nextMessage = () => new Promise((resolve) => Hooks.once("createChatMessage", resolve));
+const nextMessage = () => once("createChatMessage");
 {
   const message = nextMessage();
   el().querySelector('.hc-sidebar [data-action="rollSkill"][data-skill="perception"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
@@ -532,7 +533,7 @@ const nextMessage = () => new Promise((resolve) => Hooks.once("createChatMessage
 }
 await write({ system: { forcePoints: { value: 1 } } });
 {
-  const shown = new Promise((resolve) => Hooks.once("renderDialogV2", resolve));
+  const shown = once("renderDialogV2");
   el().querySelector('.skill [data-action="rollSkill"][data-skill="stealth"]').click();
   const dialog = await shown;
   dialog.element.querySelector('input[name="mode"][value="advantage"]').checked = true;
@@ -548,14 +549,14 @@ await write({ system: { forcePoints: { value: 1 } } });
   { formula: roll.formula, total: roll.total, kept, stealth: actor.system.skillTotals.stealth.total, fp: actor._source.system.forcePoints.value });
 }
 {
-  const shown = new Promise((resolve) => Hooks.once("renderDialogV2", resolve));
+  const shown = once("renderDialogV2");
   let posts = 0;
   const count = () => posts++;
   Hooks.on("createChatMessage", count);
   el().querySelector('.skill [data-action="rollSkill"][data-skill="stealth"]').click();
   const dialog = await shown;
   const advantageDisabled = dialog.element.querySelector('input[name="mode"][value="advantage"]').disabled;
-  const closed = new Promise((resolve) => Hooks.once("closeDialogV2", resolve));
+  const closed = once("closeDialogV2");
   dialog.element.querySelector('[data-action="cancel"]').click();
   await closed;
   Hooks.off("createChatMessage", count);
@@ -593,7 +594,7 @@ await write({ system: { hp: { value: 30 } } });
   await combat.createEmbeddedDocuments("Combatant", [{ tokenId: token.id, sceneId: scene.id, actorId: actor.id }]);
   const message = nextMessage();
   // Registered before the click: the roll sets the combatant straight after posting its message.
-  const combatantSet = new Promise((resolve) => Hooks.once("updateCombatant", resolve));
+  const combatantSet = once("updateCombatant");
   el().querySelector('.hc-sidebar [data-action="rollSkill"][data-skill="initiative"]').dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
   const m = await message;
   await combatantSet;
@@ -620,7 +621,7 @@ check("Force tab: 0 / 0 known with no Force Training; two at INT 14 give 0 / 6 a
 const moveObject = await drop(uuidOf("force-powers", "Move Object"));
 // A second drop of a known power updates it rather than creating an item.
 {
-  const updated = new Promise((resolve) => Hooks.once("updateItem", resolve));
+  const updated = once("updateItem");
   const data = new DataTransfer();
   data.setData("text/plain", JSON.stringify({ type: "Item", uuid: uuidOf("force-powers", "Move Object") }));
   el().querySelector("section.tab.active").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
@@ -648,7 +649,7 @@ check("End of combat readies every copy (2 / 2)", moveObject.system.ready === 2 
 // The power card: the highest band met is highlighted, lower ones cleared, higher ones dimmed, for
 // Assured Strike too, which the fork marks cumulative. +20 makes at least DC 20 certain.
 const rollPowerWith = async (id, other) => {
-  const shown = new Promise((resolve) => Hooks.once("renderDialogV2", resolve));
+  const shown = once("renderDialogV2");
   el().querySelector(`[data-action="rollPower"][data-item-id="${id}"]`).click();
   const dialog = await shown;
   dialog.element.querySelector('input[name="other"]').value = String(other);
@@ -673,7 +674,7 @@ check("Assured Strike's roll highlights only the highest DC met as well, with th
 
 // Ending a combat readies the powers of the characters in it (active GM's client).
 {
-  const spent = new Promise((resolve) => Hooks.once("updateItem", resolve));
+  const spent = once("updateItem");
   await moveObject.update({ "system.ready": 0 });
   await spent;
   const scene = await Scene.create({ name: "Sheet Combat End", width: 1000, height: 800, grid: { size: 100 }, flags: FLAG });
@@ -681,7 +682,7 @@ check("Assured Strike's roll highlights only the highest DC met as well, with th
   const [token] = await scene.createEmbeddedDocuments("Token", [{ name: actor.name, actorId: actor.id, actorLink: true, x: 100, y: 100 }]);
   const combat = await Combat.create({ scene: scene.id, active: true, flags: FLAG });
   await combat.createEmbeddedDocuments("Combatant", [{ tokenId: token.id, sceneId: scene.id, actorId: actor.id }]);
-  const readied = new Promise((resolve) => Hooks.once("updateItem", resolve));
+  const readied = once("updateItem");
   await combat.delete();
   await readied;
   await scene.delete();
@@ -707,8 +708,8 @@ await showTab("force");
 await act(`[data-action="removeCopy"][data-item-id="${moveObject.id}"]`, "updateItem");
 const oneCopy = { copies: moveObject.system.copies, ready: moveObject.system.ready, pips: powerRow().querySelectorAll(".pip").length };
 {
-  const deleted = new Promise((resolve) => Hooks.once("deleteItem", resolve));
-  const dialogShown = new Promise((resolve) => Hooks.once("renderDialogV2", (app) => resolve(app)));
+  const deleted = once("deleteItem");
+  const dialogShown = once("renderDialogV2");
   el().querySelector(`[data-action="removeCopy"][data-item-id="${moveObject.id}"]`).click();
   (await dialogShown).element.querySelector('[data-action="yes"]').click();
   await deleted;
@@ -731,7 +732,7 @@ const extended = await drop(uuidOf("force-techniques", "Extended Move Object"));
 const techTaken = { hint: featureHint("techniques"), tag: text(`[data-list="techniques"] [data-item-id="${extended.id}"] .tag`), closed: !el().querySelector(`[data-list="techniques"] [data-item-id="${extended.id}"] .detail`) };
 await sheet.render();
 el().querySelector(`[data-list="techniques"] [data-action="expand"][data-item-id="${extended.id}"]`).click();
-await new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+await once("renderCharacterSheet");
 const opened = el().querySelector(`[data-list="techniques"] [data-item-id="${extended.id}"] .detail`);
 check("Jedi Knight 2 gives 0 / 1 techniques and names it in the pending line; Extended Move Object fills it (1 / 1), tagged Move Object; its row opens to the description",
   techStart === "0 / 0" && techSlot.hint === "0 / 1" && techSlot.pending === "5 Force powers and 1 Force technique to choose" && techSlot.secrets === "0 / 0"
@@ -740,7 +741,7 @@ check("Jedi Knight 2 gives 0 / 1 techniques and names it in the pending line; Ex
 
 // Browse opens the compendium browser on what it adds (verify:browser drives the browser itself).
 {
-  const shown = new Promise((resolve) => Hooks.once("renderCompendiumBrowser", resolve));
+  const shown = once("renderCompendiumBrowser");
   el().querySelector('[data-action="browse"][data-target="secrets"]').click();
   const app = await shown;
   const opened = {
@@ -790,8 +791,8 @@ const timedRow = { text: effectRow("timed", "Until Rest Probe")?.querySelector("
 await ensureMode("edit");
 await showTab("effects");
 {
-  const deleted = new Promise((resolve) => Hooks.once("deleteActiveEffect", resolve));
-  const dialogShown = new Promise((resolve) => Hooks.once("renderDialogV2", (app) => resolve(app)));
+  const deleted = once("deleteActiveEffect");
+  const dialogShown = once("renderDialogV2");
   el().querySelector(`[data-action="deleteEffect"][data-effect-id="${timed.id}"]`).click();
   (await dialogShown).element.querySelector('[data-action="yes"]').click();
   await deleted;
@@ -811,7 +812,7 @@ const chips = () => [...el().querySelectorAll('[data-list="pins"] .pin-chip')].m
 const chipsStart = chips();
 await act(`[data-action="togglePin"][data-pin-id="${pistol.id}"]`);
 {
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   el().querySelector('.list-row[data-pin-id="stance"] .nm').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
   await updated;
   await sheet.render();
@@ -844,11 +845,11 @@ check("chips: the pistol's attacks, the stance's enters and leaves, Assured Stri
 
 // A deleted item's chip goes; unpinning by right-click takes the stance's away.
 {
-  const deleted = new Promise((resolve) => Hooks.once("deleteItem", resolve));
+  const deleted = once("deleteItem");
   await assuredStrike.delete();
   await deleted;
   await sheet.render();
-  const updated = new Promise((resolve) => Hooks.once("updateActor", resolve));
+  const updated = once("updateActor");
   el().querySelector('.list-row[data-pin-id="stance"]').dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }));
   await updated;
   await sheet.render();

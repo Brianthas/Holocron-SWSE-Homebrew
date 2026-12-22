@@ -25,8 +25,11 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Weapon Proficiency": "Removes the -5 to attacks with the weapon group it was taken for.",
   },
   talent: {
+    // data/actor/character.ts weaponModifiers
+    "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts
     "Combat Trance": "In combat, Battle Strike's attack bonus counts on your first melee attack each round, until a round with no attack or the end of the combat.",
+    "Makashi": "After Contentious Opportunity, your Attacks of Opportunity get +2 until the end of your next turn, the one it is used with included.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts
     "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",

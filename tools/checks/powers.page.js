@@ -1178,6 +1178,88 @@ try {
   }
 
   {
+  // Contentious Opportunity with Makashi: +2 Force on Attacks of Opportunity, the one it is used with
+  // included, to the end of the duelist's next turn, always used on another creature's turn. The
+  // duelist is second of three, so the turn after a use is this round's before it and next round's
+  // after it. Advantageous Strike: +5 only with a melee weapon the duelist is proficient with.
+  const club = { name: "Powers Strange Club", type: "weapon", system: { category: "melee", group: "advancedMelee", damage: "1d6", carry: "hands" } };
+  const duelist = await character("Powers Duelist", { abilities: { wis: { base: 14 } },
+    items: [human, await held("Lightsaber"), club, await fromPack("holocron.force-powers", "Contentious Opportunity")],
+    system: { skills: { useTheForce: { trained: true } } } });
+  const edge = duelist.system.skillTotals.useTheForce.total;
+  await duelist.sheet.render({ force: true });
+  const saber = () => duelist.items.getName("Lightsaber").system;
+  const reactive = (weapon = saber()) => duelist.system.attackFor(weapon, [], true).total;
+  const normal = (weapon = saber()) => duelist.system.attackFor(weapon).total;
+  const seizing = () => duelist.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Contentious Opportunity" && e.active);
+  const base = { reactive: reactive(), normal: normal() };
+  const refill = () => duelist.items.getName("Contentious Opportunity").update({ "system.ready": 1 });
+  target(near);
+
+  const [duelToken] = await scene.createEmbeddedDocuments("Token", [{ ...(await duelist.getTokenDocument({ x: 700, y: 650 })).toObject(), actorLink: true }]);
+  const step = async (go) => { const changed = waitHook("combatTurnChange", () => true, 5000); await go(); return Boolean(await changed); };
+  const duel = await Combat.create({ scene: scene.id, active: true, flags: FLAG });
+  await duel.createEmbeddedDocuments("Combatant", [
+    { tokenId: tokens.find((t) => t.actorId === near.id).id, sceneId: scene.id, actorId: near.id, initiative: 20 },
+    { tokenId: duelToken.id, sceneId: scene.id, actorId: duelist.id, initiative: 10 },
+    { tokenId: tokens.find((t) => t.actorId === far.id).id, sceneId: scene.id, actorId: far.id, initiative: 5 },
+  ]);
+  await step(() => duel.startCombat());
+
+  // Without the talent, then with it and a check below the first DC: no bonus either way.
+  await cast("Contentious Opportunity", 20 - edge, duelist);
+  const untrained = seizing().length;
+  await duelist.createEmbeddedDocuments("Item", [await fromPack("holocron.talents", "Makashi")]);
+  await refill();
+  await cast("Contentious Opportunity", 19 - edge, duelist);
+  const short = seizing().length;
+
+  await refill();
+  const seize = await cast("Contentious Opportunity", 20 - edge, duelist);
+  await until(() => seizing().length === 1);
+  const gained = { name: seizing()[0]?.name, reactive: reactive() - base.reactive, normal: normal() - base.normal };
+  force(20, 10);
+  const struck = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
+  (await shown(seize.message)).querySelector('button[data-hc="strike"]')?.click();
+  const first = (await struck)?.getFlag("holocron", "attack")?.bonus;
+  check("Contentious Opportunity with Makashi puts +2 on Attacks of Opportunity, the one it is used with included, and on nothing else; without the talent or below DC 20, nothing",
+    untrained === 0 && short === 0 && JSON.stringify(gained) === '{"name":"Contentious Opportunity +2","reactive":2,"normal":0}' && first === base.reactive + 2, { untrained, short, gained, first, base });
+
+  // Used on the first creature's turn, before the duelist's: it ends with the duelist's turn this round.
+  const seen = [];
+  const look = () => seen.push([duel.round, duel.combatant.name.replace("Powers ", ""), seizing().length, reactive() - base.reactive]);
+  await step(() => duel.nextTurn());
+  await tick(); look();
+  await step(() => duel.nextTurn());
+  await until(() => seizing().length === 0); look();
+  // Used on the last creature's turn, after the duelist's: it lasts through the duelist's turn next round.
+  await refill();
+  await cast("Contentious Opportunity", 20 - edge, duelist);
+  await until(() => seizing().length === 1); look();
+  await step(() => duel.nextTurn());
+  await tick(); look();
+  await step(() => duel.nextTurn());
+  await tick(); look();
+  await step(() => duel.nextTurn());
+  await until(() => seizing().length === 0); look();
+  check("used before the duelist's turn it ends with that turn; used after it, with the next round's; never with the turn it was used on",
+    JSON.stringify(seen) === JSON.stringify([[1, "Duelist", 1, 2], [1, "Far", 0, 0], [1, "Far", 1, 2], [2, "Near", 1, 2], [2, "Duelist", 1, 2], [2, "Far", 0, 0]]), { seen });
+  await duel.delete();
+
+  await duelist.createEmbeddedDocuments("Item", [await fromPack("holocron.talents", "Advantageous Strike")]);
+  const swing = () => duelist.items.getName("Powers Strange Club").system;
+  const gain = () => reactive(swing()) - normal(swing());
+  const known = gain();
+  const cls = duelist.items.find((i) => i.type === "class");
+  await cls.update({ "system.weaponProficiencies": ["lightsabers"] });
+  const strange = gain();
+  const bare = { category: "melee", group: "", unarmed: true, damage: "1d4" };
+  check("Advantageous Strike gives +5 with a melee weapon the character is proficient with, nothing with one it is not, and +5 unarmed",
+    known === 5 && strange === 0 && reactive() - normal() === 5 && reactive(bare) - normal(bare) === 5, { known, strange, saber: reactive() - normal(), bare: reactive(bare) - normal(bare) });
+  await duelist.sheet.close();
+  }
+
+  {
   // Bonuses against one creature, and a denied Dexterity bonus (dice/against.ts). The seer has
   // Prescience, Mind Trick, Technometry and a Lightsaber (its damage is not rolled here). Far has DEX 18
   // (+4), the droid gets DEX 16 (+3), Near has none. Each attack's total is set to the edge it tests.

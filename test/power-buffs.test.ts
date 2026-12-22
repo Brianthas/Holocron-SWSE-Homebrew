@@ -17,7 +17,7 @@ describe("buff powers, against the converted packs", () => {
     for (const [name, buff] of Object.entries(POWER_BUFFS)) {
       for (const s of buff.selectors) expect(isSelector(s), `${name} ${s}`).toBe(true);
       const power = powers.find((p) => p.name === name)!;
-      expect(power.system.target, name).toMatch(buff.against ? /^One target/ : /^Self\.?$/);
+      expect(power.system.target, name).toMatch(buff.against ? /^One target/ : buff.selectors.length || buff.unarmed ? /^Self\.?$/ : /^One enemy within reach/);
       // High Ground Defense's first band has no bonus; its own test reads each band.
       if (!buff.form) for (const band of power.system.bands) expect(buffValue(buff, band.text), `${name} DC ${band.dc}`).not.toBeNull();
     }
@@ -51,7 +51,7 @@ describe("buff powers, against the converted packs", () => {
     expect(ground.system.description).toContain("If you have the <b>Sokan</b> Talent, you deal +1 die of damage on Attacks of Opportunity until the start of your next turn.");
     expect(buff).toMatchObject({ selectors: ["attack.opportunity.all"], bonusType: "force", expiry: "turnStart", form: { talent: "Sokan", selector: "damage.opportunity.all", dice: 1 } });
     expect(isSelector(buff.form!.selector)).toBe(true);
-    expect(powers.filter((p) => p.system.bands.some((b) => buff.pattern.test(b.text))).map((p) => p.name)).toEqual(["High Ground Defense"]);
+    expect(powers.filter((p) => p.system.bands.some((b) => buff.pattern!.test(b.text))).map((p) => p.name)).toEqual(["High Ground Defense"]);
   });
   it("Prescience reads +1, +2 and +3 insight from its bands, on attacks and all three Defenses against its target, until the end of the next turn", () => {
     const prescience = powers.find((p) => p.name === "Prescience")!;
@@ -63,6 +63,14 @@ describe("buff powers, against the converted packs", () => {
     expect(prescience.system.description).toContain("You can spend a Force Point when you activate this Force Power to affect one additional target in your line of sight.");
     expect(buff).toMatchObject({ selectors: ["attack.all", "defense.reflex", "defense.fortitude", "defense.will"], bonusType: "insight", expiry: "nextTurnEnd", against: true });
     expect(Object.entries(POWER_BUFFS).filter(([, b]) => b.against).map(([n]) => n)).toEqual(["Prescience"]);
+  });
+  it("Contentious Opportunity gives Makashi's +2 Force on Attacks of Opportunity until the end of the next turn, and no bonus from its bands", () => {
+    const seize = powers.find((p) => p.name === "Contentious Opportunity")!;
+    const buff = POWER_BUFFS["Contentious Opportunity"]!;
+    expect(seize.system.description).toContain("If you have the <b>Makashi</b> Talent, you gain a +2 Force bonus on Attacks of Opportunity (including this one) until the end of your next turn.");
+    expect(seize.system.bands.map((b) => buffValue(buff, b.text))).toEqual([null, null, null, null]);
+    expect(buff).toMatchObject({ selectors: [], bonusType: "force", expiry: "nextTurnEnd", form: { talent: "Makashi", selector: "attack.opportunity.all", bonus: 2 } });
+    expect(isSelector(buff.form!.selector)).toBe(true);
   });
   it("no other power's bands give a Rage bonus", () => {
     expect(powers.filter((p) => p.system.bands.some((b) => /Rage bonus/.test(b.text))).map((p) => p.name)).toEqual(["Dark Rage"]);

@@ -1,4 +1,4 @@
-/* global game, foundry, Actor, Scene, Combat, Hooks, setTimeout */
+/* global game, foundry, Actor, Scene, Combat, setTimeout, __ONCE__ */
 // F2 round expiry check, evaluated inside the running client by tools/checks/run.ts. Durations in
 // rounds are core's (ActiveEffect#_prepareCombatBasedDuration): remaining = value - rounds elapsed
 // since the effect started, and the active GM's client marks it expired once remaining reaches 0.
@@ -16,6 +16,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
 const results = [];
+const once = __ONCE__;
 // The detail is copied now: it can hold live document data that later steps change.
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 const FLAG = { holocron: { expiryFixture: true } };
@@ -59,7 +60,7 @@ await combat.createEmbeddedDocuments("Combatant", [
 // Core awaits every turn and round event on the GM's client, expiry included, before it calls
 // combatTurnChange (Combat#_manageTurnEvents). The timer only stops a missing hook hanging the run.
 const advance = async (step) => {
-  const changed = new Promise((resolve) => Hooks.once("combatTurnChange", () => resolve("changed")));
+  const changed = once("combatTurnChange").then(() => "changed");
   const timeout = new Promise((resolve) => setTimeout(() => resolve("timeout"), 5000));
   await step();
   return Promise.race([changed, timeout]);

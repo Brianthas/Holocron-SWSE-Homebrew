@@ -30,6 +30,16 @@ const counts = () => Object.fromEntries(readdirSync(sourceRoot).map((pack) => {
   return [pack, { items: files.length, effects }];
 }));
 let page = wanted.length ? source.replace("= __PACK_DOCS__", () => `= ${JSON.stringify(docs)}`) : source;
+// "= __ONCE__" becomes a wait for a hook's next call, giving its first argument. One that never comes
+// fails the suite after 20 seconds, naming the hook and the line that waited, where it would have hung.
+const ONCE = `(hook) => {
+  const late = new Error(\`no \${hook} in 20 seconds\`);
+  return new Promise((resolve, reject) => {
+    const limit = setTimeout(() => reject(late), 20000);
+    Hooks.once(hook, (value) => { clearTimeout(limit); resolve(value); });
+  });
+}`;
+page = page.replace("= __ONCE__", () => `= ${ONCE}`);
 if (page.includes("= __PACK_COUNTS__")) page = page.replace("= __PACK_COUNTS__", () => `= ${JSON.stringify(counts())}`);
 // The pack probe embeds every compendium item and the sheet check drives every control; the
 // others answer well inside a minute.

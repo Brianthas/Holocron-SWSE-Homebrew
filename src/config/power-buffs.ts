@@ -12,14 +12,14 @@ export interface PowerBuff {
   selectors: string[];
   /** The bonus type, lowercase as the packs write it; bonuses of one type do not stack. */
   bonusType: string;
-  /** Reads the bonus from a band's text; its first group is the number. */
-  pattern: RegExp;
+  /** Reads the bonus from a band's text; its first group is the number. None when only the `form` rider gives one. */
+  pattern?: RegExp;
   /** Lasts until the start, or the end, of the caster's next turn, not the end of this one. */
   expiry?: "turnStart" | "nextTurnEnd";
   /** The bonus counts only against the creatures the power was used on: one, and a second for a Force Point. */
   against?: boolean;
-  /** A Lightsaber Form rider: with this talent, the damage selector gets this many dice at any band. */
-  form?: { talent: string; selector: string; dice: number };
+  /** A Lightsaber Form rider: with this talent, the selector gets this many dice, or this bonus of the buff's type, at any band. */
+  form?: { talent: string; selector: string; dice?: number; bonus?: number };
   /** The text's Force Point option that lasts the encounter. */
   extend?: boolean;
   /**
@@ -60,6 +60,12 @@ export const POWER_BUFFS: Record<string, PowerBuff> = {
     selectors: ["attack.opportunity.all"], bonusType: "force", pattern: /\+(\d+) Force bonus on Attacks of Opportunity/, expiry: "turnStart",
     form: { talent: "Sokan", selector: "damage.opportunity.all", dice: 1 },
   },
+  // "Lightsaber Form (Makashi): If you have the Makashi Talent, you gain a +2 Force bonus on Attacks of
+  // Opportunity (including this one) until the end of your next turn." Its bands' dice are the attack's
+  // own (config/power-strikes.ts), which is rolled from the card, after this bonus is on.
+  "Contentious Opportunity": {
+    selectors: [], bonusType: "force", expiry: "nextTurnEnd", form: { talent: "Makashi", selector: "attack.opportunity.all", bonus: 2 },
+  },
   // "Until the end of your next turn, you gain a +1 insight bonus to all Defenses against attacks or
   // effects originating from the target, as well as a +1 insight bonus on attack rolls made against the
   // target." "You can spend a Force Point when you activate this Force Power to affect one additional
@@ -77,6 +83,6 @@ export function buffDice(buff: PowerBuff, bandText: string): string | null {
 
 /** The bonus a band's text gives, or null when the pattern finds none. */
 export function buffValue(buff: PowerBuff, bandText: string): number | null {
-  const m = buff.pattern.exec(bandText);
+  const m = buff.pattern?.exec(bandText);
   return m ? Number(m[1]) : null;
 }

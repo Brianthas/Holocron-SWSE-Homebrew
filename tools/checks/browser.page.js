@@ -1,4 +1,4 @@
-/* global game, Actor, Hooks, ui, foundry, document, Event, DataTransfer, DragEvent, getComputedStyle, fromUuid, HTMLInputElement, MessageChannel */
+/* global game, Actor, Hooks, ui, foundry, document, Event, DataTransfer, DragEvent, getComputedStyle, fromUuid, HTMLInputElement, MessageChannel, __ONCE__ */
 // The compendium browser (mockup 3), driven through its own controls: the Compendium sidebar's
 // button, the sheet's Browse buttons, search, filters, Add, and a drag onto the sheet.
 //
@@ -10,6 +10,7 @@ if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
 const results = [];
+const once = __ONCE__;
 const check = (name, pass, detail) => results.push({ name, pass: Boolean(pass), detail: JSON.parse(JSON.stringify(detail ?? null)) });
 const FLAG = { holocron: { browserFixture: true } };
 const old = game.actors.filter((a) => a.getFlag("holocron", "browserFixture")).map((a) => a.id);
@@ -26,7 +27,7 @@ const actor = await Actor.create({
 const jediItem = actor.items.find((i) => i.type === "class");
 await actor.update({ "system.progression": [{ class: jediItem.id }] });
 
-const rendered = () => new Promise((resolve) => Hooks.once("renderCompendiumBrowser", resolve));
+const rendered = () => once("renderCompendiumBrowser");
 const app = () => foundry.applications.instances.get("holocron-browser");
 const el = () => app()?.element;
 const text = (sel) => el().querySelector(sel)?.textContent.trim().replace(/\s+/g, " ");
@@ -127,7 +128,7 @@ await app().close();
 
 // From the sheet's Browse powers: Add puts powers on the character, a second Add a copy.
 const sheet = actor.sheet;
-let wait = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+let wait = once("renderCharacterSheet");
 await sheet.render({ force: true });
 await wait;
 sheet.changeTab("force", "primary");
@@ -137,7 +138,7 @@ await shown;
 const banner = text(".cb-banner span");
 const moveUuid = uuidOf("force-powers", "Move Object");
 const added = async (selector, hook) => {
-  const done = Promise.all([new Promise((resolve) => Hooks.once(hook, resolve)), rendered()]);
+  const done = Promise.all([once(hook), rendered()]);
   el().querySelector(selector).click();
   await done;
 };
@@ -172,7 +173,7 @@ check("feats: Quick Draw and Force Sensitivity (taken) are hidden, Force Trainin
 {
   const data = new DataTransfer();
   el().querySelector(`.result-row[data-uuid="${uuidOf("feats", "Toughness")}"]`).dispatchEvent(new DragEvent("dragstart", { dataTransfer: data, bubbles: true }));
-  const created = new Promise((resolve) => Hooks.once("createItem", resolve));
+  const created = once("createItem");
   sheet.element.querySelector("section.tab.active").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
   const item = await created;
   check("dragging Toughness from the browser onto the sheet adds it", item.name === "Toughness" && item.parent === actor, { dragged: data.getData("text/plain") });
@@ -195,7 +196,7 @@ await app().close();
 // Species from Build's Change (Edit mode): Denied shows only with the GM's switch; a trait search;
 // Add replaces the species and closes the browser.
 sheet.changeTab("build", "primary");
-wait = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+wait = once("renderCharacterSheet");
 sheet.element.querySelector('[data-action="toggleMode"]').click();
 await wait;
 shown = rendered();
@@ -217,8 +218,8 @@ check("species: Denied show only with the switch (by the pack's Denied count); '
   { visible, withDenied, deniedCount, total: species.length, suggestion, rows: traitRows.length });
 await click('[data-action="clear"]');
 const jawaUuid = uuidOf("species", "Jawa");
-const replaced = new Promise((resolve) => Hooks.once("deleteItem", resolve));
-const closed = new Promise((resolve) => Hooks.once("closeCompendiumBrowser", resolve));
+const replaced = once("deleteItem");
+const closed = once("closeCompendiumBrowser");
 el().querySelector(`[data-action="add"][data-uuid="${jawaUuid}"]`).click();
 await replaced;
 await closed;
@@ -233,7 +234,7 @@ const card = () => ({
     .map((g) => [g.dataset.group, [...g.querySelectorAll(".chip")].map((c) => `${c.dataset.tree}${c.classList.contains("removed") ? " (removed)" : ""}`)])),
 });
 const sheetAct = async (selector, setup) => {
-  const done = Promise.all([new Promise((resolve) => Hooks.once("updateActor", resolve)), new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve))]);
+  const done = Promise.all([once("updateActor"), once("renderCharacterSheet")]);
   const node = sheet.element.querySelector(selector);
   if (setup) setup(node); else node.click();
   await done;
@@ -307,7 +308,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
 {
   const probe = await Actor.create({ name: "Slot Probe", type: "character", flags: FLAG, system: { abilities: { int: { base: 14 } } }, items: [await source("species", "Human")] });
   const s2 = probe.sheet;
-  const sheetRendered = () => new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+  const sheetRendered = () => once("renderCharacterSheet");
   let w = sheetRendered();
   await s2.render({ force: true });
   await w;
@@ -318,7 +319,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     const id = Hooks.on(hook, (...args) => { if (test(...args)) { Hooks.off(hook, id); resolve(args[0]); } });
   });
   const settle = async (hook, fire) => {
-    const done = hook === "render" ? sheetRendered() : new Promise((resolve) => Hooks.once(hook, resolve));
+    const done = hook === "render" ? sheetRendered() : once(hook);
     fire();
     await done;
     await s2.render();
@@ -349,7 +350,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     q(`.level-row [data-action="fillSlot"][data-kind="${kind}"]`).click();
     await shown;
     const opened = { tab: text(".cb-tab.active"), banner: text(".cb-banner span"), button: text(".cb-banner button") };
-    const closed = new Promise((resolve) => Hooks.once("closeCompendiumBrowser", resolve));
+    const closed = once("closeCompendiumBrowser");
     await settle(hook, () => el().querySelector(`[data-action="add"][data-uuid="${uuid}"]`).click());
     await closed;
     return opened;
@@ -407,7 +408,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     shown = rendered();
     q(`.level-row[data-level="${level}"] [data-action="fillSlot"][data-kind="${kind}"]`).click();
     await shown;
-    const closed = new Promise((resolve) => Hooks.once("closeCompendiumBrowser", resolve));
+    const closed = once("closeCompendiumBrowser");
     await settle(hook, () => el().querySelector(`[data-action="add"][data-uuid="${uuid}"]`).click());
     await closed;
   };
@@ -535,20 +536,20 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   const probe = await Actor.create({ name: "Choice Probe", type: "character", flags: FLAG, items: [await source("species", "Human"), await source("classes", "Jedi")] });
   await probe.update({ "system.progression": [{ class: probe.items.find((i) => i.type === "class").id }] });
   const s3 = probe.sheet;
-  let w = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+  let w = once("renderCharacterSheet");
   await s3.render({ force: true });
   await w;
   s3.changeTab("build", "primary");
   // Drops a compendium feat and answers its dialog: a value to choose, or null to cancel.
   const dropChoosing = async (pack, name, answer) => {
-    const dialogShown = new Promise((resolve) => Hooks.once("renderDialogV2", (app) => resolve(app)));
+    const dialogShown = once("renderDialogV2");
     const data = new DataTransfer();
     data.setData("text/plain", JSON.stringify({ type: "Item", uuid: uuidOf(pack, name) }));
     s3.element.querySelector("section.tab.active").dispatchEvent(new DragEvent("drop", { dataTransfer: data, bubbles: true, cancelable: true }));
     const dialog = await dialogShown;
     const offered = [...dialog.element.querySelectorAll('select[name="choice"] option')].map((o) => o.textContent);
-    const created = answer ? new Promise((resolve) => Hooks.once("createItem", resolve)) : null;
-    const closed = new Promise((resolve) => Hooks.once("closeDialogV2", resolve));
+    const created = answer ? once("createItem") : null;
+    const closed = once("closeDialogV2");
     if (answer) dialog.element.querySelector('select[name="choice"]').value = answer;
     dialog.element.querySelector(`[data-action="${answer ? "ok" : "cancel"}"]`).click();
     await closed;
@@ -629,12 +630,12 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   const utfBefore = Number(s3.element.querySelector('[data-tab="play"] .skill[data-skill="useTheForce"] .total')?.textContent);
   const rowOf = () => s3.element.querySelector(`[data-list="feats"] [data-item-id="${bare.id}"]`);
   const playNote = rowOf()?.querySelector(".end")?.textContent.trim();
-  w = new Promise((resolve) => Hooks.once("renderCharacterSheet", resolve));
+  w = once("renderCharacterSheet");
   rowOf().querySelector('button.unset[data-action="expand"]').click();
   await w;
   const pick = rowOf().querySelector('.detail [data-block="taken"] select');
   const offered = [...pick.options].map((o) => o.value);
-  const updated = new Promise((resolve) => Hooks.once("updateItem", resolve));
+  const updated = once("updateItem");
   pick.value = "useTheForce";
   pick.dispatchEvent(new Event("change", { bubbles: true }));
   await updated;

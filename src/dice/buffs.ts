@@ -28,6 +28,24 @@ export const combatOf = (actor: Actor.Implementation): Combat.Implementation | n
 const combatRound = (actor: Actor.Implementation) => combatOf(actor)?.round ?? null;
 
 /**
+ * When an effect the actor makes starts. Core ends a turn-timed effect on the turn of the combatant
+ * named here, which it takes to be whoever is acting; a power used on another creature's turn (an
+ * Attack of Opportunity) would end with that creature's turn, not its caster's.
+ */
+export function castStart(actor: Actor.Implementation): object {
+  const combat = combatOf(actor);
+  const own = combat?.getCombatantsByActor(actor as Actor.Stored)[0];
+  return { ...ActiveEffect.getEffectStart(combat), ...(own ? { combatant: own.id, initiative: own.initiative } : {}) };
+}
+
+/** Whether the actor's turn is still to come this round: its next turn then ends in this round, not the next. */
+function turnToCome(actor: Actor.Implementation): boolean {
+  const combat = combatOf(actor);
+  const own = combat?.turns.findIndex((c) => c.actorId === actor.id) ?? -1;
+  return own > (combat?.turn ?? 0);
+}
+
+/**
  * Puts a buff power's bonus on its caster (config/power-buffs.ts) at the highest band its card
  * reached: one effect per power, replaced by a new cast and changed or removed by a reroll. It ends
  * at the caster's turn end (core expiry "turnEnd"; out of combat, when world time advances), or at
@@ -41,8 +59,8 @@ const combatRound = (actor: Actor.Implementation) => combatOf(actor)?.round ?? n
  *
  * A buff with `expiry` "turnStart" ends at the start of the caster's next turn (out of combat, when
  * world time advances). An unarmed one (Convection) carries no bonus, only the band's dice, named on
- * the effect. A `form` one (High Ground Defense) adds the talent's damage dice at any band reached,
- * the one with no bonus included.
+ * the effect. A `form` one adds the talent's damage dice (High Ground Defense) or its bonus
+ * (Contentious Opportunity) at any band reached, the ones with no bonus included.
  *
  * An `against` one (Prescience) carries its bonuses with a condition naming the creatures on the card
  * (`power.against`), and makes no effect while there are none. Two casts on two creatures both last.
@@ -71,7 +89,8 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
       key, type: "bonus", value, phase: "derived", bonusType: buff.bonusType,
       ...(buff.against ? { condition: `against ${against.map((t) => t.name).join(" and ")}`, against: against.map((t) => t.uuid) } : {}),
     }))),
-    ...(form ? [{ key: form.selector, type: "dice", value: form.dice, phase: "derived", bonusType: "" }] : []),
+    ...(form?.dice ? [{ key: form.selector, type: "dice", value: form.dice, phase: "derived", bonusType: "" }] : []),
+    ...(form?.bonus ? [{ key: form.selector, type: "bonus", value: form.bonus, phase: "derived", bonusType: buff.bonusType }] : []),
   ];
   const { next, unarmed } = buff;
   const banded = next || unarmed ? buffDice(buff, text) : null;
@@ -83,16 +102,16 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
     ...(next || unarmed ? { dice } : {}),
     ...(trance ? { trance, castRound: combatRound(actor), attackedRound: null } : {}),
   };
-  const rounds = next?.rounds ?? (buff.expiry === "nextTurnEnd" ? 1 : 0);
+  const rounds = next?.rounds ?? (buff.expiry === "nextTurnEnd" && !turnToCome(actor) ? 1 : 0);
   const duration = trance || flag.extended ? { expiry: "combatEnd" }
-    : rounds ? { value: rounds, units: "rounds", expiry: "turnEnd" } : { expiry: buff.expiry ?? "turnEnd" };
+    : rounds ? { value: rounds, units: "rounds", expiry: "turnEnd" } : { expiry: buff.expiry === "turnStart" ? "turnStart" : "turnEnd" };
   const data = {
     name: unarmed ? `${flag.name}, ${dice} ${unarmed.type}`
-      : `${flag.name}${value === null ? "" : ` +${value}`}${dice ? `, ${dice}` : ""}${form ? `, +${form.dice} die` : ""}`,
+      : `${flag.name}${value === null ? "" : ` +${value}`}${dice ? `, ${dice}` : ""}${form?.dice ? `, +${form.dice} die` : ""}${form?.bonus ? ` +${form.bonus}` : ""}`,
     img: power.img,
     duration,
-    // Core counts a duration in rounds from `start`, taken from game.combat unless given (combatOf).
-    ...(mine ? {} : { start: ActiveEffect.getEffectStart(combatOf(actor)) }),
+    // Core counts a duration in rounds from `start`, taken from game.combat unless given.
+    ...(mine ? {} : { start: castStart(actor) }),
     flags: { holocron: { powerBuff } },
     system: { changes },
   };
