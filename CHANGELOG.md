@@ -420,6 +420,13 @@
   lightsaber counts as two; Twin Strike adds its other blade's dice.
 - Weapons have a Double weapon tick in their window. The Lightsaber Staff, Electrostaff, Vibrostaff and
   Staff in the compendium have it. A copy a character already has needs it ticked by hand.
+- At exactly 0 hit points a character's token gets a Staggered icon, below 0 a Dying one, and below
+  minus the maximum Foundry's Dead over the whole token, which the combat tracker counts as defeated.
+  They follow hit points and their maximum, on unlinked tokens too, and go when the character is healed.
+  Dead put on by the GM is left alone. Characters already at 0 or below get theirs on the first load.
+- With the Health Estimate module, tokens are labelled Staggered, Dying and Dead as well as by the share
+  of hit points left. The three labels are added to its Estimation Settings on the first load, unless
+  the GM has added tables there.
 - A Force power used on another creature's turn no longer ends with that creature's turn: its bonus
   lasts to its caster's turn, as the text says.
 - Advantageous Strike's +5 counts only with a melee weapon the character is proficient with.

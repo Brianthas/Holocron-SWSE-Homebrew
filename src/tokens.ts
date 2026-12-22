@@ -47,7 +47,7 @@ export async function syncTokenSize(actor: Actor.Implementation): Promise<void> 
 }
 
 /** One client writes: the active GM's, or without one the client that made the change. */
-const isWriter = (userId: string): boolean => (game.users.activeGM?.id ?? userId) === game.user.id;
+export const isWriter = (userId: string): boolean => (game.users.activeGM?.id ?? userId) === game.user.id;
 
 /** A new character's token: linked, friendly, sighted, with its name and bars shown to its owners. */
 const CHARACTER_TOKEN: Record<string, unknown> = {

@@ -1,3 +1,4 @@
+import { migrateHpStates } from "./effects/hp-state.ts";
 import { migrateTokens } from "./tokens.ts";
 
 /**
@@ -80,6 +81,7 @@ const MIGRATIONS: Migration[] = [
   { version: 2, label: "weapons held in one hand or two", run: migrateWeaponHands },
   { version: 3, label: "actions of talents and feats", run: migrateActions },
   { version: 4, label: "languages of species", run: migrateSpeciesLanguages },
+  { version: 5, label: "statuses at 0 hit points and below", run: migrateHpStates },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

@@ -38,6 +38,7 @@
     "verify:browser": "node tools/checks/run.ts browser",
     "verify:cards": "node tools/checks/run.ts cards",
     "verify:tokens": "node tools/checks/run.ts tokens",
+    "verify:health": "node tools/checks/run.ts health",
     "verify:colours": "node tools/checks/run.ts colours",
     "verify:powers": "node tools/checks/run.ts powers",
     "rules:snapshot": "node tools/snapshot-rules.ts",

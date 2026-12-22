@@ -3,7 +3,9 @@ import { registerAppearanceSettings } from "./appearance.ts";
 import { CharacterModel } from "./data/actor/character.ts";
 import { ITEM_MODELS } from "./data/item/models.ts";
 import { registerChanges } from "./effects/changes.ts";
+import { registerHpStates } from "./effects/hp-state.ts";
 import { HolocronEffectModel } from "./effects/model.ts";
+import { addHealthLabels } from "./health-labels.ts";
 import { onChatContextOptions, onControlToken, onReactionChange, renderCard } from "./dice/cards.ts";
 import { onReactionMessage, onTurnChange, resetDueling } from "./dice/reaction.ts";
 import { onTranceRound } from "./dice/buffs.ts";
@@ -98,6 +100,8 @@ Hooks.once("init", () => {
     CONFIG.Combat.initiative.formula = "1d20 + @skillTotals.initiative.total";
   });
   register("tokens", registerTokens);
+  register("hit point statuses", registerHpStates);
+  register("health labels", () => Hooks.once("ready", () => void addHealthLabels()));
   register("appearance", registerAppearanceSettings);
   register("chat cards", () => {
     Hooks.on("renderChatMessageHTML", (message: ChatMessage.Implementation, html: HTMLElement) => renderCard(message, html));

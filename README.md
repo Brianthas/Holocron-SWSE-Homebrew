@@ -34,6 +34,7 @@ npm run verify:record-sheet # species, classes, droid systems, Force techniques,
 npm run verify:browser  # the compendium browser: search, filters, Add from a sheet, drag onto one
 npm run verify:cards    # chat cards, with forced dice: results, DR, immunity, Apply and Undo, rerolls, 3D dice waits, Dueling Stance
 npm run verify:tokens   # token size, defaults and bars, the size link in core's token config, blade and bolt colours
+npm run verify:health   # Staggered, Dying and Dead on tokens, and the Health Estimate module's labels; the module has to be on
 npm run verify:power-sheet # Force powers, techniques and secrets: their rows, Send to chat, and the power window, driven through their own controls
 npm run verify:colours  # text contrast of 4.5:1 or better on the sheet, light and dark, and on chat cards
 npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity

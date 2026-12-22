@@ -137,6 +137,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare trainedSkillsMarked: number;
   declare hpMax: Breakdown;
   declare hpState: HpState;
+  /** The state as a status; null when healthy, and for a character with no maximum yet, one without a class. */
+  declare hpStatus: Exclude<HpState, "healthy"> | null;
   /** Second Wind uses per day: 1 unless a feat adds more (rulings.md, Hit points and healing). */
   declare secondWindMax: Breakdown;
   /** What healing (Second Wind among it) rolls: the highest Hit Die, plus CON, level and healing received. */
@@ -355,6 +357,10 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       bonuses: this.modifiers["hp.max"] ?? [],
     });
     this.hpState = hpState(this.hp.value, this.hpMax.total);
+    // On every client as soon as the hit points change; the effect that draws it is stored just after
+    // (effects/hp-state.ts), and until then a token's label would be the one for no hit points left.
+    this.hpStatus = this.hpMax.total > 0 && this.hpState !== "healthy" ? this.hpState : null;
+    if (this.hpStatus) (this.parent as Actor.Implementation).statuses.add(this.hpStatus);
     this.secondWindMax = total([{ label: "Base", value: 1, type: null }, ...(this.modifiers["secondWind"] ?? [])]);
     this.healing = healing({
       hitDice: Object.keys(this.classLevels).map((id) => (classOf(id)?.system as { hitDie?: number } | undefined)?.hitDie ?? 0),

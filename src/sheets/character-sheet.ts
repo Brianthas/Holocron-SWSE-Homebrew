@@ -26,6 +26,7 @@ import { accessGroups, accessibleTrees } from "../rules/talent-access.ts";
 import { levelLabel, levelsTaken, progressionSlots, type Pick, type SlotKind } from "../rules/slots.ts";
 import { BANNED_TREES, TRADITIONS } from "../config/talents.ts";
 import { describeChange, type ChangeLike } from "../effects/describe.ts";
+import { isHpState } from "../effects/hp-state.ts";
 import { fillChoice } from "../effects/selectors.ts";
 import { STANCE_BONUS, toggleStance } from "../effects/stance.ts";
 import {
@@ -591,7 +592,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     }
     return {
       stance: { on: Boolean(stance), text: `${signed(STANCE_BONUS)} to all Defenses` },
-      timed: own.filter((e) => e !== stance).map((e) => ({ id: e.id, name: e.name, text: text(e), remaining: remaining(e), expired: (e.duration as unknown as { expired?: boolean }).expired === true }))
+      // The hit point state has its own row under Conditions.
+      timed: own.filter((e) => e !== stance && !isHpState(e)).map((e) => ({ id: e.id, name: e.name, text: text(e), remaining: remaining(e), expired: (e.duration as unknown as { expired?: boolean }).expired === true }))
         .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "")),
       items: items.sort((a, b) => a.name.localeCompare(b.name)),
     };
