@@ -141,6 +141,20 @@ const cast = async (name, face, who = caster) => {
   const message = await made;
   return { message, el: message ? await shown(message) : null };
 };
+// A power the sheet will not use: the notice it gives, and the cards made, once either has come.
+const refused = async (name, who) => {
+  const texts = [];
+  const real = ui.notifications.warn;
+  const before = game.messages.size;
+  ui.notifications.warn = (text) => { texts.push(text); };
+  try {
+    who.sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${who.items.getName(name).id}"]`)
+      ?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
+    await until(() => texts.length || game.messages.size > before);
+  } finally { ui.notifications.warn = real; }
+  for (let i = 0; i < 20; i += 1) await tick();
+  return { texts, cards: game.messages.size - before };
+};
 const damageButton = (el) => el?.querySelector('button[data-hc="power-damage"]');
 const rollDamage = async (el, die, ...faces) => {
   force(die, ...faces);
@@ -562,9 +576,9 @@ try {
   };
 
   const plain = await swing(saber, 3);
-  const lone = await cast("Twin Strike", 30 - dutf, duelist);
-  check("Twin Strike with one Lightsaber in hands: no attack offered, and the card says it needs two",
-    (await labels(lone.message)).length === 0 && (await hints(lone.message)).includes("Twin Strike needs two Lightsabers in hands."), { hints: await hints(lone.message) });
+  const lone = await refused("Twin Strike", duelist);
+  check("Twin Strike with one Lightsaber in hands is not used: a notice says it needs two, and no card is made",
+    lone.cards === 0 && JSON.stringify(lone.texts) === '["Twin Strike needs two Lightsabers, or a double-bladed one, in hands."]', lone);
   const low = await cast("Vornskr's Ferocity", 15 - dutf, duelist);
   check("Vornskr's Ferocity at 15, below its first band (DC 20): no attack offered", (await labels(low.message)).length === 0, { labels: await labels(low.message) });
   const vornskr = await cast("Vornskr's Ferocity", 25 - dutf, duelist);
@@ -658,6 +672,36 @@ try {
   check(`Makashi Riposte, no bands, at ${riposte.message?.rolls[0].total}: offered; its damage card deals half damage on a miss`,
     offeredR.length === 2 && r?.damage?.flag.halfOnMiss === true && r.damage.tags.includes("Half damage on a miss"),
     { offeredR, damage: r?.damage });
+
+  // No Lightsaber in hands, an Electrostaff (a double weapon, not a Lightsaber) there: no form power.
+  await duelist.updateEmbeddedDocuments("Item", [{ _id: saber.id, "system.carry": "carried" }, { _id: shoto.id, "system.carry": "stowed" }, { _id: staff.id, "system.carry": "hands" }]);
+  const bare = { ferocity: await refused("Vornskr's Ferocity", duelist), twin: await refused("Twin Strike", duelist) };
+  check("with an Electrostaff in hands and the Lightsabers put away, neither Lightsaber Form power is used, and each notice says what it needs",
+    JSON.stringify(bare) === JSON.stringify({ ferocity: { texts: ["Vornskr's Ferocity needs a Lightsaber in hands."], cards: 0 }, twin: { texts: ["Twin Strike needs two Lightsabers, or a double-bladed one, in hands."], cards: 0 } }), bare);
+
+  // A double-bladed lightsaber counts as two for powers (rulings.md), under any name.
+  const source = await held("Lightsaber Staff");
+  source.name = "Powers Twinblade";
+  await duelist.updateEmbeddedDocuments("Item", [{ _id: staff.id, "system.carry": "stowed" }]);
+  await duelist.createEmbeddedDocuments("Item", [source, await fromPack("holocron.force-powers", "Rising Whirlwind")]);
+  const blade = duelist.items.getName("Powers Twinblade");
+  await until(() => duelist.sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${duelist.items.getName("Rising Whirlwind").id}"]`));
+  const both = await cast("Twin Strike", 30 - dutf, duelist);
+  const offeredB = await labels(both.message);
+  const b = await strike(both.message, blade, [10], 6);
+  const whirl = await cast("Rising Whirlwind", 15 - dutf, duelist);
+  const whirls = [await labels(whirl.message)];
+  await strike(whirl.message, blade, [10], 3);
+  whirls.push(await labels(whirl.message));
+  const put = waitHook("updateItem", (i) => i.id === blade.id);
+  await blade.update({ "system.carry": "carried" });
+  await put;
+  const away = { labels: await labels(whirl.message), hints: await hints(whirl.message) };
+  check("a double-bladed lightsaber alone is two: Twin Strike rolls 6d6, its other blade's 3d6 included; Rising Whirlwind attacks twice with it; put away between the two, the card says what is missing",
+    blade.system.double === true && JSON.stringify(offeredB) === '["Attack with Powers Twinblade"]' && b?.damage?.formula.startsWith("6d6")
+    && JSON.stringify(whirls) === '[["Attack 1 of 2 with Powers Twinblade"],["Attack 2 of 2 with Powers Twinblade"]]'
+    && away.labels.length === 0 && away.hints.includes("Rising Whirlwind needs two Lightsabers, or a double-bladed one, in hands."),
+    { double: blade.system.double, offeredB, damage: b?.damage?.formula, whirls, away });
   await duelist.sheet.close();
   }
 

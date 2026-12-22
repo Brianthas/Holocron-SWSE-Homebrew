@@ -669,7 +669,19 @@ check("Move Object's roll: Use the Force (Move Object), 1d20 + UtF + 20, only th
   && single.total === single.natural + single.utf + 20 && single.shownTotal === String(single.total) && single.rows.length === 5
   && onlyBest(single), single);
 const assured = await drop(uuidOf("force-powers", "Assured Strike"));
-const strike = await rollPowerWith(assured.id, 20);
+// A Lightsaber Form power needs a Lightsaber in hands; it is there for the roll only.
+const sabers = [];
+const armed = async (use) => {
+  const saber = (await fromUuid(uuidOf("weapons", "Lightsaber"))).toObject();
+  saber.system.carry = "hands";
+  sabers.push((await actor.createEmbeddedDocuments("Item", [saber]))[0]);
+  await sheet.render();
+  const result = await use();
+  await sabers.pop().delete();
+  await sheet.render();
+  return result;
+};
+const strike = await armed(() => rollPowerWith(assured.id, 20));
 check("Assured Strike's roll highlights only the highest DC met as well, with the ones below it plain", strike.rows.length === 4 && onlyBest(strike) && strike.rows[0].cls === "cleared", strike);
 
 // Ending a combat readies the powers of the characters in it (active GM's client).
@@ -833,9 +845,19 @@ const chipAttack = await card;
 await act(`[data-list="pins"] [data-pin-id="stance"]`, "createActiveEffect");
 const stanceFromChip = actor.effects.some((e) => e.getFlag("holocron", "stance"));
 await act(`[data-list="pins"] [data-pin-id="stance"]`, "deleteActiveEffect");
-card = nextMessage();
-chip(assuredStrike.id).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
-const chipPower = await card;
+const pressStrike = () => chip(assuredStrike.id).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
+const notices = [];
+const realWarn = ui.notifications.warn;
+ui.notifications.warn = (text) => { notices.push(text); };
+const cardsBefore = game.messages.size;
+try { pressStrike(); } finally { ui.notifications.warn = realWarn; }
+const chipPower = await armed(async () => {
+  const made = nextMessage();
+  pressStrike();
+  return made;
+});
+check("Assured Strike's chip with no Lightsaber in hands gives a notice and no card; with one, a card",
+  JSON.stringify(notices) === '["Assured Strike needs a Lightsaber in hands."]' && game.messages.size === cardsBefore + 1, { notices, cards: game.messages.size - cardsBefore });
 card = nextMessage();
 el().querySelector(`[data-action="useItem"][data-item-id="${duelingStance.id}"]`).click();
 const used = await card;

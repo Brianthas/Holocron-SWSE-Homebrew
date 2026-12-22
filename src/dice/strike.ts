@@ -17,7 +17,16 @@ function reachedDc(actor: Actor.Implementation, flag: PowerFlag): number | null 
   return Math.max(...flag.reached.map((i) => bands[i]?.dc ?? 0));
 }
 
-const sabersNeeded = (name: string) => (POWER_STRIKES[name]?.twoSabers ? 2 : 1);
+/**
+ * What a Lightsaber Form power lacks: "You must be wielding an activated lightsaber to use any power
+ * with the [lightsaber form] descriptor", and two of them for some. A double-bladed one counts as two.
+ * Null when nothing is missing.
+ */
+export function sabersMissing(actor: Actor.Implementation, power: string): string | null {
+  const blades = sabersInHands(actor).reduce((n, i) => n + ((i.system as { double?: boolean }).double ? 2 : 1), 0);
+  if (POWER_STRIKES[power]?.twoSabers) return blades < 2 ? `${power} needs two Lightsabers, or a double-bladed one, in hands.` : null;
+  return blades < 1 ? `${power} needs a Lightsaber in hands.` : null;
+}
 
 /**
  * What a power card offers for its Lightsaber attack (config/power-strikes.ts): a button per
@@ -30,10 +39,9 @@ export function strikeOffer(actor: Actor.Implementation, flag: PowerFlag): { sab
   const attacks = strike.attacks ?? 1;
   const made = flag.strikes ?? 0;
   if (made >= attacks) return null;
-  const sabers = sabersInHands(actor);
-  const need = sabersNeeded(flag.name);
-  if (sabers.length < need) return { missing: `${flag.name} needs ${need === 2 ? "two Lightsabers" : "a Lightsaber"} in hands.` };
-  return { sabers, label: attacks > 1 ? `Attack ${made + 1} of ${attacks}` : "Attack" };
+  const missing = sabersMissing(actor, flag.name);
+  if (missing) return { missing };
+  return { sabers: sabersInHands(actor), label: attacks > 1 ? `Attack ${made + 1} of ${attacks}` : "Attack" };
 }
 
 /**
@@ -53,7 +61,8 @@ export async function strikeFromPower(message: ChatMessage.Implementation, weapo
     return;
   }
   const band = strikeBand(strike, reachedDc(actor, flag) ?? null);
-  const other = strike.otherSaber ? sabersInHands(actor).find((i) => i.id !== weapon.id) : undefined;
+  // Twin Strike's other Lightsaber: with one weapon in hands, a double-bladed one, its other blade.
+  const other = strike.otherSaber ? sabersInHands(actor).find((i) => i.id !== weapon.id) ?? weapon : undefined;
   const spec: StrikeFlag = {
     power: flag.name, keepHigher: strike.keepHigher === true, attack: band.attack ?? 0, attackType: strike.attackType ?? null,
     damage: band.damage ?? 0, dice: band.dice ?? 0, otherDice: other ? (other.system as { damage?: string }).damage ?? null : null,

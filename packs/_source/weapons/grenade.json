@@ -19,6 +19,7 @@
     "thrown": true,
     "halfOnMiss": true,
     "area": false,
+    "double": false,
     "slot": "light",
     "carry": "carried"
   },

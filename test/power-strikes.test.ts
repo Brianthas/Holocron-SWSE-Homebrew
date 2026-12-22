@@ -62,6 +62,14 @@ describe("Force powers' Lightsaber attacks, against the converted packs", () => 
   });
 });
 
+describe("double weapons in the converted packs", () => {
+  it("marks the weapons whose text says double weapon, and no other", () => {
+    const weapons = readdirSync("packs/_source/weapons").map((f) => JSON.parse(readFileSync(`packs/_source/weapons/${f}`, "utf8")) as { name: string; system: { description: string; double: boolean } });
+    expect(weapons.filter((w) => w.system.double).map((w) => w.name).sort()).toEqual(["Electrostaff", "Lightsaber Staff", "Staff", "Vibrostaff"]);
+    expect(weapons.filter((w) => w.system.description.includes("double weapon")).map((w) => w.name).sort()).toEqual(["Electrostaff", "Lightsaber Staff", "Staff", "Vibrostaff"]);
+  });
+});
+
 describe("withDice: Twin Strike's other Lightsaber", () => {
   it("joins dice of the same size to the leading term, so the table enters one total", () => {
     expect(withDice("2d8 + 3", "2d8")).toBe("4d8 + 3");

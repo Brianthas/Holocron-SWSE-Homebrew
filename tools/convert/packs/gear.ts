@@ -92,6 +92,8 @@ export function convertWeapons(report: Report): OutputDoc[] {
     }
     const halfOnMiss = /(^|\. )Half damage on a miss/.test(special);
     const area = /foot line/.test(special);
+    // "3d6/3d6 Energy", "1d6/1d6 or 1d8[2h] Physical".
+    const double = /\d+d\d+\/\d+d\d+/.test(row.damage);
     if (/burst is at -5/.test(special)) report.note("burst at -5 is an option the attacker takes, not the area flag", doc.name);
 
     const subtype = String(doc.system["subtype"] ?? "");
@@ -100,7 +102,7 @@ export function convertWeapons(report: Report): OutputDoc[] {
     const text = HOUSE_TEXT[doc.name];
     if (text) report.note("house text", `${doc.name}: ${text}`);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "weapon", {
-      description: text ?? html, category, group, damage, damageTwoHanded, damageTypes, hands, thrown, halfOnMiss, area, slot, carry: "carried",
+      description: text ?? html, category, group, damage, damageTwoHanded, damageTypes, hands, thrown, halfOnMiss, area, double, slot, carry: "carried",
     }, doc, { sourceBook }));
   }
   for (const name of table.keys()) if (!seen.has(name)) report.problems.push({ pack: PACK, name, message: "in the house weapon table but not in the fork" });

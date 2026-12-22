@@ -9,6 +9,7 @@ import { actionTag } from "../config/actions.ts";
 import { postItem } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, unarmedName, weaponOf } from "../dice/unarmed.ts";
+import { sabersMissing } from "../dice/strike.ts";
 import { addItem, powerLevels } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
 import { equipmentInfo, stepQuantity } from "./equipment-info.ts";
@@ -1028,6 +1029,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   async #powerRoll(power: Item.Implementation, skipDialog: boolean): Promise<void> {
     const actor = this.actor as Actor.Implementation;
+    const form = (power.system as unknown as PowerFields).descriptors.includes("lightsaberForm");
+    const missing = form ? sabersMissing(actor, power.name ?? "") : null;
+    if (missing) {
+      ui.notifications?.warn(missing);
+      return;
+    }
     const choice = skipDialog ? { advantage: false, other: 0 } : await checkDialog(actor, "useTheForce");
     if (choice) await rollPower(actor, power, choice);
   }

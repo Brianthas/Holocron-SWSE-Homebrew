@@ -415,6 +415,11 @@
   and in Edit mode the pencil opens its window.
 - Contentious Opportunity with the Makashi talent puts +2 Force on your Attacks of Opportunity, the one
   it is used with included, until the end of your next turn. It needs a check of 20, its first DC.
+- A Lightsaber Form power is used only with a Lightsaber in hands, and Twin Strike and Rising Whirlwind
+  only with two. Without, a notice says what is missing and nothing is rolled. A double-bladed
+  lightsaber counts as two; Twin Strike adds its other blade's dice.
+- Weapons have a Double weapon tick in their window. The Lightsaber Staff, Electrostaff, Vibrostaff and
+  Staff in the compendium have it. A copy a character already has needs it ticked by hand.
 - A Force power used on another creature's turn no longer ends with that creature's turn: its bonus
   lasts to its caster's turn, as the text says.
 - Advantageous Strike's +5 counts only with a melee weapon the character is proficient with.

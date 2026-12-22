@@ -241,6 +241,13 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   attacks of opportunity (including this one) until the end of your next turn" needs Contentious
   Opportunity's DC 20 (Jedi Academy Training Manual, page 29), and Sokan's "+1 die of damage with
   attacks of opportunity until the start of your next turn" needs High Ground Defense's DC 15 (page 32).
+- **A Lightsaber Form power needs a Lightsaber in hands to be used at all** (Jedi Academy Training Manual,
+  page 29: "You must be wielding an activated lightsaber to use any power with the [lightsaber form]
+  descriptor."), and Twin Strike and Rising Whirlwind need two (pages 35 and 33: "You must be wielding
+  two lightsabers to use this power."). A double-bladed lightsaber counts as two for powers (Bryan,
+  2026-12-21: "double bladed lightsaber counts as two for the purposes of powers"), so Twin Strike's
+  "base damage dice of your other lightsaber" is then the same weapon's dice again. Talents that name
+  two Lightsabers are not covered by it.
 - **Dark Rage is a buff on every melee attack, unarmed included** (Bryan, 2026-12-09: "Dark rage
   applies to all melee attacks, unarmed included"), as its text says: "a +2 Rage bonus on melee
   attack rolls and melee damage rolls until the end of your turn".
