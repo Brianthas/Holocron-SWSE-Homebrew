@@ -76,7 +76,7 @@ export interface OutputDoc {
   _key: string;
   name: string;
   type: string;
-  img?: string;
+  img: string;
   system: Record<string, unknown>;
   effects: unknown[];
   folder: null;
@@ -91,6 +91,6 @@ export const fileName = (doc: Pick<OutputDoc, "name" | "type" | "system">): stri
 /** A converted item. Its id comes from the seed; the fork's id is kept as flags.holocron.sourceId. */
 export function itemDoc(seed: string, name: string, type: string, system: Record<string, unknown>, source: SourceDoc, flags: Record<string, unknown> = {}): OutputDoc {
   const id = idFor(seed);
-  const img = pictureFor(type, name, String(system["tree"] ?? ""));
-  return { _id: id, _key: `!items!${id}`, name, type, ...(img ? { img } : {}), system, effects: [], folder: null, sort: 0, flags: { holocron: { sourceId: source._id, ...flags } } };
+  const img = pictureFor(type, name, String(system["tree"] ?? system["category"] ?? ""));
+  return { _id: id, _key: `!items!${id}`, name, type, img, system, effects: [], folder: null, sort: 0, flags: { holocron: { sourceId: source._id, ...flags } } };
 }

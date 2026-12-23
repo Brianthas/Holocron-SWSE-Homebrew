@@ -3,6 +3,7 @@
   "_key": "!items!lzIgIMShC41g9y0G",
   "name": "Improved Sense Force",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-sense-force.webp",
   "system": {
     "description": "<p>You may use the Sense Force ability of the Use the Force Skill as a Move Action rather than a Full-Round Action. </p>",
     "category": "forceTechnique",

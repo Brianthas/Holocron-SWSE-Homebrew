@@ -3,6 +3,7 @@
   "_key": "!items!3McW0Ale1H35WHlX",
   "name": "Improved Lightning Burst",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-lightning-burst.webp",
   "system": {
     "description": "<p>When you use the <i>Lightning Burst</i> Force Power, also compare the result of your Use the Force check to each target's Fortitude Defense. If your check result equals or exceeds both a target's Reflex Defense and its Fortitude Defense, you push the target 1 square away from you and knock the target Prone. This movement does not provoke Attacks of Opportunity. </p>",
     "category": "forceTechnique",

@@ -3,6 +3,7 @@
   "_key": "!items!DhAMlIWfi9AegjUM",
   "name": "Improved Telepathy",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-telepathy.webp",
   "system": {
     "description": "<p>Whenever you use the Telepathy ability of the Use the Force Skill, you can reroll your Use the Force check, keeping the better of the two results. </p>",
     "category": "forceTechnique",

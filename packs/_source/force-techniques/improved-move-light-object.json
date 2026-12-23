@@ -3,6 +3,7 @@
   "_key": "!items!E1xPWHfUp8SF8iTp",
   "name": "Improved Move Light Object",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-move-light-object.webp",
   "system": {
     "description": "<p>You may make a Use the Force check to Move Light Object as a Swift Action instead of a Move Action. Using the light object as a projectile weapon requires a Move Action (instead of a Standard Action). </p>",
     "category": "forceTechnique",

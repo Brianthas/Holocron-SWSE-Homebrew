@@ -3,6 +3,7 @@
   "_key": "!items!Q6KUjpKHKpQ6v4FA",
   "name": "Improved Vital Transfer",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-vital-transfer.webp",
   "system": {
     "description": "<p>You can use the <i>Vital Transfer</i> Force Power against a target within 6 squares, and within your line of sight. </p>",
     "category": "forceTechnique",

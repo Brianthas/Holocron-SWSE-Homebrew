@@ -46,7 +46,7 @@ function houseTranslator(report: Report): OutputDoc {
   const img = pictureFor("droidSystem", "Translator Unit");
   report.note("house droid systems", `Translator Unit: ${TRANSLATOR_PAGE}, Droids (Bryan, 2026-11-01: "use the house translator unit")`);
   const item: OutputDoc = {
-    _id: id, _key: `!items!${id}`, name: "Translator Unit", type: "droidSystem", ...(img ? { img } : {}), effects: [], folder: null, sort: 0,
+    _id: id, _key: `!items!${id}`, name: "Translator Unit", type: "droidSystem", img, effects: [], folder: null, sort: 0,
     system: { description: lines.map((t) => `<p>${t}</p>`).join(""), group: "translator", cost, requires: "", installed: false },
     flags: { holocron: { sourceBook: "" } },
   };

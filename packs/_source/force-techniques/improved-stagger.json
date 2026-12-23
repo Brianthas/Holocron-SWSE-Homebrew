@@ -3,6 +3,7 @@
   "_key": "!items!YsKsCuQuFuTP6axo",
   "name": "Improved Stagger",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-stagger.webp",
   "system": {
     "description": "<p>When you use the <i>Stagger</i> Force Power, you may spend a Force Point to push your target 2 squares away from you, instead of just 1 square. </p>",
     "category": "forceTechnique",

@@ -3,6 +3,7 @@
   "_key": "!items!g1cgz63sDuvIDJaI",
   "name": "Improved Rebuke",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-rebuke.webp",
   "system": {
     "description": "<p>When an ally within 12 squares and within line of sight of you is the target of a Force Power, you can use the <i>Rebuke</i> Force Power as though you were the target of that Force Power instead. </p>",
     "category": "forceTechnique",

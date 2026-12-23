@@ -226,6 +226,12 @@ check("Enter scores: the switch saves 'enter', WIS typed as 20 saves, and the co
 await write({ system: { abilityEntry: "buy", abilities: { wis: { base: 10 } } } });
 
 // The species +2: a Medium Bothan may put it on DEX; a Small Jawa may not.
+{
+  const picture = () => el().querySelector('[data-card="identity"] .species .item-img');
+  for (const end = Date.now() + 3000; Date.now() < end && !picture()?.naturalWidth; await tick());
+  check("the Identity card shows the species' own picture, loaded, beside its name", picture()?.getAttribute("src") === "systems/holocron/icons/species/bothan.webp" && picture().naturalWidth === 256 && text('[data-card="identity"] .species').startsWith("Bothan"),
+    { src: picture()?.getAttribute("src"), species: text('[data-card="identity"] .species') });
+}
 await act('[data-action="speciesPick"][data-ability="dex"]');
 check("Bothan: +2 on DEX gives DEX 12", actor._source.system.speciesChoice === "dex" && el().querySelector('[data-ability="dex"] .score').textContent.trim() === "12",
   { choice: actor._source.system.speciesChoice, dex: el().querySelector('[data-ability="dex"] .score')?.textContent.trim() });

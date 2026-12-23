@@ -3,6 +3,7 @@
   "_key": "!items!VdpDRuSKZVv8aZly",
   "name": "Improved Force Trance",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-force-trance.webp",
   "system": {
     "description": "<p>Each hour you remain in a Force Trance, you regain a number of Hit Points equal to 2 x your Character Level. </p>",
     "category": "forceTechnique",

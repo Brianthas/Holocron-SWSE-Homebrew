@@ -317,6 +317,14 @@
   order; a custom colour uses the nearest preset. A picture the player picked is left alone. The
   first GM to open an existing world gives its weapons and armor their pictures, by name.
 - The compendium browser's equipment types wrap for a droid, whose "Droid systems" button was cut off.
+- Pictures for the 132 species, drawn for Holocron: on the Build tab's Identity card, in a species' window and
+  in the compendium browser. The two Umbaran entries share one.
+- Pictures for the 54 Force techniques, 15 secrets and 12 regimens: on the Force tab, in their windows and in
+  the compendium browser. A technique shows the power it improves with a gold mark: two chevrons for improved,
+  an arrow for extended range, and its own mark for the four others. An existing world's copies, and its
+  species, get theirs the same way.
+- Improved Levitate is listed under Levitate. It was filed under Force Thrust, which its text names first.
+- The Swim Speed and Fly Speed traits of ten species state the speed. The text had a placeholder in its place.
 - Pictures for the 23 classes, 149 pieces of equipment and 105 droid systems: beside each level on the
   Build tab, on the Inventory tab, in their windows and in the compendium browser. Here gold is also tools
   and money, and indigo communications and space gear. An existing world's copies get theirs the same way.

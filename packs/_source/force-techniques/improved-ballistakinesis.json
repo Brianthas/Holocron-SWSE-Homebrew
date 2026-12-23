@@ -3,6 +3,7 @@
   "_key": "!items!MBVYFZUNBMRqNglE",
   "name": "Improved Ballistakinesis",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-ballistakinesis.webp",
   "system": {
     "description": "<p>When you use <i>Ballistakinesis</i>, you may spend a Force Point to target a 3x3 square area instead of a 2x2 square area. </p>",
     "category": "forceTechnique",

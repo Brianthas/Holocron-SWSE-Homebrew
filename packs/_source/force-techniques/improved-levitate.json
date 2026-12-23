@@ -3,10 +3,11 @@
   "_key": "!items!YhJl7pEJ9sKaS5Tv",
   "name": "Improved Levitate",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-levitate.webp",
   "system": {
     "description": "<p>If you are moved into a pit or off another elevated surface involuntarily, such as being the target of a <i>Force Thrust</i> or Bantha Rush, you can spend a Force Point to activate the <i>Levitate</i> Force Power as a Reaction. If you do so, you end your forced movement in the last square before the edge of the precipice. </p>",
     "category": "forceTechnique",
-    "power": "Force Thrust",
+    "power": "Levitate",
     "repeatable": false
   },
   "effects": [],

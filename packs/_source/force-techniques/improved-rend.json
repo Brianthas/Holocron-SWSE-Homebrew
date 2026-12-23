@@ -3,6 +3,7 @@
   "_key": "!items!fzze26dNJNpmYckR",
   "name": "Improved Rend",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-rend.webp",
   "system": {
     "description": "<p>The range of your <i>Rend</i> Force Power increases to 12 squares. When using <i>Rend</i> on an object or creature, you can ignore the object's or creature's Damage Reduction. </p>",
     "category": "forceTechnique",

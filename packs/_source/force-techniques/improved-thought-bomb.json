@@ -3,6 +3,7 @@
   "_key": "!items!s7sWgOVNzqcZU5TV",
   "name": "Improved Thought Bomb",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-thought-bomb.webp",
   "system": {
     "description": "<p>You can spend a Force Point to have <i>Thought Bomb</i> target all enemies within 5 squares of you. Alternatively, you can spend a Destiny Point to target all enemies within your line of sight. </p>",
     "category": "forceTechnique",

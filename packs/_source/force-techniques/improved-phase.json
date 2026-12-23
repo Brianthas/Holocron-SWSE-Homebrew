@@ -3,6 +3,7 @@
   "_key": "!items!qudSCR36B7ks7Csf",
   "name": "Improved Phase",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-phase.webp",
   "system": {
     "description": "<p>When you use the <i>Phase</i> Force Power, you can end a single Move Action inside an occupied square, but you must still end your turn in a legal, unoccupied square. </p>",
     "category": "forceTechnique",

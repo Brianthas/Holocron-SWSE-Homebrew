@@ -49,8 +49,8 @@ const packed = async (packName, name) => {
   await until(() => !sheet.element.querySelector(".hc-item-band img") || pictured(sheet.element.querySelector(".hc-item-band img")));
   const root = sheet.element;
   const seen = {
-    picture: pictured(root.querySelector(".hc-item-band img")), blocks: blocks(root), facts: facts(root), adds: adds(root), tags: [...root.querySelectorAll(".hc-item-band .tags > *")].map(squash).join(), lock: Boolean(root.querySelector(".lock")), icon: Boolean(root.querySelector(".hc-item-band svg path")),
-    traits: [...block(root, "traits")?.querySelectorAll(".text > b") ?? []].map(squash), give: squash(root.querySelector('[data-action="give"]')), text: (squash(block(root, "text")) ?? "").length,
+    picture: pictured(root.querySelector(".hc-item-band img")), blocks: blocks(root), facts: facts(root), adds: adds(root), tags: [...root.querySelectorAll(".hc-item-band .tags > *")].map(squash).join(), lock: Boolean(root.querySelector(".lock")),
+    traits: [...block(root, "traits")?.querySelectorAll(".text > b") ?? []].map(squash), traitText: squash(block(root, "traits")) ?? "", give: squash(root.querySelector('[data-action="give"]')), text: (squash(block(root, "text")) ?? "").length,
     scrolls: getComputedStyle(root.querySelector(".hc-item-body")).overflowY,
   };
   await sheet.close();
@@ -58,8 +58,10 @@ const packed = async (packName, name) => {
 };
 
 const bothan = await packed("species", "Bothan");
+const calamari = await packed("species", "Mon Calamari");
 check("a species opens to its size, language and rarity, its bonus, its traits and its text", bothan.blocks === "facts,adds,traits,text" && bothan.facts.Size === "Medium" && bothan.facts.Rarity === "Common" && Boolean(bothan.facts.Speaks) && bothan.adds.join() === "•+2 species bonus to Will Defense"
-  && bothan.traits.join() === "Conditional Bonus Feat (Skill Focus (Gather Information)),Iron Will" && bothan.tags === "Species,Medium" && bothan.icon && !bothan.lock && bothan.text > 200 && bothan.scrolls === "auto", bothan);
+  && bothan.traits.join() === "Conditional Bonus Feat (Skill Focus (Gather Information)),Iron Will" && bothan.tags === "Species,Medium" && bothan.picture === "species/bothan.webp" && !bothan.lock && bothan.text > 200 && bothan.scrolls === "auto", bothan);
+check("a species trait states its number", calamari.traitText.includes("Swim Speed (4)") && calamari.traitText.includes("a swim speed of 4.") && !calamari.traitText.includes("#"), calamari.traitText);
 const jedi = await packed("classes", "Jedi");
 const knight = await packed("classes", "Jedi Knight");
 check("a class opens to its Hit Die, level-1 numbers, proficiencies, starting feat and talent trees; a prestige class to its Force levels",
@@ -70,7 +72,7 @@ check("a droid system opens to its type, cost, bonus and text", unit.facts.Type 
 check("a class's and a droid system's window has its own picture, loaded", jedi.picture === "classes/jedi.webp" && knight.picture === "classes/jedi-knight.webp" && unit.picture === "droid-systems/translator-unit.webp", [jedi.picture, knight.picture, unit.picture]);
 const features = [await packed("force-techniques", "Advanced Vital Transfer"), await packed("force-secrets", "Corrupted Power"), await packed("force-regimens", "Awaken Force Sensitivity")];
 check("a Force technique opens to its power and text; a secret and a regimen to their text", features.map((f) => f.tags).join() === "Force technique,Force secret,Force regimen" && features[0].facts.For === "Vital Transfer" && features.map((f) => f.blocks).join("|") === "facts,text|text|text"
-  && features.every((f) => f.text > 100), features);
+  && features.every((f) => f.text > 100) && features.map((f) => f.picture).join() === "force-techniques/advanced-vital-transfer.webp,force-secrets/corrupted-power.webp,force-regimens/awaken-force-sensitivity.webp", features);
 
 // With a character of the user's own, the window offers to add the item to it, but not a class.
 const was = game.user.character?.id ?? null;

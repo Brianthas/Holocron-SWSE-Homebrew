@@ -3,6 +3,7 @@
   "_key": "!items!grjNZd8Of68r7CgG",
   "name": "Improved Crucitorn",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-crucitorn.webp",
   "system": {
     "description": "<p>If you use <i>Crucitorn</i> and the attack or Force Power still deals more damage than your Damage Threshold, you do not expend this use of <i>Crucitorn</i>, and it remains in your Force Power Suite. </p>",
     "category": "forceTechnique",

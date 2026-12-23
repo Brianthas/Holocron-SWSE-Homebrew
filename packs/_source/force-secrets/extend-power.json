@@ -3,6 +3,7 @@
   "_key": "!items!5h2JfWwEWwCzGBnq",
   "name": "Extend Power",
   "type": "feature",
+  "img": "systems/holocron/icons/force-secrets/extend-power.webp",
   "system": {
     "description": "<p>When using a Force Power that allows you to maintain your concentration (such as <i>Force Grip</i>), you can spend a Force Point to sustain the Force Power as a Swift Action instead of a Standard Action for a number of rounds equal to your Charisma modifier. </p>",
     "category": "forceSecret",

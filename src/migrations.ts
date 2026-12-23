@@ -77,7 +77,7 @@ async function migrateSpeciesLanguages(): Promise<void> {
   }));
 }
 
-/** Migrations 6 to 9: copies still showing Foundry's placeholder take the compendium's picture. */
+/** Migrations 6 to 10: copies still showing Foundry's placeholder take the compendium's picture. */
 const migratePictures = (...packs: string[]) => async (): Promise<void> => {
   const placeholder = foundry.documents.BaseItem.DEFAULT_ICON;
   const pictures = new Map<string, string>();
@@ -92,6 +92,24 @@ const migratePictures = (...packs: string[]) => async (): Promise<void> => {
   }));
 };
 
+/**
+ * Migration 10: the pictures of the last types; copies of Improved Levitate, stored as a Force Thrust technique, take their own power;
+ * and species copies take the compendium's text for a trait stored without its number (Swim Speed, Fly Speed).
+ */
+async function migrateForceAndSpecies(): Promise<void> {
+  await migratePictures("holocron.species", "holocron.force-techniques", "holocron.force-secrets", "holocron.force-regimens")();
+  await updateCopies((items) => [...items].flatMap((item) =>
+    item.type === "feature" && item.name === "Improved Levitate" && (item.system as unknown as { power: string }).power === "Force Thrust" ? [{ _id: item.id, system: { power: "Levitate" } }] : []));
+  type Trait = { name: string; description: string };
+  const index = await game.packs?.get("holocron.species")?.getIndex({ fields: ["system.traits"] } as never) ?? [];
+  const texts = new Map([...index].flatMap((e) => ((e as { system?: { traits?: Trait[] } }).system?.traits ?? []).map((t) => [t.name, t.description] as const)));
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const traits = item.type === "species" ? (item._source.system as unknown as { traits: Trait[] }).traits : [];
+    if (!traits.some((t) => t.description.includes("#payload#"))) return [];
+    return [{ _id: item.id, system: { traits: traits.map((t) => (t.description.includes("#payload#") ? { ...t, description: texts.get(t.name) ?? t.description } : t)) } }];
+  }));
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -103,6 +121,7 @@ const MIGRATIONS: Migration[] = [
   { version: 7, label: "pictures of Force powers", run: migratePictures("holocron.force-powers") },
   { version: 8, label: "pictures of feats and talents", run: migratePictures("holocron.feats", "holocron.talents") },
   { version: 9, label: "pictures of classes, equipment and droid systems", run: migratePictures("holocron.classes", "holocron.equipment", "holocron.droid-systems") },
+  { version: 10, label: "pictures of species, Force techniques, secrets and regimens", run: migrateForceAndSpecies },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

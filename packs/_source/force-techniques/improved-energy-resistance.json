@@ -3,6 +3,7 @@
   "_key": "!items!tOELjlDKJ6jwsW85",
   "name": "Improved Energy Resistance",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-energy-resistance.webp",
   "system": {
     "description": "<p>When you activate <i>Energy Resistance</i>, you can choose to have it affect one of your allies within 6 squares of you instead. </p>",
     "category": "forceTechnique",

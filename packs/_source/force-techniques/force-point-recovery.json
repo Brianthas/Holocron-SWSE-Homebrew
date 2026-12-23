@@ -3,6 +3,7 @@
   "_key": "!items!bcH157kP9qmMedTH",
   "name": "Force Point Recovery",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/force-point-recovery.webp",
   "system": {
     "description": "<p>At the end of an encounter, you automatically recover 1 Force Point spent during the encounter. </p>",
     "category": "forceTechnique",

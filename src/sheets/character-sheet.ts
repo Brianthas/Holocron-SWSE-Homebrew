@@ -159,7 +159,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       img: actor.img,
       portraitShape: s.appearance.portrait,
       name: actor.name,
-      speciesName: species?.name ?? "No species",
+      speciesName: species?.name ?? "No species", speciesImg: ownPicture(species?.img),
       sizeLabel: capitalise(s.size),
       classLine: Object.entries(s.classLevels).map(([id, n]) => `${actor.items.get(id)?.name ?? "Missing class"} ${n}`).join(" / "),
       level: s.level,
@@ -483,7 +483,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       return {
         key, label, plural, empty, slots, count: list.length, over: list.length > slots,
         items: await Promise.all(list.map(async (f) => ({
-          id: f.id, name: f.name, level: levelLabel(taken.get(f.id ?? "")), power: (f.system as { power?: string }).power ?? "", pinned: s.pins.includes(f.id ?? ""),
+          id: f.id, name: f.name, img: ownPicture(f.img), level: levelLabel(taken.get(f.id ?? "")), power: (f.system as { power?: string }).power ?? "", pinned: s.pins.includes(f.id ?? ""),
           info: this.#expanded.has(f.id ?? "") ? await featureInfo(f) : null,
         }))),
       };

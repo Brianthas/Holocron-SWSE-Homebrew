@@ -3,6 +3,7 @@
   "_key": "!items!xY7wIsUWhikcepdI",
   "name": "Improved Valor",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-valor.webp",
   "system": {
     "description": "<p>When you activate <i>Valor</i>, you gain the benefits of that Force Power as well. </p>",
     "category": "forceTechnique",

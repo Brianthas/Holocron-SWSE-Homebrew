@@ -3,6 +3,7 @@
   "_key": "!items!344Swfq0NNM7cFiv",
   "name": "Improved Dark Rage",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-dark-rage.webp",
   "system": {
     "description": "<p>When you use the <i>Dark Rage</i> Force Power, you ignore the restriction that prevents you from using Skills or performing tasks that require patience and concentration. Additionally, you can always activate <i>Dark Rage</i> in the Surprise Round, even if you are considered Surprised. </p>",
     "category": "forceTechnique",

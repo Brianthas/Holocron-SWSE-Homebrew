@@ -3,6 +3,7 @@
   "_key": "!items!zlVGtG4zYptN0UsQ",
   "name": "Improved Fold Space",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-fold-space.webp",
   "system": {
     "description": "<p>Whenever you use <i>Fold Space</i>, you can spend a Force Point to move the object anywhere within your line of sight. Alternatively, you can spend a Destiny Point to move the object anywhere within the same star system. </p>",
     "category": "forceTechnique",

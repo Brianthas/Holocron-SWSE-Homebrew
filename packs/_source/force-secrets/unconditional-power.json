@@ -3,6 +3,7 @@
   "_key": "!items!Q2BigAhBjhwtQ13a",
   "name": "Unconditional Power",
   "type": "feature",
+  "img": "systems/holocron/icons/force-secrets/unconditional-power.webp",
   "system": {
     "description": "<p>When you activate a Force Power that targets only you, you ignore all Condition Track penalties to your Use the Force check to activate that Force Power. </p>",
     "category": "forceSecret",

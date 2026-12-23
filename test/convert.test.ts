@@ -7,6 +7,7 @@ import type { ChangeOut } from "../tools/convert/lib/changes.ts";
 import { FEAT_KEYS } from "../tools/convert/packs/feats.ts";
 import { techniquePower } from "../tools/convert/packs/force-features.ts";
 import { parseBand } from "../tools/convert/packs/force-powers.ts";
+import { traitText } from "../tools/convert/packs/species.ts";
 import { traitChanges } from "../tools/convert/packs/traits.ts";
 import { applyErrata, ERRATA } from "../tools/convert/errata.ts";
 
@@ -176,8 +177,9 @@ describe("technique powers", () => {
   it("take the first link that names a power", () => {
     expect(techniquePower("Cure Disease", ["Use the Force", "Vital Transfer"], powers)).toBe("Vital Transfer");
   });
-  it("fall back to the longest power in the name", () => {
+  it("take the longest power in the name, before any link", () => {
     expect(techniquePower("Improved Move Object", [], ["Move", ...powers])).toBe("Move Object");
+    expect(techniquePower("Improved Levitate", ["Force Thrust", "Levitate"], ["Force Thrust", "Levitate"])).toBe("Levitate");
   });
   it("are blank for a technique that improves no power", () => {
     expect(techniquePower("Improved Telepathy", ["Use the Force"], powers)).toBe("");
@@ -185,7 +187,7 @@ describe("technique powers", () => {
 });
 
 describe("converter errata", () => {
-  const doc = (name: string, description: string) => ({ _id: "x", _key: "!items!x", name, type: "forcePower", system: { description }, effects: [], folder: null, sort: 0, flags: { holocron: {} } });
+  const doc = (name: string, description: string) => ({ _id: "x", _key: "!items!x", name, type: "forcePower", img: "", system: { description }, effects: [], folder: null, sort: 0, flags: { holocron: {} } });
   const run = (description: string) => {
     const report = new Report();
     const packs = new Map([["force-powers", [doc("Force Grip", description)]]]);
@@ -200,6 +202,17 @@ describe("converter errata", () => {
     expect(run("<b>Targets:</b> One target within 6 squares.").problems).toEqual([expect.stringMatching(/matches 0 times, expected 1$/)]);
     const twice = "One target within 12 squares and within Line of Sight. One target within 12 squares and within Line of Sight.";
     expect(run(twice)).toEqual({ text: twice, problems: [expect.stringMatching(/matches 2 times, expected 1$/)] });
+  });
+});
+
+describe("species trait text", () => {
+  it("takes the number in the trait's name", () => {
+    expect(traitText("Swim Speed (4)", "A being has a swim speed of #payload#.")).toBe("<p>A being has a swim speed of 4.</p>");
+    expect(traitText("Fly Speed (6)", "A being has a fly speed of #payload#.")).toBe("<p>A being has a fly speed of 6.</p>");
+  });
+  it("is kept when there is nothing to fill", () => {
+    expect(traitText("Natural Armor (+1)", "<p>Tough hide.</p>")).toBe("<p>Tough hide.</p>");
+    expect(traitText("Iron Will", "")).toBe("");
   });
 });
 

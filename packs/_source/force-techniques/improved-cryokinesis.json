@@ -3,6 +3,7 @@
   "_key": "!items!YwmWDPEA75JhvdOg",
   "name": "Improved Cryokinesis",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-cryokinesis.webp",
   "system": {
     "description": "<p>You can use <i>Cryokinesis</i> on occupied Vehicles within range; however, the Vehicle only moves down the Condition Track if your Use the Force check also exceeds the Vehicle's Fortitude Defense. </p>",
     "category": "forceTechnique",

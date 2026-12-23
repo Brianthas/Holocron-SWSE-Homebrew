@@ -3,6 +3,7 @@
   "_key": "!items!cN4pe5rWzVd6TZdV",
   "name": "Dominate Mind",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/dominate-mind.webp",
   "system": {
     "description": "<p>When using <i>Mind Trick</i>, if you exceed your target's Will Defense by 10 or more points, you can choose what your target does with its Standard Action on its next turn. </p>",
     "category": "forceTechnique",

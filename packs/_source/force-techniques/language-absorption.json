@@ -3,6 +3,7 @@
   "_key": "!items!anlRhJ8AeArbeBPN",
   "name": "Language Absorption",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/language-absorption.webp",
   "system": {
     "description": "<p>You can use telepathy to forcibly learn a language from another creature. If the target is unwilling, you must succeed a Use the Force check against the target's Will Defense, as with the Telepathy aspect of the Use the Force Skill. You retain the ability to speak and understand this language for 24 hours. </p>",
     "category": "forceTechnique",

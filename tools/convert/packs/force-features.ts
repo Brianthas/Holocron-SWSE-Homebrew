@@ -14,14 +14,14 @@ const PACKS = [
 ] as const;
 
 /**
- * The power a technique improves: the first link in its text that names a Force power, else the
- * longest power name inside its own name. Blank for a technique that improves no single power.
+ * The power a technique improves: the longest power name inside its own name, else the first link in
+ * its text that names a Force power. The text can link another power first (Improved Levitate names
+ * Force Thrust as a cause of the fall). Blank for a technique that improves no single power.
  */
 export function techniquePower(name: string, links: string[], powers: Iterable<string>): string {
   const known = new Set(powers);
-  const linked = links.find((text) => known.has(text));
-  if (linked) return linked;
-  return [...known].filter((power) => name.includes(power)).sort((a, b) => b.length - a.length)[0] ?? "";
+  const named = [...known].filter((power) => name.includes(power)).sort((a, b) => b.length - a.length)[0];
+  return named ?? links.find((text) => known.has(text)) ?? "";
 }
 
 export function convertForceFeatures(powerNames: string[], report: Report): Map<string, OutputDoc[]> {

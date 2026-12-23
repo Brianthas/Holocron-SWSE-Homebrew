@@ -3,6 +3,7 @@
   "_key": "!items!0ThEI3JaTJipPw9J",
   "name": "Extended Blind",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/extended-blind.webp",
   "system": {
     "description": "<p>The base range of your <i>Blind</i> Force Power increases to 18 squares (instead of 12 squares). </p>",
     "category": "forceTechnique",

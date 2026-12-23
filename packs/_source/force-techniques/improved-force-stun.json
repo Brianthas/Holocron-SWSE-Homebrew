@@ -3,6 +3,7 @@
   "_key": "!items!MAEQbrSCw3nhWiTo",
   "name": "Improved Force Stun",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-force-stun.webp",
   "system": {
     "description": "<p>Your successful <i>Force Stun</i> also temporarily Immobilizes the target for one round. </p>",
     "category": "forceTechnique",

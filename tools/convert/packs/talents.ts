@@ -153,7 +153,7 @@ function houseTalent(entry: (typeof HOUSE_TALENTS)[number], report: Report): Out
   const img = pictureFor("talent", entry.name, entry.tree);
   report.note("house talents", `${entry.tree}/${entry.name}: ${entry.source}`);
   return {
-    _id: id, _key: `!items!${id}`, name: entry.name, type: "talent", ...(img ? { img } : {}), effects: [], folder: null, sort: 0,
+    _id: id, _key: `!items!${id}`, name: entry.name, type: "talent", img, effects: [], folder: null, sort: 0,
     system: { description: entry.description, tree: entry.tree, prerequisite: entry.prerequisite, repeatable: false, maxTimes: 0, choice: "", choiceList: "", action: actionCost(entry.name, entry.description) },
     flags: { holocron: { sourceBook: entry.sourceBook } },
   };

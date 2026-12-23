@@ -3,6 +3,7 @@
   "_key": "!items!0eG4ZxNseOH1pK5s",
   "name": "Improved Enlighten",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-enlighten.webp",
   "system": {
     "description": "<p>When you use the <i>Enlighten</i> Force Power, you may spend a Force Point to affect one additional ally. </p>",
     "category": "forceTechnique",

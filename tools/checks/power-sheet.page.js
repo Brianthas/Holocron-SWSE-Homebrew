@@ -53,10 +53,10 @@ const blocks = (root) => [...root.querySelectorAll(".feat-info > [data-block]")]
 
 const shown = (img) => (img?.complete && img.naturalWidth === 256 ? img.getAttribute("src").split("/").at(-1) : null);
 const powerNames = ["Assured Strike", "Force Slam", "Move Object"];
-const rowPictures = () => powerNames.map((name) => shown(rowOf(name).querySelector(".item-img"))).join();
-await until(() => rowPictures() === "assured-strike.webp,force-slam.webp,move-object.webp");
-check("each power's row has its own picture, loaded, and a technique, which has none yet, shows none",
-  rowPictures() === "assured-strike.webp,force-slam.webp,move-object.webp" && !rowOf("Extended Move Object").querySelector("img"), { rowPictures: rowPictures() });
+const rowPictures = () => [...powerNames, "Extended Move Object", "Distant Power"].map((name) => shown(rowOf(name).querySelector(".item-img"))).join();
+const wantedPictures = "assured-strike.webp,force-slam.webp,move-object.webp,extended-move-object.webp,distant-power.webp";
+await until(() => rowPictures() === wantedPictures);
+check("each power's, technique's and secret's row has its own picture, loaded", rowPictures() === wantedPictures, { rowPictures: rowPictures() });
 check("every row starts closed", !own('[data-tab="force"] .detail'));
 const opened = await expand("Move Object");
 const using = Object.fromEntries(facts(opened, "using"));

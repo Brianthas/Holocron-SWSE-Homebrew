@@ -3,6 +3,7 @@
   "_key": "!items!Kf7QjVgeAuFT9bm7",
   "name": "Improved Malacia",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-malacia.webp",
   "system": {
     "description": "<p>You can maintain the Damage Threshold penalty of the <i>Malacia</i> Force Power as a Swift Action, instead of as a Standard Action. </p>",
     "category": "forceTechnique",

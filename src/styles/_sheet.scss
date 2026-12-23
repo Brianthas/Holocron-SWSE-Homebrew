@@ -91,6 +91,7 @@
   .hc-sidebar .block { display: grid; gap: 6px; }
   .hc-sidebar .block + .block { border-top: 1px solid var(--hc-border); padding-top: 10px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .row .species { display: flex; align-items: center; gap: 8px; }
   .hp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .hp-value { font: 700 26px/1 var(--hc-font-num); }
   .hp-value small { font-size: 14px; color: var(--hc-muted); font-weight: 500; }

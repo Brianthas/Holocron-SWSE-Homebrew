@@ -5,18 +5,21 @@
 import { fileURLToPath } from "node:url";
 import { slugify } from "./ids.ts";
 
-/** Item types whose every document has a picture, and its folder. */
-export const PICTURE_FOLDERS: Record<string, string> = {
+/** Each item type's folder; a feature's is its category's. */
+const FOLDERS: Record<string, string> = {
   weapon: "weapons", armor: "armor", forcePower: "force-powers", feat: "feats", talent: "talents", class: "classes", equipment: "equipment", droidSystem: "droid-systems",
+  species: "species", forceTechnique: "force-techniques", forceSecret: "force-secrets", forceRegimen: "force-regimens",
 };
 
 /** Red is left for a player to pick: it is the Sith colour (Bryan, 2026-12-22). */
 const BLADES: Record<string, string> = { "Lightsaber": "blue", "Lightsaber Staff": "purple", "Shotosaber": "green" };
 
-export function pictureFor(type: string, itemName: string, tree = ""): string | null {
-  const name = type === "talent" ? tree : itemName;
-  const folder = PICTURE_FOLDERS[type];
-  return folder ? `systems/holocron/icons/${folder}/${slugify(name)}${name in BLADES ? `-${BLADES[name]}` : ""}.webp` : null;
+/** `within` is a talent's tree or a feature's category; the other types have none. */
+export function pictureFor(type: string, itemName: string, within = ""): string {
+  const name = type === "talent" ? within : itemName;
+  const folder = FOLDERS[type === "feature" ? within : type];
+  if (!folder) throw new Error(`no picture folder for ${type} ${itemName}`);
+  return `systems/holocron/icons/${folder}/${slugify(name)}${name in BLADES ? `-${BLADES[name]}` : ""}.webp`;
 }
 
 /** The file in this repo that a pack's `img` names. */

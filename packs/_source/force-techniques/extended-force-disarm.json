@@ -3,6 +3,7 @@
   "_key": "!items!nPxOF3jwgzbzj07N",
   "name": "Extended Force Disarm",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/extended-force-disarm.webp",
   "system": {
     "description": "<p>The base range of your <i>Force Disarm</i> Force Power increases to 18 squares (instead of 12 squares). </p>",
     "category": "forceTechnique",

@@ -3,6 +3,7 @@
   "_key": "!items!k2doeuZd1OO6lJfB",
   "name": "Improved Obscure",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-obscure.webp",
   "system": {
     "description": "<p>When you use the <i>Obscure</i> Force Power, you may spend a Force Point to gain a +5 Force bonus on your Use the Force check. </p>",
     "category": "forceTechnique",

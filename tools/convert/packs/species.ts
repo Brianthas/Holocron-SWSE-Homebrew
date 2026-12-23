@@ -15,6 +15,13 @@ import { languageOf } from "../species-languages.ts";
 import { traitChanges } from "./traits.ts";
 
 const PACK = "species";
+
+/** A trait's text with its number, which the shared trait document leaves open: "Swim Speed (4)" has "a swim speed of 4". */
+export function traitText(name: string, html: string): string {
+  const value = /\(([^()]+)\)$/.exec(name)?.[1];
+  const text = value ? html.replaceAll("#payload#", value) : html;
+  return text && !text.startsWith("<") ? `<p>${text}</p>` : text;
+}
 const SIZE_TRAITS: Record<string, string> = { Small: "small", Medium: "medium", Large: "large" };
 /** Traits the size table replaces, and traits that are bookkeeping rather than traits. */
 const REPLACED = /^(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) \([+-]\d+\)$|^(Base|Walking) Speed \(\d+\)$/;
@@ -99,7 +106,8 @@ export function convertSpecies(report: Report): OutputDoc[] {
       if (REPLACED.test(link.name)) { report.note("dropped: replaced by the size table (episode-vii, Species)", `${doc.name}: ${link.name}`); continue; }
       if (NOT_TRAITS.has(link.name) || ruling?.replaces.includes(link.name)) { report.note("dropped: not a trait, or replaced by a ruling", `${doc.name}: ${link.name}`); continue; }
       const traitDoc = traitDocs.get(link.name) ?? traitDocs.get(link.name.replace(/ \(.*\)$/, ""));
-      const description = traitDoc ? cleanDescription(String(traitDoc.system["description"] ?? "")).html : "";
+      const description = traitDoc ? traitText(link.name, cleanDescription(String(traitDoc.system["description"] ?? "")).html) : "";
+      if (description.includes("#payload#")) report.problem(PACK, doc, `trait "${link.name}" has no value for its text`);
       if (!traitDoc) report.note("traits with no trait document (name only)", `${doc.name}: ${link.name}`);
       // A trait named for the species holds its flavour text; kept only if the description lacks it.
       if (link.name === doc.name || link.name === doc.name.replace(/ \(.*\)$/, "")) {

@@ -3,6 +3,7 @@
   "_key": "!items!CBeHp2cj10UDjqeY",
   "name": "Multitarget Power",
   "type": "feature",
+  "img": "systems/holocron/icons/force-secrets/multitarget-power.webp",
   "system": {
     "description": "<p>When using a Force Power that affects a single target, you can spend a Force Point to affect one additional target. Alternatively, you can spend a Destiny Point to affect one target per four Character Levels. </p>",
     "category": "forceSecret",

@@ -3,6 +3,7 @@
   "_key": "!items!43mXS39EZ52LjCZs",
   "name": "Improved Plant Surge",
   "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-plant-surge.webp",
   "system": {
     "description": "<p>You can spend a Force Point to have <i>Plant Surge</i> target all enemies in a 5x5 square area; at least one square must be within the Force Power's range. Alternatively, you can spend a Destiny Point to target all enemies in a 10x10 square area. </p>",
     "category": "forceTechnique",

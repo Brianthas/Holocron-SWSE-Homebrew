@@ -40,7 +40,7 @@
     <div class="list" data-list="{{key}}">
       {{#each items}}
       <div class="list-row" data-item-id="{{id}}" data-pin-id="{{id}}">
-        <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button><span class="at-level">{{level}}</span>
+        <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button><span class="at-level">{{level}}</span>{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}
           <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{#if power}}<span class="tag">{{power}}</span>{{/if}}</div>
         <div class="end"><button type="button" class="btn icon" data-action="useItem" data-item-id="{{id}}" aria-label="Send {{name}} to chat" data-tooltip="Send to chat"><i class="fa-solid fa-comment" inert></i></button>{{#if @root.editMode}}<button type="button" class="pow-remove" data-action="deleteItem" data-item-id="{{id}}" aria-label="Remove {{name}}" data-tooltip="Remove">&minus;</button>{{/if}}
           <button type="button" class="pin-toggle" data-action="togglePin" data-pin-id="{{id}}" aria-pressed="{{pinned}}" aria-label="Pin {{name}}"><i class="fa-solid fa-thumbtack" inert></i></button></div>
