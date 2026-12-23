@@ -10,6 +10,7 @@ import { attachEffect, bonus } from "../lib/changes.ts";
 import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
+import { pictureFor } from "../lib/pictures.ts";
 
 const PACK = "droid-systems";
 const GROUP_BY_LABEL = new Map(Object.entries(DROID_SYSTEM_GROUPS).map(([key, label]) => [label as string, key as DroidSystemGroupKey]));
@@ -42,9 +43,10 @@ function houseTranslator(report: Report): OutputDoc {
   if (lines.length !== 4) throw new Error(`Translator Unit entry in ${TRANSLATOR_PAGE}.html has ${lines.length} lines, expected 4`);
   const seed = `${PACK}:translator-unit`;
   const id = idFor(seed);
+  const img = pictureFor("droidSystem", "Translator Unit");
   report.note("house droid systems", `Translator Unit: ${TRANSLATOR_PAGE}, Droids (Bryan, 2026-11-01: "use the house translator unit")`);
   const item: OutputDoc = {
-    _id: id, _key: `!items!${id}`, name: "Translator Unit", type: "droidSystem", effects: [], folder: null, sort: 0,
+    _id: id, _key: `!items!${id}`, name: "Translator Unit", type: "droidSystem", ...(img ? { img } : {}), effects: [], folder: null, sort: 0,
     system: { description: lines.map((t) => `<p>${t}</p>`).join(""), group: "translator", cost, requires: "", installed: false },
     flags: { holocron: { sourceBook: "" } },
   };

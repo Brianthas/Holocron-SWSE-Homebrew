@@ -3,6 +3,7 @@
   "_key": "!items!iUGpVFRiFF3csam1",
   "name": "Computer Interface Visor",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/computer-interface-visor.webp",
   "system": {
     "description": "<p>Worn across the eyes and connected to a computer system, the Computer Interface Visor provides the wearer with a heads-up display that displays relevant data laid over one's normal vision. A Computer Interface Visor translates complex computer algorithms into easy-to-understand symbols and words, allowing the wearer to attempt Trained-only applications of the Use Computer Skill even if Untrained. The Computer Interface Visor also provides a +2 Equipment bonus on Use Computer checks. A Computer Interface Visor cannot be worn at the same time as Armor with a helmet or any other device worn on the head. </p>",
     "quantity": 1,

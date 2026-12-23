@@ -3,6 +3,7 @@
   "_key": "!items!kvUe1RS2h6yaAJp0",
   "name": "Power Recharger",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/power-recharger.webp",
   "system": {
     "description": "<p>A Power Recharger is used to recharge a Power Pack or Energy Cell. The recharge process takes 4 hours, and only one Power Pack or Energy Cell may be recharged at a time. A Power Recharger holds enough power to recharge 100 Power Packs or Energy Cells, but is normally connected to a ship's or building's power supply, allowing it unlimited recharge capacity. </p>",
     "quantity": 1,

@@ -3,6 +3,7 @@
   "_key": "!items!r973frp48PHqfSB6",
   "name": "Hand",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/hand.webp",
   "system": {
     "description": "<p>A Droid is considered to have a true Hand if its gripping Appendage includes at least three digits, one of which is opposable. Factory-model 3PO Series Protocol Droids and B1 Series Battle Droids come equipped with Hands.</p>",
     "group": "appendage",

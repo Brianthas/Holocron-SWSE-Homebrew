@@ -3,6 +3,7 @@
   "_key": "!items!ZeKLHtfeWdLbK6xW",
   "name": "Ooglith Masquer",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/ooglith-masquer.webp",
   "system": {
     "description": "<p>An Ooglith Masquer grants a Yuuzhan Vong a +5 Equipment bonus on Deception checks when disguising themselves as a Human. Putting on or removing an Ooglith Masquer requires a Full-Round Action and moves the wearer -3 steps on the Condition Track. (These steps may be recovered normally). </p>",
     "quantity": 1,

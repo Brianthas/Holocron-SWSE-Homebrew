@@ -133,7 +133,7 @@
       {{#if editMode}}{{#unless levelUp}}<button type="button" class="btn primary" data-action="levelUpStart">Level up</button>{{/unless}}{{/if}}</div>
     {{#each progression}}
     <div class="level-row" data-level="{{level}}">
-      <div class="lvl">Level {{level}}<small>{{className}} {{classLevel}}</small></div>
+      <div class="lvl">{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}<div>Level {{level}}<small>{{className}} {{classLevel}}</small></div></div>
       <div class="slots">
         {{#if hpEdit}}
         <span class="slot hp-edit"><span class="kind">Hit points</span>
@@ -169,7 +169,7 @@
 
     {{#if levelUp}}
     <div class="level-row levelup-row" data-level-up="{{levelUp.step}}">
-      <div class="lvl">Level {{levelUp.level}}<small>{{#if (eq levelUp.step "hp")}}{{levelUp.name}}{{else}}Choose a class{{/if}}</small></div>
+      <div class="lvl"><div>Level {{levelUp.level}}<small>{{#if (eq levelUp.step "hp")}}{{levelUp.name}}{{else}}Choose a class{{/if}}</small></div></div>
       <div class="slots">
         {{#if (eq levelUp.step "class")}}
           {{#each levelUp.taken}}<button type="button" class="btn" data-action="levelClass" data-class-id="{{id}}">{{name}} {{nextLevel}}</button>{{/each}}

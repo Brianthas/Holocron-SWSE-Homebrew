@@ -3,6 +3,7 @@
   "_key": "!items!NCKh0r0UOGaBQG8D",
   "name": "Blank Datacards",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/blank-datacards.webp",
   "system": {
     "description": "<p>A data card is a simple storage device with an Intelligence score of 2. Intended solely as external storage for a computer, it has no interface for direct display, editing, or entry of data. The listed cost and weight is for a set of 10 Datacards. </p>",
     "quantity": 1,

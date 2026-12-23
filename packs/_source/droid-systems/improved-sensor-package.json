@@ -3,6 +3,7 @@
   "_key": "!items!oTbcLYAsMw8e9SQr",
   "name": "Improved Sensor Package",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/improved-sensor-package.webp",
   "system": {
     "description": "<p>A droid with an Improved Sensor Package gains a +2 Equipment bonus to Perception checks. In addition, the droid gains Low-Light Vision, ignoring Concealment (but not Total Concealment) from darkness.</p>",
     "group": "sensor",

@@ -3,6 +3,7 @@
   "_key": "!items!4Hi1IdmDlU3jCNj2",
   "name": "Tool",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/tool.webp",
   "system": {
     "description": "<p>Tool Appendages are somewhat sturdier than Instruments. A Droid must make a DC 15 Dexterity check to lift, carry, or drag objects for which its Tools were not designed. The GM might rule that particularly delicate objects have a higher DC. If the check fails, the Droid drops the object.</p><p>Weapons mounted on a Droid are considered Tool Appendages unless otherwise noted. A Tool Appendage does not include the cost of the Tool or Weapon mounted on it.</p>",
     "group": "appendage",

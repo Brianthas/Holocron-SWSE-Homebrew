@@ -258,6 +258,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         return {
           level,
           className: cls?.name ?? "Missing class",
+          img: ownPicture(cls?.img),
           classLevel: s.progression.slice(0, level).filter((e) => e.class === entry.class).length,
           hitPoints: i === 0 ? `${(cls?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0} (level 1)` : entry.hitPoints ? `${entry.hitPoints} (1d${die || "?"})` : "",
           hpEdit: editMode && i > 0 && die ? { die, average: averageHitDie(die), value: entry.hitPoints || "" } : null,
@@ -410,14 +411,14 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       kit: bar(s.slotsUsed.kit, s.slots.kit, "Kit slots"),
       weapons: of("weapon").map((i) => ({ ...carried(i as Item.Implementation), img: i.img })),
       equipment: await Promise.all(of("equipment").map(async (i) => ({
-        ...carried(i as Item.Implementation), info: this.#expanded.has(i.id ?? "") ? await equipmentInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
+        ...carried(i as Item.Implementation), img: ownPicture(i.img), info: this.#expanded.has(i.id ?? "") ? await equipmentInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))),
       armor: await Promise.all(of("armor").map(async (i) => ({
         id: i.id, name: i.name, img: i.img, worn: (i.system as { worn?: boolean }).worn === true, unproficient: !s.armorProficient,
         info: this.#expanded.has(i.id ?? "") ? await armorInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))),
       droidSystems: droid ? await Promise.all(of("droidSystem").map(async (i) => ({
-        id: i.id, name: i.name, installed: (i.system as { installed?: boolean }).installed === true,
+        id: i.id, name: i.name, img: ownPicture(i.img), installed: (i.system as { installed?: boolean }).installed === true,
         info: this.#expanded.has(i.id ?? "") ? await recordInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))) : null,
       credits: s.credits,

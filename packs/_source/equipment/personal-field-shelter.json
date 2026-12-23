@@ -3,6 +3,7 @@
   "_key": "!items!lPb6eX5mv9oZ3HHt",
   "name": "Personal Field Shelter",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/personal-field-shelter.webp",
   "system": {
     "description": "<p>The Personal Field Shelter allows soldiers to have protection from the weather without having to carry a huge amount of weight. When activated, this small package expands to create a small, narrow tent large enough to hold a single Medium character. As long as the character remains sealed inside, the Personal Field Shelter provides a +10 Equipment bonus to the user's Fortitude Defense against Extreme Temperatures. For one hour, the Personal Field Shelter can also provide a breathable atmosphere, protecting against inhaled Poisons, including poisonous Atmospheres. Special filements on the exterior of the Personal Field Shelter help it blend with surroundings, granting a +2 Equipment bonus to Stealth checks. </p>",
     "quantity": 1,

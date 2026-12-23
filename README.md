@@ -61,7 +61,7 @@ for, on a duplicate id, and on a file in an output pack it did not write (`--pru
 `tools/convert/out/report.json` lists every document left out, with the rule that removes it.
 
 `npm run packs:validate` checks `packs/_source` as it stands, converted or edited by hand: ids,
-keys and file names; that every weapon, armor, Force power, feat and talent names a picture in `static/icons`; item types against `system.json`; one system shape per type; every effect
+keys and file names; that every weapon, armor, piece of equipment, droid system, class, Force power, feat and talent names a picture in `static/icons`; item types against `system.json`; one system shape per type; every effect
 change against the change types, phases, selectors and grants the engine reads, and its bonus type
 against the item's own text; references between packs (a class's trees, talents and starting feat,
 a technique's power); the base classes against the house class table; and no text the description

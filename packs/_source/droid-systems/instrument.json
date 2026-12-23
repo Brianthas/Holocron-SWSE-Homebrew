@@ -3,6 +3,7 @@
   "_key": "!items!3eSUvRwfhgOtIr1P",
   "name": "Instrument",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/instrument.webp",
   "system": {
     "description": "<p>Instruments are a step up from simple Probes. They might be designed to accomplish specific tasks. For example, a Droid with a hypodermic syringe as its sole Appendage can use the syringe for its intended purpose, but otherwise can only push objects with it.</p><p>A few Instruments are designed to clamp, and can thus hold objects, but they are generally delicate. A Droid using an instrument of this nature has a Carrying Capacity as if its Strength score were one-quarter of its actual value.</p>",
     "group": "appendage",

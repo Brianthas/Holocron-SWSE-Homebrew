@@ -3,6 +3,7 @@
   "_key": "!items!Uf5K0F1eqzKeaAQj",
   "name": "Blaster Recharge Interface",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/blaster-recharge-interface.webp",
   "system": {
     "description": "<p>This Hand accessory enables a Droid to recharge a standard Power Pack for it's master. As a Swift Action, the Droid can plug in and transfer energy to the Power Pack. Recharging a Power Pack depletes energy from the Droid. For each recharge, the Droid loses Hit Points equal to one of the blaster's damage-dice type. Thus, a Droid recharging a Power Pack for a Heavy Blaster Pistol (3d8) takes 8 points of damage (since the die type is d8).</p>",
     "group": "miscellaneous",

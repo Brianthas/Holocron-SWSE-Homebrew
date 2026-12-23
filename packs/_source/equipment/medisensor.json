@@ -3,6 +3,7 @@
   "_key": "!items!wQ4c2JPtU97tH545",
   "name": "Medisensor",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/medisensor.webp",
   "system": {
     "description": "<p>Sweeping this small, handheld sensor over the subject's body produces a summary of the patient's vital signs. An MDS-50 Medisensor can be used as a Swift Action on an adjacent creature or character, providing the user with the target's current hit points, its place on the Condition Track, and the presence of (but no specifics on) Diseases, Poison, or Radiation exposure. </p>",
     "quantity": 1,

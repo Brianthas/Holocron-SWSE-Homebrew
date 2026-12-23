@@ -3,6 +3,7 @@
   "_key": "!items!Vj9EbrKO6pwTfdbx",
   "name": "Stabilized Mount",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/stabilized-mount.webp",
   "system": {
     "description": "<p><b>Requires:</b> Tool Appendage</p><p>For five times the listed cost and weight, a Tool Appendage can be stabilized so that it can hold a larger Weapon. This allows the Droid to use that Weapon as if it was wielded in two hands.</p>",
     "group": "appendage",

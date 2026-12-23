@@ -3,6 +3,7 @@
   "_key": "!items!qwyIPPZb40J51Dkb",
   "name": "Probe",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/probe.webp",
   "system": {
     "description": "<p>Few Droids have no actual manipulators. The bare minimum is a Probe that can push or pull objects.</p>",
     "group": "appendage",

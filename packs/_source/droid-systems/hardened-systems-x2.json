@@ -3,6 +3,7 @@
   "_key": "!items!Q8oezTl9YlQ58KnG",
   "name": "Hardened Systems (x2)",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/hardened-systems-x2.webp",
   "system": {
     "description": "<p>Droids of Large or greater size can be designed to have internal armor and redundant systems that enable it to continue functioning despite heavy damage</p>",
     "group": "hardened",

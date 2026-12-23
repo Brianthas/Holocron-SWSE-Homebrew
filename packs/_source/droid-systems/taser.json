@@ -3,6 +3,7 @@
   "_key": "!items!ZbdRO6gKtxtmrSDh",
   "name": "Taser",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/taser.webp",
   "system": {
     "description": "<p>Many star systems prohibit Droids from carrying lethal weapons or having such systems installed without the proper permits. A Taser is a nonlethal projectile weapon that Droids can use to defend themselves. It fires two small projectiles attached to long, thin wires that deliver an electric charge that incapacitates an organic target's nervous and muscular systems. If the target is a Droid, the electric current acts like an Ion gun and interferes with the Droid's systems. Additionally, a Taser can be used as a melee weapon like an Electroshock Probe.</p>",
     "group": "miscellaneous",

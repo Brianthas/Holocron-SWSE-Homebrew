@@ -3,6 +3,7 @@
   "_key": "!items!JaO3fck8hhgedV4H",
   "name": "Chain",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/chain.webp",
   "system": {
     "description": "<p>This 3-meter (2-square) length of Chain has Damage Reduction of 10, and 5 hit points. It has a Strength score of 44, can safely support over 5 metric tons of weight, and it can be broken with a DC 32 Strength check. </p>",
     "quantity": 1,

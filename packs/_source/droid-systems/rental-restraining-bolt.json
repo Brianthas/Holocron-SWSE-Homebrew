@@ -3,6 +3,7 @@
   "_key": "!items!CS9FnBrH2JphnP3z",
   "name": "Rental Restraining Bolt",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/rental-restraining-bolt.webp",
   "system": {
     "description": "<p>Some beings cannot afford to own a Droid. The Rental Restraining Bolt works like a standard Restraining Bolt, except it also has a Credit Reader. The user must deposit a specific number of credits to the Credit Reader on the Rental Restraining Bolt to control the Droid for a specified time. At the end of that time, the Droid deactivates and does not reactivate until sufficient credits are again deposited.</p>",
     "group": "miscellaneous",

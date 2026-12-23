@@ -3,6 +3,7 @@
   "_key": "!items!xFQpbWKOgSQ5Pg88",
   "name": "Radiation Detector",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/radiation-detector.webp",
   "system": {
     "description": "<p>Worn on the wrist or on the front of Armor or uniforms, a Radiation Detector alerts the user to the presence of Radiation within 6 squares. The Radiation Detector gives a color code indicating the strength of Radiation and, additionally, can be set to provide either a vibrating or an audible alarm. </p>",
     "quantity": 1,

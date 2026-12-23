@@ -54,6 +54,10 @@ const blocks = (root) => [...root.querySelectorAll(".feat-info > [data-block]")]
 const slots = () => ({ ...actor.system.slotsUsed });
 
 check("every row starts closed", !own('[data-list="equipment"] .detail') && own('[data-list="equipment"]').children.length === 5);
+const pictured = (img) => (img?.complete && img.naturalWidth === 256 ? img.getAttribute("src").split("/").slice(-2).join("/") : null);
+const rowPictures = () => [...own('[data-list="equipment"]').querySelectorAll(".list-row .item-img")].map(pictured);
+await until(() => rowPictures().every(Boolean));
+check("each row has its item's own picture, loaded", rowPictures().join() === "equipment/all-temperature-cloak.webp,equipment/computer-spike.webp,equipment/glow-rod.webp,equipment/power-gloves.webp,equipment/security-kit.webp", { pictures: rowPictures() });
 await expand("Security Kit");
 const kit = { facts: facts(detail("Security Kit")), blocks: blocks(detail("Security Kit")).map((b) => b.dataset.block).join(), text: squash(block(detail("Security Kit"), "text")) };
 check("Security Kit's name opens its row: how many, its size with the slots it uses now, its cost and its text",
@@ -118,8 +122,9 @@ const sheet = cloak.sheet;
 await until(() => sheet.rendered && sheet.element?.querySelector(".hc-item-body"));
 const at = (selector) => sheet.element.querySelector(selector);
 const tags = () => [...at(".hc-item-band .tags").children].map(squash).join();
-check("its window shows the same sections as its row, and where it is under its name", blocks(sheet.element).map(squash).join("|") === blocks(detail("All-Temperature Cloak")).map(squash).join("|") && blocks(sheet.element).length === 2 && tags() === "Equipment,Carried" && at(".hc-item-band svg path"),
-  { blocks: blocks(sheet.element).map((b) => b.dataset.block), tags: tags() });
+await until(() => pictured(at(".hc-item-band img")));
+check("its window shows the same sections as its row, its picture, and where it is under its name", blocks(sheet.element).map(squash).join("|") === blocks(detail("All-Temperature Cloak")).map(squash).join("|") && blocks(sheet.element).length === 2 && tags() === "Equipment,Carried" && pictured(at(".hc-item-band img")) === "equipment/all-temperature-cloak.webp",
+  { blocks: blocks(sheet.element).map((b) => b.dataset.block), tags: tags(), picture: at(".hc-item-band img")?.getAttribute("src") });
 at('[data-action="stepQuantity"][data-step="1"]').click();
 await until(() => cloak.system.quantity === 2 && facts(sheet.element).Quantity === "- 2 +");
 check("the window's own + adds one too", cloak.system.quantity === 2 && facts(detail("All-Temperature Cloak")).Quantity === "- 2 +", { quantity: cloak.system.quantity });

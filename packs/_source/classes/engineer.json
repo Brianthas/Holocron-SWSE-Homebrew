@@ -3,6 +3,7 @@
   "_key": "!items!8MgQqkxmxVbBIWlQ",
   "name": "Engineer",
   "type": "class",
+  "img": "systems/holocron/icons/classes/engineer.webp",
   "system": {
     "description": "<p>Consolidates the Improviser, Military Engineer, Outlaw, and Saboteur prestige classes. Grants access to the Improviser, Military Engineer, Misfortune, Outlaw, Outlaw Tech, Procurement, Sabotage, Slicer, and Turret talent trees.</p><p>At 1st level, chooses one of Destructive, Field-Created Weapon, Fugitive, or No Tools Required as a free class ability. The others may be taken as talents.</p>",
     "category": "prestige",

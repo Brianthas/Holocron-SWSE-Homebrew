@@ -3,6 +3,7 @@
   "_key": "!items!wl7rDVzMzDgQ348P",
   "name": "Fusion Lantern",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/fusion-lantern.webp",
   "system": {
     "description": "<p>A hand-held light source larger than a Glow Rod, the Fusion Lantern produces light and heat. The light spreads out from the lantern, producing illumination in a 6-square radius. </p>",
     "quantity": 1,

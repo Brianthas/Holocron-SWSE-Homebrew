@@ -3,6 +3,7 @@
   "_key": "!items!agDEd1yFwubPfBsB",
   "name": "Antitheft Comlink Locator",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/antitheft-comlink-locator.webp",
   "system": {
     "description": "<p>Some Droids are equipped with Internal Comlinks to broadcast messages. However, these devices require the Droid to speak out loud, and in some situations such an act is inadvisable. A Droid equipped with an Antitheft Comlink Locator can send a distress signal to its master's Comlink with no apparent activity by the Droid. The distress signal broadcasts no information, but it can it be tracked. The signal continues to broadcast if the Droid is deactivated, but it shuts down if the Droid is destroyed.</p>",
     "group": "miscellaneous",

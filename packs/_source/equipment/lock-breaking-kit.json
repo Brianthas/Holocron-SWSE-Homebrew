@@ -3,6 +3,7 @@
   "_key": "!items!d5F9eeCG46ig5HaJ",
   "name": "Lock Breaking Kit",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/lock-breaking-kit.webp",
   "system": {
     "description": "<p>Highly Illegal and favored by shipjackers and pirates, a Lock Breaking Kit is like a Tool Kit in many ways but has some very advanced and highly specialized tools. A Lock Breaking Kit grants the user a +5 Equipment bonus on all Mechanics and Use Computer checks to bypass doors and airlocks on a Starship. </p>",
     "quantity": 1,

@@ -3,6 +3,7 @@
   "_key": "!items!eZorOfJuHVaZ1SXW",
   "name": "Datapad",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/datapad.webp",
   "system": {
     "description": "<p>These handheld personal computers serve as notebooks, day planners, calculators, and sketchpads. In addition to performing basic computer functions, Datapads can interface with larger computer networks directly or via Comlink.</p><p>A Datapad is a computer with an Intelligence score of 12. Basic Datapads also exist (Intelligence 10, 100 credits), but they are actually just storage devices with display, input, and editing capability; they have no ability to run programs.</p>",
     "quantity": 1,

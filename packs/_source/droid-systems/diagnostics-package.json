@@ -3,6 +3,7 @@
   "_key": "!items!aQ0SIckdNF4n0nL1",
   "name": "Diagnostics Package",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/diagnostics-package.webp",
   "system": {
     "description": "<p>Some Droids are equipped to perform diagnostics, either as an aid to a technician, or as a general safety feature. The Diagnostics Package give a Droid a +2 Equipment bonus on Mechanics checks to diagnose problems.</p>",
     "group": "miscellaneous",

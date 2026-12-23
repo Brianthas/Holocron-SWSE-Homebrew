@@ -3,6 +3,7 @@
   "_key": "!items!KEOWbI7JRRrRpW2S",
   "name": "All-Temperature Cloak",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/all-temperature-cloak.webp",
   "system": {
     "description": "<p>This wrap-around cloak protects its wearer from the elements, providing +5 Equipment bonus to its wearer's Fortitude Defense against extreme heat or cold. </p>",
     "quantity": 1,

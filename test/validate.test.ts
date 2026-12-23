@@ -50,9 +50,9 @@ describe("the validator's document checks", () => {
     expect(broken(TOUGHNESS, (d) => { d._key = "!items!AAAAAAAAAAAAAAAA"; })).toEqual(['feats/toughness.json: _key "!items!AAAAAAAAAAAAAAAA" does not match _id']);
   });
   it("rejects a type system.json does not register, and one that differs from its pack", () => {
-    expect(broken("equipment/medpac.json", (d) => { d.type = "feet"; })).toEqual([
-      'equipment/medpac.json: type "feet" is not an item type in system.json',
-      'equipment/medpac.json: type "feet" in a pack of equipment',
+    expect(broken(TOUGHNESS, (d) => { d.type = "feet"; delete d.img; })).toEqual([
+      'feats/toughness.json: type "feet" is not an item type in system.json',
+      'feats/toughness.json: type "feet" in a pack of feat',
     ]);
   });
   it("rejects an extra top-level key", () => {
@@ -60,16 +60,15 @@ describe("the validator's document checks", () => {
       "feats/toughness.json: top-level keys _id,_key,effects,flags,folder,img,name,ownership,sort,system,type, expected _id,_key,effects,flags,folder,img,name,sort,system,type",
     ]);
   });
-  it("rejects an item of a type with pictures that has none, one whose file is missing, and a picture on another type", () => {
-    const keys = "_id,_key,effects,flags,folder,name,sort,system,type";
-    const withImg = "_id,_key,effects,flags,folder,img,name,sort,system,type";
+  const keys = "_id,_key,effects,flags,folder,name,sort,system,type";
+  const withImg = "_id,_key,effects,flags,folder,img,name,sort,system,type";
+  it.each(["weapons/staff.json", "force-powers/move-object.json", TOUGHNESS, "talents/fortune--dumb-luck.json", "classes/jedi.json", "equipment/medpac.json", "droid-systems/claw.json"])("rejects %s without its picture", (at) => {
+    expect(broken(at, (d) => { delete d.img; })).toEqual([`${at}: top-level keys ${keys}, expected ${withImg}`]);
+  });
+  it("rejects a picture whose file is missing, and one on a type without pictures", () => {
     const img = "systems/holocron/icons/weapons/lightsaber-pink.webp";
-    expect(broken("weapons/staff.json", (d) => { delete d.img; })).toEqual([`weapons/staff.json: top-level keys ${keys}, expected ${withImg}`]);
-    for (const at of ["force-powers/move-object.json", TOUGHNESS, "talents/fortune--dumb-luck.json"]) {
-      expect(broken(at, (d) => { delete d.img; })).toEqual([`${at}: top-level keys ${keys}, expected ${withImg}`]);
-    }
     expect(broken("weapons/staff.json", (d) => { d.img = img; })).toEqual([`weapons/staff.json: no picture "${img}" in static/icons`]);
-    expect(broken("classes/jedi.json", (d) => { d.img = "systems/holocron/icons/dying.svg"; })).toEqual([`classes/jedi.json: top-level keys ${withImg}, expected ${keys}`]);
+    expect(broken("species/bothan.json", (d) => { d.img = "systems/holocron/icons/dying.svg"; })).toEqual([`species/bothan.json: top-level keys ${withImg}, expected ${keys}`]);
   });
   it("rejects a file name the converter would not write", () => {
     expect(broken(TOUGHNESS, () => {}, "toughness-2.json")).toEqual(["feats/toughness-2.json: file should be toughness.json"]);

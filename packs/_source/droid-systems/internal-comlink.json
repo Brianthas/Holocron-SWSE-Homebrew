@@ -3,6 +3,7 @@
   "_key": "!items!WlnP3IapJjdOZ6Sx",
   "name": "Internal Comlink",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/internal-comlink.webp",
   "system": {
     "description": "<p>The droid is equipped with an integrated Comlink System. It is otherwise identical to the standard Comlink.</p>",
     "group": "communications",

@@ -3,6 +3,7 @@
   "_key": "!items!sHYG3xBTsTeu5ttp",
   "name": "Remote Receiver",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/remote-receiver.webp",
   "system": {
     "description": "<p>This unit allows a Droid to receive instructions from a Remote Processor. Only Droids without internal Processors (such as B1 Series Battle Droids) can be fitted with <strong>Remote Receivers</strong>. A <strong>Remote Receiver</strong> can only be connected to one Remote Processor at a time. Changing the connection to a different Remote Processor requires a DC 20 Mechanics check and a Tool Kit.</p>",
     "group": "processor",

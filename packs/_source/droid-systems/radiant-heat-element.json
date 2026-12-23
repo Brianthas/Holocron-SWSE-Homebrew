@@ -3,6 +3,7 @@
   "_key": "!items!7G1WAIbvvLHQe4ay",
   "name": "Radiant Heat Element",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/radiant-heat-element.webp",
   "system": {
     "description": "<p>This Droid Accessory enables a Droid to radiate heat from its torso, providing warmth necessary for a master's survival in the wilderness or in deep space. The heat can be adjusted to provide ambient warmth or to boil water and cook food on the Droid's exterior. The Radiant Heating Element can also be used by the Droid as a defensive tool. When the Radiant Heat Element is on its highest setting, any character ending its turn in a square adjacent to the Droid takes 1d4 Fire damage from the Droid. The Droid itself takes 1 point of damage from the heat each turn.</p>",
     "group": "miscellaneous",

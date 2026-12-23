@@ -3,6 +3,7 @@
   "_key": "!items!fG2XBaNoU6uxixB6",
   "name": "Surgery Kit",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/surgery-kit.webp",
   "system": {
     "description": "<p>This small kit contains the instruments a character needs to perform Surgery on a wounded character using the Treat Injury skill. You must be Trained in the Treat Injury skill to perform Surgery using a Surgery Kit. </p>",
     "quantity": 1,

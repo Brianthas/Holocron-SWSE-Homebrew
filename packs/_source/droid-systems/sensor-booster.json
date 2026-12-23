@@ -3,6 +3,7 @@
   "_key": "!items!KhG14q9k2wchV4hy",
   "name": "Sensor Booster",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/sensor-booster.webp",
   "system": {
     "description": "<p>Probe Droids try to coax a little more range out of their sensor equipment to get that extra amount of information about the area they are scanning. A Sensor Booster is a Droid Accessory that extends the range of its sensors to a maximum of 2 kilometers, if the Droid has a Sensor Pack installed.</p>",
     "group": "sensor",

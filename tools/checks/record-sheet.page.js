@@ -39,15 +39,17 @@ const facts = (root) => Object.fromEntries([...block(root, "facts")?.querySelect
 const adds = (root) => [...block(root, "adds")?.querySelectorAll("li") ?? []].map((li) => squash(li));
 const blocks = (root) => [...root?.querySelectorAll(".feat-info > [data-block]") ?? []].map((b) => b.dataset.block).join();
 
+const pictured = (img) => (img?.complete && img.naturalWidth === 256 ? img.getAttribute("src").split("/").slice(-2).join("/") : null);
 /** Opens a compendium item's own window, reads it and closes it. */
 const packed = async (packName, name) => {
   const pack = game.packs.get(`holocron.${packName}`);
   const { sheet } = await pack.getDocument(pack.index.getName(name)._id);
   await sheet.render({ force: true });
   await until(() => sheet.element?.querySelector(".feat-info"));
+  await until(() => !sheet.element.querySelector(".hc-item-band img") || pictured(sheet.element.querySelector(".hc-item-band img")));
   const root = sheet.element;
   const seen = {
-    blocks: blocks(root), facts: facts(root), adds: adds(root), tags: [...root.querySelectorAll(".hc-item-band .tags > *")].map(squash).join(), lock: Boolean(root.querySelector(".lock")), icon: Boolean(root.querySelector(".hc-item-band svg path")),
+    picture: pictured(root.querySelector(".hc-item-band img")), blocks: blocks(root), facts: facts(root), adds: adds(root), tags: [...root.querySelectorAll(".hc-item-band .tags > *")].map(squash).join(), lock: Boolean(root.querySelector(".lock")), icon: Boolean(root.querySelector(".hc-item-band svg path")),
     traits: [...block(root, "traits")?.querySelectorAll(".text > b") ?? []].map(squash), give: squash(root.querySelector('[data-action="give"]')), text: (squash(block(root, "text")) ?? "").length,
     scrolls: getComputedStyle(root.querySelector(".hc-item-body")).overflowY,
   };
@@ -65,6 +67,7 @@ check("a class opens to its Hit Die, level-1 numbers, proficiencies, starting fe
   && knight.facts["Force techniques"] === "At levels 2, 4, 6, 8 and 10" && !knight.facts["Starting feat"] && knight.tags === "Prestige class" && jedi.blocks === "facts,text", { jedi, knight });
 const unit = await packed("droid-systems", "Translator Unit");
 check("a droid system opens to its type, cost, bonus and text", unit.facts.Type === "Translator Units" && unit.facts.Cost === "5,000 credits" && unit.adds.join() === "•+4 INT for languages" && unit.tags === "Droid system", unit);
+check("a class's and a droid system's window has its own picture, loaded", jedi.picture === "classes/jedi.webp" && knight.picture === "classes/jedi-knight.webp" && unit.picture === "droid-systems/translator-unit.webp", [jedi.picture, knight.picture, unit.picture]);
 const features = [await packed("force-techniques", "Advanced Vital Transfer"), await packed("force-secrets", "Corrupted Power"), await packed("force-regimens", "Awaken Force Sensitivity")];
 check("a Force technique opens to its power and text; a secret and a regimen to their text", features.map((f) => f.tags).join() === "Force technique,Force secret,Force regimen" && features[0].facts.For === "Vital Transfer" && features.map((f) => f.blocks).join("|") === "facts,text|text|text"
   && features.every((f) => f.text > 100), features);
@@ -83,6 +86,8 @@ const own = (selector) => actor.sheet.element.querySelector(selector);
 const translator = actor.items.getName("Translator Unit");
 const row = () => own(`[data-list="droidSystems"] [data-item-id="${translator.id}"].list-row`);
 const detail = () => row().querySelector(".detail");
+await until(() => pictured(row().querySelector(".item-img")));
+check("its row has its own picture", pictured(row().querySelector(".item-img")) === "droid-systems/translator-unit.webp", { picture: row().querySelector(".item-img")?.getAttribute("src") });
 row().querySelector('button.nm[data-action="expand"]').click();
 await until(() => detail());
 const told = [adds(detail())[0]];
@@ -125,6 +130,9 @@ await sheet.close();
 own('[data-action="browse"][data-target="droid"]').click();
 const browser = () => document.querySelector("#holocron-browser");
 await until(() => browser()?.querySelector(".result-row"));
+const types = browser().querySelector(".cb-filters .minseg");
+const cut = [...types.children].filter((b) => b.getBoundingClientRect().right > types.closest(".fgroup").getBoundingClientRect().right + 1).map(squash);
+check("a droid's four equipment types all fit the filter column", types.children.length === 4 && !cut.length, { types: types.children.length, cut });
 const press = async (selector, ready) => { browser().querySelector(selector).click(); await until(ready); };
 const search = async (name) => {
   const input = browser().querySelector('input[name="q"]');

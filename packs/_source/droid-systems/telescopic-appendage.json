@@ -3,6 +3,7 @@
   "_key": "!items!gIQmEstofoVzo1oX",
   "name": "Telescopic Appendage",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/telescopic-appendage.webp",
   "system": {
     "description": "<p>The Droid has an Appendage that reaches farther from its body than normal. A Telescopic Appendage has twice the normal Reach for the Droid's size. For example, a Medium Droid with a Telescopic Appendage has a reach of 2 squares.</p>",
     "group": "appendage",

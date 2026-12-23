@@ -3,6 +3,7 @@
   "_key": "!items!QTrJZMHV5jdzQCUm",
   "name": "Shock Gloves",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/shock-gloves.webp",
   "system": {
     "description": "<p>Adds one die to your unarmed damage.</p>",
     "quantity": 1,

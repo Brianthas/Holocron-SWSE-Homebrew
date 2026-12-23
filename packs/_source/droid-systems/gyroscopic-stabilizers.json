@@ -3,6 +3,7 @@
   "_key": "!items!5etURb0nn97Dn1ca",
   "name": "Gyroscopic Stabilizers",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/gyroscopic-stabilizers.webp",
   "system": {
     "description": "<p>Using an integrated system of gyroscopes, hydraulics, and high-speed processing, this system gives a Droid greater stability. The Droid gains a +5 stability bonus to checks and Defenses to resist attempts to knock it Prone. This bonus stacks with the bonus provided by the Extra Legs Locomotion System.</p>",
     "group": "locomotion",

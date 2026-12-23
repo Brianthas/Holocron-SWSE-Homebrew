@@ -3,6 +3,7 @@
   "_key": "!items!daruEn0XM5KftOwY",
   "name": "Personal Holoprojector",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/personal-holoprojector.webp",
   "system": {
     "description": "<p>A handheld, personal hologram transmitter can be used to view real-time or recorded three-dimensional images or to pass the information through a Comlink connection. This storage device has an Intelligence score of 2, and enough memory to store about 1 hour of a Holo recording, or 1000 Holo images. </p>",
     "quantity": 1,

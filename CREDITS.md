@@ -33,10 +33,11 @@ The files are in `static/fonts`, each with its licence and copyright notice.
 The weapon, armor and Force power pictures in `static/icons` were drawn in code for Holocron and contain no
 third-party art. The unarmed attack's picture is one of Foundry's own, used from Foundry.
 
-The feat and talent pictures (`static/icons/feats`, `static/icons/talents`) are shapes from
+The feat, talent, class, equipment and droid system pictures (`static/icons/feats`, `talents`, `classes`,
+`equipment`, `droid-systems`) are shapes from
 [game-icons.net](https://game-icons.net), licensed under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) except where marked CC0. Changes: each shape is
-coloured, lit and set on a drawn background. Icons made by:
+coloured, lit and set on a drawn background. The Jedi and Jedi Master shapes are Holocron's own. Icons made by:
 
 - Andy Meneely (<http://www.se.rit.edu/~andy/>)
 - Carl Olsen (<https://twitter.com/unstoppableCarl>)
@@ -48,7 +49,9 @@ coloured, lit and set on a drawn background. Icons made by:
 - John Colburn (<http://ninmunanmu.com>)
 - Lorc (<http://lorcblog.blogspot.com>)
 - Lord Berandas (<http://berandas.deviantart.com>)
+- Lucas
 - Pierre Leducq
+- PriorBlue
 - Quoting
 - Sbed (<http://opengameart.org/content/95-game-icons>)
 - Skoll

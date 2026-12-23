@@ -3,6 +3,7 @@
   "_key": "!items!JrBKlcfWNEFfYd4k",
   "name": "HiBaka 2000 Mem-Stik",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/hibaka-2000-mem-stik.webp",
   "system": {
     "description": "<p>Frequently used by slicers to smuggle valuable information past security guards and police, the HiBaka 2000 Mem-Stik is a tiny piece of hardware that holds a moderate amount of information without taking up too much space. Though a Mem-Stik does not have enough space to carry computer programs, it can hold simple text, image, and video data (As well as under 1 minute of Holographic data). A Mem-Stik is Fine in size, and can be hidden inside the Power Pack slot of a standard Blaster Pistol (Granting a +10 Equipment bonus to Stealth checks to hide the Mem-Stik). A blaster that has a Mem-Stik in it's Power Pack slot cannot be fired without first reinserting the Power Pack. </p>",
     "quantity": 1,

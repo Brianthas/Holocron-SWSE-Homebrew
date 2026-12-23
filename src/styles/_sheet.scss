@@ -281,6 +281,8 @@
 
     &.on { background: var(--hc-accent); border-color: var(--hc-accent-text); }
   }
+  // Dark behind it: Foundry's own icons are white with no background.
+  .item-img { flex: none; width: 28px; height: 28px; border: 0; border-radius: 4px; object-fit: cover; background: #1b1a22; }
   .list { display: grid; }
   .list-row {
     display: grid;
@@ -294,8 +296,6 @@
     &:hover { background: var(--hc-accent-soft); }
     .main { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
     .nm { font-weight: 600; }
-    // Dark behind it: Foundry's own icons are white with no background.
-    .item-img { flex: none; width: 28px; height: 28px; border: 0; border-radius: 4px; object-fit: cover; background: #1b1a22; }
     // The picture beside an attack's lines, not on the first of them.
     .main.attack { flex-wrap: nowrap; }
     .attack .item-img { width: 34px; height: 34px; }
@@ -503,8 +503,8 @@
 
   // Progression (mockup 1's level rows; feat and talent slots come with the compendium browser).
   .card[data-card="progression"] { grid-column: 1 / -1; }
-  .level-row { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--hc-border); }
-  .level-row .lvl { font: 700 13px var(--hc-font-display); }
+  .level-row { display: grid; grid-template-columns: 126px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--hc-border); }
+  .level-row .lvl { display: flex; align-items: flex-start; gap: 8px; font: 700 13px var(--hc-font-display); }
   .level-row .lvl small { display: block; font: 500 11px var(--hc-font-body); color: var(--hc-muted); }
   .slots { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .slot {

@@ -343,6 +343,8 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   const level1 = slotsAt(1);
   check("level 1 Jedi on a Human: the starting feat Force Sensitivity is granted, with empty species feat, feat and talent slots",
     JSON.stringify(level1) === '["Starting feat: Force Sensitivity (granted)","Species feat: Choose","Feat: Choose","Talent: Choose"]' && Boolean(probe.items.getName("Force Sensitivity")), { level1 });
+  const levelPicture = q('.level-row[data-level="1"] .lvl .item-img')?.getAttribute("src");
+  check("the level's row shows its class's picture", levelPicture === "systems/holocron/icons/classes/jedi.webp", { levelPicture });
 
   // Fill a slot through the browser: the slot's button, then Add on its tab, which closes the window.
   const fill = async (kind, uuid, hook) => {

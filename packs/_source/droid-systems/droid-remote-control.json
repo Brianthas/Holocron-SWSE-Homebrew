@@ -3,6 +3,7 @@
   "_key": "!items!xlIOU3igBi1AYajq",
   "name": "Droid Remote Control",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/droid-remote-control.webp",
   "system": {
     "description": "<p>An advanced version of the Restraining Bolt, the Droid Remote Control allows the owner to use a Droid Caller to move the Droid using its own Locomotion System. The Droid cannot be compelled to use any of its other Droid Systems or possessions. It simply moves as directed at one-half its Speed.</p>",
     "group": "processor",

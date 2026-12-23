@@ -3,6 +3,7 @@
   "_key": "!items!kIyaZhAaxbFu0XYB",
   "name": "Combat Gloves",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/combat-gloves.webp",
   "system": {
     "description": "<p>Adds one die to your unarmed damage.</p>",
     "quantity": 1,

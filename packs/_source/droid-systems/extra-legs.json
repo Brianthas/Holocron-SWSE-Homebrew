@@ -3,6 +3,7 @@
   "_key": "!items!Lexxdv36v04nokUt",
   "name": "Extra Legs",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/extra-legs.webp",
   "system": {
     "description": "<p><b>Requires:</b> Walking Locomotion System</p><p>Walking droids are usually bipedal, but a Walking droid can be built with three or more legs (usually four) to grant the droid extra stability and Carrying Capacity. This doubles the cost of the Walking locomotion system, but the droid's Carrying Capacity is 50% higher than that of a bipedal droid of the same Strength. In addition, the droid gains a +5 stability bonus on checks to resist attempts to knock it Prone.</p>",
     "group": "locomotion",

@@ -3,6 +3,7 @@
   "_key": "!items!qSqbYtAAi3LGK4Br",
   "name": "Glow Rod",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/glow-rod.webp",
   "system": {
     "description": "<p>A Glow Rod is a portable illumination device that projects a beam of light up to 6 squares, providing Visibility. </p>",
     "quantity": 1,

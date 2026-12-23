@@ -3,6 +3,7 @@
   "_key": "!items!8Z3wvSZQuWkrJtEP",
   "name": "Climbing Harness",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/climbing-harness.webp",
   "system": {
     "description": "<p>Providing a measure of safety for a wide array of climbing activities, the Climbing Harness secures the wearer to a climb line, reducing the chances of falling by providing several attachment points for anchor lines, as well as additional options for securing Equipment. A character using a Climbing Harness when making a Climb check falls only when he or she fails the check by 10 or more. </p>",
     "quantity": 1,

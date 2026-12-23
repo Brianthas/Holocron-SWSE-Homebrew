@@ -3,6 +3,7 @@
   "_key": "!items!Nv6Ov3Sh1EeLXvhu",
   "name": "Antisecurity Blades",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/antisecurity-blades.webp",
   "system": {
     "description": "<p>These electronic devices allow a user to bypass force fields, and jam security devices with bursts of high-frequency harmonic interference waves. They function as a Security Kit, and grant a +2 Equipment bonus to Mechanics checks made to Disable Devices. </p>",
     "quantity": 1,

@@ -3,6 +3,7 @@
   "_key": "!items!tyb24IkfliffHSH2",
   "name": "Miniaturized Self-Destruct System",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/miniaturized-self-destruct-system.webp",
   "system": {
     "description": "<p>A miniaturized self-destruct system functions as a normal Self-Destruct System, but it functions as if the droid were two sizes larger. This costs 5 times as much as a normal Self-Destruct System.</p><table>\n <tbody>\n  <tr>\n   <th>DROID SIZE</th>\n   <th>DAMAGE</th>\n  </tr>\n  <tr>\n   <td>Diminutive</td>\n   <td>4d6</td>\n  </tr>\n  <tr>\n   <td>Tiny</td>\n   <td>6d6</td>\n  </tr>\n  <tr>\n   <td>Small</td>\n   <td>8d6</td>\n  </tr>\n  <tr>\n   <td>Medium</td>\n   <td>10d6</td>\n  </tr>\n  <tr>\n   <td>Large or Larger</td>\n   <td>20d6</td>\n  </tr>\n </tbody>\n</table>",
     "group": "miscellaneous",

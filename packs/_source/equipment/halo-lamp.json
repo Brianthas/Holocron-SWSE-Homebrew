@@ -3,6 +3,7 @@
   "_key": "!items!ifoXvkLs3O2KZRME",
   "name": "Halo Lamp",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/halo-lamp.webp",
   "system": {
     "description": "<p>A pocket-sized disc small enough to fit in the palm of a Human hand, the Halo Lamp shines a bright light in a circle around the person holding it out to a 3-square radius. While lit, it remains cool to the touch, and it can easily be attached as a Weapon Accessory. </p>",
     "quantity": 1,

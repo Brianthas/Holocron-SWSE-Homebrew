@@ -77,7 +77,7 @@ async function migrateSpeciesLanguages(): Promise<void> {
   }));
 }
 
-/** Migrations 6 to 8: copies still showing Foundry's placeholder take the compendium's picture. */
+/** Migrations 6 to 9: copies still showing Foundry's placeholder take the compendium's picture. */
 const migratePictures = (...packs: string[]) => async (): Promise<void> => {
   const placeholder = foundry.documents.BaseItem.DEFAULT_ICON;
   const pictures = new Map<string, string>();
@@ -102,6 +102,7 @@ const MIGRATIONS: Migration[] = [
   { version: 6, label: "pictures of weapons and armor", run: migratePictures("holocron.weapons", "holocron.armor") },
   { version: 7, label: "pictures of Force powers", run: migratePictures("holocron.force-powers") },
   { version: 8, label: "pictures of feats and talents", run: migratePictures("holocron.feats", "holocron.talents") },
+  { version: 9, label: "pictures of classes, equipment and droid systems", run: migratePictures("holocron.classes", "holocron.equipment", "holocron.droid-systems") },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

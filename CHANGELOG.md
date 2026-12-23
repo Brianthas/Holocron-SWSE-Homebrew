@@ -316,6 +316,10 @@
   has its blade in the weapon's own colour, else the character's, else blue, purple and green in that
   order; a custom colour uses the nearest preset. A picture the player picked is left alone. The
   first GM to open an existing world gives its weapons and armor their pictures, by name.
+- The compendium browser's equipment types wrap for a droid, whose "Droid systems" button was cut off.
+- Pictures for the 23 classes, 149 pieces of equipment and 105 droid systems: beside each level on the
+  Build tab, on the Inventory tab, in their windows and in the compendium browser. Here gold is also tools
+  and money, and indigo communications and space gear. An existing world's copies get theirs the same way.
 - Pictures for the 346 feats, and one for each of the 176 talent trees, which its talents share: on the
   Talents & Feats and Play tabs, in their windows and in the compendium browser. The colour says the kind:
   orange for attacks, blue for defense and Jedi, teal for movement and stealth, gold for skills and leading,

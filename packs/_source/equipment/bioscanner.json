@@ -3,6 +3,7 @@
   "_key": "!items!k1ByhROXRqc7BrMW",
   "name": "Bioscanner",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/bioscanner.webp",
   "system": {
     "description": "<p>The Bioscanner is a low-power, handheld scanner used by doctors and medical technicians to help diagnose medical conditions in their patients. One or two passes over the patient collects biological information. The scanner displays vital statistics and analyzes and diagnoses any anomalies on file in the scanner's medical database. This device grants is user a +2 bonus on all Knowledge (Life Sciences) checks made to identify aliments. </p>",
     "quantity": 1,

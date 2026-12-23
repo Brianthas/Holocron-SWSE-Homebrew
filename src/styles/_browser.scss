@@ -87,15 +87,16 @@
 
     &[aria-pressed="true"] { background: var(--hc-accent-soft); border-color: var(--hc-accent); color: var(--hc-text); }
   }
+  // Four choices are wider than the column, so they wrap; the lines between them fall outside the last row and button.
   .minseg {
     display: inline-flex;
+    flex-wrap: wrap;
     justify-self: start;
     border: 1px solid var(--hc-border);
     border-radius: 5px;
     overflow: hidden;
 
-    button { border: 0; border-radius: 0; background: none; color: var(--hc-muted); padding: 4px 9px; font: 600 12px var(--hc-font-body); cursor: pointer; }
-    button + button { border-left: 1px solid var(--hc-border); }
+    button { flex: 1 0 auto; margin: 0 -1px -1px 0; border: 0 solid var(--hc-border); border-width: 0 1px 1px 0; border-radius: 0; background: none; color: var(--hc-muted); padding: 4px 9px; font: 600 12px var(--hc-font-body); cursor: pointer; }
     button[aria-pressed="true"] { background: var(--hc-accent-soft); color: var(--hc-text); }
   }
   button.btn {

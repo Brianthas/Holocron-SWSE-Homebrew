@@ -3,6 +3,7 @@
   "_key": "!items!A5DMgFv4a5p2AgF5",
   "name": "Demolitions Sensor",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/demolitions-sensor.webp",
   "system": {
     "description": "<p>Resembling a pair of goggles, the Demolitions Sensor can detect both the explosives and triggering mechanisms of Mines, Grenades, and other explosive devices, highlighting them in the wearer's vision. The Demolitions Sensor grants the wearer a +5 Equipment bonus on Perception checks made to find Mines and other planted explosives. A Demolitions Sensor cannot be worn at the same time as Armor with a helmet or any other device worn on the head. </p>",
     "quantity": 1,

@@ -3,6 +3,7 @@
   "_key": "!items!tY3xQt2ux6iGAJiN",
   "name": "Sensor Countermeasure Package",
   "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/sensor-countermeasure-package.webp",
   "system": {
     "description": "<p>Droids operating covertly must avoid drawing attention to themselves. The Sensor Countermeasure Package broadcasts signals that interfere with incoming sensor signals. A Droid equipped with the Sensor Countermeasure Package can make a Use Computer check to avoid being detected. If the Use Computer check equals or exceeds a Perception check made to detect the Droid through any form of non visual sensor Equipment, the Droid remains undetected.</p>",
     "group": "sensor",

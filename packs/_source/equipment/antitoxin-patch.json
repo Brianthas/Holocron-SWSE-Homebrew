@@ -3,6 +3,7 @@
   "_key": "!items!DsUkwdXcXWnIla2z",
   "name": "Antitoxin Patch",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/antitoxin-patch.webp",
   "system": {
     "description": "<p>This adhesive patch is applied near the stomach (or similar organ, depending on the Species). It emits a low dose of antitoxin, giving the wearer a +10 Equipment bonus to Fortitude Defense against Ingested Poisons and a +5 Equipment bonus to Fortitude Defense against Inhaled Poisons. An Antitoxin Patch lasts for 24 hours. For each consecutive day that an Antitoxin Patch is worn, the target moves -1 step on the Condition Track. </p>",
     "quantity": 1,

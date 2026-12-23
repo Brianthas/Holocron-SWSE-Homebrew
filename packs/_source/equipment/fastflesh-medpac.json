@@ -3,6 +3,7 @@
   "_key": "!items!GdwbuFS7di6zUls4",
   "name": "FastFlesh Medpac",
   "type": "equipment",
+  "img": "systems/holocron/icons/equipment/fastflesh-medpac.webp",
   "system": {
     "description": "<p>A FastFlesh Medpac offers a broader range of medical instruments and agents than a standard Medpac. Each FastFlesh Medpac has enough materials for a single use. A character who benefits from a FastFlesh Medpac or a standard Medpac cannot again derive benefits from any Medpac for 24 hours. </p><p>Using a FastFlesh Medpac grants you a +5 Equipment bonus to a Treat Injury check made to perform First Aid. Otherwise, this Medpac functions as a standard Medpac. </p>",
     "quantity": 1,

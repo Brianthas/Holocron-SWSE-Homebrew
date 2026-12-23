@@ -3,6 +3,7 @@
   "_key": "!items!wycuskpveMPXhhsv",
   "name": "Smuggler",
   "type": "class",
+  "img": "systems/holocron/icons/classes/smuggler.webp",
   "system": {
     "description": "<p>The Smuggler combines the Scoundrel and Scout classes into one - quick-witted operators equally at home talking their way out of trouble or navigating the wild regions of the galaxy. A Smuggler gains access to all talent trees and bonus feats associated with either Scoundrel or Scout (except Malkite Poisoner and Yuuzhan Vong Biotech), choosing one Talent every odd level and one Bonus Feat every even level from either pool.</p>",
     "category": "base",
