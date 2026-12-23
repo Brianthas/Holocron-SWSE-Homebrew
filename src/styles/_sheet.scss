@@ -82,7 +82,8 @@
     object-position: top;
     border-radius: 50%;
     border: 2px solid var(--hc-accent-line);
-    background: var(--hc-raised);
+    // Dark in both themes: the picture a new character starts with is white.
+    background: #1e2332;
     cursor: pointer;
 
     &[data-shape="square"] { border-radius: 6px; }

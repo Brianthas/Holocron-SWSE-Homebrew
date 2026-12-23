@@ -325,6 +325,7 @@
   species, get theirs the same way.
 - Improved Levitate is listed under Levitate. It was filed under Force Thrust, which its text names first.
 - The Swim Speed and Fly Speed traits of ten species state the speed. The text had a placeholder in its place.
+- The portrait a new character starts with shows in the light theme. It was white on white.
 - Pictures for the 23 classes, 149 pieces of equipment and 105 droid systems: beside each level on the
   Build tab, on the Inventory tab, in their windows and in the compendium browser. Here gold is also tools
   and money, and indigo communications and space gear. An existing world's copies get theirs the same way.

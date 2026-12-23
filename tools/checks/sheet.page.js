@@ -412,6 +412,14 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
   await w;
   const portrait = getComputedStyle(sheet2.element.querySelector("img.portrait")).objectPosition;
   check("the portrait keeps the top of a tall picture", portrait === "50% 0%", { portrait });
+  const backs = ["theme-dark", "theme-light"].map((theme) => {
+    const root = sheet2.element, was = root.className;
+    root.classList.remove("theme-dark", "theme-light"); root.classList.add(theme);
+    const back = getComputedStyle(root.querySelector("img.portrait")).backgroundColor;
+    root.className = was;
+    return back;
+  });
+  check("a white portrait shows in both themes: the circle behind it stays dark", backs.join(" ") === "rgb(30, 35, 50) rgb(30, 35, 50)", backs);
   w = once("renderCharacterSheet");
   sheet2.element.querySelector('[data-action="toggleMode"]').click();
   await w;
