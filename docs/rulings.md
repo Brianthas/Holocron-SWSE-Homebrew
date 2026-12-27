@@ -136,6 +136,9 @@ My readings, not yet confirmed:
 
 ## Hit points and healing
 
+- **A beast's hit die is its size's: Tiny d4, Small d6, Medium d8, Large d10, Huge d12, Gargantuan d20** (episode-vii,
+  Non-Player Characters). A size the table leaves out takes the closest one: d4 below Tiny, d20 for Colossal (Bryan,
+  2026-12-26: "whatever the closest one is").
 - Level 1: the class's level-1 hit points + Constitution modifier.
 - Later levels: roll the class die + Constitution modifier, or take floor(die / 2) + 1 +
   Constitution modifier.
