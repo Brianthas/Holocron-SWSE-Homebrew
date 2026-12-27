@@ -97,6 +97,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   Fight Defensively, page 152, exists beside it: the house rule is the one to use). "Defensive Stance is a
   Full-Round Action which provides a +5 bonus to Defenses. In this stance you cannot take Actions, Reactions,
   or Attack, including making Attacks of Opportunity" (episode-vii, Combat).
+- **Conditions go on the token** (Bryan, 2026-12-26: "Flat footed should be a condition- kinda like how in
+  pf2e and 5e you can put that on the token"; of Foundry's own list under Assign Status Effects, "we should
+  probably clean that up"). Their numbers are the core rulebook's, pages 146 to 161 and the Pin feat.
 - Armor has no armor bonus to Reflex or Fortitude. It replaces the Dexterity term of Reflex: Assault
   uses the Strength modifier, Battle 4, Mesh 5, Power 4.
 - **A target denied its Dexterity bonus** loses the Dexterity term of its Reflex Defense, "but not a

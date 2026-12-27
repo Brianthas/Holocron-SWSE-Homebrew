@@ -14,7 +14,7 @@ describe("Attacks of Opportunity", () => {
     expect(opportunitiesPerRound(0, true).total).toBe(1);
     expect(opportunitiesPerRound(-2, true).total).toBe(1);
     expect(opportunitiesPerRound(15, true).total).toBe(16);
-    expect([opportunitiesPerRound(2, false, true).total, opportunitiesPerRound(2, true, true).total]).toEqual([0, 3]);
+    expect([opportunitiesPerRound(2, false, { flatFooted: true }).total, opportunitiesPerRound(2, true, { flatFooted: true }).total, opportunitiesPerRound(2, true, { barred: "Defensive Stance" }).total]).toEqual([0, 3, 0]);
     expect(pack("feats/combat-reflexes").system.description).toContain("can't make Attacks of Opportunity while Flat-Footed");
     expect(pack("feats/combat-reflexes").system.description).toContain("you may make a number of additional Attacks of Opportunity equal to your Dexterity modifier.");
   });

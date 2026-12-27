@@ -492,11 +492,24 @@
   rulebook, page 188). With several installed, each is named with its own speed. Long Stride adds 10 without
   armor and is listed, not added, in armor; Juggernaut takes away armor's -5. The bonus editor offers speed.
   Powers that change speed (Surge, Slow) are played from their text, as are climb, swim and species' fly speeds.
-- Flat-footed (core rulebook, page 149), a status on the token's menu and a switch on the Effects tab. While on:
-  no Dexterity bonus to Reflex, or no armor number in its place; no Lightsaber Defense; no Block or Deflect
-  prompt; no Attacks of Opportunity without Combat Reflexes. Uncanny Dodge I keeps the Reflex bonus. An
-  attack's card names it. It stays on until turned off. Talents and powers that make a target flat-footed, and
-  bonuses against one (Sneak Attack, Cunning Attack), are played from their text.
+- The token's Assign Status Effects menu lists this system's conditions in place of Foundry's 34 statuses, and
+  each has a switch on the Effects tab. Each stays on until turned off, and an attack's card names the
+  target's. Dead, Blind, Invisible, Flying, Hovering and Burrowing stay on the menu with no numbers of their own.
+  - Defensive Stance: +5 to all Defenses, as before. It now also stops the Block and Deflect prompt and Attacks
+    of Opportunity.
+  - Flat-footed (core rulebook, page 149): no Dexterity bonus to Reflex, or no armor number in its place; no
+    Lightsaber Defense; no Block or Deflect prompt; no Attacks of Opportunity without Combat Reflexes. Uncanny
+    Dodge I keeps the Reflex bonus.
+  - Grabbed (page 153): speed 0; -2 to attacks, except unarmed and with a weapon that takes a Light slot.
+  - Helpless (page 159): Dexterity counts as 0 for Reflex, so -5; melee attacks against it +5; speed 0; no
+    reactions. A Dying character is Helpless.
+  - Immobilized: speed 0; no Dexterity bonus to Reflex.
+  - Pinned (the Pin feat): the same, and no reactions.
+  - Prone (page 161): -5 to melee attacks; melee attacks against it +5, ranged -5.
+  - Unconscious (page 146): Prone and Helpless, and Wisdom counts as 0 for Will.
+- Nothing stops a character that cannot act from rolling. Talents and powers that give a condition, bonuses
+  against a flat-footed target (Sneak Attack, Cunning Attack), and an attack on a Dying character being a
+  critical hit are played from their text.
 
 ## 0.0.1 - 2026-11-01
 

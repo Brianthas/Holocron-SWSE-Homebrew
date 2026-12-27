@@ -40,7 +40,7 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Long Stride": "Your speed is 10 feet higher while you wear no armor. In armor it is listed with your speed and not added: the armors here have no weight, so whether one is Light Armor is the GM's call.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts
-    "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it, unless you are flat-footed. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",
+    "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it, unless you are flat-footed, helpless, pinned or in Defensive Stance. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",
     "Shii-Cho": "Each Block or Deflect since your last turn costs -2 instead of -5.",
     "Redirection Stance": "After a Block or Deflect that works, its card offers one free counter-attack each turn: Riposte or Redirect Shot.",
     // dice/reroll.ts soresuReroll

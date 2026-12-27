@@ -28,8 +28,8 @@ import { BANNED_TREES, TRADITIONS } from "../config/talents.ts";
 import { describeChange, type ChangeLike } from "../effects/describe.ts";
 import { isHpState } from "../effects/hp-state.ts";
 import { fillChoice } from "../effects/selectors.ts";
-import { FLAT_FOOTED, isFlatFooted } from "../effects/flat-footed.ts";
-import { STANCE_BONUS, toggleStance } from "../effects/stance.ts";
+import { CONDITIONS, STANCE } from "../config/conditions.ts";
+import { isCondition } from "../effects/conditions.ts";
 import {
   ABILITY_INCREASE_LEVELS, defensePointLimits, POINT_BUY_BUDGET, POINT_BUY_MAX, pointBuyCost, pointBuySpent, speciesChoiceAllowed,
 } from "../rules/build.ts";
@@ -82,7 +82,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind, firstAid: CharacterSheet.#firstAid,
       darkSide: CharacterSheet.#darkSide, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
-      toggleStance: CharacterSheet.#toggleStance, toggleFlatFooted: CharacterSheet.#toggleFlatFooted, deleteEffect: CharacterSheet.#deleteEffect,
+      toggleCondition: CharacterSheet.#toggleCondition, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
       fillSlot: CharacterSheet.#fillSlot, setLevelHp: CharacterSheet.#setLevelHp, stepQuantity: CharacterSheet.#stepQuantity, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
@@ -567,7 +567,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /**
-   * The Effects tab: Defensive Stance, Flat-footed, effects on the character itself with their time left, and the
+   * The Effects tab: the conditions with their switches, effects on the character itself with their time left, and the
    * effects its items carry. Each effect's text is written from its changes (effects/describe.ts).
    */
   #effectsContext() {
@@ -578,7 +578,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       return ((e.system as unknown as { changes?: ChangeLike[] }).changes ?? []).map((c) => describeChange({ ...c, key: fillChoice(c.key, choice) ?? c.key })).join("; ");
     };
     const own = actor.effects.contents as ActiveEffect.Implementation[];
-    const stance = own.find((e) => e.getFlag("holocron", "stance"));
+    const conditions = CONDITIONS.map(({ id, name, text }) => ({ id, name, text, on: actor.statuses.has(id) }));
     const remaining = (e: ActiveEffect.Implementation) => {
       const d = e.duration as unknown as { remaining: number; label: string };
       const expiry = (e._source as { duration?: { expiry?: string | null } }).duration?.expiry;
@@ -594,10 +594,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       }
     }
     return {
-      stance: { on: Boolean(stance), text: `${signed(STANCE_BONUS)} to all Defenses` },
-      flatFooted: isFlatFooted(actor),
-      // The hit point state and Flat-footed have their own rows under Conditions.
-      timed: own.filter((e) => e !== stance && !isHpState(e) && !e.statuses.has(FLAT_FOOTED)).map((e) => ({ id: e.id, name: e.name, text: text(e), remaining: remaining(e), expired: (e.duration as unknown as { expired?: boolean }).expired === true }))
+      conditions,
+      stance: conditions.find((c) => c.id === STANCE),
+      // The hit point state and the conditions have their own rows under Conditions.
+      timed: own.filter((e) => !isHpState(e) && !isCondition(e)).map((e) => ({ id: e.id, name: e.name, text: text(e), remaining: remaining(e), expired: (e.duration as unknown as { expired?: boolean }).expired === true }))
         .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "")),
       items: items.sort((a, b) => a.name.localeCompare(b.name)),
     };
@@ -966,7 +966,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   /** A chip does what its row's main button does: Attack, roll the power, Use, or the stance. */
   static async #usePin(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const id = target.dataset["pinId"] ?? "";
-    if (id === "stance") return CharacterSheet.#toggleStance.call(this);
+    if (id === "stance") {
+      if (this.isEditable) await (this.actor as Actor.Implementation).toggleStatusEffect(STANCE);
+      return;
+    }
     const item = weaponOf(this.actor as Actor.Implementation, id);
     if (!item) return;
     const actor = this.actor as Actor.Implementation;
@@ -980,12 +983,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (item) await useAbility(this.actor as Actor.Implementation, item as Item.Implementation);
   }
 
-  static async #toggleFlatFooted(this: CharacterSheet): Promise<void> {
-    if (this.isEditable) await (this.actor as Actor.Implementation).toggleStatusEffect(FLAT_FOOTED);
-  }
-
-  static async #toggleStance(this: CharacterSheet): Promise<void> {
-    if (this.isEditable) await toggleStance(this.actor as Actor.Implementation);
+  /** A condition's switch: the same effect the token's status menu makes. */
+  static async #toggleCondition(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    if (this.isEditable) await (this.actor as Actor.Implementation).toggleStatusEffect(target.dataset["condition"] ?? "");
   }
 
   /** Edit mode: removes an effect on the character, after Foundry's confirmation. */

@@ -522,6 +522,29 @@ try {
     kf.message.getFlag("holocron", "attack").targets[0].reflexWhy === "Flat-footed" && kf.message.getFlag("holocron", "attack").targets[0].outcome === "hit" && !kf.prompt,
     { target: kf.message.getFlag("holocron", "attack").targets[0], prompt: Boolean(kf.prompt) });
 
+  // Conditions on the target: Prone melee +5 and ranged -5, Helpless melee +5 and DEX 0, Defensive Stance +5
+  // to Reflex and no reactions. A total 5 short of Reflex is a hit where the +5 counts.
+  const jediDex = jedi.system.scores.dex.mod;
+  const struck = async (condition, weapon, over) => {
+    await jedi.toggleStatusEffect(condition, { active: true });
+    const { message, prompt } = await duelAttack(weapon, over);
+    await jedi.toggleStatusEffect(condition, { active: false });
+    if (prompt) await answer(prompt, "no");
+    const { bonus = 0, why = "", outcome, reflex: value, reflexWhy = "" } = message.getFlag("holocron", "attack").targets[0];
+    return [bonus, why, outcome, value - jediReflex, reflexWhy, Boolean(prompt)];
+  };
+  const seen = {
+    "prone, lightsaber 5 short": await struck("prone", "Lightsaber", -5), "prone, pistol 4 over": await struck("prone", "Blaster Pistol", 4),
+    "helpless, lightsaber": await struck("helpless", "Lightsaber", 0), "stance, pistol 5 over": await struck("defensiveStance", "Blaster Pistol", 5),
+    "pinned, pistol": await struck("pinned", "Blaster Pistol", 0),
+  };
+  const dexLost = Math.max(0, jediDex);
+  check("a target's conditions: Prone, Helpless, Defensive Stance and Pinned change the attack, its Reflex and the prompt, and the card names them", JSON.stringify(seen) === JSON.stringify({
+    "prone, lightsaber 5 short": [5, "Prone", "hit", 0, "", true], "prone, pistol 4 over": [-5, "Prone", "miss", 0, "", false],
+    "helpless, lightsaber": [5, "Helpless", "hit", -5 - jediDex, "Helpless", false], "stance, pistol 5 over": [0, "", "hit", 5, "", false],
+    "pinned, pistol": [0, "", "hit", dexLost ? -dexLost : 0, "Pinned", false],
+  }), { seen, jediDex });
+
   // A pistol hit: the Deflect prompt, no penalty yet; a natural 20 negates it.
   const k1 = await duelAttack("Blaster Pistol", 2);
   const k1Text = promptText(k1.prompt);

@@ -2,32 +2,35 @@ import { POWER_CHECKS } from "../config/power-checks.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { DefenseKey } from "../rules/defenses.ts";
 import { versus, type Breakdown } from "../rules/modifiers.ts";
-import { isFlatFooted } from "../effects/flat-footed.ts";
+import { attackOn, conditionsOf } from "../rules/conditions.ts";
 import { castStart } from "./buffs.ts";
 import type { PowerFlag } from "./force.ts";
 
 /**
  * What counts between two particular creatures: bonuses whose condition names one (Prescience,
  * rules/modifiers.ts versus), and a target denied its Dexterity bonus against one attacker's next
- * attack (Technometry, Mind Trick's feint).
+ * attack (Technometry, Mind Trick's feint). A target's conditions count here too: what an attack on it
+ * gains or loses (Prone, Helpless), and the one that lowers its Defense.
  */
 
 /** The bonuses of a breakdown that count only because they name the creature, as "Prescience +2". */
 const named = (b: Breakdown, creature: string): string =>
   b.applied.filter((m) => m.against?.includes(creature)).map((m) => m.label).join(", ");
 
-/** What an attack adds against one target beyond its total, and the bonuses it comes from. */
-export function attackAgainst(parts: Breakdown, target: Actor.Implementation): { bonus: number; why: string } {
+/** What an attack of this category adds against one target beyond its total, and what it comes from. */
+export function attackAgainst(parts: Breakdown, category: string, target: Actor.Implementation): { bonus: number; why: string } {
   const b = versus(parts, target.uuid ?? "");
-  return { bonus: b.total - parts.total, why: named(b, target.uuid ?? "") };
+  const condition = attackOn(conditionsOf(target.statuses), category);
+  return { bonus: b.total - parts.total + (condition?.value ?? 0), why: [named(b, target.uuid ?? ""), condition?.label].filter(Boolean).join(", ") };
 }
 
 /** A target's Defense against one attacker, and the bonuses that name the attacker. Null with no Holocron statblock. */
 export function defenseAgainst(target: Actor.Implementation, key: DefenseKey, attacker: Actor.Implementation): { value: number | null; why: string } {
-  const defense = (target.system as Partial<CharacterModel>).defenses?.[key];
+  const { defenses, defenseConditions } = target.system as Partial<CharacterModel>;
+  const defense = defenses?.[key];
   if (!defense) return { value: null, why: "" };
   const b = versus(defense, attacker.uuid ?? "");
-  return { value: b.total, why: [named(b, attacker.uuid ?? ""), key === "reflex" && isFlatFooted(target) ? "Flat-footed" : ""].filter(Boolean).join(", ") };
+  return { value: b.total, why: [named(b, attacker.uuid ?? ""), defenseConditions?.[key]].filter(Boolean).join(", ") };
 }
 
 /**

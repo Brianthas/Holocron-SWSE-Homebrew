@@ -3,10 +3,10 @@
     <div class="section-head"><h3>Conditions</h3></div>
     <div class="list" data-list="conditions">
       <div class="list-row"><div class="main"><span class="nm">{{hp.stateLabel}}</span><span class="meta">from HP</span></div></div>
-      <div class="list-row" data-effect="stance"><div class="main"><span class="nm">Defensive Stance</span><span class="meta">{{effects.stance.text}}</span></div>
-        <div class="end"><button type="button" class="btn{{#if effects.stance.on}} primary{{/if}}" data-action="toggleStance" aria-pressed="{{effects.stance.on}}" {{#unless editable}}disabled{{/unless}}>{{#if effects.stance.on}}On{{else}}Off{{/if}}</button></div></div>
-      <div class="list-row" data-effect="flat-footed"><div class="main"><span class="nm">Flat-footed</span><span class="meta">No Dexterity bonus to Reflex, no Block or Deflect</span></div>
-        <div class="end"><button type="button" class="btn{{#if effects.flatFooted}} primary{{/if}}" data-action="toggleFlatFooted" aria-pressed="{{effects.flatFooted}}" {{#unless editable}}disabled{{/unless}}>{{#if effects.flatFooted}}On{{else}}Off{{/if}}</button></div></div>
+      {{#each effects.conditions}}
+      <div class="list-row"><div class="main"><span class="nm">{{name}}</span><span class="meta">{{text}}</span></div>
+        <div class="end"><button type="button" class="btn{{#if on}} primary{{/if}}" data-action="toggleCondition" data-condition="{{id}}" aria-pressed="{{on}}" aria-label="{{name}}" {{#unless @root.editable}}disabled{{/unless}}>{{#if on}}On{{else}}Off{{/if}}</button></div></div>
+      {{/each}}
     </div>
   </div>
   <div>

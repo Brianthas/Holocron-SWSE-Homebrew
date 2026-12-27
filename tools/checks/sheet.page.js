@@ -793,11 +793,11 @@ await showTab("play");
 // with Fortitude.
 await showTab("effects");
 const sidebarDefense = (key) => Number(text(`.hc-sidebar [data-defense="${key}"] .total`));
-const defensesNow = () => ({ reflex: sidebarDefense("reflex"), fortitude: sidebarDefense("fortitude"), will: sidebarDefense("will"), maneuver: sidebarDefense("maneuver"), button: text('[data-tab="effects"] [data-action="toggleStance"]') });
+const defensesNow = () => ({ reflex: sidebarDefense("reflex"), fortitude: sidebarDefense("fortitude"), will: sidebarDefense("will"), maneuver: sidebarDefense("maneuver"), button: text('[data-tab="effects"] [data-condition="defensiveStance"]') });
 const stanceOff = defensesNow();
-await act('[data-tab="effects"] [data-action="toggleStance"]', "createActiveEffect");
+await act('[data-tab="effects"] [data-condition="defensiveStance"]', "createActiveEffect");
 const stanceOn = defensesNow();
-await act('[data-tab="effects"] [data-action="toggleStance"]', "deleteActiveEffect");
+await act('[data-tab="effects"] [data-condition="defensiveStance"]', "deleteActiveEffect");
 const stanceAgain = defensesNow();
 check("Defensive Stance On adds 5 to Reflex, Fortitude, Will and DT+5 in the sidebar; Off takes it away", stanceOff.button === "Off" && stanceOn.button === "On"
   && ["reflex", "fortitude", "will", "maneuver"].every((k) => stanceOn[k] === stanceOff[k] + 5 && stanceAgain[k] === stanceOff[k]) && stanceAgain.button === "Off" && !actor.effects.size,
@@ -865,7 +865,7 @@ let card = nextMessage();
 chip(pistol.id).click();
 const chipAttack = await card;
 await act(`[data-list="pins"] [data-pin-id="stance"]`, "createActiveEffect");
-const stanceFromChip = actor.effects.some((e) => e.getFlag("holocron", "stance"));
+const stanceFromChip = actor.effects.some((e) => e.statuses.has("defensiveStance"));
 await act(`[data-list="pins"] [data-pin-id="stance"]`, "deleteActiveEffect");
 const pressStrike = () => chip(assuredStrike.id).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
 const notices = [];

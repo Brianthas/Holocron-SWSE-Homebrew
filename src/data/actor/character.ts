@@ -2,14 +2,14 @@ import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../../config/abiliti
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../../config/skills.ts";
 import { REFLEX_SIZE_MODIFIER, SIZES, type SizeKey } from "../../config/sizes.ts";
 import type { EffectTargets } from "../../effects/changes.ts";
-import { isFlatFooted } from "../../effects/flat-footed.ts";
+import { FLAT_FOOTED } from "../../config/conditions.ts";
 import type { GrantFlag } from "../../effects/selectors.ts";
 import { TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
-import { slotsUsed, type CarriedItem } from "../../rules/inventory.ts";
+import { slotsUsed, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
 import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
 import { CHECK_PENALTY_SKILLS, armorProficient, isProficient, notProficient, weaponGroups } from "../../rules/proficiency.ts";
@@ -19,6 +19,7 @@ import {
   POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
 import { skill } from "../../rules/skills.ts";
+import { attackPenalties, cannotReact, conditionsOf, dexterityDenied, SCORE_ZERO, stopped } from "../../rules/conditions.ts";
 import { speeds, type Speed } from "../../rules/speed.ts";
 import { unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
@@ -26,7 +27,7 @@ import { unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
  * The weapon fields an attack reads. `damageTwoHanded`: its dice held in two hands, when they differ.
  * `unarmed`: the unarmed attack, which takes `*.unarmed` changes too.
  */
-export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean }
+export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; slot?: SlotSize }
 
 const fields = foundry.data.fields;
 const int = (initial: number, min?: number) =>
@@ -158,6 +159,10 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare unarmed: (ReturnType<typeof unarmedWeapon> & { glove: string | null; gloveId: string | null; gloveOff: boolean }) | null;
   /** Speeds in feet, one for each of a droid's installed locomotion systems (rules/speed.ts). */
   declare speeds: Speed[];
+  /** The statuses on the character with the ones they bring (rules/conditions.ts). */
+  declare conditions: ReadonlySet<string>;
+  /** The condition that lowers a Defense, for the attack card. */
+  declare defenseConditions: Partial<Record<DefenseKey, string>>;
   /** Attacks of Opportunity a round (rules/opportunity.ts); dice/opportunity.ts counts the ones made. */
   declare opportunities: Breakdown;
   /** Problems derivation found in the data, e.g. a progression entry naming a class item that is gone. */
@@ -222,10 +227,11 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
   /**
    * Lightsaber Defense's bonus while it is in use (effects/lightsaber-defense.ts), a typed term of Reflex; none
-   * otherwise: "you don't gain the deflection bonus if you are Flat-Footed".
+   * otherwise: "you don't gain the deflection bonus if you are Flat-Footed or otherwise unaware of the incoming
+   * attack", and Helpless is unaware or unable.
    */
   private deflection(): Modifier[] {
-    if (!this.hasFlag("lightsaberDefense") || isFlatFooted(this.parent)) return [];
+    if (!this.hasFlag("lightsaberDefense") || this.conditions.has(FLAT_FOOTED) || this.conditions.has("helpless")) return [];
     const items = this.parent.items;
     const has = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
     const value = deflectionBonus({
@@ -246,9 +252,9 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return isProficient(weapon, this.weaponGroups) ? [] : [notProficient(this.hasFlag("ancientKnowledge"))];
   }
 
-  /** `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
+  /** With what the character's own conditions take off. `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
   attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...extra] });
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon), ...extra] });
   }
 
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
@@ -310,6 +316,22 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     // Effects in the "derived" phase read the scores and levels above and add labelled bonuses.
     this.parent.applyActiveEffects("derived");
 
+    const first = this.progression[0] ? classOf(this.progression[0].class) : undefined;
+    // Hit points: the starting class's level-1 hit points, later levels' die results, CON per level.
+    this.hpMax = hitPointMax({
+      firstLevel: (first?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0,
+      firstLabel: first ? `${first.name} level 1` : "No level 1",
+      laterRolls: this.progression.slice(1).map((entry) => entry.hitPoints),
+      conMod: this.scores.con.mod,
+      bonuses: this.modifiers["hp.max"] ?? [],
+    });
+    this.hpState = hpState(this.hp.value, this.hpMax.total);
+    // On every client as soon as the hit points change; the effect that draws it is stored just after
+    // (effects/hp-state.ts), and until then a token's label would be the one for no hit points left.
+    this.hpStatus = this.hpMax.total > 0 && this.hpState !== "healthy" ? this.hpState : null;
+    if (this.hpStatus) (this.parent as Actor.Implementation).statuses.add(this.hpStatus);
+    this.conditions = conditionsOf((this.parent as Actor.Implementation).statuses);
+
     const DEFENSE_ABILITY: Record<DefenseKey, AbilityKey> = { reflex: "dex", fortitude: "con", will: "wis" };
     // One suit of armor counts. The sheet's Worn button takes the others off; two can still arrive worn.
     const suits = items.filter((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
@@ -321,22 +343,26 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
       return { name: worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod } : null, flat: r.flat };
     })() : null;
-    // Uncanny Dodge I: "You retain your Dexterity bonus to your Reflex Defense regardless of being caught Flat-Footed".
-    const flatFooted = isFlatFooted(this.parent);
-    const reflexTerm = reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor);
-    const caught = flatFooted && !items.some((i) => i.type === "talent" && i.name === "Uncanny Dodge I") ? Math.max(0, reflexTerm.mod) : 0;
+    // Conditions: Helpless and Unconscious replace the ability term, the others take off a bonus and leave a penalty.
+    const talent = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
+    const helpless = this.conditions.has("helpless");
+    const unconscious = this.conditions.has("unconscious");
+    const denied = helpless ? null : dexterityDenied(this.conditions, talent("Uncanny Dodge I"));
+    const reflexTerm = helpless ? { label: "Helpless (DEX 0)", mod: SCORE_ZERO } : reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor);
+    const lost = denied ? Math.max(0, reflexTerm.mod) : 0;
+    this.defenseConditions = { ...(helpless ? { reflex: "Helpless" } : denied ? { reflex: denied } : {}), ...(unconscious ? { will: "Unconscious" } : {}) };
     this.defenses = Object.fromEntries(DEFENSES.map((d) => {
       const a = DEFENSE_ABILITY[d];
-      const term = { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
+      const term = d === "will" && unconscious ? { label: "Unconscious (WIS 0)", mod: SCORE_ZERO } : { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
       return [d, defense({
         heroicLevel: this.heroicLevel,
         ability: d === "reflex" ? reflexTerm : term,
         points: this.defensePoints[d],
         size: d === "reflex" ? REFLEX_SIZE_MODIFIER[this.size] : 0,
-        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? [...this.deflection(), ...(caught ? [untyped("Flat-footed", -caught)] : [])] : [])],
+        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? [...this.deflection(), ...(denied && lost ? [untyped(denied, -lost)] : [])] : [])],
       })];
     })) as Record<DefenseKey, Breakdown>;
-    this.reflexDexterity = reflexTerm.mod - caught;
+    this.reflexDexterity = reflexTerm.mod - lost;
     this.maneuver = maneuverDefense(this.defenses.fortitude.total, this.modifiers["dt"] ?? []);
 
     const checkPenalty = (worn?.system as { armorCheckPenalty?: number } | undefined)?.armorCheckPenalty ?? 0;
@@ -352,17 +378,16 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     })) as Record<SkillKey, Breakdown>;
 
     const droid = (speciesData as { droid?: boolean } | undefined)?.droid === true;
-    const talent = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
     this.speeds = speeds({
       size: this.size,
       armor: worn ? { name: worn.name, penalty: (worn.system as { speedPenalty?: number }).speedPenalty ?? 0 } : null,
       systems: items.filter((i) => droid && i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true).map((i) => i.name),
       juggernaut: talent("Juggernaut"), longStride: talent("Long Stride"),
       bonuses: this.modifiers["speed"] ?? [],
+      stopped: stopped(this.conditions),
     });
 
     // Trained skills: a skill an effect grants is free; the ones marked by hand count against this.
-    const first = this.progression[0] ? classOf(this.progression[0].class) : undefined;
     const traitNames = ((speciesData as { traits?: { name: string }[] } | undefined)?.traits ?? []).map((t) => t.name);
     this.trainedSkillsAllowed = trainedSkillsAllowed({
       firstClass: first ? { name: first.name ?? "Class", skills: (first.system as { trainedSkills?: number }).trainedSkills ?? 0 } : null,
@@ -383,19 +408,6 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       this.problems.push(`Defense points: ${limits.total} to spend, at most ${limits.each} in one Defense at level ${this.level}.`);
     }
 
-    // Hit points: the starting class's level-1 hit points, later levels' die results, CON per level.
-    this.hpMax = hitPointMax({
-      firstLevel: (first?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0,
-      firstLabel: first ? `${first.name} level 1` : "No level 1",
-      laterRolls: this.progression.slice(1).map((entry) => entry.hitPoints),
-      conMod: this.scores.con.mod,
-      bonuses: this.modifiers["hp.max"] ?? [],
-    });
-    this.hpState = hpState(this.hp.value, this.hpMax.total);
-    // On every client as soon as the hit points change; the effect that draws it is stored just after
-    // (effects/hp-state.ts), and until then a token's label would be the one for no hit points left.
-    this.hpStatus = this.hpMax.total > 0 && this.hpState !== "healthy" ? this.hpState : null;
-    if (this.hpStatus) (this.parent as Actor.Implementation).statuses.add(this.hpStatus);
     this.secondWindMax = total([{ label: "Base", value: 1, type: null }, ...(this.modifiers["secondWind"] ?? [])]);
     this.healing = healing({
       hitDice: Object.keys(this.classLevels).map((id) => (classOf(id)?.system as { hitDie?: number } | undefined)?.hitDie ?? 0),
@@ -422,7 +434,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
     this.slotsUsed = slotsUsed(items.filter((i) => i.type === "weapon" || i.type === "equipment").map((i) => i.system as unknown as CarriedItem));
 
-    this.opportunities = opportunitiesPerRound(this.scores.dex.mod, items.some((i) => i.type === "feat" && i.name === "Combat Reflexes"), flatFooted);
+    this.opportunities = opportunitiesPerRound(this.scores.dex.mod, items.some((i) => i.type === "feat" && i.name === "Combat Reflexes"),
+      { flatFooted: this.conditions.has(FLAT_FOOTED), barred: cannotReact(this.conditions) });
 
     // Unarmed: worn gloves count, one pair (rulings.md, Equipment). The sheet's Worn button takes the
     // others off; two can still arrive worn.

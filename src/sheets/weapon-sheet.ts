@@ -5,7 +5,7 @@ import { damageTypeOf } from "../dice/attack.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
 import { OTHER_ABILITIES } from "../rules/attacks.ts";
 import { FX_PRESETS, pictureColour } from "../rules/blades.ts";
-import { CARRY_LABELS, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type WeaponHands } from "../rules/inventory.ts";
+import { CARRY_LABELS, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type SlotSize, type WeaponHands } from "../rules/inventory.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { attackButton, damageButton } from "./attack-buttons.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
@@ -18,7 +18,7 @@ const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", eith
 /** The weapon's stored fields (src/data/item/models.ts). */
 interface WeaponFields extends WeaponData, CarriedItem {
   description: string; category: "melee" | "ranged"; damageTwoHanded: string; damageTypes: string[]; damageType: string;
-  hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; area: boolean; double: boolean; attackAbility: string; damageAbility: string;
+  slot: SlotSize; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; area: boolean; double: boolean; attackAbility: string; damageAbility: string;
   fx: { color: string | null };
 }
 

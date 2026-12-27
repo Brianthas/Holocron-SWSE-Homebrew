@@ -24,6 +24,8 @@ export interface SpeedInput {
   /** Long Stride: "+2 squares if you are wearing Light Armor or no Armor". No armor here has a weight, so in armor it is conditional. */
   longStride: boolean;
   bonuses: readonly Modifier[];
+  /** The condition that stops the character moving, or null (rules/conditions.ts). */
+  stopped?: string | null;
 }
 
 /** One way of moving: a droid's locomotion system, or "" for a character without one. */
@@ -40,6 +42,7 @@ export function speeds(input: SpeedInput): Speed[] {
   const locomotion = input.systems.filter((name) => Object.hasOwn(LOCOMOTION, name));
   return (locomotion.length ? locomotion : [""]).flatMap((name) => {
     if (name === "Stationary") return [{ name, breakdown: total([untyped(name, 0)]) }];
+    if (input.stopped) return [{ name, breakdown: total([untyped(input.stopped, 0)]) }];
     const base = (name === "Flying" ? FLYING_SPEED : SIZE_SPEED)[input.size];
     if (base === undefined) return [];
     const change = LOCOMOTION[name];

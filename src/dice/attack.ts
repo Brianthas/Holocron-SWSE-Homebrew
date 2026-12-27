@@ -113,7 +113,7 @@ const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets]
  * user's targets, or `targets` (Riposte's attacker), with what counts only between the two
  * (dice/against.ts). A target with no Holocron statblock gets no verdict. `redirectFrom` makes it Redirect Shot: the weapon is the deflected bolt's, owned by that
  * actor; the roll is this character's own ranged attack (no weapon-group bonus applies, it wields no
- * such weapon), and the damage card takes the bolt's damage from its owner (rulings.md,
+ * such weapon, and the lightsaber sending it back is a Light one), and the damage card takes the bolt's damage from its owner (rulings.md,
  * Redirection Stance). `strike` makes it a Force power's attack (dice/strike.ts): titled for the
  * power, with the band's attack term, 2d20 keep the higher where the power says so, and what the
  * damage card adds recorded on the card. `opportunity` makes it an Attack of Opportunity: its own
@@ -128,7 +128,7 @@ export async function rollAttack(
   const system = actor.system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string };
   const extra = strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : [];
-  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage }) : system.attackFor(data, extra, opportunity);
+  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
   const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
   const keepHigher = strike?.keepHigher === true;
   const formula = labelledFormula(keepHigher ? "2d20kh" : "1d20", parts);
@@ -143,7 +143,7 @@ export async function rollAttack(
   const targets: AttackTarget[] = attacked.flatMap((token) => {
     const target = token.actor as Actor.Implementation | null;
     if (!target) return [];
-    const { bonus, why } = attackAgainst(parts, target);
+    const { bonus, why } = attackAgainst(parts, redirectFrom ? "ranged" : data.category, target);
     const defense = defenseAgainst(target, "reflex", actor);
     const denied = denials.find((d) => d.flag.uuid === target.uuid);
     const reflex = defense.value === null ? null : defense.value - (denied ? dexterityLost(target) : 0);

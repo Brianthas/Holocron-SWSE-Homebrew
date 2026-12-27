@@ -54,8 +54,8 @@
         </div>
         {{/each}}
         <div class="list-row" data-pin-id="stance">
-          <div class="main"><span class="nm">Defensive Stance</span><span class="cost-tag">Full-Round</span><span class="meta">{{effects.stance.text}}, no actions</span></div>
-          <div class="end"><button type="button" class="btn{{#if effects.stance.on}} primary{{/if}}" data-action="toggleStance" aria-pressed="{{effects.stance.on}}" {{#unless editable}}disabled{{/unless}}>{{#if effects.stance.on}}Leave{{else}}Enter{{/if}}</button>
+          <div class="main"><span class="nm">Defensive Stance</span><span class="cost-tag">Full-Round</span><span class="meta">{{effects.stance.text}}</span></div>
+          <div class="end"><button type="button" class="btn{{#if effects.stance.on}} primary{{/if}}" data-action="toggleCondition" data-condition="{{effects.stance.id}}" aria-pressed="{{effects.stance.on}}" {{#unless editable}}disabled{{/unless}}>{{#if effects.stance.on}}Leave{{else}}Enter{{/if}}</button>
             <button type="button" class="pin-toggle" data-action="togglePin" data-pin-id="stance" aria-pressed="{{stancePinned}}" aria-label="Pin Defensive Stance"><i class="fa-solid fa-thumbtack" inert></i></button></div>
         </div>
       </div>
