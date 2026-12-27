@@ -2,6 +2,7 @@ import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../../config/abiliti
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../../config/skills.ts";
 import { REFLEX_SIZE_MODIFIER, SIZES, type SizeKey } from "../../config/sizes.ts";
 import type { EffectTargets } from "../../effects/changes.ts";
+import { isFlatFooted } from "../../effects/flat-footed.ts";
 import type { GrantFlag } from "../../effects/selectors.ts";
 import { TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
@@ -219,9 +220,12 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return weaponAbilities(weapon, mods, this.hasFlag("ataru"));
   }
 
-  /** Lightsaber Defense's bonus while it is in use (effects/lightsaber-defense.ts), a typed term of Reflex; none otherwise. */
+  /**
+   * Lightsaber Defense's bonus while it is in use (effects/lightsaber-defense.ts), a typed term of Reflex; none
+   * otherwise: "you don't gain the deflection bonus if you are Flat-Footed".
+   */
   private deflection(): Modifier[] {
-    if (!this.hasFlag("lightsaberDefense")) return [];
+    if (!this.hasFlag("lightsaberDefense") || isFlatFooted(this.parent)) return [];
     const items = this.parent.items;
     const has = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
     const value = deflectionBonus({
@@ -317,18 +321,22 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
       return { name: worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod } : null, flat: r.flat };
     })() : null;
+    // Uncanny Dodge I: "You retain your Dexterity bonus to your Reflex Defense regardless of being caught Flat-Footed".
+    const flatFooted = isFlatFooted(this.parent);
+    const reflexTerm = reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor);
+    const caught = flatFooted && !items.some((i) => i.type === "talent" && i.name === "Uncanny Dodge I") ? Math.max(0, reflexTerm.mod) : 0;
     this.defenses = Object.fromEntries(DEFENSES.map((d) => {
       const a = DEFENSE_ABILITY[d];
       const term = { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
       return [d, defense({
         heroicLevel: this.heroicLevel,
-        ability: d === "reflex" ? reflexAbilityTerm(term, armor) : term,
+        ability: d === "reflex" ? reflexTerm : term,
         points: this.defensePoints[d],
         size: d === "reflex" ? REFLEX_SIZE_MODIFIER[this.size] : 0,
-        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? this.deflection() : [])],
+        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? [...this.deflection(), ...(caught ? [untyped("Flat-footed", -caught)] : [])] : [])],
       })];
     })) as Record<DefenseKey, Breakdown>;
-    this.reflexDexterity = reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor).mod;
+    this.reflexDexterity = reflexTerm.mod - caught;
     this.maneuver = maneuverDefense(this.defenses.fortitude.total, this.modifiers["dt"] ?? []);
 
     const checkPenalty = (worn?.system as { armorCheckPenalty?: number } | undefined)?.armorCheckPenalty ?? 0;
@@ -414,7 +422,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
     this.slotsUsed = slotsUsed(items.filter((i) => i.type === "weapon" || i.type === "equipment").map((i) => i.system as unknown as CarriedItem));
 
-    this.opportunities = opportunitiesPerRound(this.scores.dex.mod, items.some((i) => i.type === "feat" && i.name === "Combat Reflexes"));
+    this.opportunities = opportunitiesPerRound(this.scores.dex.mod, items.some((i) => i.type === "feat" && i.name === "Combat Reflexes"), flatFooted);
 
     // Unarmed: worn gloves count, one pair (rulings.md, Equipment). The sheet's Worn button takes the
     // others off; two can still arrive worn.

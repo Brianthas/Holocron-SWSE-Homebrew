@@ -93,6 +93,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   increases that"; "it resets when it goes back to your turn not at the start of a new round").
   Combat Reflexes adds the Dexterity modifier (core rulebook, page 83: "a number of additional
   attacks of opportunity equal to your Dexterity modifier").
+- **Defensive Stance is the only defensive action** (Bryan, 2026-12-26, asked whether the core rulebook's
+  Fight Defensively, page 152, exists beside it: the house rule is the one to use). "Defensive Stance is a
+  Full-Round Action which provides a +5 bonus to Defenses. In this stance you cannot take Actions, Reactions,
+  or Attack, including making Attacks of Opportunity" (episode-vii, Combat).
 - Armor has no armor bonus to Reflex or Fortitude. It replaces the Dexterity term of Reflex: Assault
   uses the Strength modifier, Battle 4, Mesh 5, Power 4.
 - **A target denied its Dexterity bonus** loses the Dexterity term of its Reflex Defense, "but not a

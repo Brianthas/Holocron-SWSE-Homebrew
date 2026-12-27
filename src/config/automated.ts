@@ -12,7 +12,7 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     // rules/proficiency.ts armorProficient
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
-    "Combat Reflexes": "Adds your Dexterity modifier to the Attacks of Opportunity you can make each round.",
+    "Combat Reflexes": "Adds your Dexterity modifier to the Attacks of Opportunity you can make each round, and lets you make them while flat-footed.",
     // rules/talent-access.ts
     "Force Sensitivity": `Opens the general Force talent trees: ${trees.slice(0, -1).join(", ")} and ${trees.at(-1)}.`,
     // rules/force.ts forcePowersKnown, rules/slots.ts
@@ -31,14 +31,16 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Combat Trance": "In combat, Battle Strike's attack bonus counts on your first melee attack each round, until a round with no attack or the end of the combat.",
     "Makashi": "Lightsaber Defense gives 2 more, to +5, while you hold a single Lightsaber in one hand. After Contentious Opportunity, your Attacks of Opportunity get +2 until the end of your next turn, the one it is used with included.",
     // effects/lightsaber-defense.ts, data/actor/character.ts deflection
-    "Lightsaber Defense": "Use it on Play: your Reflex Defense goes up by 1 for each time you have taken it, to +3, until the start of your next turn, while a Lightsaber is in your hands. Being flat-footed or unaware of an attack is not tracked: leave the bonus out yourself.",
+    "Lightsaber Defense": "Use it on Play: your Reflex Defense goes up by 1 for each time you have taken it, to +3, until the start of your next turn, while a Lightsaber is in your hands. It gives nothing while you are flat-footed. Being unaware of an attack is not tracked: leave the bonus out yourself.",
     "Jar'Kai": "Lightsaber Defense gives twice as much while you hold two Lightsabers or a double-bladed one, and three times as much after Twin Strike, until the end of your next turn.",
+    // data/actor/character.ts
+    "Uncanny Dodge I": "Being flat-footed does not take your Dexterity bonus off your Reflex Defense.",
     // rules/speed.ts
     "Juggernaut": "Armor you wear takes nothing off your speed. Running is played from the text.",
     "Long Stride": "Your speed is 10 feet higher while you wear no armor. In armor it is listed with your speed and not added: the armors here have no weight, so whether one is Light Armor is the GM's call.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts
-    "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",
+    "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it, unless you are flat-footed. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",
     "Shii-Cho": "Each Block or Deflect since your last turn costs -2 instead of -5.",
     "Redirection Stance": "After a Block or Deflect that works, its card offers one free counter-attack each turn: Riposte or Redirect Shot.",
     // dice/reroll.ts soresuReroll

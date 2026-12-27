@@ -484,7 +484,7 @@
   the start of the character's next turn, +1 for each time the talent was taken, to +3. The bonus counts
   while a Lightsaber is in hands. Makashi adds 2, to +5, with a single Lightsaber held in one hand;
   Jar'Kai doubles it with two, and Twin Strike makes that three times until the end of the next turn.
-  Being flat-footed is not tracked.
+  Flat-footed, it gives nothing.
 - A Lightsaber Staff takes both hands. It took one, because it is a Light item, so another weapon could be
   held beside it. Its attack and damage are unchanged.
 - Speed on Play, beside BAB and Size, in feet: 25 for Small, 30 for Medium and Large, less 5 in armor that
@@ -492,6 +492,11 @@
   rulebook, page 188). With several installed, each is named with its own speed. Long Stride adds 10 without
   armor and is listed, not added, in armor; Juggernaut takes away armor's -5. The bonus editor offers speed.
   Powers that change speed (Surge, Slow) are played from their text, as are climb, swim and species' fly speeds.
+- Flat-footed (core rulebook, page 149), a status on the token's menu and a switch on the Effects tab. While on:
+  no Dexterity bonus to Reflex, or no armor number in its place; no Lightsaber Defense; no Block or Deflect
+  prompt; no Attacks of Opportunity without Combat Reflexes. Uncanny Dodge I keeps the Reflex bonus. An
+  attack's card names it. It stays on until turned off. Talents and powers that make a target flat-footed, and
+  bonuses against one (Sneak Attack, Cunning Attack), are played from their text.
 
 ## 0.0.1 - 2026-11-01
 

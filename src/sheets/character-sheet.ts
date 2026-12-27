@@ -28,6 +28,7 @@ import { BANNED_TREES, TRADITIONS } from "../config/talents.ts";
 import { describeChange, type ChangeLike } from "../effects/describe.ts";
 import { isHpState } from "../effects/hp-state.ts";
 import { fillChoice } from "../effects/selectors.ts";
+import { FLAT_FOOTED, isFlatFooted } from "../effects/flat-footed.ts";
 import { STANCE_BONUS, toggleStance } from "../effects/stance.ts";
 import {
   ABILITY_INCREASE_LEVELS, defensePointLimits, POINT_BUY_BUDGET, POINT_BUY_MAX, pointBuyCost, pointBuySpent, speciesChoiceAllowed,
@@ -81,7 +82,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind, firstAid: CharacterSheet.#firstAid,
       darkSide: CharacterSheet.#darkSide, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
-      toggleStance: CharacterSheet.#toggleStance, deleteEffect: CharacterSheet.#deleteEffect,
+      toggleStance: CharacterSheet.#toggleStance, toggleFlatFooted: CharacterSheet.#toggleFlatFooted, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
       fillSlot: CharacterSheet.#fillSlot, setLevelHp: CharacterSheet.#setLevelHp, stepQuantity: CharacterSheet.#stepQuantity, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
@@ -566,7 +567,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /**
-   * The Effects tab: Defensive Stance, effects on the character itself with their time left, and the
+   * The Effects tab: Defensive Stance, Flat-footed, effects on the character itself with their time left, and the
    * effects its items carry. Each effect's text is written from its changes (effects/describe.ts).
    */
   #effectsContext() {
@@ -594,8 +595,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     }
     return {
       stance: { on: Boolean(stance), text: `${signed(STANCE_BONUS)} to all Defenses` },
-      // The hit point state has its own row under Conditions.
-      timed: own.filter((e) => e !== stance && !isHpState(e)).map((e) => ({ id: e.id, name: e.name, text: text(e), remaining: remaining(e), expired: (e.duration as unknown as { expired?: boolean }).expired === true }))
+      flatFooted: isFlatFooted(actor),
+      // The hit point state and Flat-footed have their own rows under Conditions.
+      timed: own.filter((e) => e !== stance && !isHpState(e) && !e.statuses.has(FLAT_FOOTED)).map((e) => ({ id: e.id, name: e.name, text: text(e), remaining: remaining(e), expired: (e.duration as unknown as { expired?: boolean }).expired === true }))
         .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? "")),
       items: items.sort((a, b) => a.name.localeCompare(b.name)),
     };
@@ -976,6 +978,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #useItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item) await useAbility(this.actor as Actor.Implementation, item as Item.Implementation);
+  }
+
+  static async #toggleFlatFooted(this: CharacterSheet): Promise<void> {
+    if (this.isEditable) await (this.actor as Actor.Implementation).toggleStatusEffect(FLAT_FOOTED);
   }
 
   static async #toggleStance(this: CharacterSheet): Promise<void> {

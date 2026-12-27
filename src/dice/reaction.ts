@@ -1,4 +1,5 @@
 import type { CharacterModel } from "../data/actor/character.ts";
+import { isFlatFooted } from "../effects/flat-footed.ts";
 import { duelingPenalty, negates, type ReactionKind } from "../rules/dueling.ts";
 import { rollAttack, totalAgainst, type AttackFlag, type AttackTarget } from "./attack.ts";
 import { rollCheck } from "./check.ts";
@@ -59,13 +60,13 @@ export function reactionTo(attackId: string, target: string): ReactionFlag | nul
 export const outcomeAfterReaction = <T extends string>(attackId: string, target: string, outcome: T): T | "deflected" =>
   reactionTo(attackId, target)?.success ? "deflected" : outcome;
 
-/** The targets of an attack that may react: hit, with Dueling Stance and a lightsaber in hands. */
+/** The targets of an attack that may react: hit, not flat-footed, with Dueling Stance and a lightsaber in hands. */
 export function reactors(flag: AttackFlag): { target: AttackTarget; actor: Actor.Implementation }[] {
   if (!flag.reaction) return [];
   return flag.targets.flatMap((target) => {
     if (target.outcome !== "hit" && target.outcome !== "crit" && target.outcome !== "nodefense") return [];
     const actor = actorOf(target.uuid);
-    return actor && hasTalent(actor, "Dueling Stance") && wieldsLightsaber(actor) ? [{ target, actor }] : [];
+    return actor && hasTalent(actor, "Dueling Stance") && wieldsLightsaber(actor) && !isFlatFooted(actor) ? [{ target, actor }] : [];
   });
 }
 

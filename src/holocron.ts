@@ -3,6 +3,7 @@ import { registerAppearanceSettings } from "./appearance.ts";
 import { CharacterModel } from "./data/actor/character.ts";
 import { ITEM_MODELS } from "./data/item/models.ts";
 import { registerChanges } from "./effects/changes.ts";
+import { registerFlatFooted } from "./effects/flat-footed.ts";
 import { registerHpStates } from "./effects/hp-state.ts";
 import { HolocronEffectModel } from "./effects/model.ts";
 import { addHealthLabels } from "./health-labels.ts";
@@ -102,6 +103,7 @@ Hooks.once("init", () => {
   });
   register("tokens", registerTokens);
   register("hit point statuses", registerHpStates);
+  register("flat-footed status", registerFlatFooted);
   register("health labels", () => Hooks.once("ready", () => void addHealthLabels()));
   register("token art", registerTokenArt);
   register("appearance", registerAppearanceSettings);

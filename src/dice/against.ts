@@ -2,6 +2,7 @@ import { POWER_CHECKS } from "../config/power-checks.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { DefenseKey } from "../rules/defenses.ts";
 import { versus, type Breakdown } from "../rules/modifiers.ts";
+import { isFlatFooted } from "../effects/flat-footed.ts";
 import { castStart } from "./buffs.ts";
 import type { PowerFlag } from "./force.ts";
 
@@ -26,7 +27,7 @@ export function defenseAgainst(target: Actor.Implementation, key: DefenseKey, at
   const defense = (target.system as Partial<CharacterModel>).defenses?.[key];
   if (!defense) return { value: null, why: "" };
   const b = versus(defense, attacker.uuid ?? "");
-  return { value: b.total, why: named(b, attacker.uuid ?? "") };
+  return { value: b.total, why: [named(b, attacker.uuid ?? ""), key === "reflex" && isFlatFooted(target) ? "Flat-footed" : ""].filter(Boolean).join(", ") };
 }
 
 /**

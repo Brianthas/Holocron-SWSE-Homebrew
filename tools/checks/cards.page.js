@@ -514,6 +514,14 @@ try {
     game.dice3d = hadDice3d;
   }
 
+  // Flat-footed: hit through the lost Dexterity, named on the card, with no prompt.
+  await jedi.toggleStatusEffect("flatFooted", { active: true });
+  const kf = await duelAttack("Blaster Pistol", 2);
+  await jedi.toggleStatusEffect("flatFooted", { active: false });
+  check("a flat-footed Jedi gets no Block or Deflect prompt, and the card says why its Reflex is lower",
+    kf.message.getFlag("holocron", "attack").targets[0].reflexWhy === "Flat-footed" && kf.message.getFlag("holocron", "attack").targets[0].outcome === "hit" && !kf.prompt,
+    { target: kf.message.getFlag("holocron", "attack").targets[0], prompt: Boolean(kf.prompt) });
+
   // A pistol hit: the Deflect prompt, no penalty yet; a natural 20 negates it.
   const k1 = await duelAttack("Blaster Pistol", 2);
   const k1Text = promptText(k1.prompt);

@@ -43,6 +43,7 @@
     "verify:powers": "node tools/checks/run.ts powers",
     "verify:lightsaber-defense": "node tools/checks/run.ts lightsaber-defense",
     "verify:speed": "node tools/checks/run.ts speed",
+    "verify:flat-footed": "node tools/checks/run.ts flat-footed",
     "rules:snapshot": "node tools/snapshot-rules.ts",
     "packs:convert": "node tools/convert/convert.ts",
     "packs:validate": "node tools/convert/validate.ts",
