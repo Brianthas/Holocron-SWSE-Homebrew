@@ -1,3 +1,4 @@
+import { LIGHTSABER_DEFENSE, useLightsaberDefense } from "../effects/lightsaber-defense.ts";
 import { armorPost } from "../sheets/armor-info.ts";
 import { nameWithChoice } from "../sheets/choice.ts";
 import { equipmentPost } from "../sheets/equipment-info.ts";
@@ -9,7 +10,13 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 /** The types whose post is more than their text. */
 const POSTS: Record<string, (item: Item.Implementation, actor: Actor.Implementation) => string> = { forcePower: powerPost, armor: armorPost, equipment: equipmentPost, droidSystem: droidSystemPost };
 
-/** Use, or Send to chat: posts an item's name, action and text to chat, spoken by the character. */
+/** A talent or feat's Use: what the system does for it, then its card. One that cannot be used posts nothing. */
+export async function useAbility(actor: Actor.Implementation, item: Item.Implementation): Promise<void> {
+  if (item.type === "talent" && item.name === LIGHTSABER_DEFENSE && !(await useLightsaberDefense(actor, item))) return;
+  await postItem(actor, item);
+}
+
+/** Send to chat, and the card of a Use: posts an item's name, action and text to chat, spoken by the character. */
 export async function postItem(actor: Actor.Implementation, item: Item.Implementation): Promise<ChatMessage.Implementation | null> {
   const data = item.system as { description?: string; action?: string };
   const message = await ChatMessage.create({

@@ -84,6 +84,8 @@ declare module "fvtt-types/configuration" {
       holocron: {
         /** Marks the Defensive Stance effect (src/effects/stance.ts). */
         stance?: boolean;
+        /** Marks Lightsaber Defense in use (src/effects/lightsaber-defense.ts). */
+        lightsaberDefense?: boolean;
         /** Marks the Staggered, Dying or Dead that follows hit points (src/effects/hp-state.ts). */
         hpState?: boolean;
         /** A buff power's effect: the card that made it and the power (src/dice/buffs.ts). */

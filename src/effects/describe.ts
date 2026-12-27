@@ -18,6 +18,8 @@ const FIXED_TEXT: Record<string, string> = {
 export const FLAG_TEXT: Record<GrantFlag, string> = {
   extendedCapacity: "Light and Kit slots doubled", ancientKnowledge: "-2 instead of -5 with weapons you are not proficient with",
   ataru: "DEX with a Lightsaber held in two hands, twice for damage",
+  lightsaberDefense: "Lightsaber Defense's deflection bonus to Reflex Defense while a Lightsaber is in hands",
+  jarKaiTriple: "Jar'Kai triples Lightsaber Defense's bonus instead of doubling it",
 };
 
 /** What a bonus or dice change applies to, or null for a key outside the grammar's known shapes. */

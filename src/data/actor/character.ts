@@ -9,6 +9,7 @@ import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
 import { slotsUsed, type CarriedItem } from "../../rules/inventory.ts";
+import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
 import { CHECK_PENALTY_SKILLS, armorProficient, isProficient, notProficient, weaponGroups } from "../../rules/proficiency.ts";
 import { DEFENSES, defense, maneuverDefense, reflexAbilityTerm, type DefenseKey } from "../../rules/defenses.ts";
@@ -215,6 +216,20 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return weaponAbilities(weapon, mods, this.hasFlag("ataru"));
   }
 
+  /** Lightsaber Defense's bonus while it is in use (effects/lightsaber-defense.ts), a typed term of Reflex; none otherwise. */
+  private deflection(): Modifier[] {
+    if (!this.hasFlag("lightsaberDefense")) return [];
+    const items = this.parent.items;
+    const has = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
+    const value = deflectionBonus({
+      ranks: items.filter((i) => i.type === "talent" && i.name === "Lightsaber Defense").length,
+      sabers: items.filter((i) => i.type === "weapon" && (i.system as { group?: string }).group === "lightsabers" && (i.system as { carry?: string }).carry === "hands")
+        .map((i) => i.system as unknown as HeldSaber),
+      makashi: has("Makashi"), jarKai: has("Jar'Kai"), tripled: this.hasFlag("jarKaiTriple"),
+    });
+    return value ? [{ label: "Lightsaber Defense", value, type: "deflection" }] : [];
+  }
+
   private abilityTerm(a: AbilityKey) {
     return { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
   }
@@ -307,7 +322,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
         ability: d === "reflex" ? reflexAbilityTerm(term, armor) : term,
         points: this.defensePoints[d],
         size: d === "reflex" ? REFLEX_SIZE_MODIFIER[this.size] : 0,
-        bonuses: this.modifiers[`defense.${d}`] ?? [],
+        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? this.deflection() : [])],
       })];
     })) as Record<DefenseKey, Breakdown>;
     this.reflexDexterity = reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor).mod;

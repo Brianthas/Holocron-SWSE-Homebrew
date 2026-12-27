@@ -1,3 +1,5 @@
+import type { GrantFlag } from "../effects/selectors.ts";
+
 /**
  * Force powers that put a bonus on the caster instead of rolling damage (rulings.md, The Force). The
  * bonus is read from the highest band reached by `pattern`. A plain buff lasts until the end of the
@@ -18,8 +20,11 @@ export interface PowerBuff {
   expiry?: "turnStart" | "nextTurnEnd";
   /** The bonus counts only against the creatures the power was used on: one, and a second for a Force Point. */
   against?: boolean;
-  /** A Lightsaber Form rider: with this talent, the selector gets this many dice, or this bonus of the buff's type, at any band. */
-  form?: { talent: string; selector: string; dice?: number; bonus?: number };
+  /**
+   * A Lightsaber Form rider: with this talent, at any band, the selector gets this many dice or this
+   * bonus of the buff's type, or the character gets this flag.
+   */
+  form?: { talent: string } & ({ selector: string; dice?: number; bonus?: number; grant?: undefined } | { grant: GrantFlag; selector?: undefined; dice?: undefined; bonus?: undefined });
   /** The text's Force Point option that lasts the encounter. */
   extend?: boolean;
   /**
@@ -66,6 +71,10 @@ export const POWER_BUFFS: Record<string, PowerBuff> = {
   "Contentious Opportunity": {
     selectors: [], bonusType: "force", expiry: "nextTurnEnd", form: { talent: "Makashi", selector: "attack.opportunity.all", bonus: 2 },
   },
+  // "Lightsaber Form (Jar'Kai): If you have the Jar'Kai Talent, you triple your deflection bonus from the
+  // Lightsaber Defense Talent instead of doubling it until the end of your next turn." Its bands are the
+  // attack's own (config/power-strikes.ts).
+  "Twin Strike": { selectors: [], bonusType: "", expiry: "nextTurnEnd", form: { talent: "Jar'Kai", grant: "jarKaiTriple" } },
   // "Until the end of your next turn, you gain a +1 insight bonus to all Defenses against attacks or
   // effects originating from the target, as well as a +1 insight bonus on attack rolls made against the
   // target." "You can spend a Force Point when you activate this Force Power to affect one additional

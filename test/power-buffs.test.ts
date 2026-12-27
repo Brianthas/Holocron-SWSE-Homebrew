@@ -50,7 +50,7 @@ describe("buff powers, against the converted packs", () => {
     expect(ground.system.bands.map((b) => [b.dc, buffValue(buff, b.text)])).toEqual([[15, null], [20, 1], [25, 2], [30, 5]]);
     expect(ground.system.description).toContain("If you have the <b>Sokan</b> Talent, you deal +1 die of damage on Attacks of Opportunity until the start of your next turn.");
     expect(buff).toMatchObject({ selectors: ["attack.opportunity.all"], bonusType: "force", expiry: "turnStart", form: { talent: "Sokan", selector: "damage.opportunity.all", dice: 1 } });
-    expect(isSelector(buff.form!.selector)).toBe(true);
+    expect(isSelector(buff.form!.selector ?? "")).toBe(true);
     expect(powers.filter((p) => p.system.bands.some((b) => buff.pattern!.test(b.text))).map((p) => p.name)).toEqual(["High Ground Defense"]);
   });
   it("Prescience reads +1, +2 and +3 insight from its bands, on attacks and all three Defenses against its target, until the end of the next turn", () => {
@@ -70,7 +70,7 @@ describe("buff powers, against the converted packs", () => {
     expect(seize.system.description).toContain("If you have the <b>Makashi</b> Talent, you gain a +2 Force bonus on Attacks of Opportunity (including this one) until the end of your next turn.");
     expect(seize.system.bands.map((b) => buffValue(buff, b.text))).toEqual([null, null, null, null]);
     expect(buff).toMatchObject({ selectors: [], bonusType: "force", expiry: "nextTurnEnd", form: { talent: "Makashi", selector: "attack.opportunity.all", bonus: 2 } });
-    expect(isSelector(buff.form!.selector)).toBe(true);
+    expect(isSelector(buff.form!.selector ?? "")).toBe(true);
   });
   it("no other power's bands give a Rage bonus", () => {
     expect(powers.filter((p) => p.system.bands.some((b) => /Rage bonus/.test(b.text))).map((p) => p.name)).toEqual(["Dark Rage"]);

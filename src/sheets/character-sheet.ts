@@ -6,7 +6,7 @@ import { damageTypeOf } from "../dice/attack.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { readyAllPowers, rollPower } from "../dice/force.ts";
 import { actionTag } from "../config/actions.ts";
-import { postItem } from "../dice/item-card.ts";
+import { useAbility } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_ID, UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { sabersMissing } from "../dice/strike.ts";
@@ -969,12 +969,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const actor = this.actor as Actor.Implementation;
     if (item.type === "weapon") await attackButton(actor, item as Item.Implementation);
     else if (item.type === "forcePower") await this.#powerRoll(item as Item.Implementation, event.shiftKey);
-    else await postItem(actor, item as Item.Implementation);
+    else await useAbility(actor, item as Item.Implementation);
   }
 
   static async #useItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (item) await postItem(this.actor as Actor.Implementation, item as Item.Implementation);
+    if (item) await useAbility(this.actor as Actor.Implementation, item as Item.Implementation);
   }
 
   static async #toggleStance(this: CharacterSheet): Promise<void> {

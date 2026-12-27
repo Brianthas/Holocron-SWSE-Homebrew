@@ -2,7 +2,7 @@ import { ABILITIES } from "../config/abilities.ts";
 import { SKILLS, SKILL_KEYS } from "../config/skills.ts";
 import { WEAPON_GROUP_KEYS } from "../config/weapons.ts";
 import { FLAG_TEXT, targetText } from "./describe.ts";
-import { CHOICE_TOKEN, GRANT_FLAGS } from "./selectors.ts";
+import { CHOICE_TOKEN, GRANT_FLAGS, USE_FLAGS } from "./selectors.ts";
 
 /**
  * What a bonus editor offers (mockup 4, "Add a bonus"): the kinds of change, what each can apply to,
@@ -40,7 +40,7 @@ export function targetGroups(kind: ChangeKind, choice: "group" | "skill" | null)
   const damage = [byKey("Damage", weaponKeys("damage", chosen)), byKey("Attack of Opportunity damage", weaponKeys("damage.opportunity", chosen))];
   if (kind === "dice") return damage;
   if (kind === "trained") return [{ label: "Skills", options: SKILL_KEYS.map((k) => ({ value: k, label: SKILLS[k].label })) }];
-  if (kind === "rule") return [{ label: "Special rules", options: GRANT_FLAGS.map((f) => ({ value: f, label: FLAG_TEXT[f] })) }];
+  if (kind === "rule") return [{ label: "Special rules", options: GRANT_FLAGS.filter((f) => !USE_FLAGS.includes(f)).map((f) => ({ value: f, label: FLAG_TEXT[f] })) }];
   return [
     byKey("Attack", weaponKeys("attack", chosen)), ...damage, byKey("Attack of Opportunity", weaponKeys("attack.opportunity", chosen)),
     byKey("Defenses", ["defense.reflex", "defense.fortitude", "defense.will", "dt"]),

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AUTOMATED } from "../src/config/automated.ts";
 import { describeChange } from "../src/effects/describe.ts";
-import { GRANT_FLAGS, isChoiceSelector, isSelector } from "../src/effects/selectors.ts";
+import { isChoiceSelector, isSelector } from "../src/effects/selectors.ts";
 import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, targetGroups, type ChangeKind } from "../src/effects/targets.ts";
 import { requirements, requirementState, unmet, withChoice, type PrereqCharacter, type PrereqNode } from "../src/rules/prerequisites.ts";
 
@@ -89,7 +89,7 @@ describe("the bonus editor", () => {
         expect(new Set(list.map((o) => o.value)).size).toBe(list.length);
       }
     }
-    expect(options("rule").map((o) => o.value)).toEqual([...GRANT_FLAGS]);
+    expect(options("rule").map((o) => o.value)).toEqual(["extendedCapacity", "ancientKnowledge", "ataru"]);
     expect(options("dice").every((o) => o.value.startsWith("damage."))).toBe(true);
   });
   it("offers the item's own choice only where it has one, and never speed", () => {

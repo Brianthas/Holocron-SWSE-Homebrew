@@ -54,7 +54,10 @@ export const isGrantKind = (key: string): key is GrantKind => (GRANT_KINDS as re
 /**
  * The "flag" grants the character reads: "extendedCapacity" doubles carrying (episode-vii);
  * "ancientKnowledge" is the Rakata's smaller penalty for an unfamiliar weapon (rules/proficiency.ts);
- * "ataru" lets a Lightsaber held in two hands use DEX (rules/attacks.ts).
+ * "ataru" lets a Lightsaber held in two hands use DEX (rules/attacks.ts); "lightsaberDefense" is that
+ * talent in use, and "jarKaiTriple" Twin Strike's change to it (rules/lightsaber-defense.ts).
  */
-export const GRANT_FLAGS = ["extendedCapacity", "ancientKnowledge", "ataru"] as const;
+export const GRANT_FLAGS = ["extendedCapacity", "ancientKnowledge", "ataru", "lightsaberDefense", "jarKaiTriple"] as const;
 export type GrantFlag = (typeof GRANT_FLAGS)[number];
+/** Flags only a timed effect carries while a talent or power is in use; the bonus editor does not offer them. */
+export const USE_FLAGS: readonly GrantFlag[] = ["lightsaberDefense", "jarKaiTriple"];

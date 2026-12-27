@@ -480,6 +480,11 @@
   adds to the scale in the token's own config, and a token whose size is set by hand is left alone.
 - The sheet's portrait and the token image on chat cards keep the top of a tall picture. They showed its
   middle, so a full-body picture lost its face.
+- Lightsaber Defense (core rulebook, page 41): Use on Play puts its deflection bonus on Reflex Defense until
+  the start of the character's next turn, +1 for each time the talent was taken, to +3. The bonus counts
+  while a Lightsaber is in hands. Makashi adds 2, to +5, with a single Lightsaber held in one hand;
+  Jar'Kai doubles it with two, and Twin Strike makes that three times until the end of the next turn.
+  Being flat-footed is not tracked.
 
 ## 0.0.1 - 2026-11-01
 

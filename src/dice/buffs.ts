@@ -60,7 +60,7 @@ function turnToCome(actor: Actor.Implementation): boolean {
  * A buff with `expiry` "turnStart" ends at the start of the caster's next turn (out of combat, when
  * world time advances). An unarmed one (Convection) carries no bonus, only the band's dice, named on
  * the effect. A `form` one adds the talent's damage dice (High Ground Defense) or its bonus
- * (Contentious Opportunity) at any band reached, the ones with no bonus included.
+ * (Contentious Opportunity), or its flag (Twin Strike), at any band reached, the ones with no bonus included.
  *
  * An `against` one (Prescience) carries its bonuses with a condition naming the creatures on the card
  * (`power.against`), and makes no effect while there are none. Two casts on two creatures both last.
@@ -91,6 +91,7 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
     }))),
     ...(form?.dice ? [{ key: form.selector, type: "dice", value: form.dice, phase: "derived", bonusType: "" }] : []),
     ...(form?.bonus ? [{ key: form.selector, type: "bonus", value: form.bonus, phase: "derived", bonusType: buff.bonusType }] : []),
+    ...(form?.grant ? [{ key: "flag", type: "grant", value: form.grant, phase: "derived" }] : []),
   ];
   const { next, unarmed } = buff;
   const banded = next || unarmed ? buffDice(buff, text) : null;

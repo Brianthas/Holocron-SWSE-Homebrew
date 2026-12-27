@@ -29,7 +29,10 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts
     "Combat Trance": "In combat, Battle Strike's attack bonus counts on your first melee attack each round, until a round with no attack or the end of the combat.",
-    "Makashi": "After Contentious Opportunity, your Attacks of Opportunity get +2 until the end of your next turn, the one it is used with included.",
+    "Makashi": "Lightsaber Defense gives 2 more, to +5, while you hold a single Lightsaber in one hand. After Contentious Opportunity, your Attacks of Opportunity get +2 until the end of your next turn, the one it is used with included.",
+    // effects/lightsaber-defense.ts, data/actor/character.ts deflection
+    "Lightsaber Defense": "Use it on Play: your Reflex Defense goes up by 1 for each time you have taken it, to +3, until the start of your next turn, while a Lightsaber is in your hands. Being flat-footed or unaware of an attack is not tracked: leave the bonus out yourself.",
+    "Jar'Kai": "Lightsaber Defense gives twice as much while you hold two Lightsabers or a double-bladed one, and three times as much after Twin Strike, until the end of your next turn.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts
     "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",

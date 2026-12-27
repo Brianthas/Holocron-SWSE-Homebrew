@@ -38,6 +38,7 @@ npm run verify:health   # Staggered, Dying and Dead on tokens, and the Health Es
 npm run verify:power-sheet # Force powers, techniques and secrets: their rows, Send to chat, and the power window, driven through their own controls
 npm run verify:colours  # text contrast of 4.5:1 or better on the sheet, light and dark, and on chat cards
 npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity
+npm run verify:lightsaber-defense # Lightsaber Defense used from Play: Makashi, Jar'Kai, Twin Strike, and when it ends
 ```
 
 `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run packs:build` run in
