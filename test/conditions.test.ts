@@ -20,12 +20,11 @@ describe("conditions", () => {
     expect([attackOn(of("flatFooted", "pinned", "grabbed"), "melee"), attackOn(of(), "ranged")]).toEqual([null, null]);
   });
 
-  it("the attacker: Prone -5 on melee, Grabbed -2 but not unarmed or with a Light weapon (core p. 153, 161)", () => {
-    const saber = { category: "melee", slot: "light" }, staff = { category: "melee", slot: "kit" }, rifle = { category: "ranged", slot: "kit" }, fists = { category: "melee", unarmed: true };
-    const sum = (ids: string[], weapon: typeof saber | typeof fists) => attackPenalties(of(...ids), weapon).reduce((n, m) => n + m.value, 0);
-    expect([saber, staff, rifle, fists].map((w) => sum(["prone"], w))).toEqual([-5, -5, 0, -5]);
-    expect([saber, staff, rifle, fists].map((w) => sum(["grabbed"], w))).toEqual([0, -2, -2, 0]);
-    expect(sum(["prone", "grabbed"], staff)).toBe(-7);
+  it("the attacker: Prone -5 on melee, Grabbed -2 on what takes both hands (core p. 153, 161)", () => {
+    const sum = (ids: string[], category: string, hands: number) => attackPenalties(of(...ids), category, hands).reduce((n, m) => n + m.value, 0);
+    expect([sum(["prone"], "melee", 1), sum(["prone"], "melee", 2), sum(["prone"], "ranged", 2)]).toEqual([-5, -5, 0]);
+    expect([sum(["grabbed"], "melee", 1), sum(["grabbed"], "ranged", 1), sum(["grabbed"], "melee", 2), sum(["grabbed"], "ranged", 2)]).toEqual([0, 0, -2, -2]);
+    expect(sum(["prone", "grabbed"], "melee", 2)).toBe(-7);
   });
 
   it("Uncanny Dodge I keeps the Dexterity bonus while flat-footed, not while Pinned or Immobilized", () => {

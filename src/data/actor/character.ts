@@ -9,7 +9,7 @@ import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
-import { slotsUsed, type Carry, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
+import { handsFor, slotsUsed, type Carry, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
 import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
 import { CHECK_PENALTY_SKILLS, armorProficient, isProficient, notProficient, weaponGroups } from "../../rules/proficiency.ts";
@@ -220,8 +220,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   }
 
   /** The ability terms that may stand in for a Defense's own, named with what allows each. */
-  private swapTerms(kind: SwapKind): (Term & { source: string })[] {
-    return this.swaps(kind).map((g) => ({ label: `${ABILITY_LABELS[g.value as AbilityKey]} (${g.label})`, mod: this.scores[g.value as AbilityKey].mod, source: g.label }));
+  private swapTerms(kind: SwapKind): Term[] {
+    return this.swaps(kind).map((g) => ({ label: `${ABILITY_LABELS[g.value as AbilityKey]} (${g.label})`, mod: this.scores[g.value as AbilityKey].mod }));
   }
 
   /**
@@ -244,8 +244,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
     this.skillAbilities = perSkill((key) => abilities[key].key);
     const own = perSkill((key) => withAbility(key, abilities[key]));
-    const other = (g: Grant) => standIn(SKILLS[g.value as SkillKey].label, g.label, own[g.value as SkillKey]);
-    this.skillTotals = perSkill((key) => highest(own[key], this.swaps(`swap.skill.${key}`).filter((g) => !isAbility(g.value)).map(other), (b) => b.total));
+    const other = (key: SkillKey, g: Grant) => standIn(SKILLS[g.value as SkillKey].label, g.label, own[g.value as SkillKey], { skill: own[key], ability: abilities[key].label });
+    this.skillTotals = perSkill((key) => highest(own[key], this.swaps(`swap.skill.${key}`).filter((g) => !isAbility(g.value)).map((g) => other(key, g)), (b) => b.total));
     this.skillSwaps = perSkill((key) => this.swaps(`swap.skill.${key}`, true)
       // "any Knowledge skill you are not Trained in".
       .filter((g) => g.label !== "Insight of the Force" || !this.isTrained(key))
@@ -253,7 +253,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
         source: g.label, scope: g.condition ?? "",
         ...(isAbility(g.value)
           ? { label: `${SKILLS[key].label} with ${ABILITY_LABELS[g.value]}`, skill: withAbility(key, { label: `${ABILITY_LABELS[g.value]} (${g.label})`, mod: this.scores[g.value].mod }) }
-          : { label: SKILLS[g.value as SkillKey].label, skill: other(g) }),
+          : { label: SKILLS[g.value as SkillKey].label, skill: other(key, g) }),
       })));
   }
 
@@ -333,7 +333,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
   private planFullAttack(): CharacterModel["fullAttackPlan"] {
     const items = this.parent.items;
-    const usable: FullAttackWeapon[] = [...this.weaponsHeld(), ...(this.unarmed ? [{ id: UNARMED_ID, name: "Unarmed", group: this.unarmed.group, unarmed: true }] : [])];
+    const usable: FullAttackWeapon[] = [...this.weaponsHeld(), ...(this.unarmed ? [{ id: UNARMED_ID, name: "Unarmed", group: this.unarmed.group, unarmed: true, gloved: this.unarmed.glove !== null }] : [])];
     const { first, second } = pickedWeapons(usable, this.fullAttack);
     const weapons = [first, second].filter((w) => w !== null);
     // Double and Triple Attack work "when wielding such a weapon", one of the group each was taken for.
@@ -365,7 +365,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   /** With what the character's own conditions take off. `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
   attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
     if (weapon.carry === "floating") return this.floatingAttackFor(weapon);
-    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon), ...this.shotoFocus(weapon), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon.category, handsFor(weapon)), ...this.shotoFocus(weapon), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
   }
 
   /**
@@ -374,7 +374,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
    * character's penalties. `extra`: Flanking, and the power's Force Point.
    */
   floatingAttackFor(weapon: WeaponData, extra: readonly Modifier[] = []): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.skillAbilities.useTheForce), bonuses: [...this.proficiencyPenalty(weapon), ...floatingModifiers(this.weaponModifiers("attack", weapon)), ...attackPenalties(this.conditions, weapon), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.skillAbilities.useTheForce), bonuses: [...this.proficiencyPenalty(weapon), ...floatingModifiers(this.weaponModifiers("attack", weapon)), ...attackPenalties(this.conditions, weapon.category, 0), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
   }
 
   /** Its damage: the weapon's dice, half heroic level, the same ability and the saber's own bonus. */
@@ -474,11 +474,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const helpless = this.conditions.has("helpless");
     const unconscious = this.conditions.has("unconscious");
     const denied = helpless ? null : dexterityDenied(this.conditions, talent("Uncanny Dodge I"));
-    // Intuit Danger: "Any condition that would cause you to be denied your Dexterity modifier to Reflex Defense causes
-    // you to be denied your Wisdom modifier as well."
     const { term: reflex, lost, atRisk } = helpless ? { term: { label: "Helpless (DEX 0)", mod: SCORE_ZERO }, lost: 0, atRisk: 0 } : reflexTerm(
-      { ...reflexAbilityTerm(this.abilityTerm("dex"), armor), deniable: true },
-      this.swapTerms("swap.defense.reflex").map((t) => ({ ...t, deniable: t.source === "Intuit Danger" })), Boolean(denied));
+      reflexAbilityTerm(this.abilityTerm("dex"), armor), this.swapTerms("swap.defense.reflex"), Boolean(denied));
     this.defenseConditions = { ...(helpless ? { reflex: "Helpless" } : denied ? { reflex: denied } : {}), ...(unconscious ? { will: "Unconscious" } : {}) };
     this.defenses = Object.fromEntries(DEFENSES.map((d) => {
       const term = d === "will" && unconscious ? { label: "Unconscious (WIS 0)", mod: SCORE_ZERO } : bestTerm(this.abilityTerm(DEFENSE_ABILITY[d]), this.swapTerms(`swap.defense.${d}`));

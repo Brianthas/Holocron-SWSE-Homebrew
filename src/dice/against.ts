@@ -51,8 +51,8 @@ export const denialsUsed = (attacker: Actor.Implementation, targets: readonly st
 
 /**
  * What Reflex loses to a denied Dexterity bonus: "you lose your Dexterity bonus (but not a penalty)
- * to your Reflex Defense" (core rulebook p145). Worn armor's number stands in the Dexterity term, so
- * it is what is lost (rulings.md, Combat), down to another ability that may stand in (rules/swaps.ts).
+ * to your Reflex Defense" (core rulebook p145). Worn armor's number, or another ability, stands in the
+ * Dexterity term, so it is what is lost (rulings.md; rules/swaps.ts).
  */
 export const dexterityLost = (target: Actor.Implementation): number =>
   (target.system as Partial<CharacterModel>).reflexDexterity ?? 0;

@@ -21,7 +21,7 @@ export interface SpeedInput {
   systems: readonly string[];
   /** Juggernaut: "Your Armor does not reduce your Speed". */
   juggernaut: boolean;
-  /** Long Stride: "+2 squares if you are wearing Light Armor or no Armor". No armor here has a weight, so in armor it is conditional. */
+  /** Long Stride: "+2 squares if you are wearing Light Armor or no Armor". Light is Mesh Armor, the one that does not slow (rulings.md). */
   longStride: boolean;
   bonuses: readonly Modifier[];
   /** The condition that stops the character moving, or null (rules/conditions.ts). */
@@ -36,7 +36,7 @@ export function speeds(input: SpeedInput): Speed[] {
   const { armor } = input;
   const changes: Modifier[] = [
     ...(armor?.penalty && !input.juggernaut ? [untyped(armor.name, -armor.penalty)] : []),
-    ...(input.longStride ? [{ ...untyped("Long Stride", 10), condition: armor ? "in Light Armor" : null }] : []),
+    ...(input.longStride && !armor?.penalty ? [untyped("Long Stride", 10)] : []),
     ...input.bonuses,
   ];
   const locomotion = input.systems.filter((name) => Object.hasOwn(LOCOMOTION, name));

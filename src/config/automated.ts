@@ -40,6 +40,9 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     // effects/lightsaber-defense.ts, data/actor/character.ts deflection
     "Lightsaber Defense": "Use it on Play: your Reflex Defense goes up by 1 for each time you have taken it, to +3, until the start of your next turn, while a Lightsaber is in your hands. It gives nothing while you are flat-footed. Being unaware of an attack is not tracked: leave the bonus out yourself.",
     "Jar'Kai": "Lightsaber Defense gives twice as much while you hold two Lightsabers or a double-bladed one, and three times as much after Twin Strike, until the end of your next turn.",
+    // Defensive Stance stops attacks, actions and reactions (rules/conditions.ts cannotReact)
+    ...Object.fromEntries(["Counterpunch", "Defensive Jab", "Unarmed Parry"].map((name) => [name, "Does nothing: you cannot attack or react in Defensive Stance."])),
+    "Unarmed Counterstrike": "Does nothing: it follows Unarmed Parry, which does nothing.",
     // data/actor/character.ts
     "Uncanny Dodge I": "Being flat-footed does not take your Dexterity bonus off your Reflex Defense.",
     // rules/full-attack.ts
@@ -48,7 +51,7 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Shoto Master": "A full attack with a one-handed Lightsaber and a Shotosaber takes 2 less off every attack, besides the Shotosaber's own 2. That Lightsaber Defense costs a Free Action is not tracked.",
     // rules/speed.ts
     "Juggernaut": "Armor you wear takes nothing off your speed. Running is played from the text.",
-    "Long Stride": "Your speed is 10 feet higher while you wear no armor. In armor it is listed with your speed and not added: the armors here have no weight, so whether one is Light Armor is the GM's call.",
+    "Long Stride": "Your speed is 10 feet higher in Mesh Armor or no armor.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts
     "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it, unless you are flat-footed, helpless, pinned or in Defensive Stance. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",

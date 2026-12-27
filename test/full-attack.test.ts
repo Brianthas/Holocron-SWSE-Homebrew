@@ -71,16 +71,21 @@ describe("full attack (core rulebook, pages 84, 89, 154 and 155)", () => {
     expect(penalty.applied.map((m) => [m.label, m.value])).toEqual([["Dual Weapon Mastery I", -5], ["Shotosaber", 2], ["Shoto Master (Lightsaber)", 2], ["Double Attack", -5]]);
   });
 
-  it("picks: what is in hands unless picked, a pick no longer in hands ignored, unarmed only when picked or alone", () => {
+  it("picks: what is in hands unless picked, a pick no longer in hands ignored, unarmed only alone, or picked in gloves", () => {
     const picks = (first = "", second = "") => ({ first, second, extra: 0 });
     const ids = (usable: FullAttackWeapon[], p: ReturnType<typeof picks>) => { const { first, second } = pickedWeapons(usable, p); return [first?.id ?? null, second?.id ?? null]; };
-    const usable = [saber, shoto, unarmed];
+    const gloved = { ...unarmed, gloved: true };
+    const usable = [saber, shoto, gloved];
     expect(ids(usable, picks())).toEqual(["lightsaber", "shotosaber"]);
     expect(ids(usable, picks("shotosaber", "shotosaber"))).toEqual(["shotosaber", "lightsaber"]);
     expect(ids(usable, picks("", "unarmed"))).toEqual(["lightsaber", "unarmed"]);
     expect(ids(usable, picks("", NONE))).toEqual(["lightsaber", null]);
     expect(ids(usable, picks("blaster-pistol", "vibroknife"))).toEqual(["lightsaber", "shotosaber"]);
-    expect(ids([staff, unarmed], picks("", "unarmed"))).toEqual(["lightsaber-staff", null]);
+    expect(ids([saber, gloved], picks("unarmed"))).toEqual(["unarmed", "lightsaber"]);
+    expect(ids([saber, gloved], picks("unarmed", "unarmed"))).toEqual(["unarmed", "lightsaber"]);
+    expect(ids([saber, unarmed], picks("", "unarmed"))).toEqual(["lightsaber", null]);
+    expect(ids([saber, unarmed], picks("unarmed"))).toEqual(["unarmed", null]);
+    expect(ids([staff, gloved], picks("", "unarmed"))).toEqual(["lightsaber-staff", null]);
     expect(ids([saber, unarmed], picks())).toEqual(["lightsaber", null]);
     expect(ids([unarmed], picks())).toEqual(["unarmed", null]);
     expect(ids([], picks())).toEqual([null, null]);

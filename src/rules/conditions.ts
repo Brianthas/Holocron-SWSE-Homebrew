@@ -40,12 +40,12 @@ export const cannotReact = (all: ReadonlySet<string>): string | null =>
 
 /**
  * The attacker's own penalties. Prone: "-5 penalty on melee attack rolls" (core rulebook, page 161).
- * Grabbed: "-2 penalty on attack rolls unless it uses a natural weapon or a light weapon" (page 153); a
- * light weapon is one that takes a Light slot, the only "light" the house equipment tables have.
+ * Grabbed: "-2 penalty on attack rolls unless it uses a natural weapon or a light weapon" (page 153);
+ * it is on weapons used in both hands (rulings.md, Combat). `hands`: how many the attack takes.
  */
-export const attackPenalties = (all: ReadonlySet<string>, weapon: { category: string; slot?: string; unarmed?: boolean }): Modifier[] => [
-  ...(all.has("prone") && weapon.category === "melee" ? [untyped("Prone", -5)] : []),
-  ...(all.has("grabbed") && !weapon.unarmed && weapon.slot !== "light" ? [untyped("Grabbed", -2)] : []),
+export const attackPenalties = (all: ReadonlySet<string>, category: string, hands: number): Modifier[] => [
+  ...(all.has("prone") && category === "melee" ? [untyped("Prone", -5)] : []),
+  ...(all.has("grabbed") && hands > 1 ? [untyped("Grabbed", -2)] : []),
 ];
 
 /**

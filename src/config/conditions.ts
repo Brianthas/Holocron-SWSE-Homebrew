@@ -12,7 +12,7 @@ export const FLAT_FOOTED = "flatFooted";
 export const CONDITIONS = [
   { id: STANCE, name: "Defensive Stance", img: "icons/svg/shield.svg", text: `+${STANCE_BONUS} to all Defenses; no actions, reactions or attacks` },
   { id: FLAT_FOOTED, name: "Flat-footed", img: "systems/holocron/icons/flat-footed.svg", text: "No Dexterity bonus to Reflex, no Block or Deflect" },
-  { id: "grabbed", name: "Grabbed", img: "icons/svg/net.svg", text: "Speed 0; -2 to attacks, except unarmed and with Light weapons" },
+  { id: "grabbed", name: "Grabbed", img: "icons/svg/net.svg", text: "Speed 0; -2 to attacks with weapons used in both hands" },
   { id: "helpless", name: "Helpless", img: "icons/svg/paralysis.svg", text: "Dexterity counts as 0 for Reflex; melee attacks against you +5; no actions" },
   { id: "immobilized", name: "Immobilized", img: "icons/svg/trap.svg", text: "Speed 0; no Dexterity bonus to Reflex" },
   { id: "pinned", name: "Pinned", img: "icons/svg/padlock.svg", text: "Speed 0; no Dexterity bonus to Reflex; no actions" },

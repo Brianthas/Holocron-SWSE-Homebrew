@@ -5,9 +5,8 @@ import { total, untyped } from "../src/rules/modifiers.ts";
 import { bestTerm, reflexTerm, standIn } from "../src/rules/swaps.ts";
 import { skillSwap, swapValue, type ChangeOut } from "../tools/convert/lib/changes.ts";
 
-const dex = (mod: number) => ({ label: "DEX", mod, deniable: true });
-const int = (mod: number) => ({ label: "INT (Predictive Defense)", mod, deniable: false });
-const wis = (mod: number) => ({ label: "WIS (Intuit Danger)", mod, deniable: true });
+const dex = (mod: number) => ({ label: "DEX", mod });
+const int = (mod: number) => ({ label: "INT (Predictive Defense)", mod });
 
 describe("what stands in for a statistic's own term", () => {
   it("counts when it is higher, and the best of several does", () => {
@@ -30,23 +29,26 @@ describe("Reflex's term and a denied Dexterity bonus (core rulebook, page 145)",
     expect(read(dex(-1), [], false)).toEqual(["DEX", -1, 0]);
     expect(read(dex(-1), [], true)).toEqual(["DEX", -1, 0]);
   });
-  it("keeps Intelligence, which is not a Dexterity bonus, and falls back to it from a higher DEX", () => {
-    expect(read(dex(1), [int(4)], false)).toEqual(["INT (Predictive Defense)", 4, 0]);
-    expect(read(dex(1), [int(4)], true)).toEqual(["INT (Predictive Defense)", 4, 0]);
-    expect(read(dex(4), [int(3)], false)).toEqual(["DEX", 4, 1]);
-    expect(read(dex(4), [int(3)], true)).toEqual(["INT (Predictive Defense)", 3, 0]);
-  });
-  it("loses Intuit Danger's Wisdom with it", () => {
-    expect(read(dex(1), [wis(4)], false)).toEqual(["WIS (Intuit Danger)", 4, 4]);
-    expect(read(dex(1), [wis(4)], true)).toEqual(["DEX", 0, 0]);
+  it("loses Intelligence standing in for it the same way", () => {
+    expect(read(dex(1), [int(4)], false)).toEqual(["INT (Predictive Defense)", 4, 4]);
+    expect(read(dex(1), [int(4)], true)).toEqual(["INT (Predictive Defense)", 0, 0]);
+    expect(read(dex(4), [int(3)], true)).toEqual(["DEX", 0, 0]);
+    expect(read(dex(-1), [int(2)], true)).toEqual(["INT (Predictive Defense)", 0, 0]);
   });
 });
 
 describe("a skill used for another", () => {
   it("gives its whole total as one term, and keeps its conditional bonuses listed", () => {
     const force = total([untyped("Half level", 1), untyped("Trained", 5), untyped("WIS", 3), { label: "Omen", value: 2, type: null, condition: "at night" }]);
-    const b = standIn("Use the Force", "Force Stealth", force);
+    const b = standIn("Use the Force", "Force Stealth", force, { skill: total([untyped("DEX", 2), untyped("Omen", 3)]), ability: "DEX" });
     expect([b.total, b.applied.map((m) => m.label), b.situational.map((m) => m.label)]).toEqual([9, ["Use the Force (Force Stealth)"], ["Omen"]]);
+  });
+  it("takes the replaced skill's penalties, but not its ability's or one both skills have", () => {
+    const sick = untyped("Sick", -1), rain = { label: "Rain", value: -2, type: null, condition: "in the open" };
+    const force = total([untyped("Trained", 5), untyped("WIS", 3), sick]);
+    const stealth = total([untyped("DEX", -1), untyped("Cloak", 2), untyped("Battle Armor check penalty", -2), untyped("Size (large)", -5), sick, rain]);
+    const b = standIn("Use the Force", "Force Stealth", force, { skill: stealth, ability: "DEX" });
+    expect([b.total, b.applied.map((m) => m.label), b.situational]).toEqual([0, ["Use the Force (Force Stealth)", "Battle Armor check penalty", "Size (large)"], [rain]]);
   });
 });
 

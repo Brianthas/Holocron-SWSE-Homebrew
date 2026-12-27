@@ -75,7 +75,16 @@ check("nothing in hands: Unarmed alone, one attack, and it cannot start", same(b
 await hold({ "Lightsaber": "hands", "Shotosaber": "hands" });
 const pair = { text: await says("2 attacks at -8"), first: options("first"), second: options("second"), extra: select("extra") !== null };
 check("Lightsaber and Shotosaber in hands are picked by themselves: 2 attacks at -8, and no Extra attacks picker", same(pair,
-  { text: "2 attacks at -8", first: ["[Lightsaber]", "Shotosaber", "Unarmed"], second: ["[Shotosaber]", "Unarmed", "None"], extra: false }), pair);
+  { text: "2 attacks at -8", first: ["[Lightsaber]", "Shotosaber", "Unarmed"], second: ["[Shotosaber]", "None"], extra: false }), pair);
+await pick("first", "Unarmed");
+const bareFist = [await says("One attack: it needs a second weapon or Double Attack"), options("second")];
+await pick("first", "Lightsaber");
+await says("2 attacks at -8");
+await add("equipment", "Power Gloves", { worn: true });
+await until(() => options("second").includes("Unarmed"));
+const gloved = options("second");
+check("Unarmed goes with a weapon only in gloves: no second weapon beside a bare fist, and Unarmed offered beside the Lightsaber with Power Gloves worn",
+  same(bareFist, ["One attack: it needs a second weapon or Double Attack", ["[None]"]]) && same(gloved, ["[Shotosaber]", "Unarmed", "None"]), { bareFist, gloved });
 
 await add("feats", "Dual Weapon Mastery I");
 const mastery = await says("2 attacks at -3");

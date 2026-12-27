@@ -8,7 +8,8 @@
 //   With them: Will 11 + CHA 4 = 15 (Force of Personality), Reflex 11 + INT 3 = 14 (Predictive Defense), Fortitude
 //     11 + STR 2 = 13 (Resilient Strength), DT+5 Will 15 + 5 = 20 (Fight Through Pain), Use the Force CHA 4 + 5 = 9
 //     (Charismatic Force), Stealth 9 (Force Stealth); Perception stays WIS 0 and its dialog offers 9 (Force Perception).
-//   Flat-footed, the probe keeps INT: 14. Danger (WIS 18, DEX 12, Intuit Danger): Reflex 11 + 4 = 15, flat-footed 11.
+//   Flat-footed, INT goes: 11. Danger (WIS 18, DEX 12, Intuit Danger): Reflex 11 + 4 = 15, flat-footed 11.
+//   In Battle Armor Force Stealth takes Stealth's armor check penalty: 9 - 2 = 7.
 
 (async () => {
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
@@ -59,12 +60,12 @@ check("the sheet's Will tooltip names CHA and Force of Personality", will?.outer
 const stealth = text('.skill[data-skill="stealth"]');
 check("the sheet's Stealth reads +9 from Use the Force (Force Stealth)", stealth?.textContent.includes("+9") && stealth.outerHTML.includes("Use the Force (Force Stealth)"), { text: stealth?.textContent.replace(/\s+/g, " ") });
 
-// Flat-footed: a Dexterity bonus is lost, Intelligence is not, Intuit Danger's Wisdom is.
+// Flat-footed: a Dexterity bonus is lost, and so is what stands in for it.
 const before = { probe: read(probe).reflex, danger: read(danger).reflex, control: read(control).reflex, risk: [probe, danger, control].map((a) => a.system.reflexDexterity) };
 for (const a of [probe, danger, control]) await a.toggleStatusEffect("flatFooted", { active: true });
 const flat = { probe: read(probe).reflex, danger: read(danger).reflex, control: read(control).reflex };
-check("flat-footed: INT stays (14), Intuit Danger's WIS goes (15 to 11), DEX goes (12 to 11), and each loses what an attacker's denial would take",
-  same(before, { probe: 14, danger: 15, control: 12, risk: [0, 4, 1] }) && same(flat, { probe: 14, danger: 11, control: 11 }), { before, flat, statuses: [...probe.statuses] });
+check("flat-footed: INT goes (14 to 11), Intuit Danger's WIS goes (15 to 11), DEX goes (12 to 11), and each loses what an attacker's denial would take",
+  same(before, { probe: 14, danger: 15, control: 12, risk: [3, 4, 1] }) && same(flat, { probe: 11, danger: 11, control: 11 }), { before, flat, statuses: [...probe.statuses] });
 for (const a of [probe, danger, control]) await a.toggleStatusEffect("flatFooted", { active: false });
 
 // The check dialog: Perception offers Use the Force, picked; Stealth has nothing to ask.
@@ -113,9 +114,11 @@ check("the highest Dark Side Score stays on Wisdom: half of 10", probe.system.da
 // Battle Armor: its 4 stands in the Dexterity term, and the higher of it and INT 3 counts.
 await probe.createEmbeddedDocuments("Item", [await take("feats", "Armor Proficiency"), { ...(await take("armor", "Battle Armor")), system: { ...(await take("armor", "Battle Armor")).system, worn: true } }]);
 const armored = { normal: read(probe).reflex, term: probe.system.defenses.reflex.applied[2] };
+const hidden = { total: read(probe).stealth, terms: probe.system.skillTotals.stealth.applied.map((m) => [m.label, m.value]) };
+check("in Battle Armor Force Stealth's +9 takes Stealth's armor check penalty: 7", same(hidden, { total: 7, terms: [["Use the Force (Force Stealth)", 9], ["Battle Armor check penalty", -2]] }), hidden);
 await probe.toggleStatusEffect("flatFooted", { active: true });
 const armoredFlat = { reflex: read(probe).reflex, terms: probe.system.defenses.reflex.applied };
-check("in Battle Armor Reflex is 15 on its 4; flat-footed it falls back to INT 3, 14", armored.normal === 15 && armored.term.label === "Battle Armor" && armoredFlat.reflex === 14, { armored, armoredFlat });
+check("in Battle Armor Reflex is 15 on its 4; flat-footed that goes and INT does not stand in, 11", armored.normal === 15 && armored.term.label === "Battle Armor" && armoredFlat.reflex === 11, { armored, armoredFlat });
 await probe.toggleStatusEffect("flatFooted", { active: false });
 
 // The species that swap a skill's ability: Kerkoiden always, Houk only to Intimidate.

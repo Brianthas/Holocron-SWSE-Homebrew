@@ -15,10 +15,10 @@ describe("speed in feet", () => {
   it("loses 5 to armor, none with Juggernaut or in Mesh Armor", () => {
     expect([feet({ armor: suit }), feet({ armor: suit, juggernaut: true }), feet({ armor: { name: "Mesh Armor", penalty: 0 } })]).toEqual([[25], [30], [30]]);
   });
-  it("Long Stride counts without armor and is conditional in it", () => {
-    expect(feet({ longStride: true })).toEqual([40]);
-    const worn = speeds({ ...plain, longStride: true, armor: suit })[0]?.breakdown;
-    expect([worn?.total, worn?.situational.map((m) => m.label)]).toEqual([25, ["Long Stride"]]);
+  it("Long Stride counts without armor and in Mesh Armor, and in no other, Juggernaut or not", () => {
+    const mesh = { name: "Mesh Armor", penalty: 0 };
+    expect([feet({ longStride: true }), feet({ longStride: true, armor: mesh })]).toEqual([[40], [40]]);
+    expect([feet({ longStride: true, armor: suit }), feet({ longStride: true, armor: suit, juggernaut: true })]).toEqual([[25], [30]]);
   });
   it("takes a bonus, and never goes below 0", () => {
     expect([feet({ bonuses: [untyped("Implant", 10)] }), feet({ bonuses: [untyped("Slowed", -50)] })]).toEqual([[40], [0]]);

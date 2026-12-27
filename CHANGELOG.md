@@ -490,17 +490,17 @@
 - Speed on Play, beside BAB and Size, in feet: 25 for Small, 30 for Medium and Large, less 5 in armor that
   slows. A droid's installed Hovering takes 5 off and Wheeled adds 10; Flying is 60, 45 for Small (core
   rulebook, page 188). With several installed, each is named with its own speed. Long Stride adds 10 without
-  armor and is listed, not added, in armor; Juggernaut takes away armor's -5. The bonus editor offers speed.
+  armor or in Mesh Armor; Juggernaut takes away armor's -5. The bonus editor offers speed.
   Powers that change speed (Surge, Slow) are played from their text, as are climb, swim and species' fly speeds.
 - The token's Assign Status Effects menu lists this system's conditions in place of Foundry's 34 statuses, and
   each has a switch on the Effects tab. Each stays on until turned off, and an attack's card names the
   target's. Dead, Blind, Invisible, Flying, Hovering and Burrowing stay on the menu with no numbers of their own.
   - Defensive Stance: +5 to all Defenses, as before. It now also stops the Block and Deflect prompt and Attacks
     of Opportunity.
-  - Flat-footed (core rulebook, page 149): no Dexterity bonus to Reflex, or no armor number in its place; no
-    Lightsaber Defense; no Block or Deflect prompt; no Attacks of Opportunity without Combat Reflexes. Uncanny
+  - Flat-footed (core rulebook, page 149): no Dexterity bonus to Reflex, nor the armor's number or the ability
+    in its place; no Lightsaber Defense; no Block or Deflect prompt; no Attacks of Opportunity without Combat Reflexes. Uncanny
     Dodge I keeps the Reflex bonus.
-  - Grabbed (page 153): speed 0; -2 to attacks, except unarmed and with a weapon that takes a Light slot.
+  - Grabbed (page 153): speed 0; -2 to attacks with weapons used in both hands.
   - Helpless (page 159): Dexterity counts as 0 for Reflex, so -5; melee attacks against it +5; speed 0; no
     reactions. A Dying character is Helpless.
   - Immobilized: speed 0; no Dexterity bonus to Reflex.
@@ -508,8 +508,9 @@
   - Prone (page 161): -5 to melee attacks; melee attacks against it +5, ranged -5.
   - Unconscious (page 146): Prone and Helpless, and Wisdom counts as 0 for Will.
 - Full Attack on Play, a switch with a picker for each weapon. The pickers list the weapons in hands and the
-  unarmed attack, and fill themselves in; a double weapon is both. The row gives the attacks and the penalty,
-  which is on every attack until the start of your next turn. Each attack is rolled with its own button.
+  unarmed attack, and fill themselves in; a double weapon is both, and a fist goes with a weapon only
+  in gloves. The row gives the attacks and the penalty, which is on every attack until the start of your next
+  turn. Each attack is rolled with its own button.
   - Two weapons, or both ends of a double weapon: -10; -5, -2 and 0 with Dual Weapon Mastery I, II and III, when
     proficient with them (core rulebook, pages 84 and 154).
   - A Shotosaber, Vibroknife, Crystal Tomahawk, Lightsaber Staff, Electrostaff or Vibrostaff takes 2 off that,
@@ -530,13 +531,16 @@
   text only. For Defenses: Force of Personality, Idealist, Strength of Conviction (Will), Predictive Defense, Battle
   Precognition, Intuit Danger (Reflex), Resilient Strength, Body Control (Fortitude). Fight Through Pain
   uses Will Defense for DT+5. The rest are skills, such as Force Stealth and a Houk's STR for Persuasion.
-  The higher value counts, and the sheet's breakdown names what it comes from.
+  The higher value counts, and the sheet's breakdown names what it comes from. A skill used for another takes
+  the replaced skill's penalties, armor's among them.
 - A substitution for some uses of a skill only (Force Track, "to Track") is offered in the check dialog under
   Roll with, starting on the highest. Shift+click rolls the skill's own modifier.
 - Charismatic Force, a new feat: Charisma in place of Wisdom for Use the Force and Force power damage. The highest
   Dark Side Score stays on Wisdom.
 - An effect's change can be a substitution, picked on the item's window.
 - Characters made before this get the effects on the items they already have.
+- Counterpunch, Defensive Jab, Unarmed Parry and Unarmed Counterstrike say in their windows that they do nothing:
+  Defensive Stance allows no attacks or reactions.
 - "You are considered trained" in those talents, Science Analyzer and Medical Analyzer are played from their text.
 - A species' bonus feat now counts. Dropping the species adds the feat (Trandoshan: Toughness), and Tof asks for
   Rapid Shot or Rapid Strike. Another species in its place takes the feat away, unless a class gives it too. A

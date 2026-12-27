@@ -11,7 +11,7 @@ import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../d
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
-import { bothEnds, NONE } from "../rules/full-attack.ts";
+import { bothEnds, NONE, secondWeapons } from "../rules/full-attack.ts";
 import { fullAttackEffect, pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
 import { sabersMissing } from "../dice/strike.ts";
 import { addItem, powerLevels } from "./add-item.ts";
@@ -593,7 +593,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       text: attacks > 1 ? `${attacks} attacks${penalty.total ? ` at ${penalty.total}` : ", no penalty"}` : "One attack: it needs a second weapon or Double Attack",
       tooltip: attacks > 1 ? breakdownHtml("Every attack until your next turn", penalty) : "",
       first: usable.map((w) => option(w.id, w.name, w === first)),
-      second: first && bothEnds(first) ? null : [...usable.filter((w) => w !== first).map((w) => option(w.id, w.name, w === second)), option(NONE, "None", !second)],
+      second: first && bothEnds(first) ? null : [...(first ? secondWeapons(usable, first) : []).map((w) => option(w.id, w.name, w === second)), option(NONE, "None", !second)],
       extra: extraAllowed ? ["None", "Double Attack", "Double and Triple Attack"].slice(0, extraAllowed + 1).map((label, n) => option(String(n), label, n === extra)) : null,
     };
   }

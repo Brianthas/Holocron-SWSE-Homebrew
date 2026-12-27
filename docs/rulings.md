@@ -104,13 +104,24 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   uses the Strength modifier, Battle 4, Mesh 5, Power 4.
 - **A target denied its Dexterity bonus** loses the Dexterity term of its Reflex Defense, "but not a
   penalty" (core rulebook, page 145). Worn armor's number is that term (episode-vii, Armor, gives it
-  under "Dexterity Bonus"), so it is lost too (my reading, not yet confirmed).
+  under "Dexterity Bonus"), so it is lost too (Bryan, 2026-12-26: "yes").
+- **Counterpunch, Unarmed Parry and Defensive Jab do nothing**: each works while Fighting Defensively, and
+  Defensive Stance allows no attacks or reactions (Bryan, 2026-12-26: "Defensive stance means none of that, the
+  talents are just useless"). Unarmed Counterstrike follows a Parry made with Unarmed Parry, so it does nothing
+  either.
+- **Grabbed's -2 is on weapons used in both hands** (Bryan, 2026-12-26: "basically no 2h weapons"). The core
+  rulebook leaves out "a natural weapon or a light weapon" (page 153); any attack made with one hand counts as one.
 
 ## Skills
 
 - Skill total: half level (rounded down) + 5 if trained + 5 for Skill Focus + ability modifier.
 - Trained skills available: the class taken at level 1 + Intelligence modifier + species features
   (bonus trained skills, Primitive +1) + feats (Skill Training).
+
+## Speed
+
+- **Long Stride's "Light Armor" is Mesh Armor** (Bryan, 2026-12-26: "you would just get the bonus if you are wearing
+  mesh armor or no armor"). In other armor it gives nothing.
 
 ## One statistic in place of another
 
@@ -122,17 +133,16 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   skill is rolled, with its scope shown and the highest picked. Initiative's always apply by themselves.
 - Substitutions do not chain: a skill used for another gives the modifier it has before anything stands in for it.
 
-My readings, not yet confirmed:
-
-- The higher value counts, for Defenses and skills, since the texts say "can" or "may".
-- **A denied Dexterity bonus** takes nothing off a Reflex Defense that uses INT or WIS, which is not a Dexterity
-  bonus (core rulebook, page 145: "you lose your Dexterity bonus (but not a penalty)"). Intuit Danger's WIS is lost,
-  because its own text says so.
+- The higher value counts, for Defenses and skills, since the texts say "can" or "may" (Bryan, 2026-12-26: "yes").
+- **A denied Dexterity bonus takes off what stands in for it too**: INT (Predictive Defense) and WIS (Battle
+  Precognition, Intuit Danger) are lost as DEX is (Bryan, 2026-12-26: "no its still reduced").
 - Helpless (Dexterity 0) and Unconscious (Wisdom 0) replace the ability term even when another ability stands in
-  for it.
-- In armor, the armor's Reflex number and the ability that may stand in are compared, and the higher counts.
-- A skill used for another gives its whole modifier, and the replaced skill's own bonuses and penalties do not
-  apply: the armor check penalty on Stealth does not reach a Use the Force check made with Force Stealth.
+  for it (Bryan, 2026-12-26: "yes").
+- In armor, the armor's Reflex number and the ability that may stand in are compared, and the higher counts (Bryan,
+  2026-12-26: "yes").
+- **A skill used for another gives its whole modifier, less the replaced skill's penalties** (Bryan, 2026-12-26:
+  "penalties still apply"): a Use the Force check made with Force Stealth takes the armor check penalty and a Large
+  creature's -5. The replaced skill's bonuses and its ability do not count.
 
 ## Hit points and healing
 
@@ -194,7 +204,10 @@ My readings, not yet confirmed:
   two-weapon part of the penalty, not off Double or Triple Attack's -5. Two such weapons take off 4. A double weapon
   is one weapon in the table, so it takes off 2 once.
 - **Dual Weapon Mastery needs proficiency with both weapons** ("You only gain this reduced penalty if you are wielding
-  a weapon with which you are proficient", core rulebook, page 84; my reading, not yet confirmed).
+  a weapon with which you are proficient", core rulebook, page 84; Bryan, 2026-12-26: "yes").
+- **A weapon and a fist are two weapons only in gloves**, and two fists never are (Bryan, 2026-12-26: "you could
+  theoretically attack with a weapon and a fist (if wearing power gloves)"). Combat and Shock Gloves count as Power
+  Gloves do (my reading, not yet confirmed).
 - **Martial Arts I, II and III give no dodge bonus** (Bryan, from tovec, 2026-11-01): each only adds
   one die to unarmed damage ("increases the number of dice by one per feat", episode-vii, Feats).
   Martial Arts I still keeps unarmed attacks from provoking attacks of opportunity.
@@ -374,5 +387,5 @@ My readings, not yet confirmed:
   the book's four DC variants. 5000 credits and 50-credit translation packs per `episode-vii`; the
   droids page's 10 000 and 100 lose (General). +4 INT for languages while installed.
 - **A bonus on equipment counts while it is carried or in hands**, not while it is stowed or used up;
-  on gloves, while they are worn (my reading, 2026-12-21, for Bryan to confirm). No item in the
+  on gloves, while they are worn (Bryan, 2026-12-26: "yep"). No item in the
   compendium stores a bonus; this is for ones added by hand.

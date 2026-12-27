@@ -63,7 +63,7 @@ export const HANDS = 2;
  * two hands and double weapons, the Light Lightsaber Staff among them (rulings.md, Equipment). A double
  * weapon's `hands` stay "one": it uses STR or DEX as two single-handed weapons do (rules/attacks.ts).
  */
-export function handsFor(item: { slot: SlotSize; hands?: WeaponHands; grip?: Grip; double?: boolean }): number {
+export function handsFor(item: { slot?: SlotSize; hands?: WeaponHands; grip?: Grip; double?: boolean }): number {
   return heldInTwo(item) || item.double || item.slot === "kit" || item.slot === "twoKits" ? 2 : 1;
 }
 

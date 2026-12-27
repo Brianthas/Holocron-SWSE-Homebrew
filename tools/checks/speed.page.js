@@ -1,6 +1,6 @@
 /* global game, Actor, MessageChannel, __PACK_DOCS__, __ONCE__ */
 // Speed on Play, in feet, through the sheet's own Worn and Installed buttons:
-//   Medium 30; Battle Armor 25; Long Stride 40 with no armor and 25 in it; Juggernaut 30 in armor.
+//   Medium 30; Battle Armor 25; Long Stride 40 with no armor or in Mesh Armor and 25 in Battle Armor; Juggernaut 30 there.
 //   A Small character 25. A droid: Magnetic Feet alone 30; Wheeled 40; Flying beside it, both named;
 //   the same systems on a species that is no droid, 30.
 //   A +10 speed bonus from an effect counts.
@@ -50,14 +50,19 @@ try {
   check("a Medium character moves 30 ft., 25 in Battle Armor, which the breakdown names", bare === "Speed 30 ft." && armored === "Speed 25 ft." && /Size/.test(tip) && /Battle Armor/.test(tip), { bare, armored, tip });
 
   await actor.createEmbeddedDocuments("Item", [await talent("Long Stride")]);
-  await until(() => /Long Stride/.test(strip()?.querySelector("b")?.dataset.tooltipHtml ?? ""));
-  const stride = [text(), /Long Stride: in Light Armor/.test(strip()?.querySelector("b")?.dataset.tooltipHtml ?? "")];
+  const stride = [text(), /Long Stride/.test(strip()?.querySelector("b")?.dataset.tooltipHtml ?? "")];
   await actor.createEmbeddedDocuments("Item", [await talent("Juggernaut")]);
   stride.push(await reads("Speed 30 ft."));
   await click("toggleWorn", "Battle Armor");
   stride.push(await reads("Speed 40 ft."));
-  check("Long Stride is listed and not added in armor, Juggernaut takes off the armor's -5, and without armor Long Stride makes it 40",
-    JSON.stringify(stride) === JSON.stringify(["Speed 25 ft.", true, "Speed 30 ft.", "Speed 40 ft."]), { stride });
+  const meshPack = game.packs.get("holocron.armor");
+  await actor.createEmbeddedDocuments("Item", [(await meshPack.getDocument(meshPack.index.getName("Mesh Armor")._id)).toObject()]);
+  await until(() => actor.sheet.element.querySelector(`[data-action="toggleWorn"][data-item-id="${item("Mesh Armor").id}"]`));
+  await click("toggleWorn", "Mesh Armor");
+  stride.push(await reads("Speed 40 ft."), item("Mesh Armor").system.worn);
+  await click("toggleWorn", "Mesh Armor");
+  check("Long Stride gives nothing in Battle Armor (25, and 30 with Juggernaut), and 40 with no armor and in Mesh Armor",
+    JSON.stringify(stride) === JSON.stringify(["Speed 25 ft.", false, "Speed 30 ft.", "Speed 40 ft.", "Speed 40 ft.", true]), { stride });
   await actor.deleteEmbeddedDocuments("Item", [item("Long Stride").id, item("Juggernaut").id]);
 
   await actor.items.getName("Probe Species").update({ "system.size": "small" });
