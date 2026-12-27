@@ -39,6 +39,7 @@ npm run verify:power-sheet # Force powers, techniques and secrets: their rows, S
 npm run verify:colours  # text contrast of 4.5:1 or better on the sheet, light and dark, and on chat cards
 npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity
 npm run verify:lightsaber-defense # Lightsaber Defense used from Play: Makashi, Jar'Kai, Twin Strike, and when it ends
+npm run verify:kinetic-combat # Kinetic Combat: raising, moving and attacking with floating Lightsabers, upkeep, concentration, every way it ends; crystals and Flanking
 npm run verify:speed    # speed on Play: size, armor, Long Stride, Juggernaut, a droid's locomotion systems, a bonus
 npm run verify:conditions # the token's status menu and the Effects tab's switches: what each condition does to Defenses, attacks, speed and Attacks of Opportunity
 npm run verify:full-attack # Full Attack on Play: the weapon pickers, the penalty with its feats and talents, and when it ends

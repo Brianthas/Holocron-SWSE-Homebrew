@@ -14,6 +14,7 @@ import type {
 import type { HolocronEffectModel } from "../src/effects/model.ts";
 import type { DenialFlag } from "../src/dice/against.ts";
 import type { BuffFlag } from "../src/dice/buffs.ts";
+import type { Concentration, KineticPrompt } from "../src/kinetic/power.ts";
 
 declare module "fvtt-types/configuration" {
   interface AssumeHookRan {
@@ -47,6 +48,7 @@ declare module "fvtt-types/configuration" {
     "holocron.browserOnlyQualified": boolean;
     "holocron.accent": string;
     "holocron.smallTokenArt": number;
+    "holocron.flanking": boolean;
   }
 
   interface FlagConfig {
@@ -60,6 +62,9 @@ declare module "fvtt-types/configuration" {
         power?: PowerFlag;
         /** A Block or Deflect made against an attack (src/dice/reaction.ts). */
         reaction?: ReactionFlag;
+        /** Kinetic Combat's reminder or prompt, and a check to keep it (src/kinetic/power.ts). */
+        kinetic?: KineticPrompt;
+        concentration?: Concentration;
         /** A long rest's changes, one line each (src/rest.ts). */
         rest?: string[];
         /** New Day's changes per character name. */
@@ -72,6 +77,8 @@ declare module "fvtt-types/configuration" {
         dueling?: { uses?: number; counter?: boolean };
         /** Attacks of Opportunity made since the start of the character's last turn (src/dice/opportunity.ts). */
         opportunities?: number;
+        /** Kinetic Combat while it is up (src/kinetic/sabers.ts). */
+        kinetic?: { scene: string; point: boolean };
       };
     };
     Token: {

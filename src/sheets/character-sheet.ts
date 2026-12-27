@@ -7,6 +7,7 @@ import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.t
 import { readyAllPowers, rollPower } from "../dice/force.ts";
 import { actionTag } from "../config/actions.ts";
 import { useAbility } from "../dice/item-card.ts";
+import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
@@ -37,6 +38,10 @@ import {
   ABILITY_INCREASE_LEVELS, defensePointLimits, POINT_BUY_BUDGET, POINT_BUY_MAX, pointBuyCost, pointBuySpent, speciesChoiceAllowed,
 } from "../rules/build.ts";
 import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts";
+import { openSabers } from "../kinetic/sabers-window.ts";
+import { useKinetic } from "../kinetic/power.ts";
+import { saberOf, sabersOf } from "../kinetic/sabers.ts";
+import { KINETIC_COMBAT } from "../rules/kinetic-combat.ts";
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
 import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
@@ -75,7 +80,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
-      toggleOpportunity: CharacterSheet.#toggleOpportunity, attack: CharacterSheet.#attack, damage: CharacterSheet.#damage, openItem: CharacterSheet.#openItem, cycleDamageType: CharacterSheet.#cycleDamageType, pip: CharacterSheet.#pip,
+      toggleOpportunity: CharacterSheet.#toggleOpportunity, toggleFlanking: CharacterSheet.#toggleFlanking, attack: CharacterSheet.#attack, damage: CharacterSheet.#damage, openItem: CharacterSheet.#openItem, cycleDamageType: CharacterSheet.#cycleDamageType, pip: CharacterSheet.#pip,
       toggleMode: CharacterSheet.#toggleMode, abilityStep: CharacterSheet.#abilityStep, abilityEntry: CharacterSheet.#abilityEntry,
       speciesPick: CharacterSheet.#speciesPick, defenseStep: CharacterSheet.#defenseStep, toggleTrained: CharacterSheet.#toggleTrained,
       levelUpStart: CharacterSheet.#levelUpStart, levelUpCancel: CharacterSheet.#levelUpCancel, levelClass: CharacterSheet.#levelClass,
@@ -203,12 +208,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         on: opportunity.on, count: opportunity.moment ? `${opportunity.left} of ${opportunity.limit} left` : "",
         tooltip: breakdownHtml("Attacks of Opportunity a round", s.opportunities),
       },
+      flanking: { used: flankingUsed(), on: flankingSwitch(actor) },
       // Weapons, then the unarmed attack (dice/unarmed.ts), which every character has.
       attacks: [
         ...actor.items.filter((i) => i.type === "weapon").map((w) => ({ id: w.id ?? "", name: w.name, img: w.img, data: w.system as WeaponData & { damageTypes?: string[]; damageType?: string } })),
         ...(s.unarmed ? [{ id: UNARMED_ID, name: unarmedName(s.unarmed), img: UNARMED_PICTURE, data: s.unarmed }] : []),
       ].map(({ id, name, img, data }) => {
-        const attack = s.attackFor(data, [], opportunity.on);
+        const attack = s.attackFor(data, flankingTerms(actor, data.category), opportunity.on);
         const damage = s.damageFor(data, { opportunity: opportunity.on });
         const type = damageTypeOf(data);
         const types = data.damageTypes ?? [];
@@ -364,6 +370,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       if (next === null || next === current) input.value = String(current);
       else await actor.update({ system: { hp: { value: next } } });
     });
+  }
+
+  static async #toggleFlanking(this: CharacterSheet): Promise<void> {
+    clickFlanking(this.actor as Actor.Implementation);
+    redrawAttacks();
   }
 
   static async #toggleOpportunity(this: CharacterSheet): Promise<void> {
@@ -839,6 +850,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (!item || !["weapon", "equipment"].includes(item.type)) return;
     const sys = item.system as unknown as CarriedItem;
+    if (sabersOf(this.actor as Actor.Implementation).some((t) => saberOf(t) === item)) return openSabers(this.actor as Actor.Implementation);
     const others = this.actor.items.filter((i) => i.id !== item.id && ["weapon", "equipment"].includes(i.type)).map((i) => i.system as unknown as CarriedItem);
     await item.update({ "system.carry": nextCarry(sys.carry, handsFor(sys), handsFree(others)) } as never);
   }
@@ -1074,6 +1086,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       ui.notifications?.warn(missing);
       return;
     }
+    if (power.name === KINETIC_COMBAT) return useKinetic(actor, power);
     const choice = skipDialog ? { advantage: false, other: 0 } : await checkDialog(actor, "useTheForce");
     if (choice) await rollPower(actor, power, choice);
   }

@@ -165,6 +165,10 @@ My readings, not yet confirmed:
 
 ## Attacks
 
+- **Flanking gives +2 on melee attacks, by a switch the player sets** (Bryan, 2026-12-26: "flanking should be a dial
+  you turn on in the attack when you roll it", "should be a switch for everyone"). Nothing detects it. It never
+  applies to a ranged attack (core rulebook, page 159). A floating Lightsaber flanks with another character,
+  never with its owner or another of the sabers. A world setting turns Flanking off.
 - Attack and damage may use STR, DEX, INT, WIS or CHA, as feats and Force talents allow.
 - **A weapon left on Automatic uses the higher of the abilities it allows by itself**: STR or DEX for
   a melee or thrown weapon ("Melee weapons can use STR or DEX for attack and damage", episode-vii,
@@ -310,6 +314,21 @@ My readings, not yet confirmed:
 - **Extended Force Grip: 18 squares** (Bryan, 2026-12-09: "force grip is 18 squares with the
   technique"). The errata cuts Force Grip's base range to 6 squares; the technique's printed 18
   stands.
+- **Kinetic Combat floats one-handed Lightsabers: one, or up to three with Improved Kinetic Combat** (Bryan,
+  2026-12-26). DC 20 and a Standard Action raise them, move each up to 12 squares and attack once with each.
+  Later, one Swift Action maintains them all and one Standard Action moves each up to 6 squares and attacks once
+  with each. A saber with nobody next to it makes no attack.
+  - Attack: base attack bonus and the Use the Force ability. Damage: the weapon's dice, half heroic level and
+    that ability. The Lightsaber's crystal counts. Of feats and talents only Weapon Focus and Combat Reflexes do.
+    Penalties on the character apply.
+  - "The +1 force point covers all attacks, its used when you start the ability. The 2d20 roll replacement is ONLY
+    for one attack". The +1 is spent once the check succeeds.
+  - One concentration check for every saber, DC 10 + the damage after DR and SR. The book's 15 is not used.
+  - A saber more than 12 squares from the character ends the power. So do Dying, the end of combat, leaving the
+    scene and dismissing it.
+  - Attacks of Opportunity come from the character's own: "only 1 attack per creature, not 1 attack per saber".
+  - A floating saber counts as in hand "for block and deflect, not for two-saber talents". Riposte, Lightsaber
+    Defense and the powers that strike with a Lightsaber need one in hand (my reading).
 
 ## Tokens
 
@@ -337,6 +356,10 @@ My readings, not yet confirmed:
   bonuses"). So it is never Makashi's "single lightsaber in one hand". Its attack and damage still use STR or
   DEX, added once ("Double weapons can use STR or DEX as if using two separate single-handed weapons",
   episode-vii, Weapons). The other double weapons are Kits and take both hands already.
+- **A floating Lightsaber uses no slot and no hand.** One that comes down goes back where it was carried, or to Carried
+  when the hands are full (my reading).
+- **A Lightsaber's crystal is its own attack and damage bonus, apart from the blade's colour** (Bryan, 2026-12-26:
+  "Don't tie the crystal bonuses to specific colors though- we should be able to customize that in each saber").
 - **Gloves are worn, not held** (Bryan, 2026-12-10: "gloves don't count as in hands while equipped.
   you can hold things while you have gloves on. thats the part that matters."). Combat, Power and
   Shock Gloves give "+1 Die Unarmed" Physical, Energy and Stun (episode-vii weapon table): worn,

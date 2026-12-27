@@ -23,13 +23,14 @@ import { skill } from "../../rules/skills.ts";
 import { attackPenalties, cannotReact, conditionsOf, dexterityDenied, SCORE_ZERO, stopped } from "../../rules/conditions.ts";
 import { speeds, type Speed } from "../../rules/speed.ts";
 import { bestTerm, highest, reflexTerm, standIn, type ScopedSwap, type Term } from "../../rules/swaps.ts";
+import { crystalTerms, floatingModifiers, type Crystal } from "../../rules/kinetic-combat.ts";
 import { UNARMED_ID, unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
 /**
  * The weapon fields an attack reads. `damageTwoHanded`: its dice held in two hands, when they differ.
  * `unarmed`: the unarmed attack, which takes `*.unarmed` changes too.
  */
-export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; slot?: SlotSize; carry?: Carry; double?: boolean; reducesDual?: boolean }
+export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; slot?: SlotSize; carry?: Carry; double?: boolean; reducesDual?: boolean; crystal?: Crystal }
 
 const fields = foundry.data.fields;
 const int = (initial: number, min?: number) =>
@@ -363,17 +364,33 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
   /** With what the character's own conditions take off. `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
   attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon), ...this.shotoFocus(weapon), ...extra] });
+    if (weapon.carry === "floating") return this.floatingAttackFor(weapon);
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon), ...this.shotoFocus(weapon), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
+  }
+
+  /**
+   * The attack of a Lightsaber floating with Kinetic Combat: base attack bonus and the ability Use the Force
+   * uses, with the saber's own bonus, the few modifiers that count (rules/kinetic-combat.ts) and the
+   * character's penalties. `extra`: Flanking, and the power's Force Point.
+   */
+  floatingAttackFor(weapon: WeaponData, extra: readonly Modifier[] = []): Breakdown {
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.skillAbilities.useTheForce), bonuses: [...this.proficiencyPenalty(weapon), ...floatingModifiers(this.weaponModifiers("attack", weapon)), ...attackPenalties(this.conditions, weapon), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
+  }
+
+  /** Its damage: the weapon's dice, half heroic level, the same ability and the saber's own bonus. */
+  floatingDamageFor(weapon: WeaponData): ReturnType<typeof weaponDamage> {
+    return weaponDamage({ dice: weapon.damage, ability: this.abilityTerm(this.skillAbilities.useTheForce), heroicLevel: this.heroicLevel, bonuses: crystalTerms(weapon.crystal, "damage") });
   }
 
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
   damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number; opportunity?: boolean } = {}): ReturnType<typeof weaponDamage> {
+    if (weapon.carry === "floating") return this.floatingDamageFor(weapon);
     const { damage, doubled, twoHanded } = this.abilitiesFor(weapon);
     return weaponDamage({
       dice: (twoHanded && weapon.hands === "either" && weapon.damageTwoHanded) || weapon.damage,
       ability: this.abilityTerm(damage),
       heroicLevel: this.heroicLevel,
-      bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...(extra.bonuses ?? [])],
+      bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...crystalTerms(weapon.crystal, "damage"), ...(extra.bonuses ?? [])],
       extraDice: this.weaponExtraDice(weapon, extra.opportunity) + (extra.dice ?? 0),
       doubled,
     });

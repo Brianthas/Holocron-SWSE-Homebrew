@@ -6,6 +6,9 @@ import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
 import { withDice } from "../rules/attacks.ts";
 import { nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffFlag } from "./buffs.ts";
 import { attackAgainst, defenseAgainst, denialsUsed, dexterityLost, spendDenials } from "./against.ts";
+import { kineticOf } from "../kinetic/sabers.ts";
+import { KINETIC_COMBAT, kineticPoint } from "../rules/kinetic-combat.ts";
+import { flankingTerms, saberFlanking } from "./flanking.ts";
 import { spendOpportunity } from "./opportunity.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
@@ -42,6 +45,10 @@ export interface AttackFlag {
   strike?: StrikeFlag;
   /** An Attack of Opportunity: its bonuses are in the roll, and the damage card adds its damage ones. */
   opportunity?: boolean;
+  /** A saber floating with Kinetic Combat made it, so its damage is that saber's (data/actor/character.ts floatingDamageFor). */
+  floating?: boolean;
+  /** Rolled on 2d20, keeping the higher, for a Force Point. */
+  twice?: boolean;
   /** What this attack used (Battle Strike, a denied Dexterity bonus), by power, and the dice they add to its damage. */
   buffs?: string[];
   buffDice?: string[];
@@ -118,19 +125,25 @@ const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets]
  * power, with the band's attack term, 2d20 keep the higher where the power says so, and what the
  * damage card adds recorded on the card. `opportunity` makes it an Attack of Opportunity: its own
  * bonuses apply, the card is tagged, and in combat it counts against the round (dice/opportunity.ts).
+ * `floating` makes it the attack of a saber up with Kinetic Combat (kinetic/direct-sabers.ts): its own few
+ * bonuses, no Force power waiting for the character's next attack, and `twice` spends a Force Point for
+ * 2d20. Any other melee attack takes the Flanking switch (dice/flanking.ts).
  */
 export async function rollAttack(
   actor: Actor.Implementation, weapon: Item.Implementation,
-  { targets: chosen, redirectFrom, strike, opportunity = false }: {
+  { targets: chosen, redirectFrom, strike, opportunity = false, floating }: {
     targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation; strike?: StrikeFlag; opportunity?: boolean;
+    floating?: { flanks: boolean; twice: boolean };
   } = {},
 ): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string };
-  const extra = strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : [];
-  const parts = redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
+  const flanking = floating ? saberFlanking(floating.flanks) : redirectFrom ? [] : flankingTerms(actor, data.category);
+  const extra = [...(strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : []), ...flanking];
+  const parts = floating ? system.floatingAttackFor(data, [...flanking, ...kineticPoint(kineticOf(actor)?.point === true)]) : redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
   const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
-  const keepHigher = strike?.keepHigher === true;
+  const twice = floating?.twice === true && system.forcePoints.value > 0;
+  const keepHigher = strike?.keepHigher === true || twice;
   const formula = labelledFormula(keepHigher ? "2d20kh" : "1d20", parts);
   const entry = rollsAtTable(actor) ? await askCheckEntry(`${title}: attack`, keepHigher, parts.total) : "foundry";
   if (!entry) return null;
@@ -139,7 +152,7 @@ export async function rollAttack(
   const total = roll.total ?? 0;
 
   const attacked = (chosen ?? userTargets()).filter((token) => token.actor);
-  const denials = denialsUsed(actor, attacked.map((token) => token.actor?.uuid ?? ""));
+  const denials = floating ? [] : denialsUsed(actor, attacked.map((token) => token.actor?.uuid ?? ""));
   const targets: AttackTarget[] = attacked.flatMap((token) => {
     const target = token.actor as Actor.Implementation | null;
     if (!target) return [];
@@ -157,7 +170,7 @@ export async function rollAttack(
 
   // Next-attack buffs (Battle Strike): their bonus is in the roll already; their dice go on the card.
   // Unarmed buffs (Convection) add their dice to an unarmed attack and stay.
-  const used = nextAttackBuffs(actor, redirectFrom ? "ranged" : data.category);
+  const used = floating ? [] : nextAttackBuffs(actor, redirectFrom ? "ranged" : data.category);
   const lasting = unarmedBuffs(actor, redirectFrom ? {} : data);
   const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.names, ...denials.map((d) => d.flag.name)];
   const buffDice = [...used.flatMap((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).dice ?? []), ...lasting.dice];
@@ -167,7 +180,7 @@ export async function rollAttack(
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction,
     category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}), ...(opportunity ? { opportunity } : {}),
-    ...(buffs.length ? { buffs, buffDice } : {}),
+    ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}),
   };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
@@ -177,7 +190,7 @@ export async function rollAttack(
     // #renderRollContent), so the card carries the roll's HTML itself.
     content: await cardHtml(title, [
       data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(opportunity ? ["Attack of Opportunity"] : []),
-      ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
+      ...(floating ? [KINETIC_COMBAT] : []), ...(flanking.length ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
     ], roll),
     flags: { holocron: { attack: flag } },
   } as never);
@@ -185,6 +198,7 @@ export async function rollAttack(
     await spendNextAttack(actor, used);
     await spendDenials(denials);
     if (opportunity) await spendOpportunity(actor);
+    if (twice) await actor.update({ system: { forcePoints: { value: system.forcePoints.value - 1 } } } as never);
   }
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }
@@ -224,7 +238,7 @@ export async function rollDamage(
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string; halfOnMiss?: boolean };
   const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
   const strike = attackFlag?.strike;
-  const damage = system.damageFor(data, {
+  const damage = attackFlag?.floating ? system.floatingDamageFor(data) : system.damageFor(data, {
     opportunity: attackFlag ? attackFlag.opportunity === true : opportunity,
     ...(strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {}),
   });

@@ -44,6 +44,7 @@
     "verify:colours": "node tools/checks/run.ts colours",
     "verify:powers": "node tools/checks/run.ts powers",
     "verify:lightsaber-defense": "node tools/checks/run.ts lightsaber-defense",
+    "verify:kinetic-combat": "node tools/checks/run.ts kinetic-combat",
     "verify:speed": "node tools/checks/run.ts speed",
     "verify:conditions": "node tools/checks/run.ts conditions",
     "verify:full-attack": "node tools/checks/run.ts full-attack",

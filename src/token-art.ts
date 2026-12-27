@@ -1,3 +1,5 @@
+import { openSabers } from "./kinetic/sabers-window.ts";
+import { linkOf, ownerOf } from "./kinetic/sabers.ts";
 import { sizeLinked } from "./tokens.ts";
 
 const SMALL_ART = "smallTokenArt";
@@ -10,6 +12,16 @@ type Drawn = { renderFlags: { set(flags: object): void } };
  */
 export function registerTokenArt(): void {
   class HolocronToken extends foundry.canvas.placeables.Token {
+    /** A floating saber has no sheet: opening it opens the window that directs it (kinetic/sabers-window.ts). */
+    override _canView(user: User.Implementation, event: never): boolean {
+      return linkOf(this.document) ? this.document.testUserPermission(user, "OWNER") : super._canView(user, event);
+    }
+    override _onClickLeft2(event: never): void {
+      const owner = ownerOf(this.document);
+      if (owner) openSabers(owner);
+      else super._onClickLeft2(event);
+    }
+
     /** On top of the token's own scale. A token whose size is set by hand keeps its art as it is. */
     override _refreshMeshSizeAndScale(): void {
       super._refreshMeshSizeAndScale();

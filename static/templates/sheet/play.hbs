@@ -29,7 +29,8 @@
     </div>
     <div>
       <div class="section-head"><h3>Attacks</h3>
-        <button type="button" class="opportunity-switch" data-action="toggleOpportunity" aria-pressed="{{opportunity.on}}" data-tooltip-html="{{opportunity.tooltip}}">Attack of Opportunity{{#if opportunity.count}} <span class="count">{{opportunity.count}}</span>{{/if}}</button>
+        <span class="switches">{{#if flanking.used}}<button type="button" class="opportunity-switch" data-action="toggleFlanking" aria-pressed="{{flanking.on}}" data-tooltip="+2 to melee attacks while an ally is directly opposite">Flanking</button>{{/if}}
+        <button type="button" class="opportunity-switch" data-action="toggleOpportunity" aria-pressed="{{opportunity.on}}" data-tooltip-html="{{opportunity.tooltip}}">Attack of Opportunity{{#if opportunity.count}} <span class="count">{{opportunity.count}}</span>{{/if}}</button></span>
       </div>
       <div class="list">
         {{#each attacks}}

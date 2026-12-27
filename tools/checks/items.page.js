@@ -173,11 +173,11 @@ try {
   const count = game.messages.size;
   actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').click();
   await until(() => cards(sheet).attackOf === "Attack, Attack of Opportunity");
-  opportunity = { shown: cards(sheet).attackOf, before: actor.sheet.element.querySelector(".opportunity-switch").getAttribute("aria-pressed") };
+  opportunity = { shown: cards(sheet).attackOf, before: actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').getAttribute("aria-pressed") };
   press(sheet, '[data-action="attack"]');
   await until(() => game.messages.size > count);
-  await until(() => cards(sheet).attackOf === "Attack" && actor.sheet.element.querySelector(".opportunity-switch").getAttribute("aria-pressed") === "false");
-  Object.assign(opportunity, { flag: newest().getFlag("holocron", "attack")?.opportunity, after: actor.sheet.element.querySelector(".opportunity-switch").getAttribute("aria-pressed"), shownAfter: cards(sheet).attackOf });
+  await until(() => cards(sheet).attackOf === "Attack" && actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').getAttribute("aria-pressed") === "false");
+  Object.assign(opportunity, { flag: newest().getFlag("holocron", "attack")?.opportunity, after: actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').getAttribute("aria-pressed"), shownAfter: cards(sheet).attackOf });
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
 }

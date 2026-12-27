@@ -12,8 +12,12 @@ import { onReactionMessage, onTurnChange, resetDueling } from "./dice/reaction.t
 import { onTranceRound } from "./dice/buffs.ts";
 import { registerTray } from "./dice/tray.ts";
 import { onCombatEnd } from "./dice/force.ts";
+import { registerFlanking } from "./dice/flanking.ts";
 import { onOpportunityTurn, resetOpportunities } from "./dice/opportunity.ts";
 import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
+import { registerSabersWindow } from "./kinetic/sabers-window.ts";
+import { registerKinetic } from "./kinetic/power.ts";
+import { registerSabers } from "./kinetic/sabers.ts";
 import { registerMigrations } from "./migrations.ts";
 import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
 import { ArmorSheet } from "./sheets/armor-sheet.ts";
@@ -102,6 +106,12 @@ Hooks.once("init", () => {
     CONFIG.Combat.initiative.formula = "1d20 + @skillTotals.initiative.total";
   });
   register("tokens", registerTokens);
+  register("floating sabers", registerSabers);
+  register("kinetic combat", () => {
+    registerKinetic();
+    registerSabersWindow();
+  });
+  register("flanking", () => registerFlanking(redrawAttacks));
   register("conditions", registerConditions);
   register("hit point statuses", registerHpStates);
   register("health labels", () => Hooks.once("ready", () => void addHealthLabels()));

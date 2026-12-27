@@ -35,9 +35,10 @@ const stateOf = (actor: Actor.Implementation): DuelingState | undefined => actor
 
 const hasTalent = (actor: Actor.Implementation, name: string) => actor.items.some((i) => i.type === "talent" && i.name === name);
 
+/** A Lightsaber to Block or Deflect with: in hands, or floating with Kinetic Combat (rulings.md, The Force). */
 export const wieldsLightsaber = (actor: Actor.Implementation): boolean => actor.items.some((i) => {
   const s = i.system as { group?: string; carry?: string };
-  return i.type === "weapon" && s.group === "lightsabers" && s.carry === "hands";
+  return i.type === "weapon" && s.group === "lightsabers" && (s.carry === "hands" || s.carry === "floating");
 });
 
 export const usesOf = (actor: Actor.Implementation): number => stateOf(actor)?.uses ?? 0;

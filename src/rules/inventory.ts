@@ -3,13 +3,14 @@
  * An item in hands uses none (Bryan, 2026-12-10: "if its in hands its not stowed, and the weight is
  * specifically for stowed items"); of a stack in hands, one is held and the rest are carried.
  * "Integrated Equipment takes up twice as many slots." Worn armor and installed droid systems
- * use none (their size is "none").
+ * use none (their size is "none"). A Lightsaber floating with Kinetic Combat is in no hand and uses
+ * none either; it goes in and out of that state with its token (src/kinetic/sabers.ts), never by hand.
  */
 
 export const SLOT_SIZES = ["light", "twoLight", "kit", "twoKits", "none"] as const;
 export const CARRY_STATES = ["carried", "hands", "stowed"] as const;
 export type SlotSize = (typeof SLOT_SIZES)[number];
-export type Carry = (typeof CARRY_STATES)[number];
+export type Carry = (typeof CARRY_STATES)[number] | "floating";
 
 const UNITS: Record<SlotSize, { light: number; kit: number }> = {
   light: { light: 1, kit: 0 },
@@ -19,7 +20,7 @@ const UNITS: Record<SlotSize, { light: number; kit: number }> = {
   none: { light: 0, kit: 0 },
 };
 
-export const CARRY_LABELS: Record<Carry, string> = { carried: "Carried", hands: "In hands", stowed: "Stowed" };
+export const CARRY_LABELS: Record<Carry, string> = { carried: "Carried", hands: "In hands", stowed: "Stowed", floating: "Floating" };
 export const SLOT_LABELS: Record<SlotSize, string> = { light: "Light", twoLight: "2 Light", kit: "Kit", twoKits: "2 Kits", none: "" };
 
 /** The hands a weapon is made for; one made for either is held as its grip says. */
@@ -36,7 +37,7 @@ export function slotsUsed(items: readonly CarriedItem[]): { light: number; kit: 
   let light = 0;
   let kit = 0;
   for (const item of items) {
-    if (item.carry === "stowed") continue;
+    if (item.carry === "stowed" || item.carry === "floating") continue;
     const units = UNITS[item.slot] ?? UNITS.light;
     const count = Math.max(0, (item.quantity ?? 1) - (item.carry === "hands" ? 1 : 0)) * (item.integrated ? 2 : 1);
     light += units.light * count;

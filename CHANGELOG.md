@@ -547,6 +547,21 @@
 - Conditional bonus feats that are not Skill Focus show their printed text, and the player adds the feat. An
   Ebruchi's Improved Damage Threshold needs Constitution 13 (The Unknown Regions, page 127).
 - Characters made before this get their species' feat, except a Tof, which is dropped again to choose.
+- Kinetic Combat puts Lightsabers on the map. Its button asks which one-handed Lightsabers to raise (one, or
+  three with Improved Kinetic Combat) and rolls Use the Force; at 20 each gets a token beside the character.
+  - Move a saber's token like any other. In combat its movement is counted, 12 squares on the turn it is raised
+    and 6 on later ones: the drag ruler and the Floating Sabers window give the squares left, in red past them.
+    Sabers next to the character go along when it moves.
+  - The window gives each saber a target, its attack and damage, Flanking and a 2d20 Force Point, then rolls one
+    attack for each saber with someone next to it. It also makes Attacks of Opportunity, from the character's own. The sheet's Attack opens it.
+  - A card asks for the Swift Action on each of the character's turns, and for one concentration check when it
+    loses hit points. The sabers drop on a failed check, on Dismiss, when the character is Dying, leaves the scene
+    or is more than 12 squares from one, and when combat ends. Each Lightsaber goes back where it was carried.
+  - Players need Create Tokens and Delete Tokens in Foundry's User Permissions.
+- Lightsabers have a crystal: a name, an attack bonus and a damage bonus, on the weapon's window. The blade's
+  colour is separate.
+- Flanking is a switch on Play: +2 on the character's melee attacks until it is clicked off or the turn changes. A
+  world setting takes it off every sheet.
 
 ## 0.0.1 - 2026-11-01
 

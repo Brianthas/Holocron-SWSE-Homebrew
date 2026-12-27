@@ -25,7 +25,7 @@ const prerequisite = () => new fields.SchemaField({
 });
 
 /** Where a carried item is: carried (uses slots), in hands (one Kit rides free), stowed (no slots). */
-const carry = () => new fields.StringField({ required: true, blank: false, initial: "carried", choices: [...CARRY_STATES] });
+const carry = (...more: string[]) => new fields.StringField({ required: true, blank: false, initial: "carried", choices: [...CARRY_STATES, ...more] });
 /** Inventory size from the house tables: Light, 2 Light, Kit, 2 Kits; worn and installed use none. */
 const slot = () => new fields.StringField({ required: true, blank: false, initial: "light", choices: [...SLOT_SIZES] });
 
@@ -167,6 +167,8 @@ export class FeatureModel extends foundry.abstract.TypeDataModel<ReturnType<type
   }
 }
 
+const whole = () => new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0 });
+
 /** An ability for a weapon's attack or damage; blank is the automatic one. */
 const weaponAbility = () => new fields.StringField({ required: true, blank: true, initial: "", choices: ["", "str", "dex", ...OTHER_ABILITIES] });
 
@@ -202,10 +204,12 @@ function weaponSchema() {
     reducesDual: new fields.BooleanField({ initial: false }),
     /** Its own blade or bolt colour, one per weapon ("No dual/multi-colour lightsaber crystals", episode-vii). Unset: the character's. */
     fx: new fields.SchemaField({ color: new fields.ColorField({ nullable: true, initial: null }) }),
+    /** A Lightsaber's crystal: its name and what it adds, whatever the blade's colour. */
+    crystal: new fields.SchemaField({ name: text(), attack: whole(), damage: whole() }),
     /** The character's unarmed attack, which the sheet builds and never stores (src/dice/unarmed.ts). */
     unarmed: new fields.BooleanField({ initial: false }),
     slot: slot(),
-    carry: carry(),
+    carry: carry("floating"),
   };
 }
 export class WeaponModel extends foundry.abstract.TypeDataModel<ReturnType<typeof weaponSchema>, Item.Implementation> {

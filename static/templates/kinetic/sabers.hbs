@@ -1,0 +1,23 @@
+<div class="saber-list">
+  <p class="hint">One Standard Action: move each saber's token up to {{limit}} squares, then attack once with each. Sabers next to {{owner}} move along.</p>
+  {{#each sabers}}
+  <section class="saber" data-saber="{{id}}" style="--blade:{{colour}}">
+    <div class="top"><img src="{{img}}" alt=""><h3>{{name}}</h3><button type="button" class="btn" data-action="remove" data-saber="{{id}}" aria-label="Remove {{name}}">Remove</button></div>
+    <div class="line"><span>{{away}} of {{../reach}} squares from {{../owner}}</span>{{#if moves}}<span class="moves {{#if tooFar}}over{{/if}}">{{moves}}</span>{{/if}}</div>
+    {{#if targets.length}}
+    <select id="{{@root.rootId}}-target-{{id}}" data-pick="target" data-saber="{{id}}" aria-label="Target for {{name}}">
+      {{#each targets}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+      <option value="none" {{#if nobody}}selected{{/if}}>No attack</option>
+    </select>
+    {{#if attacks}}
+    <div class="line"><b data-tooltip-html="{{attackTooltip}}">{{attack}}</b><span>attack</span><b data-tooltip-html="{{damageTooltip}}">{{damage}}</b><span>damage</span></div>
+    {{#if ../flanking}}<label><input type="checkbox" id="{{@root.rootId}}-flanks-{{id}}" data-pick="flanks" data-saber="{{id}}" {{#if flanks}}checked{{/if}}> Flanking: +2 <span class="hint">an ally opposite, not {{../owner}} or another saber</span></label>{{/if}}
+    <label><input type="checkbox" id="{{@root.rootId}}-twice-{{id}}" data-pick="twice" data-saber="{{id}}" {{#if twice}}checked{{/if}} {{#unless ../points}}disabled{{/unless}}> Force Point: 2d20, keep the higher <span class="hint">one saber only</span></label>
+    <div><button type="button" class="btn" data-action="opportunity" data-saber="{{id}}" {{#unless ../left}}disabled{{/unless}}>Attack of Opportunity ({{../left}} left)</button></div>
+    {{/if}}
+    {{else}}
+    <span class="hint">Nobody next to it, so it makes no attack.</span>
+    {{/if}}
+  </section>
+  {{/each}}
+</div>

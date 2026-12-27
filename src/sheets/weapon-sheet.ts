@@ -2,10 +2,12 @@ import { ABILITY_NAMES, type AbilityKey } from "../config/abilities.ts";
 import { DAMAGE_TYPES, WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { damageTypeOf } from "../dice/attack.ts";
+import { flankingTerms } from "../dice/flanking.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
 import { OTHER_ABILITIES } from "../rules/attacks.ts";
 import { FX_PRESETS, pictureColour } from "../rules/blades.ts";
-import { CARRY_LABELS, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type SlotSize, type WeaponHands } from "../rules/inventory.ts";
+import { CARRY_LABELS, CARRY_STATES, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type SlotSize, type WeaponHands } from "../rules/inventory.ts";
+import type { Crystal } from "../rules/kinetic-combat.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { attackButton, damageButton } from "./attack-buttons.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
@@ -19,7 +21,7 @@ const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", eith
 interface WeaponFields extends WeaponData, CarriedItem {
   description: string; category: "melee" | "ranged"; damageTwoHanded: string; damageTypes: string[]; damageType: string;
   slot: SlotSize; carry: Carry; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; area: boolean; double: boolean; reducesDual: boolean; attackAbility: string; damageAbility: string;
-  fx: { color: string | null };
+  fx: { color: string | null }; crystal: Crystal;
 }
 
 interface Option { value: string; label: string; selected: boolean; disabled?: boolean }
@@ -79,7 +81,8 @@ export class WeaponSheet extends HolocronItemSheet {
     const w = this.#weapon;
     const s = actor.system as CharacterModel;
     const opportunity = opportunitySwitch(actor).on;
-    const attack = s.attackFor(w, [], opportunity);
+    const flanking = flankingTerms(actor, w.category);
+    const attack = s.attackFor(w, flanking, opportunity);
     const damage = s.damageFor(w, { opportunity });
     const uses = s.abilitiesFor(w);
     const type = damageTypeOf(w);
@@ -99,7 +102,7 @@ export class WeaponSheet extends HolocronItemSheet {
     const colour = String(w.fx.color ?? "").toLowerCase();
     const inherited = kind ? String((actor.system as unknown as { fx: Record<string, string | null> }).fx[kind] ?? pictureColour(this.item._source.img ?? "") ?? FX_PRESETS[0]![0]) : "";
     return {
-      owner: actor.name, opportunity,
+      owner: actor.name, opportunity, flanking: flanking.length > 0,
       attack: { total: signed(attack.total), terms: termsLine(attack), tooltip: breakdownHtml("Attack", attack) },
       damage: { total: `${damage.dice}${damage.flat.total ? ` ${signed(damage.flat.total).replace(/^([+-])/, "$1 ")}` : ""}`, type, terms: termsLine(damage.flat), tooltip: breakdownHtml("Damage", damage.flat) },
       attackAbility: ability(w.attackAbility, `Automatic: ${ABILITY_NAMES[uses.automatic]}, ${uses.legal.length > 1 ? "the better of Strength and Dexterity" : "the only one it takes"}`),
@@ -112,7 +115,9 @@ export class WeaponSheet extends HolocronItemSheet {
         label: kind === "saberColor" ? "Blade colour" : "Bolt colour", hint: kind === "saberColor" ? "The colour of its picture." : "For attack animations, which are not built yet.", inherited, shown: colour || inherited, own: Boolean(colour),
         presets: FX_PRESETS.map(([hex, name]) => ({ hex, name, on: hex === colour })),
       } : null,
-      carry: (Object.keys(CARRY_LABELS) as Carry[]).map((value) => ({ value, label: CARRY_LABELS[value], on: w.carry === value })),
+      crystal: w.group === "lightsabers" ? w.crystal : null,
+      floating: w.carry === "floating",
+      carry: CARRY_STATES.map((value) => ({ value, label: CARRY_LABELS[value], on: w.carry === value })),
     };
   }
 

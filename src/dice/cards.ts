@@ -13,6 +13,7 @@ import { armorProficient } from "../rules/proficiency.ts";
 import { buffOption, extendBuff } from "./buffs.ts";
 import { landed } from "./dice3d.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
+import { concentrationLive, kineticResult, onKineticAction, promptLive, type Concentration, type KineticPrompt } from "../kinetic/power.ts";
 import { weaponOf } from "./unarmed.ts";
 import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
 
@@ -188,6 +189,7 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
     await rollDamage(actor, weapon as Item.Implementation, { crit: attack.crit, attack: message, ...(attack.redirectFrom ? { damageFrom: owner } : {}) });
   } else if (reaction) await onCounterAction(message, reaction, action);
   else if (damage) await onDamageAction(message, damage, action, button);
+  else if (["maintain", "let-end", "concentrate", "drop"].includes(action)) await onKineticAction(message, action);
   else if (action === "willing") await toggleWilling(message);
   else if (action === "extend") await extendBuff(message);
   else if (action === "deny") await denyDexterity(message, button.dataset["uuid"] ?? "");
@@ -230,8 +232,9 @@ function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string
   const spec = POWER_DAMAGE[flag.name];
   const compared = spec?.defense ?? POWER_CHECKS[flag.name]?.defense ?? null;
   const secrets = strikeButtons(message, flag) + secretButtons(message, flag) + extendButton(message, flag) + denialButtons(message, flag);
-  if (!spec && !compared) return secrets;
   const total = message.rolls[0]?.total ?? 0;
+  if (flag.kinetic) return kineticResult(total) + secrets;
+  if (!spec && !compared) return secrets;
   const gm = game.user.isGM;
   const canEdit = message.canUserModify(game.user, "update");
   const rows = (flag.targets ?? []).map((t, i) => {
@@ -356,10 +359,14 @@ export function renderCard(message: ChatMessage.Implementation, html: HTMLElemen
   const damage = message.getFlag("holocron", "damage") as DamageFlag | undefined;
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
+  const prompt = message.getFlag("holocron", "kinetic") as KineticPrompt | undefined;
+  const concentration = message.getFlag("holocron", "concentration") as Concentration | undefined;
   if (attack) live.innerHTML = attackLive(message, attack);
   else if (damage) live.innerHTML = damageLive(message, damage);
   else if (reaction) live.innerHTML = reactionLive(reaction);
   else if (power) live.innerHTML = powerLive(message, power);
+  else if (prompt) live.innerHTML = promptLive(message, prompt);
+  else if (concentration) live.innerHTML = concentrationLive(message, concentration);
   if (canReroll(message)) live.insertAdjacentHTML("beforeend", `<div class="hint">Right-click this card: ${REROLL_LABEL}.</div>`);
   live.addEventListener("click", (event) => {
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-hc]");

@@ -3,6 +3,7 @@ import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { negates } from "../rules/dueling.ts";
 import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { setInitiative, type CheckFlag } from "./check.ts";
+import { settleConcentration, settleKinetic } from "../kinetic/power.ts";
 import { syncDenial } from "./against.ts";
 import { syncBuff } from "./buffs.ts";
 import { throwDice } from "./dice3d.ts";
@@ -62,7 +63,7 @@ async function newRoll(message: ChatMessage.Implementation, actor: Actor.Impleme
   const formula = check?.formula ?? attack?.formula ?? old.formula;
   const atTable = rollsAtTable(actor) && check?.skill !== "initiative";
   const title = card.querySelector(".card-title h4")?.textContent?.trim() ?? "Roll";
-  const entry = atTable ? await askCheckEntry(`${title}: ${why}`, check?.advantage === true || attack?.strike?.keepHigher === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
+  const entry = atTable ? await askCheckEntry(`${title}: ${why}`, check?.advantage === true || attack?.strike?.keepHigher === true || attack?.twice === true, check?.modifier ?? attack?.bonus ?? 0) : "foundry";
   if (!entry) return null;
   const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
   await pay();
@@ -123,6 +124,8 @@ async function replaceRoll(
     await syncBuff(actor, message);
     await syncDenial(actor, message);
   }
+  if (power?.kinetic) await settleKinetic(actor, message);
+  await settleConcentration(actor, message);
   if (check?.skill === "initiative") await setInitiative(actor, total);
   if (followed) await followDamage(message.id ?? "", followed);
 }

@@ -11,6 +11,7 @@ import { powerText } from "../rules/power-text.ts";
 import { applySecret, applyTechniques, type SecretPoint } from "../rules/force-range.ts";
 import { POWER_BUFFS } from "../config/power-buffs.ts";
 import { POWER_CHECKS } from "../config/power-checks.ts";
+import type { KineticUse } from "../kinetic/power.ts";
 import { defenseAgainst } from "./against.ts";
 import { syncBuff, userTarget } from "./buffs.ts";
 import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
@@ -35,7 +36,7 @@ export function targetLine(power: Item.Implementation, caster: Actor.Implementat
  * reaches highlighted.
  * Ready copies are marked by hand on the sheet (mockup 1).
  */
-export async function rollPower(actor: Actor.Implementation, power: Item.Implementation, options: { advantage: boolean; other: number }): Promise<ChatMessage.Implementation | null> {
+export async function rollPower(actor: Actor.Implementation, power: Item.Implementation, { kinetic, ...options }: { advantage: boolean; other: number; kinetic?: KineticUse }): Promise<ChatMessage.Implementation | null> {
   const data = power.system as unknown as PowerData;
   const skill = (SKILL_KEYS as readonly string[]).includes(data.skill) ? (data.skill as SkillKey) : "useTheForce";
   const { line: target, used: notes } = targetLine(power, actor);
@@ -43,7 +44,7 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
     const { html, reached } = powerBands(power, total, { target, notes });
     const targets = judgeTargets(power.name ?? "", total, actor);
     const aimed = POWER_BUFFS[power.name ?? ""]?.against ? userTarget(actor) : null;
-    const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, target, notes, ...(targets ? { targets } : {}), ...(aimed ? { against: [aimed] } : {}) };
+    const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, target, notes, ...(targets ? { targets } : {}), ...(aimed ? { against: [aimed] } : {}), ...(kinetic ? { kinetic } : {}) };
     return {
       title: power.name ?? "",
       tags: [...data.descriptors.map((d) => FORCE_DESCRIPTORS[d]), actionTag(data.action)].filter(Boolean),
@@ -97,6 +98,8 @@ export interface PowerFlag {
   against?: { uuid: string; name: string }[];
   /** The target denied its Dexterity bonus against the caster's next attack (dice/against.ts). */
   denied?: string | null;
+  /** Kinetic Combat: the Lightsabers it is for (kinetic/power.ts). */
+  kinetic?: KineticUse;
   /** Lightsaber attacks rolled from this card (dice/strike.ts). */
   strikes?: number;
 }
