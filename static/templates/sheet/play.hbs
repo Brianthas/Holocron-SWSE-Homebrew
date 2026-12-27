@@ -1,5 +1,5 @@
 <section class="tab hc-panel {{tab.cssClass}}" data-tab="play" data-group="primary">
-  <div class="strip"><span>BAB <b>{{bab}}</b></span><span>Size <b>{{sizeLabel}}</b></span></div>
+  <div class="strip"><span>BAB <b>{{bab}}</b></span><span>Size <b>{{sizeLabel}}</b></span>{{#if speeds.length}}<span data-speed>Speed {{#each speeds}}{{#unless @first}}, {{/unless}}{{#if name}}{{name}} {{/if}}<b data-tooltip-html="{{tooltip}}">{{feet}} ft.</b>{{/each}}</span>{{/if}}</div>
   <div>
     <div class="section-head"><h3>Pinned</h3><span class="hint">Pin anything from Play or Force with <i class="fa-solid fa-thumbtack" inert></i> or a right-click</span></div>
     <div class="pinned" data-list="pins">

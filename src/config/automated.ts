@@ -33,6 +33,9 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     // effects/lightsaber-defense.ts, data/actor/character.ts deflection
     "Lightsaber Defense": "Use it on Play: your Reflex Defense goes up by 1 for each time you have taken it, to +3, until the start of your next turn, while a Lightsaber is in your hands. Being flat-footed or unaware of an attack is not tracked: leave the bonus out yourself.",
     "Jar'Kai": "Lightsaber Defense gives twice as much while you hold two Lightsabers or a double-bladed one, and three times as much after Twin Strike, until the end of your next turn.",
+    // rules/speed.ts
+    "Juggernaut": "Armor you wear takes nothing off your speed. Running is played from the text.",
+    "Long Stride": "Your speed is 10 feet higher while you wear no armor. In armor it is listed with your speed and not added: the armors here have no weight, so whether one is Light Armor is the GM's call.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts
     "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",

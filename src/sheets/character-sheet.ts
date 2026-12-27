@@ -164,6 +164,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       classLine: Object.entries(s.classLevels).map(([id, n]) => `${actor.items.get(id)?.name ?? "Missing class"} ${n}`).join(" / "),
       level: s.level,
       bab: signed(s.bab),
+      speeds: s.speeds.map(({ name, breakdown }) => ({ name: s.speeds.length > 1 ? name : "", feet: breakdown.total, tooltip: breakdownHtml(name ? `Speed, ${name}` : "Speed", breakdown) })),
       hp: {
         value: s.hp.value, max, temp: s.hp.temp, state: s.hpState, stateLabel: capitalise(s.hpState),
         percent: max > 0 ? Math.max(0, Math.min(100, Math.round((s.hp.value / max) * 100))) : 0,

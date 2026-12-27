@@ -12,7 +12,7 @@ export interface ChangeLike { key: string; type: string; value: unknown; bonusTy
 
 const DEFENSE_TEXT: Record<string, string> = { reflex: "Reflex Defense", fortitude: "Fortitude Defense", will: "Will Defense" };
 const FIXED_TEXT: Record<string, string> = {
-  dt: "Damage Threshold", "hp.max": "HP", speed: "speed", "healing.received": "healing received", forcePoints: "Force Points per day",
+  dt: "Damage Threshold", "hp.max": "HP", speed: "speed in feet", "healing.received": "healing received", forcePoints: "Force Points per day",
   secondWind: "Second Wind uses", "languages.int": "INT for languages", "slots.light": "Light slots", "slots.kit": "Kit slots",
 };
 export const FLAG_TEXT: Record<GrantFlag, string> = {

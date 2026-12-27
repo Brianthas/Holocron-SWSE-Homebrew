@@ -21,7 +21,7 @@ export function armorFacts(armor: ArmorFields, mods: Readonly<Record<AbilityKey,
   const named = (a: AbilityKey) => `${ABILITY_NAMES[a]}${mods ? ` (${signed(mods[a])})` : ""}`;
   const facts: ItemFact[] = [{ label: "Reflex Defense", text: `${ability ? named(ability) : signed(flat)} in place of ${named("dex")}` }];
   if (armor.damageReduction) facts.push({ label: "Damage Reduction", text: `${armor.damageReduction}${armor.drBypass ? `, not against ${groupName(armor.drBypass)}` : ""}` });
-  if (armor.speedPenalty) facts.push({ label: "Speed", text: `${armor.speedPenalty} feet slower`, hint: "The sheet does not track speed." });
+  if (armor.speedPenalty) facts.push({ label: "Speed", text: `${armor.speedPenalty} feet slower` });
   if (armor.armorCheckPenalty) facts.push({ label: "Check penalty", text: `-${armor.armorCheckPenalty} to ${penaltySkills}` });
   if (!armor.speedPenalty && !armor.armorCheckPenalty) facts.push({ label: "Penalties", text: "None" });
   return facts;

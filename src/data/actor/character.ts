@@ -18,6 +18,7 @@ import {
   POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
 import { skill } from "../../rules/skills.ts";
+import { speeds, type Speed } from "../../rules/speed.ts";
 import { unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
 /**
@@ -154,6 +155,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare slotsUsed: { light: number; kit: number };
   /** The unarmed attack (rules/unarmed.ts) with the gloves it counts, or null for a size with no unarmed die. */
   declare unarmed: (ReturnType<typeof unarmedWeapon> & { glove: string | null; gloveId: string | null; gloveOff: boolean }) | null;
+  /** Speeds in feet, one for each of a droid's installed locomotion systems (rules/speed.ts). */
+  declare speeds: Speed[];
   /** Attacks of Opportunity a round (rules/opportunity.ts); dice/opportunity.ts counts the ones made. */
   declare opportunities: Breakdown;
   /** Problems derivation found in the data, e.g. a progression entry naming a class item that is gone. */
@@ -340,6 +343,16 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       })];
     })) as Record<SkillKey, Breakdown>;
 
+    const droid = (speciesData as { droid?: boolean } | undefined)?.droid === true;
+    const talent = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
+    this.speeds = speeds({
+      size: this.size,
+      armor: worn ? { name: worn.name, penalty: (worn.system as { speedPenalty?: number }).speedPenalty ?? 0 } : null,
+      systems: items.filter((i) => droid && i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true).map((i) => i.name),
+      juggernaut: talent("Juggernaut"), longStride: talent("Long Stride"),
+      bonuses: this.modifiers["speed"] ?? [],
+    });
+
     // Trained skills: a skill an effect grants is free; the ones marked by hand count against this.
     const first = this.progression[0] ? classOf(this.progression[0].class) : undefined;
     const traitNames = ((speciesData as { traits?: { name: string }[] } | undefined)?.traits ?? []).map((t) => t.name);
@@ -353,7 +366,6 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.trainedSkillsMarked = SKILL_KEYS.filter((k) => this.skills[k].trained).length;
 
     // Choices the sheet's controls prevent, reported when the data holds them anyway.
-    const droid = (speciesData as { droid?: boolean } | undefined)?.droid === true;
     if (choice && !speciesChoiceAllowed(choice, this.size, droid)) {
       this.problems.push(`A Small species may not put its +2 on ${ABILITY_LABELS[choice]} (episode-vii, Species).`);
     }

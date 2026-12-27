@@ -92,11 +92,11 @@ describe("the bonus editor", () => {
     expect(options("rule").map((o) => o.value)).toEqual(["extendedCapacity", "ancientKnowledge", "ataru"]);
     expect(options("dice").every((o) => o.value.startsWith("damage."))).toBe(true);
   });
-  it("offers the item's own choice only where it has one, and never speed", () => {
+  it("offers the item's own choice only where it has one, and speed", () => {
     const tokens = (choice: "group" | "skill" | null) => options("bonus", choice).map((o) => o.value).filter((v) => v.includes("{choice}"));
     expect([tokens(null), tokens("skill")]).toEqual([[], ["skill.{choice}"]]);
     expect(tokens("group")).toContain("attack.group.{choice}");
-    expect(options("bonus").map((o) => o.value)).not.toContain("speed");
+    expect(options("bonus").map((o) => o.value)).toContain("speed");
   });
   it("starts each kind as a change of that kind, on something it offers", () => {
     for (const kind of kinds) {

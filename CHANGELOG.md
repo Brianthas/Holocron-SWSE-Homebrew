@@ -411,7 +411,7 @@
 - A click on armor's name on the Inventory tab opens it in place: what stands in for Dexterity in Reflex,
   Damage Reduction and what gets through it, speed and check penalties, its bonuses and whether they
   count now, and the rest of its text. Without Armor Proficiency it says the armor gives no benefit. A
-  button sends it to chat. The speed penalty is shown only: the sheet does not track speed.
+  button sends it to chat.
 - In Edit mode the pencil on armor opens its window, which shows the same and also opens from the
   compendium. The padlock there edits each of those numbers, its bonuses and its text. For a
   Beskar'gam upgrade, type its Damage Reduction there and set Not against to Reduces all damage.
@@ -487,6 +487,11 @@
   Being flat-footed is not tracked.
 - A Lightsaber Staff takes both hands. It took one, because it is a Light item, so another weapon could be
   held beside it. Its attack and damage are unchanged.
+- Speed on Play, beside BAB and Size, in feet: 25 for Small, 30 for Medium and Large, less 5 in armor that
+  slows. A droid's installed Hovering takes 5 off and Wheeled adds 10; Flying is 60, 45 for Small (core
+  rulebook, page 188). With several installed, each is named with its own speed. Long Stride adds 10 without
+  armor and is listed, not added, in armor; Juggernaut takes away armor's -5. The bonus editor offers speed.
+  Powers that change speed (Surge, Slow) are played from their text, as are climb, swim and species' fly speeds.
 
 ## 0.0.1 - 2026-11-01
 

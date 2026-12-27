@@ -12,7 +12,7 @@
     <div class="field"><label for="{{rootId}}-bypass">Not against</label>
       <select id="{{rootId}}-bypass" data-field="system.drBypass"><option value="">Reduces all damage</option>{{#each edit.groups}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
     <div class="field"><label for="{{rootId}}-speed">Speed penalty</label><input id="{{rootId}}-speed" type="text" inputmode="numeric" data-field="system.speedPenalty" value="{{edit.speedPenalty}}">
-      <span class="hint">In feet. Shown only: the sheet does not track speed.</span></div>
+      <span class="hint">In feet.</span></div>
     <div class="field"><label for="{{rootId}}-check">Check penalty</label><input id="{{rootId}}-check" type="text" inputmode="numeric" data-field="system.armorCheckPenalty" value="{{edit.armorCheckPenalty}}"></div>
   </section>
   {{> "systems/holocron/templates/item/changes.hbs"}}

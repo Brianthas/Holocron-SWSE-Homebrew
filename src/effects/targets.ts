@@ -6,8 +6,7 @@ import { CHOICE_TOKEN, GRANT_FLAGS, USE_FLAGS } from "./selectors.ts";
 
 /**
  * What a bonus editor offers (mockup 4, "Add a bonus"): the kinds of change, what each can apply to,
- * and the amounts it takes. Every option is a key the engine reads (effects/selectors.ts). "speed" is
- * left out: the system does not track speed yet.
+ * and the amounts it takes. Every option is a key the engine reads (effects/selectors.ts).
  */
 export type ChangeKind = "bonus" | "dice" | "trained" | "rule";
 export const CHANGE_KINDS: Record<ChangeKind, string> = { bonus: "Bonus", dice: "Extra dice", trained: "Trained skill", rule: "Special rule" };
@@ -47,7 +46,7 @@ export function targetGroups(kind: ChangeKind, choice: "group" | "skill" | null)
     byKey("Skills", ["skill.all", ...(choice === "skill" ? [`skill.${CHOICE_TOKEN}`] : []), ...SKILL_KEYS.map((k) => `skill.${k}`)]),
     byKey("Hit points", ["hp.max", "healing.received", "secondWind"]),
     byKey("Abilities", ABILITIES.map((a) => `ability.${a}`)),
-    byKey("Other", ["forcePoints", "languages.int", "slots.light", "slots.kit"]),
+    byKey("Other", ["speed", "forcePoints", "languages.int", "slots.light", "slots.kit"]),
   ];
 }
 

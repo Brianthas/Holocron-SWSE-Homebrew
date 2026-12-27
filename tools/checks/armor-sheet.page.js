@@ -63,7 +63,7 @@ check("every row starts closed", !own('[data-list="armor"] .detail') && own('[da
 await expand("Battle Armor");
 const battle = { facts: facts(detail("Battle Armor")), warn: squash(detail("Battle Armor").querySelector(".warn")), text: squash(block(detail("Battle Armor"), "text")), blocks: blocks(detail("Battle Armor")).map((b) => b.dataset.block).join() };
 check("Battle Armor's name opens its row: Reflex with the character's own Dexterity, Damage Reduction, speed and check penalty, and the warning without Armor Proficiency",
-  battle.facts["Reflex Defense"] === "+4 in place of Dexterity (+2)" && battle.facts["Damage Reduction"] === "2, not against Lightsabers" && battle.facts.Speed === "5 feet slower The sheet does not track speed."
+  battle.facts["Reflex Defense"] === "+4 in place of Dexterity (+2)" && battle.facts["Damage Reduction"] === "2, not against Lightsabers" && battle.facts.Speed === "5 feet slower"
   && battle.facts["Check penalty"] === FIVE && battle.warn === "Armor Sheet Probe does not have Armor Proficiency, so this armor gives no benefit. Its penalties still apply." && battle.blocks === "facts,text", battle);
 check("the text leaves out what is shown above it, and keeps the rest", battle.text === "Text Has 1 Upgrade Point. Without Armor Proficiency you gain none of this armor's benefits; its penalties still apply.Beskar'gam Upgrade (Mandalorians only): Damage Reduction 5.", { text: battle.text });
 await expand("Battle Armor");

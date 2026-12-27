@@ -39,6 +39,7 @@ npm run verify:power-sheet # Force powers, techniques and secrets: their rows, S
 npm run verify:colours  # text contrast of 4.5:1 or better on the sheet, light and dark, and on chat cards
 npm run verify:powers   # Force powers: targets judged by defense, damage, range techniques and secrets, buffs, Lightsaber attacks; unarmed attacks, Attacks of Opportunity
 npm run verify:lightsaber-defense # Lightsaber Defense used from Play: Makashi, Jar'Kai, Twin Strike, and when it ends
+npm run verify:speed    # speed on Play: size, armor, Long Stride, Juggernaut, a droid's locomotion systems, a bonus
 ```
 
 `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run packs:build` run in
