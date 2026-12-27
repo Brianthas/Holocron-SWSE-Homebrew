@@ -82,8 +82,8 @@ declare module "fvtt-types/configuration" {
     };
     ActiveEffect: {
       holocron: {
-        /** Marks the Defensive Stance effect (src/effects/stance.ts). */
-        stance?: boolean;
+        /** Marks a full attack under way (src/effects/full-attack.ts). */
+        fullAttack?: boolean;
         /** Marks Lightsaber Defense in use (src/effects/lightsaber-defense.ts). */
         lightsaberDefense?: boolean;
         /** Marks the Staggered, Dying or Dead that follows hit points (src/effects/hp-state.ts). */

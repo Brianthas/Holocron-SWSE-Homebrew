@@ -84,10 +84,11 @@ export function convertWeapons(report: Report): OutputDoc[] {
     const forkGrip = String(changesOf(doc).find((c) => c.key === "grip")?.value ?? "");
     if (forkGrip === "two handed" && !twoHanded) report.note("two-handed from the table, where the fork differs", `${doc.name}: fork "two handed", table "${row.damage}" (double weapons use STR or DEX as two single-handed weapons)`);
     const thrown = /Can be thrown/.test(special) || THROWN_BY_RULING.has(doc.name);
+    const reducesDual = /Reduces penalties for dual-wielding by 2, min 0/.test(special);
     for (const change of changesOf(doc)) {
       if (change.key === "grip") continue;
       if (change.key === "thrown") { if (!thrown) fail("fork thrown, table not"); continue; }
-      if (change.key === "dualWieldPenaltyReduction") { report.note("dropped: dual-wielding penalty reduction is in the description", doc.name); continue; }
+      if (change.key === "dualWieldPenaltyReduction") { if (!reducesDual) fail("fork reduces dual-wielding penalties, table not"); continue; }
       fail(`unmapped change ${change.key}`);
     }
     const halfOnMiss = /(^|\. )Half damage on a miss/.test(special);
@@ -102,7 +103,7 @@ export function convertWeapons(report: Report): OutputDoc[] {
     const text = HOUSE_TEXT[doc.name];
     if (text) report.note("house text", `${doc.name}: ${text}`);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "weapon", {
-      description: text ?? html, category, group, damage, damageTwoHanded, damageTypes, hands, thrown, halfOnMiss, area, double, slot, carry: "carried",
+      description: text ?? html, category, group, damage, damageTwoHanded, damageTypes, hands, thrown, halfOnMiss, area, double, reducesDual, slot, carry: "carried",
     }, doc, { sourceBook }));
   }
   for (const name of table.keys()) if (!seen.has(name)) report.problems.push({ pack: PACK, name, message: "in the house weapon table but not in the fork" });

@@ -53,6 +53,16 @@
           {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/feat-info.hbs" info}}</div>{{/if}}
         </div>
         {{/each}}
+        <div class="list-row" data-pin-id="fullAttack">
+          <div class="main"><span class="nm">Full Attack</span><span class="cost-tag">Standard</span><span class="meta" data-tooltip-html="{{fullAttack.tooltip}}">{{fullAttack.text}}</span></div>
+          <div class="end"><button type="button" class="btn{{#if fullAttack.on}} primary{{/if}}" data-action="toggleFullAttack" aria-pressed="{{fullAttack.on}}" {{#unless editable}}disabled{{/unless}}{{#unless fullAttack.possible}}{{#unless fullAttack.on}}disabled{{/unless}}{{/unless}}>{{#if fullAttack.on}}End{{else}}Start{{/if}}</button>
+            <button type="button" class="pin-toggle" data-action="togglePin" data-pin-id="fullAttack" aria-pressed="{{fullAttack.pinned}}" aria-label="Pin Full Attack"><i class="fa-solid fa-thumbtack" inert></i></button></div>
+          <div class="picks">
+            <label>First weapon <select data-full-attack="first">{{#each fullAttack.first}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            {{#if fullAttack.second}}<label>Second weapon <select data-full-attack="second">{{#each fullAttack.second}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{else}}<span>Second weapon: its other end</span>{{/if}}
+            {{#if fullAttack.extra}}<label>Extra attacks <select data-full-attack="extra">{{#each fullAttack.extra}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+          </div>
+        </div>
         <div class="list-row" data-pin-id="stance">
           <div class="main"><span class="nm">Defensive Stance</span><span class="cost-tag">Full-Round</span><span class="meta">{{effects.stance.text}}</span></div>
           <div class="end"><button type="button" class="btn{{#if effects.stance.on}} primary{{/if}}" data-action="toggleCondition" data-condition="{{effects.stance.id}}" aria-pressed="{{effects.stance.on}}" {{#unless editable}}disabled{{/unless}}>{{#if effects.stance.on}}Leave{{else}}Enter{{/if}}</button>

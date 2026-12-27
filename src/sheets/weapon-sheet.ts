@@ -18,7 +18,7 @@ const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", eith
 /** The weapon's stored fields (src/data/item/models.ts). */
 interface WeaponFields extends WeaponData, CarriedItem {
   description: string; category: "melee" | "ranged"; damageTwoHanded: string; damageTypes: string[]; damageType: string;
-  slot: SlotSize; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; area: boolean; double: boolean; attackAbility: string; damageAbility: string;
+  slot: SlotSize; carry: Carry; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; area: boolean; double: boolean; reducesDual: boolean; attackAbility: string; damageAbility: string;
   fx: { color: string | null };
 }
 
@@ -125,7 +125,7 @@ export class WeaponSheet extends HolocronItemSheet {
       either: w.hands === "either", damage: w.damage, damageTwoHanded: w.damageTwoHanded,
       types: DAMAGE_TYPES.map((t) => ({ name: t, on: w.damageTypes.includes(t) })),
       sizes: options(Object.entries(SLOT_LABELS).map(([k, label]) => [k, label || "No size"]), w.slot),
-      rules: [["thrown", "Can be thrown", w.thrown], ["halfOnMiss", "Half damage on a miss", w.halfOnMiss], ["area", "Area", w.area], ["double", "Double weapon", w.double]].map(([key, label, on]) => ({ key, label, on })),
+      rules: [["thrown", "Can be thrown", w.thrown], ["halfOnMiss", "Half damage on a miss", w.halfOnMiss], ["area", "Area", w.area], ["double", "Double weapon", w.double], ["reducesDual", "Two-weapon penalty 2 lower", w.reducesDual]].map(([key, label, on]) => ({ key, label, on })),
     };
   }
 

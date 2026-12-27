@@ -41,6 +41,7 @@ npm run verify:powers   # Force powers: targets judged by defense, damage, range
 npm run verify:lightsaber-defense # Lightsaber Defense used from Play: Makashi, Jar'Kai, Twin Strike, and when it ends
 npm run verify:speed    # speed on Play: size, armor, Long Stride, Juggernaut, a droid's locomotion systems, a bonus
 npm run verify:conditions # the token's status menu and the Effects tab's switches: what each condition does to Defenses, attacks, speed and Attacks of Opportunity
+npm run verify:full-attack # Full Attack on Play: the weapon pickers, the penalty with its feats and talents, and when it ends
 ```
 
 `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run packs:build` run in

@@ -1,7 +1,5 @@
 import type { CharacterModel } from "../data/actor/character.ts";
-
-/** The unarmed attack's id on the sheet and on attack cards (16 characters, as a document id must be). */
-export const UNARMED_ID = "holocronUnarmed0";
+import { UNARMED_ID } from "../rules/unarmed.ts";
 
 /** The unarmed attack's picture, one of Foundry's own. */
 export const UNARMED_PICTURE = "icons/skills/melee/unarmed-punch-fist.webp";

@@ -9,10 +9,11 @@ import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
-import { slotsUsed, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
+import { slotsUsed, type Carry, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
 import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
 import { CHECK_PENALTY_SKILLS, armorProficient, isProficient, notProficient, weaponGroups } from "../../rules/proficiency.ts";
+import { fullAttack, MULTIATTACK, pickedWeapons, shotoPair, type FullAttackWeapon } from "../../rules/full-attack.ts";
 import { DEFENSES, defense, maneuverDefense, reflexAbilityTerm, type DefenseKey } from "../../rules/defenses.ts";
 import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import {
@@ -21,13 +22,13 @@ import {
 import { skill } from "../../rules/skills.ts";
 import { attackPenalties, cannotReact, conditionsOf, dexterityDenied, SCORE_ZERO, stopped } from "../../rules/conditions.ts";
 import { speeds, type Speed } from "../../rules/speed.ts";
-import { unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
+import { UNARMED_ID, unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
 /**
  * The weapon fields an attack reads. `damageTwoHanded`: its dice held in two hands, when they differ.
  * `unarmed`: the unarmed attack, which takes `*.unarmed` changes too.
  */
-export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; slot?: SlotSize }
+export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; slot?: SlotSize; carry?: Carry; double?: boolean; reducesDual?: boolean }
 
 const fields = foundry.data.fields;
 const int = (initial: number, min?: number) =>
@@ -89,7 +90,16 @@ function characterSchema() {
       added: new fields.ArrayField(new fields.StringField({ required: true, blank: false })),
       removed: new fields.ArrayField(new fields.StringField({ required: true, blank: false })),
     }),
-    /** Pinned to the top of Play, in order: item ids, or "stance" for Defensive Stance (mockup 1). */
+    /**
+     * What a full attack is made with (rules/full-attack.ts): weapon ids, "none" for no second weapon, blank for
+     * whatever is in hands; and how many of Double and Triple Attack are used.
+     */
+    fullAttack: new fields.SchemaField({
+      first: new fields.StringField({ required: true, blank: true, initial: "" }),
+      second: new fields.StringField({ required: true, blank: true, initial: "" }),
+      extra: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0, max: 2 }),
+    }),
+    /** Pinned to the top of Play, in order: item ids, "stance" for Defensive Stance (mockup 1), or "fullAttack". */
     pins: new fields.ArrayField(new fields.StringField({ required: true, blank: false })),
     /** The sheet's own settings (mockup 1, the gear in its title bar). An unset accent uses the world's. */
     appearance: new fields.SchemaField({
@@ -157,6 +167,11 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare slotsUsed: { light: number; kit: number };
   /** The unarmed attack (rules/unarmed.ts) with the gloves it counts, or null for a size with no unarmed die. */
   declare unarmed: (ReturnType<typeof unarmedWeapon> & { glove: string | null; gloveId: string | null; gloveOff: boolean }) | null;
+  /**
+   * The full attack the picks give: the weapons it can use (those in hands, then unarmed), the two picked, how
+   * many of Double and Triple Attack those allow and use, the attacks and the penalty on each.
+   */
+  declare fullAttackPlan: ReturnType<typeof fullAttack> & { usable: FullAttackWeapon[]; first: FullAttackWeapon | null; second: FullAttackWeapon | null; extraAllowed: number; extra: number };
   /** Speeds in feet, one for each of a droid's installed locomotion systems (rules/speed.ts). */
   declare speeds: Speed[];
   /** The statuses on the character with the ones they bring (rules/conditions.ts). */
@@ -243,6 +258,43 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return value ? [{ label: "Lightsaber Defense", value, type: "deflection" }] : [];
   }
 
+  /** The weapons in hands, as a full attack reads them. */
+  private weaponsHeld(): FullAttackWeapon[] {
+    return this.parent.items.filter((i) => i.type === "weapon" && (i.system as WeaponData).carry === "hands").map((i) => {
+      const { group, double, hands, grip, reducesDual } = i.system as WeaponData;
+      return { id: i.id ?? "", name: i.name, group, double, hands, grip, reducesDual } as FullAttackWeapon;
+    });
+  }
+
+  /** Shoto Focus: "Whenever you wield both a one-handed Lightsaber and a Short Lightsaber", +2 competence with the short one. */
+  private shotoFocus(weapon: WeaponData): Modifier[] {
+    if (weapon.group !== "lightsabers" || !weapon.reducesDual || weapon.double || weapon.carry !== "hands") return [];
+    if (!this.parent.items.some((i) => i.type === "talent" && i.name === "Shoto Focus") || !shotoPair(this.weaponsHeld())) return [];
+    return [{ label: "Shoto Focus", value: 2, type: "competence" }];
+  }
+
+  private planFullAttack(): CharacterModel["fullAttackPlan"] {
+    const items = this.parent.items;
+    const usable: FullAttackWeapon[] = [...this.weaponsHeld(), ...(this.unarmed ? [{ id: UNARMED_ID, name: "Unarmed", group: this.unarmed.group, unarmed: true }] : [])];
+    const { first, second } = pickedWeapons(usable, this.fullAttack);
+    const weapons = [first, second].filter((w) => w !== null);
+    // Double and Triple Attack work "when wielding such a weapon", one of the group each was taken for.
+    const has = (list: string) => items.some((i) => i.type === "feat" && (i.system as { choiceList?: string }).choiceList === list && weapons.some((w) => w.group === (i.system as { choice?: string }).choice));
+    const extraAllowed = !has("doubleAttack") ? 0 : has("tripleAttack") ? 2 : 1;
+    const extra = Math.min(this.fullAttack.extra, extraAllowed);
+    const feat = (name: string) => items.some((i) => i.type === "feat" && i.name === name);
+    return {
+      usable, first, second, extraAllowed, extra,
+      ...fullAttack({
+        first, second, extra,
+        mastery: feat("Dual Weapon Mastery III") ? 3 : feat("Dual Weapon Mastery II") ? 2 : feat("Dual Weapon Mastery I") ? 1 : 0,
+        proficient: weapons.every((w) => isProficient(w, this.weaponGroups)),
+        shotoMaster: items.some((i) => i.type === "talent" && i.name === "Shoto Master"),
+        talents: items.filter((i) => i.type === "talent" && i.name in MULTIATTACK).map((i) => i.name),
+      }),
+    };
+  }
+
   private abilityTerm(a: AbilityKey) {
     return { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
   }
@@ -254,7 +306,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
   /** With what the character's own conditions take off. `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
   attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon), ...extra] });
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon), ...this.shotoFocus(weapon), ...extra] });
   }
 
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
@@ -449,5 +501,6 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const die = unarmedDie(this.size, larger);
     const gloveData = glove ? { type: (glove.system as { unarmed: string }).unarmed, off: (glove.system as { switchedOff?: boolean }).switchedOff === true } : null;
     this.unarmed = die ? { ...unarmedWeapon(die, gloveData), glove: glove?.name ?? null, gloveId: glove?.id ?? null, gloveOff: gloveData?.off === true } : null;
+    this.fullAttackPlan = this.planFullAttack();
   }
 }

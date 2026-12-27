@@ -507,6 +507,20 @@
   - Pinned (the Pin feat): the same, and no reactions.
   - Prone (page 161): -5 to melee attacks; melee attacks against it +5, ranged -5.
   - Unconscious (page 146): Prone and Helpless, and Wisdom counts as 0 for Will.
+- Full Attack on Play, a switch with a picker for each weapon. The pickers list the weapons in hands and the
+  unarmed attack, and fill themselves in; a double weapon is both. The row gives the attacks and the penalty,
+  which is on every attack until the start of your next turn. Each attack is rolled with its own button.
+  - Two weapons, or both ends of a double weapon: -10; -5, -2 and 0 with Dual Weapon Mastery I, II and III, when
+    proficient with them (core rulebook, pages 84 and 154).
+  - A Shotosaber, Vibroknife, Crystal Tomahawk, Lightsaber Staff, Electrostaff or Vibrostaff takes 2 off that,
+    and Shoto Master another 2 with a one-handed Lightsaber beside a Shotosaber. A weapon's edit view has a switch
+    for it.
+  - Double and Triple Attack add an attack and -5 each, picked on the row, with a weapon of their group in hand.
+  - Multiattack Proficiency and Flurry of Blows take 2 off the whole penalty for each time taken, when every
+    weapon picked is of their kind.
+- Shoto Focus adds 2 to a Shotosaber's attacks while a one-handed Lightsaber is in the other hand.
+- Savage Attack, Twin Weapon Style, Dash and Blast and the talents that move a character in a full attack are
+  played from their text.
 - Nothing stops a character that cannot act from rolling. Talents and powers that give a condition, bonuses
   against a flat-footed target (Sneak Attack, Cunning Attack), and an attack on a Dying character being a
   critical hit are played from their text.

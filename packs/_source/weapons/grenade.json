@@ -21,6 +21,7 @@
     "halfOnMiss": true,
     "area": false,
     "double": false,
+    "reducesDual": false,
     "slot": "light",
     "carry": "carried"
   },

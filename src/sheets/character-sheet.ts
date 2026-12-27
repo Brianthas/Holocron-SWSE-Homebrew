@@ -8,7 +8,10 @@ import { readyAllPowers, rollPower } from "../dice/force.ts";
 import { actionTag } from "../config/actions.ts";
 import { useAbility } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
-import { UNARMED_ID, UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
+import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
+import { UNARMED_ID } from "../rules/unarmed.ts";
+import { bothEnds, NONE } from "../rules/full-attack.ts";
+import { fullAttackEffect, pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
 import { sabersMissing } from "../dice/strike.ts";
 import { addItem, powerLevels } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
@@ -82,7 +85,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind, firstAid: CharacterSheet.#firstAid,
       darkSide: CharacterSheet.#darkSide, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
-      toggleCondition: CharacterSheet.#toggleCondition, deleteEffect: CharacterSheet.#deleteEffect,
+      toggleCondition: CharacterSheet.#toggleCondition, toggleFullAttack: CharacterSheet.#toggleFullAttack, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
       fillSlot: CharacterSheet.#fillSlot, setLevelHp: CharacterSheet.#setLevelHp, stepQuantity: CharacterSheet.#stepQuantity, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
@@ -279,6 +282,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       effects: this.#effectsContext(),
       pins: this.#pinsContext(),
       stancePinned: pins.has("stance"),
+      fullAttack: { ...this.#fullAttackContext(), pinned: pins.has("fullAttack") },
       // Play lists what costs something to use; the Talents & Feats tab lists them all.
       usable: abilities.filter((a) => a.action),
       abilityLists: [
@@ -328,9 +332,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         event.preventDefault();
         void this.#pin(row.dataset["pinId"] ?? "");
       });
-      // What an opened talent or feat was taken for: the one field a row saves on its item.
+      // What an opened talent or feat was taken for: the one field a row saves on its item. And the full attack's picks.
       this.element.addEventListener("change", (event) => {
         const input = event.target as HTMLSelectElement;
+        const pick = input.dataset["fullAttack"];
+        if (pick && this.isEditable) return void pickFullAttack(this.actor as Actor.Implementation, { [pick]: pick === "extra" ? Number(input.value) : input.value });
         const item = this.actor.items.get(input.closest<HTMLElement>(".feat-info")?.closest<HTMLElement>("[data-item-id]")?.dataset["itemId"] ?? "");
         if (item && this.isEditable) void item.update({ "system.choice": input.value } as never);
       });
@@ -553,17 +559,32 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /**
-   * Pinned chips, in pin order. Only ids that still name an item (or "stance") become chips, so a
+   * Pinned chips, in pin order. Only ids that still name an item (or "stance", "fullAttack") become chips, so a
    * deleted item drops out; each chip says what clicking it does, which is what its row's main button does.
    */
   #pinsContext() {
     const s = this.actor.system as CharacterModel;
     return s.pins.flatMap((id) => {
       if (id === "stance") return [{ id, name: "Defensive Stance", hint: "Enter or leave the stance" }];
+      if (id === "fullAttack") return [{ id, name: "Full Attack", hint: "Start or end a full attack" }];
       const item = weaponOf(this.actor as Actor.Implementation, id);
       if (!item || !(item.type in PIN_HINTS)) return [];
       return [{ id, name: item.name, hint: PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
     });
+  }
+
+  /** The full attack row on Play: its weapon pickers, the attacks and penalty they give, and whether one is under way. */
+  #fullAttackContext() {
+    const { usable, first, second, extraAllowed, extra, attacks, penalty } = (this.actor.system as CharacterModel).fullAttackPlan;
+    const option = (value: string, label: string, selected: boolean) => ({ value, label, selected });
+    return {
+      on: Boolean(fullAttackEffect(this.actor as Actor.Implementation)), possible: attacks > 1,
+      text: attacks > 1 ? `${attacks} attacks${penalty.total ? ` at ${penalty.total}` : ", no penalty"}` : "One attack: it needs a second weapon or Double Attack",
+      tooltip: attacks > 1 ? breakdownHtml("Every attack until your next turn", penalty) : "",
+      first: usable.map((w) => option(w.id, w.name, w === first)),
+      second: first && bothEnds(first) ? null : [...usable.filter((w) => w !== first).map((w) => option(w.id, w.name, w === second)), option(NONE, "None", !second)],
+      extra: extraAllowed ? ["None", "Double Attack", "Double and Triple Attack"].slice(0, extraAllowed + 1).map((label, n) => option(String(n), label, n === extra)) : null,
+    };
   }
 
   /**
@@ -963,11 +984,15 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     await this.#pin(target.dataset["pinId"] ?? "");
   }
 
-  /** A chip does what its row's main button does: Attack, roll the power, Use, or the stance. */
+  /** A chip does what its row's main button does: Attack, roll the power, Use, the stance or the full attack. */
   static async #usePin(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const id = target.dataset["pinId"] ?? "";
     if (id === "stance") {
       if (this.isEditable) await (this.actor as Actor.Implementation).toggleStatusEffect(STANCE);
+      return;
+    }
+    if (id === "fullAttack") {
+      if (this.isEditable) await toggleFullAttack(this.actor as Actor.Implementation);
       return;
     }
     const item = weaponOf(this.actor as Actor.Implementation, id);
@@ -986,6 +1011,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   /** A condition's switch: the same effect the token's status menu makes. */
   static async #toggleCondition(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     if (this.isEditable) await (this.actor as Actor.Implementation).toggleStatusEffect(target.dataset["condition"] ?? "");
+  }
+
+  static async #toggleFullAttack(this: CharacterSheet): Promise<void> {
+    if (this.isEditable) await toggleFullAttack(this.actor as Actor.Implementation);
   }
 
   /** Edit mode: removes an effect on the character, after Foundry's confirmation. */

@@ -1,5 +1,8 @@
 import type { SizeKey } from "../config/sizes.ts";
 
+/** The unarmed attack's id on the sheet and on attack cards (16 characters, as a document id must be). */
+export const UNARMED_ID = "holocronUnarmed0";
+
 /** episode-vii, Species: "UNARMED DMG" d4 Small, d6 Medium, d8 Large. Species come only in these sizes. */
 export const UNARMED_DIE: Readonly<Partial<Record<SizeKey, number>>> = { small: 4, medium: 6, large: 8 };
 

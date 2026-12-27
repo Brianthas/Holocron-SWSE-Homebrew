@@ -1,3 +1,4 @@
+import { MULTIATTACK } from "../rules/full-attack.ts";
 import { FORCE_SENSITIVITY_TREES } from "./talents.ts";
 
 const trees = [...FORCE_SENSITIVITY_TREES];
@@ -13,12 +14,18 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
     "Combat Reflexes": "Adds your Dexterity modifier to the Attacks of Opportunity you can make each round, and lets you make them while flat-footed.",
+    // rules/full-attack.ts, for these and Triple Attack
+    "Double Attack": "Adds an extra attack to pick on Play's Full Attack row when either weapon is of the group it was taken for, at -5 to every attack.",
+    "Dual Weapon Mastery I": "A full attack with two weapons you are proficient with, or both ends of a double weapon, starts at -5 instead of -10.",
+    "Dual Weapon Mastery II": "A full attack with two weapons you are proficient with, or both ends of a double weapon, starts at -2 instead of -10.",
+    "Dual Weapon Mastery III": "A full attack with two weapons you are proficient with, or both ends of a double weapon, has no two-weapon penalty.",
     // rules/talent-access.ts
     "Force Sensitivity": `Opens the general Force talent trees: ${trees.slice(0, -1).join(", ")} and ${trees.at(-1)}.`,
     // rules/force.ts forcePowersKnown, rules/slots.ts
     "Force Training": "Adds Force powers to learn, 1 plus your Intelligence modifier and at least 1, each time you take it.",
     // rules/build.ts trainedSkillsAllowed
     "Skill Training": "Adds one trained skill to mark, each time you take it.",
+    "Triple Attack": "With Double Attack, adds a second extra attack to pick on Play's Full Attack row, at another -5 to every attack.",
     // rules/unarmed.ts unarmedDie
     "Teräs Käsi Training": "With the talent Teräs Käsi Basics, your unarmed damage die is one size larger.",
     // rules/proficiency.ts weaponGroups
@@ -35,6 +42,10 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Jar'Kai": "Lightsaber Defense gives twice as much while you hold two Lightsabers or a double-bladed one, and three times as much after Twin Strike, until the end of your next turn.",
     // data/actor/character.ts
     "Uncanny Dodge I": "Being flat-footed does not take your Dexterity bonus off your Reflex Defense.",
+    // rules/full-attack.ts
+    ...Object.fromEntries(Object.keys(MULTIATTACK).map((name) => [name, "A full attack made only with these weapons takes 2 less off every attack, for each time you have taken this, to no penalty at best."])),
+    "Shoto Focus": "Adds 2 to attacks with a Shotosaber while a one-handed Lightsaber is in your other hand, in a full attack or not.",
+    "Shoto Master": "A full attack with a one-handed Lightsaber and a Shotosaber takes 2 less off every attack, besides the Shotosaber's own 2. That Lightsaber Defense costs a Free Action is not tracked.",
     // rules/speed.ts
     "Juggernaut": "Armor you wear takes nothing off your speed. Running is played from the text.",
     "Long Stride": "Your speed is 10 feet higher while you wear no armor. In armor it is listed with your speed and not added: the armors here have no weight, so whether one is Light Armor is the GM's call.",

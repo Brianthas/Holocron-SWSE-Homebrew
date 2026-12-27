@@ -495,6 +495,12 @@
   .card:is([data-card="talents"], [data-card="feats"]) { grid-column: 1 / -1; }
   .cap { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
   .cap.over .num { color: var(--hc-failure); }
+  // The full attack's weapon pickers, under its row.
+  .list-row .picks {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--hc-muted);
+    label { display: flex; align-items: center; gap: 6px; }
+    select { width: auto; max-width: 190px; height: 24px; background: var(--hc-raised); color: var(--hc-text); border: 1px solid var(--hc-border); border-radius: 5px; font: 12px var(--hc-font-body); box-shadow: none; }
+  }
   .cost-tag { font: 600 10px var(--hc-font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--hc-muted); }
   .talents-head { margin-top: 14px; }
   button.btn.carry.stowed { color: var(--hc-muted); }

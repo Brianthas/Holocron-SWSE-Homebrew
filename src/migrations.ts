@@ -110,6 +110,14 @@ async function migrateForceAndSpecies(): Promise<void> {
   }));
 }
 
+/** Migration 11: copies of the weapons that lower the two-weapon penalty take that from the compendium, by name. */
+async function migrateReducesDual(): Promise<void> {
+  const index = await game.packs?.get("holocron.weapons")?.getIndex({ fields: ["system.reducesDual"] } as never) ?? [];
+  const names = new Set([...index].filter((e) => (e as { system?: { reducesDual?: boolean } }).system?.reducesDual === true).map((e) => e.name));
+  await updateCopies((items) => [...items].flatMap((item) =>
+    item.type === "weapon" && names.has(item.name) && !(item.system as unknown as { reducesDual: boolean }).reducesDual ? [{ _id: item.id, system: { reducesDual: true } }] : []));
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -122,6 +130,7 @@ const MIGRATIONS: Migration[] = [
   { version: 8, label: "pictures of feats and talents", run: migratePictures("holocron.feats", "holocron.talents") },
   { version: 9, label: "pictures of classes, equipment and droid systems", run: migratePictures("holocron.classes", "holocron.equipment", "holocron.droid-systems") },
   { version: 10, label: "pictures of species, Force techniques, secrets and regimens", run: migrateForceAndSpecies },
+  { version: 11, label: "weapons that lower the two-weapon penalty", run: migrateReducesDual },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

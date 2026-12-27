@@ -157,6 +157,15 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **A weapon the character is not proficient with takes -5 to attack rolls** (core rulebook, page 89).
   Proficiency comes from every class taken and from Weapon Proficiency. A Rakata takes -2 (Ancient
   Knowledge).
+- **A full attack is a switch on Play with a picker for each weapon** (Bryan, 2026-12-26: "how do you choose which
+  ones you are doing it with?", then "yes on the weapon pickers"). It costs a Standard Action ("A full attack action
+  only requires a Standard Action, leaving Move and Swift Actions unused", episode-vii, Combat). Its penalties are the
+  core rulebook's, pages 84, 89, 154 and 155, "until the start of his next turn".
+- **A weapon that "Reduces penalties for dual-wielding by 2, min 0"** (episode-vii weapon tables) takes 2 off the
+  two-weapon part of the penalty, not off Double or Triple Attack's -5. Two such weapons take off 4. A double weapon
+  is one weapon in the table, so it takes off 2 once.
+- **Dual Weapon Mastery needs proficiency with both weapons** ("You only gain this reduced penalty if you are wielding
+  a weapon with which you are proficient", core rulebook, page 84; my reading, not yet confirmed).
 - **Martial Arts I, II and III give no dodge bonus** (Bryan, from tovec, 2026-11-01): each only adds
   one die to unarmed damage ("increases the number of dice by one per feat", episode-vii, Feats).
   Martial Arts I still keeps unarmed attacks from provoking attacks of opportunity.

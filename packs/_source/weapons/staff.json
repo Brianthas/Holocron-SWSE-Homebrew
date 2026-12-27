@@ -18,6 +18,7 @@
     "halfOnMiss": false,
     "area": false,
     "double": true,
+    "reducesDual": false,
     "slot": "kit",
     "carry": "carried"
   },
