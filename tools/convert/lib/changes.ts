@@ -13,6 +13,9 @@ export const bonus = (key: string, value: number | string, bonusType = ""): Chan
 export const grant = (key: string, value: string): ChangeOut => ({ key, type: "grant", value, phase: "derived", bonusType: "", condition: "" });
 export const dice = (key: string, value: number): ChangeOut => ({ key, type: "dice", value, phase: "derived", bonusType: "", condition: "" });
 
+/** "You can take this Talent multiple times", "... up to two times", "more than once": the talents and feats whose text lets them be taken again. */
+export const SAYS_REPEATABLE = /\b(?:select|take) this (?:Talent|Feat) (?:multiple times|more than once|up to two times)|\bthis Talent may be selected multiple times/i;
+
 export interface Context {
   name: string;
   changes: ChangeOut[];

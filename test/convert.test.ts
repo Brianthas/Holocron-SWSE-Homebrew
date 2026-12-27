@@ -3,7 +3,7 @@ import { cleanDescription, rewriteParagraphs, textNotIn } from "../tools/convert
 import { plainName, treeName } from "../tools/convert/packs/talents.ts";
 import { idFor, slugify } from "../tools/convert/lib/ids.ts";
 import { checkKeys, Report, type SourceDoc } from "../tools/convert/lib/pack.ts";
-import type { ChangeOut } from "../tools/convert/lib/changes.ts";
+import { SAYS_REPEATABLE, type ChangeOut } from "../tools/convert/lib/changes.ts";
 import { FEAT_KEYS } from "../tools/convert/packs/feats.ts";
 import { techniquePower } from "../tools/convert/packs/force-features.ts";
 import { parseBand } from "../tools/convert/packs/force-powers.ts";
@@ -137,6 +137,12 @@ describe("feat change keys", () => {
     expect(run("hitPointFlatBonus", 10).failed).toHaveLength(1);
     expect(run("takeMultipleTimes", "false").failed).toHaveLength(1);
   });
+  it("read a text that lets it be taken again as repeatable, and not one about its use", () => {
+    const says = ["You can take this Talent multiple times; each time", "You may select this Talent multiple times.", "You can take this Talent up to two times", "This Talent may be selected multiple times.", "You can take this Feat more than once, each time"];
+    const use = ["regardless of how many times you choose the Move Object Force Power", "No character can benefit from this Talent more than once per round.", "You are well trained in attacking multiple times in a round.", "You may change it each time you take another talent in the tree."];
+    expect([says.map((t) => SAYS_REPEATABLE.test(t)), use.map((t) => SAYS_REPEATABLE.test(t))]).toEqual([says.map(() => true), use.map(() => false)]);
+  });
+
   it("read takeMultipleTimes as repeatable", () => {
     expect(run("takeMultipleTimes", "true").repeatable).toBe(true);
   });

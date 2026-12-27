@@ -15,7 +15,7 @@
         "type": "FEAT"
       }
     },
-    "repeatable": false,
+    "repeatable": true,
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",

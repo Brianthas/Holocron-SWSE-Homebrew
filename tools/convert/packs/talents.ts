@@ -9,7 +9,7 @@ import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { actionCost } from "../action-cost.ts";
 import {
   attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges, shortDescriptionCarry,
-  type ChangeOut, type Context, type Mapper, type Prerequisite,
+  SAYS_REPEATABLE, type ChangeOut, type Context, type Mapper, type Prerequisite,
 } from "../lib/changes.ts";
 import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
@@ -246,8 +246,8 @@ export function convertTalents(report: Report): OutputDoc[] {
       description: shortDescriptionCarry(doc, report, PACK) + cleaned.html,
       tree,
       prerequisite: { text: prerequisite?.text ?? "", nodes: prerequisite && Object.keys(prerequisite).length ? prerequisite : null },
-      repeatable: ctx.repeatable,
-      maxTimes: ctx.maxTimes,
+      repeatable: ctx.repeatable || SAYS_REPEATABLE.test(cleaned.html),
+      maxTimes: ctx.maxTimes || (/this Talent up to two times/i.test(cleaned.html) ? 2 : 0),
       choice: "",
       choiceList: choiceListOf(doc, report, PACK),
       action: actionCost(doc.name, cleaned.html),

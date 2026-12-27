@@ -11,8 +11,8 @@
       "text": "",
       "nodes": null
     },
-    "repeatable": false,
-    "maxTimes": 0,
+    "repeatable": true,
+    "maxTimes": 2,
     "choice": "",
     "choiceList": "",
     "action": ""

@@ -160,6 +160,22 @@ for (let n = knownGroup?.nextElementSibling; n && n.classList.contains("result-r
 check("techniques: 'For powers you know' comes first and holds only Move Object's; no Add here (the target is powers)", known[0] === "For powers you know"
   && knownRows.length > 0 && knownRows.every((t) => t === "Move Object") && !el().querySelector('[data-action="add"]'), { known, knownRows });
 
+// Talents: the same, and one with a limit is hidden once it is reached.
+{
+  await click('[data-action="showTab"][data-tab="talents"]');
+  const rows = async (q) => { await type("q", q); return [...el().querySelectorAll(".result-row")].map((r) => [r.querySelector(".rname").textContent.trim(), r.querySelector(".badge.taken")?.textContent.trim() ?? ""]).filter(([n]) => n === q); };
+  const defense = await source("talents", "Lightsaber Defense");
+  const seen = { before: [await rows("Lightsaber Defense"), await rows("Shoto Focus")] };
+  const made = await actor.createEmbeddedDocuments("Item", [defense, await source("talents", "Shoto Focus")]);
+  seen.once = [await rows("Lightsaber Defense"), await rows("Shoto Focus")];
+  for (let n = 0; n < 2; n++) made.push(...await actor.createEmbeddedDocuments("Item", [defense]));
+  seen.three = await rows("Lightsaber Defense");
+  await actor.deleteEmbeddedDocuments("Item", made.map((i) => i.id));
+  check("talents: Lightsaber Defense taken once shows 'Taken, can repeat' and taken three times, its limit, is hidden; Shoto Focus taken is hidden", JSON.stringify(seen) === JSON.stringify({
+    before: [[["Lightsaber Defense", ""]], [["Shoto Focus", ""]]], once: [[["Lightsaber Defense", "Taken, can repeat"]], []], three: [],
+  }), seen);
+}
+
 // Feats: a taken feat is hidden unless it can be taken again.
 await click('[data-action="showTab"][data-tab="feats"]');
 await type("q", "");

@@ -32,7 +32,7 @@
         "type": "OR"
       }
     },
-    "repeatable": false,
+    "repeatable": true,
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",

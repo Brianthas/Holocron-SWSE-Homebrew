@@ -6,7 +6,7 @@
 import { actionCost } from "../action-cost.ts";
 import {
   attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges,
-  type ChangeOut, type Context, type Mapper, type Prerequisite,
+  SAYS_REPEATABLE, type ChangeOut, type Context, type Mapper, type Prerequisite,
 } from "../lib/changes.ts";
 import { cleanDescription, rewriteParagraphs } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
@@ -197,7 +197,7 @@ export function convertFeats(report: Report): OutputDoc[] {
     const item = itemDoc(seed, doc.name, "feat", {
       description: html,
       prerequisite: { text: prerequisite?.text ?? "", nodes: prerequisite && Object.keys(prerequisite).length ? prerequisite : null },
-      repeatable: ctx.repeatable,
+      repeatable: ctx.repeatable || SAYS_REPEATABLE.test(html),
       choice: "",
       choiceList: choiceListOf(doc, report, PACK),
       action: actionCost(doc.name, html),

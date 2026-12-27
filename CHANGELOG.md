@@ -519,6 +519,8 @@
   - Multiattack Proficiency and Flurry of Blows take 2 off the whole penalty for each time taken, when every
     weapon picked is of their kind.
 - Shoto Focus adds 2 to a Shotosaber's attacks while a one-handed Lightsaber is in the other hand.
+- 46 talents and 2 feats whose text lets them be taken again are marked so. The browser keeps such a talent in its
+  list after the first, marked "Taken, can repeat", up to its limit where it has one. It hid every taken talent.
 - Savage Attack, Twin Weapon Style, Dash and Blast and the talents that move a character in a full attack are
   played from their text.
 - Nothing stops a character that cannot act from rolling. Talents and powers that give a condition, bonuses

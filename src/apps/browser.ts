@@ -36,7 +36,7 @@ interface RowView {
   line: string; open: boolean; description: string; add: boolean;
 }
 interface Data {
-  talents: (Row & { tree: string; prereq: string; nodes: PrereqNode | null })[];
+  talents: (Row & { tree: string; prereq: string; nodes: PrereqNode | null; repeatable: boolean; maxTimes: number })[];
   traditionTrees: Map<string, string>;
   feats: (Row & { prereq: string; repeatable: boolean })[];
   powers: (Row & { tags: string[]; action: string; actionTitle: string })[];
@@ -93,7 +93,7 @@ async function loadData(): Promise<Data> {
   const sys = <T>(e: { system?: Record<string, unknown> }, path: string, fallback: T): T => (foundry.utils.getProperty(e.system ?? {}, path) as T | undefined) ?? fallback;
   const base = (e: { uuid: string; name: string; img: string }) => ({ uuid: e.uuid, name: e.name, img: ownPicture(e.img) });
   const [talents, feats, powers, techniques, secrets, weapons, armor, equipment, droid, species, classes] = await Promise.all([
-    index("talents", ["system.tree", "system.prerequisite.text", "system.prerequisite.nodes"]),
+    index("talents", ["system.tree", "system.prerequisite.text", "system.prerequisite.nodes", "system.repeatable", "system.maxTimes"]),
     index("feats", ["system.prerequisite.text", "system.repeatable"]),
     index("force-powers", ["system.descriptors", "system.action"]),
     index("force-techniques", ["system.power", "system.repeatable"]),
@@ -106,7 +106,7 @@ async function loadData(): Promise<Data> {
     index("classes", ["system.category", "system.talentTrees"]),
   ]);
   const byName = <T extends { name: string }>(rows: T[]) => rows.sort((a, b) => a.name.localeCompare(b.name));
-  const talentRows = byName(talents.map((e) => ({ ...base(e), tree: sys(e, "tree", ""), prereq: sys(e, "prerequisite.text", ""), nodes: sys<PrereqNode | null>(e, "prerequisite.nodes", null) })));
+  const talentRows = byName(talents.map((e) => ({ ...base(e), tree: sys(e, "tree", ""), prereq: sys(e, "prerequisite.text", ""), nodes: sys<PrereqNode | null>(e, "prerequisite.nodes", null), repeatable: sys(e, "repeatable", false), maxTimes: sys(e, "maxTimes", 0) })));
   return {
     talents: talentRows,
     traditionTrees: traditionTreeMap(talentRows),
@@ -262,7 +262,6 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     const seg = (key: string, current: string, options: [string, string][]) => ({ key, options: options.map(([value, label]) => ({ value, label, on: value === current })) });
     const common = { q: this.#q };
     if (this.#tab === "talents") {
-      const taken = (t: { name: string }) => this.#has("talent", t.name) > 0;
       const tagged = this.#tagTrees(data);
       const trees = [...new Set(data.talents.map((t) => t.tree))].sort();
       const treeQ = this.#treeQ.trim().toLowerCase();
@@ -275,7 +274,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         prestige: data.classes.filter((c) => !c.base).map((c) => c.name).sort().map((c) => ({ name: c, selected: this.#classTag === c })),
         classTag: this.#classTag,
         trees: trees.filter((t) => (!treeQ || t.toLowerCase().includes(treeQ)) && (!tagged || tagged.has(t)))
-          .map((t) => ({ name: t, checked: this.#trees.has(t), mine: mine?.has(t) ?? false, count: data.talents.filter((x) => x.tree === t && !taken(x)).length })),
+          .map((t) => ({ name: t, checked: this.#trees.has(t), mine: mine?.has(t) ?? false, count: data.talents.filter((x) => x.tree === t && this.#canTake(x)).length })),
         order: seg("order", this.#order, [["tree", "By tree"], ["name", "A to Z"]]),
       };
     }
@@ -330,6 +329,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     };
   }
 
+  /** A taken talent is hidden unless it can be taken again, as a feat is; one with a limit, until it is reached. */
+  #canTake(t: Data["talents"][number]): boolean {
+    const times = this.#has("talent", t.name);
+    return !times || (t.repeatable && (!t.maxTimes || times < t.maxTimes));
+  }
+
   #resultsContext(data: Data) {
     type Group = { label: string; count: number; collapsed: boolean; head: boolean; mine: boolean; warn: string; rows: RowView[] };
     const groups: Group[] = [];
@@ -349,7 +354,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       const missing = new Map(data.talents.map((t) => [t.uuid, pc ? unmet(t.nodes, pc) : []]));
       const onlyQualified = Boolean(pc) && game.settings.get("holocron", ONLY_QUALIFIED);
       const list = data.talents.filter((t) => this.#match(t.name, t.tree) && (!tagged || tagged.has(t.tree)) && (!this.#trees.size || this.#trees.has(t.tree))
-        && (!onlyMine || mine?.has(t.tree)) && (!onlyQualified || !missing.get(t.uuid)?.length) && !this.#has("talent", t.name));
+        && (!onlyMine || mine?.has(t.tree)) && (!onlyQualified || !missing.get(t.uuid)?.length) && this.#canTake(t));
       // From a talent slot a tree the slot's class may not use is marked; Add still works (warn, never block).
       const outside = (tree: string) => (this.#slot?.kind === "talent" && mine && !mine.has(tree) ? `Not a ${this.#slot.cls} tree` : "");
       const row = (t: Data["talents"][number]) => {
@@ -357,7 +362,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         const warn = this.#order === "name" ? outside(t.tree) : "";
         return this.#row(t, {
           tags: this.#order === "name" ? [t.tree] : [],
-          badges: [...(miss.length ? [{ cls: "unmet", text: "Prereq not met" }] : []), ...(warn ? [{ cls: "warn", text: warn }] : [])],
+          badges: [...(this.#has("talent", t.name) ? [{ cls: "taken", text: "Taken, can repeat" }] : []), ...(miss.length ? [{ cls: "unmet", text: "Prereq not met" }] : []), ...(warn ? [{ cls: "warn", text: warn }] : [])],
           line: t.prereq ? `Needs: ${prereqHtml(t.prereq, miss, escape)}` : "", kind: "talents",
         });
       };
