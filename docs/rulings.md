@@ -205,9 +205,11 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - Force Points per day: by level, +1 for Force Sensitivity, +2 for Force Boon.
 - A Force Point spent before a roll: roll 2d20 and keep the higher. Spent after: reroll and take the
   new roll.
-- Force of Personality uses Charisma instead of Wisdom for Will Defense. The Episode VII line saying
-  it swaps the Force ability is a typo.
-- Charismatic Force uses Charisma instead of Wisdom for Use the Force. (Text to follow.)
+- Force of Personality uses Charisma instead of Wisdom for Will Defense.
+- **Charismatic Force: "allows you to use Charisma in place of Wisdom for the Force"** (Bryan, 2026-12-26). It
+  is the feat episode-vii calls Force of Personality, under Feats and in The Force's Dark Side Score line; it has
+  its own name because the Will Defense feat already has that one. The highest Dark Side Score stays half Wisdom
+  with it (episode-vii, The Force).
 - Move Object against a resisting creature: the Use the Force check must also meet or beat its
   **Will Defense** (the power says "exceed"; see General). DT+5 is not used for Move Object.
 - **Force power damage adds the casting modifier** (Bryan, 2026-09-24): every Force power that
