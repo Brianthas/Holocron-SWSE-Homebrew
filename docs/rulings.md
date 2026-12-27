@@ -23,6 +23,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   left out: 22 whole talent trees (e.g. Midi-chlorian, Jumptrooper, Mistryl Shadow Guard), 17
   feats, 43 species, 3 affiliations. tovec's rules are not Homebrew Content and are never labelled
   as homebrew.
+- **Talents match the SWSE fork's compendium** (Bryan, 2026-12-27: "for the talents- just match
+  whatever we have in swse homebrew edition now"). A talent the fork credits to a book outside the 14
+  official ones stays.
 - **Wiki pages in the equipment pack** (Bryan, 2026-11-01): hazards, books, eras and places, wiki
   category pages, Darth Krayt and the Heirloom Item rules are dropped, and so is every other page
   except Holocrons and Sith Artifacts, which are kept as equipment.

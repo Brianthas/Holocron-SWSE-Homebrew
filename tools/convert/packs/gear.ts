@@ -161,6 +161,8 @@ const EQUIPMENT_KEYS_DROPPED: Record<string, string> = {
 const KEPT_PAGES = new Set(["Holocrons", "Sith Artifacts"]);
 /** Prices the fork writes as text because they depend on the variant. */
 const VARIABLE_COSTS = new Set(["See Below", "100000 + bacta * 100"]);
+/** Books the fork names wrongly. Electrobinoculars: core rulebook p. 136. */
+const SOURCE_BOOKS: Record<string, string> = { Electrobinoculars: "Star Wars Saga Edition Core Rulebook" };
 export function convertEquipment(report: Report): OutputDoc[] {
   const PACK = "equipment";
   const out: OutputDoc[] = [];
@@ -192,7 +194,7 @@ export function convertEquipment(report: Report): OutputDoc[] {
     report.sections(PACK, doc, cleaned);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "equipment", {
       description: cleaned.html, quantity: 1, cost, slot, carry: "carried", integrated: false, unarmed: "", worn: false, switchedOff: false,
-    }, doc, { sourceBook: String(doc.system["source"] ?? "") || cleaned.sourceBook, category: subtype }));
+    }, doc, { sourceBook: SOURCE_BOOKS[doc.name] ?? (String(doc.system["source"] ?? "") || cleaned.sourceBook), category: subtype }));
   }
   return out;
 }
