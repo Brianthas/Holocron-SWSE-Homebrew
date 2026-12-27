@@ -22,6 +22,7 @@ describe("change descriptions", () => {
     expect(describeChange({ key: "flag", type: "grant", value: "extendedCapacity" })).toBe("Light and Kit slots doubled");
     expect(describeChange({ key: "flag", type: "grant", value: "ancientKnowledge" })).toBe("-2 instead of -5 with weapons you are not proficient with");
     expect(describeChange({ key: "skill.trained", type: "grant", value: "perception" })).toBe("Trained in Perception");
+    expect(describeChange({ key: "skill.focus", type: "grant", value: "perception" })).toBe("Skill Focus in Perception while trained in it");
     expect(describeChange({ key: "mystery", type: "bonus", value: 3 })).toBe("mystery +3");
   });
   it("name what an unchosen choice feat will apply to", () => {

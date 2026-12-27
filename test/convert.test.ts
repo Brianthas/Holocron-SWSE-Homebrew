@@ -8,7 +8,7 @@ import { FEAT_KEYS } from "../tools/convert/packs/feats.ts";
 import { techniquePower } from "../tools/convert/packs/force-features.ts";
 import { parseBand } from "../tools/convert/packs/force-powers.ts";
 import { traitText } from "../tools/convert/packs/species.ts";
-import { traitChanges } from "../tools/convert/packs/traits.ts";
+import { bonusFeat, conditionalFocus, traitChanges } from "../tools/convert/packs/traits.ts";
 import { applyErrata, ERRATA } from "../tools/convert/errata.ts";
 
 // Extended Move Object's description exactly as the fork stores it.
@@ -248,6 +248,25 @@ describe("converter species traits", () => {
       .toEqual(["defense.reflex 1 natural|", "defense.fortitude 1 natural|"]);
     expect(run("Repulsive Appearance", "Beings may reroll Persuasion checks to Intimidate, and may keep the better result. They also gain a +5 bonus to their Will Defense when others attempt to use the Persuasion skill against them.").out)
       .toEqual(["defense.will 5 |when others attempt to use the Persuasion skill against them"]);
+  });
+  it("gives a conditional Skill Focus its text and its grant, by the skill's house name", () => {
+    expect(conditionalFocus("Conditional Bonus Feat (Skill Focus (Climb))")).toEqual({ skill: "athletics", feat: "Skill Focus (Athletics)", text: "<p>A being with Athletics as a trained skill gains Skill Focus (Athletics) as a bonus feat.</p>" });
+    expect(conditionalFocus("Conditional Bonus Feat (Skill Focus (Knowledge (Life Sciences)))")?.skill).toBe("knowledgeSciences");
+    expect(conditionalFocus("Conditional Bonus Feat (Running Attack)")).toBeNull();
+    expect(run("Conditional Bonus Feat (Skill Focus (Gather Information))", "").out).toEqual(["skill.focus gatherInformation |"]);
+    expect(run("Conditional Bonus Feat (Running Attack)", "")).toEqual({ out: [], problems: [] });
+    expect(run("Conditional Bonus Feat (Unknown)", "").problems).toEqual(['trait "Conditional Bonus Feat (Unknown)": a conditional feat with no text']);
+  });
+  it("reads a bonus feat with no condition as the feat to add or the skill to train", () => {
+    expect(bonusFeat("Bonus Feat (Toughness)")).toEqual({ feat: { name: "Toughness", choice: "" }, text: "<p>A being gains Toughness as a bonus feat.</p>" });
+    expect(bonusFeat("Bonus Feat (Weapon Proficiency (Advanced Melee))")?.feat).toEqual({ name: "Weapon Proficiency", choice: "advancedMelee" });
+    expect(bonusFeat("Bonus Feat (Armor Proficiency (Light))")?.feat).toEqual({ name: "Armor Proficiency", choice: "" });
+    expect(bonusFeat("Bonus Feat (Skill Training (Knowledge (Technology)))")).toMatchObject({ skill: "knowledgeTechnology" });
+    expect(bonusFeat("Bonus Feat (Skill Training (Knowledge (Technology)))")?.feat).toBeUndefined();
+    expect(bonusFeat("Bonus Feat")).toBeNull();
+    expect(bonusFeat("Conditional Bonus Feat (Running Attack)")).toBeNull();
+    expect(run("Bonus Feat (Skill Training (Knowledge (Technology)))", "").out).toEqual(["skill.trained knowledgeTechnology |"]);
+    expect(run("Bonus Feat (Weapon Proficiency (Bows))", "").problems).toEqual(['trait "Bonus Feat (Weapon Proficiency (Bows))": a bonus feat that names no known skill or weapon group']);
   });
   it("leaves an activated bonus alone", () => {
     expect(run("Limited Precognition", "Once per encounter, as a Reaction, a being can grant themself or any Vehicle the being Pilots a +2 Species bonus to Reflex Defense against any single attack.").out).toEqual([]);

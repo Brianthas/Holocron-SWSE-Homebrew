@@ -5,6 +5,9 @@
 // and the fork's stored values are checked against it. Every fork change key is mapped or dropped
 // with a reason; an unmapped key fails the run.
 
+import { SKILL_RENAMES } from "../../../src/config/prerequisites.ts";
+import { SKILLS, SKILL_KEYS, type SkillKey } from "../../../src/config/skills.ts";
+import { WEAPON_GROUPS, WEAPON_GROUP_KEYS } from "../../../src/config/weapons.ts";
 import { bonus, grant, swap, swapValue, type ChangeOut } from "../lib/changes.ts";
 import type { Report, SourceDoc } from "../lib/pack.ts";
 
@@ -52,6 +55,58 @@ const DROPPED: Record<string, string> = {
   baseIntelligence: "Republic Clone's set ability array is entered on the sheet (M1)",
   baseWisdom: "Republic Clone's set ability array is entered on the sheet (M1)",
   baseCharisma: "Republic Clone's set ability array is entered on the sheet (M1)",
+};
+
+/**
+ * The species feats that come with a condition. The fork's trait has no text for any of them. Skill Focus reads the
+ * same in every book ("A Massassi with Survival as a trained skill gains Skill Focus (Survival) as a bonus
+ * feat", Knights of the Old Republic, page 16), so its text is built from the skill, by its house name, and the
+ * engine applies it (selectors.ts, "skill.focus"). The other feats are text: the player adds the feat, except
+ * Gran's, since Precise Shot is not a feat here (rulings.md, Classes).
+ */
+export function conditionalFocus(name: string): { skill: SkillKey; feat: string; text: string } | null {
+  const printed = /^Conditional Bonus Feat \(Skill Focus \((.+)\)\)$/.exec(name)?.[1];
+  const label = printed && (SKILL_RENAMES[printed] ?? printed);
+  const skill = SKILL_KEYS.find((k) => SKILLS[k].label === label);
+  return skill && label ? { skill, feat: `Skill Focus (${label})`, text: `<p>A being with ${label} as a trained skill gains Skill Focus (${label}) as a bonus feat.</p>` } : null;
+}
+
+/**
+ * A species feat with no condition, "Bonus Feat (Toughness)": the feat item it adds, or the skill it trains
+ * ("Skill Training (Knowledge (Technology))"). Null for other traits, and for "Bonus Feat" alone, which is a
+ * free pick. Armor Proficiency is one feat here (rulings.md, Equipment), so "(Light)" is dropped.
+ */
+export function bonusFeat(name: string): { feat?: { name: string; choice: string }; skill?: SkillKey; text: string } | null {
+  const printed = /^Bonus Feat \((.+)\)$/.exec(name)?.[1];
+  if (!printed) return null;
+  const text = (feat: string) => `<p>A being gains ${feat} as a bonus feat.</p>`;
+  const [, base, of = ""] = /^(Skill Training|Weapon Proficiency|Armor Proficiency) \((.+)\)$/.exec(printed) ?? [];
+  if (base === "Skill Training") {
+    const skill = SKILL_KEYS.find((k) => SKILLS[k].label === (SKILL_RENAMES[of] ?? of));
+    return { ...(skill && { skill }), text: text(printed) };
+  }
+  if (base === "Weapon Proficiency") {
+    const group = WEAPON_GROUP_KEYS.find((k) => WEAPON_GROUPS[k].startsWith(of));
+    return { ...(group && { feat: { name: base, choice: group } }), text: text(printed) };
+  }
+  return { feat: { name: base ?? printed, choice: "" }, text: text(base ?? printed) };
+}
+
+/** Traits the fork names without the condition the book prints. */
+export const PRINTED_NAMES: Record<string, Record<string, string>> = {
+  Ebruchi: { "Bonus Feat (Improved Damage Threshold)": "Conditional Bonus Feat (Improved Damage Threshold)" },
+};
+
+/** Printed text for traits the fork stores with none, each with its page. */
+export const PRINTED_TEXT: Record<string, { text: string; source: string }> = {
+  "Conditional Bonus Feat (Dual Weapon Mastery I)": { text: "<p>A being gains Dual Weapon Mastery I as a bonus feat provided they meet the prerequisites of the feat (minimum Dexterity of 13 and a base attack bonus of +1).</p>", source: "Legacy Era, page 13, Codru-Ji" },
+  "Conditional Bonus Feat (Force Training)": { text: "<p>A being who has Use the Force as a trained skill gains Force Training as a bonus feat.</p>", source: "Knights of the Old Republic, page 17, Miraluka" },
+  "Conditional Bonus Feat (Improved Damage Threshold)": { text: "<p>A being that has a Constitution of 13 or higher gains Improved Damage Threshold as a bonus feat.</p>", source: "The Unknown Regions, page 127, Ebruchi" },
+  "Conditional Bonus Feat (Mighty Swing)": { text: "<p>Beings that have Martial Arts I and Strength 13 can take Mighty Swing as a bonus feat.</p>", source: "The Unknown Regions, page 149, Tof" },
+  "Conditional Bonus Feat (Precise Shot)": { text: "<p>A being with the Point Blank Shot feat gains Precise Shot as a bonus feat.</p>", source: "The Force Unleashed, page 15, Gran" },
+  "Conditional Bonus Feat (Running Attack)": { text: "<p>A being that has a Dexterity of 13 or higher gains Running Attack as a bonus feat.</p>", source: "The Force Unleashed, page 185, Noghri" },
+  "Conditional Bonus Feat (Tech Specialist)": { text: "<p>A being who has Mechanics as a trained skill gains Tech Specialist as a bonus feat.</p>", source: "The Unknown Regions, page 15, Sluissi" },
+  "Extra Arms": { text: "<p>A being can hold up to four items or weapons at a time. This ability does not grant extra attacks; however, it does mean that a being can wield two two-handed weapons at a time.</p>", source: "Legacy Era, page 13, Codru-Ji" },
 };
 
 const DEFENSE_KEYS: Record<string, "fortitude" | "reflex" | "will" | "dt"> = { fortitudeDefenseBonus: "fortitude", reflexDefenseBonus: "reflex", willDefenseBonus: "will", damageThresholdBonus: "dt" };
@@ -111,6 +166,13 @@ export function traitChanges(name: string, traitDoc: SourceDoc | undefined, desc
   const unique = (xs: string[]) => [...new Set(xs)].sort().join(", ");
   if (!forkDefenses.length && parsed.length) report.note("Defense bonuses from trait text the fork does not store", `${species.name}: ${name}: ${unique(parsed)}`);
   else if (unique(parsed) !== unique(forkDefenses)) fail(`text gives Defenses "${unique(parsed)}", the fork's changes "${unique(forkDefenses)}"`);
+
+  const free = bonusFeat(name);
+  if (free?.skill) out.push(grant("skill.trained", free.skill));
+  else if (free && !free.feat) fail("a bonus feat that names no known skill or weapon group");
+  const focus = conditionalFocus(name);
+  if (focus) out.push(grant("skill.focus", focus.skill));
+  else if (name.startsWith("Conditional Bonus Feat") && !PRINTED_TEXT[name]) fail("a conditional feat with no text");
 
   const house = HOUSE_TRAIT_CHANGES[name];
   if (house) {

@@ -1,6 +1,6 @@
 import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../../config/abilities.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../../config/skills.ts";
-import { REFLEX_SIZE_MODIFIER, SIZES, type SizeKey } from "../../config/sizes.ts";
+import { REFLEX_SIZE_MODIFIER, SIZE_STEALTH, SIZES, type SizeKey } from "../../config/sizes.ts";
 import type { EffectTargets, Grant } from "../../effects/changes.ts";
 import { FLAT_FOOTED } from "../../config/conditions.ts";
 import type { GrantFlag, SwapKind } from "../../effects/selectors.ts";
@@ -195,9 +195,18 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.problems = [];
   }
 
-  /** Whether a skill is trained: marked on the sheet, or granted by an effect (a species trait, a feat). */
+  /** Whether a skill is trained: marked on the sheet, granted by an effect, or Stealth for a Small species ("Skill Training", episode-vii, Species). */
   isTrained(key: SkillKey): boolean {
-    return this.skills[key].trained || (this.grants["skill.trained"] ?? []).some((g) => g.value === key);
+    return this.skills[key].trained || (key === "stealth" && this.size === "small") || (this.grants["skill.trained"] ?? []).some((g) => g.value === key);
+  }
+
+  /** A skill's bonuses from the species: Skill Focus "with [the skill] as a trained skill", and Large's Stealth. */
+  private speciesSkillBonuses(key: SkillKey): Modifier[] {
+    const stealth = key === "stealth" ? SIZE_STEALTH[this.size] : undefined;
+    return [
+      ...(this.isTrained(key) ? (this.grants["skill.focus"] ?? []).filter((g) => g.value === key).map((g) => ({ label: g.label, value: 5, type: "competence" })) : []),
+      ...(stealth ? [untyped(`Size (${this.size})`, stealth)] : []),
+    ];
   }
 
   hasFlag(flag: GrantFlag): boolean {
@@ -224,7 +233,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       level: this.level,
       trained: this.isTrained(key),
       ability,
-      bonuses: [...(this.modifiers["skill.all"] ?? []), ...(this.modifiers[`skill.${key}`] ?? []), ...(CHECK_PENALTY_SKILLS.includes(key) ? checkPenalty : [])],
+      bonuses: [...(this.modifiers["skill.all"] ?? []), ...(this.modifiers[`skill.${key}`] ?? []), ...this.speciesSkillBonuses(key), ...(CHECK_PENALTY_SKILLS.includes(key) ? checkPenalty : [])],
     });
     const perSkill = <T>(value: (key: SkillKey) => T) => Object.fromEntries(SKILL_KEYS.map((key) => [key, value(key)])) as Record<SkillKey, T>;
     const abilities = perSkill((key) => {

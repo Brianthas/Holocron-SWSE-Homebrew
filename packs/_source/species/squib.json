@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Squibbian",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Bonus Class Skill (Persuasion)",

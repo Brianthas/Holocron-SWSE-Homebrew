@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Miralukese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Force Sight",
@@ -18,7 +19,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Force Training)",
-        "description": ""
+        "description": "<p>A being who has Use the Force as a trained skill gains Force Training as a bonus feat.</p>"
       }
     ]
   },

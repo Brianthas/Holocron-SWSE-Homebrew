@@ -883,8 +883,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
    * replacement, the choice dialog); the rest drop as Foundry drops them.
    */
   override async _onDropItem(event: DragEvent, item: Item.Implementation) {
-    // addItem also leaves out the level slot an item dragged from another character carries.
-    if ((item.type === "forcePower" || item.type === "species" || choiceListOf(item) || item.getFlag("holocron", "slot")) && item.parent !== this.actor) {
+    // addItem also leaves out the level slot and species mark an item dragged from another character carries.
+    if ((item.type === "forcePower" || item.type === "species" || choiceListOf(item) || item.getFlag("holocron", "slot") || item.getFlag("holocron", "fromSpecies")) && item.parent !== this.actor) {
       return this.isEditable ? addItem(this.actor as Actor.Implementation, item) : null;
     }
     return super._onDropItem(event, item);

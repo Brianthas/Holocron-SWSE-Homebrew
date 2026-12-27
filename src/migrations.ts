@@ -1,4 +1,5 @@
 import { migrateHpStates } from "./effects/hp-state.ts";
+import { grantSpeciesFeat, speciesFeats } from "./sheets/add-item.ts";
 import { migrateTokens } from "./tokens.ts";
 
 /**
@@ -147,6 +148,39 @@ async function migrateSwaps(): Promise<void> {
   }
 }
 
+/**
+ * Migration 13: species copies take from the compendium what their bonus feats give: the skill or Skill Focus
+ * effect, the feat to add, and the text of a trait stored with none or with the text of a free pick. A
+ * character of the species gets the feat unless it has one by that name; a species with a pick (Tof) is left
+ * to the player, who drops it again.
+ */
+async function migrateSpeciesFeats(): Promise<void> {
+  type Trait = { name: string; description: string };
+  type Effect = { name: string; toObject(): object; system: unknown };
+  const isSkill = (e: Effect) => ((e.system as { changes?: { key: string }[] }).changes ?? []).some((c) => c.key === "skill.focus" || c.key === "skill.trained");
+  const species = new Map((await game.packs?.get("holocron.species")?.getDocuments() ?? []).map((d) => [d.name, d as unknown as Item.Implementation] as const));
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const now = item.type === "species" ? species.get(item.name) : undefined;
+    if (!now) return [];
+    const old = (item._source.system as unknown as { traits: Trait[] }).traits;
+    const printed = (now.system as unknown as { traits: Trait[] }).traits;
+    // The compendium keeps the order, and Ebruchi's trait has a new name, so traits pair by place.
+    const traits = old.length === printed.length ? old.map((t, i) => (!t.description || t.name.startsWith("Bonus Feat (") ? { ...(printed[i] ?? t) } : t)) : old;
+    return [{ _id: item.id, system: { traits, bonusFeat: speciesFeats(now).map((f) => ({ ...f })) } }];
+  }));
+  for (const items of itemCollections()) {
+    for (const item of items) {
+      if (item.type !== "species") continue;
+      const has = new Set([...(item.effects as unknown as Iterable<Effect>)].map((e) => e.name));
+      const effects = [...(species.get(item.name)?.effects ?? []) as unknown as Iterable<Effect>].filter((e) => isSkill(e) && !has.has(e.name));
+      if (effects.length) await item.createEmbeddedDocuments("ActiveEffect", effects.map((e) => e.toObject()) as never);
+      const actor = item.actor as Actor.Implementation | null;
+      const [feat, ...more] = speciesFeats(item);
+      if (actor && feat && !more.length && !actor.items.some((i) => i.type === "feat" && i.name === feat.name)) await grantSpeciesFeat(actor, feat);
+    }
+  }
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -161,6 +195,7 @@ const MIGRATIONS: Migration[] = [
   { version: 10, label: "pictures of species, Force techniques, secrets and regimens", run: migrateForceAndSpecies },
   { version: 11, label: "weapons that lower the two-weapon penalty", run: migrateReducesDual },
   { version: 12, label: "abilities and skills that stand in for others", run: migrateSwaps },
+  { version: 13, label: "bonus feats of species", run: migrateSpeciesFeats },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

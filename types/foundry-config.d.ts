@@ -98,6 +98,8 @@ declare module "fvtt-types/configuration" {
       holocron: {
         /** The level slot the item filled (src/rules/slots.ts): its level and kind, and for a Force power the levels of its further copies. */
         slot?: { level: number; kind: string; more?: number[] };
+        /** The feat came with the species, and goes when the species is replaced (src/sheets/add-item.ts). */
+        fromSpecies?: boolean;
         /** The converted document's id in the fork, and its book (tools/convert). */
         sourceId?: string;
         sourceBook?: string;

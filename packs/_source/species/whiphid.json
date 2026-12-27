@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Cold Resistance",

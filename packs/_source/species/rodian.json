@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Rodese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Heightened Awareness",
@@ -22,11 +23,35 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Survival))",
-        "description": ""
+        "description": "<p>A being with Survival as a trained skill gains Skill Focus (Survival) as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "qsa6meORDRDrTlTx",
+      "_key": "!items.effects!F42UZkgW2GjH3HCa.qsa6meORDRDrTlTx",
+      "name": "Skill Focus (Survival)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "survival",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

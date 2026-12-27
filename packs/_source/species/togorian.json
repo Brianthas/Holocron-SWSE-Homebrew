@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Feline Reflexes",

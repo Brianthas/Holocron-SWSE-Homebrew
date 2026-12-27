@@ -29,6 +29,9 @@ export const TOKEN_SQUARES: Record<SizeKey, number> = {
   colossal: 6,
 };
 
+/** The species table's Stealth column (episode-vii): "-5 Misc." for Large. Small's "Skill Training" is CharacterModel.isTrained's. */
+export const SIZE_STEALTH: Partial<Record<SizeKey, number>> = { large: -5 };
+
 /**
  * A species' fixed ability adjustments come from its size alone (episode-vii's species table): they
  * "replace any relevant factors for species and are not in addition to them". Every size also gives

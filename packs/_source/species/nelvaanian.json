@@ -11,6 +11,7 @@
     "rarity": "denied",
     "droid": false,
     "language": "Nelvaanese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Shadow Swiftness",

@@ -11,10 +11,11 @@
     "rarity": "common",
     "droid": false,
     "language": "Bothese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Gather Information))",
-        "description": ""
+        "description": "<p>A being with Gather Information as a trained skill gains Skill Focus (Gather Information) as a bonus feat.</p>"
       },
       {
         "name": "Iron Will",
@@ -23,6 +24,29 @@
     ]
   },
   "effects": [
+    {
+      "_id": "xpvf4xWsYfY7Yv8O",
+      "_key": "!items.effects!03lqpZezxfkwjybN.xpvf4xWsYfY7Yv8O",
+      "name": "Skill Focus (Gather Information)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "gatherInformation",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
     {
       "_id": "LselmdhpSv3H5QEW",
       "_key": "!items.effects!03lqpZezxfkwjybN.LselmdhpSv3H5QEW",

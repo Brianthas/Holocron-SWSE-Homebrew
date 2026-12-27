@@ -11,10 +11,11 @@
     "rarity": "denied",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
-        "name": "Bonus Feat (Improved Damage Threshold)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "name": "Conditional Bonus Feat (Improved Damage Threshold)",
+        "description": "<p>A being that has a Constitution of 13 or higher gains Improved Damage Threshold as a bonus feat.</p>"
       },
       {
         "name": "Iron Will",

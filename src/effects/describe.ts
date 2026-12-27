@@ -76,6 +76,7 @@ export function describeChange(change: ChangeLike): string {
     const value = String(change.value ?? "");
     if (change.key === "flag") return FLAG_TEXT[value as GrantFlag] ?? value;
     if (change.key === "skill.trained") return `Trained in ${SKILLS[value as SkillKey]?.label ?? value}`;
+    if (change.key === "skill.focus") return `Skill Focus in ${SKILLS[value as SkillKey]?.label ?? value} while trained in it`;
     if (isSwap(change.key, value)) return swapText(change.key, value, change.condition);
   }
   return `${change.key} ${String(change.value)}`;

@@ -11,10 +11,16 @@
     "rarity": "denied",
     "droid": false,
     "language": "Galactic Basic",
+    "bonusFeat": [
+      {
+        "name": "Force Sensitivity",
+        "choice": ""
+      }
+    ],
     "traits": [
       {
         "name": "Bonus Feat (Force Sensitivity)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Force Sensitivity as a bonus feat.</p>"
       },
       {
         "name": "Sorcerers of Rhand",

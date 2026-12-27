@@ -11,18 +11,66 @@
     "rarity": "rare",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Bonus Feat (Skill Training (Knowledge (Technology)))",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Skill Training (Knowledge (Technology)) as a bonus feat.</p>"
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Mechanics))",
-        "description": ""
+        "description": "<p>A being with Mechanics as a trained skill gains Skill Focus (Mechanics) as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "feyqzy2BzloVpxN8",
+      "_key": "!items.effects!ZOvJxVdNSeDID9Ok.feyqzy2BzloVpxN8",
+      "name": "Skill Training (Knowledge (Technology))",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.trained",
+            "type": "grant",
+            "value": "knowledgeTechnology",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "MauJGRbGBeU5g6cX",
+      "_key": "!items.effects!ZOvJxVdNSeDID9Ok.MauJGRbGBeU5g6cX",
+      "name": "Skill Focus (Mechanics)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "mechanics",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

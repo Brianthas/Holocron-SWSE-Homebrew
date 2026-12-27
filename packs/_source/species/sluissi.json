@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Sluissese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Serpentine",
@@ -18,7 +19,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Tech Specialist)",
-        "description": ""
+        "description": "<p>A being who has Mechanics as a trained skill gains Tech Specialist as a bonus feat.</p>"
       },
       {
         "name": "Careful Worker",

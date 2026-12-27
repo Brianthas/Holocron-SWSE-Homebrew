@@ -36,6 +36,9 @@ async function choiceState(actor: Actor.Implementation): Promise<ChoiceState> {
     const choice = (item.system as { choice?: string }).choice ?? "";
     if (list && choice) taken.set(list, [...(taken.get(list) ?? []), choice]);
   }
+  // Skill Focus a species gives is taken: the feat again in that skill would add nothing.
+  const focus = (s.grants["skill.focus"] ?? []).map((g) => g.value).filter((k) => s.isTrained(k as SkillKey));
+  if (focus.length) taken.set("skillFocus", [...(taken.get("skillFocus") ?? []), ...focus]);
   const index = await game.packs?.get("holocron.talents")?.getIndex({ fields: ["system.tree"] } as never);
   const forms = [...(index ?? [])].filter((e) => (e as { system?: { tree?: string } }).system?.tree === "Lightsaber Forms").map((e) => e.name ?? "");
   return {
@@ -66,11 +69,16 @@ export async function askChoice(actor: Actor.Implementation, item: { name: strin
     ui.notifications?.warn(`${item.name}: ${actor.name} has nothing to choose: ${none}.`);
     return null;
   }
-  const content = `<div class="holocron-choice"><label>${escape(item.name ?? "")} for
+  return askOne(item.name ?? "", `${item.name} for`, options);
+}
+
+/** Asks for one of `options`. Null when cancelled. */
+export async function askOne(title: string, label: string, options: ChoiceOption[]): Promise<ChoiceOption | null> {
+  const content = `<div class="holocron-choice"><label>${escape(label)}
     <select name="choice">${options.map((o) => `<option value="${escape(o.value)}">${escape(o.label)}</option>`).join("")}</select></label></div>`;
   const value = await foundry.applications.api.DialogV2.wait({
     renderOptions: dialogWindow(),
-    window: { title: `Choose: ${item.name}` },
+    window: { title: `Choose: ${title}` },
     content,
     buttons: [
       { action: "ok", label: "Choose", default: true, callback: (_e: Event, button: HTMLButtonElement) => ((button.form as HTMLFormElement).elements.namedItem("choice") as HTMLSelectElement).value },

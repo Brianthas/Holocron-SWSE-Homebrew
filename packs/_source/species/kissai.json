@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Sith",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Inspired",

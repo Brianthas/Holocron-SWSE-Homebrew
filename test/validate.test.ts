@@ -50,9 +50,9 @@ describe("the validator's document checks", () => {
     expect(broken(TOUGHNESS, (d) => { d._key = "!items!AAAAAAAAAAAAAAAA"; })).toEqual(['feats/toughness.json: _key "!items!AAAAAAAAAAAAAAAA" does not match _id']);
   });
   it("rejects a type system.json does not register, and one that differs from its pack", () => {
-    expect(broken(TOUGHNESS, (d) => { d.type = "feet"; })).toEqual([
-      'feats/toughness.json: type "feet" is not an item type in system.json',
-      'feats/toughness.json: type "feet" in a pack of feat',
+    expect(broken("feats/cleave.json", (d) => { d.type = "feet"; })).toEqual([
+      'feats/cleave.json: type "feet" is not an item type in system.json',
+      'feats/cleave.json: type "feet" in a pack of feat',
     ]);
   });
   it("rejects an extra top-level key", () => {
@@ -74,7 +74,7 @@ describe("the validator's document checks", () => {
     expect(broken(TOUGHNESS, () => {}, "toughness-2.json")).toEqual(["feats/toughness-2.json: file should be toughness.json"]);
   });
   it("rejects a name with spaces around it", () => {
-    expect(broken(TOUGHNESS, (d) => { d.name = "Toughness "; }, "toughness.json")).toEqual(['feats/toughness.json: name "Toughness "']);
+    expect(broken("feats/cleave.json", (d) => { d.name = "Cleave "; }, "cleave.json")).toEqual(['feats/cleave.json: name "Cleave "']);
   });
   it("rejects a description that is not a string", () => {
     expect(broken(TOUGHNESS, (d) => { d.system.description = null; })).toEqual(["feats/toughness.json: system.description is not a string"]);
@@ -231,6 +231,12 @@ describe("the validator's references and house table", () => {
       'classes/jedi.json: starting feat "Force Sensitive" is not a feat',
       'classes/jedi.json: startingFeat "Force Sensitive", house class table "Force Sensitivity"',
     ]);
+  });
+  it("rejects a species feat that does not exist, or whose choice is missing or not asked for", () => {
+    const feat = (name: string, choice: string) => (d: { system: { bonusFeat: object[] } }) => { d.system.bonusFeat = [{ name, choice }]; };
+    expect(broken("species/draethos.json", feat("Weapon Proficiencies", "advancedMelee"))).toEqual(['species/draethos.json: bonus feat "Weapon Proficiencies" is not a feat']);
+    expect(broken("species/draethos.json", feat("Weapon Proficiency", ""))).toEqual(['species/draethos.json: bonus feat "Weapon Proficiency" needs its choice']);
+    expect(broken("species/trandoshan.json", feat("Toughness", "pistols"))).toEqual(['species/trandoshan.json: bonus feat "Toughness" takes no choice']);
   });
   it("rejects a technique whose power does not exist", () => {
     expect(broken("force-techniques/cure-disease.json", (d) => { d.system.power = "Vital Transfers"; })).toEqual(['force-techniques/cure-disease.json: power "Vital Transfers" is not a Force power']);

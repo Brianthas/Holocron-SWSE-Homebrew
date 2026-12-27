@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Sriluurian",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Natural Armor (+1)",
@@ -18,7 +19,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Endurance))",
-        "description": ""
+        "description": "<p>A being with Endurance as a trained skill gains Skill Focus (Endurance) as a bonus feat.</p>"
       },
       {
         "name": "Expressive Pheromones",
@@ -43,6 +44,29 @@
             "value": 1,
             "phase": "derived",
             "bonusType": "natural",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "bdeOVFzvH7M5uh9s",
+      "_key": "!items.effects!AvvVHORTx4j4bGiE.bdeOVFzvH7M5uh9s",
+      "name": "Skill Focus (Endurance)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "endurance",
+            "phase": "derived",
+            "bonusType": "",
             "condition": ""
           }
         ]

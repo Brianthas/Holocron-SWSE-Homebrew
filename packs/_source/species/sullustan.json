@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Sullustese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Expert Climber",

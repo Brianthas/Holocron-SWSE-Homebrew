@@ -11,6 +11,7 @@
     "rarity": "denied",
     "droid": false,
     "language": "Ssi-Ruuvi",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Silver Tongued",
@@ -22,7 +23,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Persuasion))",
-        "description": ""
+        "description": "<p>A being with Persuasion as a trained skill gains Skill Focus (Persuasion) as a bonus feat.</p>"
       },
       {
         "name": "Force Blind",
@@ -47,6 +48,29 @@
             "value": 2,
             "phase": "derived",
             "bonusType": "natural",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "3M3lkzspOk5nlYWU",
+      "_key": "!items.effects!u0grsgpaYB9P4iCF.3M3lkzspOk5nlYWU",
+      "name": "Skill Focus (Persuasion)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "persuasion",
+            "phase": "derived",
+            "bonusType": "",
             "condition": ""
           }
         ]

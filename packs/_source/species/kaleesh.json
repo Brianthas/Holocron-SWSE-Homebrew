@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Driven",
@@ -22,7 +23,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Survival))",
-        "description": ""
+        "description": "<p>A being with Survival as a trained skill gains Skill Focus (Survival) as a bonus feat.</p>"
       },
       {
         "name": "Persistent",
@@ -48,6 +49,29 @@
             "phase": "derived",
             "bonusType": "species",
             "condition": "against Mind-Affecting effects"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "9oubp6ZcHYDyTwGr",
+      "_key": "!items.effects!ixrRPuAYGhNbH3DU.9oubp6ZcHYDyTwGr",
+      "name": "Skill Focus (Survival)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "survival",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
           }
         ]
       },

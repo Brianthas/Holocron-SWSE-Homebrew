@@ -146,7 +146,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
             break;
           case "grant":
             if (!isGrantKind(key)) fail(`${at}: not a grant kind (src/effects/selectors.ts)`);
-            else if (key === "skill.trained" && !(SKILL_KEYS as readonly unknown[]).includes(value)) fail(`${at}: "${String(value)}" is not a skill key`);
+            else if ((key === "skill.trained" || key === "skill.focus") && !(SKILL_KEYS as readonly unknown[]).includes(value)) fail(`${at}: "${String(value)}" is not a skill key`);
             else if (key === "flag" && !(GRANT_FLAGS as readonly unknown[]).includes(value)) fail(`${at}: no code reads the flag "${String(value)}"`);
             else if (key.startsWith("swap.") && !isSwap(key, value)) fail(`${at}: "${String(value)}" cannot stand in for it`);
             break;
@@ -202,6 +202,13 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
   const baseClasses = new Set<string>();
   for (const { at, doc, system } of docs) {
     if (doc["type"] === "feature" && system["power"] !== "" && !powers.has(String(system["power"]))) problems.push(`${at}: power "${String(system["power"])}" is not a Force power`);
+    if (doc["type"] === "species") {
+      for (const { name, choice } of (system["bonusFeat"] ?? []) as { name: string; choice: string }[]) {
+        const feat = docs.find((d) => d.doc["type"] === "feat" && d.doc["name"] === name);
+        if (!feat) problems.push(`${at}: bonus feat "${name}" is not a feat`);
+        else if (Boolean(feat.system["choiceList"]) !== Boolean(choice)) problems.push(`${at}: bonus feat "${name}" ${choice ? "takes no choice" : "needs its choice"}`);
+      }
+    }
     if (doc["type"] !== "class") continue;
     for (const tree of list(system["talentTrees"])) {
       if (BANNED_TREES.has(tree)) problems.push(`${at}: grants the banned tree "${tree}"`);

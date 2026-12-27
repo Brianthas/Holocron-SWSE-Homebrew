@@ -11,10 +11,11 @@
     "rarity": "common",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Perception))",
-        "description": ""
+        "description": "<p>A being with Perception as a trained skill gains Skill Focus (Perception) as a bonus feat.</p>"
       },
       {
         "name": "Aggressive",
@@ -30,7 +31,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "vvc2mH0ecanJev0A",
+      "_key": "!items.effects!WeeK30AwibRryakx.vvc2mH0ecanJev0A",
+      "name": "Skill Focus (Perception)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "perception",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

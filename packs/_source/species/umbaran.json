@@ -11,10 +11,11 @@
     "rarity": "common",
     "droid": false,
     "language": "Umbarese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Gather Information))",
-        "description": ""
+        "description": "<p>A being with Gather Information as a trained skill gains Skill Focus (Gather Information) as a bonus feat.</p>"
       },
       {
         "name": "Darkvision",
@@ -26,7 +27,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "T2fsLzVgGEGPvXkX",
+      "_key": "!items.effects!EpTF996WKRL8ivIt.T2fsLzVgGEGPvXkX",
+      "name": "Skill Focus (Gather Information)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "gatherInformation",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

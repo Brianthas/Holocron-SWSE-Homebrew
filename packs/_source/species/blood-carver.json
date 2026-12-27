@@ -11,10 +11,11 @@
     "rarity": "denied",
     "droid": false,
     "language": "Batorese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Acrobatics))",
-        "description": ""
+        "description": "<p>A being with Acrobatics as a trained skill gains Skill Focus (Acrobatics) as a bonus feat.</p>"
       },
       {
         "name": "Deathstrike",
@@ -22,7 +23,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "H5GMO3vSfsrfNHV4",
+      "_key": "!items.effects!uuc2hjreTaw4QIif.H5GMO3vSfsrfNHV4",
+      "name": "Skill Focus (Acrobatics)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "acrobatics",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

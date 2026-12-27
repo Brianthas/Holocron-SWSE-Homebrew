@@ -11,10 +11,11 @@
     "rarity": "rare",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Perception))",
-        "description": ""
+        "description": "<p>A being with Perception as a trained skill gains Skill Focus (Perception) as a bonus feat.</p>"
       },
       {
         "name": "Bonus Class Skill (Survival)",
@@ -34,7 +35,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "xZFHNi5jDm12uxkf",
+      "_key": "!items.effects!8zp7hfkMgr0HSvqc.xZFHNi5jDm12uxkf",
+      "name": "Skill Focus (Perception)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "perception",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

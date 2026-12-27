@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Devaronese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Natural Curiosity",
@@ -18,11 +19,35 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Deception))",
-        "description": ""
+        "description": "<p>A being with Deception as a trained skill gains Skill Focus (Deception) as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zg8uDiLTsaeMUT6u",
+      "_key": "!items.effects!4C61vg58UgiXnCXE.zg8uDiLTsaeMUT6u",
+      "name": "Skill Focus (Deception)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "deception",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Togruti",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Spatial Awareness",

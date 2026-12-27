@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Mando'a",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Superior Defenses",

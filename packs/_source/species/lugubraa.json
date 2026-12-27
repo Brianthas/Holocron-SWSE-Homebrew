@@ -11,10 +11,16 @@
     "rarity": "denied",
     "droid": false,
     "language": "Lugubraal",
+    "bonusFeat": [
+      {
+        "name": "Improved Damage Threshold",
+        "choice": ""
+      }
+    ],
     "traits": [
       {
         "name": "Bonus Feat (Improved Damage Threshold)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Improved Damage Threshold as a bonus feat.</p>"
       },
       {
         "name": "Accelerated Learning",

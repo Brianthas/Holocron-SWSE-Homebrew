@@ -11,10 +11,11 @@
     "rarity": "common",
     "droid": false,
     "language": "Ithorese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Knowledge (Life Sciences)))",
-        "description": ""
+        "description": "<p>A being with Knowledge (Sciences) as a trained skill gains Skill Focus (Knowledge (Sciences)) as a bonus feat.</p>"
       },
       {
         "name": "Iron Will",
@@ -31,6 +32,29 @@
     ]
   },
   "effects": [
+    {
+      "_id": "Fg3Uc2yij366CSe6",
+      "_key": "!items.effects!QuXSwCwPwInstLyk.Fg3Uc2yij366CSe6",
+      "name": "Skill Focus (Knowledge (Sciences))",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "knowledgeSciences",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
     {
       "_id": "cEjqpia6YBB1O0gX",
       "_key": "!items.effects!QuXSwCwPwInstLyk.cEjqpia6YBB1O0gX",

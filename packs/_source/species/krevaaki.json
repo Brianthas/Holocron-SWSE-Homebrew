@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Dromnyr",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Natural Armor (+1)",
@@ -26,7 +27,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Climb))",
-        "description": ""
+        "description": "<p>A being with Athletics as a trained skill gains Skill Focus (Athletics) as a bonus feat.</p>"
       },
       {
         "name": "Stoic",
@@ -82,6 +83,29 @@
             "value": 1,
             "phase": "derived",
             "bonusType": "natural",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "JsiD4hdC5oop8np5",
+      "_key": "!items.effects!wx600z5xjeMBgf03.JsiD4hdC5oop8np5",
+      "name": "Skill Focus (Athletics)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "athletics",
+            "phase": "derived",
+            "bonusType": "",
             "condition": ""
           }
         ]

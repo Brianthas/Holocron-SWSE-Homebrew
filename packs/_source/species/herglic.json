@@ -11,10 +11,11 @@
     "rarity": "common",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Gather Information))",
-        "description": ""
+        "description": "<p>A being with Gather Information as a trained skill gains Skill Focus (Gather Information) as a bonus feat.</p>"
       },
       {
         "name": "Sturdy",
@@ -22,7 +23,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "xMGmnZt8auAfkGW0",
+      "_key": "!items.effects!MaI6dijxGkxRYkyb.xMGmnZt8auAfkGW0",
+      "name": "Skill Focus (Gather Information)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "gatherInformation",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

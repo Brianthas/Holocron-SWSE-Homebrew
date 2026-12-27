@@ -11,6 +11,7 @@
     "rarity": "denied",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Frightening Visage",
@@ -22,11 +23,35 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Deception))",
-        "description": ""
+        "description": "<p>A being with Deception as a trained skill gains Skill Focus (Deception) as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "KqVkfS33VfLdc1Zr",
+      "_key": "!items.effects!4xz2c3SRJYSqpmkN.KqVkfS33VfLdc1Zr",
+      "name": "Skill Focus (Deception)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "deception",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -11,6 +11,7 @@
     "rarity": "denied",
     "droid": false,
     "language": "Altirish",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Visually Striking",

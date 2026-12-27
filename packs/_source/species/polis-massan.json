@@ -11,10 +11,11 @@
     "rarity": "denied",
     "droid": false,
     "language": "Massan",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Treat Injury))",
-        "description": ""
+        "description": "<p>A being with Treat Injury as a trained skill gains Skill Focus (Treat Injury) as a bonus feat.</p>"
       },
       {
         "name": "Darkvision",
@@ -30,7 +31,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Mn2A8lKfhinvIIHD",
+      "_key": "!items.effects!MhayEzmWiKhzpaa4.Mn2A8lKfhinvIIHD",
+      "name": "Skill Focus (Treat Injury)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "treatInjury",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -59,7 +59,7 @@ const packed = async (packName, name) => {
 
 const bothan = await packed("species", "Bothan");
 const calamari = await packed("species", "Mon Calamari");
-check("a species opens to its size, language and rarity, its bonus, its traits and its text", bothan.blocks === "facts,adds,traits,text" && bothan.facts.Size === "Medium" && bothan.facts.Rarity === "Common" && Boolean(bothan.facts.Speaks) && bothan.adds.join() === "•+2 species bonus to Will Defense"
+check("a species opens to its size, language and rarity, its bonus, its traits and its text", bothan.blocks === "facts,adds,traits,text" && bothan.facts.Size === "Medium" && bothan.facts.Rarity === "Common" && Boolean(bothan.facts.Speaks) && bothan.adds.join() === "•Skill Focus in Gather Information while trained in it,•+2 species bonus to Will Defense"
   && bothan.traits.join() === "Conditional Bonus Feat (Skill Focus (Gather Information)),Iron Will" && bothan.tags === "Species,Medium" && bothan.picture === "species/bothan.webp" && !bothan.lock && bothan.text > 200 && bothan.scrolls === "auto", bothan);
 check("a species trait states its number", calamari.traitText.includes("Swim Speed (4)") && calamari.traitText.includes("a swim speed of 4.") && !calamari.traitText.includes("#"), calamari.traitText);
 const jedi = await packed("classes", "Jedi");

@@ -11,6 +11,7 @@
     "rarity": "denied",
     "droid": false,
     "language": "Ewokese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Primitive",
@@ -18,7 +19,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Survival))",
-        "description": ""
+        "description": "<p>A being with Survival as a trained skill gains Skill Focus (Survival) as a bonus feat.</p>"
       },
       {
         "name": "Scent",
@@ -45,6 +46,29 @@
             "key": "languages.int",
             "type": "bonus",
             "value": -4,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "8TlaEu8qX2WcEaMJ",
+      "_key": "!items.effects!iZhwIgOe3aIkwIUE.8TlaEu8qX2WcEaMJ",
+      "name": "Skill Focus (Survival)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "survival",
             "phase": "derived",
             "bonusType": "",
             "condition": ""

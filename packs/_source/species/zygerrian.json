@@ -11,6 +11,12 @@
     "rarity": "rare",
     "droid": false,
     "language": "Galactic Basic",
+    "bonusFeat": [
+      {
+        "name": "Martial Arts I",
+        "choice": ""
+      }
+    ],
     "traits": [
       {
         "name": "Strength of Conviction",
@@ -22,7 +28,7 @@
       },
       {
         "name": "Bonus Feat (Martial Arts I)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Martial Arts I as a bonus feat.</p>"
       }
     ]
   },

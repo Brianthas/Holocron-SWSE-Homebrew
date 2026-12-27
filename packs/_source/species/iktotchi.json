@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Iktotchese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Natural Armor (+1)",

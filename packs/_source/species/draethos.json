@@ -11,6 +11,12 @@
     "rarity": "common",
     "droid": false,
     "language": "",
+    "bonusFeat": [
+      {
+        "name": "Weapon Proficiency",
+        "choice": "advancedMelee"
+      }
+    ],
     "traits": [
       {
         "name": "Natural Armor (+1)",
@@ -18,7 +24,7 @@
       },
       {
         "name": "Bonus Feat (Weapon Proficiency (Advanced Melee))",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Weapon Proficiency (Advanced Melee) as a bonus feat.</p>"
       },
       {
         "name": "Low-Light Vision",

@@ -11,18 +11,66 @@
     "rarity": "common",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Persuasion))",
-        "description": ""
+        "description": "<p>A being with Persuasion as a trained skill gains Skill Focus (Persuasion) as a bonus feat.</p>"
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Deception))",
-        "description": ""
+        "description": "<p>A being with Deception as a trained skill gains Skill Focus (Deception) as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "PoE4KkX7dFkU97ce",
+      "_key": "!items.effects!EKVi3hHvkGGGQmGj.PoE4KkX7dFkU97ce",
+      "name": "Skill Focus (Persuasion)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "persuasion",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "rAITDqgKOe9Yb9dB",
+      "_key": "!items.effects!EKVi3hHvkGGGQmGj.rAITDqgKOe9Yb9dB",
+      "name": "Skill Focus (Deception)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "deception",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

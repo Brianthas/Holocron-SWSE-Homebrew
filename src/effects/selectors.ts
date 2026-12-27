@@ -64,8 +64,8 @@ export function isSwap(kind: string, value: unknown): kind is SwapKind {
  * Grants: facts a document gives a character, as a kind and a value. The kinds are closed; the
  * values are checked where each kind is read (a skill key, a flag), a swap's by isSwap.
  */
-export type GrantKind = "skill.trained" | "flag" | SwapKind;
-const GRANT_KINDS: readonly GrantKind[] = ["skill.trained", "flag", ...SWAP_KINDS];
+export type GrantKind = "skill.trained" | "skill.focus" | "flag" | SwapKind;
+const GRANT_KINDS: readonly GrantKind[] = ["skill.trained", "skill.focus", "flag", ...SWAP_KINDS];
 export const isGrantKind = (key: string): key is GrantKind => (GRANT_KINDS as readonly string[]).includes(key);
 
 /**

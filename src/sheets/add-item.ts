@@ -1,6 +1,28 @@
 import type { SlotKind } from "../rules/slots.ts";
-import { askChoice, choiceListOf } from "./choice.ts";
+import { askChoice, askOne, choiceListOf } from "./choice.ts";
 import { inTurn } from "./in-turn.ts";
+
+type SpeciesFeat = { name: string; choice: string };
+export const speciesFeats = (species: Item.Implementation) => (species.system as unknown as { bonusFeat?: SpeciesFeat[] }).bonusFeat ?? [];
+
+/**
+ * Adds the bonus feat a species gives, from the Feats compendium, marked as the species'. A feat the
+ * character has that is taken once is not added again: the pick it filled is free for another feat
+ * (rulings.md, Classes).
+ */
+export async function grantSpeciesFeat(actor: Actor.Implementation, { name, choice }: SpeciesFeat): Promise<void> {
+  const pack = game.packs?.get("holocron.feats");
+  const entry = pack?.index.getName(name);
+  const feat = entry ? await fromUuid(entry.uuid) as Item.Implementation | null : null;
+  if (!feat) return void ui.notifications?.warn(`Holocron: the species feat ${name} is not in the Feats compendium.`);
+  const repeatable = (feat.system as { repeatable?: boolean }).repeatable === true && !choice;
+  const owned = repeatable ? undefined : actor.items.find((i) => i.type === "feat" && i.name === name && ((i.system as { choice?: string }).choice ?? "") === choice);
+  if (owned) {
+    if (owned.getFlag("holocron", "slot")) await owned.unsetFlag("holocron", "slot");
+    return;
+  }
+  await actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(feat.toObject(), { system: { choice }, flags: { holocron: { fromSpecies: true } } }, { inplace: false })]);
+}
 
 /**
  * The level each copy of a Force power was taken at, for the copies that filled a level slot. Never
@@ -15,7 +37,8 @@ export function powerLevels(power: Item.Implementation): number[] {
  * Adds a compendium item to a character the way a drop does. A Force power the character knows gains
  * a ready copy (mockup 3: "adds a copy of a power already known"). A species replaces the
  * character's species: the new one is created first and the old one removed after, so a failure
- * leaves the character as it was. Anything else is created as a new item. An item that fills a level
+ * leaves the character as it was. The new species' bonus feat comes with it and the old one's goes,
+ * unless a class gives the same feat. Anything else is created as a new item. An item that fills a level
  * slot records it in its `slot` flag; a further copy of a power adds its level to the flag's `more`.
  * A choice feat or talent asks its choice first (sheets/choice.ts); cancelled, or with nothing to
  * choose, nothing is added and this returns null.
@@ -38,12 +61,23 @@ export async function addItem(actor: Actor.Implementation, source: Item.Implemen
     if (!picked) return null;
     choice = { system: { choice: picked.value } };
   }
-  const old = source.type === "species" ? actor.items.filter((i) => i.type === "species") : [];
-  // An item dragged from another character carries that character's slot, which says nothing here.
+  let feat = source.type === "species" ? speciesFeats(source)[0] : undefined;
+  if (feat && speciesFeats(source).length > 1) {
+    const picked = await askOne(source.name ?? "", "Bonus feat", speciesFeats(source).map((f) => ({ value: f.name, label: f.name })));
+    if (!picked) return null;
+    feat = speciesFeats(source).find((f) => f.name === picked.value);
+  }
+  const starting = new Set(actor.items.filter((i) => i.type === "class").map((i) => (i.system as { startingFeat?: string }).startingFeat));
+  const old = source.type === "species" ? actor.items.filter((i) => i.type === "species" || (i.getFlag("holocron", "fromSpecies") === true && !starting.has(i.name))) : [];
+  // An item dragged from another character carries that character's slot and species mark, which say nothing here.
   const bare = source.toObject();
-  if (bare.flags.holocron) delete bare.flags.holocron.slot;
+  if (bare.flags.holocron) {
+    delete bare.flags.holocron.slot;
+    delete bare.flags.holocron.fromSpecies;
+  }
   const data = foundry.utils.mergeObject(foundry.utils.mergeObject(bare, slot ? { flags: { holocron: { slot } } } : {}, { inplace: false }), choice, { inplace: false });
   const [created] = await actor.createEmbeddedDocuments("Item", [data]);
   if (created && old.length) await actor.deleteEmbeddedDocuments("Item", old.map((i) => i.id ?? ""));
+  if (created && feat) await grantSpeciesFeat(actor, feat);
   return (created as Item.Implementation | undefined) ?? null;
 }

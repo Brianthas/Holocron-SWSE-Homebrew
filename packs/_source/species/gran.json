@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Target Awareness",
@@ -22,7 +23,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Precise Shot)",
-        "description": ""
+        "description": "<p>A being with the Point Blank Shot feat gains Precise Shot as a bonus feat.</p>"
       },
       {
         "name": "Darkvision",

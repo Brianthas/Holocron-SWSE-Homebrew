@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Lurmese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Expert Climber",

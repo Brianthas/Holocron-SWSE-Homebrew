@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Huttese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Silver Tongued",

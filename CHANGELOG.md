@@ -538,6 +538,15 @@
 - An effect's change can be a substitution, picked on the item's window.
 - Characters made before this get the effects on the items they already have.
 - "You are considered trained" in those talents, Science Analyzer and Medical Analyzer are played from their text.
+- A species' bonus feat now counts. Dropping the species adds the feat (Trandoshan: Toughness), and Tof asks for
+  Rapid Shot or Rapid Strike. Another species in its place takes the feat away, unless a class gives it too. A
+  feat already picked is not added again, and its pick is free.
+- Skill Focus from a species ("A being with Gather Information as a trained skill gains Skill Focus") applies while
+  the skill is trained. It was a trait with no text. A Phindian is trained in Knowledge (Technology).
+- Small species are trained in Stealth, and Large ones take -5 on it (episode-vii, Species).
+- Conditional bonus feats that are not Skill Focus show their printed text, and the player adds the feat. An
+  Ebruchi's Improved Damage Threshold needs Constitution 13 (The Unknown Regions, page 127).
+- Characters made before this get their species' feat, except a Tof, which is dropped again to choose.
 
 ## 0.0.1 - 2026-11-01
 

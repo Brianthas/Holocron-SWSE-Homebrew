@@ -11,18 +11,28 @@
     "rarity": "denied",
     "droid": false,
     "language": "",
+    "bonusFeat": [
+      {
+        "name": "Rapid Shot",
+        "choice": ""
+      },
+      {
+        "name": "Rapid Strike",
+        "choice": ""
+      }
+    ],
     "traits": [
       {
         "name": "Bonus Feat (Rapid Shot)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being can take either Rapid Shot or Rapid Strike as a bonus feat.</p>"
       },
       {
         "name": "Bonus Feat (Rapid Strike)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being can take either Rapid Shot or Rapid Strike as a bonus feat.</p>"
       },
       {
         "name": "Conditional Bonus Feat (Mighty Swing)",
-        "description": ""
+        "description": "<p>Beings that have Martial Arts I and Strength 13 can take Mighty Swing as a bonus feat.</p>"
       },
       {
         "name": "Fearless",

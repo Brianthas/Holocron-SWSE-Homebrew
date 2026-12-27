@@ -11,6 +11,12 @@
     "rarity": "common",
     "droid": false,
     "language": "",
+    "bonusFeat": [
+      {
+        "name": "Toughness",
+        "choice": ""
+      }
+    ],
     "traits": [
       {
         "name": "Breathe Underwater",
@@ -22,7 +28,7 @@
       },
       {
         "name": "Bonus Feat (Toughness)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Toughness as a bonus feat.</p>"
       }
     ]
   },

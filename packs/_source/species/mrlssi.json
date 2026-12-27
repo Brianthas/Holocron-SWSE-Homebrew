@@ -11,10 +11,11 @@
     "rarity": "common",
     "droid": false,
     "language": "Mrlsstese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Persuasion))",
-        "description": ""
+        "description": "<p>A being with Persuasion as a trained skill gains Skill Focus (Persuasion) as a bonus feat.</p>"
       },
       {
         "name": "Bonus Trained Skill",
@@ -30,7 +31,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "MVzcjgpWv0HUvte9",
+      "_key": "!items.effects!E8F2De6bbTva0jdj.MVzcjgpWv0HUvte9",
+      "name": "Skill Focus (Persuasion)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "persuasion",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

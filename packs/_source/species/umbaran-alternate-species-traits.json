@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Umbarese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Light Sensitivity",
@@ -30,11 +31,35 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Persuasion))",
-        "description": ""
+        "description": "<p>A being with Persuasion as a trained skill gains Skill Focus (Persuasion) as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "oMyk26kWfrfxVCqs",
+      "_key": "!items.effects!qgMe6AF9qqVyzmgy.oMyk26kWfrfxVCqs",
+      "name": "Skill Focus (Persuasion)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "persuasion",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

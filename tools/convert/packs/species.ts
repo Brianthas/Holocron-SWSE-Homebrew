@@ -12,7 +12,7 @@ import { cleanDescription, textNotIn } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { languageOf } from "../species-languages.ts";
-import { traitChanges } from "./traits.ts";
+import { bonusFeat, conditionalFocus, PRINTED_NAMES, PRINTED_TEXT, traitChanges } from "./traits.ts";
 
 const PACK = "species";
 
@@ -97,16 +97,21 @@ export function convertSpecies(report: Report): OutputDoc[] {
     let size = "";
     const traits: { name: string; description: string }[] = [];
     const traitEffects: { name: string; changes: ChangeOut[] }[] = [];
+    const feats: { name: string; choice: string }[] = [];
     const cleanedSpecies = cleanDescription(String(doc.system["description"] ?? ""));
-    for (const link of links) {
-      if (link.type === "feat") { report.note("dropped: species feats are granted on the sheet (M1); the trait names them", `${doc.name}: ${link.name}`); continue; }
+    for (const { type, name } of links) {
+      const link = { type, name: PRINTED_NAMES[doc.name]?.[name] ?? name };
+      if (link.type === "feat") { report.note("dropped: species feats; the bonus feat trait covers them (traits.ts)", `${doc.name}: ${link.name}`); continue; }
       if (link.type !== "trait") { report.problem(PACK, doc, `provided ${link.type} "${link.name}" on a living species`); continue; }
       const sized = SIZE_TRAITS[link.name];
       if (sized) { size = sized; continue; }
       if (REPLACED.test(link.name)) { report.note("dropped: replaced by the size table (episode-vii, Species)", `${doc.name}: ${link.name}`); continue; }
       if (NOT_TRAITS.has(link.name) || ruling?.replaces.includes(link.name)) { report.note("dropped: not a trait, or replaced by a ruling", `${doc.name}: ${link.name}`); continue; }
       const traitDoc = traitDocs.get(link.name) ?? traitDocs.get(link.name.replace(/ \(.*\)$/, ""));
-      const description = traitDoc ? traitText(link.name, cleanDescription(String(traitDoc.system["description"] ?? "")).html) : "";
+      const focus = conditionalFocus(link.name);
+      const free = bonusFeat(link.name);
+      if (free?.feat) feats.push(free.feat);
+      const description = free?.text || (traitDoc ? traitText(link.name, cleanDescription(String(traitDoc.system["description"] ?? "")).html) : "") || focus?.text || PRINTED_TEXT[link.name]?.text || "";
       if (description.includes("#payload#")) report.problem(PACK, doc, `trait "${link.name}" has no value for its text`);
       if (!traitDoc) report.note("traits with no trait document (name only)", `${doc.name}: ${link.name}`);
       // A trait named for the species holds its flavour text; kept only if the description lacks it.
@@ -115,7 +120,12 @@ export function convertSpecies(report: Report): OutputDoc[] {
         continue;
       }
       traits.push({ name: link.name, description });
-      traitEffects.push({ name: link.name, changes: traitChanges(link.name, traitDoc, description, doc, report) });
+      // A bonus feat's effect is named for the feat: "Skill Training (Knowledge (Technology))".
+      traitEffects.push({ name: focus?.feat ?? (free ? link.name.slice("Bonus Feat (".length, -1) : link.name), changes: traitChanges(link.name, traitDoc, description, doc, report) });
+    }
+    if (feats.length > 1) {
+      const either = `<p>A being can take either ${feats.map((f) => f.name).join(" or ")} as a bonus feat.</p>`;
+      for (const t of traits) if (bonusFeat(t.name)?.feat) t.description = either;
     }
     if (ruling) {
       report.note("size rulings", `${doc.name}: ${ruling.source}`);
@@ -128,7 +138,7 @@ export function convertSpecies(report: Report): OutputDoc[] {
     report.sections(PACK, doc, cleanedSpecies);
     const seed = `${PACK}:${slugify(doc.name)}`;
     const item = itemDoc(seed, doc.name, "species", {
-      description: cleanedSpecies.html, size, sizeChoices: ruling?.choices ?? [], rarity: r ?? "", droid: false, language: languageOf(doc.name), traits,
+      description: cleanedSpecies.html, size, sizeChoices: ruling?.choices ?? [], rarity: r ?? "", droid: false, language: languageOf(doc.name), bonusFeat: feats, traits,
     }, doc, { sourceBook: cleanedSpecies.sourceBook });
     for (const effect of traitEffects) addEffect(item, `${seed}:trait:${slugify(effect.name)}`, effect.name, effect.changes);
     out.push(item);

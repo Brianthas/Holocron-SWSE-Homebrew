@@ -11,6 +11,12 @@
     "rarity": "common",
     "droid": false,
     "language": "Skakoverbal",
+    "bonusFeat": [
+      {
+        "name": "Armor Proficiency",
+        "choice": ""
+      }
+    ],
     "traits": [
       {
         "name": "Mechanical Savant",
@@ -18,7 +24,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Mechanics))",
-        "description": ""
+        "description": "<p>A being with Mechanics as a trained skill gains Skill Focus (Mechanics) as a bonus feat.</p>"
       },
       {
         "name": "Special Equipment",
@@ -26,11 +32,35 @@
       },
       {
         "name": "Bonus Feat (Armor Proficiency (Light))",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Armor Proficiency as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "n3vIzNxgh3cPZs80",
+      "_key": "!items.effects!FDt6S9IBLlTDKtBB.n3vIzNxgh3cPZs80",
+      "name": "Skill Focus (Mechanics)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "mechanics",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

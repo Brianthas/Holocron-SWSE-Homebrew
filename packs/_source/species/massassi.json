@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Sith",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Primitive",
@@ -26,7 +27,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Survival))",
-        "description": ""
+        "description": "<p>A being with Survival as a trained skill gains Skill Focus (Survival) as a bonus feat.</p>"
       },
       {
         "name": "Weapon Familiarity (Massassi Lanvarok:Simple Ranged Weapons)",
@@ -49,6 +50,29 @@
             "key": "languages.int",
             "type": "bonus",
             "value": -4,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "w4AMMt1h25mFwYUv",
+      "_key": "!items.effects!9xjOm1XZkigdplSo.w4AMMt1h25mFwYUv",
+      "name": "Skill Focus (Survival)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "survival",
             "phase": "derived",
             "bonusType": "",
             "condition": ""

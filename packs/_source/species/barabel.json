@@ -11,6 +11,7 @@
     "rarity": "denied",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Natural Armor (+2)",

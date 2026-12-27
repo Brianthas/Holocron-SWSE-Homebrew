@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Codruese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Extra Arms 2",
@@ -18,7 +19,7 @@
       },
       {
         "name": "Extra Arms",
-        "description": ""
+        "description": "<p>A being can hold up to four items or weapons at a time. This ability does not grant extra attacks; however, it does mean that a being can wield two two-handed weapons at a time.</p>"
       },
       {
         "name": "Skilled Grappler",
@@ -26,7 +27,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Dual Weapon Mastery I)",
-        "description": ""
+        "description": "<p>A being gains Dual Weapon Mastery I as a bonus feat provided they meet the prerequisites of the feat (minimum Dexterity of 13 and a base attack bonus of +1).</p>"
       }
     ]
   },

@@ -11,6 +11,7 @@
     "rarity": "common",
     "droid": false,
     "language": "Catharese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Reactive Claw",

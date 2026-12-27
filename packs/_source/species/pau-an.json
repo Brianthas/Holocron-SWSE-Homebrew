@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Utapese",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Authority",
@@ -22,11 +23,35 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Persuasion))",
-        "description": ""
+        "description": "<p>A being with Persuasion as a trained skill gains Skill Focus (Persuasion) as a bonus feat.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "qa4dfvqAqAQvygcN",
+      "_key": "!items.effects!jF1HHGqTOT8wKkSW.qa4dfvqAqAQvygcN",
+      "name": "Skill Focus (Persuasion)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "persuasion",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

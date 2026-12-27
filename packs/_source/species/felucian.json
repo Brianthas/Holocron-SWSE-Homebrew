@@ -11,6 +11,12 @@
     "rarity": "denied",
     "droid": false,
     "language": "Felucianese",
+    "bonusFeat": [
+      {
+        "name": "Force Sensitivity",
+        "choice": ""
+      }
+    ],
     "traits": [
       {
         "name": "Force Blast",
@@ -18,7 +24,7 @@
       },
       {
         "name": "Bonus Feat (Force Sensitivity)",
-        "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
+        "description": "<p>A being gains Force Sensitivity as a bonus feat.</p>"
       },
       {
         "name": "Primitive",

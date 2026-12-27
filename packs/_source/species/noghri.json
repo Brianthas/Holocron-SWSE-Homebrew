@@ -11,10 +11,11 @@
     "rarity": "denied",
     "droid": false,
     "language": "Honoghran",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Running Attack)",
-        "description": ""
+        "description": "<p>A being that has a Dexterity of 13 or higher gains Running Attack as a bonus feat.</p>"
       },
       {
         "name": "Primitive",

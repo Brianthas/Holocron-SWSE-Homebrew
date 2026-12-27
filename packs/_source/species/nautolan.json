@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "Nautila",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Breathe Underwater",

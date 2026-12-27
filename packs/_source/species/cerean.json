@@ -11,10 +11,11 @@
     "rarity": "common",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Initiative))",
-        "description": ""
+        "description": "<p>A being with Initiative as a trained skill gains Skill Focus (Initiative) as a bonus feat.</p>"
       },
       {
         "name": "Intuitive Initiative",
@@ -22,7 +23,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "rObaDC7BP5ZEyfE6",
+      "_key": "!items.effects!055Vu6rUejEVoF6E.rObaDC7BP5ZEyfE6",
+      "name": "Skill Focus (Initiative)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "initiative",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

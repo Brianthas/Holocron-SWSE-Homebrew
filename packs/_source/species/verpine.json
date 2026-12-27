@@ -11,6 +11,7 @@
     "rarity": "rare",
     "droid": false,
     "language": "",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Natural Armor (+1)",
@@ -18,7 +19,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Mechanics))",
-        "description": ""
+        "description": "<p>A being with Mechanics as a trained skill gains Skill Focus (Mechanics) as a bonus feat.</p>"
       },
       {
         "name": "Heightened Awareness",
@@ -51,6 +52,29 @@
             "value": 1,
             "phase": "derived",
             "bonusType": "natural",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "PC8vefdEkRgesfA4",
+      "_key": "!items.effects!zy9F4cifg0Dg9gs9.PC8vefdEkRgesfA4",
+      "name": "Skill Focus (Mechanics)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "mechanics",
+            "phase": "derived",
+            "bonusType": "",
             "condition": ""
           }
         ]

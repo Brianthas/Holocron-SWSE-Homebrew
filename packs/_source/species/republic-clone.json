@@ -11,6 +11,7 @@
     "rarity": "",
     "droid": false,
     "language": "Galactic Basic",
+    "bonusFeat": [],
     "traits": [
       {
         "name": "Bonus Trained Skill",
