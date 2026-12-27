@@ -29,7 +29,7 @@ export type Grip = "one" | "two";
 export const heldInTwo = (weapon: { hands?: WeaponHands; grip?: Grip }): boolean =>
   weapon.hands === "two" || (weapon.hands === "either" && weapon.grip === "two");
 
-export interface CarriedItem { slot: SlotSize; carry: Carry; quantity?: number; integrated?: boolean; hands?: WeaponHands; grip?: Grip }
+export interface CarriedItem { slot: SlotSize; carry: Carry; quantity?: number; integrated?: boolean; hands?: WeaponHands; grip?: Grip; double?: boolean }
 
 /** Light and Kit slots the carried items use, and a stack in hands beyond the one held. */
 export function slotsUsed(items: readonly CarriedItem[]): { light: number; kit: number } {
@@ -58,11 +58,12 @@ export const HANDS = 2;
 
 /**
  * The hands an item takes. A Light item is "any item you can easily grasp in one hand", as is gear
- * with no size. Kits "are assumed to require both hands to carry", as are 2 Kit items and weapons
- * held in two hands.
+ * with no size. Kits "are assumed to require both hands to carry", as are 2 Kit items, weapons held in
+ * two hands and double weapons, the Light Lightsaber Staff among them (rulings.md, Equipment). A double
+ * weapon's `hands` stay "one": it uses STR or DEX as two single-handed weapons do (rules/attacks.ts).
  */
-export function handsFor(item: { slot: SlotSize; hands?: WeaponHands; grip?: Grip }): number {
-  return heldInTwo(item) || item.slot === "kit" || item.slot === "twoKits" ? 2 : 1;
+export function handsFor(item: { slot: SlotSize; hands?: WeaponHands; grip?: Grip; double?: boolean }): number {
+  return heldInTwo(item) || item.double || item.slot === "kit" || item.slot === "twoKits" ? 2 : 1;
 }
 
 /** The hands free beside the items already in hands. */

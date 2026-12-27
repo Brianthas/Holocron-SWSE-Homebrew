@@ -289,6 +289,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   carry another Kit in your two hands"). The hands hold two Light items or one Kit: a Light item is
   "any item you can easily grasp in one hand", and Kits "are assumed to require both hands to
   carry". Of a stack in hands, one is held and the rest use slots.
+- **A double-bladed lightsaber always takes both hands in combat, and counts as two weapons with the same
+  bonuses** (Bryan, 2026-12-26: "a double bladed staff can only be used in two hands, you cant only use one
+  side of it in combat ... it always takes up two hands and counts as two weapons but with the same
+  bonuses"). So it is never Makashi's "single lightsaber in one hand". Its attack and damage still use STR or
+  DEX, added once ("Double weapons can use STR or DEX as if using two separate single-handed weapons",
+  episode-vii, Weapons). The other double weapons are Kits and take both hands already.
 - **Gloves are worn, not held** (Bryan, 2026-12-10: "gloves don't count as in hands while equipped.
   you can hold things while you have gloves on. thats the part that matters."). Combat, Power and
   Shock Gloves give "+1 Die Unarmed" Physical, Energy and Stun (episode-vii weapon table): worn,

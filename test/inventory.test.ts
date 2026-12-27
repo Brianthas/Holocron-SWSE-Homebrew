@@ -44,6 +44,11 @@ describe("hands (episode-vii, Equipment)", () => {
       handsFor({ slot: "light", hands: "one", grip: "two" }), handsFor({ slot: "light", hands: "two", grip: "one" }),
     ]).toEqual([1, 2, 1, 2]);
   });
+  it("a double weapon takes both hands, a Light one too (Bryan, 2026-12-26)", () => {
+    expect(handsFor({ slot: "light", hands: "one", double: true })).toBe(2);
+    expect(handsFor({ slot: "light", hands: "one", double: false })).toBe(1);
+    expect(handsFree([{ slot: "light", carry: "hands", hands: "one", double: true }])).toBe(0);
+  });
   it("counts the hands free beside the items in hands only", () => {
     expect([
       handsFree([]), handsFree([{ slot: "light", carry: "hands" }]), handsFree([{ slot: "light", carry: "hands" }, { slot: "light", carry: "hands" }]),

@@ -485,6 +485,8 @@
   while a Lightsaber is in hands. Makashi adds 2, to +5, with a single Lightsaber held in one hand;
   Jar'Kai doubles it with two, and Twin Strike makes that three times until the end of the next turn.
   Being flat-footed is not tracked.
+- A Lightsaber Staff takes both hands. It took one, because it is a Light item, so another weapon could be
+  held beside it. Its attack and damage are unchanged.
 
 ## 0.0.1 - 2026-11-01
 

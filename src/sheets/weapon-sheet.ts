@@ -68,7 +68,7 @@ export class WeaponSheet extends HolocronItemSheet {
     return Object.assign(context, {
       play: this.owner && !this.editing ? this.#playContext(this.owner) : null,
       facts: {
-        damage: `${w.damage} ${w.damageTypes.join(", ")}${w.damageTwoHanded ? `; ${w.damageTwoHanded} two-handed` : ""}`, hands: HANDS_LABELS[w.hands],
+        damage: `${w.damage} ${w.damageTypes.join(", ")}${w.damageTwoHanded ? `; ${w.damageTwoHanded} two-handed` : ""}`, hands: w.double && w.hands === "one" ? "Two, as two one-handed weapons" : HANDS_LABELS[w.hands],
       },
       edit: this.editing ? this.#editContext(w) : null,
     });

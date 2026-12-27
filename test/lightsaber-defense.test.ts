@@ -20,6 +20,7 @@ describe("Lightsaber Defense (core rulebook, pages 41 and 218)", () => {
     expect(deflectionBonus({ ranks: 3, sabers: [shoto], makashi: true })).toBe(5);
     expect(deflectionBonus({ ranks: 3, sabers: [two], makashi: true })).toBe(3);
     expect(deflectionBonus({ ranks: 3, sabers: [one, shoto], makashi: true })).toBe(3);
+    expect(deflectionBonus({ ranks: 3, sabers: [staff], makashi: true })).toBe(3);
     expect(text("talents/lightsaber-forms--makashi")).toContain("When wielding a single Lightsaber in one hand");
   });
   it("Jar'Kai doubles it with two Lightsabers, a double-bladed one counting as two, and Twin Strike triples it", () => {

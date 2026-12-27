@@ -106,6 +106,29 @@ try {
   await hold({ "Lightsaber Staff": { carry: "carried" } });
   jarKai.push(await reflex());
   check("Jar'Kai: 15 with two Lightsabers and 15 with the Lightsaber Staff; 11 with every Lightsaber put away", JSON.stringify(jarKai) === "[15,15,11]", { jarKai });
+
+  // The staff takes both hands (rulings.md, Equipment): the carry button passes over In hands, each way round.
+  const cycle = async (name) => {
+    const item = guard.items.getName(name);
+    const changed = once("updateItem");
+    sheet.element.querySelector(`[data-action="cycleCarry"][data-item-id="${item.id}"]`)?.click();
+    await changed;
+    return item.system.carry;
+  };
+  await hold({ "Lightsaber": { carry: "carried" }, "Lightsaber Staff": { carry: "hands" } });
+  const besideStaff = await cycle("Lightsaber");
+  await hold({ "Lightsaber": { carry: "hands" }, "Lightsaber Staff": { carry: "carried" } });
+  const staffBeside = await cycle("Lightsaber Staff");
+  await hold({ "Lightsaber": { carry: "carried" }, "Lightsaber Staff": { carry: "carried" } });
+  const staffAlone = await cycle("Lightsaber Staff");
+  const pack = game.packs.get("holocron.weapons");
+  const staffSheet = (await pack.getDocument(pack.index.getName("Lightsaber Staff")._id)).sheet;
+  await staffSheet.render({ force: true });
+  const says = staffSheet.element.textContent.includes("Two, as two one-handed weapons");
+  await staffSheet.close();
+  check("the Lightsaber Staff takes both hands: no Lightsaber goes In hands beside it, nor it beside one; alone it does, and its compendium window says so",
+    JSON.stringify([besideStaff, staffBeside, staffAlone, says]) === JSON.stringify(["stowed", "stowed", "hands", true]), { besideStaff, staffBeside, staffAlone, says });
+  await hold({ "Lightsaber Staff": { carry: "carried" } });
   await hold({ "Lightsaber": { carry: "hands" }, "Shotosaber": { carry: "hands" } });
 
   // In combat, the guard first of two. Twin Strike's check is forced: below DC 15, then at it.
