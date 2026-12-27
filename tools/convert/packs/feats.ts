@@ -5,12 +5,13 @@
 
 import { actionCost } from "../action-cost.ts";
 import {
-  attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges,
+  attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges, skillSwap, swap,
   SAYS_REPEATABLE, type ChangeOut, type Context, type Mapper, type Prerequisite,
 } from "../lib/changes.ts";
 import { cleanDescription, rewriteParagraphs } from "../lib/html.ts";
-import { slugify } from "../lib/ids.ts";
+import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report } from "../lib/pack.ts";
+import { pictureFor } from "../lib/pictures.ts";
 
 const PACK = "feats";
 
@@ -20,7 +21,20 @@ export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: strin
   "Force Boon": { changes: [bonus("forcePoints", 2)], source: 'episode-vii, The Force: "Force Boon gain 2 extra Force Points per day."' },
   "Opportunistic Shooter": { changes: [bonus("attack.opportunity.ranged", 2)], source: 'its text: "You gain a +2 bonus on Attacks of Opportunity with ranged weapons."' },
   "Linguist": { changes: [bonus("languages.int", 4)], source: 'episode-vii, Languages: "Linguist effectively considers the Intelligence of the character to be 4 higher"' },
+  "Friends in Low Places": {
+    changes: [swap("swap.skill.knowledgeBureaucracy", "gatherInformation", "to acquire a license for a Restricted or Military object")],
+    source: 'its text: "Whenever you would acquire a license for a Restricted or Military object, you can substitute a Gather Information check for a Knowledge (Bureaucracy) check."',
+  },
 };
+/** Feats the fork does not have, written from the ruling. */
+export const HOUSE_FEATS = [
+  {
+    name: "Charismatic Force",
+    description: "<p><b>Effect:</b> You can use Charisma in place of Wisdom for the Force: for your Use the Force checks, and for the damage of your Force Powers.</p><p><b>Special:</b> Your maximum Dark Side Score is still half your Wisdom score.</p>",
+    changes: [swap("swap.skill.useTheForce", "cha")],
+    source: 'rulings.md, The Force: Charismatic Force "allows you to use Charisma in place of Wisdom for the Force"',
+  },
+];
 /**
  * Paragraphs the house rules rewrite: each entry replaces one paragraph of the cleaned text, and
  * the run fails if that paragraph is not there, so a change in the fork's text cannot slip past.
@@ -108,7 +122,7 @@ export const FEAT_KEYS: Record<string, Mapper> = {
   trainedSkills: dropped("Skill Training: the skill is the player's choice, made on the sheet"),
   armorProficiency: dropped("nothing reads armor proficiency yet"),
   skillReRoll: dropped("rerolls are text until the roll dialog applies them"),
-  skillSubstitutionAlways: dropped("Gather Information is not a house skill"),
+  skillSubstitutionAlways: skillSwap,
   skillAttribute: dropped("Force of Personality swaps Will Defense, not Use the Force (rulings.md)"),
   applyBonusTo: dropped("redirects an armor Fortitude bonus; the house armor table gives none (episode-vii, Equipment)"),
   tempForcePoint: dropped("a per-use effect, applied by the card that uses it"),
@@ -146,6 +160,19 @@ const HOUSE_PREREQUISITES: Record<string, { apply: (p: Prerequisite | null) => P
 const NOT_FEATS: Record<string, string> = {
   "Bonus Feats by Class": "a wiki category page, not a feat; the house rules drop per-class feat lists",
 };
+
+function houseFeat(entry: (typeof HOUSE_FEATS)[number], report: Report): OutputDoc {
+  const seed = `${PACK}:${slugify(entry.name)}`;
+  const id = idFor(seed);
+  report.note("house feats", `${entry.name}: ${entry.source}`);
+  const item: OutputDoc = {
+    _id: id, _key: `!items!${id}`, name: entry.name, type: "feat", img: pictureFor("feat", entry.name), effects: [], folder: null, sort: 0,
+    system: { description: entry.description, prerequisite: { text: "", nodes: null }, repeatable: false, choice: "", choiceList: "", action: actionCost(entry.name, entry.description) },
+    flags: { holocron: { sourceBook: "" } },
+  };
+  attachEffect(item, seed, entry.changes);
+  return item;
+}
 
 export function convertFeats(report: Report): OutputDoc[] {
   const out: OutputDoc[] = [];
@@ -204,6 +231,10 @@ export function convertFeats(report: Report): OutputDoc[] {
     }, doc, { sourceBook: String(doc.system["source"] ?? "") || sourceBook });
     attachEffect(item, seed, ctx.changes);
     out.push(item);
+  }
+  for (const entry of HOUSE_FEATS) {
+    if (out.some((f) => f.name === entry.name)) report.problems.push({ pack: PACK, name: entry.name, message: "house feat also converted from the fork" });
+    out.push(houseFeat(entry, report));
   }
   return out;
 }

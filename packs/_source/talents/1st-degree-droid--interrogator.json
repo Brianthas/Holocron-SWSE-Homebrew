@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "T4o6khyJnKLoNwWU",
+      "_key": "!items.effects!irvpGWircwxbzhz9.T4o6khyJnKLoNwWU",
+      "name": "Interrogator",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.persuasion",
+            "type": "grant",
+            "value": "treatInjury",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "to change an adjacent creature's Attitude, or to Intimidate it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

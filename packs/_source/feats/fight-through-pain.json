@@ -15,7 +15,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "RIRWwvW3EmiqMjAY",
+      "_key": "!items.effects!VTCQE5Dn9zDI8kZ8.RIRWwvW3EmiqMjAY",
+      "name": "Fight Through Pain",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.dt",
+            "type": "grant",
+            "value": "will",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

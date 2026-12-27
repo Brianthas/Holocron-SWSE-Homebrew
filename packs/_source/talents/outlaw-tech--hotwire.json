@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "nmJnh26tfhmvucdG",
+      "_key": "!items.effects!s28TXscKlVuGEFHv.nmJnh26tfhmvucdG",
+      "name": "Hotwire",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.useComputer",
+            "type": "grant",
+            "value": "mechanics",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "Improve Access only"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

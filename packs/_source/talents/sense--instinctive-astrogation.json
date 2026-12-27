@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "2B6kMtOlxttOtQUI",
+      "_key": "!items.effects!7Nb1U43XoxEx0TpN.2B6kMtOlxttOtQUI",
+      "name": "Instinctive Astrogation",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.useComputer",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "to Astrogate"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -8,8 +8,8 @@
 //   HP 30 + CON 1 + Toughness 5 + Toughness 1 per level = 37.
 //   Reflex 10 + level 1 + DEX 0 + Improved Defenses 1 = 12; Martial Arts I adds nothing to it
 //   (rulings.md, Attacks: no dodge bonus).
-//   Fortitude 10 + 1 + CON 1 + Improved Defenses 1 = 13. Will 10 + 1 + WIS 0 + 1 = 12 (Force of
-//   Personality carries no change, so CHA 14 must not reach it).
+//   Fortitude 10 + 1 + CON 1 + Improved Defenses 1 = 13. Will 10 + 1 + CHA 2 + 1 = 14 (Force of
+//   Personality puts CHA 14 in place of WIS 10).
 //   DT+5 = Fortitude 13 + 5 + Improved Damage Threshold 5 = 23.
 //   Force Points per day: 1 at level 1 + Force Sensitivity 1 = 2. Second Wind 1 + Extra Second Wind 1 = 2.
 //   Languages: INT 12 + Linguist 4 = 16, "Commons and Rares". Slots: Light STR 10, Kit STR mod 0 + 1,
@@ -78,7 +78,7 @@ check("Reflex 12: Improved Defenses named, Martial Arts I absent", p.reflex === 
   && reflexTooltip.includes("Improved Defenses") && !reflexTooltip.includes("Martial Arts"), { reflex: p.reflex, reflexTooltip });
 check("Martial Arts I carries only its unarmed die", JSON.stringify(probe.items.getName("Martial Arts I").effects.contents[0]?.system.changes.map((c) => [c.type, c.key, c.value]))
   === JSON.stringify([["dice", "damage.unarmed", 1]]), { changes: probe.items.getName("Martial Arts I").effects.contents[0]?.system.changes });
-check("Fortitude 13, Will 12 (Force of Personality adds nothing)", p.fortitude === "13" && p.will === "12", shown);
+check("Fortitude 13, Will 14 (Force of Personality: CHA 2 in place of WIS 0)", p.fortitude === "13" && p.will === "14", shown);
 check("DT+5 23 with Improved Damage Threshold", p.maneuver === "23", shown);
 check("Force Points per day 2, Second Wind 2", p.fp === "2" && p.secondWind === "0 / 2", shown);
 check("Linguist: Commons and Rares; Extended Capacity: slots 20 / 2", p.understands === "Commons and Rares" && p.slots === "20 / 2", shown);

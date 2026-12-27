@@ -26,7 +26,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "GwNvlxvrGwtXXoFK",
+      "_key": "!items.effects!Nk0aXTzNsxyjSdLI.GwNvlxvrGwtXXoFK",
+      "name": "Logical Reasoning",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.persuasion",
+            "type": "grant",
+            "value": "int",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

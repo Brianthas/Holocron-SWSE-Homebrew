@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "fnbU8Dxjth5eLlJp",
+      "_key": "!items.effects!STs0cqWEt36Vq6UP.fnbU8Dxjth5eLlJp",
+      "name": "Folded Space Mastery",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.useComputer",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "as though Astrogating"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -1,7 +1,8 @@
 import { ABILITY_LABELS, type AbilityKey } from "../config/abilities.ts";
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
-import { CHOICE_TOKEN, type GrantFlag } from "./selectors.ts";
+import { DEFENSE_ABILITY, type DefenseKey } from "../rules/defenses.ts";
+import { CHOICE_TOKEN, isSwap, type GrantFlag } from "./selectors.ts";
 
 /**
  * A change in words, for the Effects tab: "+1 attack with Lightsabers", "+2 species bonus to Will
@@ -45,6 +46,17 @@ function amount(value: unknown): string {
   return Number.isFinite(n) ? (n < 0 ? String(n) : `+${n}`) : `+(${String(value)})`;
 }
 
+/** "CHA in place of WIS for Will Defense", "Use the Force in place of Persuasion (change a beast's Attitude)". */
+function swapText(kind: string, value: string, condition = ""): string {
+  const [, head, rest = ""] = kind.split(".");
+  const what = head === "dt" ? DEFENSE_TEXT[value] : ABILITY_LABELS[value as AbilityKey] ?? SKILLS[value as SkillKey]?.label;
+  const skill = SKILLS[rest as SkillKey];
+  const own = head === "dt" ? `${DEFENSE_TEXT["fortitude"]} for ${FIXED_TEXT["dt"]}`
+    : head === "defense" ? `${ABILITY_LABELS[DEFENSE_ABILITY[rest as DefenseKey]]} for ${DEFENSE_TEXT[rest]}`
+      : value in SKILLS ? skill.label : `${ABILITY_LABELS[skill.ability]} for ${skill.label}`;
+  return `${what} in place of ${own}${condition ? ` (${condition})` : ""}`;
+}
+
 export function describeChange(change: ChangeLike): string {
   const when = change.condition ? ` ${change.condition}` : "";
   if (change.type === "bonus") {
@@ -64,6 +76,7 @@ export function describeChange(change: ChangeLike): string {
     const value = String(change.value ?? "");
     if (change.key === "flag") return FLAG_TEXT[value as GrantFlag] ?? value;
     if (change.key === "skill.trained") return `Trained in ${SKILLS[value as SkillKey]?.label ?? value}`;
+    if (isSwap(change.key, value)) return swapText(change.key, value, change.condition);
   }
   return `${change.key} ${String(change.value)}`;
 }

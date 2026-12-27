@@ -17,7 +17,63 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "5DLFeJBS0seNMhx4",
+      "_key": "!items.effects!B9BiyI8BqnThgcsi.5DLFeJBS0seNMhx4",
+      "name": "Insight of the Force",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.knowledgeBureaucracy",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "untrained Knowledge skills only"
+          },
+          {
+            "key": "swap.skill.knowledgeGalacticLore",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "untrained Knowledge skills only"
+          },
+          {
+            "key": "swap.skill.knowledgeSciences",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "untrained Knowledge skills only"
+          },
+          {
+            "key": "swap.skill.knowledgeTactics",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "untrained Knowledge skills only"
+          },
+          {
+            "key": "swap.skill.knowledgeTechnology",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "untrained Knowledge skills only"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -2,8 +2,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { AUTOMATED } from "../src/config/automated.ts";
 import { describeChange } from "../src/effects/describe.ts";
-import { isChoiceSelector, isSelector } from "../src/effects/selectors.ts";
-import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, targetGroups, type ChangeKind } from "../src/effects/targets.ts";
+import { isChoiceSelector, isSelector, isSwap } from "../src/effects/selectors.ts";
+import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, swapOptions, targetGroups, targetIsValue, type ChangeKind } from "../src/effects/targets.ts";
 import { requirements, requirementState, unmet, withChoice, type PrereqCharacter, type PrereqNode } from "../src/rules/prerequisites.ts";
 
 interface Doc { name: string; type: string; system: { tree?: string; prerequisite: { nodes: PrereqNode | null } }; effects: { system: { changes: { key: string; type: string; value: unknown }[] } }[] }
@@ -102,7 +102,7 @@ describe("the bonus editor", () => {
     for (const kind of kinds) {
       const change = NEW_CHANGE[kind];
       expect(kindOf(change)).toBe(kind);
-      expect(options(kind).map((o) => o.value)).toContain(String(change.type === "grant" ? change.value : change.key));
+      expect(options(kind).map((o) => o.value)).toContain(String(targetIsValue(kind) ? change.value : change.key));
       expect(describeChange(change)).not.toContain(change.key + " ");
     }
   });
@@ -111,8 +111,18 @@ describe("the bonus editor", () => {
       const kind = kindOf(c);
       expect(kind, d.name).not.toBeNull();
       const choice = c.key.includes("{choice}") ? (c.key.startsWith("skill") ? "skill" : "group") : null;
-      expect(options(kind ?? "bonus", choice).map((o) => o.value), d.name).toContain(String(c.type === "grant" ? c.value : c.key));
+      expect(options(kind ?? "bonus", choice).map((o) => o.value), d.name).toContain(String(targetIsValue(kind ?? "bonus") ? c.value : c.key));
+      if (kind === "swap") expect(swapOptions(c.key).map((o) => o.value), d.name).toContain(c.value);
     }
+  });
+  it("offers for every swap only what may stand in, and not the ability it already uses", () => {
+    for (const { value } of options("swap")) {
+      expect(swapOptions(value).length, value).toBeGreaterThan(0);
+      expect(swapOptions(value).filter((o) => !isSwap(value, o.value)), value).toEqual([]);
+    }
+    expect(swapOptions("swap.dt")).toEqual([{ value: "will", label: "Will Defense" }]);
+    expect(swapOptions("swap.defense.will").map((o) => o.value)).toEqual(["str", "dex", "con", "int", "cha"]);
+    expect(swapOptions("swap.skill.stealth").map((o) => o.value).filter((v) => ["dex", "stealth"].includes(v))).toEqual([]);
   });
   it("takes whole numbers, and formulas that give one at every level", () => {
     const evaluate = (s: string) => new Function("floor", `return ${s}`)(Math.floor) as unknown;

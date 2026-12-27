@@ -1,6 +1,6 @@
 import { describeChange, targetText } from "../effects/describe.ts";
-import { phaseOf } from "../effects/selectors.ts";
-import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, targetGroups, type ChangeKind } from "../effects/targets.ts";
+import { isSwap, phaseOf } from "../effects/selectors.ts";
+import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, swapOptions, targetGroups, targetIsValue, type ChangeKind } from "../effects/targets.ts";
 import { capital, changesOf, type StoredChange } from "./feat-info.ts";
 import { inTurn } from "./in-turn.ts";
 import { HolocronItemSheet } from "./item-sheet.ts";
@@ -19,12 +19,13 @@ export abstract class ChangesSheet extends HolocronItemSheet {
       const kind = kindOf(change);
       const id = `${effect.id}.${index}`;
       if (!kind) return { id, other: describeChange(change) };
-      const current = String(kind === "trained" || kind === "rule" ? change.value : change.key);
+      const current = String(targetIsValue(kind) ? change.value : change.key);
       const groups = targetGroups(kind, picks);
       // A key the editor does not offer (speed, a choice the item no longer has) stays until changed.
       if (!groups.some((g) => g.options.some((o) => o.value === current))) groups.unshift({ label: "Set now", options: [{ value: current, label: targetText(current) ?? current }] });
       return {
         id, amount: kind === "bonus" || kind === "dice" ? { value: String(change.value) } : null, typed: kind === "bonus" ? { type: change.bonusType, condition: change.condition } : null,
+        swap: kind === "swap" ? { options: swapOptions(change.key).map((o) => option(o.value, `using ${o.label}`, String(change.value))), scope: change.key.startsWith("swap.skill.") ? { text: change.condition } : null } : null,
         kinds: Object.entries(CHANGE_KINDS).map(([value, label]) => option(value, label, kind)),
         groups: groups.map((g) => ({ label: g.label, options: g.options.map((o) => option(o.value, capital(o.label), current)) })),
       };
@@ -57,10 +58,16 @@ export abstract class ChangesSheet extends HolocronItemSheet {
   }
 
   async #saveChange(id: string, part: string, value: string): Promise<void> {
-    const kind = changesOf(this.item as Item.Implementation).filter((c) => `${c.effect.id}.${c.index}` === id).map((c) => kindOf(c.change))[0];
+    const change = changesOf(this.item as Item.Implementation).find((c) => `${c.effect.id}.${c.index}` === id)?.change;
+    const kind = change && kindOf(change);
     if (!kind) return;
     if (part === "kind") return this.#writeChange(id, { ...NEW_CHANGE[value as ChangeKind], bonusType: "", condition: "" });
-    if (part === "target") return this.#writeChange(id, kind === "trained" || kind === "rule" ? { value } : { key: value });
+    // A new target may not take what stood in for the old one, and only a skill's swap has a condition.
+    if (part === "target" && kind === "swap") {
+      return this.#writeChange(id, { key: value, ...(isSwap(value, change.value) ? {} : { value: swapOptions(value)[0]?.value }), ...(value.startsWith("swap.skill.") ? {} : { condition: "" }) });
+    }
+    if (part === "with") return this.#writeChange(id, { value });
+    if (part === "target") return this.#writeChange(id, targetIsValue(kind) ? { value } : { key: value });
     if (part === "bonusType" || part === "condition") return this.#writeChange(id, { [part]: value });
     if (part !== "amount" || (kind !== "bonus" && kind !== "dice")) return;
     const amount = readAmount(kind, value, (expression) => Roll.safeEval(expression));

@@ -54,7 +54,7 @@ export function addsContext(item: Item.Implementation, owner: Actor.Implementati
   const { choice } = fieldsOf(item);
   return changesOf(item).map(({ effect, change }) => {
     const key = fillChoice(change.key, choice);
-    const why = effect.disabled ? "Switched off" : idle ? idle : key === null ? "Waits for the choice above" : change.type === "bonus" && change.condition ? "Listed with the total, not added to it" : "";
+    const why = effect.disabled ? "Switched off" : idle ? idle : key === null ? "Waits for the choice above" : !change.condition ? "" : change.type === "bonus" ? "Listed with the total, not added to it" : "Offered when you roll the skill";
     return { text: capital(describeChange({ ...change, key: key ?? change.key })), why: owner ? why : "", counts: Boolean(owner) && !why };
   });
 }

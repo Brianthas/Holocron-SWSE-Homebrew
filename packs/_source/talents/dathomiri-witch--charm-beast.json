@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "wbew02tVCZ29EcnD",
+      "_key": "!items.effects!7O94WijV0oz4i2rd.wbew02tVCZ29EcnD",
+      "name": "Charm Beast",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.persuasion",
+            "type": "grant",
+            "value": "useTheForce",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "change a beast's Attitude"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

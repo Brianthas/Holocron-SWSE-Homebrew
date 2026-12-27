@@ -1,5 +1,5 @@
 import type { Modifier } from "../rules/modifiers.ts";
-import { fillChoice, isGrantKind, isSelector, type GrantKind } from "./selectors.ts";
+import { fillChoice, isGrantKind, isSelector, isSwap, type GrantKind } from "./selectors.ts";
 
 /**
  * Holocron's Active Effect change types. None writes data: each adds to a collection on the actor's
@@ -7,13 +7,14 @@ import { fillChoice, isGrantKind, isSelector, type GrantKind } from "./selectors
  *
  *   bonus  key: a selector ("defense.reflex"), value: a number or a formula ("@level"); bonusType
  *          and condition optional, and `against`, the creatures the condition names.
- *   grant  key: a grant kind ("skill.trained"), value: what is granted ("stealth").
+ *   grant  key: a grant kind ("skill.trained"), value: what is granted ("stealth"). A swap
+ *          ("swap.defense.will", "cha") may have a condition, the uses of a skill it covers.
  *   dice   key: a damage selector ("damage.unarmed"), value: extra dice of the weapon's size.
  *
  * All three run in the "derived" phase, which CharacterModel.prepareDerivedData applies once
  * ability scores and levels exist. A change naming a key outside the grammar is reported and skipped.
  */
-export interface Grant { value: string; label: string }
+export interface Grant { value: string; label: string; condition?: string }
 export interface ExtraDice { value: number; label: string }
 
 /** The collections the handlers fill, reset by the character model on every prepare. */
@@ -101,7 +102,8 @@ function applyGrant(target: Target, change: Change): void {
   if (!isGrantKind(change.key)) return report(target, change, "not a grant kind");
   const value = String(change.value ?? "").trim();
   if (!value) return report(target, change, "grants nothing");
-  (t.grants[change.key] ??= []).push({ value, label: label(change) });
+  if (change.key.startsWith("swap.") && !isSwap(change.key, value)) return report(target, change, "cannot stand in for that");
+  (t.grants[change.key] ??= []).push({ value, label: label(change), ...(change.condition ? { condition: change.condition } : {}) });
 }
 
 function applyDice(target: Target, change: Change): void {

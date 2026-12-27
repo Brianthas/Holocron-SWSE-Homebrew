@@ -30,7 +30,31 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mWYxRSeca2Ocefjm",
+      "_key": "!items.effects!fbLXzCpztT5RXnK0.mWYxRSeca2Ocefjm",
+      "name": "Physically Intimidating",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.persuasion",
+            "type": "grant",
+            "value": "str",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "to Intimidate"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

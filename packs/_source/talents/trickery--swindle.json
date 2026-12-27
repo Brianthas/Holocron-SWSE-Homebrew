@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zXH0wVrScFSOVv7e",
+      "_key": "!items.effects!s81Ng8fCqcWbosh9.zXH0wVrScFSOVv7e",
+      "name": "Swindle",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.stealth",
+            "type": "grant",
+            "value": "deception",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "to Pick Pocket"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

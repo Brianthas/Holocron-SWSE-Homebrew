@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "w8p9zwoecrjzwj9s",
+      "_key": "!items.effects!WAkep83Bc98E0UNr.w8p9zwoecrjzwj9s",
+      "name": "Electronic Forgery",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.deception",
+            "type": "grant",
+            "value": "useComputer",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "forged documents only"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

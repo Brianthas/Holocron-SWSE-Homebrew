@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "h9NmG8XIucCbiail",
+      "_key": "!items.effects!XjhieLlAdHMm1bMU.h9NmG8XIucCbiail",
+      "name": "Trace",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.gatherInformation",
+            "type": "grant",
+            "value": "useComputer",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "with access to a computer network"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

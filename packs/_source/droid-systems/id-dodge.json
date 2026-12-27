@@ -11,7 +11,31 @@
     "requires": "",
     "installed": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "bUb7lHXaPhPZMFr7",
+      "_key": "!items.effects!V8EcbCcFIRQaV9DA.bUb7lHXaPhPZMFr7",
+      "name": "ID Dodge",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.useComputer",
+            "type": "grant",
+            "value": "deception",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on a security device that needs biometric identification"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

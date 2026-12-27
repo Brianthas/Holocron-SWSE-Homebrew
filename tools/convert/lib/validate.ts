@@ -4,7 +4,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
-import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, phaseOf } from "../../../src/effects/selectors.ts";
+import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
 import { BANNED_TREES, REMOVED_POWERS } from "../rules.ts";
 import { fileName } from "./pack.ts";
 import { pictureFile } from "./pictures.ts";
@@ -131,7 +131,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
         // character.ts derives ability scores between the two phases.
         const phase = phaseOf(String(change["type"]), key);
         if (change["phase"] !== phase) fail(`${at}: phase ${JSON.stringify(change["phase"])}, expected "${phase}"`);
-        if (typeof change["condition"] !== "string" || (change["type"] !== "bonus" && change["condition"])) fail(`${at}: only a bonus takes a condition`);
+        if (typeof change["condition"] !== "string" || (change["type"] !== "bonus" && !key.startsWith("swap.skill.") && change["condition"])) fail(`${at}: only a bonus or a skill's swap takes a condition`);
         if (typeof bonusType !== "string" || (change["type"] !== "bonus" && bonusType)) fail(`${at}: only a bonus takes a bonus type`);
         switch (change["type"]) {
           case "bonus":
@@ -148,6 +148,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
             if (!isGrantKind(key)) fail(`${at}: not a grant kind (src/effects/selectors.ts)`);
             else if (key === "skill.trained" && !(SKILL_KEYS as readonly unknown[]).includes(value)) fail(`${at}: "${String(value)}" is not a skill key`);
             else if (key === "flag" && !(GRANT_FLAGS as readonly unknown[]).includes(value)) fail(`${at}: no code reads the flag "${String(value)}"`);
+            else if (key.startsWith("swap.") && !isSwap(key, value)) fail(`${at}: "${String(value)}" cannot stand in for it`);
             break;
           case "dice":
             if (!key.startsWith("damage.") || !isSelector(key)) fail(`${at}: not a damage selector`);

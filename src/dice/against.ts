@@ -52,10 +52,10 @@ export const denialsUsed = (attacker: Actor.Implementation, targets: readonly st
 /**
  * What Reflex loses to a denied Dexterity bonus: "you lose your Dexterity bonus (but not a penalty)
  * to your Reflex Defense" (core rulebook p145). Worn armor's number stands in the Dexterity term, so
- * it is what is lost (rulings.md, Combat).
+ * it is what is lost (rulings.md, Combat), down to another ability that may stand in (rules/swaps.ts).
  */
 export const dexterityLost = (target: Actor.Implementation): number =>
-  Math.max(0, (target.system as Partial<CharacterModel>).reflexDexterity ?? 0);
+  (target.system as Partial<CharacterModel>).reflexDexterity ?? 0;
 
 /** After the attack card: a used denial switches off, and stays on the attacker as a record until its duration ends. */
 export async function spendDenials(used: readonly { effect: ActiveEffect.Implementation }[]): Promise<void> {

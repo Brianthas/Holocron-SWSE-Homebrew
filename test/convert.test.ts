@@ -126,11 +126,10 @@ describe("feat change keys", () => {
     FEAT_KEYS[key]?.(value, ctx);
     return ctx;
   };
-  it("map a flat defense bonus, and drop the fork's ability-swap formula", () => {
+  it("map a flat defense bonus, and the fork's ability-swap formula to a swap", () => {
     expect(run("willDefenseBonus", "1").changes).toEqual([{ key: "defense.will", type: "bonus", value: 1, phase: "derived", bonusType: "", condition: "" }]);
     const swap = run("willDefenseBonus", "MAX(@WISMOD, @CHAMOD) - @WISMOD");
-    expect(swap.changes).toEqual([]);
-    expect(swap.dropped).toHaveLength(1);
+    expect(swap.changes).toEqual([{ key: "swap.defense.will", type: "grant", value: "cha", phase: "derived", bonusType: "", condition: "" }]);
   });
   it("fail a value the mapping does not expect", () => {
     expect(run("willDefenseBonus", "1d4").failed).toHaveLength(1);

@@ -173,7 +173,10 @@ describe("the validator's effect and change checks", () => {
   });
   it("rejects a condition or bonus type on a change that is not a bonus", () => {
     const grant = (d: Doc) => d.effects[0].system.changes[0];
-    expect(broken("feats/extended-capacity.json", (d) => { grant(d).condition = "while carrying"; })).toEqual(['feats/extended-capacity.json: change "flag": only a bonus takes a condition']);
+    expect(broken("feats/extended-capacity.json", (d) => { grant(d).condition = "while carrying"; })).toEqual(['feats/extended-capacity.json: change "flag": only a bonus or a skill\'s swap takes a condition']);
+    expect(broken("feats/extended-capacity.json", (d) => { Object.assign(grant(d), { key: "swap.skill.stealth", value: "useTheForce", condition: "at night" }); })).toEqual([]);
+    expect(broken("feats/extended-capacity.json", (d) => { Object.assign(grant(d), { key: "swap.defense.will", value: "stealth" }); }))
+      .toEqual(['feats/extended-capacity.json: change "swap.defense.will": "stealth" cannot stand in for it']);
     expect(broken("feats/extended-capacity.json", (d) => { grant(d).bonusType = "equipment"; })).toEqual(['feats/extended-capacity.json: change "flag": only a bonus takes a bonus type']);
   });
   it("rejects a grant kind, skill or flag nothing reads", () => {

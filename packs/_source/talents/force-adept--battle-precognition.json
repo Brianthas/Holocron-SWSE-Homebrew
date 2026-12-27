@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "lZtNu1hGxpsdf34Y",
+      "_key": "!items.effects!PKTyaTLUiRxwlaze.lZtNu1hGxpsdf34Y",
+      "name": "Battle Precognition",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.defense.reflex",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

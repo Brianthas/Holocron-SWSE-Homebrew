@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "fN3D1f7NCH0usXIf",
+      "_key": "!items.effects!LumwOVihav963xse.fN3D1f7NCH0usXIf",
+      "name": "Body Control",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.defense.fortitude",
+            "type": "grant",
+            "value": "cha",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

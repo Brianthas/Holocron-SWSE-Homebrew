@@ -105,8 +105,9 @@ describe("armor and DT+5 (rulings.md, Combat; house armor table)", () => {
     expect(defense({ heroicLevel: 1, ability: worn, points: 0 }).total).toBe(15);
   });
   it("makes DT+5 Fortitude + 5, plus DT bonuses", () => {
-    expect(maneuverDefense(14).total).toBe(19);
-    expect(maneuverDefense(14, [untyped("Improved Damage Threshold", 5)]).total).toBe(24);
+    const fortitude = { label: "Fortitude", mod: 14 };
+    expect(maneuverDefense(fortitude).total).toBe(19);
+    expect(maneuverDefense(fortitude, [untyped("Improved Damage Threshold", 5)]).total).toBe(24);
   });
 });
 

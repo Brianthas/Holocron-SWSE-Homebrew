@@ -8,7 +8,7 @@ import { SKILLS } from "../../../src/config/skills.ts";
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { actionCost } from "../action-cost.ts";
 import {
-  attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges, shortDescriptionCarry,
+  attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges, shortDescriptionCarry, skillSwap, swap,
   SAYS_REPEATABLE, type ChangeOut, type Context, type Mapper, type Prerequisite,
 } from "../lib/changes.ts";
 import { cleanDescription } from "../lib/html.ts";
@@ -56,6 +56,34 @@ export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: strin
     changes: [grant("flag", "ataru")],
     source: 'its text: "When you wield a Lightsaber two-handed, you may apply double your Dexterity bonus (instead of double your Strength bonus) to the damage."',
   },
+  "Intuit Danger": {
+    changes: [swap("swap.defense.reflex", "wis")],
+    source: 'its text: "You may substitute your Wisdom modifier for your Dexterity modifier when determining your Reflex Defense."',
+  },
+  "Interrogator": {
+    changes: [swap("swap.skill.persuasion", "treatInjury", "to change an adjacent creature's Attitude, or to Intimidate it")],
+    source: 'its text: "You can use your Treat Injury modifier on a Persuasion check made to change a creature\'s Attitude, or to Intimidate. You must be adjacent to your target"',
+  },
+  "Swindle": {
+    changes: [swap("swap.skill.stealth", "deception", "to Pick Pocket")],
+    source: 'its text: "You can substitute Deception checks for Stealth checks made to Pick Pocket."',
+  },
+  "Trace": {
+    changes: [swap("swap.skill.gatherInformation", "useComputer", "with access to a computer network")],
+    source: 'its text: "You can substitute your Use Computer Skill for any Gather Information check as long as you have access to a computer network."',
+  },
+  "Virus": {
+    changes: [swap("swap.skill.mechanics", "useComputer", "to disable a computerized device")],
+    source: 'its text: "You can substitute a Use Computer check for a Mechanics check when disabling a computerized device."',
+  },
+  "Hyperspace Savant": {
+    changes: [swap("swap.skill.useComputer", "pilot", "to Astrogate, or Use Sensors while you pilot")],
+    source: 'its text: "You can substitute your Pilot skill for the Use Computer check made to Astrogate, or Use Sensors while you are the Pilot of a Vehicle."',
+  },
+  "Instinctive Navigation": {
+    changes: [swap("swap.skill.useComputer", "useTheForce", "to Astrogate, or Use Sensors while you pilot")],
+    source: 'its text: "You can substitute your Use the Force skill for any Use Computer check made to Astrogate or Use Sensors while you are the Pilot of a Vehicle."',
+  },
   "Opportunity Fire": {
     changes: [bonus("attack.opportunity.group.rifles", 2)],
     source: 'its text: "You gain a +2 bonus on Attacks of Opportunity made with Rifles."',
@@ -101,8 +129,8 @@ export const TALENT_KEYS: Record<string, Mapper> = {
   skillBonus: exact("str:5", (_v, ctx) => { for (const skill of STR_SKILLS) ctx.changes.push(bonus(`skill.${skill}`, 5)); }),
   carryCapacityMultiplier: exact("2", (_v, ctx) => ctx.changes.push(grant("flag", "extendedCapacity"))),
   skillReRoll: dropped("rerolls are text until the roll dialog applies them"),
-  skillSubstitution: dropped(`skill substitution is ${CARD}`),
-  skillSubstitutionAlways: dropped(`skill substitution is ${CARD}`),
+  skillSubstitution: skillSwap,
+  skillSubstitutionAlways: skillSwap,
   action: dropped("a summary of the description; the cost is read off the text (action-cost.ts)"),
   note: dropped("a summary of the description"),
   // Usually a flattened copy of the description; shortDescriptionCarry checks it below.

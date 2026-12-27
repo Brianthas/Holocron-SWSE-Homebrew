@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "562m8REDOAVlKtJG",
+      "_key": "!items.effects!ctNua0phLJ2FNtdn.562m8REDOAVlKtJG",
+      "name": "Hyperspace Savant",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.useComputer",
+            "type": "grant",
+            "value": "pilot",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "to Astrogate, or Use Sensors while you pilot"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

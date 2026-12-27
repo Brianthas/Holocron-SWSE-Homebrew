@@ -119,7 +119,7 @@
   .change .kind { grid-column: 2; }
   .change .other { grid-column: 1 / 4; font-size: 13px; }
   .change .x { grid-column: 4; }
-  .change .bonus-type { grid-column: 1 / 3; }
+  .change :is(.bonus-type, .with) { grid-column: 1 / 3; }
   .change .condition { grid-column: 3 / 5; }
   .band-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 28px; gap: 6px; }
   button.x, button.add { width: auto; min-height: 0; border: 1px solid var(--hc-border); border-radius: 5px; background: none; color: var(--hc-muted); font: 600 12px var(--hc-font-body); cursor: pointer; &:hover { color: var(--hc-text); border-color: var(--hc-accent); } }

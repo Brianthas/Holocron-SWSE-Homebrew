@@ -1,9 +1,9 @@
 import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../../config/abilities.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../../config/skills.ts";
 import { REFLEX_SIZE_MODIFIER, SIZES, type SizeKey } from "../../config/sizes.ts";
-import type { EffectTargets } from "../../effects/changes.ts";
+import type { EffectTargets, Grant } from "../../effects/changes.ts";
 import { FLAT_FOOTED } from "../../config/conditions.ts";
-import type { GrantFlag } from "../../effects/selectors.ts";
+import type { GrantFlag, SwapKind } from "../../effects/selectors.ts";
 import { TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
@@ -14,7 +14,7 @@ import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
 import { CHECK_PENALTY_SKILLS, armorProficient, isProficient, notProficient, weaponGroups } from "../../rules/proficiency.ts";
 import { fullAttack, MULTIATTACK, pickedWeapons, shotoPair, type FullAttackWeapon } from "../../rules/full-attack.ts";
-import { DEFENSES, defense, maneuverDefense, reflexAbilityTerm, type DefenseKey } from "../../rules/defenses.ts";
+import { DEFENSES, DEFENSE_ABILITY, DEFENSE_LABELS, defense, maneuverDefense, reflexAbilityTerm, type DefenseKey } from "../../rules/defenses.ts";
 import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import {
   POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
@@ -22,6 +22,7 @@ import {
 import { skill } from "../../rules/skills.ts";
 import { attackPenalties, cannotReact, conditionsOf, dexterityDenied, SCORE_ZERO, stopped } from "../../rules/conditions.ts";
 import { speeds, type Speed } from "../../rules/speed.ts";
+import { bestTerm, highest, reflexTerm, standIn, type ScopedSwap, type Term } from "../../rules/swaps.ts";
 import { UNARMED_ID, unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
 /**
@@ -138,7 +139,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare grants: EffectTargets["grants"];
   declare dice: EffectTargets["dice"];
   declare defenses: Record<DefenseKey, Breakdown>;
-  /** Reflex's Dexterity term: the DEX modifier, or what worn armor puts in its place (dice/against.ts takes it off). */
+  /** What a denied Dexterity bonus would take off Reflex as it stands (dice/against.ts takes it off). */
   declare reflexDexterity: number;
   /** Weapon groups the character is proficient with, and whether it is with armor (rules/proficiency.ts). */
   declare weaponGroups: ReadonlySet<string>;
@@ -146,6 +147,10 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   /** DT+5: the Defense against forced movement, grapple and disarm. */
   declare maneuver: Breakdown;
   declare skillTotals: Record<SkillKey, Breakdown>;
+  /** The ability each skill adds: its own, or a higher one that may stand in for it (Charismatic Force). */
+  declare skillAbilities: Record<SkillKey, AbilityKey>;
+  /** Swaps that cover only some uses of a skill: the check dialog offers them. */
+  declare skillSwaps: Record<SkillKey, ScopedSwap[]>;
   /** Trained skills the character may mark (rulings.md, Skills), and how many are marked by hand. */
   declare trainedSkillsAllowed: Breakdown;
   declare trainedSkillsMarked: number;
@@ -197,6 +202,49 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
   hasFlag(flag: GrantFlag): boolean {
     return (this.grants["flag"] ?? []).some((g) => g.value === flag);
+  }
+
+  /** What effects let stand in for a statistic: always, or with `scoped` for some of its uses. */
+  private swaps(kind: SwapKind, scoped = false): Grant[] {
+    return (this.grants[kind] ?? []).filter((g) => Boolean(g.condition) === scoped);
+  }
+
+  /** The ability terms that may stand in for a Defense's own, named with what allows each. */
+  private swapTerms(kind: SwapKind): (Term & { source: string })[] {
+    return this.swaps(kind).map((g) => ({ label: `${ABILITY_LABELS[g.value as AbilityKey]} (${g.label})`, mod: this.scores[g.value as AbilityKey].mod, source: g.label }));
+  }
+
+  /**
+   * Skill totals, with what stands in for each. A skill used for another gives the modifier it has before
+   * any skill stands in for it, so swaps do not chain.
+   */
+  private prepareSkills(checkPenalty: Modifier[]): void {
+    const isAbility = (v: string): v is AbilityKey => (ABILITIES as readonly string[]).includes(v);
+    const withAbility = (key: SkillKey, ability: Term) => skill({
+      level: this.level,
+      trained: this.isTrained(key),
+      ability,
+      bonuses: [...(this.modifiers["skill.all"] ?? []), ...(this.modifiers[`skill.${key}`] ?? []), ...(CHECK_PENALTY_SKILLS.includes(key) ? checkPenalty : [])],
+    });
+    const perSkill = <T>(value: (key: SkillKey) => T) => Object.fromEntries(SKILL_KEYS.map((key) => [key, value(key)])) as Record<SkillKey, T>;
+    const abilities = perSkill((key) => {
+      const own = { key: SKILLS[key].ability as AbilityKey, ...this.abilityTerm(SKILLS[key].ability) };
+      return highest(own, this.swaps(`swap.skill.${key}`).filter((g) => isAbility(g.value))
+        .map((g) => ({ key: g.value as AbilityKey, label: `${ABILITY_LABELS[g.value as AbilityKey]} (${g.label})`, mod: this.scores[g.value as AbilityKey].mod })), (t) => t.mod);
+    });
+    this.skillAbilities = perSkill((key) => abilities[key].key);
+    const own = perSkill((key) => withAbility(key, abilities[key]));
+    const other = (g: Grant) => standIn(SKILLS[g.value as SkillKey].label, g.label, own[g.value as SkillKey]);
+    this.skillTotals = perSkill((key) => highest(own[key], this.swaps(`swap.skill.${key}`).filter((g) => !isAbility(g.value)).map(other), (b) => b.total));
+    this.skillSwaps = perSkill((key) => this.swaps(`swap.skill.${key}`, true)
+      // "any Knowledge skill you are not Trained in".
+      .filter((g) => g.label !== "Insight of the Force" || !this.isTrained(key))
+      .map((g) => ({
+        source: g.label, scope: g.condition ?? "",
+        ...(isAbility(g.value)
+          ? { label: `${SKILLS[key].label} with ${ABILITY_LABELS[g.value]}`, skill: withAbility(key, { label: `${ABILITY_LABELS[g.value]} (${g.label})`, mod: this.scores[g.value].mod }) }
+          : { label: SKILLS[g.value as SkillKey].label, skill: other(g) }),
+      })));
   }
 
   /** What tree access is computed from: the classes taken with their trees, Force Sensitivity, and the stored choices. */
@@ -384,7 +432,6 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     if (this.hpStatus) (this.parent as Actor.Implementation).statuses.add(this.hpStatus);
     this.conditions = conditionsOf((this.parent as Actor.Implementation).statuses);
 
-    const DEFENSE_ABILITY: Record<DefenseKey, AbilityKey> = { reflex: "dex", fortitude: "con", will: "wis" };
     // One suit of armor counts. The sheet's Worn button takes the others off; two can still arrive worn.
     const suits = items.filter((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
     const worn = suits[0];
@@ -395,39 +442,35 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
       return { name: worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod } : null, flat: r.flat };
     })() : null;
-    // Conditions: Helpless and Unconscious replace the ability term, the others take off a bonus and leave a penalty.
+    // Conditions: Helpless and Unconscious replace the ability term, whatever stands in for it; the others take off
+    // a bonus and leave a penalty.
     const talent = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
     const helpless = this.conditions.has("helpless");
     const unconscious = this.conditions.has("unconscious");
     const denied = helpless ? null : dexterityDenied(this.conditions, talent("Uncanny Dodge I"));
-    const reflexTerm = helpless ? { label: "Helpless (DEX 0)", mod: SCORE_ZERO } : reflexAbilityTerm({ label: ABILITY_LABELS.dex, mod: this.scores.dex.mod }, armor);
-    const lost = denied ? Math.max(0, reflexTerm.mod) : 0;
+    // Intuit Danger: "Any condition that would cause you to be denied your Dexterity modifier to Reflex Defense causes
+    // you to be denied your Wisdom modifier as well."
+    const { term: reflex, lost, atRisk } = helpless ? { term: { label: "Helpless (DEX 0)", mod: SCORE_ZERO }, lost: 0, atRisk: 0 } : reflexTerm(
+      { ...reflexAbilityTerm(this.abilityTerm("dex"), armor), deniable: true },
+      this.swapTerms("swap.defense.reflex").map((t) => ({ ...t, deniable: t.source === "Intuit Danger" })), Boolean(denied));
     this.defenseConditions = { ...(helpless ? { reflex: "Helpless" } : denied ? { reflex: denied } : {}), ...(unconscious ? { will: "Unconscious" } : {}) };
     this.defenses = Object.fromEntries(DEFENSES.map((d) => {
-      const a = DEFENSE_ABILITY[d];
-      const term = d === "will" && unconscious ? { label: "Unconscious (WIS 0)", mod: SCORE_ZERO } : { label: ABILITY_LABELS[a], mod: this.scores[a].mod };
+      const term = d === "will" && unconscious ? { label: "Unconscious (WIS 0)", mod: SCORE_ZERO } : bestTerm(this.abilityTerm(DEFENSE_ABILITY[d]), this.swapTerms(`swap.defense.${d}`));
       return [d, defense({
         heroicLevel: this.heroicLevel,
-        ability: d === "reflex" ? reflexTerm : term,
+        ability: d === "reflex" ? reflex : term,
         points: this.defensePoints[d],
         size: d === "reflex" ? REFLEX_SIZE_MODIFIER[this.size] : 0,
         bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? [...this.deflection(), ...(denied && lost ? [untyped(denied, -lost)] : [])] : [])],
       })];
     })) as Record<DefenseKey, Breakdown>;
-    this.reflexDexterity = reflexTerm.mod - lost;
-    this.maneuver = maneuverDefense(this.defenses.fortitude.total, this.modifiers["dt"] ?? []);
+    this.reflexDexterity = atRisk;
+    this.maneuver = maneuverDefense(
+      bestTerm({ label: DEFENSE_LABELS.fortitude, mod: this.defenses.fortitude.total }, this.swaps("swap.dt").map((g) => ({ label: `${DEFENSE_LABELS.will} (${g.label})`, mod: this.defenses.will.total }))),
+      this.modifiers["dt"] ?? []);
 
     const checkPenalty = (worn?.system as { armorCheckPenalty?: number } | undefined)?.armorCheckPenalty ?? 0;
-    this.skillTotals = Object.fromEntries(SKILL_KEYS.map((key) => {
-      const a = SKILLS[key].ability;
-      return [key, skill({
-        level: this.level,
-        trained: this.isTrained(key),
-        ability: { label: ABILITY_LABELS[a], mod: this.scores[a].mod },
-        bonuses: [...(this.modifiers["skill.all"] ?? []), ...(this.modifiers[`skill.${key}`] ?? []),
-          ...(checkPenalty && CHECK_PENALTY_SKILLS.includes(key) ? [untyped(`${worn?.name} check penalty`, -checkPenalty)] : [])],
-      })];
-    })) as Record<SkillKey, Breakdown>;
+    this.prepareSkills(checkPenalty ? [untyped(`${worn?.name} check penalty`, -checkPenalty)] : []);
 
     const droid = (speciesData as { droid?: boolean } | undefined)?.droid === true;
     this.speeds = speeds({

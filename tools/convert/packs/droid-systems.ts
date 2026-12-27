@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../../../src/config/droids.ts";
-import { attachEffect, bonus } from "../lib/changes.ts";
+import { attachEffect, bonus, swap } from "../lib/changes.ts";
 import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
@@ -104,10 +104,15 @@ function convertOne(doc: SourceDoc, sourcePack: string, report: Report): OutputD
     description = `<p>${prerequisite.text ?? ""}</p>`;
     requires = (prerequisite.children ?? []).map((c) => c.text ?? "").join(" or ");
   }
-  return itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "droidSystem", {
+  const seed = `${PACK}:${slugify(doc.name)}`;
+  const item = itemDoc(seed, doc.name, "droidSystem", {
     description, group, cost: String(doc.system["cost"] ?? ""), requires,
     installed: false,
   }, doc, { sourceBook: String(doc.system["source"] ?? "") || cleaned.sourceBook });
+  // "allows the Droid to use a Deception check instead of a Use Computer check on any security device that
+  // requires organic biometric identification."
+  if (doc.name === "ID Dodge") attachEffect(item, seed, [swap("swap.skill.useComputer", "deception", "on a security device that needs biometric identification")]);
+  return item;
 }
 
 export function convertDroidSystems(report: Report): OutputDoc[] {

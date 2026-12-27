@@ -1,3 +1,4 @@
+import type { AbilityKey } from "../config/abilities.ts";
 import { total, untyped, type Breakdown, type Modifier } from "./modifiers.ts";
 
 export const DEFENSES = ["reflex", "fortitude", "will"] as const;
@@ -5,9 +6,12 @@ export type DefenseKey = (typeof DEFENSES)[number];
 
 export const DEFENSE_LABELS: Record<DefenseKey, string> = { reflex: "Reflex", fortitude: "Fortitude", will: "Will" };
 
+/** The ability each Defense adds (core rulebook p145); a feat or talent can let another stand in (rules/swaps.ts). */
+export const DEFENSE_ABILITY: Record<DefenseKey, AbilityKey> = { reflex: "dex", fortitude: "con", will: "wis" };
+
 export interface DefenseInputs {
   heroicLevel: number;
-  /** The ability term: DEX for Reflex, CON for Fortitude, WIS for Will. */
+  /** The ability term: the Defense's own (DEFENSE_ABILITY), or what stands in for it. */
   ability: { label: string; mod: number };
   /** Defense points assigned to this defense (episode-vii: they replace the class bonus). */
   points: number;
@@ -32,10 +36,10 @@ export function reflexAbilityTerm(dex: { label: string; mod: number }, armor: Ar
 /**
  * DT+5, the Defense against forced movement, grapple and disarm: Fortitude + 5, with no size term,
  * plus any bonuses to DT (rulings.md, Combat; episode-vii: "Damage Threshold at +5 is the Defense
- * used to oppose various combat maneuvers").
+ * used to oppose various combat maneuvers"). `from` is Fortitude, or Will with Fight Through Pain.
  */
-export function maneuverDefense(fortitude: number, bonuses: readonly Modifier[] = []): Breakdown {
-  return total([untyped("Fortitude", fortitude), untyped("DT+5", 5), ...bonuses]);
+export function maneuverDefense(from: { label: string; mod: number }, bonuses: readonly Modifier[] = []): Breakdown {
+  return total([untyped(from.label, from.mod), untyped("DT+5", 5), ...bonuses]);
 }
 
 /**

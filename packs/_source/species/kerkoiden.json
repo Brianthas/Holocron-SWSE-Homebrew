@@ -22,7 +22,39 @@
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "5Cd9BGiVLauNtuDO",
+      "_key": "!items.effects!Ua1sx28MADwBvyNV.5Cd9BGiVLauNtuDO",
+      "name": "Social Cunning",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.deception",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          },
+          {
+            "key": "swap.skill.persuasion",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

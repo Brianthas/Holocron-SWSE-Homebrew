@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "6yhvP0g50lMkuB4Q",
+      "_key": "!items.effects!uQ8o5jlcFCtlHyIj.6yhvP0g50lMkuB4Q",
+      "name": "Blend In",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.deception",
+            "type": "grant",
+            "value": "stealth",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "Deceptive Appearance only"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

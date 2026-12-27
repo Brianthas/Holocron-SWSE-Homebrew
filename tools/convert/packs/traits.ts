@@ -5,7 +5,7 @@
 // and the fork's stored values are checked against it. Every fork change key is mapped or dropped
 // with a reason; an unmapped key fails the run.
 
-import { bonus, grant, type ChangeOut } from "../lib/changes.ts";
+import { bonus, grant, swap, swapValue, type ChangeOut } from "../lib/changes.ts";
 import type { Report, SourceDoc } from "../lib/pack.ts";
 
 const PACK = "species";
@@ -21,6 +21,18 @@ const HOUSE_TRAIT_CHANGES: Record<string, { changes: ChangeOut[]; source: string
   "Ancient Knowledge": {
     changes: [grant("flag", "ancientKnowledge")],
     source: 'its text: "Beings reduce the penalty for not being proficient in a weapon from -5 to -2"',
+  },
+  "Logical Reasoning": {
+    changes: [swap("swap.skill.persuasion", "int")],
+    source: 'its text: "A being can use their Intelligence modifier in place of their Charisma modifier on Persuasion checks."',
+  },
+  "Social Cunning": {
+    changes: [swap("swap.skill.deception", "wis"), swap("swap.skill.persuasion", "wis")],
+    source: 'its text: "Beings may use their Wisdom modifier in place of their Charisma modifier for determining their bonus on Deception and Persuasion checks."',
+  },
+  "Physically Intimidating": {
+    changes: [swap("swap.skill.persuasion", "str", "to Intimidate")],
+    source: 'its text: "Beings use their Strength modifier instead of their Charisma modifier for Persuasion checks made to Intimidate others."',
   },
 };
 
@@ -42,7 +54,7 @@ const DROPPED: Record<string, string> = {
   baseCharisma: "Republic Clone's set ability array is entered on the sheet (M1)",
 };
 
-const DEFENSE_KEYS: Record<string, string> = { fortitudeDefenseBonus: "fortitude", reflexDefenseBonus: "reflex", willDefenseBonus: "will", damageThresholdBonus: "dt" };
+const DEFENSE_KEYS: Record<string, "fortitude" | "reflex" | "will" | "dt"> = { fortitudeDefenseBonus: "fortitude", reflexDefenseBonus: "reflex", willDefenseBonus: "will", damageThresholdBonus: "dt" };
 /**
  * A standing bonus to a Defense or the Damage Threshold, as the trait texts write one: "a +2 Species
  * bonus to their Will Defense against ...", "a -5 penalty to their Fortitude Defense to resist ...",
@@ -52,7 +64,6 @@ const DEFENSE_KEYS: Record<string, string> = { fortitudeDefenseBonus: "fortitude
  * a standing bonus and does not match.
  */
 const DEFENSE_CLAUSE = /([+-]\d+) (?:(Species|Natural Armor) )?(?:bonus|penalty) to (?:(all their Defenses)|their (Fortitude|Reflex|Will) Defense|(their Damage Threshold))((?: (?:against|to resist|when) [^.]+?)?)(?=\.| and a [+-]\d)/g;
-const SWAP = /^MAX\(@\w+, ?@\w+\) - @\w+$/;
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 const changesOf = (doc: SourceDoc | undefined) => {
@@ -69,7 +80,8 @@ export function traitChanges(name: string, traitDoc: SourceDoc | undefined, desc
   for (const change of changesOf(traitDoc)) {
     const defense = DEFENSE_KEYS[change.key];
     if (defense) {
-      if (SWAP.test(String(change.value))) report.note("dropped: ability swap (explicit code, not a bonus)", `${species.name}: ${name}`);
+      const other = swapValue(change.value);
+      if (other) out.push(swap(defense === "dt" ? "swap.dt" : `swap.defense.${defense}`, other));
       else forkDefenses.push(`${defense} ${Number(change.value)}`);
     } else if (change.key === "naturalArmorReflexDefenseBonus") {
       // The amount is in the linked name; the text: "A being gains a Natural Armor bonus to their Reflex Defense."

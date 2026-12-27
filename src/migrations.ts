@@ -15,12 +15,19 @@ interface Migration {
 
 type Update = { _id: string | null; system?: object; img?: string };
 
+/** Every actor holding items: the world's, then unlinked tokens' own, whose items are the only ones left once the actors they came from are done. */
+const actorsWithCopies = () => [...game.actors ?? [], ...[...game.scenes ?? []].flatMap((scene) => scene.tokens.contents).filter((t) => !t.actorLink && t.actor).map((t) => t.actor)];
+
+/** The world's items, then every actor's, each list read when its turn comes. */
+function* itemCollections(): Generator<Item.Implementation[]> {
+  yield [...game.items as unknown as Iterable<Item.Implementation>];
+  for (const actor of actorsWithCopies()) yield [...actor?.items as unknown as Iterable<Item.Implementation>];
+}
+
 /** Applies `updates` to the world's items, then to every character's, unlinked tokens' own characters included. */
 async function updateCopies(updates: (items: Iterable<Item.Implementation>) => Update[]): Promise<void> {
   await Item.updateDocuments(updates(game.items as unknown as Iterable<Item.Implementation>) as never);
-  // Actors before the unlinked tokens made from them, whose own items are then the only ones left.
-  const unlinked = [...game.scenes ?? []].flatMap((scene) => scene.tokens.contents).filter((t) => !t.actorLink && t.actor).map((t) => t.actor);
-  for (const actor of [...game.actors ?? [], ...unlinked]) {
+  for (const actor of actorsWithCopies()) {
     const changes = updates(actor?.items as unknown as Iterable<Item.Implementation>);
     if (changes.length) await actor?.updateEmbeddedDocuments("Item", changes as never);
   }
@@ -118,6 +125,28 @@ async function migrateReducesDual(): Promise<void> {
     item.type === "weapon" && names.has(item.name) && !(item.system as unknown as { reducesDual: boolean }).reducesDual ? [{ _id: item.id, system: { reducesDual: true } }] : []));
 }
 
+/**
+ * Migration 12: copies of the feats, talents, species and droid systems that let one ability or skill stand
+ * in for another take that effect from the compendium. They had none, so each did nothing.
+ */
+async function migrateSwaps(): Promise<void> {
+  type Effects = Iterable<{ toObject(): object; system: unknown }>;
+  const isSwapEffect = (e: { system: unknown }) => ((e.system as { changes?: { key: string }[] }).changes ?? []).some((c) => c.key.startsWith("swap."));
+  const swaps = new Map<string, object[]>();
+  for (const pack of ["holocron.feats", "holocron.talents", "holocron.species", "holocron.droid-systems"]) {
+    for (const doc of await game.packs?.get(pack)?.getDocuments() ?? []) {
+      const effects = [...(doc as unknown as { effects: Effects }).effects].filter(isSwapEffect);
+      if (effects.length) swaps.set(key(doc as never), effects.map((e) => e.toObject()));
+    }
+  }
+  for (const items of itemCollections()) {
+    for (const item of items) {
+      const effects = swaps.get(key(item));
+      if (effects && ![...(item.effects as unknown as Effects)].some(isSwapEffect)) await item.createEmbeddedDocuments("ActiveEffect", effects as never);
+    }
+  }
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -131,6 +160,7 @@ const MIGRATIONS: Migration[] = [
   { version: 9, label: "pictures of classes, equipment and droid systems", run: migratePictures("holocron.classes", "holocron.equipment", "holocron.droid-systems") },
   { version: 10, label: "pictures of species, Force techniques, secrets and regimens", run: migrateForceAndSpecies },
   { version: 11, label: "weapons that lower the two-weapon penalty", run: migrateReducesDual },
+  { version: 12, label: "abilities and skills that stand in for others", run: migrateSwaps },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

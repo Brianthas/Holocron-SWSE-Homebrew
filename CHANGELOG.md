@@ -526,6 +526,18 @@
 - Nothing stops a character that cannot act from rolling. Talents and powers that give a condition, bonuses
   against a flat-footed target (Sneak Attack, Cunning Attack), and an attack on a Dying character being a
   critical hit are played from their text.
+- Feats, talents and species traits that put one statistic in place of another now count: 47 of them, which were
+  text only. For Defenses: Force of Personality, Idealist, Strength of Conviction (Will), Predictive Defense, Battle
+  Precognition, Intuit Danger (Reflex), Resilient Strength, Body Control (Fortitude). Fight Through Pain
+  uses Will Defense for DT+5. The rest are skills, such as Force Stealth and a Houk's STR for Persuasion.
+  The higher value counts, and the sheet's breakdown names what it comes from.
+- A substitution for some uses of a skill only (Force Track, "to Track") is offered in the check dialog under
+  Roll with, starting on the highest. Shift+click rolls the skill's own modifier.
+- Charismatic Force, a new feat: Charisma in place of Wisdom for Use the Force and Force power damage. The highest
+  Dark Side Score stays on Wisdom.
+- An effect's change can be a substitution, picked on the item's window.
+- Characters made before this get the effects on the items they already have.
+- "You are considered trained" in those talents, Science Analyzer and Medical Analyzer are played from their text.
 
 ## 0.0.1 - 2026-11-01
 

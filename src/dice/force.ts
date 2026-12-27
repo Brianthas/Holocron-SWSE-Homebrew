@@ -3,7 +3,7 @@ import { ABILITY_LABELS } from "../config/abilities.ts";
 import { actionTag } from "../config/actions.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { POWER_DAMAGE, type PowerDefense } from "../config/power-damage.ts";
-import { SKILL_KEYS, SKILLS, type SkillKey } from "../config/skills.ts";
+import { SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
@@ -200,8 +200,9 @@ export async function rollPowerDamage(actor: Actor.Implementation, power: Item.I
     dice = await askSizeMoved(power, flag);
     if (!dice) return null;
   }
-  const ability = SKILLS.useTheForce.ability;
-  const mod = (actor.system as CharacterModel).scores[ability].mod;
+  const { skillAbilities, scores } = actor.system as CharacterModel;
+  const ability = skillAbilities.useTheForce;
+  const mod = scores[ability].mod;
   const formula = `${dice}${mod ? ` ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}[${ABILITY_LABELS[ability]}]` : ""}`;
   const crit = spec.critOnNatural20 === true && message.rolls[0]?.dice[0]?.total === 20;
   return postDamage(actor, {

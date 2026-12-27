@@ -28,6 +28,29 @@
   },
   "effects": [
     {
+      "_id": "szx66H3fG4H16KM0",
+      "_key": "!items.effects!e0RIUMdSKJV8luen.szx66H3fG4H16KM0",
+      "name": "Strength of Conviction",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.defense.will",
+            "type": "grant",
+            "value": "cha",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
       "_id": "YdajfBqUAKINUNge",
       "_key": "!items.effects!e0RIUMdSKJV8luen.YdajfBqUAKINUNge",
       "name": "Iron Will",

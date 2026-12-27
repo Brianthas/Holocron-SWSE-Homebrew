@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cPdCHN1BPtzIYgZy",
+      "_key": "!items.effects!sxUec4Ja8MdhEYhL.cPdCHN1BPtzIYgZy",
+      "name": "Cut the Red Tape",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.gatherInformation",
+            "type": "grant",
+            "value": "knowledgeBureaucracy",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

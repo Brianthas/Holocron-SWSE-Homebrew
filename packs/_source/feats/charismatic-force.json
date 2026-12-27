@@ -1,0 +1,50 @@
+{
+  "_id": "jYEGwANuIdaEVpnS",
+  "_key": "!items!jYEGwANuIdaEVpnS",
+  "name": "Charismatic Force",
+  "type": "feat",
+  "img": "systems/holocron/icons/feats/charismatic-force.webp",
+  "effects": [
+    {
+      "_id": "b9nzYNIkjCe9mwbN",
+      "_key": "!items.effects!jYEGwANuIdaEVpnS.b9nzYNIkjCe9mwbN",
+      "name": "Charismatic Force",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.useTheForce",
+            "type": "grant",
+            "value": "cha",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p><b>Effect:</b> You can use Charisma in place of Wisdom for the Force: for your Use the Force checks, and for the damage of your Force Powers.</p><p><b>Special:</b> Your maximum Dark Side Score is still half your Wisdom score.</p>",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "choice": "",
+    "choiceList": "",
+    "action": ""
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": ""
+    }
+  }
+}

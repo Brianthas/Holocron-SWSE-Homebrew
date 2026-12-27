@@ -112,6 +112,28 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - Trained skills available: the class taken at level 1 + Intelligence modifier + species features
   (bonus trained skills, Primitive +1) + feats (Skill Training).
 
+## One statistic in place of another
+
+Force of Personality (CHA for Will Defense), Predictive Defense (INT for Reflex), Fight Through Pain (Will
+Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and the others like them.
+
+- The Defense talents (Battle Precognition, Body Control, Idealist) work as Force of Personality does.
+- A substitution for a whole skill applies by itself. One for some uses of a skill ("to Track") is offered when the
+  skill is rolled, with its scope shown and the highest picked. Initiative's always apply by themselves.
+- Substitutions do not chain: a skill used for another gives the modifier it has before anything stands in for it.
+
+My readings, not yet confirmed:
+
+- The higher value counts, for Defenses and skills, since the texts say "can" or "may".
+- **A denied Dexterity bonus** takes nothing off a Reflex Defense that uses INT or WIS, which is not a Dexterity
+  bonus (core rulebook, page 145: "you lose your Dexterity bonus (but not a penalty)"). Intuit Danger's WIS is lost,
+  because its own text says so.
+- Helpless (Dexterity 0) and Unconscious (Wisdom 0) replace the ability term even when another ability stands in
+  for it.
+- In armor, the armor's Reflex number and the ability that may stand in are compared, and the higher counts.
+- A skill used for another gives its whole modifier, and the replaced skill's own bonuses and penalties do not
+  apply: the armor check penalty on Stealth does not reach a Use the Force check made with Force Stealth.
+
 ## Hit points and healing
 
 - Level 1: the class's level-1 hit points + Constitution modifier.

@@ -1,7 +1,9 @@
 import { dialogWindow } from "../apps/window.ts";
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
+import type { Breakdown } from "../rules/modifiers.ts";
 import { firstAidDc, firstAidTo, healTo } from "../rules/resources.ts";
+import { highest } from "../rules/swaps.ts";
 import { cardHtml, labelledFormula } from "./attack.ts";
 import { askCheckEntry, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
 
@@ -27,19 +29,21 @@ export async function setInitiative(actor: Actor.Implementation, total: number):
  * A skill check: 1d20, or with a Force Point spent before the roll 2d20 keeping the higher
  * (rulings.md, The Force), plus the skill's terms and any other modifier. The Force Point is spent
  * once the roll is made. An Initiative check also sets the character's initiative. `terms` adds
- * labelled modifiers (Dueling Stance's penalty). `card` replaces the title and flavor and adds tags,
- * an extra block and flags from the total (a Force power, a reaction).
+ * labelled modifiers (Dueling Stance's penalty). `using` is what stands in for the skill's total, picked
+ * in the check dialog. `card` replaces the title and flavor and adds tags, an extra block and flags from
+ * the total (a Force power, a reaction).
  */
 export async function rollCheck(
   actor: Actor.Implementation, key: SkillKey,
-  { advantage = false, other = 0, terms = [] }: { advantage?: boolean; other?: number; terms?: { label: string; value: number }[] } = {},
+  { advantage = false, other = 0, terms = [], using }: { advantage?: boolean; other?: number; terms?: { label: string; value: number }[]; using?: Breakdown | undefined } = {},
   card?: (total: number) => CheckCard,
 ): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
+  const skill = using ?? system.skillTotals[key];
   const spend = advantage && system.forcePoints.value > 0;
   const term = (value: number, label: string) => (value ? ` ${value < 0 ? "-" : "+"} ${Math.abs(value)}[${label}]` : "");
-  const formula = labelledFormula(spend ? "2d20kh" : "1d20", system.skillTotals[key]) + term(other, "Other modifier") + terms.map((t) => term(t.value, t.label)).join("");
-  const modifier = system.skillTotals[key].total + other + terms.reduce((n, t) => n + t.value, 0);
+  const formula = labelledFormula(spend ? "2d20kh" : "1d20", skill) + term(other, "Other modifier") + terms.map((t) => term(t.value, t.label)).join("");
+  const modifier = skill.total + other + terms.reduce((n, t) => n + t.value, 0);
   // Initiative always rolls in Foundry (table.ts). Closing the entry rolls nothing and spends nothing.
   const entry = key !== "initiative" && rollsAtTable(actor) ? await askCheckEntry(`${SKILLS[key].label} check`, spend, modifier) : "foundry";
   if (!entry) return null;
@@ -62,15 +66,22 @@ export async function rollCheck(
 
 /**
  * Asks how to roll a check: normally, or spending a Force Point for 2d20 keep the higher, with an
- * other modifier (mockup 2's check dialog). Null when cancelled.
+ * other modifier (mockup 2's check dialog). Where a feat or talent lets something stand in for some uses
+ * of the skill, it asks which to roll, starting on the highest. Null when cancelled.
  */
-export async function checkDialog(actor: Actor.Implementation, key: SkillKey): Promise<{ advantage: boolean; other: number } | null> {
+export async function checkDialog(actor: Actor.Implementation, key: SkillKey): Promise<{ advantage: boolean; other: number; using?: Breakdown | undefined } | null> {
   const system = actor.system as CharacterModel;
-  const total = system.skillTotals[key].total;
+  const swaps = system.skillSwaps[key];
+  const best = highest(system.skillTotals[key], swaps.map((s) => s.skill), (b) => b.total);
+  const signed = ({ total }: Breakdown) => (total < 0 ? total : `+${total}`);
+  const pick = (value: number, skill: Breakdown, text: string) => `<label><input type="radio" name="using" value="${value}" ${skill === best ? "checked" : ""}> ${text}</label>`;
   const left = system.forcePoints.value;
   const content = `
     <div class="holocron-check-dialog">
-      <p><b>${escape(SKILLS[key].label)}</b> ${total < 0 ? total : `+${total}`}</p>
+      ${swaps.length ? `<fieldset><legend>Roll with</legend>
+        ${pick(-1, system.skillTotals[key], `${escape(SKILLS[key].label)} ${signed(system.skillTotals[key])}`)}
+        ${swaps.map((s, i) => pick(i, s.skill, `${escape(s.label)} ${signed(s.skill)} <span class="hint">${escape(`${s.source}: ${s.scope}`)}</span>`)).join("")}
+      </fieldset>` : `<p><b>${escape(SKILLS[key].label)}</b> ${signed(system.skillTotals[key])}</p>`}
       <label><input type="radio" name="mode" value="normal" checked> Normal: 1d20</label>
       <label><input type="radio" name="mode" value="advantage" ${left > 0 ? "" : "disabled"}> Advantage: spend a Force Point, roll 2d20 and keep the higher</label>
       <p class="hint">${left > 0 ? `Force Points left: ${left}` : "No Force Points left"}</p>
@@ -86,14 +97,15 @@ export async function checkDialog(actor: Actor.Implementation, key: SkillKey): P
         callback: (_event: Event, button: HTMLButtonElement) => {
           const form = button.form as HTMLFormElement;
           const mode = (form.elements.namedItem("mode") as RadioNodeList).value;
-          return { advantage: mode === "advantage", other: Number((form.elements.namedItem("other") as HTMLInputElement).value) || 0 };
+          const using = swaps[Number((form.elements.namedItem("using") as RadioNodeList | null)?.value ?? -1)]?.skill;
+          return { advantage: mode === "advantage", other: Number((form.elements.namedItem("other") as HTMLInputElement).value) || 0, using };
         },
       },
       { action: "cancel", label: "Cancel" },
     ],
     rejectClose: false,
   } as never) as unknown;
-  return result && typeof result === "object" ? (result as { advantage: boolean; other: number }) : null;
+  return result && typeof result === "object" ? (result as { advantage: boolean; other: number; using?: Breakdown }) : null;
 }
 
 /**

@@ -2,7 +2,8 @@
 // change key runs in, and the effect a converted item carries.
 
 import { CHOICE_LISTS, CHOICE_LIST_KEYS } from "../../../src/config/choices.ts";
-import { phaseOf } from "../../../src/effects/selectors.ts";
+import { SKILLS, SKILL_KEYS, type SkillKey } from "../../../src/config/skills.ts";
+import { phaseOf, type SwapKind } from "../../../src/effects/selectors.ts";
 import { cleanDescription, textNotIn } from "./html.ts";
 import { idFor } from "./ids.ts";
 import type { OutputDoc, Report, SourceDoc } from "./pack.ts";
@@ -11,6 +12,8 @@ export interface ChangeOut { key: string; type: "bonus" | "grant" | "dice"; valu
 export const bonus = (key: string, value: number | string, bonusType = ""): ChangeOut =>
   ({ key, type: "bonus", value, phase: phaseOf("bonus", key), bonusType, condition: "" });
 export const grant = (key: string, value: string): ChangeOut => ({ key, type: "grant", value, phase: "derived", bonusType: "", condition: "" });
+/** Lets `value` stand in for what `kind` names (src/effects/selectors.ts); `scope` limits it to some uses of a skill. */
+export const swap = (kind: SwapKind, value: string, scope = ""): ChangeOut => ({ ...grant(kind, value), condition: scope });
 export const dice = (key: string, value: number): ChangeOut => ({ key, type: "dice", value, phase: "derived", bonusType: "", condition: "" });
 
 /** "You can take this Talent multiple times", "... up to two times", "more than once": the talents and feats whose text lets them be taken again. */
@@ -35,12 +38,32 @@ export const number = (value: unknown): number | null => {
   const n = typeof value === "number" ? value : typeof value === "string" && /^-?\d+$/.test(value.trim()) ? Number(value) : NaN;
   return Number.isFinite(n) ? n : null;
 };
-/** A flat number becomes a bonus; the fork's ability-swap formulas ("MAX(@WISMOD, @CHAMOD) - @WISMOD") are dropped for the swap code. */
-export const flatOrSwap = (selector: string, bonusType = ""): Mapper => (value, ctx) => {
+/** What a swap formula of the fork's puts in place of the last value it names: "MAX(@WISMOD, @CHAMOD) - @WISMOD" is "cha", "MAX(@FortDef, @WillDef) - @FortDef" is "will". Null for anything else. */
+export function swapValue(value: unknown): string | null {
+  const m = /^MAX\(@(\w+), ?@(\w+)\) - @(\w+)$/.exec(String(value));
+  const other = m && [m[1], m[2]].includes(m[3]) ? (m[1] === m[3] ? m[2] : m[1]) : undefined;
+  return other ? other.replace(/(MOD|Def)$/, "").toLowerCase() : null;
+}
+/** A flat number becomes a bonus, and one of the fork's swap formulas a swap. */
+export const flatOrSwap = (selector: "defense.reflex" | "defense.fortitude" | "defense.will" | "dt", bonusType = ""): Mapper => (value, ctx) => {
   const n = number(value);
+  const other = swapValue(value);
   if (n !== null) ctx.changes.push(bonus(selector, n, bonusType));
-  else if (/^MAX\(@\w+, ?@\w+\) - @\w+$/.test(String(value))) ctx.drop("ability swap (explicit code, not a bonus)");
+  else if (other) ctx.changes.push(swap(`swap.${selector}`, other));
   else ctx.fail(`${selector} value ${JSON.stringify(value)}`);
+};
+const SKILL_BY_LABEL = new Map(SKILL_KEYS.map((k) => [SKILLS[k].label as string, k]));
+const KNOWLEDGE = SKILL_KEYS.filter((k) => k.startsWith("knowledge"));
+/**
+ * The fork's skill substitutions: "Stealth:Use the Force", and with a scope "Persuasion:Use the Force:change
+ * a beast's Attitude". "Knowledge" is every Knowledge skill.
+ */
+export const skillSwap: Mapper = (value, ctx) => {
+  const [target = "", source = "", scope = ""] = String(value).split(":");
+  const targets: SkillKey[] = target === "Knowledge" ? KNOWLEDGE : [SKILL_BY_LABEL.get(target)].filter((k) => k !== undefined);
+  const other = SKILL_BY_LABEL.get(source);
+  if (!targets.length || !other) return ctx.fail(`skill substitution ${JSON.stringify(value)}`);
+  for (const key of targets) ctx.changes.push(swap(`swap.skill.${key}`, other, scope));
 };
 export const exact = (expected: unknown, then: Mapper): Mapper => (value, ctx) => {
   if (JSON.stringify(value) === JSON.stringify(expected)) then(value, ctx);

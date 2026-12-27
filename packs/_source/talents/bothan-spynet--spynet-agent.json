@@ -40,7 +40,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "xgtgGPmKNsZ9VUae",
+      "_key": "!items.effects!yPNJUaVa7ziUmLYw.xgtgGPmKNsZ9VUae",
+      "name": "SpyNet Agent",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.knowledgeGalacticLore",
+            "type": "grant",
+            "value": "gatherInformation",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {
