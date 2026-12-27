@@ -5,7 +5,7 @@
   "type": "feature",
   "img": "systems/holocron/icons/force-techniques/improved-kinetic-combat.webp",
   "system": {
-    "description": "<p>You can wield up to three Weapons simultaneously using the <i>Kinetic Combat</i> Force Power, though moving and attacking with one of the Weapons is still a Standard Action. </p>",
+    "description": "<p>You can wield up to three Weapons simultaneously using the <i>Kinetic Combat</i> Force Power. Each Standard Action moves all of them and makes one attack with each.</p>",
     "category": "forceTechnique",
     "power": "Kinetic Combat",
     "repeatable": false

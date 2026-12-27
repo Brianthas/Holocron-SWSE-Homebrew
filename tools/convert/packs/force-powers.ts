@@ -6,7 +6,7 @@
 
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../../../src/config/force.ts";
 import { shortDescriptionCarry } from "../lib/changes.ts";
-import { cleanDescription } from "../lib/html.ts";
+import { cleanDescription, rewriteParagraphs } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { REMOVED_POWERS } from "../rules.ts";
@@ -31,6 +31,32 @@ const changesOf = (doc: SourceDoc): Change[] => {
  */
 const PRINTED_MAINTAIN = "(DC = 15 + damage taken)";
 const HOUSE_MAINTAIN = "(DC = 10 + damage taken, after DR and SR)";
+
+/** Paragraphs the house rules rewrite, on powers and techniques: each names one by how it starts, and "" removes it. */
+const HOUSE_TEXT: Record<string, { replace: [string, string][]; source: string }> = {
+  "Kinetic Combat": {
+    replace: [
+      ["<p>Replaces the RAW telekinetic-weapon effect.", ""],
+      ["<p>The attack uses your Base Attack Bonus", "<p>The attack uses your Base Attack Bonus modified by your Use the Force ability modifier as the attack bonus for the attack roll. A successful attack deals normal melee damage, adding one-half your Heroic Level to damage as normal, but substituting your Use the Force ability modifier in place of your Strength modifier as the bonus toward damage.</p>"],
+      ["<p><b>Special:</b> You can spend a Force Point", "<p><b>Special:</b> When you activate this power, you can spend a Force Point to gain a +1 bonus on all attack rolls made with it until it ends.</p>"],
+    ],
+    source: "rulings.md, The Force: Kinetic Combat",
+  },
+  "Improved Kinetic Combat": {
+    replace: [["<p>You can wield up to three Weapons", "<p>You can wield up to three Weapons simultaneously using the <i>Kinetic Combat</i> Force Power. Each Standard Action moves all of them and makes one attack with each.</p>"]],
+    source: "rulings.md, The Force: Kinetic Combat",
+  },
+};
+
+/** A power's or technique's text with its house paragraphs. A paragraph that is not there fails the run. */
+export function houseText(pack: string, doc: SourceDoc, html: string, report: Report): string {
+  const house = HOUSE_TEXT[doc.name];
+  if (!house) return html;
+  const rewritten = rewriteParagraphs(html, house.replace);
+  for (const prefix of rewritten.missing) report.problem(pack, doc, `house text: no paragraph starts ${JSON.stringify(prefix.slice(0, 60))}`);
+  report.note("house text", `${doc.name}: ${house.source}`);
+  return rewritten.html;
+}
 
 /** "15:The target heals..." to { dc: 15, text: "The target heals..." }; null when it is not that shape. */
 export function parseBand(value: unknown): Band | null {
@@ -86,7 +112,7 @@ export function convertForcePowers(report: Report): OutputDoc[] {
           else fail(`healing is not "DC:formula": ${JSON.stringify(value)}`);
           break;
         }
-        // A switch the fork's own code reads for Kinetic Combat; nothing here uses it yet.
+        // A switch the fork's own code reads for Kinetic Combat; nothing here uses it.
         case "lightsaberKineticCombat": report.note("dropped lightsaberKineticCombat", doc.name); break;
         default: fail(`unmapped change ${key}: ${JSON.stringify(value).slice(0, 80)}`);
       }
@@ -104,9 +130,10 @@ export function convertForcePowers(report: Report): OutputDoc[] {
     report.sections(PACK, doc, cleaned);
     const { sourceBook } = cleaned;
     const printed = shortDescriptionCarry(doc, report, PACK) + cleaned.html;
-    const html = printed.replaceAll(PRINTED_MAINTAIN, HOUSE_MAINTAIN);
+    const maintained = printed.replaceAll(PRINTED_MAINTAIN, HOUSE_MAINTAIN);
     for (const band of bands) band.text = band.text.replaceAll(PRINTED_MAINTAIN, HOUSE_MAINTAIN);
-    if (html !== printed) report.note("house maintain DC (episode-vii, Force Power Changes: DC 10 + damage taken)", doc.name);
+    if (maintained !== printed) report.note("house maintain DC (episode-vii, Force Power Changes: DC 10 + damage taken)", doc.name);
+    const html = houseText(PACK, doc, maintained, report);
     if (/15 \+ damage taken/.test(html) || bands.some((b) => /15 \+ damage taken/.test(b.text))) fail("a DC 15 maintain check the house replacement did not match");
     if (!bands.length && /\bDC\s*\d+/.test(html)) report.note("powers with a DC in the text but no bands", doc.name);
     // The fork left Kinetic Combat's action and target out of its changes; its text has both lines.

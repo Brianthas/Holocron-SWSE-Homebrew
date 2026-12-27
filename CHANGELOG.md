@@ -558,6 +558,8 @@
     loses hit points. The sabers drop on a failed check, on Dismiss, when the character is Dying, leaves the scene
     or is more than 12 squares from one, and when combat ends. Each Lightsaber goes back where it was carried.
   - Players need Create Tokens and Delete Tokens in Foundry's User Permissions.
+  - The text of Kinetic Combat and Improved Kinetic Combat in the compendiums says this. A copy already on a
+    character keeps the old text until it is dropped again.
 - Lightsabers have a crystal: a name, an attack bonus and a damage bonus, on the weapon's window. The blade's
   colour is separate.
 - Flanking is a switch on Play: +2 on the character's melee attacks until it is clicked off or the turn changes. A

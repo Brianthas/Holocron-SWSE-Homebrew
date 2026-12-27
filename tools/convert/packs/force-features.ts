@@ -6,6 +6,7 @@ import { cleanDescription } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report } from "../lib/pack.ts";
 import { REMOVED_POWERS } from "../rules.ts";
+import { houseText } from "./force-powers.ts";
 
 const PACKS = [
   { pack: "force-techniques", category: "forceTechnique", label: "Force Techniques" },
@@ -34,7 +35,8 @@ export function convertForceFeatures(powerNames: string[], report: Report): Map<
       checkKeys(pack, doc, { mapped: ["description"], constant: { categories: [{ value: label }], cost: "0" } }, report);
       const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
       report.sections(pack, doc, cleaned);
-      const { html, sourceBook, links } = cleaned;
+      const { sourceBook, links } = cleaned;
+      const html = houseText(pack, doc, cleaned.html, report);
       const power = category === "forceTechnique" ? techniquePower(doc.name, links, powers) : "";
       const removed = REMOVED_POWERS.get(power);
       if (removed) {
