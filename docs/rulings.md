@@ -373,6 +373,8 @@ system's hit points, base attack, Defenses and feats. The points below are my re
 
 - **No natural armor** (Bryan, 2026-12-28: "keep them without it, we need to adjust anyways"). A beast's Reflex is 10, 3/4 of its
   level, DEX and size; the natural armor in a printed Reflex is not carried over.
+- **Natural weapon dice are the core rulebook's by size** (Bryan, 2026-12-28: "core and we can adjust if need be, thats why the npc
+  sheets are adjustable"), not the house page's "BASE DAMAGE PER SIZE".
 - **Natural weapon dice printed for a beast stand where its size gives others** (27 weapons). A natural weapon added on
   the sheet still takes its dice from its size.
 - A pack or swarm has twice its base creature's hit points, a Damage Threshold 10 higher and area attacks (Threats of
