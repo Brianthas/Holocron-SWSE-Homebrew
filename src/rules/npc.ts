@@ -116,6 +116,17 @@ export function typedDamage(now: Omit<Damage, "formula">, standing: Omit<Damage,
 }
 
 /**
+ * Damage Reduction, and the weapon group that ignores it (blank for none). A typed number is the creature's
+ * own: it stands instead of worn armor's, and so does its answer to Lightsabers.
+ */
+export function npcDamageReduction(
+  own: { name: string; typed: number | null; all: boolean }, armor: { name: string; dr: number; bypass: string } | null,
+): { name: string; dr: number; bypass: string; own: boolean } {
+  if (armor && own.typed === null) return { ...armor, own: false };
+  return { name: own.name, dr: own.typed ?? 0, bypass: own.all ? "" : "lightsabers", own: true };
+}
+
+/**
  * Class levels in the order they were taken, one up or down. The class taken first stays first, since it
  * gives the hit points of level 1; a level taken off comes from the end. Null when the change is not
  * allowed: the first class below 1, or more than 20 levels.

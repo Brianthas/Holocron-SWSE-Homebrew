@@ -360,10 +360,30 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - A beast is proficient with its natural weapons only, takes their dice from its size, adds half its level to their
   damage, and attacks with all of them at no penalty (core rulebook, pages 274 and 275).
 - Armor helps an NPC only with Armor Proficiency, as it does a character. Its penalties apply either way.
-- Lightsabers ignore a creature's own Damage Reduction unless it is set to "/-".
+- Lightsabers ignore a creature's own Damage Reduction unless it is set to "/-". A number typed on the sheet is its own, and
+  stands instead of worn armor's.
 - **An NPC's token is not linked to its sheet; a player character's, a familiar's and a floating Lightsaber's are**
   (Bryan, 2026-12-27: "PCs it should link. Familiars/lightsabers it should link. but not NPCs."). An NPC with an owner
   set in "Companion of" is a familiar (my reading).
+
+### A companion's level
+
+Not built yet. The rule (episode-vii, Companion): "A Nonheroic Class Companion has HD equal to your level. A Beast
+Companion has HD equal to 3/4 your level (minimum difference of your level - 2). A Heroic Class Companion has HD equal
+to 3/4 your level minus 1 (minimum difference of your level - 2)." The readings below are mine, made at Bryan's request
+(2026-12-27), and he can overturn them.
+
+- **"Minimum difference" is a cap: a beast or heroic companion is at least 2 levels below its owner.** Its level is the
+  lower of the fraction and the owner's level - 2. The other way to read it, never more than 2 below, would replace the
+  fraction from owner level 9 up for a beast and from 5 up for a heroic companion, where the 3/4 is meant to count.
+- Fractions round down (General). The cap then changes a beast's level only while its owner is level 1 to 4, and never
+  changes a heroic companion's.
+- No companion is below level 1. The page gives 0 or less for the lowest owners; the Animal Companion talent, which
+  grants one, says "minimum of 1". That talent's "one-half your Character Level" is replaced by the page's 3/4.
+- A creature built as a droid with no class levels goes by the nonheroic line.
+- Beast: 1, 1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 11, 12, 12, 13, 14, 15 for owner levels 1 to 20. Heroic: 1, 1, 1, 2, 2,
+  3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 14. Nonheroic: the owner's level.
+- Which class a heroic companion's levels go to is chosen by hand: the page does not say.
 
 ## Tokens
 

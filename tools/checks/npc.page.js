@@ -313,6 +313,17 @@ check("a Stormtrooper: 30 hit points, rifle +4 for 3d8; Battle Armor is worn at 
   t.hp() === "30/30" && t.box(`attack_${rifle.id}`) === "+4" && t.q(`[data-damage="${rifle.id}"]`).value === "3d8" && bare.dr === "0" && /Needs Armor Proficiency/.test(bare.tag) && t.box("dr") === "2" && !/Needs/.test(armorRow()) && /Worn/.test(armorRow()),
   { hp: t.hp(), attack: t.box(`attack_${rifle.id}`), damage: t.q(`[data-damage="${rifle.id}"]`).value, bare, armor: armorRow() });
 
+const inArmor = [trooper.system.damageReduction.name, Boolean(t.q('[data-action="drAll"]'))];
+await t.set('[data-num="dr"]', "5", () => trooper.system.damageReduction.dr === 5);
+await t.click('[data-action="drAll"]', () => trooper.system.npc.drAll);
+await settle();
+inArmor.push(trooper.system.damageReduction.name, trooper.system.damageReduction.bypass, squash(t.q('[data-action="drAll"]')));
+await t.click('[data-action="drAll"]', () => !trooper.system.npc.drAll);
+await t.set('[data-num="dr"]', "2", () => trooper.system.npc.typed.dr == null);
+await settle();
+check("Damage Reduction typed over worn armor's is its own: it can be switched to /-, and 2 gives the armor's back",
+  inArmor.join() === "Battle Armor,false,Probe Stormtrooper,,/-" && trooper.system.damageReduction.name === "Battle Armor" && !t.q('[data-action="drAll"]'), { inArmor, now: trooper.system.damageReduction });
+
 // The rest of its controls, on the trooper.
 const attacks = () => t.row("Blaster Rifle", "attacks"), message = async (press) => {
   const count = newMessages().length;

@@ -3,7 +3,7 @@ import { SIZES } from "../src/config/sizes.ts";
 import { weaponDamage } from "../src/rules/attacks.ts";
 import { total, untyped } from "../src/rules/modifiers.ts";
 import {
-  averageRolls, damageEntry, naturalDice, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
+  averageRolls, damageEntry, naturalDice, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
 } from "../src/rules/npc.ts";
 import { hitPointMax } from "../src/rules/resources.ts";
 
@@ -98,6 +98,22 @@ describe("a typed number over a worked-out one", () => {
     expect(typedDamage(parts("1d8", 5), parts("1d8", 5), "2d6 + 1d4 - 1").formula).toBe("2d6 + 1d4 - 1");
     expect(typedDamage(parts("1d8", 5), parts("1d8", 5), "5").formula).toBe("5");
   });
+});
+
+describe("Damage Reduction", () => {
+  const armor = { name: "Battle Armor", dr: 2, bypass: "ion" };
+  const own = (typed: number | null, all = false) => ({ name: "Rancor", typed, all });
+  it("is worn armor's, with the armor's bypass, while none is typed", () => {
+    expect(npcDamageReduction(own(null), armor)).toEqual({ ...armor, own: false });
+    expect(npcDamageReduction(own(null, true), armor)).toEqual({ ...armor, own: false });
+  });
+  it("is the creature's own when typed, in armor or out of it, and so is what ignores it", () => {
+    for (const worn of [armor, null]) {
+      expect(npcDamageReduction(own(10), worn)).toEqual({ name: "Rancor", dr: 10, bypass: "lightsabers", own: true });
+      expect(npcDamageReduction(own(10, true), worn)).toEqual({ name: "Rancor", dr: 10, bypass: "", own: true });
+    }
+  });
+  it("is 0 with neither", () => expect(npcDamageReduction(own(null), null).dr).toBe(0));
 });
 
 describe("class levels up and down", () => {

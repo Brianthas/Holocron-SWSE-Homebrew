@@ -4,7 +4,7 @@ import type { DefenseKey } from "../../rules/defenses.ts";
 import { conditionsOf } from "../../rules/conditions.ts";
 import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import {
-  averageRolls, maxLevel, NPC_KINDS, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, spreadPoints, typedDamage, typedOver,
+  averageRolls, maxLevel, NPC_KINDS, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, spreadPoints, typedDamage, typedOver,
   type Damage, type NpcKind,
 } from "../../rules/npc.ts";
 import { armorProficient, weaponGroups } from "../../rules/proficiency.ts";
@@ -66,7 +66,7 @@ export class NpcModel extends CharacterModel {
   /** The same for damage, by weapon id. */
   declare standingDamage: Record<string, Damage>;
   /** Damage Reduction with what it comes from, and the weapon group that ignores it; blank for none. */
-  declare damageReduction: { name: string; dr: number; bypass: string };
+  declare damageReduction: ReturnType<typeof npcDamageReduction>;
   declare firstPass: boolean;
 
   get hasClassLevels(): boolean {
@@ -198,13 +198,11 @@ export class NpcModel extends CharacterModel {
       return i.type === "armor" && s.worn === true && (s.damageReduction ?? 0) > 0;
     });
     const worn = armor?.system as { damageReduction: number; drBypass: string } | undefined;
-    const standing = total([untyped(armor?.name ?? "None", worn?.damageReduction ?? 0)]);
-    this.standing["dr"] = standing;
-    const typed = this.typedNumber("dr");
-    this.damageReduction = {
-      name: armor && typed === null ? armor.name : this.parent.name ?? "", dr: typed ?? standing.total,
-      bypass: worn ? worn.drBypass : this.npc.drAll ? "" : "lightsabers",
-    };
+    this.standing["dr"] = total([untyped(armor?.name ?? "None", worn?.damageReduction ?? 0)]);
+    this.damageReduction = npcDamageReduction(
+      { name: this.parent.name ?? "", typed: this.typedNumber("dr"), all: this.npc.drAll },
+      armor && worn ? { name: armor.name, dr: worn.damageReduction, bypass: worn.drBypass } : null,
+    );
   }
 
   /** Whether a worked-out number is typed over. A creature's own Damage Reduction is not: nothing works it out. */

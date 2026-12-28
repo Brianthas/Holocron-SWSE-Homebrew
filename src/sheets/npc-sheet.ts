@@ -128,7 +128,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       defenses: [
         ...DEFENSES.map((d) => this.#box(d, DEFENSE_LABELS[d], s.defenses[d])),
         this.#box("dt", "DT+5", s.maneuver),
-        { ...this.#box("dr", "DR", null), typed: s.isTyped("dr"), bypass: s.damageReduction.dr ? { all: !s.damageReduction.bypass, own: s.standing["dr"]?.total === 0 } : null },
+        { ...this.#box("dr", "DR", null), typed: s.isTyped("dr"), bypass: s.damageReduction.dr ? { all: !s.damageReduction.bypass, own: s.damageReduction.own } : null },
       ],
       pools: s.hasClassLevels ? {
         points: s.forcePoints.value, pointsMax: s.forcePointsPerDay.total, destiny: s.destiny.value, destinyMax: s.destinyMax,
