@@ -1,0 +1,128 @@
+<section class="tab npc-body {{tab.cssClass}}" data-tab="play" data-group="primary">
+  {{#*inline "box"}}<input type="text" class="box {{cls}}" id="{{@root.rootId}}-{{key}}" data-num="{{key}}" value="{{value}}" aria-label="{{label}}" autocomplete="off">{{/inline}}
+  {{#*inline "back"}}{{#if typed}}<button type="button" class="back" data-action="back" data-path="{{path}}" data-tooltip="Put the worked-out number back">&#8634; {{back}}</button>{{/if}}{{/inline}}
+  {{#*inline "now"}}{{#if now}}<span class="now-is" data-tooltip="With its conditions, effects and switches">Now {{now}}</span>{{/if}}{{/inline}}
+
+  {{#if problems.length}}<ul class="problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  {{#if typedCount}}<div class="reset"><span>{{typedCount}} typed {{#if oneTyped}}number{{else}}numbers{{/if}}, shown in amber</span><button type="button" class="btn" data-action="backAll">Put them all back</button></div>{{/if}}
+  {{#if effects.length}}<div class="on-it"><span class="hint">On it now</span>{{#each effects}}<span class="chip" data-effect-id="{{id}}">{{name}}<button type="button" data-action="endEffect" data-effect-id="{{id}}" aria-label="End {{name}}"><i class="fa-solid fa-xmark" inert></i></button></span>{{/each}}</div>{{/if}}
+
+  <div class="vitals">
+    <div class="card hp{{#if hp.max.typed}} typed{{/if}}">
+      <div class="row"><span class="tip" data-tooltip-html="{{hp.max.tooltip}}">Hit points</span><span class="state {{hp.state}}">{{hp.stateLabel}}</span></div>
+      <div class="row">
+        <input type="text" class="box own current" id="{{rootId}}-now" data-now="true" value="{{hp.value}}" aria-label="Current hit points" autocomplete="off"><span>/</span>{{> box hp.max cls="max"}}
+        <label class="temp">Temp <input type="text" class="box own" id="{{rootId}}-temp" data-temp="true" value="{{hp.temp}}" autocomplete="off"></label>
+      </div>
+      <div class="meter"><i style="width:{{hp.percent}}%"></i></div>
+      <div class="row">{{> back hp.max path="system.npc.typed.hp"}}{{> now hp.max}}</div>
+    </div>
+    <div class="card">
+      <div class="defs">
+        {{#each defenses}}
+        <div class="def{{#if typed}} typed{{/if}}" data-key="{{key}}"><span class="tip" data-tooltip-html="{{tooltip}}">{{label}}</span>{{> box this}}{{> back this path=(concat "system.npc.typed." key)}}{{> now this}}{{#if bypass}}{{#if bypass.own}}<button type="button" class="link" data-action="drAll" data-tooltip="{{#if bypass.all}}Nothing ignores it. Click so Lightsabers do.{{else}}Lightsabers ignore it. Click so nothing does.{{/if}}">{{#if bypass.all}}/-{{else}}/Lightsabers{{/if}}</button>{{else}}<span class="hint">{{#if bypass.all}}/-{{else}}/Lightsabers{{/if}}</span>{{/if}}{{/if}}</div>
+        {{/each}}
+      </div>
+      {{#with pools}}
+      <div class="pools">
+        <label>Force Points <input type="text" class="box own" id="{{@root.rootId}}-fp" data-pool="forcePoints" value="{{points}}" autocomplete="off">/ {{pointsMax}}</label>
+        <label>Destiny <input type="text" class="box own" id="{{@root.rootId}}-dp" data-pool="destiny" value="{{destiny}}" autocomplete="off">/ {{destinyMax}}</label>
+        <button type="button" class="btn" data-action="secondWind" {{#unless wind}}disabled{{/unless}}>{{windLabel}}</button>
+        <button type="button" class="btn" data-action="rest" data-tooltip="Hit points, Force Points, powers and Second Wind">Rest</button>
+      </div>
+      {{/with}}
+    </div>
+  </div>
+
+  <div class="abils">
+    {{#each abilities}}<label class="abil"><span>{{label}}</span><b class="num" data-tooltip-html="{{tooltip}}">{{mod}}</b><input type="text" class="box own" id="{{@root.rootId}}-ab-{{key}}" data-ability="{{key}}" value="{{base}}" autocomplete="off">{{#if now}}<span class="now-is">Now {{now}}</span>{{/if}}</label>{{/each}}
+  </div>
+
+  <div class="cols">
+    <div class="stack">
+      <div data-list="attacks">
+        <div class="head"><h3>Attacks</h3>
+          {{#if natural}}<button type="button" class="btn" data-action="everything" data-tooltip="Each natural weapon once, at no penalty">Attack with everything</button>{{/if}}
+          {{#if beast}}<select class="add-natural" data-add-natural="true" aria-label="Add a natural weapon"><option value="">+ Attack</option>{{#each naturalKinds}}<option value="{{value}}">{{label}}</option>{{/each}}<option value="other">Other</option></select>{{else}}<button type="button" class="btn" data-action="addAttack">+ Attack</button>{{/if}}
+        </div>
+        <div class="switches">
+          {{#if flanking.used}}<button type="button" class="switch" data-action="flanking" aria-pressed="{{flanking.on}}" data-tooltip="+2 to melee attacks while an ally is directly opposite">Flanking</button>{{/if}}
+          <button type="button" class="switch" data-action="opportunity" aria-pressed="{{opportunity}}">Attack of Opportunity</button>
+        </div>
+        {{#each attacks}}
+        <div class="atk" data-item-id="{{id}}">
+          <div class="name">
+            {{#if unarmed}}<b>{{name}}</b>{{else}}<input type="text" id="{{@root.rootId}}-n-{{id}}" data-weapon-name="{{id}}" value="{{name}}" aria-label="Attack name" autocomplete="off">{{/if}}
+            {{#if switchable}}<button type="button" class="link kind" data-action="damageType" data-item-id="{{id}}" data-tooltip="Damage type: click to switch">{{type}}</button>{{else}}<span class="kind">{{type}}</span>{{/if}}
+            {{#if unproficient}}<span class="tag warn" data-tooltip="Not proficient with this weapon's group: {{unproficient}} to the attack">Not proficient</span>{{/if}}
+          </div>
+          <div class="ends">
+            {{#if count}}<span class="kind">&times;{{count}}</span><span class="pm"><button type="button" data-action="count" data-item-id="{{id}}" data-by="-1" aria-label="{{#if last}}Remove {{name}}{{else}}One {{name}} fewer{{/if}}">&minus;</button><button type="button" data-action="count" data-item-id="{{id}}" data-by="1" aria-label="One more {{name}}">+</button></span>{{/if}}
+            {{#unless unarmed}}<button type="button" class="x" data-action="openItem" data-item-id="{{id}}" aria-label="Open {{name}}" data-tooltip="Open its window"><i class="fa-solid fa-pen" inert></i></button>{{#unless count}}<button type="button" class="x" data-action="remove" data-item-id="{{id}}" aria-label="Remove {{name}}" data-tooltip="Remove"><i class="fa-solid fa-xmark" inert></i></button>{{/unless}}{{/unless}}
+          </div>
+          <div class="acts">
+            {{#if attack}}<span class="hit{{#if attack.typed}} typed{{/if}}">{{> box attack}}</span>
+            <span class="dmg{{#if damage.typed}} typed{{/if}}"><input type="text" class="box" id="{{@root.rootId}}-d-{{id}}" data-damage="{{id}}" value="{{damage.value}}" aria-label="{{name}} damage" autocomplete="off"></span>{{else}}<span class="hint">Floating, with Kinetic Combat</span>{{/if}}
+            <button type="button" class="btn go" data-action="attack" data-item-id="{{id}}">Attack</button><button type="button" class="btn" data-action="damage" data-item-id="{{id}}">Damage</button>
+            <span class="kind tip" data-tooltip-html="{{tooltip}}">parts</span>
+            {{#if attack}}{{> back attack path=(concat "system.npc.typed." attack.key)}}{{> now attack}}{{> back damage path=(concat "system.npc.typedDamage." id)}}{{> now damage}}{{/if}}
+          </div>
+        </div>
+        {{else}}<p class="hint">No attacks. Add one, or drop a weapon here.</p>
+        {{/each}}
+        {{#with fullAttack}}
+        <div class="atk full-attack">
+          <div class="name"><b>Full Attack</b><span class="kind" data-tooltip-html="{{tooltip}}">{{text}}</span></div>
+          <div class="ends"><button type="button" class="btn{{#if on}} go{{/if}}" data-action="toggleFullAttack" aria-pressed="{{on}}">{{#if on}}End{{else}}Start{{/if}}</button></div>
+          <div class="acts picks">
+            <label>First <select data-full-attack="first">{{#each first}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+            {{#if second}}<label>Second <select data-full-attack="second">{{#each second}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{else}}<span>Second: its other end</span>{{/if}}
+            {{#if extra}}<label>Extra attacks <select data-full-attack="extra">{{#each extra}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+          </div>
+        </div>
+        {{/with}}
+      </div>
+
+      {{#if powers.length}}
+      <div data-list="powers">
+        <div class="head"><h3>Force powers</h3><span class="kind">Use the Force {{useTheForce}}</span></div>
+        {{#each powers}}
+        <div class="npc-row" data-item-id="{{id}}">
+          <div class="summary power">
+            <button type="button" class="open" id="{{@root.rootId}}-w-{{id}}" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}"><i class="fa-solid {{#if info}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i> <b>{{name}}</b></button>
+            <span class="pips">{{#each pips}}<button type="button" class="pip{{#if on}} on{{/if}}" data-action="powerPip" data-item-id="{{../id}}" data-index="{{index}}" aria-pressed="{{on}}" aria-label="{{../name}}, copy {{number}}, {{#if on}}ready{{else}}used{{/if}}"></button>{{/each}}</span>
+            {{#if action}}<span class="act" data-tooltip="{{actionTitle}}">{{action}}</span>{{/if}}
+            <button type="button" class="btn go" data-action="power" data-item-id="{{id}}" aria-label="Use {{name}}" data-tooltip="Rolls Use the Force and spends a copy (Shift: with the dialog)" {{#unless ready}}disabled{{/unless}}>Use</button>
+            <span class="pm"><button type="button" data-action="fewerCopies" data-item-id="{{id}}" aria-label="{{#if last}}Remove {{name}}{{else}}One {{name}} fewer{{/if}}" data-tooltip="{{#if last}}Remove this power{{else}}One copy fewer{{/if}}">&minus;</button><button type="button" data-action="moreCopies" data-item-id="{{id}}" aria-label="One more {{name}}" data-tooltip="One more copy">+</button></span>
+          </div>
+          {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/power-info.hbs" info}}</div>{{/if}}
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+
+      <div data-list="play">
+        <div class="head"><h3>Traits, gear and actions</h3><button type="button" class="btn" data-action="addTrait">+ Trait</button></div>
+        {{#each playRows}}{{> "systems/holocron/templates/npc/row.hbs" this tab="p"}}{{/each}}
+        <p class="hint">Drop talents, feats, gear or weapons anywhere on this sheet.</p>
+      </div>
+    </div>
+
+    <div data-list="skills">
+      <div class="head"><h3>Skills</h3><button type="button" class="btn" data-action="allSkills">{{#if allSkills}}Fewer{{else}}All {{skillCount}}{{/if}}</button></div>
+      {{#each skills}}
+      <div class="skill{{#if typed}} typed{{/if}}" data-skill="{{skill}}">
+        <button type="button" class="dot" data-action="trained" data-skill="{{skill}}" aria-pressed="{{trained}}" aria-label="{{label}} trained" {{#if free}}disabled data-tooltip="Trained by its size, or by something it has"{{else}}data-tooltip="Trained"{{/if}}></button>
+        <span><span class="tip" data-tooltip-html="{{tooltip}}">{{label}}</span> {{> back this path=(concat "system.npc.typed." key)}}{{> now this}}</span>
+        {{> box this}}
+        <button type="button" class="roll" data-action="rollSkill" data-skill="{{skill}}" aria-label="Roll {{label}}" data-tooltip="Shift: with the dialog"><i class="fa-solid fa-dice-d20" inert></i></button>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="notes">
+    <div class="head"><h3>Notes</h3>{{#if companions}}<label class="kind">Companion of <select data-companion="true" id="{{rootId}}-companion" data-tooltip="Its token is linked to it, and a New Day rests it"><option value="">No one</option>{{#each companions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}</div>
+    {{#if editable}}<prose-mirror name="system.details.biography" value="{{biography.source}}" toggled>{{{biography.enriched}}}</prose-mirror>{{else}}<div>{{{biography.enriched}}}</div>{{/if}}
+  </div>
+</section>

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- NPCs: one sheet for beasts, nonheroic people, droids and bosses with class levels, with two tabs, Play and Talents &
+  Feats. "Built as" sets which rules work out its hit points, Defenses, base attack, damage and skills from its level,
+  size and scores (docs/rulings.md, NPCs). With class levels, each class has its own level buttons, and Force Points,
+  Destiny, Second Wind and Rest show.
+  - Every number is a box to type in: 95 sets it, +20 or -3 moves it. A typed number is amber with a link back to the
+    worked-out one, and holds through level changes. "Put them all back" clears them. Current hit points move with the
+    maximum. A condition or an effect that changes a number shows as "Now" beside it.
+  - Talents, feats, Force powers, weapons, armor and gear are dropped anywhere on it and count at once. Nothing checks
+    prerequisites or slots. Removing something can be undone for 6 seconds.
+  - Force powers have a dot for each copy, Use, and buttons for one copy more or fewer.
+  - Natural weapons take their dice from the creature's size and can be had more than once; "Attack with everything"
+    rolls each of them. A weapon's window, on an NPC, sets whether it is one.
+  - Its tokens are unlinked, hostile and numbered, so one sheet runs a squad. "Companion of" a character links its
+    token instead, and a New Day rests it.
 - The character sheet (mockup 1), first slice, is the default sheet for characters. Sidebar: hit
   points with their state, temp HP and a bar, where the box takes a total, -5 or +3 in play;
   Second Wind uses; Reflex, Fortitude, Will and DT+5 with their breakdowns; Force Point, Destiny

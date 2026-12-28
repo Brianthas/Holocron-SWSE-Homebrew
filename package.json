@@ -48,6 +48,7 @@
     "verify:speed": "node tools/checks/run.ts speed",
     "verify:conditions": "node tools/checks/run.ts conditions",
     "verify:full-attack": "node tools/checks/run.ts full-attack",
+    "verify:npc": "node tools/checks/run.ts npc",
     "rules:snapshot": "node tools/snapshot-rules.ts",
     "packs:convert": "node tools/convert/convert.ts",
     "packs:validate": "node tools/convert/validate.ts",

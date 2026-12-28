@@ -349,6 +349,22 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   - A floating saber counts as in hand "for block and deflect, not for two-saber talents". Riposte, Lightsaber
     Defense and the powers that strike with a Lightsaber need one in hand (my reading).
 
+## NPCs
+
+- **One sheet for beasts, nonheroic people, droids and bosses, with or without class levels** (Bryan, 2026-12-27).
+- Without class levels (episode-vii, Non-Player Characters): 24 hit points at level 1 for a beast and 18 for the others;
+  later levels at the average of the Hit Die, a beast's by its size and d6 for the others; base attack and the level
+  bonus to Defenses are 3/4 of its level. No Force Points, Destiny or Second Wind.
+- With class levels: the player character rules, with average hit points and the Defense points spread evenly, the odd
+  ones to Reflex and then Fortitude. A number typed over one of them stands instead.
+- A beast is proficient with its natural weapons only, takes their dice from its size, adds half its level to their
+  damage, and attacks with all of them at no penalty (core rulebook, pages 274 and 275).
+- Armor helps an NPC only with Armor Proficiency, as it does a character. Its penalties apply either way.
+- Lightsabers ignore a creature's own Damage Reduction unless it is set to "/-".
+- **An NPC's token is not linked to its sheet; a player character's, a familiar's and a floating Lightsaber's are**
+  (Bryan, 2026-12-27: "PCs it should link. Familiars/lightsabers it should link. but not NPCs."). An NPC with an owner
+  set in "Companion of" is a familiar (my reading).
+
 ## Tokens
 
 - Token size follows the creature's size, as PF2e does it: Fine, Diminutive and Tiny 0.5 squares;

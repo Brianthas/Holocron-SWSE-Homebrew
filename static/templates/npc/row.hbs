@@ -1,0 +1,14 @@
+<div class="npc-row" data-item-id="{{id}}">
+  <div class="summary">
+    <button type="button" class="open" id="{{@root.rootId}}-{{tab}}-{{id}}" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}"><i class="fa-solid {{#if info}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i> <b>{{name}}</b></button>
+    {{#if unset}}<button type="button" class="link warn" data-action="expand" data-item-id="{{id}}">Choice not set</button>{{/if}}
+    {{#if unproficient}}<span class="tag warn" data-tooltip="Without that feat it gives no benefit. Its penalties still apply.">Needs Armor Proficiency</span>{{/if}}
+    {{#if action}}<span class="act">{{action}}</span>{{/if}}
+    {{#if kind}}<span class="kind">{{kind}}</span>{{/if}}
+    {{#if use}}<button type="button" class="btn" data-action="inUse" data-item-id="{{id}}" aria-pressed="{{use.on}}">{{use.label}}</button>{{/if}}
+    {{#if (and feat action)}}<button type="button" class="btn go" data-action="useItem" data-item-id="{{id}}" aria-label="Use {{name}}">Use</button>{{/if}}
+    <button type="button" class="x" data-action="openItem" data-item-id="{{id}}" aria-label="Open {{name}}" data-tooltip="Open its window"><i class="fa-solid fa-pen" inert></i></button>
+    <button type="button" class="x" data-action="remove" data-item-id="{{id}}" aria-label="Remove {{name}}" data-tooltip="Remove"><i class="fa-solid fa-xmark" inert></i></button>
+  </div>
+  {{#if info}}<div class="detail">{{#if feat}}{{> "systems/holocron/templates/item/feat-info.hbs" info}}{{else}}{{> "systems/holocron/templates/item/gear-info.hbs" info}}{{/if}}</div>{{/if}}
+</div>

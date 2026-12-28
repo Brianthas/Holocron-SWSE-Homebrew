@@ -1,0 +1,11 @@
+<section class="tab npc-body {{tab.cssClass}}" data-tab="talents" data-group="primary">
+  <div data-list="talents">
+    <div class="head"><h3>Talents</h3></div>
+    {{#each talents}}{{> "systems/holocron/templates/npc/row.hbs" this tab="t"}}{{else}}<p class="hint">No talents. Drop one from the compendium.</p>{{/each}}
+  </div>
+  <div data-list="feats">
+    <div class="head"><h3>Feats</h3></div>
+    {{#each feats}}{{> "systems/holocron/templates/npc/row.hbs" this tab="t"}}{{else}}<p class="hint">No feats. Drop one from the compendium.</p>{{/each}}
+  </div>
+  <p class="hint">Drop talents and feats anywhere on this sheet, from either tab.</p>
+</section>

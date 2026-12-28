@@ -1,11 +1,13 @@
 import { ABILITY_NAMES, type AbilityKey } from "../config/abilities.ts";
 import { DAMAGE_TYPES, WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
+import type { NpcModel } from "../data/actor/npc.ts";
 import { damageTypeOf } from "../dice/attack.ts";
 import { flankingTerms } from "../dice/flanking.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
 import { OTHER_ABILITIES } from "../rules/attacks.ts";
 import { FX_PRESETS, pictureColour } from "../rules/blades.ts";
+import { NATURAL_WEAPONS, naturalDice } from "../rules/npc.ts";
 import { CARRY_LABELS, CARRY_STATES, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type SlotSize, type WeaponHands } from "../rules/inventory.ts";
 import type { Crystal } from "../rules/kinetic-combat.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
@@ -21,7 +23,7 @@ const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", eith
 interface WeaponFields extends WeaponData, CarriedItem {
   description: string; category: "melee" | "ranged"; damageTwoHanded: string; damageTypes: string[]; damageType: string;
   slot: SlotSize; carry: Carry; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; area: boolean; double: boolean; reducesDual: boolean; attackAbility: string; damageAbility: string;
-  fx: { color: string | null }; crystal: Crystal;
+  fx: { color: string | null }; crystal: Crystal; natural: string; count: number;
 }
 
 interface Option { value: string; label: string; selected: boolean; disabled?: boolean }
@@ -121,14 +123,25 @@ export class WeaponSheet extends HolocronItemSheet {
     };
   }
 
+  /** Every damage type, and those of its own that are not in the list: a bite's Piercing. */
+  get #allTypes(): string[] {
+    return [...new Set<string>([...DAMAGE_TYPES, ...this.#weapon.damageTypes])];
+  }
+
   #editContext(w: WeaponFields) {
     const options = (pairs: [string, string][], current: string): Option[] => pairs.map(([value, label]) => ({ value, label, selected: value === current }));
+    const size = this.owner?.type === "npc" ? (this.owner.system as unknown as NpcModel).npc.size : null;
     return {
+      // An NPC's weapon can be a natural one, whose dice then go by the NPC's size.
+      natural: size ? {
+        options: options([["", "No"], ...Object.entries(NATURAL_WEAPONS).map(([key, { label }]): [string, string] => [key, label]), ["other", "Other"]], w.natural),
+        on: w.natural !== "", count: w.count, bySize: naturalDice(w.natural, size) !== null, size,
+      } : null,
       groups: options(Object.entries(WEAPON_GROUPS), w.group), noGroup: !w.group,
       categories: [["melee", "Melee"], ["ranged", "Ranged"]].map(([value, label]) => ({ value, label, on: w.category === value })),
       hands: Object.entries(HANDS_LABELS).map(([value, label]) => ({ value, label, on: w.hands === value })),
       either: w.hands === "either", damage: w.damage, damageTwoHanded: w.damageTwoHanded,
-      types: DAMAGE_TYPES.map((t) => ({ name: t, on: w.damageTypes.includes(t) })),
+      types: this.#allTypes.map((t) => ({ name: t, on: w.damageTypes.includes(t) })),
       sizes: options(Object.entries(SLOT_LABELS).map(([k, label]) => [k, label || "No size"]), w.slot),
       rules: [["thrown", "Can be thrown", w.thrown], ["halfOnMiss", "Half damage on a miss", w.halfOnMiss], ["area", "Area", w.area], ["double", "Double weapon", w.double], ["reducesDual", "Two-weapon penalty 2 lower", w.reducesDual]].map(([key, label, on]) => ({ key, label, on })),
     };
@@ -139,11 +152,11 @@ export class WeaponSheet extends HolocronItemSheet {
     const { field, damageType } = input.dataset;
     if (damageType) {
       const { checked } = input;
-      return inTurn(this.item, () => this.item.update({ "system.damageTypes": DAMAGE_TYPES.filter((t) => (t === damageType ? checked : this.#weapon.damageTypes.includes(t))) } as never));
+      return inTurn(this.item, () => this.item.update({ "system.damageTypes": this.#allTypes.filter((t) => (t === damageType ? checked : this.#weapon.damageTypes.includes(t))) } as never));
     }
     const value = input.value.trim();
     const dice = field === "system.damage" || field === "system.damageTwoHanded";
-    if (dice && !DICE.test(value) && !(field === "system.damageTwoHanded" && value === "")) {
+    if (dice && !DICE.test(value) && !(this.#weapon.natural && /^\d+$/.test(value)) && !(field === "system.damageTwoHanded" && value === "")) {
       ui.notifications?.warn(`Damage is written as dice, like 3d8; "${value}" is not.`);
       await this.render();
       return;

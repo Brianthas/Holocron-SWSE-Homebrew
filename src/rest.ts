@@ -1,4 +1,5 @@
 import type { CharacterModel } from "./data/actor/character.ts";
+import type { NpcModel } from "./data/actor/npc.ts";
 import { isStatted } from "./data/actor/kinds.ts";
 
 /**
@@ -65,10 +66,16 @@ export function onRestMessage(message: ChatMessage.Implementation): void {
   if (actor) void expireRestEffects(actor);
 }
 
-/** New Day: a long rest for every character and companion a player owns, posted as one summary. GM only. */
+/** Whether it is a player's: they own it, or it is the companion of a character they own. */
+function isPlayers(actor: Actor.Implementation): boolean {
+  const owner = actor.type === "npc" ? game.actors.get((actor.system as unknown as NpcModel).npc.companionOf) : null;
+  return actor.hasPlayerOwner || owner?.hasPlayerOwner === true;
+}
+
+/** New Day: a long rest for every player's character and companion, posted as one summary. GM only. */
 export async function newDay(): Promise<Record<string, string[]>> {
   if (!game.user.isGM) throw new Error("New Day is for the GM");
-  const party = game.actors.filter((a) => isStatted(a as Actor.Implementation) && a.hasPlayerOwner);
+  const party = game.actors.filter((a) => isStatted(a as Actor.Implementation) && isPlayers(a as Actor.Implementation));
   const summary: Record<string, string[]> = {};
   for (const actor of party) summary[actor.name] = await longRest(actor, { chat: false });
   const escape = (text: string) => foundry.utils.escapeHTML(text);

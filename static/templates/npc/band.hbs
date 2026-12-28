@@ -1,0 +1,22 @@
+<header class="npc-band">
+  <img class="portrait" src="{{img}}" alt="" {{#if editable}}data-action="editImage" data-edit="img" data-tooltip="Change its picture"{{/if}}>
+  <div class="who">
+    <input class="npc-name" type="text" id="{{rootId}}-name" name="name" value="{{name}}" aria-label="Name" autocomplete="off">
+    <div class="line">
+      {{#if classes}}
+      <b class="lv">Level {{level}}</b>
+      {{#each classes.rows}}
+      <span class="lvl"><button type="button" id="{{@root.rootId}}-down-{{id}}" data-action="classStep" data-class-id="{{id}}" data-by="-1" aria-label="One {{name}} level down" {{#unless canLower}}disabled{{/unless}}>&minus;</button><select data-class="{{id}}" aria-label="Class"><option value="" selected>{{name}}</option>{{#each options}}<option value="{{uuid}}">{{name}}</option>{{/each}}</select><b class="n">{{levels}}</b><button type="button" id="{{@root.rootId}}-up-{{id}}" data-action="classStep" data-class-id="{{id}}" data-by="1" aria-label="One {{name}} level up" {{#unless @root.canRaise}}disabled{{/unless}}>+</button></span>
+      {{/each}}
+      {{#if canRaise}}<select class="add-class" data-add-class="true" aria-label="Add a class"><option value="">+ Class</option>{{#each classes.add}}<option value="{{uuid}}">{{name}}</option>{{/each}}</select>{{/if}}
+      {{else}}
+      <span class="lvl"><button type="button" id="{{rootId}}-down" data-action="level" data-by="-1" aria-label="One level down" {{#unless canLower}}disabled{{/unless}}>&minus;</button><b>Level {{level}}</b><button type="button" id="{{rootId}}-up" data-action="level" data-by="1" aria-label="One level up" {{#unless canRaise}}disabled{{/unless}}>+</button></span>
+      {{/if}}
+      <label>Size <select id="{{rootId}}-size" data-size="true">{{#each sizes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>Built as <select id="{{rootId}}-kind" data-kind="true">{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <label>CL <input type="text" class="cl" id="{{rootId}}-cl" name="system.npc.cl" value="{{cl}}" autocomplete="off"></label>
+      <label>Speed <input type="text" class="speed" id="{{rootId}}-speed" name="system.npc.speed" value="{{speed}}" placeholder="not set" autocomplete="off"></label>
+      <span>Base attack <b class="num">{{bab}}</b></span>
+    </div>
+  </div>
+</header>

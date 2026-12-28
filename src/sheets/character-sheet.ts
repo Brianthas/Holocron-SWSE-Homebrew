@@ -11,10 +11,11 @@ import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../d
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
-import { bothEnds, NONE, secondWeapons } from "../rules/full-attack.ts";
-import { fullAttackEffect, pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
+import { pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
 import { sabersMissing } from "../dice/strike.ts";
-import { addItem, powerLevels } from "./add-item.ts";
+import { addItem, grantStartingFeat, powerLevels } from "./add-item.ts";
+import { fullAttackContext } from "./full-attack-row.ts";
+import { wear, worn } from "./wear.ts";
 import { armorInfo } from "./armor-info.ts";
 import { equipmentInfo, stepQuantity } from "./equipment-info.ts";
 import { recordInfo } from "./record-info.ts";
@@ -288,7 +289,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       effects: this.#effectsContext(),
       pins: this.#pinsContext(),
       stancePinned: pins.has("stance"),
-      fullAttack: { ...this.#fullAttackContext(), pinned: pins.has("fullAttack") },
+      fullAttack: { ...fullAttackContext(actor), pinned: pins.has("fullAttack") },
       // Play lists what costs something to use; the Talents & Feats tab lists them all.
       usable: abilities.filter((a) => a.action),
       abilityLists: [
@@ -584,20 +585,6 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
   }
 
-  /** The full attack row on Play: its weapon pickers, the attacks and penalty they give, and whether one is under way. */
-  #fullAttackContext() {
-    const { usable, first, second, extraAllowed, extra, attacks, penalty } = (this.actor.system as CharacterModel).fullAttackPlan;
-    const option = (value: string, label: string, selected: boolean) => ({ value, label, selected });
-    return {
-      on: Boolean(fullAttackEffect(this.actor as Actor.Implementation)), possible: attacks > 1,
-      text: attacks > 1 ? `${attacks} attacks${penalty.total ? ` at ${penalty.total}` : ", no penalty"}` : "One attack: it needs a second weapon or Double Attack",
-      tooltip: attacks > 1 ? breakdownHtml("Every attack until your next turn", penalty) : "",
-      first: usable.map((w) => option(w.id, w.name, w === first)),
-      second: first && bothEnds(first) ? null : [...(first ? secondWeapons(usable, first) : []).map((w) => option(w.id, w.name, w === second)), option(NONE, "None", !second)],
-      extra: extraAllowed ? ["None", "Double Attack", "Double and Triple Attack"].slice(0, extraAllowed + 1).map((label, n) => option(String(n), label, n === extra)) : null,
-    };
-  }
-
   /**
    * The Effects tab: the conditions with their switches, effects on the character itself with their time left, and the
    * effects its items carry. Each effect's text is written from its changes (effects/describe.ts).
@@ -720,19 +707,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       progression.push({ class: cls, hitPoints, increases: [] });
       return true;
     });
-    if (first) await this.#grantStartingFeat(cls);
-  }
-
-  /** "A base class grants its starting feat ... at its level 1" (rulings.md, Classes): added from the Feats compendium unless the character has it. */
-  async #grantStartingFeat(classId: string): Promise<void> {
-    const sys = this.actor.items.get(classId)?.system as { category?: string; startingFeat?: string } | undefined;
-    const name = sys?.category === "base" ? sys.startingFeat ?? "" : "";
-    if (!name || this.actor.items.some((i) => i.type === "feat" && i.name === name)) return;
-    const pack = game.packs?.get("holocron.feats");
-    const entry = pack?.index.getName(name);
-    const feat = entry ? await fromUuid(entry.uuid) as Item.Implementation | null : null;
-    if (feat) await this.actor.createEmbeddedDocuments("Item", [feat.toObject()]);
-    else ui.notifications?.warn(`Holocron: the starting feat ${name} is not in the Feats compendium.`);
+    if (first) await grantStartingFeat(this.actor as Actor.Implementation, cls);
   }
 
   static async #levelUpStart(this: CharacterSheet): Promise<void> {
@@ -867,15 +842,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (item?.type === "equipment") await item.update({ "system.slot": nextSize((item.system as { slot: SlotSize }).slot) } as never);
   }
 
-  /** Armor or gloves on or off. Putting one on takes off any other worn armor, or other worn gloves: one of each counts. */
+  /** Armor or gloves on or off. */
   static async #toggleWorn(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (!item) return;
-    const kind = (i: typeof item) => (i.type === "armor" ? "armor" : i.type === "equipment" && (i.system as { unarmed?: string }).unarmed ? "gloves" : null);
-    if (!kind(item)) return;
-    const on = !(item.system as { worn?: boolean }).worn;
-    const others = on ? this.actor.items.filter((i) => i.id !== item.id && kind(i) === kind(item) && (i.system as { worn?: boolean }).worn === true) : [];
-    await this.actor.updateEmbeddedDocuments("Item", [{ _id: item.id, "system.worn": on }, ...others.map((i) => ({ _id: i.id, "system.worn": false }))] as never);
+    if (item) await wear(this.actor as Actor.Implementation, item as Item.Implementation, !worn(item));
   }
 
   static async #toggleInstalled(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
@@ -1086,7 +1056,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       ui.notifications?.warn(missing);
       return;
     }
-    if (power.name === KINETIC_COMBAT) return useKinetic(actor, power);
+    if (power.name === KINETIC_COMBAT) {
+      await useKinetic(actor, power);
+      return;
+    }
     const choice = skipDialog ? { advantage: false, other: 0 } : await checkDialog(actor, "useTheForce");
     if (choice) await rollPower(actor, power, choice);
   }

@@ -5,6 +5,7 @@
 // instead of failing silently at the table.
 
 import type { CharacterModel } from "../src/data/actor/character.ts";
+import type { NpcModel } from "../src/data/actor/npc.ts";
 import type { AttackFlag, DamageFlag } from "../src/dice/attack.ts";
 import type { CheckFlag } from "../src/dice/check.ts";
 import type { PowerFlag } from "../src/dice/force.ts";
@@ -24,6 +25,7 @@ declare module "fvtt-types/configuration" {
   interface DataModelConfig {
     Actor: {
       character: typeof CharacterModel;
+      npc: typeof NpcModel;
     };
     Item: {
       species: typeof SpeciesModel;
@@ -107,6 +109,8 @@ declare module "fvtt-types/configuration" {
         slot?: { level: number; kind: string; more?: number[] };
         /** The feat came with the species, and goes when the species is replaced (src/sheets/add-item.ts). */
         fromSpecies?: boolean;
+        /** The class an NPC's starting feat came with, by item id (src/sheets/npc-sheet.ts). */
+        fromClass?: string;
         /** The converted document's id in the fork, and its book (tools/convert). */
         sourceId?: string;
         sourceBook?: string;

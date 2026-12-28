@@ -2,7 +2,7 @@
 // power-info.hbs), in its window and in a row opened on the character sheet.
 
 // One fewer, the number, one more: here and on the character sheet.
-.holocron:is(.hc-sheet, .hc-item) {
+.holocron:is(.hc-sheet, .hc-npc, .hc-item) {
   .stepper-cell { display: inline-flex; align-items: center; gap: 4px; }
   .stepper-cell b { min-width: 2ch; text-align: center; font-family: var(--hc-font-num); }
   button.step {

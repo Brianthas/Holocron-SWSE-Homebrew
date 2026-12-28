@@ -62,11 +62,11 @@ export function addsContext(item: Item.Implementation, owner: Actor.Implementati
 /**
  * One line for each requirement. A talent's are ticked or crossed against the character that has it;
  * one the rules here do not read is only listed. A feat's are never marked: they are negotiable at
- * this table (Bryan, 2026-09-23).
+ * this table (Bryan, 2026-09-23). An NPC's are never marked either.
  */
 async function prerequisitesContext(item: Item.Implementation, owner: Actor.Implementation | null) {
   const { prerequisite: p, choice } = fieldsOf(item);
-  const marked = item.type === "talent" && owner ? prereqCharacter(owner, await traditionTrees(), item.id ?? "") : null;
+  const marked = item.type === "talent" && owner?.type === "character" ? prereqCharacter(owner, await traditionTrees(), item.id ?? "") : null;
   const node = p.nodes ?? (p.text ? { text: p.text, type: "TEXT" } : null);
   const list = requirements(node && withChoice(node, choice ? choiceLabel(choice) : ""))
     .map((n) => ({ html: prereqHtml(n.text, [], escape), state: marked ? requirementState(n, marked) : "" }));

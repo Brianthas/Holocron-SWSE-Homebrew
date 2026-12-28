@@ -60,7 +60,16 @@
     <div class="field"><label for="{{rootId}}-group">Group</label>
       <select id="{{rootId}}-group" data-field="system.group">{{#if edit.noGroup}}<option value="" selected>None</option>{{/if}}{{#each edit.groups}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
     <div class="field"><span class="l">Kind</span>{{> segment label="Kind" key="category" action="setValue" field="system.category" options=edit.categories}}</div>
+    {{#with edit.natural}}
+    <div class="field"><label for="{{@root.rootId}}-natural">Natural weapon</label>
+      <select id="{{@root.rootId}}-natural" data-field="system.natural">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    {{#if on}}<div class="field"><label for="{{@root.rootId}}-count">How many</label><input id="{{@root.rootId}}-count" type="number" min="1" step="1" data-field="system.count" value="{{count}}"></div>{{/if}}
+    {{/with}}
+    {{#if edit.natural.bySize}}
+    <div class="field"><span class="l">Damage</span><span>{{edit.damage}}, by its size ({{edit.natural.size}})</span></div>
+    {{else}}
     <div class="field"><label for="{{rootId}}-damage">Damage</label><input id="{{rootId}}-damage" type="text" data-field="system.damage" value="{{edit.damage}}"></div>
+    {{/if}}
     <div class="field"><span class="l">Hands</span>{{> segment label="Hands" key="hands" action="setValue" field="system.hands" options=edit.hands}}</div>
     {{#if edit.either}}
     <div class="field"><label for="{{rootId}}-damage-two">Two-handed dice</label><input id="{{rootId}}-damage-two" type="text" data-field="system.damageTwoHanded" value="{{edit.damageTwoHanded}}">

@@ -28,6 +28,7 @@ import { CharacterSheet } from "./sheets/character-sheet.ts";
 import { DebugSheet } from "./sheets/debug-sheet.ts";
 import { redrawAttacks } from "./sheets/attack-buttons.ts";
 import { FeatSheet } from "./sheets/feat-sheet.ts";
+import { NpcSheet } from "./sheets/npc-sheet.ts";
 import { PowerSheet } from "./sheets/power-sheet.ts";
 import { WeaponSheet } from "./sheets/weapon-sheet.ts";
 import { registerTokenArt } from "./token-art.ts";
@@ -65,6 +66,11 @@ Hooks.once("init", () => {
       types: ["character"],
       makeDefault: true,
       label: "Holocron character sheet",
+    });
+    foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "holocron", NpcSheet as never, {
+      types: ["npc"],
+      makeDefault: true,
+      label: "Holocron NPC sheet",
     });
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "holocron", DebugSheet as never, {
       types: ["character"],

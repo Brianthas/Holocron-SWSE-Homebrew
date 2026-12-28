@@ -29,19 +29,23 @@ export function crystalText(item: Item.Implementation): string {
   return [name || (attack || damage ? "Crystal" : ""), attack && `${signed(attack)} attack`, damage && `${signed(damage)} damage`].filter(Boolean).join(", ");
 }
 
-/** Kinetic Combat's button: the sabers' window while they are up, or the choice of which to raise and then the check. */
-export async function useKinetic(actor: Owner, power: Item.Implementation): Promise<void> {
+/** Kinetic Combat's button: the sabers' window while they are up, or the choice of which to raise and then the check. Whether a check was rolled. */
+export async function useKinetic(actor: Owner, power: Item.Implementation): Promise<boolean> {
   if (kineticOf(actor)) {
-    if (sabersOf(actor).length) return void openSabers(actor);
+    if (sabersOf(actor).length) {
+      openSabers(actor);
+      return false;
+    }
     await endKinetic(actor, "Its sabers are gone.");
   }
   const lack = lacking(actor);
-  if (lack) return void ui.notifications?.warn(lack);
-  const choice = await askSabers(actor);
-  if (!choice) return;
+  if (lack) ui.notifications?.warn(lack);
+  const choice = lack ? null : await askSabers(actor);
+  if (!choice) return false;
   const { items, point, ...options } = choice;
   const message = await rollPower(actor, power, { ...options, kinetic: { items, point, raised: false } });
   if (message) await settleKinetic(actor, message);
+  return message !== null;
 }
 
 function lacking(actor: Owner): string {
