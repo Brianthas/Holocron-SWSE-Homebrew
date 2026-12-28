@@ -1,0 +1,467 @@
+{
+  "_id": "f0AO1uvZf2acd3xE",
+  "_key": "!actors!f0AO1uvZf2acd3xE",
+  "name": "Derriphan",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 6
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 10
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 16
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 45,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 134. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 8,
+      "size": "tiny",
+      "cl": "9",
+      "speed": "hover 8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Consume Force",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Whenever a Derriphan is targeted by a Force Power without the [Light Side] descriptor, the Derriphan immediately regains one spent Force Power as a Reaction.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "D8p1dibHnWMflffD",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.D8p1dibHnWMflffD",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Dark Backlash",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Whenever a Derriphan is targeted by a Force Power with the [Mind-Affecting] descriptor, the creature activating that Force Power immediately takes 3d8 points of Force damage.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "3zDz9Eaz2y46Wy3k",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.3zDz9Eaz2y46Wy3k",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Possession",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Standard Action, a Derriphan can attempt to possess the body of an adjacent creature. The Derriphan makes an attack (1d20+9) against the Reflex Defense of the target; if the attack succeeds, the Derriphan enters the target's body.</p><p>Once inside, the Derriphan cannot be targeted by attacks or skill checks. Each round on its turn, the Derriphan makes a single attack (1d20+9) against the possessed creature's Will Defense; a successful attack deals 3d8 points of Force damage to the target, and a failed attack deals half damage. If the target is reduced to 0 Hit Points by this attack, the Derriphan seizes mental control of the creature, restoring it to full Hit Points.</p><p>While the Derriphan possesses a creature, the Derriphan controls all of its actions. The Derriphan-possessed creature has access to the Derriphan's Force Power Suite in addition to its own. The Derriphan uses whichever Use the Force skill bonus is higher, either its bonus or its host's bonus, and the Derriphan-possessed creature's Dark Side Score equals its Wisdom score for as long as it is possessed.</p><p>If a Derriphan-possessed creature is reduced to 0 Hit Points, the Derriphan exits that body as a Reaction, appearing in an adjacent square of its choosing.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "ybVUH1Od1yoJYHyH",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.ybVUH1Od1yoJYHyH",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Damage Reduction 10/Force",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Printed as \"DR 10/Force\".</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "7Icv43xBVQaASfoL",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.7Icv43xBVQaASfoL",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Airborne",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Initiative checks, but must keep the second result, even if it is worse.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "OaacOrNdgyvDmK6F",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.OaacOrNdgyvDmK6F",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "ry2Ja7l7mbavZUie",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.ry2Ja7l7mbavZUie",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to fear and mind-affecting effects.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "T5CuZaG3q9W9Ivbh",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.T5CuZaG3q9W9Ivbh",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "XBQbNY1s0lmcVadr",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.XBQbNY1s0lmcVadr",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!f0AO1uvZf2acd3xE.XBQbNY1s0lmcVadr.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "AKXrsAsFkOhSHFoS",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.AKXrsAsFkOhSHFoS",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-training.webp",
+      "system": {
+        "description": "<p>You learn one or more Force Powers.</p><p><b>Prerequisites:</b> Force Sensitivity, Trained in Use the Force.</p><p><b>Effect:</b> You add to your Force Power Suite a number of Force Powers equal to 1 + your Intelligence modifier (Minimum 1). You can add the same Force Power more than once.</p><p><b>Special:</b> You can take this Feat more than once. Each time you take this Feat, you add to your Force Power Suite a number of new Force Powers equal to 1 + your Intelligence modifier.</p><h2>Additional Force Training Effects</h2><p><b>Combined Feat (Improved Disarm):</b> When you use the <i>Force Disarm</i> Force Power, you gain the +5 bonus from Improved Disarm on your Use the Force check as though you were making an attack roll.</p>",
+        "prerequisite": {
+          "text": "Force Sensitivity feat, and Trained in Use the Force",
+          "nodes": {
+            "children": [
+              {
+                "text": "Force Sensitivity feat",
+                "requirement": "Force Sensitivity",
+                "type": "FEAT"
+              },
+              {
+                "text": "Trained in Use the Force",
+                "requirement": "Use the Force",
+                "type": "TRAINED SKILL"
+              }
+            ],
+            "text": "Force Sensitivity feat, and Trained in Use the Force",
+            "type": "AND"
+          }
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "HDUNernv3VeimrJC",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "L1JdZ7zz283WMwZf",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.L1JdZ7zz283WMwZf",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!f0AO1uvZf2acd3xE.L1JdZ7zz283WMwZf.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    },
+    {
+      "_id": "YpSbH79rkA1nuGlA",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.YpSbH79rkA1nuGlA",
+      "name": "Force Grip",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/force-grip.webp",
+      "system": {
+        "description": "<p>You use The Force to choke or crush your enemy. </p><p><b>[<i>Telekinetic</i>]</b> </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> One target within 6 squares and within Line of Sight. </p><p><b>Make a Use the Force check.</b> The result of the check determines the effect, if any: </p><table> \n <tbody>\n  <tr> \n   <th>DC </th> \n   <th> </th> \n   <th>EFFECT </th>\n  </tr> \n  <tr> \n   <td>15 </td> \n   <td> </td> \n   <td>If your Use the Force check equals or exceeds the target’s Fortitude Defense, the target takes 2d6 points of damage and can only take a single Swift Action on their next turn. Otherwise, the target takes half damage and may act normally, and you may not maintain the power. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5. </td>\n  </tr> \n  <tr> \n   <td>20 </td> \n   <td> </td> \n   <td>If your Use the Force check equals or exceeds the target’s Fortitude Defense, the target takes 4d6 points of damage and can only take a single Swift Action on their next turn. Otherwise, the target takes half damage and may act normally, and you may not maintain the power. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5. </td>\n  </tr> \n  <tr> \n   <td>25 </td> \n   <td> </td> \n   <td>If your Use the Force check equals or exceeds the target’s Fortitude Defense, the target takes 6d6 points of damage and can only take a single Swift Action on their next turn. Otherwise, the target takes half damage and may act normally, and you may not maintain the power. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5. </td>\n  </tr>\n </tbody>\n</table><p><b>Special:</b> You may maintain your concentration on the targeted creature to continue damaging it from round to round. Maintaining the <i>Force Grip</i> Power is a Standard Action, and you must make a new Use the Force check each round. If you suffer damage while maintaining a <i>Force Grip</i>, you must succeed on a Use the Force check (DC = 10 + damage taken, after DR and SR) to continue concentrating. </p><p>You can spend a Force Point to deal an additional 2d6 points of damage with your <i>Force Grip</i>. </p>",
+        "descriptors": [
+          "darkSide",
+          "telekinetic"
+        ],
+        "action": "Standard Action",
+        "target": "One target within 6 squares and within Line of Sight.",
+        "skill": "useTheForce",
+        "bands": [
+          {
+            "dc": 15,
+            "text": "If your Use the Force check equals or exceeds the target’s Fortitude Defense, the target takes 2d6 points of damage and can only take a single Swift Action on their next turn. Otherwise, the target takes half damage and may act normally, and you may not maintain the power. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5."
+          },
+          {
+            "dc": 20,
+            "text": "If your Use the Force check equals or exceeds the target’s Fortitude Defense, the target takes 4d6 points of damage and can only take a single Swift Action on their next turn. Otherwise, the target takes half damage and may act normally, and you may not maintain the power. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5."
+          },
+          {
+            "dc": 25,
+            "text": "If your Use the Force check equals or exceeds the target’s Fortitude Defense, the target takes 6d6 points of damage and can only take a single Swift Action on their next turn. Otherwise, the target takes half damage and may act normally, and you may not maintain the power. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5."
+          }
+        ],
+        "copies": 2,
+        "ready": 2
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "qhLXZIwGNOxORW45",
+          "sourceBook": ""
+        }
+      }
+    },
+    {
+      "_id": "pkePqLPYXb2sIK5r",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.pkePqLPYXb2sIK5r",
+      "name": "Force Slam",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/force-slam.webp",
+      "system": {
+        "description": "<p>You pound one or more creatures with The Force. </p><p><b>[<i>Telekinetic</i>]</b> </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> All targets within a 6 square cone and within line of sight. </p><p><b>Make a Use the Force check.</b> Make one roll and compare the result to each target's Fortitude Defense. If the result equals or exceeds a target's Fortitude Defense, it takes 4d6 points of Force damage and is knocked Prone. If the result is less than a target's Fortitude Defense, it takes half damage and is not knocked Prone. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5. This is an Area Attack. </p><p><b>Special:</b> When you use this Force Power, you can spend a Force Point to deal an additional 2d6 points of damage to targets in the area. </p>",
+        "descriptors": [
+          "telekinetic"
+        ],
+        "action": "Standard Action",
+        "target": "All targets within a 6 square cone and within line of sight.",
+        "skill": "useTheForce",
+        "bands": [],
+        "copies": 1,
+        "ready": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "0JaasjVz2RqlzPLo",
+          "sourceBook": ""
+        }
+      }
+    },
+    {
+      "_id": "6EOiVha4U7RoLhcK",
+      "_key": "!actors.items!f0AO1uvZf2acd3xE.6EOiVha4U7RoLhcK",
+      "name": "Mind Trick",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/mind-trick.webp",
+      "system": {
+        "description": "<p>You use The Force to alter a target's perceptions or plant a suggestion in its mind. </p><p><b>[<i>Mind-Affecting</i>]</b> </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> One creature with an Intelligence score of 3 or higher that is both within 12 squares, and within line of sight. </p><p><b>Make a Use the Force check.</b> If you equal or exceed the target's Will Defense, you may choose one of the following effects: </p><ul>\n <li>You create a fleeting hallucination that distracts the target and enables you to use the Stealth skill even if the target is aware of you.</li> \n <li>You perform a Feint so that the next attack you make against the target ignores its Dexterity bonus to Reflex Defense (if any).</li> \n <li>You make an otherwise unpalatable suggestion seem completely reasonable to the target. You must be able to communicate with the target, and the suggestion can't obviously threaten the target's life. The target won't realize later that what they did is unacceptable.</li> \n <li>You fill the target with terror, causing it to flee from you at top speed for 1 minute. The affected creature stops fleeing if it is wounded. The effect is negated if the target's level is equal to or higher than your Character Level. This is a Fear effect.</li>\n</ul><p><b>Special:</b> If you are making a suggestion, you may spend a Force Point to improve the target's Attitude by one step, plus one additional step for every 5 points by which your Use the Force check exceeds the target's Will Defense. </p>",
+        "descriptors": [
+          "mindAffecting"
+        ],
+        "action": "Standard Action",
+        "target": "One creature with an Intelligence score of 3 or higher that is both within 12 squares, and within line of sight.",
+        "skill": "useTheForce",
+        "bands": [],
+        "copies": 1,
+        "ready": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s5qpZ9QS0cCYsVze",
+          "sourceBook": ""
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Derriphan",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 0.5,
+    "height": 0.5,
+    "depth": 0.5,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "8nlKjPw5cA1ZZxaH",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

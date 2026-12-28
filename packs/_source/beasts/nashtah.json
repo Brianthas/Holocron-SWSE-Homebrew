@@ -1,0 +1,423 @@
+{
+  "_id": "Ls1tTIBbL9VxEERR",
+  "_key": "!actors!Ls1tTIBbL9VxEERR",
+  "name": "Nashtah",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 19
+      },
+      "dex": {
+        "base": 15
+      },
+      "con": {
+        "base": 13
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 19
+      },
+      "cha": {
+        "base": 7
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 87,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 121. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 9,
+      "size": "medium",
+      "cl": "9",
+      "speed": "14 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "qzgSLXZWwa5OantG",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.qzgSLXZWwa5OantG",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "GX186qxzdZjEfIar",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.GX186qxzdZjEfIar",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Barbed Tail",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d3",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "RKDTUjLXtcxva6MH",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.RKDTUjLXtcxva6MH",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Leap Attack",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Full-Round Action, a Nashtah can make a Leap Attack at the end of a Charge of at least 2 squares in distance. This Leap Attack allows it to make six separate Claw attacks against a single opponent.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Ixi4XaupUR7uA4JR",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.Ixi4XaupUR7uA4JR",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "3Lcef1qhguzgkh3R",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.3Lcef1qhguzgkh3R",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "s8AoWxUtnXlzinb3",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.s8AoWxUtnXlzinb3",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "4ePGGRPcejFWKTIF",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.4ePGGRPcejFWKTIF",
+      "name": "Improved Damage Threshold",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-damage-threshold.webp",
+      "system": {
+        "description": "<p>You are harder to take down in a fight.</p><p><b>Effect:</b> You increase your Damage Threshold by 5 points.</p><p><b>Normal:</b> A creature without this Feat has a Damage Threshold equal to its Fortitude Defense plus its size modifier (+5 for Large, +10 for Huge, +20 for Gargantuan, +50 for Colossal).</p><p><b>Special:</b> You may take this Feat more than once. It's effects stack. Each time you take this Feat, increase your Damage Threshold by 5 points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "AVJhNCWSWNHeZUJ8",
+          "_key": "!actors.items.effects!Ls1tTIBbL9VxEERR.4ePGGRPcejFWKTIF.AVJhNCWSWNHeZUJ8",
+          "name": "Improved Damage Threshold",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "7jBwy6MfkIfaUY9L",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "yCI8SdsJqWme6xdl",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.yCI8SdsJqWme6xdl",
+      "name": "Improved Damage Threshold",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-damage-threshold.webp",
+      "system": {
+        "description": "<p>You are harder to take down in a fight.</p><p><b>Effect:</b> You increase your Damage Threshold by 5 points.</p><p><b>Normal:</b> A creature without this Feat has a Damage Threshold equal to its Fortitude Defense plus its size modifier (+5 for Large, +10 for Huge, +20 for Gargantuan, +50 for Colossal).</p><p><b>Special:</b> You may take this Feat more than once. It's effects stack. Each time you take this Feat, increase your Damage Threshold by 5 points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "AVJhNCWSWNHeZUJ8",
+          "_key": "!actors.items.effects!Ls1tTIBbL9VxEERR.yCI8SdsJqWme6xdl.AVJhNCWSWNHeZUJ8",
+          "name": "Improved Damage Threshold",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "7jBwy6MfkIfaUY9L",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "IcNqDHh9RlF4uz31",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.IcNqDHh9RlF4uz31",
+      "name": "Rapid Strike",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/rapid-strike.webp",
+      "system": {
+        "description": "<p>You make two quick strikes with a melee weapon as a single attack.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> When using a melee weapon with which you are proficient, you may make two strikes as a single attack against a single target. You take a -2 penalty on your attack roll, but deal +1 die of damage with a successful attack.</p><p><b>Special:</b> The effects of this feat do not stack with the extra damage provided by the Mighty Swing Feat. If you do not have a Dexterity score of 13 or higher, increase the penalty to attacks to -5 when using this Feat with non-Light Weapons.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "OgEzwp0Ez7fxKh3T",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "qTbsEaLYxYIXfaW1",
+      "_key": "!actors.items!Ls1tTIBbL9VxEERR.qTbsEaLYxYIXfaW1",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!Ls1tTIBbL9VxEERR.qTbsEaLYxYIXfaW1.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Nashtah",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "4cDlmcOLli47xvIX",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

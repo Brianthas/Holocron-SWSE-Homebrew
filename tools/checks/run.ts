@@ -2,6 +2,8 @@
 // result, passed and failed. Exits 1 if any fails or the page refuses (wrong world). Run verify:live
 // first, so the checks run against this build. Usage: node tools/checks/run.ts <name>
 import { readdirSync, readFileSync } from "node:fs";
+import { TOKEN_SQUARES } from "../../src/config/sizes.ts";
+import { BLOCKS, beastHp, beastReflex } from "../convert/packs/beasts.ts";
 import { evaluate } from "../lib/cdp.ts";
 
 interface Report {
@@ -22,12 +24,19 @@ if (!name) {
 const source = readFileSync(new URL(`./${name}.page.js`, import.meta.url), "utf8");
 const wanted = /^\/\/ pack-docs: (.+)$/m.exec(source)?.[1]?.split(",").map((s) => s.trim()) ?? [];
 const docs = Object.fromEntries(wanted.map((path) => [path, JSON.parse(readFileSync(new URL(`../../packs/_source/${path}.json`, import.meta.url), "utf8"))]));
-// "= __PACK_COUNTS__" becomes each source pack's document and effect counts, read off packs/_source.
+// "= __PACK_COUNTS__" becomes each source pack's document and effect counts, read off packs/_source; an
+// actor's effects are counted with its items'.
 const sourceRoot = new URL("../../packs/_source/", import.meta.url);
 const counts = () => Object.fromEntries(readdirSync(sourceRoot).map((pack) => {
   const files = readdirSync(new URL(`${pack}/`, sourceRoot)).filter((f) => f.endsWith(".json"));
-  const effects = files.reduce((n, f) => n + (JSON.parse(readFileSync(new URL(`${pack}/${f}`, sourceRoot), "utf8")) as { effects: unknown[] }).effects.length, 0);
+  const effectsOf = (doc: { effects: unknown[]; items?: { effects: unknown[] }[] }): number => doc.effects.length + (doc.items ?? []).reduce((n, item) => n + item.effects.length, 0);
+  const effects = files.reduce((n, f) => n + effectsOf(JSON.parse(readFileSync(new URL(`${pack}/${f}`, sourceRoot), "utf8"))), 0);
   return [pack, { items: files.length, effects }];
+}));
+// "= __BEASTS__" becomes what each beast's sheet should show, by the converter's rules.
+const beasts = () => Object.fromEntries(BLOCKS.beasts.map((b) => {
+  const items = b.weapons.length + b.traits.length + (b.group ? 1 : 0) + b.feats.length + (b.talents ?? []).length + (b.powers ?? []).length;
+  return [b.name, { hp: beastHp(b), reflex: beastReflex(b), weapons: b.weapons.length, items, squares: TOKEN_SQUARES[b.size] }];
 }));
 let page = wanted.length ? source.replace("= __PACK_DOCS__", () => `= ${JSON.stringify(docs)}`) : source;
 // "= __ONCE__" becomes a wait for a hook's next call, giving its first argument. One that never comes
@@ -41,9 +50,10 @@ const ONCE = `(hook) => {
 }`;
 page = page.replace("= __ONCE__", () => `= ${ONCE}`);
 if (page.includes("= __PACK_COUNTS__")) page = page.replace("= __PACK_COUNTS__", () => `= ${JSON.stringify(counts())}`);
+if (page.includes("= __BEASTS__")) page = page.replace("= __BEASTS__", () => `= ${JSON.stringify(beasts())}`);
 // The pack probe embeds every compendium item and the sheet check drives every control; the
 // others answer well inside a minute.
-const report = JSON.parse((await evaluate(page, ["packs", "sheet", "browser", "cards", "powers", "items", "feat-sheet", "power-sheet"].includes(name) ? 300000 : 60000)) as string) as Report;
+const report = JSON.parse((await evaluate(page, ["packs", "beasts", "sheet", "browser", "cards", "powers", "items", "feat-sheet", "power-sheet"].includes(name) ? 300000 : 60000)) as string) as Report;
 
 if (report.refused) {
   console.error(`${name}: refused: ${report.refused}; open the holocron-testing world first`);

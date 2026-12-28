@@ -1,0 +1,351 @@
+{
+  "_id": "5U6QAI3EPK6AsEIC",
+  "_key": "!actors!5U6QAI3EPK6AsEIC",
+  "name": "Marsh Haunt",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 30
+      },
+      "dex": {
+        "base": 11
+      },
+      "con": {
+        "base": 25
+      },
+      "int": {
+        "base": 3
+      },
+      "wis": {
+        "base": 15
+      },
+      "cha": {
+        "base": 11
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 171,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 138. Fighting space 3x3 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 11,
+      "size": "huge",
+      "cl": "11",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "UzMh4jjjbUE4z7rF",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.UzMh4jjjbUE4z7rF",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Camouflage",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Marsh Haunt ignores its size modifier when it makes Stealth checks.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Po1llXfcb4RL3LD9",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.Po1llXfcb4RL3LD9",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Paralyzing Fear",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Any creature that starts its turn within 6 squares and line of sight of the Marsh Haunt is subject to an attack (1d20+10) against its Will Defense. If the attack succeeds, the creature is Immobilized until the start of its next turn. This is a Fear effect.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "AvU03oJgOXKuAioo",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.AvU03oJgOXKuAioo",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "fchqSEu3vdSGP9yS",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.fchqSEu3vdSGP9yS",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "FqDdEhUnHLngYNLg",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.FqDdEhUnHLngYNLg",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "CQQtSbUoAfg4AIMf",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.CQQtSbUoAfg4AIMf",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!5U6QAI3EPK6AsEIC.CQQtSbUoAfg4AIMf.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "fXBYb98UnvQa4769",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.fXBYb98UnvQa4769",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-training.webp",
+      "system": {
+        "description": "<p>You learn one or more Force Powers.</p><p><b>Prerequisites:</b> Force Sensitivity, Trained in Use the Force.</p><p><b>Effect:</b> You add to your Force Power Suite a number of Force Powers equal to 1 + your Intelligence modifier (Minimum 1). You can add the same Force Power more than once.</p><p><b>Special:</b> You can take this Feat more than once. Each time you take this Feat, you add to your Force Power Suite a number of new Force Powers equal to 1 + your Intelligence modifier.</p><h2>Additional Force Training Effects</h2><p><b>Combined Feat (Improved Disarm):</b> When you use the <i>Force Disarm</i> Force Power, you gain the +5 bonus from Improved Disarm on your Use the Force check as though you were making an attack roll.</p>",
+        "prerequisite": {
+          "text": "Force Sensitivity feat, and Trained in Use the Force",
+          "nodes": {
+            "children": [
+              {
+                "text": "Force Sensitivity feat",
+                "requirement": "Force Sensitivity",
+                "type": "FEAT"
+              },
+              {
+                "text": "Trained in Use the Force",
+                "requirement": "Use the Force",
+                "type": "TRAINED SKILL"
+              }
+            ],
+            "text": "Force Sensitivity feat, and Trained in Use the Force",
+            "type": "AND"
+          }
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "HDUNernv3VeimrJC",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "tnz1ar8DcejbxR9t",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.tnz1ar8DcejbxR9t",
+      "name": "Battle Strike",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/battle-strike.webp",
+      "system": {
+        "description": "<p>You use The Force to enhance your battle prowess. </p><p><b>Time:</b> Swift Action </p><p><b>Targets:</b> Self </p><p><b>Make a Use the Force check.</b> The result of the check determines the effect, if any: </p><table> \n <tbody>\n  <tr> \n   <th>DC </th> \n   <th> </th> \n   <th>EFFECT </th>\n  </tr> \n  <tr> \n   <td>15 </td> \n   <td> </td> \n   <td>Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 1d6 points of damage if the attack hits. </td>\n  </tr> \n  <tr> \n   <td>20 </td> \n   <td> </td> \n   <td>Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 2d6 points of damage if the attack hits. </td>\n  </tr> \n  <tr> \n   <td>25 </td> \n   <td> </td> \n   <td>Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 3d6 points of damage if the attack hits. </td>\n  </tr>\n </tbody>\n</table><p><b>Special:</b> You can spend a Force Point to deal an additional 2d6 points of damage on your next attack. </p>",
+        "descriptors": [],
+        "action": "Swift Action",
+        "target": "Self",
+        "skill": "useTheForce",
+        "bands": [
+          {
+            "dc": 15,
+            "text": "Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 1d6 points of damage if the attack hits."
+          },
+          {
+            "dc": 20,
+            "text": "Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 2d6 points of damage if the attack hits."
+          },
+          {
+            "dc": 25,
+            "text": "Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 3d6 points of damage if the attack hits."
+          }
+        ],
+        "copies": 1,
+        "ready": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "QQ8ufP0f4BQrLxdx",
+          "sourceBook": ""
+        }
+      }
+    },
+    {
+      "_id": "GCDbws4popTxWoHx",
+      "_key": "!actors.items!5U6QAI3EPK6AsEIC.GCDbws4popTxWoHx",
+      "name": "Mind Trick",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/mind-trick.webp",
+      "system": {
+        "description": "<p>You use The Force to alter a target's perceptions or plant a suggestion in its mind. </p><p><b>[<i>Mind-Affecting</i>]</b> </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> One creature with an Intelligence score of 3 or higher that is both within 12 squares, and within line of sight. </p><p><b>Make a Use the Force check.</b> If you equal or exceed the target's Will Defense, you may choose one of the following effects: </p><ul>\n <li>You create a fleeting hallucination that distracts the target and enables you to use the Stealth skill even if the target is aware of you.</li> \n <li>You perform a Feint so that the next attack you make against the target ignores its Dexterity bonus to Reflex Defense (if any).</li> \n <li>You make an otherwise unpalatable suggestion seem completely reasonable to the target. You must be able to communicate with the target, and the suggestion can't obviously threaten the target's life. The target won't realize later that what they did is unacceptable.</li> \n <li>You fill the target with terror, causing it to flee from you at top speed for 1 minute. The affected creature stops fleeing if it is wounded. The effect is negated if the target's level is equal to or higher than your Character Level. This is a Fear effect.</li>\n</ul><p><b>Special:</b> If you are making a suggestion, you may spend a Force Point to improve the target's Attitude by one step, plus one additional step for every 5 points by which your Use the Force check exceeds the target's Will Defense. </p>",
+        "descriptors": [
+          "mindAffecting"
+        ],
+        "action": "Standard Action",
+        "target": "One creature with an Intelligence score of 3 or higher that is both within 12 squares, and within line of sight.",
+        "skill": "useTheForce",
+        "bands": [],
+        "copies": 2,
+        "ready": 2
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s5qpZ9QS0cCYsVze",
+          "sourceBook": ""
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Marsh Haunt",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "JImEGx8eRHHMhfpg",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

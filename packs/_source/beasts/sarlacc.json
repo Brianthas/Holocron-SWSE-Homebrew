@@ -1,0 +1,416 @@
+{
+  "_id": "KEBjB1koH6UQMdHT",
+  "_key": "!actors!KEBjB1koH6UQMdHT",
+  "name": "Sarlacc",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 42
+      },
+      "dex": {
+        "base": 10
+      },
+      "con": {
+        "base": 44
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 7
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 395,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 125. Fighting space 6x6 squares, reach 4 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 13,
+      "size": "colossal",
+      "cl": "12",
+      "speed": "Immobile",
+      "drAll": false,
+      "typed": {
+        "dr": 10
+      },
+      "typedDamage": {
+        "ABTw3gEhUvvJL6aj": "0"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "4d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "qdTL0nsehTeEKIYF",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.qdTL0nsehTeEKIYF",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tentacle Grab",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1",
+        "damageTypes": [
+          "Physical"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 9,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "ABTw3gEhUvvJL6aj",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.ABTw3gEhUvvJL6aj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Camouflage",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Sarlacc ignores its size modifier when it makes Stealth checks.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "qP0Rp2lf2Ljugojk",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.qP0Rp2lf2Ljugojk",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tentacle Grab",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If a Sarlacc hits with one of its tentacles against a Huge or smaller opponent, it can automatically make a Grapple check with its tentacle attack at its full bonus (Even if it has already taken a Full-Round Action). If the Grapple check is successful, the Sarlacc can make an opposed Grapple check each round to move the Grappled creature 1 square closer, until it pulls the creature into its maw.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "rPvaobevbPNviJpD",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.rPvaobevbPNviJpD",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tremorsense",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Sarlacc automatically senses the location of anything that is in contact with the ground and within 100 squares (no Perception check required).</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Rm7Vk9yqylfioaNb",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.Rm7Vk9yqylfioaNb",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "akHx9sjc6Aym96tY",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.akHx9sjc6Aym96tY",
+      "name": "Improved Damage Threshold",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-damage-threshold.webp",
+      "system": {
+        "description": "<p>You are harder to take down in a fight.</p><p><b>Effect:</b> You increase your Damage Threshold by 5 points.</p><p><b>Normal:</b> A creature without this Feat has a Damage Threshold equal to its Fortitude Defense plus its size modifier (+5 for Large, +10 for Huge, +20 for Gargantuan, +50 for Colossal).</p><p><b>Special:</b> You may take this Feat more than once. It's effects stack. Each time you take this Feat, increase your Damage Threshold by 5 points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "AVJhNCWSWNHeZUJ8",
+          "_key": "!actors.items.effects!KEBjB1koH6UQMdHT.akHx9sjc6Aym96tY.AVJhNCWSWNHeZUJ8",
+          "name": "Improved Damage Threshold",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "7jBwy6MfkIfaUY9L",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "zj0CfkNskrB8i1Mp",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.zj0CfkNskrB8i1Mp",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!KEBjB1koH6UQMdHT.zj0CfkNskrB8i1Mp.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    },
+    {
+      "_id": "hhceFJ8wjWDMG8V0",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.hhceFJ8wjWDMG8V0",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "55vasZl95wbSEh9S",
+      "_key": "!actors.items!KEBjB1koH6UQMdHT.55vasZl95wbSEh9S",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!KEBjB1koH6UQMdHT.55vasZl95wbSEh9S.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Sarlacc",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 6,
+    "height": 6,
+    "depth": 6,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "a8V8L4hcXdMLzqQH",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

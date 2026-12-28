@@ -1,0 +1,233 @@
+{
+  "_id": "yGb5KUxP5fBWbDvm",
+  "_key": "!actors!yGb5KUxP5fBWbDvm",
+  "name": "T'salak Spawn",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 10
+      },
+      "dex": {
+        "base": 16
+      },
+      "con": {
+        "base": 12
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 50,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 4: Echoes of the Jedi, page 31. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "small",
+      "cl": "5",
+      "speed": "4 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Tendril",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Zd1hcmVltHygqsAP",
+      "_key": "!actors.items!yGb5KUxP5fBWbDvm.Zd1hcmVltHygqsAP",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Spike of Anger",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Whenever this creature damages another living target, compare the results of the attack roll to the target's Will Defense. If the attack roll equals or exceeds the target's Will Defense, the target must make an immediate attack against the nearest ally, if possible. This is a Mind-Affecting effect.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "cWSvbXL1yHfKq3LW",
+      "_key": "!actors.items!yGb5KUxP5fBWbDvm.cWSvbXL1yHfKq3LW",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "LNduioO8U7cDh0GB",
+      "_key": "!actors.items!yGb5KUxP5fBWbDvm.LNduioO8U7cDh0GB",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to Disease, Mind-Affecting effects, Poison, Radiation.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Pohgy8cwASJAwhus",
+      "_key": "!actors.items!yGb5KUxP5fBWbDvm.Pohgy8cwASJAwhus",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "rgto2VvaBo4QJ3r6",
+      "_key": "!actors.items!yGb5KUxP5fBWbDvm.rgto2VvaBo4QJ3r6",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!yGb5KUxP5fBWbDvm.rgto2VvaBo4QJ3r6.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "T'salak Spawn",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "SodAm8q29bV3DYOi",
+      "sourceBook": "Dawn of Defiance 4: Echoes of the Jedi"
+    }
+  }
+}

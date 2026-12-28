@@ -1,0 +1,291 @@
+{
+  "_id": "znbod776AERPQeEu",
+  "_key": "!actors!znbod776AERPQeEu",
+  "name": "Massiff",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 18
+      },
+      "dex": {
+        "base": 10
+      },
+      "con": {
+        "base": 18
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 12
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 64,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 118. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 4,
+      "size": "medium",
+      "cl": "3",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "7rYneWhWWGvGcHs4",
+      "_key": "!actors.items!znbod776AERPQeEu.7rYneWhWWGvGcHs4",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "fyMMH2PZpaAT7hNU",
+      "_key": "!actors.items!znbod776AERPQeEu.fyMMH2PZpaAT7hNU",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Desert",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Survival checks made to endure extreme heat, keeping the better result.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "cA3dXhWDyYNCArPx",
+      "_key": "!actors.items!znbod776AERPQeEu.cA3dXhWDyYNCArPx",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "vPsPPeVUdf1OkeZm",
+      "_key": "!actors.items!znbod776AERPQeEu.vPsPPeVUdf1OkeZm",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "aenzlRnHpYdIhimJ",
+      "_key": "!actors.items!znbod776AERPQeEu.aenzlRnHpYdIhimJ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "Mz8qlenyXESJmYg9",
+      "_key": "!actors.items!znbod776AERPQeEu.Mz8qlenyXESJmYg9",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "91D6T2BwlrwCNzaH",
+      "_key": "!actors.items!znbod776AERPQeEu.91D6T2BwlrwCNzaH",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!znbod776AERPQeEu.91D6T2BwlrwCNzaH.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Massiff",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "eJSARD5R3BFaHXVx",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

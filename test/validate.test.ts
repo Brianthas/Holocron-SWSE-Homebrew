@@ -12,8 +12,11 @@ const PACKS: PackFile[] = readdirSync(ROOT).sort().flatMap((pack) => readdirSync
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- fixtures reach into parsed JSON
 type Doc = any;
+/** The validator's line on the copies actors have of a document that was changed; its own tests are under "actors". */
+const COPIES = /copied onto actors/;
 /** The real packs with one document copied and changed; `rename` moves it to another file name. */
-function broken(at: string, change: (doc: Doc) => void, rename?: string): string[] {
+const broken = (...args: Parameters<typeof allBroken>): string[] => allBroken(...args).filter((p) => !COPIES.test(p));
+function allBroken(at: string, change: (doc: Doc) => void, rename?: string): string[] {
   const [pack, file] = at.split("/");
   const target = PACKS.find((f) => f.pack === pack && f.file === file);
   if (!target) throw new Error(`no fixture ${at}`);
@@ -211,13 +214,44 @@ describe("the validator's pack list", () => {
   it("rejects a declared pack Foundry would drop or misplace: wrong type, system or path, and a pack in no folder or two", () => {
     const manifest = (change: (m: SystemManifest) => void) => { const m = structuredClone(SYSTEM); change(m); return validatePacks(PACKS, m).problems; };
     const armor = (m: SystemManifest) => m.packs.find((p) => p.name === "armor") ?? m.packs[0]!;
-    const shape = 'system.json: pack "armor" must be type Item, system holocron, path packs/armor';
+    const shape = 'system.json: pack "armor" must be type Item or Actor, system holocron, path packs/armor';
     expect(manifest((m) => { delete armor(m).system; })).toEqual([shape]);
-    expect(manifest((m) => { armor(m).type = "Actor"; })).toEqual([shape]);
+    expect(manifest((m) => { armor(m).type = "Macro"; })).toEqual([shape]);
+    // Read as actors, its items are not actors.
+    expect(manifest((m) => { armor(m).type = "Actor"; })[0]).toMatch(/^armor\/.*: top-level keys .*, expected _id,_key,effects,flags,folder,img,items,name,prototypeToken/);
     expect(manifest((m) => { armor(m).path = "packs/armour"; })).toEqual([shape]);
     expect(manifest((m) => { m.packFolders = []; })).toEqual(SYSTEM.packs.map((p) => `system.json: pack "${p.name}" is in 0 pack folders, expected 1`));
     expect(manifest((m) => { m.packFolders?.[0]?.folders?.[0]?.packs?.push("armor"); })).toEqual(['system.json: pack "armor" is in 2 pack folders, expected 1']);
     expect(manifest((m) => { m.packFolders?.[0]?.folders?.[0]?.packs?.push("vehicles"); })).toEqual(['system.json: pack folder names "vehicles", which is not a pack']);
+  });
+});
+
+describe("the validator on actors", () => {
+  const NEXU = "beasts/nexu.json";
+  const item = (d: Doc, name: string): Doc => d.items.find((i: Doc) => i.name === name);
+  it("rejects an item whose key, id or type does not fit its actor", () => {
+    const id = doc(NEXU)._id, bite = item(doc(NEXU), "Bite")._id;
+    expect(allBroken(NEXU, (d) => { item(d, "Bite")._key = `!items!${bite}`; })).toEqual([`${NEXU}: "Bite": _key "!items!${bite}" does not match its ids`]);
+    expect(allBroken(NEXU, (d) => { item(d, "Claw")._id = bite; item(d, "Claw")._key = `!actors.items!${id}.${bite}`; })).toEqual([`${NEXU}: "Claw": _id "${bite}" is not a unique 16-character id`]);
+    expect(allBroken(NEXU, (d) => { item(d, "Bite").type = "bite"; })).toEqual([`${NEXU}: "Bite": type "bite" is not an item type in system.json`]);
+  });
+  it("rejects an actor of an unknown type, with no items, or with a key of its own missing", () => {
+    expect(allBroken(NEXU, (d) => { d.type = "beast"; })).toContain(`${NEXU}: type "beast" is not an actor type in system.json`);
+    expect(allBroken(NEXU, (d) => { d.items = []; })).toEqual([`${NEXU}: an actor with no items`]);
+    expect(allBroken(NEXU, (d) => { delete d.prototypeToken; })[0]).toMatch(/^beasts\/nexu\.json: top-level keys /);
+  });
+  it("checks an actor's items' text, pictures and effects as a pack's", () => {
+    expect(allBroken(NEXU, (d) => { item(d, "Ambush").system.description = "<p>See also: Pounce</p>"; })).toEqual([`${NEXU}: "Ambush": the wiki's See also line is left in the text`]);
+    expect(allBroken(NEXU, (d) => { item(d, "Bite").img = "systems/holocron/icons/weapons/bite.webp"; })).toEqual([`${NEXU}: "Bite": no picture "systems/holocron/icons/weapons/bite.webp" in static/icons`]);
+    expect(allBroken("beasts/womp-rat-pack.json", (d) => { item(d, "Pack Traits").effects[0]._key = "!items.effects!x"; })).toEqual(['beasts/womp-rat-pack.json: "Pack Traits": effect _key "!items.effects!x" does not match its ids']);
+  });
+  it("names a feat that changed after it was copied onto actors, once, with how many have it", () => {
+    const having = PACKS.filter((f) => f.pack === "beasts" && (f.doc as Doc).items.some((i: Doc) => i.name === "Toughness"));
+    expect(allBroken(TOUGHNESS, (d) => { change(d).value = 6; })).toEqual([`feats/toughness.json: changed since it was copied onto actors: ${having.length}, the first beasts/${having[0]!.file}: "Toughness"`]);
+  });
+  it("rejects a feat no compendium has, and a choice feat with nothing chosen", () => {
+    expect(allBroken(NEXU, (d) => { item(d, "Pin").name = "Power Attack"; })).toEqual([`feat "Power Attack" is in no compendium, but copied onto actors: 1, the first ${NEXU}: "Power Attack"`]);
+    expect(allBroken("beasts/shyrack.json", (d) => { item(d, "Skill Focus").system.choice = ""; })).toEqual(['beasts/shyrack.json: "Skill Focus": needs its choice']);
   });
 });
 

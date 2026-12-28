@@ -25,6 +25,7 @@ npm run verify:classes  # converted classes embed; level-1 HP and BAB; Jedi Mast
 npm run verify:gear     # converted weapons and armor: attack, damage, worn armor's Reflex and STR, proficiency
 npm run verify:droids   # converted droid systems embed; the Translator Unit installed and removed
 npm run verify:packs    # the built compendiums load, and every item embeds and prepares cleanly
+npm run verify:beasts   # every beast comes out of its compendium and its sheet shows the converter's numbers
 npm run verify:sheet    # the character sheet, driven through its own controls
 npm run verify:items    # the weapon sheet, driven through its own controls: abilities, hands, types, rolls, editing
 npm run verify:feat-sheet # the talent and feat window, driven through its own controls: choice, prerequisites, bonus editor
@@ -61,13 +62,13 @@ characters.
 
 `npm run packs:convert` builds `packs/_source` from the SWSE fork's `packs/_source`, read from a
 checkout beside this repo (or `FORK_PACKS`). Converted so far: Force powers, techniques,
-secrets, regimens, feats, talents, species, classes, weapons, armor, equipment and droid systems. Ids are derived from each item's pack and name, so a rebuild never changes them; the
+secrets, regimens, feats, talents, species, classes, weapons, armor, equipment, droid systems and beasts. Ids are derived from each item's pack and name, so a rebuild never changes them; the
 fork's id is kept in `flags.holocron.sourceId`. The run fails on a source field it has no mapping
 for, on a duplicate id, and on a file in an output pack it did not write (`--prune` deletes those).
 `tools/convert/out/report.json` lists every document left out, with the rule that removes it.
 
 `npm run packs:validate` checks `packs/_source` as it stands, converted or edited by hand: ids,
-keys and file names; that every item names a picture in `static/icons`; item types against `system.json`; one system shape per type; every effect
+keys and file names; that every item names a picture in `static/icons`; that an actor's feats, talents and powers match the ones in the packs; item types against `system.json`; one system shape per type; every effect
 change against the change types, phases, selectors and grants the engine reads, and its bonus type
 against the item's own text; references between packs (a class's trees, talents and starting feat,
 a technique's power); the base classes against the house class table; and no text the description
@@ -87,7 +88,11 @@ added to `system.json`.
 `verify:packs` loads every pack from the running client, checks its documents and effects against
 `packs/_source`, and embeds every item on scratch level-1 Jedi, 200 items each. With Armor Proficiency, armor worn and
 droid systems installed, every effect change must reach the character's modifiers, grants or dice,
-with no Holocron console error.
+with no Holocron console error. `verify:beasts` brings every beast into the world, opens its sheet, compares it with the
+converter's numbers, and takes them out again.
+
+Beasts are written from `tools/convert/beast-blocks.json`, the printed stat blocks. The converter's report lists each
+one's printed hit points and Reflex beside the ones here, and the printed numbers the core rules do not give.
 
 Types come from fvtt-types (v14 beta). `types/probes.ts` checks the handful of Foundry APIs the
 system depends on and fails typecheck when those types change.

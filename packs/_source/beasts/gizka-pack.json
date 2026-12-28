@@ -1,0 +1,275 @@
+{
+  "_id": "6hiqteLAn9cfHLFT",
+  "_key": "!actors!6hiqteLAn9cfHLFT",
+  "name": "Gizka Pack",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 6
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 13
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 50,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Creatures of Knights of the Old Republic (web article). Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 1,
+      "size": "small",
+      "cl": "3",
+      "speed": "4 squares",
+      "drAll": false,
+      "typed": {
+        "hp": 50
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "4cQZeExqmD01VsSm",
+      "_key": "!actors.items!6hiqteLAn9cfHLFT.4cQZeExqmD01VsSm",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Gnaw",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Gizka Packs ignore the Damage Reduction of unattended, immobile items when making a Bite attack.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "mRAzt25yHQkvDMK7",
+      "_key": "!actors.items!6hiqteLAn9cfHLFT.mRAzt25yHQkvDMK7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Squeeze",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Gizka Pack can move through spaces as if it were Tiny size.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "aWNpo2bZEiMOyPlJ",
+      "_key": "!actors.items!6hiqteLAn9cfHLFT.aWNpo2bZEiMOyPlJ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to Mild, Moderate, and Severe Radiation.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wdex5myYBDhAdvO8",
+      "_key": "!actors.items!6hiqteLAn9cfHLFT.wdex5myYBDhAdvO8",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Pack Traits",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Three or more creatures that move and fight as one. It has twice the hit points of one of them, and its Damage Threshold is 10 higher. Its melee attacks are area attacks on every square within reach, except an adjacent allied pack or swarm, and its ranged attacks have a 1-square splash. Area attacks deal 2 more dice of damage to it.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [
+        {
+          "_id": "iCnYFbdMyuW0beVZ",
+          "_key": "!actors.items.effects!6hiqteLAn9cfHLFT.tMPQuSq59Lvfhmkj.iCnYFbdMyuW0beVZ",
+          "name": "Pack Traits",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 10,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "tMPQuSq59Lvfhmkj",
+      "_key": "!actors.items!6hiqteLAn9cfHLFT.tMPQuSq59Lvfhmkj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "4gVGFYANZGdfrQwr",
+      "_key": "!actors.items!6hiqteLAn9cfHLFT.4gVGFYANZGdfrQwr",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!6hiqteLAn9cfHLFT.4gVGFYANZGdfrQwr.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Gizka Pack",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "LFEaAV2qk7FVcQrz",
+      "sourceBook": "Creatures of Knights of the Old Republic (web article)"
+    }
+  }
+}

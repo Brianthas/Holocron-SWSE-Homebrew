@@ -1,0 +1,267 @@
+{
+  "_id": "bcZI8JxsVo29fbwd",
+  "_key": "!actors!bcZI8JxsVo29fbwd",
+  "name": "Firaxa",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 26
+      },
+      "dex": {
+        "base": 13
+      },
+      "con": {
+        "base": 30
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 16
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 162,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Creatures of Knights of the Old Republic (web article). Fighting space 3x3 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 9,
+      "size": "large",
+      "cl": "8",
+      "speed": "swim 8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "jaOAKgriGRAff9AE",
+      "_key": "!actors.items!bcZI8JxsVo29fbwd.jaOAKgriGRAff9AE",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Blood in the Water",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Firaxa deal +1 die of damage against targets that have taken damage since the start of the Firaxa's last turn.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "12JPENqeo75UePpr",
+      "_key": "!actors.items!bcZI8JxsVo29fbwd.12JPENqeo75UePpr",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Firaxa ignore Concealment and Cover when making Perception checks to Notice opponents within 20 squares, and they take no penalty from poor visibility when Tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "sQ3eEeCOHREgJawS",
+      "_key": "!actors.items!bcZI8JxsVo29fbwd.sQ3eEeCOHREgJawS",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sonic Vulnerability",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Weapons that deal Sonic damage deal +1 die of damage against a Firaxa.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "QZc8Fv2eY0R3sUCz",
+      "_key": "!actors.items!bcZI8JxsVo29fbwd.QZc8Fv2eY0R3sUCz",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "FNXx99RfqxC3DPru",
+      "_key": "!actors.items!bcZI8JxsVo29fbwd.FNXx99RfqxC3DPru",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "CMvBMuVP4eHj0it0",
+      "_key": "!actors.items!bcZI8JxsVo29fbwd.CMvBMuVP4eHj0it0",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "perception",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!bcZI8JxsVo29fbwd.CMvBMuVP4eHj0it0.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "KVPEM58whl4w4Iet",
+      "_key": "!actors.items!bcZI8JxsVo29fbwd.KVPEM58whl4w4Iet",
+      "name": "Weapon Proficiency",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/weapon-proficiency.webp",
+      "system": {
+        "description": "<p>You are proficient with a particular kind of weaponry.</p><p><b>Effect:</b> Choose one Weapon Group. You are proficient with all weapons of the selected group. Weapon Groups include the following:</p><ul>\n <li>Simple Weapons (includes Simple Weapons (Melee), Simple Weapons (Ranged), and Grenades)</li>\n <li>Pistols</li>\n <li>Rifles</li>\n <li>Lightsabers</li>\n <li>Heavy Weapons (includes both Heavy Weapons and Vehicle Weapons)</li>\n <li>Advanced Melee</li>\n</ul><p><b>Normal:</b> If you wield a weapon with which you are not proficient, you take a -5 penalty to your attack rolls.</p><p><b>Special:</b> You can gain this Feat multiple times. Each time you take the Feat, it applies to a different Weapon Group. You cannot take Exotic Weapons as a weapon group; instead you must select the Exotic Weapon Proficiency Feat to gain proficiency with a specific Exotic Weapon.</p><h2>Additional Weapon Proficiency</h2><p><b>Combined Feat (Quick Draw):</b> You can draw and ignite your Lightsaber as a single Swift Action.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "simple",
+        "choiceList": "weaponProficiency",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "wQvKz0VytQhN8uS3",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Firaxa",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "zkjdRjmWkuBBkFhd",
+      "sourceBook": "Creatures of Knights of the Old Republic (web article)"
+    }
+  }
+}

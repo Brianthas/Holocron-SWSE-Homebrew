@@ -1,0 +1,267 @@
+{
+  "_id": "AOF7mC23VU9fqkqf",
+  "_key": "!actors!AOF7mC23VU9fqkqf",
+  "name": "T'salak",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 10
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 14
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 12
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 75,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 4: Echoes of the Jedi, page 31. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 8,
+      "size": "medium",
+      "cl": "8",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Tendril",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Y13Y2HvFqUX3ujFT",
+      "_key": "!actors.items!AOF7mC23VU9fqkqf.Y13Y2HvFqUX3ujFT",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Induce Raging Madness",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Whenever this creature damages a target with a melee attack, it infuses the target with raging madness. At the beginning of the target's turn, the madness makes an attack against the Will Defense of the target at +11. If the attack succeeds, the target must include the nearest ally in an attack on this turn.</p><p>If the attack against the target's Will Defense misses, the target may act normally. If the attack misses by 5 or more, the target shakes off the madness and is no longer subject to this effect. This is a Mind-Affecting effect.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "x2PebaVuHTfjZ2DT",
+      "_key": "!actors.items!AOF7mC23VU9fqkqf.x2PebaVuHTfjZ2DT",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Regenerate",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a T'salak reaches 0 or fewer Hit Points, it does not die. It becomes an inert puddle for a number of rounds equal to half its maximum Hit Points (rounded down), after which the T'salak regenerates 1 Hit Point per round until fully healed. It cannot Regenerate in a Vacuum nor while contained inside a Force-blocking item.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "ggitHCAIsTaZgkaX",
+      "_key": "!actors.items!AOF7mC23VU9fqkqf.ggitHCAIsTaZgkaX",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "htYwasDfFU062hNV",
+      "_key": "!actors.items!AOF7mC23VU9fqkqf.htYwasDfFU062hNV",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to Disease, Mind-Affecting effects, Poison, Radiation.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Gg3it07OPiiwXpcj",
+      "_key": "!actors.items!AOF7mC23VU9fqkqf.Gg3it07OPiiwXpcj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "VZ1dwDE8EZzfAgex",
+      "_key": "!actors.items!AOF7mC23VU9fqkqf.VZ1dwDE8EZzfAgex",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!AOF7mC23VU9fqkqf.VZ1dwDE8EZzfAgex.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "zNmgppgKBcCk7nNX",
+      "_key": "!actors.items!AOF7mC23VU9fqkqf.zNmgppgKBcCk7nNX",
+      "name": "Rapid Strike",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/rapid-strike.webp",
+      "system": {
+        "description": "<p>You make two quick strikes with a melee weapon as a single attack.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> When using a melee weapon with which you are proficient, you may make two strikes as a single attack against a single target. You take a -2 penalty on your attack roll, but deal +1 die of damage with a successful attack.</p><p><b>Special:</b> The effects of this feat do not stack with the extra damage provided by the Mighty Swing Feat. If you do not have a Dexterity score of 13 or higher, increase the penalty to attacks to -5 when using this Feat with non-Light Weapons.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "OgEzwp0Ez7fxKh3T",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "T'salak",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "RTqER57hBHjhLAaP",
+      "sourceBook": "Dawn of Defiance 4: Echoes of the Jedi"
+    }
+  }
+}

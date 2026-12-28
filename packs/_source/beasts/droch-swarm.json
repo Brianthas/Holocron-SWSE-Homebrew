@@ -1,0 +1,263 @@
+{
+  "_id": "smuvTT3Vd8zovlCC",
+  "_key": "!actors!smuvTT3Vd8zovlCC",
+  "name": "Droch Swarm",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 2
+      },
+      "dex": {
+        "base": 20
+      },
+      "con": {
+        "base": 10
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 9
+      },
+      "cha": {
+        "base": 2
+      }
+    },
+    "skills": {
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 48,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 135. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 1,
+      "size": "tiny",
+      "cl": "3",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {
+        "hp": 48
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>With Burrow.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "U9vg7GTy1UXbZMMi",
+      "_key": "!actors.items!smuvTT3Vd8zovlCC.U9vg7GTy1UXbZMMi",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Light Susceptibility",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When exposed to light, a Droch Swarm moves -2 Persistent steps down the Condition Track. This Persistent Condition is removed the moment the Droch Swarm is no longer exposed to the light.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "gi1EhsoSedo2kXyF",
+      "_key": "!actors.items!smuvTT3Vd8zovlCC.gi1EhsoSedo2kXyF",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Burrow",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a Droch Swarm hits with its Bite attack, it makes a free attack against the target's Fortitude Defense. On a success, the Droch Swarm Burrows into the target's flesh, infecting the target with the Death Seed Plague. A Burrowed Droch Swarm can be removed with a successful DC 25 Treat Injury check.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "bfXyjb3XRoE9Iywu",
+      "_key": "!actors.items!smuvTT3Vd8zovlCC.bfXyjb3XRoE9Iywu",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "dvgGq2TjTakEUeLe",
+      "_key": "!actors.items!smuvTT3Vd8zovlCC.dvgGq2TjTakEUeLe",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Swarm Traits",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Three or more creatures that move and fight as one. It has twice the hit points of one of them, and its Damage Threshold is 10 higher. Its melee attacks are area attacks on every square within reach, except an adjacent allied pack or swarm, and its ranged attacks have a 1-square splash. Area attacks deal 2 more dice of damage to it.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [
+        {
+          "_id": "sMZ1b88LhW7GAP5f",
+          "_key": "!actors.items.effects!smuvTT3Vd8zovlCC.WlRVhCyKVQ2vSPX7.sMZ1b88LhW7GAP5f",
+          "name": "Swarm Traits",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 10,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "WlRVhCyKVQ2vSPX7",
+      "_key": "!actors.items!smuvTT3Vd8zovlCC.WlRVhCyKVQ2vSPX7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "U5VICQVWGlY0cpjJ",
+      "_key": "!actors.items!smuvTT3Vd8zovlCC.U5VICQVWGlY0cpjJ",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "stealth",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!smuvTT3Vd8zovlCC.U5VICQVWGlY0cpjJ.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Droch Swarm",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 0.5,
+    "height": 0.5,
+    "depth": 0.5,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "nls9OKy2gKl2huBt",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

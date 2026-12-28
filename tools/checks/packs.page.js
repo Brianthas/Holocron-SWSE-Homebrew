@@ -1,7 +1,8 @@
 /* global game, Actor, console, __PACK_COUNTS__ */
 // The built compendium packs, as the running client loads them. Every pack system.json declares is
 // in game.packs (Foundry drops one it cannot read with only a server warning); each holds exactly the
-// documents and effects in packs/_source, none invalid. Every item is then embedded on scratch
+// documents and effects in packs/_source, none invalid (the beasts' own items too, which verify:beasts
+// takes further). Every item is then embedded on scratch
 // characters, 200 per character, each a level-1 Jedi so level formulas resolve; they must embed and
 // validate, prepare without a Holocron console error, and, with every armor worn and droid system
 // installed, every effect change must arrive in the character's modifiers, grants or dice.
@@ -31,9 +32,11 @@ for (const name of declared) {
   const pack = game.packs.get(`holocron.${name}`);
   if (!pack) continue;
   const docs = await pack.getDocuments();
-  const effects = docs.reduce((n, d) => n + d.effects.size, 0);
-  perPack[name] = { index: pack.index.size, documents: docs.length, effects, invalid: pack.invalidDocumentIds.size, expected: COUNTS[name] };
-  items.push(...docs.map((d) => d.toObject()));
+  const held = docs.flatMap((d) => d.items?.contents ?? []);
+  const effects = [...docs, ...held].reduce((n, d) => n + d.effects.size, 0);
+  const invalid = pack.invalidDocumentIds.size + docs.reduce((n, d) => n + (d.items?.invalidDocumentIds.size ?? 0), 0);
+  perPack[name] = { index: pack.index.size, documents: docs.length, effects, invalid, expected: COUNTS[name] };
+  if (pack.documentName === "Item") items.push(...docs.map((d) => d.toObject()));
 }
 const wrong = Object.entries(perPack).filter(([, p]) => p.index !== p.expected?.items || p.documents !== p.expected?.items || p.effects !== p.expected?.effects || p.invalid);
 check("each pack holds its source's documents and effects, none invalid", !wrong.length && Object.keys(perPack).length === declared.length,

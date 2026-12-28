@@ -1,0 +1,259 @@
+{
+  "_id": "m1SHaVrEPqq7wHIt",
+  "_key": "!actors!m1SHaVrEPqq7wHIt",
+  "name": "Dark Lizard",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 22
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 20
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 12
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 84,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 4: Echoes of the Jedi, page 25. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "large",
+      "cl": "5",
+      "speed": "6 squares, swim 12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {
+        "1IWLWO6nw3oZXzP9": "0"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "nE0YC73uQHTW6Fvk",
+      "_key": "!actors.items!m1SHaVrEPqq7wHIt.nE0YC73uQHTW6Fvk",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "iUqfOmy0VrfXl6c5",
+      "_key": "!actors.items!m1SHaVrEPqq7wHIt.iUqfOmy0VrfXl6c5",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Prehensile Tongue",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Reach 2 squares.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1",
+        "damageTypes": [
+          "Physical"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "1IWLWO6nw3oZXzP9",
+      "_key": "!actors.items!m1SHaVrEPqq7wHIt.1IWLWO6nw3oZXzP9",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Prehensile Tongue",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A target hit by a Prehensile Tongue attack is Grabbed and must succeed on an opposed Grapple check. If the target fails, it is pulled to the nearest open square adjacent to the Dark Lizard. The Prehensile Tongue has a Reach of 2 squares.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "IZfTAgtyvzMPXMva",
+      "_key": "!actors.items!m1SHaVrEPqq7wHIt.IZfTAgtyvzMPXMva",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Kz0p1aLIaONC6qlg",
+      "_key": "!actors.items!m1SHaVrEPqq7wHIt.Kz0p1aLIaONC6qlg",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "SxN4oZbfX5CO3OrQ",
+      "_key": "!actors.items!m1SHaVrEPqq7wHIt.SxN4oZbfX5CO3OrQ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "gX1iCeOmt1mB2d7q",
+      "_key": "!actors.items!m1SHaVrEPqq7wHIt.gX1iCeOmt1mB2d7q",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Dark Lizard",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "ofqOPgtp6roAd8r3",
+      "sourceBook": "Dawn of Defiance 4: Echoes of the Jedi"
+    }
+  }
+}

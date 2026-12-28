@@ -1,0 +1,428 @@
+{
+  "_id": "4VG4GQuu8HYZp6Wl",
+  "_key": "!actors!4VG4GQuu8HYZp6Wl",
+  "name": "Sith Wyrm",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 44
+      },
+      "dex": {
+        "base": 10
+      },
+      "con": {
+        "base": 38
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 413,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 143. Fighting space 6x6 squares, reach 4 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 16,
+      "size": "colossal",
+      "cl": "18",
+      "speed": "10 squares",
+      "drAll": false,
+      "typed": {
+        "dr": 15
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "4d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "am6Ace2qTji9PAo7",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.am6Ace2qTji9PAo7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Devour",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If a Sith Wyrm hits with its Bite attack against a Gargantuan or smaller opponent, it can automatically make a Grapple check at its full bonus as a Free Action. If the Grapple check is successful, the Sith Wyrm can begin Devouring it's target.</p><p>The creature being Devoured takes 4d6+30 points of damage each round at the start of its turn, before it takes any actions. When the creature reaches 0 Hit Points, it is swallowed by the Sith Wyrm and continues to take 3d6 points of Acid damage each round at the start of its turn.</p><p>The Sith Wyrm cannot make Bite attacks until it releases the creature (a Free Action) or swallows it.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "PfAMQTuaMjfwdVUc",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.PfAMQTuaMjfwdVUc",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "PIZjSshC2KDRLV0B",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.PIZjSshC2KDRLV0B",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Subterranean",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Perception checks, but must keep the second result, even if it is worse. It has darkvision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "akuRRmLyXnkPPNlV",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.akuRRmLyXnkPPNlV",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "LcgqNchhLajJGWzl",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.LcgqNchhLajJGWzl",
+      "name": "Crush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/crush.webp",
+      "system": {
+        "description": "<p>You can deal damage to a target that you've Grappled.</p><p><b>Prerequisites:</b> Pin, Base Attack Bonus +1</p><p><b>Effect:</b> If you successfully Pin an opponent with a Grapple attack (see Pin Feat for more details), you can immediately deal bludgeoning damage to it equal to your Unarmed damage or claw damage, whichever is greater.</p>",
+        "prerequisite": {
+          "text": "Pin feat, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Pin feat",
+                "requirement": "Pin",
+                "type": "FEAT"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Pin feat, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "Sw1cMk9opDjXTA0I",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "uU0kraUhxA0jtUlf",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.uU0kraUhxA0jtUlf",
+      "name": "Improved Damage Threshold",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-damage-threshold.webp",
+      "system": {
+        "description": "<p>You are harder to take down in a fight.</p><p><b>Effect:</b> You increase your Damage Threshold by 5 points.</p><p><b>Normal:</b> A creature without this Feat has a Damage Threshold equal to its Fortitude Defense plus its size modifier (+5 for Large, +10 for Huge, +20 for Gargantuan, +50 for Colossal).</p><p><b>Special:</b> You may take this Feat more than once. It's effects stack. Each time you take this Feat, increase your Damage Threshold by 5 points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "AVJhNCWSWNHeZUJ8",
+          "_key": "!actors.items.effects!4VG4GQuu8HYZp6Wl.uU0kraUhxA0jtUlf.AVJhNCWSWNHeZUJ8",
+          "name": "Improved Damage Threshold",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "7jBwy6MfkIfaUY9L",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "VfnJiGrjZObuMzp4",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.VfnJiGrjZObuMzp4",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "ePFFrQY6IneWMkMa",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.ePFFrQY6IneWMkMa",
+      "name": "Powerful Charge",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/powerful-charge.webp",
+      "system": {
+        "description": "<p>You can Charge with extra force.</p><p><b>Prerequisites:</b> Medium or larger size, Base Attack Bonus +1</p><p><b>Effect:</b> When you Charge, you gain an additional +2 bonus on your melee attack roll. If your melee attack hits, you deal additional damage equal to one-half your level.</p>",
+        "prerequisite": {
+          "text": "(Medium or larger size), and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Medium",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Large",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Huge",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Gargantuan",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Frigate)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Cruiser)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Station)",
+                    "type": "TRAIT"
+                  }
+                ],
+                "count": 1,
+                "text": "Medium or larger size",
+                "type": "OR"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "(Medium or larger size), and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "ZVLBbHZAt5nvlM56",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "BD9nhFrYY1QnkEEK",
+      "_key": "!actors.items!4VG4GQuu8HYZp6Wl.BD9nhFrYY1QnkEEK",
+      "name": "Weapon Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/weapon-focus.webp",
+      "system": {
+        "description": "<p>You are especially good at using particular weapons.</p><p><b>Prerequisite:</b> Proficient with&nbsp;Chosen Weapon</p><p><b>Effect:</b> Choose a single Exotic Weapon or weapon group, you gain a +1 bonus on all attack rolls you make using the selected Exotic Weapon or weapon group.</p><p><b>Special:</b> You can gain this Feat multiple times. Its effects do not stack. Each time you take the Feat, it applies to a new Exotic Weapon or weapon group.</p><h2>Additional Weapon Focus Effects</h2><p><b>Combined Feat (Weapon Finesse):</b>&nbsp;When you are wielding a single one-handed weapon for which you have&nbsp;Weapon Focus, you can treat that weapon as a Light Weapon.</p>",
+        "prerequisite": {
+          "text": "Proficient with #payload#",
+          "nodes": {
+            "text": "Proficient with #payload#",
+            "requirement": "#payload#",
+            "type": "PROFICIENCY"
+          }
+        },
+        "repeatable": true,
+        "choice": "simple",
+        "choiceList": "weaponFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "dT9YX2nKTrbqJRCQ",
+          "_key": "!actors.items.effects!4VG4GQuu8HYZp6Wl.BD9nhFrYY1QnkEEK.dT9YX2nKTrbqJRCQ",
+          "name": "Weapon Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "attack.group.{choice}",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "HogKNjo5krZ0Z2wl",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Sith Wyrm",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 6,
+    "height": 6,
+    "depth": 6,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "1O9oyI7yOKU8FKgZ",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

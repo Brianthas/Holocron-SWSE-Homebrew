@@ -1,0 +1,222 @@
+{
+  "_id": "TR4bDo8LpKJFwEOC",
+  "_key": "!actors!TR4bDo8LpKJFwEOC",
+  "name": "Horax",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 30
+      },
+      "dex": {
+        "base": 8
+      },
+      "con": {
+        "base": 26
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 2
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 150,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Clone Wars Campaign Guide, page 221. Fighting space 3x3 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 8,
+      "size": "huge",
+      "cl": "8",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Gore",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "gore",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "4MWV0ssMdu259JtC",
+      "_key": "!actors.items!TR4bDo8LpKJFwEOC.4MWV0ssMdu259JtC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail Slap",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "f6rintI9PRBhs7Ut",
+      "_key": "!actors.items!TR4bDo8LpKJFwEOC.f6rintI9PRBhs7Ut",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail Slap",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a Horax uses Power Attack with its Tail Slap, it deals extra damage equal to the number of points of Power Attack spent. Any creature hit by a Horax's Tail Slap attack is knocked Prone.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "8p9dYEpoVty3gZAE",
+      "_key": "!actors.items!TR4bDo8LpKJFwEOC.8p9dYEpoVty3gZAE",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "0yWKkcSOxeWjxdwa",
+      "_key": "!actors.items!TR4bDo8LpKJFwEOC.0yWKkcSOxeWjxdwa",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!TR4bDo8LpKJFwEOC.0yWKkcSOxeWjxdwa.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Horax",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "7rZlPzv1cTuErU81",
+      "sourceBook": "The Clone Wars Campaign Guide"
+    }
+  }
+}

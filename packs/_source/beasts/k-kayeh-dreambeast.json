@@ -1,0 +1,402 @@
+{
+  "_id": "5sifH66nHGpULPUq",
+  "_key": "!actors!5sifH66nHGpULPUq",
+  "name": "K'kayeh Dreambeast",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 34
+      },
+      "dex": {
+        "base": 6
+      },
+      "con": {
+        "base": 34
+      },
+      "int": {
+        "base": 4
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 13
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 220,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 4: Echoes of the Jedi, page 33. Fighting space 4x4 squares, reach 3 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 9,
+      "size": "gargantuan",
+      "cl": "8",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {
+        "dr": 25
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "3d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "tLejD9b3jaIDmKCw",
+      "_key": "!actors.items!5sifH66nHGpULPUq.tLejD9b3jaIDmKCw",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Iqt8AcscacwwN6ad",
+      "_key": "!actors.items!5sifH66nHGpULPUq.Iqt8AcscacwwN6ad",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "fYwPbDMQXsmb5CHK",
+      "_key": "!actors.items!5sifH66nHGpULPUq.fYwPbDMQXsmb5CHK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sensor Immunity",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>K'kayeh Dreambeasts cannot be detected by life-form scanning sensors.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "c4tCRQohlUqxTnNt",
+      "_key": "!actors.items!5sifH66nHGpULPUq.c4tCRQohlUqxTnNt",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Surface Camouflage",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>K'kayeh Dreambeasts receive a +5 bonus on Stealth checks while in a desert environment.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "sMjt03oD42WSqnJg",
+      "_key": "!actors.items!5sifH66nHGpULPUq.sMjt03oD42WSqnJg",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "SQibfcGQTbu77vgj",
+      "_key": "!actors.items!5sifH66nHGpULPUq.SQibfcGQTbu77vgj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to Mind-Affecting effects.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "RCg8QPoYicocjxV5",
+      "_key": "!actors.items!5sifH66nHGpULPUq.RCg8QPoYicocjxV5",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "YHwx2oyBbYdQgmpg",
+      "_key": "!actors.items!5sifH66nHGpULPUq.YHwx2oyBbYdQgmpg",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!5sifH66nHGpULPUq.YHwx2oyBbYdQgmpg.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "msjH1zc0vkH3GbmM",
+      "_key": "!actors.items!5sifH66nHGpULPUq.msjH1zc0vkH3GbmM",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-training.webp",
+      "system": {
+        "description": "<p>You learn one or more Force Powers.</p><p><b>Prerequisites:</b> Force Sensitivity, Trained in Use the Force.</p><p><b>Effect:</b> You add to your Force Power Suite a number of Force Powers equal to 1 + your Intelligence modifier (Minimum 1). You can add the same Force Power more than once.</p><p><b>Special:</b> You can take this Feat more than once. Each time you take this Feat, you add to your Force Power Suite a number of new Force Powers equal to 1 + your Intelligence modifier.</p><h2>Additional Force Training Effects</h2><p><b>Combined Feat (Improved Disarm):</b> When you use the <i>Force Disarm</i> Force Power, you gain the +5 bonus from Improved Disarm on your Use the Force check as though you were making an attack roll.</p>",
+        "prerequisite": {
+          "text": "Force Sensitivity feat, and Trained in Use the Force",
+          "nodes": {
+            "children": [
+              {
+                "text": "Force Sensitivity feat",
+                "requirement": "Force Sensitivity",
+                "type": "FEAT"
+              },
+              {
+                "text": "Trained in Use the Force",
+                "requirement": "Use the Force",
+                "type": "TRAINED SKILL"
+              }
+            ],
+            "text": "Force Sensitivity feat, and Trained in Use the Force",
+            "type": "AND"
+          }
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "HDUNernv3VeimrJC",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "qEes3edQOKyPzrpD",
+      "_key": "!actors.items!5sifH66nHGpULPUq.qEes3edQOKyPzrpD",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "i43IRv6o1bdowC7j",
+      "_key": "!actors.items!5sifH66nHGpULPUq.i43IRv6o1bdowC7j",
+      "name": "Force Lightning",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/force-lightning.webp",
+      "system": {
+        "description": "<p>You blast an enemy with deadly arcs of Force energy. </p><p><b>[<i>Dark Side</i>]</b> </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> One target in line of sight and within 6 squares of user. </p><p><b>Make a Use the Force check.</b> Make one roll and compare the result to the target's Reflex Defense. If your Use the Force check equals or exceeds the target’s Reflex Defense, the target takes 8d6 points of Force damage and moves -1 step along the Condition Track. Otherwise, the target takes half damage and does not move along the Condition Track. </p><p><b>Special:</b> You can spend a Force Point to move a target an additional -1 step along the Condition Track when you successfully hit it with<i> Force Lightning</i>. </p>",
+        "descriptors": [
+          "darkSide"
+        ],
+        "action": "Standard Action",
+        "target": "One target in line of sight and within 6 squares of user.",
+        "skill": "useTheForce",
+        "bands": [],
+        "copies": 2,
+        "ready": 2
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "5SvpN7YXN9RT3fGO",
+          "sourceBook": ""
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "K'kayeh Dreambeast",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 4,
+    "height": 4,
+    "depth": 4,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "15lI8FoDYdox0xQj",
+      "sourceBook": "Dawn of Defiance 4: Echoes of the Jedi"
+    }
+  }
+}

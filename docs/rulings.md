@@ -366,6 +366,20 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   (Bryan, 2026-12-27: "PCs it should link. Familiars/lightsabers it should link. but not NPCs."). An NPC with an owner
   set in "Companion of" is a familiar (my reading).
 
+### The Beasts compendium
+
+98 beasts from the printed stat blocks (`tools/convert/beast-blocks.json`, each with its book and page), with this
+system's hit points, base attack, Defenses and feats. The points below are my readings unless marked as his.
+
+- **No natural armor.** The house rules' Reflex has none, so a printed 18 with natural armor in it is not carried over.
+- **Natural weapon dice printed for a beast stand where its size gives others** (27 weapons). A natural weapon added on
+  the sheet still takes its dice from its size.
+- A pack or swarm has twice its base creature's hit points, a Damage Threshold 10 higher and area attacks (Threats of
+  the Galaxy, page 130). Two more dice of damage from area attacks against it are in its text, not applied.
+- Damage Reduction that depends on something, as a Taozin's does, is text.
+- A Dathomiri Rancor, printed as beast 9 / scout 3, is a beast of level 12.
+- The fork's 98 other beasts are "Homebrew Content" on the wiki, in no book, and are left out (Content, above).
+
 ### A companion's level
 
 Not built yet. The rule (episode-vii, Companion): "A Nonheroic Class Companion has HD equal to your level. A Beast

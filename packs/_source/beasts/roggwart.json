@@ -1,0 +1,435 @@
+{
+  "_id": "gRdZiX3pbIOH18vg",
+  "_key": "!actors!gRdZiX3pbIOH18vg",
+  "name": "Roggwart",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 30
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 28
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 16
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 225,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Galaxy at War, page 61. Fighting space 3x3 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 13,
+      "size": "huge",
+      "cl": "12",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "d87ApUe5WPZKvHYt",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.d87ApUe5WPZKvHYt",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "lXVzfVFQyF5vLPk7",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.lXVzfVFQyF5vLPk7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Gore",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "gore",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "pNxz9f5DuZ5dvfwe",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.pNxz9f5DuZ5dvfwe",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "B3r6ppqQwf9rAQvu",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.B3r6ppqQwf9rAQvu",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Enemy Slinger",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Once per round, when the Roggwart successfully hits a target and moves it with the Bantha Rush Feat, the Roggwart can move the target 3 squares in any direction instead of 1 square.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "z3eU8DvaALiB2eUk",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.z3eU8DvaALiB2eUk",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Pack Resistant",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Once per round, as a Reaction when the Roggwart is hit or missed by an attack, the Roggwart can make a Tail Slam attack against one creature within its Reach.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "GZKQeuaB5bGP6JXR",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.GZKQeuaB5bGP6JXR",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "DiUbH3N5vBF68inz",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.DiUbH3N5vBF68inz",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "q9GXMWKcdx3aesbE",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.q9GXMWKcdx3aesbE",
+      "name": "Bantha Rush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/bantha-rush.webp",
+      "system": {
+        "description": "<p>You can shove your opponents around the battlefield to gain a tactical advantage.</p><p><b>Prerequisites:</b> Strength 13, Base Attack Bonus +1</p><p><b>Effect:</b> After making a successful melee attack against an opponent up to one size category larger than you, you can choose to move that opponent 1 square in any direction as a Free Action. You can't Bantha Rush an opponent that's being Grabbed or Grappled, and you can't Bantha Rush your opponent into a solid object or another creature's Fighting Space.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Strength 13, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "Free Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "iHDVtoXeXOVu9TE1",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "yJzqFtDQgRuE5bUi",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.yJzqFtDQgRuE5bUi",
+      "name": "Battering Attack",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/battering-attack.webp",
+      "system": {
+        "description": "<p>You know how to use your strength to batter an opponent to the ground, knocking him or her Prone.</p><p><b>Prerequisites:</b> Bantha Rush, Trip</p><p><b>Effect:</b> Whenever you successfully move a creature with the Bantha Rush Feat, you also knock that target Prone.</p>",
+        "prerequisite": {
+          "text": "Bantha Rush feat, and Trip feat",
+          "nodes": {
+            "children": [
+              {
+                "text": "Bantha Rush feat",
+                "requirement": "Bantha Rush",
+                "type": "FEAT"
+              },
+              {
+                "text": "Trip feat",
+                "requirement": "Trip",
+                "type": "FEAT"
+              }
+            ],
+            "text": "Bantha Rush feat, and Trip feat",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "fLiJOOGQv2GUcLuA",
+          "sourceBook": "Star Wars Saga Edition Galaxy at War"
+        }
+      }
+    },
+    {
+      "_id": "pIbJBQaUPoe5WlJe",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.pIbJBQaUPoe5WlJe",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!gRdZiX3pbIOH18vg.pIbJBQaUPoe5WlJe.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    },
+    {
+      "_id": "EaHS5VG7qrzAsjOd",
+      "_key": "!actors.items!gRdZiX3pbIOH18vg.EaHS5VG7qrzAsjOd",
+      "name": "Trip",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/trip.webp",
+      "system": {
+        "description": "<p>You are skilled at Tripping Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, it falls Prone in its space and is no longer considered Grappled. A Prone opponent takes a -5 penalty on melee attack rolls. Melee attacks made against a Prone target gain a +5 bonus, while ranged attack made against a prone target take a -5 penalty.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats in the same round.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "bkP7EnQ6tFnVfH9r",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Roggwart",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "VRUHewBFouMcAsRO",
+      "sourceBook": "Galaxy at War"
+    }
+  }
+}

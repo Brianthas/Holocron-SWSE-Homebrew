@@ -1,0 +1,325 @@
+{
+  "_id": "Pyw40acUPOnvLdgE",
+  "_key": "!actors!Pyw40acUPOnvLdgE",
+  "name": "Nek",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 22
+      },
+      "dex": {
+        "base": 13
+      },
+      "con": {
+        "base": 24
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 91,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Galaxy at War, page 60. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "medium",
+      "cl": "5",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "0jZ3ywfh2xVS3o4K",
+      "_key": "!actors.items!Pyw40acUPOnvLdgE.0jZ3ywfh2xVS3o4K",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Ymw1J88nK7l90CBR",
+      "_key": "!actors.items!Pyw40acUPOnvLdgE.Ymw1J88nK7l90CBR",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Conditional Bonus Feat",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Nek that receives Advanced Cybernetics and Armor automatically gains the Armor Proficiency (Light) Feat.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wR0av9OTh3CXYTPC",
+      "_key": "!actors.items!Pyw40acUPOnvLdgE.wR0av9OTh3CXYTPC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "q6ffueGaj5lKo7fL",
+      "_key": "!actors.items!Pyw40acUPOnvLdgE.q6ffueGaj5lKo7fL",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "R7dhAeIsc7nGwQoj",
+      "_key": "!actors.items!Pyw40acUPOnvLdgE.R7dhAeIsc7nGwQoj",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!Pyw40acUPOnvLdgE.R7dhAeIsc7nGwQoj.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    },
+    {
+      "_id": "O4skCto3Xl693A9k",
+      "_key": "!actors.items!Pyw40acUPOnvLdgE.O4skCto3Xl693A9k",
+      "name": "Powerful Charge",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/powerful-charge.webp",
+      "system": {
+        "description": "<p>You can Charge with extra force.</p><p><b>Prerequisites:</b> Medium or larger size, Base Attack Bonus +1</p><p><b>Effect:</b> When you Charge, you gain an additional +2 bonus on your melee attack roll. If your melee attack hits, you deal additional damage equal to one-half your level.</p>",
+        "prerequisite": {
+          "text": "(Medium or larger size), and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Medium",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Large",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Huge",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Gargantuan",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Frigate)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Cruiser)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Station)",
+                    "type": "TRAIT"
+                  }
+                ],
+                "count": 1,
+                "text": "Medium or larger size",
+                "type": "OR"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "(Medium or larger size), and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "ZVLBbHZAt5nvlM56",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Nek",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "8fSGEWzfuhM1QqAA",
+      "sourceBook": "Galaxy at War"
+    }
+  }
+}

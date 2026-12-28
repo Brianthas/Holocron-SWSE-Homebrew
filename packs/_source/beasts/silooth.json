@@ -1,0 +1,392 @@
+{
+  "_id": "dGxOBuGmEmqKD1tw",
+  "_key": "!actors!dGxOBuGmEmqKD1tw",
+  "name": "Silooth",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 30
+      },
+      "dex": {
+        "base": 8
+      },
+      "con": {
+        "base": 28
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 13
+      }
+    },
+    "skills": {},
+    "hp": {
+      "value": 209,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 141. Fighting space 3x3 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 12,
+      "size": "huge",
+      "cl": "13",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {
+        "dr": 5
+      },
+      "typedDamage": {
+        "oxJUoXZ4nW8aOuCR": "1d8 + 6"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Pptdbx0EBVMsN7RM",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.Pptdbx0EBVMsN7RM",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Acid Spray",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>6-square cone.</p>",
+        "category": "ranged",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Acid"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "oxJUoXZ4nW8aOuCR",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.oxJUoXZ4nW8aOuCR",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Acid Spray",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Whenever a creature takes damage from the Silooth's Acid Spray, it becomes coated in Acid.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "yBJ5XQAeHrFi4Rjs",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.yBJ5XQAeHrFi4Rjs",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Limited Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Silooth can see well in the dark but has poor long-range vision. Any creature 12 squares away from the Silooth is considered to have Total Concealment from the Silooth.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "a11uFdHX86RpAfQX",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.a11uFdHX86RpAfQX",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Yv1cCE5gkO2z79a5",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.Yv1cCE5gkO2z79a5",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "6ouGa4dCjHZLvRSi",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.6ouGa4dCjHZLvRSi",
+      "name": "Bantha Rush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/bantha-rush.webp",
+      "system": {
+        "description": "<p>You can shove your opponents around the battlefield to gain a tactical advantage.</p><p><b>Prerequisites:</b> Strength 13, Base Attack Bonus +1</p><p><b>Effect:</b> After making a successful melee attack against an opponent up to one size category larger than you, you can choose to move that opponent 1 square in any direction as a Free Action. You can't Bantha Rush an opponent that's being Grabbed or Grappled, and you can't Bantha Rush your opponent into a solid object or another creature's Fighting Space.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Strength 13, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "Free Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "iHDVtoXeXOVu9TE1",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "RWRppkxjjCoHtpsD",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.RWRppkxjjCoHtpsD",
+      "name": "Crush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/crush.webp",
+      "system": {
+        "description": "<p>You can deal damage to a target that you've Grappled.</p><p><b>Prerequisites:</b> Pin, Base Attack Bonus +1</p><p><b>Effect:</b> If you successfully Pin an opponent with a Grapple attack (see Pin Feat for more details), you can immediately deal bludgeoning damage to it equal to your Unarmed damage or claw damage, whichever is greater.</p>",
+        "prerequisite": {
+          "text": "Pin feat, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Pin feat",
+                "requirement": "Pin",
+                "type": "FEAT"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Pin feat, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "Sw1cMk9opDjXTA0I",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "JxGjMUmeqqUv7d0E",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.JxGjMUmeqqUv7d0E",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "DnxlC1HomQdqzSnn",
+      "_key": "!actors.items!dGxOBuGmEmqKD1tw.DnxlC1HomQdqzSnn",
+      "name": "Powerful Charge",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/powerful-charge.webp",
+      "system": {
+        "description": "<p>You can Charge with extra force.</p><p><b>Prerequisites:</b> Medium or larger size, Base Attack Bonus +1</p><p><b>Effect:</b> When you Charge, you gain an additional +2 bonus on your melee attack roll. If your melee attack hits, you deal additional damage equal to one-half your level.</p>",
+        "prerequisite": {
+          "text": "(Medium or larger size), and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Medium",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Large",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Huge",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Gargantuan",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Frigate)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Cruiser)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Station)",
+                    "type": "TRAIT"
+                  }
+                ],
+                "count": 1,
+                "text": "Medium or larger size",
+                "type": "OR"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "(Medium or larger size), and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "ZVLBbHZAt5nvlM56",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Silooth",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "LHyVrATosVgNBQvF",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

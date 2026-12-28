@@ -1,0 +1,175 @@
+{
+  "_id": "xWbH3fTA8FalmugR",
+  "_key": "!actors!xWbH3fTA8FalmugR",
+  "name": "Corellian Banshee Bird",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 10
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 12
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 11
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 35,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 106. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "small",
+      "cl": "2",
+      "speed": "fly 10 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d3",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "0nU6jClEQI8Gy5jt",
+      "_key": "!actors.items!xWbH3fTA8FalmugR.0nU6jClEQI8Gy5jt",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Banshee's Wail",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Standard Action, a Corellian Banshee Bird can emit a loud wail that disorients opponents. The Corellian Banshee Bird makes an attack roll (1d20+6), comparing the result to the Will Defense of all targets within 12 squares. If the attack roll equals or exceeds a target's Will Defense, that target moves -1 step along the Condition Track. A single target cannot be affected by more than one Corellian Banshee Bird's wail per turn. If this ability would push a target to the end of the Condition Track, instead of falling unconscious the target falls Prone and may not take any Actions. This is a Mind-Affecting effect.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "V9iEagUvGoJecwvZ",
+      "_key": "!actors.items!xWbH3fTA8FalmugR.V9iEagUvGoJecwvZ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "WMrWBh6lUuQ3tgA6",
+      "_key": "!actors.items!xWbH3fTA8FalmugR.WMrWBh6lUuQ3tgA6",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "f6xRw0tb0LN54QRC",
+      "_key": "!actors.items!xWbH3fTA8FalmugR.f6xRw0tb0LN54QRC",
+      "name": "Running Attack",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/running-attack.webp",
+      "system": {
+        "description": "<p>You can move as you attack.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> When making an attack with a melee or ranged weapon, you can move both before and after the attack, provided that the total distance moved is not greater than your Speed.</p><h2>Additional Running Attack Effects</h2><p><b>Combined Feat</b><b> (Dodge):</b> You can add your dodge bonus to your&nbsp;Reflex Defense&nbsp;against anyone who makes an&nbsp;Attack of Opportunity&nbsp;against you while using the&nbsp;Running Attack&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Dexterity 13",
+          "nodes": {
+            "text": "Dexterity 13",
+            "requirement": "Dexterity 13",
+            "type": "ATTRIBUTE"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "jzn86h1zIlyhn3rP",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Corellian Banshee Bird",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "CsvlJ0Ik1FjViHza",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

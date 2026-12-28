@@ -16,6 +16,9 @@
     rolls each of them. A weapon's window, on an NPC, sets whether it is one.
   - Its tokens are unlinked, hostile and numbered, so one sheet runs a squad. "Companion of" a character links its
     token instead, and a New Day rests it.
+- A Beasts compendium: 98 beasts with their natural weapons, species traits, feats, talents and Force powers, worked out
+  by the house rules from their printed stat blocks. Each says which book and page it is from. Dragged onto a scene, a
+  beast is hostile, unlinked, numbered and its size.
 - The character sheet (mockup 1), first slice, is the default sheet for characters. Sidebar: hit
   points with their state, temp HP and a bar, where the box takes a total, -5 or +3 in play;
   Second Wind uses; Reflex, Fortitude, Will and DT+5 with their breakdowns; Force Point, Destiny

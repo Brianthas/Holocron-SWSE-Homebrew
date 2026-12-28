@@ -1,0 +1,117 @@
+{
+  "_id": "fzXF6WPWddfYbtVm",
+  "_key": "!actors!fzXF6WPWddfYbtVm",
+  "name": "Carrier Butterfly",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 2
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 6
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 13
+      },
+      "cha": {
+        "base": 16
+      }
+    },
+    "skills": {
+      "deception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 22,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Galaxy at War, page 57. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 1,
+      "size": "diminutive",
+      "cl": "0",
+      "speed": "fly 8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Mimicry",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Carrier Butterfly can perfectly mimic lengthy sequences of sounds (Such as a conversation or message). A Carrier Butterfly does not need to roll a Deception check to reproduce a sound, but it can only mimic noises exactly (Without alteration).</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "8Z13NGP0g4eBJ1SK",
+      "_key": "!actors.items!fzXF6WPWddfYbtVm.8Z13NGP0g4eBJ1SK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "OBtJ6WlTpTVOfC9S",
+      "_key": "!actors.items!fzXF6WPWddfYbtVm.OBtJ6WlTpTVOfC9S",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Carrier Butterfly",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 0.5,
+    "height": 0.5,
+    "depth": 0.5,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "fnOOgaPEV5xaymUb",
+      "sourceBook": "Galaxy at War"
+    }
+  }
+}

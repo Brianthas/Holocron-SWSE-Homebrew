@@ -1,0 +1,320 @@
+{
+  "_id": "ugvokKAZOICavcUm",
+  "_key": "!actors!ugvokKAZOICavcUm",
+  "name": "Felucian Ripper",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 14
+      },
+      "dex": {
+        "base": 16
+      },
+      "con": {
+        "base": 13
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 55,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Force Unleashed Campaign Guide, page 224. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "medium",
+      "cl": "5",
+      "speed": "swim 10 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "xqctl6pr4gb19941",
+      "_key": "!actors.items!ugvokKAZOICavcUm.xqctl6pr4gb19941",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wuIcZhWbtgXJBLkC",
+      "_key": "!actors.items!ugvokKAZOICavcUm.wuIcZhWbtgXJBLkC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "pF9Xz31hjSV44QHX",
+      "_key": "!actors.items!ugvokKAZOICavcUm.pF9Xz31hjSV44QHX",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "TJJBCy2a3GKaichK",
+      "_key": "!actors.items!ugvokKAZOICavcUm.TJJBCy2a3GKaichK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "EWRKixA7eoJZBzhZ",
+      "_key": "!actors.items!ugvokKAZOICavcUm.EWRKixA7eoJZBzhZ",
+      "name": "Powerful Charge",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/powerful-charge.webp",
+      "system": {
+        "description": "<p>You can Charge with extra force.</p><p><b>Prerequisites:</b> Medium or larger size, Base Attack Bonus +1</p><p><b>Effect:</b> When you Charge, you gain an additional +2 bonus on your melee attack roll. If your melee attack hits, you deal additional damage equal to one-half your level.</p>",
+        "prerequisite": {
+          "text": "(Medium or larger size), and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Medium",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Large",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Huge",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Gargantuan",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Frigate)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Cruiser)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Station)",
+                    "type": "TRAIT"
+                  }
+                ],
+                "count": 1,
+                "text": "Medium or larger size",
+                "type": "OR"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "(Medium or larger size), and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "ZVLBbHZAt5nvlM56",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "DZj9KV0S759Nl6H5",
+      "_key": "!actors.items!ugvokKAZOICavcUm.DZj9KV0S759Nl6H5",
+      "name": "Rapid Strike",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/rapid-strike.webp",
+      "system": {
+        "description": "<p>You make two quick strikes with a melee weapon as a single attack.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> When using a melee weapon with which you are proficient, you may make two strikes as a single attack against a single target. You take a -2 penalty on your attack roll, but deal +1 die of damage with a successful attack.</p><p><b>Special:</b> The effects of this feat do not stack with the extra damage provided by the Mighty Swing Feat. If you do not have a Dexterity score of 13 or higher, increase the penalty to attacks to -5 when using this Feat with non-Light Weapons.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "OgEzwp0Ez7fxKh3T",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "LqxtxnQ2c3m6obz0",
+      "_key": "!actors.items!ugvokKAZOICavcUm.LqxtxnQ2c3m6obz0",
+      "name": "Running Attack",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/running-attack.webp",
+      "system": {
+        "description": "<p>You can move as you attack.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> When making an attack with a melee or ranged weapon, you can move both before and after the attack, provided that the total distance moved is not greater than your Speed.</p><h2>Additional Running Attack Effects</h2><p><b>Combined Feat</b><b> (Dodge):</b> You can add your dodge bonus to your&nbsp;Reflex Defense&nbsp;against anyone who makes an&nbsp;Attack of Opportunity&nbsp;against you while using the&nbsp;Running Attack&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Dexterity 13",
+          "nodes": {
+            "text": "Dexterity 13",
+            "requirement": "Dexterity 13",
+            "type": "ATTRIBUTE"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "jzn86h1zIlyhn3rP",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Felucian Ripper",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "8Dk0TGC44V8jYFcz",
+      "sourceBook": "The Force Unleashed Campaign Guide"
+    }
+  }
+}

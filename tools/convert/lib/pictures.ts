@@ -22,5 +22,8 @@ export function pictureFor(type: string, itemName: string, within = ""): string 
   return `systems/holocron/icons/${folder}/${slugify(name)}${name in BLADES ? `-${BLADES[name]}` : ""}.webp`;
 }
 
+/** Foundry's own picture for a beast and its natural weapons and qualities, which have none in static/icons. */
+export const BEAST_PICTURE = "icons/svg/pawprint.svg";
+
 /** The file in this repo that a pack's `img` names. */
 export const pictureFile = (img: string): string => fileURLToPath(new URL(`../../../static/${img.replace(/^systems\/holocron\//, "")}`, import.meta.url));

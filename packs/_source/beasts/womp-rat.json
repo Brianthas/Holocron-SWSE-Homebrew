@@ -1,0 +1,233 @@
+{
+  "_id": "9Y76Cs1lU2UcLwjY",
+  "_key": "!actors!9Y76Cs1lU2UcLwjY",
+  "name": "Womp Rat",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 12
+      },
+      "dex": {
+        "base": 10
+      },
+      "con": {
+        "base": 14
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 48,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 129. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "medium",
+      "cl": "2",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "5T4qoqep9LCGyHgW",
+      "_key": "!actors.items!9Y76Cs1lU2UcLwjY.5T4qoqep9LCGyHgW",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Overwhelm",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Womp Rats gain a +2 bonus to melee attack rolls for each adjacent allied Womp Rat.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "UOpHMhfi7ROvCMKb",
+      "_key": "!actors.items!9Y76Cs1lU2UcLwjY.UOpHMhfi7ROvCMKb",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Desert",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Survival checks made to endure extreme heat, keeping the better result.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "pELELfdNg1fp0OcK",
+      "_key": "!actors.items!9Y76Cs1lU2UcLwjY.pELELfdNg1fp0OcK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "1Z1Mj98omDaNmvVk",
+      "_key": "!actors.items!9Y76Cs1lU2UcLwjY.1Z1Mj98omDaNmvVk",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "7opva2cWooVh0zLY",
+      "_key": "!actors.items!9Y76Cs1lU2UcLwjY.7opva2cWooVh0zLY",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!9Y76Cs1lU2UcLwjY.7opva2cWooVh0zLY.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Womp Rat",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "ISTNrn00lanytXCQ",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

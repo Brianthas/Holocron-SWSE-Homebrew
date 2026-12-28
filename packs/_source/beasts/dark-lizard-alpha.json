@@ -1,0 +1,426 @@
+{
+  "_id": "shCxsve0QU6gCoWL",
+  "_key": "!actors!shCxsve0QU6gCoWL",
+  "name": "Dark Lizard Alpha",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 26
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 22
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 14
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 126,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 4: Echoes of the Jedi, page 25. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 9,
+      "size": "large",
+      "cl": "8",
+      "speed": "6 squares, swim 12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {
+        "M3OeyswywEpJa0gR": "0"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "8zGUS0bhXqTA5DKM",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.8zGUS0bhXqTA5DKM",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "BlFnddjPVnqgIiRm",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.BlFnddjPVnqgIiRm",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Prehensile Tongue",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Reach 2 squares.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1",
+        "damageTypes": [
+          "Physical"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "M3OeyswywEpJa0gR",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.M3OeyswywEpJa0gR",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Lashing Tail",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Once per round, when an adjacent opponent makes a melee attack against the Dark Lizard Alpha, the Dark Lizard Alpha can make an immediate melee attack with its tail as a Reaction. The attack is made with a +14 bonus, dealing 1d6+12 damage on a successful hit.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "NzwJww0XGlKbSIGJ",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.NzwJww0XGlKbSIGJ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Prehensile Tongue",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A target hit by a Prehensile Tongue attack is Grabbed and must succeed on an opposed Grapple check. If the target fails, it is pulled to the nearest open square adjacent to the Dark Lizard Alpha. The Prehensile Tongue has a Reach of 2 squares.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "2Yetayoljs42vkeB",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.2Yetayoljs42vkeB",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "efbqEO6fe6sgrsCz",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.efbqEO6fe6sgrsCz",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "oBydebpBCEE6pBP8",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.oBydebpBCEE6pBP8",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "kvErj2k3HyQAyMuZ",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.kvErj2k3HyQAyMuZ",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!shCxsve0QU6gCoWL.kvErj2k3HyQAyMuZ.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    },
+    {
+      "_id": "v1v04vnCDqfpdiH0",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.v1v04vnCDqfpdiH0",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "gmUfI0C7Kc4y5ayP",
+      "_key": "!actors.items!shCxsve0QU6gCoWL.gmUfI0C7Kc4y5ayP",
+      "name": "Powerful Charge",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/powerful-charge.webp",
+      "system": {
+        "description": "<p>You can Charge with extra force.</p><p><b>Prerequisites:</b> Medium or larger size, Base Attack Bonus +1</p><p><b>Effect:</b> When you Charge, you gain an additional +2 bonus on your melee attack roll. If your melee attack hits, you deal additional damage equal to one-half your level.</p>",
+        "prerequisite": {
+          "text": "(Medium or larger size), and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Medium",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Large",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Huge",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Gargantuan",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Frigate)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Cruiser)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Station)",
+                    "type": "TRAIT"
+                  }
+                ],
+                "count": 1,
+                "text": "Medium or larger size",
+                "type": "OR"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "(Medium or larger size), and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "ZVLBbHZAt5nvlM56",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Dark Lizard Alpha",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "SYS8SnGHWy8zouaN",
+      "sourceBook": "Dawn of Defiance 4: Echoes of the Jedi"
+    }
+  }
+}

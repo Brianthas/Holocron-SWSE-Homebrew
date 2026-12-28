@@ -1,0 +1,266 @@
+{
+  "_id": "FxkFYn5figv0acGa",
+  "_key": "!actors!FxkFYn5figv0acGa",
+  "name": "Strill",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 22
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 14
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 3
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 50,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 65. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 5,
+      "size": "small",
+      "cl": "4",
+      "speed": "4 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "UX7U7FFocE6QPYPT",
+      "_key": "!actors.items!FxkFYn5figv0acGa.UX7U7FFocE6QPYPT",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Carrying Capacity",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Strills are treated as Medium creatures when determining their Carrying Capacity.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Yu8v8hJ2ehatXhhZ",
+      "_key": "!actors.items!FxkFYn5figv0acGa.Yu8v8hJ2ehatXhhZ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Glide",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Move Action, a Strill can glide, which is treated as a Jump check (+8) with the Strill being considered to have a running start. Strills gain a +10 Species bonus to Jump checks to determine the distance cleared.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "lFKyyoCk9PwxmpQJ",
+      "_key": "!actors.items!FxkFYn5figv0acGa.lFKyyoCk9PwxmpQJ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "6g6vm675NylphSeg",
+      "_key": "!actors.items!FxkFYn5figv0acGa.6g6vm675NylphSeg",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!FxkFYn5figv0acGa.6g6vm675NylphSeg.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    },
+    {
+      "_id": "OP5XV7yxWQXvPqJy",
+      "_key": "!actors.items!FxkFYn5figv0acGa.OP5XV7yxWQXvPqJy",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "perception",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!FxkFYn5figv0acGa.OP5XV7yxWQXvPqJy.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Strill",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "QzuRQnRKyupnBiJT",
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

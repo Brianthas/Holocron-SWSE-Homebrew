@@ -60,7 +60,8 @@
     { "name": "weapons", "label": "Weapons", "path": "packs/weapons", "type": "Item", "system": "holocron" },
     { "name": "armor", "label": "Armor", "path": "packs/armor", "type": "Item", "system": "holocron" },
     { "name": "equipment", "label": "Equipment", "path": "packs/equipment", "type": "Item", "system": "holocron" },
-    { "name": "droid-systems", "label": "Droid Systems", "path": "packs/droid-systems", "type": "Item", "system": "holocron" }
+    { "name": "droid-systems", "label": "Droid Systems", "path": "packs/droid-systems", "type": "Item", "system": "holocron" },
+    { "name": "beasts", "label": "Beasts", "path": "packs/beasts", "type": "Actor", "system": "holocron" }
   ],
   "packFolders": [
     {
@@ -68,7 +69,8 @@
       "folders": [
         { "name": "Character", "packs": ["species", "classes", "feats", "talents"] },
         { "name": "The Force", "packs": ["force-powers", "force-techniques", "force-secrets", "force-regimens"] },
-        { "name": "Gear", "packs": ["weapons", "armor", "equipment", "droid-systems"] }
+        { "name": "Gear", "packs": ["weapons", "armor", "equipment", "droid-systems"] },
+        { "name": "Creatures", "packs": ["beasts"] }
       ]
     }
   ],

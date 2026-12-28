@@ -1,0 +1,239 @@
+{
+  "_id": "7wCwaEjiu99O7uHx",
+  "_key": "!actors!7wCwaEjiu99O7uHx",
+  "name": "Storm Beast",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 24
+      },
+      "dex": {
+        "base": 12
+      },
+      "con": {
+        "base": 19
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 13
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 91,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 144. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 8,
+      "size": "medium",
+      "cl": "8",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {
+        "KXSuFsK70NmsLLR7": "2d6 + 4"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Yo59yANcf5FWMmLQ",
+      "_key": "!actors.items!7wCwaEjiu99O7uHx.Yo59yANcf5FWMmLQ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sonic Blast",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>6-square cone.</p>",
+        "category": "ranged",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Sonic"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "KXSuFsK70NmsLLR7",
+      "_key": "!actors.items!7wCwaEjiu99O7uHx.KXSuFsK70NmsLLR7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sonic Blast",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Standard Action, a Storm Beast can emit a 6-Square Cone of destructive sonic energy originating at a point adjacent to it. It makes an attack roll against the Fortitude Defense of every creature in the Cone, dealing full damage on a hit and half damage on a miss. This is an Area Effect.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "rDAoK68VQs6J4Yed",
+      "_key": "!actors.items!7wCwaEjiu99O7uHx.rDAoK68VQs6J4Yed",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "B0EtKcVpj2OReGqQ",
+      "_key": "!actors.items!7wCwaEjiu99O7uHx.B0EtKcVpj2OReGqQ",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!7wCwaEjiu99O7uHx.B0EtKcVpj2OReGqQ.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "ITfvSTEmpTr0bCGo",
+      "_key": "!actors.items!7wCwaEjiu99O7uHx.ITfvSTEmpTr0bCGo",
+      "name": "Mighty Swing",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/mighty-swing.webp",
+      "system": {
+        "description": "<p>You are capable of delivering jarring melee attacks.</p><p><b>Prerequisite:</b> Strength 13</p><p><b>Effect:</b> You can spend two Swift Actions in the same round to deal +1 die of damage on your next melee attack in the same round.</p><p><b>Special:</b> The effects of this Feat do not stack with the extra damage provided by the Rapid Strike Feat.</p>",
+        "prerequisite": {
+          "text": "Strength 13",
+          "nodes": {
+            "text": "Strength 13",
+            "requirement": "Strength 13",
+            "type": "ATTRIBUTE"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "2 Swift Actions"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zwFnwQMntajpgStJ",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Storm Beast",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "ylSIu61VC4A9fMyt",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

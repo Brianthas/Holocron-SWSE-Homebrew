@@ -1,0 +1,433 @@
+{
+  "_id": "jiZDcloUnCw1tSzm",
+  "_key": "!actors!jiZDcloUnCw1tSzm",
+  "name": "Terentatek",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 29
+      },
+      "dex": {
+        "base": 9
+      },
+      "con": {
+        "base": 26
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 15
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 242,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 146. Fighting space 3x3 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 15,
+      "size": "huge",
+      "cl": "14",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "AAQiLpsC6bZqoFYW",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.AAQiLpsC6bZqoFYW",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "tVchTCRMsnifjUaV",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.tVchTCRMsnifjUaV",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Fast Healing 5",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Terentatek automatically regains 5 Hit Points every round at the end of its turn, up to its normal maximum, until it is killed.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Wm4zVGKGdEigYrIC",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.Wm4zVGKGdEigYrIC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Force Resistance",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Terentatek gains a +5 bonus to its Defenses against Use the Force checks.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "pCTXZc5hEuPyr2Fo",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.pCTXZc5hEuPyr2Fo",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "BWZf4vCZC4LvZi2F",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.BWZf4vCZC4LvZi2F",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Subterranean",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Perception checks, but must keep the second result, even if it is worse. It has darkvision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "zFPAZkq86Shm42di",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.zFPAZkq86Shm42di",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to Mind-Affecting Force Powers.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "OCm3Yf9XUcEDquO4",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.OCm3Yf9XUcEDquO4",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "FY0vduWG0rowJdJW",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.FY0vduWG0rowJdJW",
+      "name": "Cleave",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/cleave.webp",
+      "system": {
+        "description": "<p>You can follow through with a powerful melee attack.</p><p><b>Prerequisites:</b> Strength 13, Power Attack Feat</p><p><b>Effect:</b> If you deal an opponent enough damage to reduce its hit points to 0, you get an immediate extra melee attack against another opponent within your reach. The extra attack is with the same weapon and at the same attack bonus as the attack that dropped the previous opponent. You can use this ability once per round.</p><h2>Additional Cleave Effects</h2><p><b>Combined Feat (Follow Through):</b>&nbsp;If you have the&nbsp;Follow Through&nbsp;Feat, you can move up to your speed before making the extra melee attack granted by the&nbsp;Cleave&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Power Attack feat",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Power Attack feat",
+                "requirement": "Power Attack",
+                "type": "FEAT"
+              }
+            ],
+            "text": "Strength 13, and Power Attack feat",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "No Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "F0mU7udLIvcHfxb4",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "a04MDgbMjZdnUCre",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.a04MDgbMjZdnUCre",
+      "name": "Crush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/crush.webp",
+      "system": {
+        "description": "<p>You can deal damage to a target that you've Grappled.</p><p><b>Prerequisites:</b> Pin, Base Attack Bonus +1</p><p><b>Effect:</b> If you successfully Pin an opponent with a Grapple attack (see Pin Feat for more details), you can immediately deal bludgeoning damage to it equal to your Unarmed damage or claw damage, whichever is greater.</p>",
+        "prerequisite": {
+          "text": "Pin feat, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Pin feat",
+                "requirement": "Pin",
+                "type": "FEAT"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Pin feat, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "Sw1cMk9opDjXTA0I",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "AWLx17EYv4opMncA",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.AWLx17EYv4opMncA",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "VV3reUZIhFguflWm",
+      "_key": "!actors.items!jiZDcloUnCw1tSzm.VV3reUZIhFguflWm",
+      "name": "Powerful Charge",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/powerful-charge.webp",
+      "system": {
+        "description": "<p>You can Charge with extra force.</p><p><b>Prerequisites:</b> Medium or larger size, Base Attack Bonus +1</p><p><b>Effect:</b> When you Charge, you gain an additional +2 bonus on your melee attack roll. If your melee attack hits, you deal additional damage equal to one-half your level.</p>",
+        "prerequisite": {
+          "text": "(Medium or larger size), and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "children": [
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Medium",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Large",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Huge",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Gargantuan",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Frigate)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Cruiser)",
+                    "type": "TRAIT"
+                  },
+                  {
+                    "text": "Medium or larger size",
+                    "requirement": "Colossal (Station)",
+                    "type": "TRAIT"
+                  }
+                ],
+                "count": 1,
+                "text": "Medium or larger size",
+                "type": "OR"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "(Medium or larger size), and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "ZVLBbHZAt5nvlM56",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Terentatek",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "r3xVkFM0LJkw57tL",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

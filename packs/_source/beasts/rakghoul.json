@@ -1,0 +1,180 @@
+{
+  "_id": "b78NVHdWOrggjeVd",
+  "_key": "!actors!b78NVHdWOrggjeVd",
+  "name": "Rakghoul",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 14
+      },
+      "dex": {
+        "base": 15
+      },
+      "con": {
+        "base": 17
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 2
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 51,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Knights of the Old Republic Campaign Guide, page 223. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 4,
+      "size": "medium",
+      "cl": "4",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Carries the rakghoul disease.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Zi9KoGgDSQxxOg3B",
+      "_key": "!actors.items!b78NVHdWOrggjeVd.Zi9KoGgDSQxxOg3B",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Pgvu2LzEq6V3W2zC",
+      "_key": "!actors.items!b78NVHdWOrggjeVd.Pgvu2LzEq6V3W2zC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Rakghoul Disease",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a Rakghoul damages a living creature with its Bite, make an immediate attack (1d20+8) against the target's Fortitude Defense; if it succeeds, the target is infected. The disease then attacks the target's Fortitude Defense once every five minutes at +8. After three successful attacks the target transforms into a Rakghoul; for a target that is not Medium, adjust these statistics to its original size. A successful DC 25 Treat Injury check with access to the rakghoul serum removes the disease.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "FU1g5njZTAFWguOB",
+      "_key": "!actors.items!b78NVHdWOrggjeVd.FU1g5njZTAFWguOB",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "HwS7v2ynVoh5Hbcq",
+      "_key": "!actors.items!b78NVHdWOrggjeVd.HwS7v2ynVoh5Hbcq",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Rakghoul",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "vBAMQ3vF2jwngHm7",
+      "sourceBook": "Knights of the Old Republic Campaign Guide"
+    }
+  }
+}

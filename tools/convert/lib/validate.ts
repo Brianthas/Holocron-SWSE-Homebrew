@@ -7,6 +7,7 @@ import { SKILL_KEYS } from "../../../src/config/skills.ts";
 import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
 import { BANNED_TREES, REMOVED_POWERS } from "../rules.ts";
 import { fileName } from "./pack.ts";
+import { BEAST_PICTURE } from "./pictures.ts";
 import { classTable } from "./rules-tables.ts";
 
 export interface PackFile { pack: string; file: string; doc: unknown }
@@ -17,7 +18,7 @@ interface PackFolder { name: string; packs?: string[]; folders?: PackFolder[] }
 /** The parts of system.json the checks read. */
 export interface SystemManifest {
   id: string;
-  documentTypes: { Item: object };
+  documentTypes: { Actor: object; Item: object };
   packs: { name: string; type: string; system?: string; path?: string }[];
   packFolders?: PackFolder[];
 }
@@ -27,6 +28,7 @@ const folderPacks = (folders: PackFolder[] = []): string[] => folders.flatMap((f
 const PICTURES = new Set(readdirSync(new URL("../../../static/icons", import.meta.url), { recursive: true }).map((f) => `systems/holocron/icons/${String(f).replaceAll("\\", "/")}`));
 const ID = /^[A-Za-z0-9]{16}$/;
 const DOC_KEYS = "_id,_key,effects,flags,folder,img,name,sort,system,type";
+const ACTOR_KEYS = "_id,_key,effects,flags,folder,img,items,name,prototypeToken,sort,system,type";
 const EFFECT_KEYS = "_id,_key,disabled,duration,flags,img,name,system,transfer,type";
 const CHANGE_KEYS = "bonusType,condition,key,phase,type,value";
 /** The effect type src/holocron.ts registers HolocronEffectModel for. */
@@ -62,66 +64,41 @@ const mostCommon = (values: string[]) => {
 
 export function validatePacks(files: PackFile[], manifest: SystemManifest = SYSTEM): Validation {
   const ITEM_TYPES = new Set(Object.keys(manifest.documentTypes.Item));
+  const ACTOR_TYPES = new Set(Object.keys(manifest.documentTypes.Actor));
+  const actorPacks = new Set(manifest.packs.filter((p) => p.type === "Actor").map((p) => p.name));
   const problems: string[] = [];
   let effects = 0;
   let changes = 0;
   const docs: { at: string; pack: string; doc: Json; system: Json }[] = [];
+  const held: { at: string; item: Json; system: Json }[] = [];
   const ids = new Map<string, string>();
   const sourceIds = new Map<string, string>();
 
-  for (const { pack, file, doc } of files) {
-    const at = `${pack}/${file}`;
-    const fail = (message: string) => problems.push(`${at}: ${message}`);
-    if (!isObject(doc) || !isObject(doc["system"]) || !isObject(doc["flags"]) || !Array.isArray(doc["effects"])) { fail("not an item document"); continue; }
-    const system = doc["system"];
-    if (keys(doc) !== DOC_KEYS) fail(`top-level keys ${keys(doc)}, expected ${DOC_KEYS}`);
-    if ("img" in doc && !PICTURES.has(String(doc["img"]))) fail(`no picture ${JSON.stringify(doc["img"])} in static/icons`);
-    const id = String(doc["_id"]);
-    if (!ID.test(id)) fail(`_id "${id}" is not 16 letters and digits`);
-    if (doc["_key"] !== `!items!${id}`) fail(`_key ${JSON.stringify(doc["_key"])} does not match _id`);
-    const clash = ids.get(id);
-    if (clash) fail(`_id ${id} also used by ${clash}`);
-    ids.set(id, at);
-    const name = doc["name"];
+  const checkText = (name: unknown, system: Json, fail: (message: string) => void) => {
     if (typeof name !== "string" || !name || name !== name.trim()) fail(`name ${JSON.stringify(name)}`);
-    if (!ITEM_TYPES.has(String(doc["type"]))) fail(`type "${String(doc["type"])}" is not an item type in system.json`);
-    if (doc["folder"] !== null || typeof doc["sort"] !== "number") fail("folder must be null and sort a number");
-    if (typeof system["description"] !== "string") fail("system.description is not a string");
-    if (typeof name === "string" && fileName({ name, type: String(doc["type"]), system }) !== file) fail(`file should be ${fileName({ name, type: String(doc["type"]), system })}`);
-
-    const flags = doc["flags"];
-    const holocron = flags["holocron"];
-    if (keys(flags) !== "holocron" || !isObject(holocron)) fail(`flags ${keys(flags)}, expected holocron only`);
-    else if ("sourceId" in holocron) {
-      const sourceId = String(holocron["sourceId"]);
-      if (!ID.test(sourceId)) fail(`flags.holocron.sourceId "${sourceId}" is not a fork id`);
-      const twice = sourceIds.get(sourceId);
-      if (twice) fail(`converted from the same fork document as ${twice}`);
-      sourceIds.set(sourceId, at);
-    }
-
     for (const text of strings(system)) {
       for (const [what, marker] of CLEANUP_MARKERS) if (marker.test(text)) fail(`${what} is left in the text`);
     }
-    if (REMOVED_POWERS.has(String(name)) || [...REMOVED_POWERS.keys()].some((p) => name === `Improved ${p}`)) fail("the house rules remove this power or its technique (tools/convert/rules.ts)");
+  };
 
+  const checkEffects = (list: unknown[], keyStart: string, name: unknown, system: Json, fail: (message: string) => void) => {
     // Every text on the item: a species' trait text states its trait's bonus type.
     const description = `${String(name)} ${strings(system).join(" ")}`.toLowerCase();
     const effectIds = new Set<string>();
-    for (const effect of doc["effects"]) {
+    for (const effect of list) {
       effects++;
       if (!isObject(effect) || !isObject(effect["system"])) { fail("an effect that is not an effect document"); continue; }
       const eid = String(effect["_id"]);
       if (keys(effect) !== EFFECT_KEYS) fail(`effect keys ${keys(effect)}, expected ${EFFECT_KEYS}`);
       if (!ID.test(eid) || effectIds.has(eid)) fail(`effect _id "${eid}" is not a unique 16-character id`);
       effectIds.add(eid);
-      if (effect["_key"] !== `!items.effects!${id}.${eid}`) fail(`effect _key ${JSON.stringify(effect["_key"])} does not match its ids`);
+      if (effect["_key"] !== `${keyStart}.${eid}`) fail(`effect _key ${JSON.stringify(effect["_key"])} does not match its ids`);
       if (effect["type"] !== EFFECT_TYPE) fail(`effect type ${JSON.stringify(effect["type"])}, expected "${EFFECT_TYPE}"`);
       // Only a transferred effect reaches the character that owns the item.
       if (effect["transfer"] !== true || effect["disabled"] !== false) fail("effect must transfer and not be disabled");
-      const list = effect["system"]["changes"];
-      if (keys(effect["system"]) !== "changes" || !Array.isArray(list) || !list.length) { fail("effect system must hold a non-empty changes list"); continue; }
-      for (const change of list) {
+      const changeList = effect["system"]["changes"];
+      if (keys(effect["system"]) !== "changes" || !Array.isArray(changeList) || !changeList.length) { fail("effect system must hold a non-empty changes list"); continue; }
+      for (const change of changeList) {
         changes++;
         if (!isObject(change)) { fail("a change that is not an object"); continue; }
         const at = `change ${JSON.stringify(change["key"])}`;
@@ -160,6 +137,67 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
         }
       }
     }
+  };
+
+  const checkHeld = (at: string, actorId: string, items: unknown[]) => {
+    const heldIds = new Set<string>();
+    for (const item of items) {
+      const where = `${at}: ${isObject(item) ? JSON.stringify(item["name"]) : "an item"}`;
+      const fail = (message: string) => problems.push(`${where}: ${message}`);
+      if (!isObject(item) || !isObject(item["system"]) || !Array.isArray(item["effects"])) { fail("not an item document"); continue; }
+      const system = item["system"], id = String(item["_id"]);
+      if (keys(item) !== DOC_KEYS) fail(`keys ${keys(item)}, expected ${DOC_KEYS}`);
+      if (!ID.test(id) || heldIds.has(id)) fail(`_id "${id}" is not a unique 16-character id`);
+      heldIds.add(id);
+      if (item["_key"] !== `!actors.items!${actorId}.${id}`) fail(`_key ${JSON.stringify(item["_key"])} does not match its ids`);
+      if (!ITEM_TYPES.has(String(item["type"]))) fail(`type "${String(item["type"])}" is not an item type in system.json`);
+      if (item["img"] !== BEAST_PICTURE && !PICTURES.has(String(item["img"]))) fail(`no picture ${JSON.stringify(item["img"])} in static/icons`);
+      if (typeof system["description"] !== "string") fail("system.description is not a string");
+      checkText(item["name"], system, fail);
+      checkEffects(item["effects"], `!actors.items.effects!${actorId}.${id}`, item["name"], system, fail);
+      held.push({ at: where, item, system });
+    }
+  };
+
+  for (const { pack, file, doc } of files) {
+    const at = `${pack}/${file}`;
+    const fail = (message: string) => problems.push(`${at}: ${message}`);
+    if (!isObject(doc) || !isObject(doc["system"]) || !isObject(doc["flags"]) || !Array.isArray(doc["effects"])) { fail("not an item document"); continue; }
+    const system = doc["system"];
+    const actor = actorPacks.has(pack);
+    const expected = actor ? ACTOR_KEYS : DOC_KEYS;
+    if (keys(doc) !== expected) fail(`top-level keys ${keys(doc)}, expected ${expected}`);
+    if ("img" in doc && !(actor && doc["img"] === BEAST_PICTURE) && !PICTURES.has(String(doc["img"]))) fail(`no picture ${JSON.stringify(doc["img"])} in static/icons`);
+    const id = String(doc["_id"]);
+    if (!ID.test(id)) fail(`_id "${id}" is not 16 letters and digits`);
+    if (doc["_key"] !== `!${actor ? "actors" : "items"}!${id}`) fail(`_key ${JSON.stringify(doc["_key"])} does not match _id`);
+    const clash = ids.get(id);
+    if (clash) fail(`_id ${id} also used by ${clash}`);
+    ids.set(id, at);
+    const name = doc["name"];
+    const types = actor ? ACTOR_TYPES : ITEM_TYPES;
+    if (!types.has(String(doc["type"]))) fail(`type "${String(doc["type"])}" is not an ${actor ? "actor" : "item"} type in system.json`);
+    if (doc["folder"] !== null || typeof doc["sort"] !== "number") fail("folder must be null and sort a number");
+    if (!actor && typeof system["description"] !== "string") fail("system.description is not a string");
+    if (actor && (!Array.isArray(doc["items"]) || !doc["items"].length)) fail("an actor with no items");
+    if (typeof name === "string" && fileName({ name, type: String(doc["type"]), system }) !== file) fail(`file should be ${fileName({ name, type: String(doc["type"]), system })}`);
+
+    const flags = doc["flags"];
+    const holocron = flags["holocron"];
+    if (keys(flags) !== "holocron" || !isObject(holocron)) fail(`flags ${keys(flags)}, expected holocron only`);
+    else if ("sourceId" in holocron) {
+      const sourceId = String(holocron["sourceId"]);
+      if (!ID.test(sourceId)) fail(`flags.holocron.sourceId "${sourceId}" is not a fork id`);
+      const twice = sourceIds.get(sourceId);
+      if (twice) fail(`converted from the same fork document as ${twice}`);
+      sourceIds.set(sourceId, at);
+    }
+
+    checkText(name, system, fail);
+    if (REMOVED_POWERS.has(String(name)) || [...REMOVED_POWERS.keys()].some((p) => name === `Improved ${p}`)) fail("the house rules remove this power or its technique (tools/convert/rules.ts)");
+
+    checkEffects(doc["effects"], `!${actor ? "actors" : "items"}.effects!${id}`, name, system, fail);
+    if (actor && Array.isArray(doc["items"])) checkHeld(at, id, doc["items"]);
     docs.push({ at, pack, doc, system });
   }
 
@@ -170,8 +208,8 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
   for (const declared of manifest.packs) {
     const at = `system.json: pack "${declared.name}"`;
     if (!sourcePacks.has(declared.name)) problems.push(`${at} has no documents in packs/_source`);
-    if (declared.type !== "Item" || declared.system !== manifest.id || declared.path !== `packs/${declared.name}`) {
-      problems.push(`${at} must be type Item, system ${manifest.id}, path packs/${declared.name}`);
+    if (!["Actor", "Item"].includes(declared.type) || declared.system !== manifest.id || declared.path !== `packs/${declared.name}`) {
+      problems.push(`${at} must be type Item or Actor, system ${manifest.id}, path packs/${declared.name}`);
     }
     const folders = inFolders.filter((p) => p === declared.name).length;
     if (folders !== 1) problems.push(`${at} is in ${folders} pack folders, expected 1`);
@@ -191,9 +229,22 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
     for (const d of ofType) {
       const have = Object.keys(d.system);
       const want = shape.split(",");
-      if (keys(d.system) !== shape) problems.push(`${d.at}: system keys differ from the other ${type} items (missing ${want.filter((k) => !have.includes(k)).join(", ") || "none"}; extra ${have.filter((k) => !want.includes(k)).join(", ") || "none"})`);
+      if (keys(d.system) !== shape) problems.push(`${d.at}: system keys differ from the other ${type} ${actorPacks.has(d.pack) ? "actors" : "items"} (missing ${want.filter((k) => !have.includes(k)).join(", ") || "none"}; extra ${have.filter((k) => !want.includes(k)).join(", ") || "none"})`);
     }
   }
+
+  // What an actor has from a compendium says what the compendium says; a rebuilt pack leaves no old copy behind.
+  const library = new Map(docs.map((d) => [`${String(d.doc["type"])}:${String(d.doc["name"])}`, d]));
+  const says = (doc: Json, system: Json) => JSON.stringify([system["description"], ((doc["effects"] ?? []) as Json[]).map((e) => e["system"])]);
+  const stale = new Map<string, string[]>();
+  for (const { at, item, system } of held) {
+    if (!["feat", "talent", "forcePower"].includes(String(item["type"]))) continue;
+    const original = library.get(`${String(item["type"])}:${String(item["name"])}`);
+    const wrong = !original ? `${String(item["type"])} ${JSON.stringify(item["name"])} is in no compendium, but` : says(item, system) !== says(original.doc, original.system) ? `${original.at}: changed since it was` : null;
+    if (wrong) stale.set(wrong, [...(stale.get(wrong) ?? []), at]);
+    if (Boolean(system["choiceList"]) !== Boolean(system["choice"])) problems.push(`${at}: ${system["choiceList"] ? "needs its choice" : "takes no choice"}`);
+  }
+  for (const [wrong, copies] of stale) problems.push(`${wrong} copied onto actors: ${copies.length}, the first ${copies[0]}`);
 
   // References between packs, by name.
   const names = (type: string) => new Set(docs.filter((d) => d.doc["type"] === type).map((d) => String(d.doc["name"])));

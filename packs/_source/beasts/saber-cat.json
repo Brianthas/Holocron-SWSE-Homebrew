@@ -1,0 +1,191 @@
+{
+  "_id": "TGucnzNMGcltmCc2",
+  "_key": "!actors!TGucnzNMGcltmCc2",
+  "name": "Saber Cat",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 14
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 13
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 7
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 55,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 65. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "medium",
+      "cl": "5",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "lvAKLiPhBubLKx22",
+      "_key": "!actors.items!TGucnzNMGcltmCc2.lvAKLiPhBubLKx22",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Gore",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "gore",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "TLKwii7U6gjRzjfO",
+      "_key": "!actors.items!TGucnzNMGcltmCc2.TLKwii7U6gjRzjfO",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "HjknEGJbBczuLzRU",
+      "_key": "!actors.items!TGucnzNMGcltmCc2.HjknEGJbBczuLzRU",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Pounce",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When Long Jumping, a Saber Cat does not require a running start for jumps of 4 squares or fewer and does not double the Jump DC when doing so. If the Saber Cat successfully jumps into or adjacent to a target enemy's square, the Saber Cat can make an immediate attack against the target. If the attack is successful, the Saber Cat can attempt to Trip the target as a Free Action that does not provoke Attacks of Opportunity.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "f3PthGYCq1AtnEhW",
+      "_key": "!actors.items!TGucnzNMGcltmCc2.f3PthGYCq1AtnEhW",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Saber Cat",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "GZ84hIjdYUDK0ByS",
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

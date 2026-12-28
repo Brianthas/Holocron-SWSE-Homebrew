@@ -84,9 +84,25 @@ export interface OutputDoc {
   flags: { holocron: Record<string, unknown> };
 }
 
+/** A converted actor, with copies of the items it has. */
+export interface ActorDoc extends OutputDoc { items: OutputDoc[]; prototypeToken: Record<string, unknown> }
+
 /** A document's file in its pack. A talent's name can repeat across trees ("Charm Beast"), so its file carries the tree. */
 export const fileName = (doc: Pick<OutputDoc, "name" | "type" | "system">): string =>
   `${doc.type === "talent" ? `${slugify(String(doc.system["tree"]))}--${slugify(doc.name)}` : slugify(doc.name)}.json`;
+
+/**
+ * An item as an actor holds it, with an id and keys of its own and `system` laid over the original's fields.
+ * `nth` tells two of the same apart. The original is not changed.
+ */
+export function heldItem(actorId: string, item: Omit<OutputDoc, "_id" | "_key" | "folder" | "sort">, system: Record<string, unknown> = {}, nth = 1): OutputDoc {
+  const _id = idFor(`${actorId}:${item.type}:${slugify(item.name)}:${nth}`);
+  const copy = structuredClone(item);
+  return {
+    ...copy, _id, _key: `!actors.items!${actorId}.${_id}`, folder: null, sort: 0, system: { ...copy.system, ...system },
+    effects: (copy.effects as { _id: string }[]).map((e) => ({ ...e, _key: `!actors.items.effects!${actorId}.${_id}.${e._id}` })),
+  };
+}
 
 /** A converted item. Its id comes from the seed; the fork's id is kept as flags.holocron.sourceId. */
 export function itemDoc(seed: string, name: string, type: string, system: Record<string, unknown>, source: SourceDoc, flags: Record<string, unknown> = {}): OutputDoc {

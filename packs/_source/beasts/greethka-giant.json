@@ -1,0 +1,402 @@
+{
+  "_id": "DY9bvf0a2hLycKAA",
+  "_key": "!actors!DY9bvf0a2hLycKAA",
+  "name": "Greethka, Giant",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 32
+      },
+      "dex": {
+        "base": 10
+      },
+      "con": {
+        "base": 28
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 15
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 273,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 9: Sword of the Empire, page 30. Fighting space 2x2 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 16,
+      "size": "huge",
+      "cl": "16",
+      "speed": "6 squares, swim 12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 3,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "7d8S6SZpi7Xs6QJC",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.7d8S6SZpi7Xs6QJC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Slime Burst",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "ranged",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Physical"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "dex",
+        "damageAbility": "str",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "31nBngLaGD50uH27",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.31nBngLaGD50uH27",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Envelop",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Greethka can envelop Large or smaller creatures with its body, automatically crushing them for 2d8+30 points of damage. A creature that was Pinned and Crushed in the prior round and does not escape the Grapple by the next round is automatically Enveloped, cannot attempt to break the Grapple, and cannot escape on its own in subsequent rounds.</p><p>A Greethka can Envelop one Large creature, two Medium creatures, or four Small or smaller creatures at one time. Enveloped creatures need not fear Acid damage, since the Greethka begins digesting its prey only after it is safe from other attacks and the prey ceases breathing and struggling.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "YrLgPonwomwrMAGl",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.YrLgPonwomwrMAGl",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Heat Sense",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Greethka can sense heat through sensors just under the surface of its outer membrane. These sensors are scattered around its entire body. The sensors allow the Greethka to detect heat signatures from anything within 15 squares using a normal Perception check.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "M4o6FKH41JUe6HP0",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.M4o6FKH41JUe6HP0",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tremorsense",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Greethka does not see and hear in the regular sense. Instead, it automatically senses the location of anything that is in contact with the ground and within 100 squares (no Perception check required). The creature is not affected by Visibility, but it is highly sensitive to Sonic effects.</p><p>A simple claxon or alarm can keep a Greethka at bay for 1d6 rounds until it gets its bearings, and Sonic-based weapons (including Vibroblades and the like) deal double damage.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "UKA7BWxFfwvPvViG",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.UKA7BWxFfwvPvViG",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "UDJ5d96NSXxJntzF",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.UDJ5d96NSXxJntzF",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Subterranean",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Perception checks, but must keep the second result, even if it is worse. It has darkvision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "x7rFcAEsXFH57LQb",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.x7rFcAEsXFH57LQb",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to Mind-Affecting effects, Stun effects.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "VR5lEGpha38byTPF",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.VR5lEGpha38byTPF",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "OBVKqZYnd9oGD5sn",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.OBVKqZYnd9oGD5sn",
+      "name": "Bantha Rush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/bantha-rush.webp",
+      "system": {
+        "description": "<p>You can shove your opponents around the battlefield to gain a tactical advantage.</p><p><b>Prerequisites:</b> Strength 13, Base Attack Bonus +1</p><p><b>Effect:</b> After making a successful melee attack against an opponent up to one size category larger than you, you can choose to move that opponent 1 square in any direction as a Free Action. You can't Bantha Rush an opponent that's being Grabbed or Grappled, and you can't Bantha Rush your opponent into a solid object or another creature's Fighting Space.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Strength 13, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "Free Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "iHDVtoXeXOVu9TE1",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "AwNg6D92g6NIf6YI",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.AwNg6D92g6NIf6YI",
+      "name": "Crush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/crush.webp",
+      "system": {
+        "description": "<p>You can deal damage to a target that you've Grappled.</p><p><b>Prerequisites:</b> Pin, Base Attack Bonus +1</p><p><b>Effect:</b> If you successfully Pin an opponent with a Grapple attack (see Pin Feat for more details), you can immediately deal bludgeoning damage to it equal to your Unarmed damage or claw damage, whichever is greater.</p>",
+        "prerequisite": {
+          "text": "Pin feat, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Pin feat",
+                "requirement": "Pin",
+                "type": "FEAT"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Pin feat, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "Sw1cMk9opDjXTA0I",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "h1P9dMkjHExKcu14",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.h1P9dMkjHExKcu14",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "iUS3mMJ8uQ5AqN3Q",
+      "_key": "!actors.items!DY9bvf0a2hLycKAA.iUS3mMJ8uQ5AqN3Q",
+      "name": "Trip",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/trip.webp",
+      "system": {
+        "description": "<p>You are skilled at Tripping Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, it falls Prone in its space and is no longer considered Grappled. A Prone opponent takes a -5 penalty on melee attack rolls. Melee attacks made against a Prone target gain a +5 bonus, while ranged attack made against a prone target take a -5 penalty.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats in the same round.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "bkP7EnQ6tFnVfH9r",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Greethka, Giant",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "wC6hbBEH0nSsc11J",
+      "sourceBook": "Dawn of Defiance 9: Sword of the Empire"
+    }
+  }
+}

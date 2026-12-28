@@ -1,0 +1,307 @@
+{
+  "_id": "KgihePD8wQOLWfTr",
+  "_key": "!actors!KgihePD8wQOLWfTr",
+  "name": "Tra'cor",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 22
+      },
+      "dex": {
+        "base": 11
+      },
+      "con": {
+        "base": 25
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 13
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 109,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 123. Fighting space 2x2 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 7,
+      "size": "large",
+      "cl": "6",
+      "speed": "6 squares, swim 8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "4pvIWtQfPam6BkqT",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.4pvIWtQfPam6BkqT",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "hVEB7K34hQ0TYPPt",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.hVEB7K34hQ0TYPPt",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Az3ukYPt1qjDlWjM",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.Az3ukYPt1qjDlWjM",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Fast Healing 5",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Tra'cor automatically regains 5 Hit Points every round at the end of its turn, up to its normal maximum, until it is killed.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "YBm0TPOrjPGkPzP7",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.YBm0TPOrjPGkPzP7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "IUOunebYPDUUbJIS",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.IUOunebYPDUUbJIS",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "3dsC3qkoQCyMhp8r",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.3dsC3qkoQCyMhp8r",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "6lYsYj8MdHUdRVCj",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.6lYsYj8MdHUdRVCj",
+      "name": "Bantha Rush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/bantha-rush.webp",
+      "system": {
+        "description": "<p>You can shove your opponents around the battlefield to gain a tactical advantage.</p><p><b>Prerequisites:</b> Strength 13, Base Attack Bonus +1</p><p><b>Effect:</b> After making a successful melee attack against an opponent up to one size category larger than you, you can choose to move that opponent 1 square in any direction as a Free Action. You can't Bantha Rush an opponent that's being Grabbed or Grappled, and you can't Bantha Rush your opponent into a solid object or another creature's Fighting Space.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Strength 13, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "Free Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "iHDVtoXeXOVu9TE1",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "gJgtvgGGgFTQIOqc",
+      "_key": "!actors.items!KgihePD8wQOLWfTr.gJgtvgGGgFTQIOqc",
+      "name": "Cleave",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/cleave.webp",
+      "system": {
+        "description": "<p>You can follow through with a powerful melee attack.</p><p><b>Prerequisites:</b> Strength 13, Power Attack Feat</p><p><b>Effect:</b> If you deal an opponent enough damage to reduce its hit points to 0, you get an immediate extra melee attack against another opponent within your reach. The extra attack is with the same weapon and at the same attack bonus as the attack that dropped the previous opponent. You can use this ability once per round.</p><h2>Additional Cleave Effects</h2><p><b>Combined Feat (Follow Through):</b>&nbsp;If you have the&nbsp;Follow Through&nbsp;Feat, you can move up to your speed before making the extra melee attack granted by the&nbsp;Cleave&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Power Attack feat",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Power Attack feat",
+                "requirement": "Power Attack",
+                "type": "FEAT"
+              }
+            ],
+            "text": "Strength 13, and Power Attack feat",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "No Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "F0mU7udLIvcHfxb4",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Tra'cor",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "b5n37wDXKjtpO3AI",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

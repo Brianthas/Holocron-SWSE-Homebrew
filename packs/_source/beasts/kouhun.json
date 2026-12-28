@@ -1,0 +1,150 @@
+{
+  "_id": "w8UxapXtFqQ0jh0o",
+  "_key": "!actors!w8UxapXtFqQ0jh0o",
+  "name": "Kouhun",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 4
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 12
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 12
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 33,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 113. Fighting space 1 square, reach 0 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "diminutive",
+      "cl": "2",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Plus poison.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "fVdCkj2TiZHNwSIr",
+      "_key": "!actors.items!w8UxapXtFqQ0jh0o.fVdCkj2TiZHNwSIr",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Poison",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If a Kouhun deals damage to a living target, the target is also poisoned. If the Poison succeeds on an attack roll (1d20+10) against the target's Fortitude Defense, the target takes 4d6 points of damage and moves -1 step along the Condition Track. If the attack fails, the target takes half damage and doesn't move on the Condition Track. Kouhun Poison attacks each round until cured with a DC 25 Treat Injury check.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "JpbyhabwfhWnGJAa",
+      "_key": "!actors.items!w8UxapXtFqQ0jh0o.JpbyhabwfhWnGJAa",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "tnvrMcXbfEVqGTrz",
+      "_key": "!actors.items!w8UxapXtFqQ0jh0o.tnvrMcXbfEVqGTrz",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Kouhun",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 0.5,
+    "height": 0.5,
+    "depth": 0.5,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "VuC3nr2OhKGSZNuk",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

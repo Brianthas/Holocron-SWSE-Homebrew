@@ -1,0 +1,383 @@
+{
+  "_id": "vdsgUhlaXcW4gxxQ",
+  "_key": "!actors!vdsgUhlaXcW4gxxQ",
+  "name": "Taozin",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 30
+      },
+      "dex": {
+        "base": 7
+      },
+      "con": {
+        "base": 28
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 2
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 273,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 145. Fighting space 4x4 squares, reach 3 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 13,
+      "size": "gargantuan",
+      "cl": "13",
+      "speed": "4 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {
+        "oKhhGIAosRJerK7T": "0"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "3d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "2X5tVYbMshZr7YA3",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.2X5tVYbMshZr7YA3",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Web",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Every creature in a 4 by 4 square area.</p>",
+        "category": "ranged",
+        "group": "simple",
+        "damage": "1",
+        "damageTypes": [
+          "Physical"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "oKhhGIAosRJerK7T",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.oKhhGIAosRJerK7T",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Invisible to the Force",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Taozin cannot be detected using any Force Power, Force Talent, or the Use the Force skill. This includes all Talents on the Sense Talent Tree as well as the Sense Force, Sense Surroundings, and Telepathy applications of the Use the Force skill.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "NwSUUbjTlyftqGTK",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.NwSUUbjTlyftqGTK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Lightsaber Diffusion",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a Taozin is hit by a Lightsaber, it makes an attack roll (1d20+10) against the attacker as a Reaction. If the attack hits, the target takes 2d8 points of Energy damage.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "vMGor3kcDdBI1PBN",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.vMGor3kcDdBI1PBN",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Translucent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Taozin ignores its size modifier when it makes Stealth checks. In addition, the Taozin is always considered to have Concealment in normal lighting conditions and Total Concealment in low-light conditions against creatures more than 6 squares away.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "hqIbA9XppndDIRh0",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.hqIbA9XppndDIRh0",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Web",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Standard Action, a Taozin can spew an adhesive substance from its mouth and make an Area Attack against the Reflex Defense of every creature in a 4x4 square area, no square of which can be farther than 20 squares from the Taozin. Targets hit by this attack are Immobilized until they escape.</p><p>A character can escape by making a DC 20 Strength or Acrobatics checks check as a Standard Action. If any square with webbing in it takes Energy or Fire damage, the webs in that square are destroyed and any creature Immobilized by the webs in that space takes 1d6 points of damage and is no longer Immobilized.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "MCeFnZffMZcVHQEj",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.MCeFnZffMZcVHQEj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Resist Energy",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Damage Reduction 15 against energy damage.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "qwU8hLsDAxTe0ePp",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.qwU8hLsDAxTe0ePp",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "ry4zYJRi2E0NDWSw",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.ry4zYJRi2E0NDWSw",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Immunities",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Immune to Mind-Affecting Force Powers, Sense Force, Sense Surroundings, Telepathy.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "2qEkzZ5a88QEDfer",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.2qEkzZ5a88QEDfer",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "5zttaXwBQkUWLaYm",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.5zttaXwBQkUWLaYm",
+      "name": "Improved Damage Threshold",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-damage-threshold.webp",
+      "system": {
+        "description": "<p>You are harder to take down in a fight.</p><p><b>Effect:</b> You increase your Damage Threshold by 5 points.</p><p><b>Normal:</b> A creature without this Feat has a Damage Threshold equal to its Fortitude Defense plus its size modifier (+5 for Large, +10 for Huge, +20 for Gargantuan, +50 for Colossal).</p><p><b>Special:</b> You may take this Feat more than once. It's effects stack. Each time you take this Feat, increase your Damage Threshold by 5 points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "AVJhNCWSWNHeZUJ8",
+          "_key": "!actors.items.effects!vdsgUhlaXcW4gxxQ.5zttaXwBQkUWLaYm.AVJhNCWSWNHeZUJ8",
+          "name": "Improved Damage Threshold",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "7jBwy6MfkIfaUY9L",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "Tf6cEwhUBDFDV51i",
+      "_key": "!actors.items!vdsgUhlaXcW4gxxQ.Tf6cEwhUBDFDV51i",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "stealth",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!vdsgUhlaXcW4gxxQ.Tf6cEwhUBDFDV51i.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Taozin",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 4,
+    "height": 4,
+    "depth": 4,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "gz4DTNBPsmZsmcke",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

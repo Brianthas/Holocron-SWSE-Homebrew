@@ -1,0 +1,281 @@
+{
+  "_id": "BYeegheyerGs1KJr",
+  "_key": "!actors!BYeegheyerGs1KJr",
+  "name": "Energy Spider",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 15
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 14
+      },
+      "int": {
+        "base": 3
+      },
+      "wis": {
+        "base": 13
+      },
+      "cha": {
+        "base": 7
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 61,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Scum and Villainy, page 184. Fighting space 1 square, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "medium",
+      "cl": "5",
+      "speed": "6 squares , climb 6 squares",
+      "drAll": false,
+      "typed": {
+        "dr": 5
+      },
+      "typedDamage": {
+        "wzAT8ZGqRXQGtBC7": "0"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Sting",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>With Life Drain.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "sting",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wbkgDOcnFdXOkbKs",
+      "_key": "!actors.items!BYeegheyerGs1KJr.wbkgDOcnFdXOkbKs",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Web Snare",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "ranged",
+        "group": "simple",
+        "damage": "1",
+        "damageTypes": [
+          "Physical"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wzAT8ZGqRXQGtBC7",
+      "_key": "!actors.items!BYeegheyerGs1KJr.wzAT8ZGqRXQGtBC7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Life Drain",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Any living creature damaged by the Energy Spider's Sting attack also moves -1 Persistent step on the Condition Track. A living creature reduced to 0 Hit Points by this attack is killed automatically, but that creature may spend a Force Point to instead be unconscious.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "3tPVkAh51dSEPW10",
+      "_key": "!actors.items!BYeegheyerGs1KJr.3tPVkAh51dSEPW10",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Web Snare",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>An Energy Spider can shoot a bundle of webbing up to 6 squares as a ranged Grapple attack. If it succeeds, the Energy Spider pulls the target into its square as a Standard Action by succeeding on an opposed Grapple check. The target can free itself with a successful opposed Grapple check (as with any other Grapple), or it can attempt to destroy the webbing. The webbing has 5 Hit Points, DR 15/Slashing, and has a break DC of 25.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "fn4K7J2qIlBQevSQ",
+      "_key": "!actors.items!BYeegheyerGs1KJr.fn4K7J2qIlBQevSQ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "lbCEN4H1mkIDoCCx",
+      "_key": "!actors.items!BYeegheyerGs1KJr.lbCEN4H1mkIDoCCx",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Subterranean",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Perception checks, but must keep the second result, even if it is worse. It has darkvision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "31Hb5cOrYaNPkDD6",
+      "_key": "!actors.items!BYeegheyerGs1KJr.31Hb5cOrYaNPkDD6",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "uVGv4ibvACvTGbFd",
+      "_key": "!actors.items!BYeegheyerGs1KJr.uVGv4ibvACvTGbFd",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "8mHPb2qEfdjY4VAF",
+      "_key": "!actors.items!BYeegheyerGs1KJr.8mHPb2qEfdjY4VAF",
+      "name": "Trip",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/trip.webp",
+      "system": {
+        "description": "<p>You are skilled at Tripping Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, it falls Prone in its space and is no longer considered Grappled. A Prone opponent takes a -5 penalty on melee attack rolls. Melee attacks made against a Prone target gain a +5 bonus, while ranged attack made against a prone target take a -5 penalty.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats in the same round.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "bkP7EnQ6tFnVfH9r",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Energy Spider",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "dZDEm8eoENMbHhz2",
+      "sourceBook": "Scum and Villainy"
+    }
+  }
+}

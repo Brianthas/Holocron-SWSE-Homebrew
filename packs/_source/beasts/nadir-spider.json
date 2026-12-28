@@ -1,0 +1,251 @@
+{
+  "_id": "JcCH1gOH6WEINQF0",
+  "_key": "!actors!JcCH1gOH6WEINQF0",
+  "name": "Nadir Spider",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 14
+      },
+      "dex": {
+        "base": 16
+      },
+      "con": {
+        "base": 15
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 6
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 47,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Scum and Villainy, page 218. Fighting space 1 square, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 4,
+      "size": "medium",
+      "cl": "4",
+      "speed": "12 squares , climb 12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {
+        "LzOhqoB6zMreQwfL": "2d4"
+      }
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "1P3a92hzAO97eFuO",
+      "_key": "!actors.items!JcCH1gOH6WEINQF0.1P3a92hzAO97eFuO",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Acid Spray",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "ranged",
+        "group": "simple",
+        "damage": "2d4",
+        "damageTypes": [
+          "Acid"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "LzOhqoB6zMreQwfL",
+      "_key": "!actors.items!JcCH1gOH6WEINQF0.LzOhqoB6zMreQwfL",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Acid Spray",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Once per day, a Nadir Spider can spew a jet of highly corrosive acid. The Acid Spray affects a single target within 5 squares of the Nadir Spider. If the Nadir Spider hits with its Acid Spray, the target takes 2d4 points of Acid damage plus an additional 2d4 points of Acid damage at the start of the target's turn every round until the acid is washed off or treated (Requiring a DC 15 Treat Injury check and a Medical Kit).</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "rFqhbuiqVNgR0Dvi",
+      "_key": "!actors.items!JcCH1gOH6WEINQF0.rFqhbuiqVNgR0Dvi",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "9IZQU71ackCtrxPV",
+      "_key": "!actors.items!JcCH1gOH6WEINQF0.9IZQU71ackCtrxPV",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Subterranean",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Perception checks, but must keep the second result, even if it is worse. It has darkvision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "qAP4Rdw2YG71vCga",
+      "_key": "!actors.items!JcCH1gOH6WEINQF0.qAP4Rdw2YG71vCga",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "lKsMfDHz1Z5QAOXS",
+      "_key": "!actors.items!JcCH1gOH6WEINQF0.lKsMfDHz1Z5QAOXS",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "ikWgjnMdX4tkS8NA",
+      "_key": "!actors.items!JcCH1gOH6WEINQF0.ikWgjnMdX4tkS8NA",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Nadir Spider",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "0QbxQD6JBo43yANl",
+      "sourceBook": "Scum and Villainy"
+    }
+  }
+}

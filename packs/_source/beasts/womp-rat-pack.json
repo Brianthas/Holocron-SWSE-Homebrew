@@ -1,0 +1,259 @@
+{
+  "_id": "8qfoEdAyknCfx7Vk",
+  "_key": "!actors!8qfoEdAyknCfx7Vk",
+  "name": "Womp Rat Pack",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 20
+      },
+      "dex": {
+        "base": 8
+      },
+      "con": {
+        "base": 22
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 96,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 130. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "large",
+      "cl": "4",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {
+        "hp": 96
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "I3ZueaMApztfB4oV",
+      "_key": "!actors.items!8qfoEdAyknCfx7Vk.I3ZueaMApztfB4oV",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Overwhelm",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Womp Rat Packs gain a +2 bonus to melee attack rolls for each adjacent allied Womp Rat Pack.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "a2YJG89aCoLTmIrB",
+      "_key": "!actors.items!8qfoEdAyknCfx7Vk.a2YJG89aCoLTmIrB",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "DQeHZjTeeQPYGCa3",
+      "_key": "!actors.items!8qfoEdAyknCfx7Vk.DQeHZjTeeQPYGCa3",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Pack Traits",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Three or more creatures that move and fight as one. It has twice the hit points of one of them, and its Damage Threshold is 10 higher. Its melee attacks are area attacks on every square within reach, except an adjacent allied pack or swarm, and its ranged attacks have a 1-square splash. Area attacks deal 2 more dice of damage to it.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [
+        {
+          "_id": "lrpl2jCefuH8Jea1",
+          "_key": "!actors.items.effects!8qfoEdAyknCfx7Vk.bdr3064JXckzMqS9.lrpl2jCefuH8Jea1",
+          "name": "Pack Traits",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 10,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "bdr3064JXckzMqS9",
+      "_key": "!actors.items!8qfoEdAyknCfx7Vk.bdr3064JXckzMqS9",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "eM7EvtdW8Mp0Bggu",
+      "_key": "!actors.items!8qfoEdAyknCfx7Vk.eM7EvtdW8Mp0Bggu",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!8qfoEdAyknCfx7Vk.eM7EvtdW8Mp0Bggu.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Womp Rat Pack",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "PXitzhj4KPvAdX7g",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

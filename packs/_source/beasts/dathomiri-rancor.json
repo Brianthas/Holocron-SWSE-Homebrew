@@ -1,0 +1,478 @@
+{
+  "_id": "2XLuSEEweWAPKi8A",
+  "_key": "!actors!2XLuSEEweWAPKi8A",
+  "name": "Dathomiri Rancor",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 28
+      },
+      "dex": {
+        "base": 9
+      },
+      "con": {
+        "base": 23
+      },
+      "int": {
+        "base": 5
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 15
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 190,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 122. Fighting space 3x3 squares, reach 2 squares.</p><p>Printed as beast 9/scout 3; its 12 levels are beast levels here.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 12,
+      "size": "huge",
+      "cl": "11",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "kUMwdiiZl763GPd9",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.kUMwdiiZl763GPd9",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "j5xMePAadE8Wz5Hh",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.j5xMePAadE8Wz5Hh",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sling",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "ranged",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Physical"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "str",
+        "area": false,
+        "natural": "",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "w1pmqxuvYcpCQQh7",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.w1pmqxuvYcpCQQh7",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Fast Healing 5",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Dathomiri Rancor automatically regains 5 Hit Points every round at the end of its turn, up to its normal maximum, until it is killed.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "4qHCUgR0HCFTVtok",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.4qHCUgR0HCFTVtok",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "k9xDDkgUC3OZr7ft",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.k9xDDkgUC3OZr7ft",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "rNK42TfP00OJmE92",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.rNK42TfP00OJmE92",
+      "name": "Cleave",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/cleave.webp",
+      "system": {
+        "description": "<p>You can follow through with a powerful melee attack.</p><p><b>Prerequisites:</b> Strength 13, Power Attack Feat</p><p><b>Effect:</b> If you deal an opponent enough damage to reduce its hit points to 0, you get an immediate extra melee attack against another opponent within your reach. The extra attack is with the same weapon and at the same attack bonus as the attack that dropped the previous opponent. You can use this ability once per round.</p><h2>Additional Cleave Effects</h2><p><b>Combined Feat (Follow Through):</b>&nbsp;If you have the&nbsp;Follow Through&nbsp;Feat, you can move up to your speed before making the extra melee attack granted by the&nbsp;Cleave&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Power Attack feat",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Power Attack feat",
+                "requirement": "Power Attack",
+                "type": "FEAT"
+              }
+            ],
+            "text": "Strength 13, and Power Attack feat",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "No Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "F0mU7udLIvcHfxb4",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "0dOt1QE7ly7Wioni",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.0dOt1QE7ly7Wioni",
+      "name": "Crush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/crush.webp",
+      "system": {
+        "description": "<p>You can deal damage to a target that you've Grappled.</p><p><b>Prerequisites:</b> Pin, Base Attack Bonus +1</p><p><b>Effect:</b> If you successfully Pin an opponent with a Grapple attack (see Pin Feat for more details), you can immediately deal bludgeoning damage to it equal to your Unarmed damage or claw damage, whichever is greater.</p>",
+        "prerequisite": {
+          "text": "Pin feat, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Pin feat",
+                "requirement": "Pin",
+                "type": "FEAT"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Pin feat, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "Sw1cMk9opDjXTA0I",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "GfAecxWcwmkBehxE",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.GfAecxWcwmkBehxE",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "EZQJ7xWTtfoR1IY2",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.EZQJ7xWTtfoR1IY2",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!2XLuSEEweWAPKi8A.EZQJ7xWTtfoR1IY2.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "MLRWbBKy0ggOH1DE",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.MLRWbBKy0ggOH1DE",
+      "name": "Weapon Proficiency",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/weapon-proficiency.webp",
+      "system": {
+        "description": "<p>You are proficient with a particular kind of weaponry.</p><p><b>Effect:</b> Choose one Weapon Group. You are proficient with all weapons of the selected group. Weapon Groups include the following:</p><ul>\n <li>Simple Weapons (includes Simple Weapons (Melee), Simple Weapons (Ranged), and Grenades)</li>\n <li>Pistols</li>\n <li>Rifles</li>\n <li>Lightsabers</li>\n <li>Heavy Weapons (includes both Heavy Weapons and Vehicle Weapons)</li>\n <li>Advanced Melee</li>\n</ul><p><b>Normal:</b> If you wield a weapon with which you are not proficient, you take a -5 penalty to your attack rolls.</p><p><b>Special:</b> You can gain this Feat multiple times. Each time you take the Feat, it applies to a different Weapon Group. You cannot take Exotic Weapons as a weapon group; instead you must select the Exotic Weapon Proficiency Feat to gain proficiency with a specific Exotic Weapon.</p><h2>Additional Weapon Proficiency</h2><p><b>Combined Feat (Quick Draw):</b> You can draw and ignite your Lightsaber as a single Swift Action.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "simple",
+        "choiceList": "weaponProficiency",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "wQvKz0VytQhN8uS3",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "h8QPWIiTXggx3IEu",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.h8QPWIiTXggx3IEu",
+      "name": "Acute Senses",
+      "type": "talent",
+      "img": "systems/holocron/icons/talents/awareness.webp",
+      "system": {
+        "description": "You may reroll any Perception check, but the result of the reroll must be accepted, even if it is worse. This Talent applies to Use Computer checks made to perceive enemy ships (see Use Sensors).",
+        "tree": "Awareness",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "maxTimes": 0,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "BwWMBgsJdud13GfH",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "56lbAVPtn4XNbzgl",
+      "_key": "!actors.items!2XLuSEEweWAPKi8A.56lbAVPtn4XNbzgl",
+      "name": "Expert Tracker",
+      "type": "talent",
+      "img": "systems/holocron/icons/talents/awareness.webp",
+      "system": {
+        "description": "You take no penalty on Survival checks made to Follow Tracks while moving your normal Speed.",
+        "tree": "Awareness",
+        "prerequisite": {
+          "text": "Acute Senses talent",
+          "nodes": {
+            "text": "Acute Senses talent",
+            "requirement": "Acute Senses",
+            "type": "TALENT"
+          }
+        },
+        "repeatable": false,
+        "maxTimes": 0,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "ONAAXFEjwHB7iNU4",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Dathomiri Rancor",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "QAWNaSwr16rCVltD",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

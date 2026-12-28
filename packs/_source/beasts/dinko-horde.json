@@ -1,0 +1,230 @@
+{
+  "_id": "H7Ur5QIgtAdzbAAK",
+  "_key": "!actors!H7Ur5QIgtAdzbAAK",
+  "name": "Dinko Horde",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 2
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 10
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 60,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 9: Sword of the Empire, page 29. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "diminutive",
+      "cl": "5",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {
+        "hp": 60
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Plus poison.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d2",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "TqsVBnyYrupij9Rt",
+      "_key": "!actors.items!H7Ur5QIgtAdzbAAK.TqsVBnyYrupij9Rt",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Motion Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>The eyes of a Dinko have evolved such that they see only movement. The creature takes a -5 penalty to attack rolls against opponents that have not moved in the previous round. Although a Dinko cannot see its opponent, its keen sense of smell alerts it to the presence of potential prey (See Scent).</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Ei9YXnjbGMHB2ZPl",
+      "_key": "!actors.items!H7Ur5QIgtAdzbAAK.Ei9YXnjbGMHB2ZPl",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Poison",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If the Bite attack of a Dinko deals damage to a living target, the target is also poisoned. If the poison succeeds on an attack roll (1d20+8) against the target's Fortitude Defense, the target moves -1 step along the Condition Track.</p><p>A target moved to the end of the Condition Track by the poison is Immobilized, but not unconscious. The Poison attacks each round until cured with a successful DC 15 Treat Injury check.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "5GkaAbwmDYoYOBlp",
+      "_key": "!actors.items!H7Ur5QIgtAdzbAAK.5GkaAbwmDYoYOBlp",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "9H2njRBFk6ozD4ba",
+      "_key": "!actors.items!H7Ur5QIgtAdzbAAK.9H2njRBFk6ozD4ba",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Stench",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Dinkos exude a foul stench that nauseates most other creatures. If the Stench succeeds on an attack roll (1d20+5) against the target's Fortitude Defense, the target becomes nauseated for 1 round. A nauseated target can make only a single Move Action that round. The Stench attacks each round that the target remains within 2 squares of the Dinko.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "uUgxKX8mD4wpyQgL",
+      "_key": "!actors.items!H7Ur5QIgtAdzbAAK.uUgxKX8mD4wpyQgL",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Pack Traits",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Three or more creatures that move and fight as one. It has twice the hit points of one of them, and its Damage Threshold is 10 higher. Its melee attacks are area attacks on every square within reach, except an adjacent allied pack or swarm, and its ranged attacks have a 1-square splash. Area attacks deal 2 more dice of damage to it.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [
+        {
+          "_id": "1afTrTPSjNcb49Lj",
+          "_key": "!actors.items.effects!H7Ur5QIgtAdzbAAK.AJolLP9frrLzlgSE.1afTrTPSjNcb49Lj",
+          "name": "Pack Traits",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 10,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "AJolLP9frrLzlgSE",
+      "_key": "!actors.items!H7Ur5QIgtAdzbAAK.AJolLP9frrLzlgSE",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Dinko Horde",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 0.5,
+    "height": 0.5,
+    "depth": 0.5,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "NEe3qMiHfYGzO1St",
+      "sourceBook": "Dawn of Defiance 9: Sword of the Empire"
+    }
+  }
+}

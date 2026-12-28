@@ -1,0 +1,196 @@
+{
+  "_id": "EfjkQSZM0bUiCmgT",
+  "_key": "!actors!EfjkQSZM0bUiCmgT",
+  "name": "Wampa",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 20
+      },
+      "dex": {
+        "base": 10
+      },
+      "con": {
+        "base": 22
+      },
+      "int": {
+        "base": 6
+      },
+      "wis": {
+        "base": 15
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "stealth": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 78,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Core Rulebook, page 277. Fighting space 2x2 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 5,
+      "size": "large",
+      "cl": "4",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "pPxWFpdztW3EwbcO",
+      "_key": "!actors.items!EfjkQSZM0bUiCmgT.pPxWFpdztW3EwbcO",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>With Rend.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "YnC1dhuSlP6TVxe0",
+      "_key": "!actors.items!EfjkQSZM0bUiCmgT.YnC1dhuSlP6TVxe0",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Rend",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If a Wampa hits with both of its Claw attacks in the same turn, it Rends its opponent for an additional 2d6 points of damage.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "GaPDPZeabYie6hnc",
+      "_key": "!actors.items!EfjkQSZM0bUiCmgT.GaPDPZeabYie6hnc",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Arctic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Survival checks made to endure extreme cold, keeping the better result.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "PiHvUmB8b8mZ7POh",
+      "_key": "!actors.items!EfjkQSZM0bUiCmgT.PiHvUmB8b8mZ7POh",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Darkvision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, total concealment included, from darkness. It cannot see colors in total darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "guLqnyetPqLNt3Iv",
+      "_key": "!actors.items!EfjkQSZM0bUiCmgT.guLqnyetPqLNt3Iv",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Wampa",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "VRoKZ0Fl3M3S3e2P",
+      "sourceBook": "Core Rulebook"
+    }
+  }
+}

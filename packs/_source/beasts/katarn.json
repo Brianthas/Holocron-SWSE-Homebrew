@@ -1,0 +1,264 @@
+{
+  "_id": "DjJjt8z2bEi8NdKi",
+  "_key": "!actors!DjJjt8z2bEi8NdKi",
+  "name": "Katarn",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 20
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 15
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 15
+      },
+      "cha": {
+        "base": 9
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 75,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 110. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 8,
+      "size": "medium",
+      "cl": "8",
+      "speed": "10 squares",
+      "drAll": false,
+      "typed": {
+        "dr": 5
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "sDzytOVccHj28tag",
+      "_key": "!actors.items!DjJjt8z2bEi8NdKi.sDzytOVccHj28tag",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d10",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "qZqPsWnv2RFKeHN2",
+      "_key": "!actors.items!DjJjt8z2bEi8NdKi.qZqPsWnv2RFKeHN2",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Horns",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "0kb7Iy37dekz5jrK",
+      "_key": "!actors.items!DjJjt8z2bEi8NdKi.0kb7Iy37dekz5jrK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Maternal Rage",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If her pups are threatened, a female Katarn enters a Maternal Rage. This rage grants the mother a +2 bonus to melee attack rolls and damage rolls and a +2 bonus to Fortitude and Will Defense, but it also causes a -2 penalty to her Reflex Defense. A Maternal Rage lasts for a number of rounds equal to 5 + the mother's Constitution modifier. After raging, the mother moves -1 Persistent step along the Condition Track, and the Persistent Condition can be removed only if the Katarn rests for 10 minutes.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "YMipTN08witId4IC",
+      "_key": "!actors.items!DjJjt8z2bEi8NdKi.YMipTN08witId4IC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "OoD5w8uegwY8THDV",
+      "_key": "!actors.items!DjJjt8z2bEi8NdKi.OoD5w8uegwY8THDV",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "8Auzr7h0amT4x5zf",
+      "_key": "!actors.items!DjJjt8z2bEi8NdKi.8Auzr7h0amT4x5zf",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "athletics",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!DjJjt8z2bEi8NdKi.8Auzr7h0amT4x5zf.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Katarn",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "96KqtbsEzkZIObRs",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

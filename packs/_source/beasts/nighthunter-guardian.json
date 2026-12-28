@@ -1,0 +1,398 @@
+{
+  "_id": "Mz4WgTlNIISuTRVh",
+  "_key": "!actors!Mz4WgTlNIISuTRVh",
+  "name": "Nighthunter Guardian",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 15
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 18
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 17
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 73,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 4: Echoes of the Jedi, page 35. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "medium",
+      "cl": "5",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "49yw76oZrgDrzVQ3",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.49yw76oZrgDrzVQ3",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Zbla8oSdYMUmedI5",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.Zbla8oSdYMUmedI5",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Force Stealth",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Nighthunter Guardians may use their Use the Force check modifier instead of their Stealth modifier when making Stealth checks.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "bbwKuQBNABvt2gtU",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.bbwKuQBNABvt2gtU",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "dI7uBTLhoa7GF4gD",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.dI7uBTLhoa7GF4gD",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Resist Blasters and Fire",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Damage Reduction 20 against blaster weapons and fire.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "1eL7BDTJKpkb8KK2",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.1eL7BDTJKpkb8KK2",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "DUxNgj0dqLI7ZFN1",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.DUxNgj0dqLI7ZFN1",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!Mz4WgTlNIISuTRVh.DUxNgj0dqLI7ZFN1.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "M8QkOcBUIUqlACZz",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.M8QkOcBUIUqlACZz",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-training.webp",
+      "system": {
+        "description": "<p>You learn one or more Force Powers.</p><p><b>Prerequisites:</b> Force Sensitivity, Trained in Use the Force.</p><p><b>Effect:</b> You add to your Force Power Suite a number of Force Powers equal to 1 + your Intelligence modifier (Minimum 1). You can add the same Force Power more than once.</p><p><b>Special:</b> You can take this Feat more than once. Each time you take this Feat, you add to your Force Power Suite a number of new Force Powers equal to 1 + your Intelligence modifier.</p><h2>Additional Force Training Effects</h2><p><b>Combined Feat (Improved Disarm):</b> When you use the <i>Force Disarm</i> Force Power, you gain the +5 bonus from Improved Disarm on your Use the Force check as though you were making an attack roll.</p>",
+        "prerequisite": {
+          "text": "Force Sensitivity feat, and Trained in Use the Force",
+          "nodes": {
+            "children": [
+              {
+                "text": "Force Sensitivity feat",
+                "requirement": "Force Sensitivity",
+                "type": "FEAT"
+              },
+              {
+                "text": "Trained in Use the Force",
+                "requirement": "Use the Force",
+                "type": "TRAINED SKILL"
+              }
+            ],
+            "text": "Force Sensitivity feat, and Trained in Use the Force",
+            "type": "AND"
+          }
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "HDUNernv3VeimrJC",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "lf6QihSqPqQ9owb2",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.lf6QihSqPqQ9owb2",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "H4rptNDNAvJ1Uehb",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.H4rptNDNAvJ1Uehb",
+      "name": "Battle Strike",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/battle-strike.webp",
+      "system": {
+        "description": "<p>You use The Force to enhance your battle prowess. </p><p><b>Time:</b> Swift Action </p><p><b>Targets:</b> Self </p><p><b>Make a Use the Force check.</b> The result of the check determines the effect, if any: </p><table> \n <tbody>\n  <tr> \n   <th>DC </th> \n   <th> </th> \n   <th>EFFECT </th>\n  </tr> \n  <tr> \n   <td>15 </td> \n   <td> </td> \n   <td>Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 1d6 points of damage if the attack hits. </td>\n  </tr> \n  <tr> \n   <td>20 </td> \n   <td> </td> \n   <td>Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 2d6 points of damage if the attack hits. </td>\n  </tr> \n  <tr> \n   <td>25 </td> \n   <td> </td> \n   <td>Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 3d6 points of damage if the attack hits. </td>\n  </tr>\n </tbody>\n</table><p><b>Special:</b> You can spend a Force Point to deal an additional 2d6 points of damage on your next attack. </p>",
+        "descriptors": [],
+        "action": "Swift Action",
+        "target": "Self",
+        "skill": "useTheForce",
+        "bands": [
+          {
+            "dc": 15,
+            "text": "Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 1d6 points of damage if the attack hits."
+          },
+          {
+            "dc": 20,
+            "text": "Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 2d6 points of damage if the attack hits."
+          },
+          {
+            "dc": 25,
+            "text": "Gain a +1 Force bonus on your next attack roll made before the end of your next turn and deal an additional 3d6 points of damage if the attack hits."
+          }
+        ],
+        "copies": 2,
+        "ready": 2
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "QQ8ufP0f4BQrLxdx",
+          "sourceBook": ""
+        }
+      }
+    },
+    {
+      "_id": "PDtEu0wJHjXdIeQW",
+      "_key": "!actors.items!Mz4WgTlNIISuTRVh.PDtEu0wJHjXdIeQW",
+      "name": "Surge",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/surge.webp",
+      "system": {
+        "description": "<p>The Force enables you to jump great heights and distances as well as move quickly. </p><p><b>Time:</b> Free Action </p><p><b>Targets:</b> Self </p><p><b>Make a Use the Force check.</b> The result of the check determines the effect, if any: </p><table> \n <tbody>\n  <tr> \n   <th>DC </th> \n   <th> </th> \n   <th>EFFECT </th>\n  </tr> \n  <tr> \n   <td>10 </td> \n   <td> </td> \n   <td>You gain a +10 Force bonus on Jump checks and your speed increases by 2 squares until the start of your next turn. The Force bonus on Jump checks includes the adjustment for increased speed. </td>\n  </tr> \n  <tr> \n   <td>15 </td> \n   <td> </td> \n   <td>You gain a +20 Force bonus on Jump checks and your speed increases by 4 squares until the start of your next turn. The Force bonus on Jump checks includes the adjustment for increased speed. </td>\n  </tr> \n  <tr> \n   <td>20 </td> \n   <td> </td> \n   <td>You gain a +30 Force bonus on Jump checks and your speed increases by 6 squares until the start of your next turn. The Force bonus on Jump checks includes the adjustment for increased speed. </td>\n  </tr>\n </tbody>\n</table><p><b>Special:</b> Using the <i>Surge</i> Force Power counts as a Running Start for determining a Jump DC. You can spend a Force Point to increase the Force Power's bonus on Jump checks by 10 and increase your speed by an additional 2 squares. </p><p>You may spend a Destiny Point to gain an additional 4 squares of movement; when you do so, you may also use any and all movement for the round as a part of a Jump (no Jump check required). </p>",
+        "descriptors": [],
+        "action": "Free Action",
+        "target": "Self",
+        "skill": "useTheForce",
+        "bands": [
+          {
+            "dc": 10,
+            "text": "You gain a +10 Force bonus on Jump checks and your speed increases by 2 squares until the start of your next turn. The Force bonus on Jump checks includes the adjustment for increased speed."
+          },
+          {
+            "dc": 15,
+            "text": "You gain a +20 Force bonus on Jump checks and your speed increases by 4 squares until the start of your next turn. The Force bonus on Jump checks includes the adjustment for increased speed."
+          },
+          {
+            "dc": 20,
+            "text": "You gain a +30 Force bonus on Jump checks and your speed increases by 6 squares until the start of your next turn. The Force bonus on Jump checks includes the adjustment for increased speed."
+          }
+        ],
+        "copies": 2,
+        "ready": 2
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "JwgqJmon5I1Lu1o3",
+          "sourceBook": ""
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Nighthunter Guardian",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "EvYvsyBSkYjklRc5",
+      "sourceBook": "Dawn of Defiance 4: Echoes of the Jedi"
+    }
+  }
+}

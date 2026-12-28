@@ -1,0 +1,291 @@
+{
+  "_id": "tgX5WclLdbe9X1Mb",
+  "_key": "!actors!tgX5WclLdbe9X1Mb",
+  "name": "Tuk'ata Sith Hound",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 17
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 12
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 11
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 37,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 147. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "medium",
+      "cl": "4",
+      "speed": "7 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "dp96xF6nM0DZSjIp",
+      "_key": "!actors.items!tgX5WclLdbe9X1Mb.dp96xF6nM0DZSjIp",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "zDlyf6Mg8D8n7Oii",
+      "_key": "!actors.items!tgX5WclLdbe9X1Mb.zDlyf6Mg8D8n7Oii",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Cunning Beast",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Whenever a Tuk'ata takes damage from a melee attack, as a Reaction it can move 2 squares. This movement does not provoke Attacks of Opportunity.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "2DT7YbeaylFQNlBS",
+      "_key": "!actors.items!tgX5WclLdbe9X1Mb.2DT7YbeaylFQNlBS",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Pack Tactics",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a Tuk'ata is adjacent to an opponent, all of the Tuk'ata's allies gain a +2 circumstance bonus on melee attack rolls against that opponent.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "sblyxeWBYwUo9Rze",
+      "_key": "!actors.items!tgX5WclLdbe9X1Mb.sblyxeWBYwUo9Rze",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "7zabADxOVuza9Ont",
+      "_key": "!actors.items!tgX5WclLdbe9X1Mb.7zabADxOVuza9Ont",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "fCA4DAf9KvZd3ma2",
+      "_key": "!actors.items!tgX5WclLdbe9X1Mb.fCA4DAf9KvZd3ma2",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!tgX5WclLdbe9X1Mb.fCA4DAf9KvZd3ma2.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    },
+    {
+      "_id": "nzevrSjtijrZuf4k",
+      "_key": "!actors.items!tgX5WclLdbe9X1Mb.nzevrSjtijrZuf4k",
+      "name": "Running Attack",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/running-attack.webp",
+      "system": {
+        "description": "<p>You can move as you attack.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> When making an attack with a melee or ranged weapon, you can move both before and after the attack, provided that the total distance moved is not greater than your Speed.</p><h2>Additional Running Attack Effects</h2><p><b>Combined Feat</b><b> (Dodge):</b> You can add your dodge bonus to your&nbsp;Reflex Defense&nbsp;against anyone who makes an&nbsp;Attack of Opportunity&nbsp;against you while using the&nbsp;Running Attack&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Dexterity 13",
+          "nodes": {
+            "text": "Dexterity 13",
+            "requirement": "Dexterity 13",
+            "type": "ATTRIBUTE"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "jzn86h1zIlyhn3rP",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Tuk'ata Sith Hound",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "wqhknAkAQx3UpqUz",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

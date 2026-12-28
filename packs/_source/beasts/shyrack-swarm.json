@@ -1,0 +1,266 @@
+{
+  "_id": "2EjOQw1g8BgJAo9i",
+  "_key": "!actors!2EjOQw1g8BgJAo9i",
+  "name": "Shyrack Swarm",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 16
+      },
+      "dex": {
+        "base": 9
+      },
+      "con": {
+        "base": 15
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 16
+      },
+      "cha": {
+        "base": 4
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 94,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 140. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 4,
+      "size": "large",
+      "cl": "6",
+      "speed": "fly 6 squares",
+      "drAll": false,
+      "typed": {
+        "hp": 94
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": true,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "tdrhG1JAdArusD8Z",
+      "_key": "!actors.items!2EjOQw1g8BgJAo9i.tdrhG1JAdArusD8Z",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Overwhelm",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Shyrack Swarm gains a +2 bonus on melee attack rolls for each allied Shyrack Swarm adjacent to both it and its target.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "irMLkIMTTxcoIXal",
+      "_key": "!actors.items!2EjOQw1g8BgJAo9i.irMLkIMTTxcoIXal",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "PMj5Pv13kVdVpv12",
+      "_key": "!actors.items!2EjOQw1g8BgJAo9i.PMj5Pv13kVdVpv12",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Subterranean",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Perception checks, but must keep the second result, even if it is worse. It has darkvision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "D9k7ozYy1nz8o90D",
+      "_key": "!actors.items!2EjOQw1g8BgJAo9i.D9k7ozYy1nz8o90D",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Swarm Traits",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Three or more creatures that move and fight as one. It has twice the hit points of one of them, and its Damage Threshold is 10 higher. Its melee attacks are area attacks on every square within reach, except an adjacent allied pack or swarm, and its ranged attacks have a 1-square splash. Area attacks deal 2 more dice of damage to it.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [
+        {
+          "_id": "bqHWueda685oE6ek",
+          "_key": "!actors.items.effects!2EjOQw1g8BgJAo9i.TRm6jKMHpddFffKN.bqHWueda685oE6ek",
+          "name": "Swarm Traits",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 10,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "TRm6jKMHpddFffKN",
+      "_key": "!actors.items!2EjOQw1g8BgJAo9i.TRm6jKMHpddFffKN",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "iAQIwNtxIZFwgpll",
+      "_key": "!actors.items!2EjOQw1g8BgJAo9i.iAQIwNtxIZFwgpll",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "perception",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!2EjOQw1g8BgJAo9i.iAQIwNtxIZFwgpll.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Shyrack Swarm",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "JULYf8Rl0G00NwVW",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

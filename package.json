@@ -30,6 +30,7 @@
     "verify:gear": "node tools/checks/run.ts gear",
     "verify:droids": "node tools/checks/run.ts droid-systems",
     "verify:packs": "node tools/checks/run.ts packs",
+    "verify:beasts": "node tools/checks/run.ts beasts",
     "verify:sheet": "node tools/checks/run.ts sheet",
     "verify:items": "node tools/checks/run.ts items",
     "verify:feat-sheet": "node tools/checks/run.ts feat-sheet",

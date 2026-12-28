@@ -1,0 +1,424 @@
+{
+  "_id": "autAd8VIEqDcsacK",
+  "_key": "!actors!autAd8VIEqDcsacK",
+  "name": "Gray Fear Moss",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 30
+      },
+      "dex": {
+        "base": 16
+      },
+      "con": {
+        "base": 40
+      },
+      "int": {
+        "base": 5
+      },
+      "wis": {
+        "base": 16
+      },
+      "cha": {
+        "base": 17
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 481,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 9: Sword of the Empire, page 35. Fighting space 9x9 squares, reach 4 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 18,
+      "size": "colossal",
+      "cl": "18",
+      "speed": "2 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Tentacle",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "3d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 5,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "3f7rnXoLR5A9dnGj",
+      "_key": "!actors.items!autAd8VIEqDcsacK.3f7rnXoLR5A9dnGj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Camouflage",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Gray Fear Moss ignore their size modifier when they make Stealth checks.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "j2B5tvWDpZxvEJnp",
+      "_key": "!actors.items!autAd8VIEqDcsacK.j2B5tvWDpZxvEJnp",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Fear Toxin",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>This is a Contact Poison emitted through the surface of the Gray Fear Moss onto the bare skin of its prey. Make an attack roll (1d20+10) against the target's Will Defense. If the attack succeeds, a state of paralyzing fear is induced in the target, and it becomes unable to take any Actions until cured with a successful DC 15 Treat Injury check.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "tTJ6ncrYoNssAWjE",
+      "_key": "!actors.items!autAd8VIEqDcsacK.tTJ6ncrYoNssAWjE",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Force Sight",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Despite their lack of sight, Gray Fear Moss can still make Perception checks, and ignore the effect of darkness as if they had Darkvision. Gray Fear Moss cannot, however, detect creatures that are \"Invisible\" to The Force such as the Yuuzhan Vong and the Ysalamiri. These creatures have Total Concealment from Gray Fear Moss, as do creatures in areas the dampen or suppress The Force.</p><p>Additionally, Gray Fear Moss ignores all penalties to Perception checks from Cover and Concealment (But not Total Cover or Total Concealment). Gray Fear Moss do not increase the DC of Use the Force checks made to Sense Surroundings against targets with Total Cover.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "f9Etsf5spRwTvPqP",
+      "_key": "!actors.items!autAd8VIEqDcsacK.f9Etsf5spRwTvPqP",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tentacle Grab",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If Gray Fear Moss successfully strikes a Huge or smaller target with one of its Tentacles, it can make an opposed Grapple check each round to move the Grappled creature 1 square closer, until it presses the creature into its rough surface. Creatures pinned in this position take 2d6 points of damage per round they remain there. If the target creature has any exposed skin, it also suffers the effects of Fear Toxin. The target creature can make an opposed Strength check, rather than a Grapple check, to try to escape.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "SEVE3SpHh1soYpwb",
+      "_key": "!actors.items!autAd8VIEqDcsacK.SEVE3SpHh1soYpwb",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "7yeG47JMDLUPdfYp",
+      "_key": "!actors.items!autAd8VIEqDcsacK.7yeG47JMDLUPdfYp",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!autAd8VIEqDcsacK.7yeG47JMDLUPdfYp.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "XESdFQatQjlJ2LlO",
+      "_key": "!actors.items!autAd8VIEqDcsacK.XESdFQatQjlJ2LlO",
+      "name": "Force Training",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-training.webp",
+      "system": {
+        "description": "<p>You learn one or more Force Powers.</p><p><b>Prerequisites:</b> Force Sensitivity, Trained in Use the Force.</p><p><b>Effect:</b> You add to your Force Power Suite a number of Force Powers equal to 1 + your Intelligence modifier (Minimum 1). You can add the same Force Power more than once.</p><p><b>Special:</b> You can take this Feat more than once. Each time you take this Feat, you add to your Force Power Suite a number of new Force Powers equal to 1 + your Intelligence modifier.</p><h2>Additional Force Training Effects</h2><p><b>Combined Feat (Improved Disarm):</b> When you use the <i>Force Disarm</i> Force Power, you gain the +5 bonus from Improved Disarm on your Use the Force check as though you were making an attack roll.</p>",
+        "prerequisite": {
+          "text": "Force Sensitivity feat, and Trained in Use the Force",
+          "nodes": {
+            "children": [
+              {
+                "text": "Force Sensitivity feat",
+                "requirement": "Force Sensitivity",
+                "type": "FEAT"
+              },
+              {
+                "text": "Trained in Use the Force",
+                "requirement": "Use the Force",
+                "type": "TRAINED SKILL"
+              }
+            ],
+            "text": "Force Sensitivity feat, and Trained in Use the Force",
+            "type": "AND"
+          }
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "HDUNernv3VeimrJC",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "7DWZS20vuZLhVZsb",
+      "_key": "!actors.items!autAd8VIEqDcsacK.7DWZS20vuZLhVZsb",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "i26nI7DYBNdxst1k",
+      "_key": "!actors.items!autAd8VIEqDcsacK.i26nI7DYBNdxst1k",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "useTheForce",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!autAd8VIEqDcsacK.i26nI7DYBNdxst1k.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "qWR1gnGOPJW8D5k9",
+      "_key": "!actors.items!autAd8VIEqDcsacK.qWR1gnGOPJW8D5k9",
+      "name": "Force Stun",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/force-stun.webp",
+      "system": {
+        "description": "<p>You call upon The Force to overload an enemy's senses, potentially Stunning them. </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> One creature within 6 squares, or within line of sight. </p><p><b>Make a Use the Force check.</b> Compare the result to the target's Fortitude Defense. If the check result equals or exceeds the target's Fortitude Defense, the target moves -1 step along the Condition Track. For every 5 points by which you exceed the target's Fortitude Defense, the target moves an additional -1 step along the Condition Track. Targets larger than Medium add a size modifier to Fortitude Defense against this Force Power: Colossal +50, Gargantuan +20, Huge +10, Large +5. </p><p><b>Special:</b> When you use this Force Power, you can spend a Force Point to move the target an additional -1 step along the Condition Track. </p>",
+        "descriptors": [],
+        "action": "Standard Action",
+        "target": "One creature within 6 squares, or within line of sight.",
+        "skill": "useTheForce",
+        "bands": [],
+        "copies": 1,
+        "ready": 1
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "riDp6W6UAnAkGb9L",
+          "sourceBook": ""
+        }
+      }
+    },
+    {
+      "_id": "pd3YcHAq8yqAEec2",
+      "_key": "!actors.items!autAd8VIEqDcsacK.pd3YcHAq8yqAEec2",
+      "name": "Mind Trick",
+      "type": "forcePower",
+      "img": "systems/holocron/icons/force-powers/mind-trick.webp",
+      "system": {
+        "description": "<p>You use The Force to alter a target's perceptions or plant a suggestion in its mind. </p><p><b>[<i>Mind-Affecting</i>]</b> </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> One creature with an Intelligence score of 3 or higher that is both within 12 squares, and within line of sight. </p><p><b>Make a Use the Force check.</b> If you equal or exceed the target's Will Defense, you may choose one of the following effects: </p><ul>\n <li>You create a fleeting hallucination that distracts the target and enables you to use the Stealth skill even if the target is aware of you.</li> \n <li>You perform a Feint so that the next attack you make against the target ignores its Dexterity bonus to Reflex Defense (if any).</li> \n <li>You make an otherwise unpalatable suggestion seem completely reasonable to the target. You must be able to communicate with the target, and the suggestion can't obviously threaten the target's life. The target won't realize later that what they did is unacceptable.</li> \n <li>You fill the target with terror, causing it to flee from you at top speed for 1 minute. The affected creature stops fleeing if it is wounded. The effect is negated if the target's level is equal to or higher than your Character Level. This is a Fear effect.</li>\n</ul><p><b>Special:</b> If you are making a suggestion, you may spend a Force Point to improve the target's Attitude by one step, plus one additional step for every 5 points by which your Use the Force check exceeds the target's Will Defense. </p>",
+        "descriptors": [
+          "mindAffecting"
+        ],
+        "action": "Standard Action",
+        "target": "One creature with an Intelligence score of 3 or higher that is both within 12 squares, and within line of sight.",
+        "skill": "useTheForce",
+        "bands": [],
+        "copies": 3,
+        "ready": 3
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s5qpZ9QS0cCYsVze",
+          "sourceBook": ""
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Gray Fear Moss",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 6,
+    "height": 6,
+    "depth": 6,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "MJO6ezvXJItUJxvs",
+      "sourceBook": "Dawn of Defiance 9: Sword of the Empire"
+    }
+  }
+}

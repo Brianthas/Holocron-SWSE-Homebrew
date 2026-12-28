@@ -1,0 +1,369 @@
+{
+  "_id": "9cmXmn659CotKqzU",
+  "_key": "!actors!9cmXmn659CotKqzU",
+  "name": "Vornskr",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 16
+      },
+      "dex": {
+        "base": 17
+      },
+      "con": {
+        "base": 17
+      },
+      "int": {
+        "base": 5
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "stealth": {
+        "trained": true
+      },
+      "useTheForce": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 75,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 128. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 7,
+      "size": "medium",
+      "cl": "7",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "juug1T75tfj1cxqn",
+      "_key": "!actors.items!9cmXmn659CotKqzU.juug1T75tfj1cxqn",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "hvJUHFgbSytQ9Yww",
+      "_key": "!actors.items!9cmXmn659CotKqzU.hvJUHFgbSytQ9Yww",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Plus poison.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "8HreCAIDjiaVkpkK",
+      "_key": "!actors.items!9cmXmn659CotKqzU.8HreCAIDjiaVkpkK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Poison",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If the Tail of a Vornskr deals damage to a living target, the target is also poisoned. If the Spine Poison succeeds on an attack roll (1d20+8) against the target's Fortitude Defense, the target moves -1 step along the Condition Track. A target moved to the end of the Condition Track by the Spine Poison is Immobilized, but not unconscious.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "3nXbR6w86Z7DtJgk",
+      "_key": "!actors.items!9cmXmn659CotKqzU.3nXbR6w86Z7DtJgk",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "3NfQJ1ODBmmdXP1e",
+      "_key": "!actors.items!9cmXmn659CotKqzU.3NfQJ1ODBmmdXP1e",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "G3f5BJ0RNHzknoKn",
+      "_key": "!actors.items!9cmXmn659CotKqzU.G3f5BJ0RNHzknoKn",
+      "name": "Combat Reflexes",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/combat-reflexes.webp",
+      "system": {
+        "description": "<p>You can respond quickly and repeatedly to opponents who let their guard down.</p><p><b>Effect:</b> When opponents leave themselves open, you may make a number of additional Attacks of Opportunity equal to your Dexterity modifier.</p><p>With this Feat, you may also make Attacks of Opportunity while Flat-Footed. You can still only make one attack for each triggered Attack of Opportunity.</p><p><b>Normal:</b> A character without the Combat Reflexes Feat can make only one Attack of Opportunity per round, and can't make Attacks of Opportunity while Flat-Footed.</p><h2>Additional Combat Reflexes Effects</h2><p><b>Combined Feat (Return Fire):</b> You may use the Return Fire Feat a number of times during an encounter equal to your Dexterity bonus, but no more than once during a given enemy's turn.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "d87ER6Jdif20EO9E",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "pziBnUURUBzTCYeO",
+      "_key": "!actors.items!9cmXmn659CotKqzU.pziBnUURUBzTCYeO",
+      "name": "Force Sensitivity",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/force-sensitivity.webp",
+      "system": {
+        "description": "<p>You are Force-sensitive, allowing you to call on The Force and learn to draw on its powers.</p><p><b>Prerequisite:</b> Cannot be a Droid</p><p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill for you. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p><p><b>Normal:</b> You can't make Use the Force checks or select Force Talents unless you have the Force Sensitivity Feat.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "0CLcXcctVS4evl1z",
+          "_key": "!actors.items.effects!9cmXmn659CotKqzU.pziBnUURUBzTCYeO.0CLcXcctVS4evl1z",
+          "name": "Force Sensitivity",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "forcePoints",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "s4e6T4vTxYtrcTxN",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "xPk4yE5yVBV7UIHn",
+      "_key": "!actors.items!9cmXmn659CotKqzU.xPk4yE5yVBV7UIHn",
+      "name": "Rapid Strike",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/rapid-strike.webp",
+      "system": {
+        "description": "<p>You make two quick strikes with a melee weapon as a single attack.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> When using a melee weapon with which you are proficient, you may make two strikes as a single attack against a single target. You take a -2 penalty on your attack roll, but deal +1 die of damage with a successful attack.</p><p><b>Special:</b> The effects of this feat do not stack with the extra damage provided by the Mighty Swing Feat. If you do not have a Dexterity score of 13 or higher, increase the penalty to attacks to -5 when using this Feat with non-Light Weapons.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "OgEzwp0Ez7fxKh3T",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "Q31VGpzXkQdnfYg3",
+      "_key": "!actors.items!9cmXmn659CotKqzU.Q31VGpzXkQdnfYg3",
+      "name": "Force Perception",
+      "type": "talent",
+      "img": "systems/holocron/icons/talents/sense.webp",
+      "system": {
+        "description": "You can make a Use the Force check instead of a Perception check to avoid surprise, notice enemies, sense deception, or sense influence. You are considered Trained in the Perception skill. If you are entitled to a Perception check reroll, you may reroll your Use the Force check instead (subject to the same circumstances and limitations).",
+        "tree": "Sense",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "maxTimes": 0,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "2iTByqh8J2H0OwS4",
+          "_key": "!actors.items.effects!9cmXmn659CotKqzU.Q31VGpzXkQdnfYg3.2iTByqh8J2H0OwS4",
+          "name": "Force Perception",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "swap.skill.perception",
+                "type": "grant",
+                "value": "useTheForce",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": "surprise, notice enemies, sense deception/influence"
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "Yyfrj6V0vGjPSQL9",
+          "sourceBook": ""
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Vornskr",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "3XJHMUZ9w6oMQe4y",
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

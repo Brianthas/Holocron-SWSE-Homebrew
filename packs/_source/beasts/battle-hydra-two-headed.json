@@ -1,0 +1,278 @@
+{
+  "_id": "Th7LtO1MuSZgFbhQ",
+  "_key": "!actors!Th7LtO1MuSZgFbhQ",
+  "name": "Battle Hydra, Two-Headed",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 17
+      },
+      "dex": {
+        "base": 24
+      },
+      "con": {
+        "base": 16
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 13
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 99,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Jedi Academy Training Manual, page 131. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 9,
+      "size": "large",
+      "cl": "9",
+      "speed": "6 squares, fly 10 squares",
+      "drAll": false,
+      "typed": {
+        "dr": 5
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "dk7meKXNBaEVqHfO",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.dk7meKXNBaEVqHfO",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "J0BrZnIpss1BRURg",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.J0BrZnIpss1BRURg",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sting",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Reach 2 squares. Plus poison.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "sting",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "iUMDi2f0uVufJ5XM",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.iUMDi2f0uVufJ5XM",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Dual Mind",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Whenever an effect targets the Battle Hydra's Will Defense, the originator of the effect must roll twice, taking the lower result.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "TwIydPO6boB47yhj",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.TwIydPO6boB47yhj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Poison",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>If the Battle Hydra's Sting deals damage to a living target, make a follow-up attack roll (1d20+9) against the target's Fortitude Defense. On a hit, the target takes 3d6 points of damage and moves -1 step along the Condition Track. The Poison attacks each round at the start of the Battle Hydra's turn until cured with a successful DC 15 Treat Injury check.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "MtHd3dTLUJ2NEhQB",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.MtHd3dTLUJ2NEhQB",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Airborne",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Initiative checks, but must keep the second result, even if it is worse.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "mpmf1XrENmOCcQLj",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.mpmf1XrENmOCcQLj",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "owCnCu2bYX9eOJ8x",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.owCnCu2bYX9eOJ8x",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "eZ7Lbc5s1UkNR6Tm",
+      "_key": "!actors.items!Th7LtO1MuSZgFbhQ.eZ7Lbc5s1UkNR6Tm",
+      "name": "Running Attack",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/running-attack.webp",
+      "system": {
+        "description": "<p>You can move as you attack.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> When making an attack with a melee or ranged weapon, you can move both before and after the attack, provided that the total distance moved is not greater than your Speed.</p><h2>Additional Running Attack Effects</h2><p><b>Combined Feat</b><b> (Dodge):</b> You can add your dodge bonus to your&nbsp;Reflex Defense&nbsp;against anyone who makes an&nbsp;Attack of Opportunity&nbsp;against you while using the&nbsp;Running Attack&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Dexterity 13",
+          "nodes": {
+            "text": "Dexterity 13",
+            "requirement": "Dexterity 13",
+            "type": "ATTRIBUTE"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "jzn86h1zIlyhn3rP",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Battle Hydra, Two-Headed",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "SIH7H5HCXLGGC3e9",
+      "sourceBook": "Jedi Academy Training Manual"
+    }
+  }
+}

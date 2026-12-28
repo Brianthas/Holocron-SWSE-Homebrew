@@ -1,0 +1,166 @@
+{
+  "_id": "eHpL4RtnEuKfq0X6",
+  "_key": "!actors!eHpL4RtnEuKfq0X6",
+  "name": "Tibanna Mynock",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 8
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 10
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 13
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "acrobatics": {
+        "trained": true
+      },
+      "initiative": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 28,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Dawn of Defiance 3: The Queen of Air and Darkness, page 21. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 2,
+      "size": "small",
+      "cl": "1",
+      "speed": "fly 8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "JtTyDpiEKUF3Mdrl",
+      "_key": "!actors.items!eHpL4RtnEuKfq0X6.JtTyDpiEKUF3Mdrl",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tibanna Pouch",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Tibanna Mynocks have dozens of small, leathery pouches all over their bodies that capture and hold pockets of Tibanna gas. When a Tibanna Mynock is killed, its Tibanna pouches rupture, filling a 2x2 square area with Tibanna gas. Whenever a creature enters this area, the gas makes an attack roll (1d20+10) against the creature's Fortitude Defense.</p><p>If the attack succeeds, the target takes 2d6 points of damage (Other Tibanna Mynocks are immune to this effect). Additionally, a Tibanna gas cloud can be dissipated by firing a blaster bolt into it (Reflex Defense 10 for one of the squares occupied by the gas). Doing so causes the cloud to burn up rapidly, dealing 4d6 points of energy damage to any creature in or adjacent to the gas.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "shajF3mMy1LcV5Dc",
+      "_key": "!actors.items!eHpL4RtnEuKfq0X6.shajF3mMy1LcV5Dc",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Airborne",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Initiative checks, but must keep the second result, even if it is worse.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "ak51w1CZcpN6ZqFD",
+      "_key": "!actors.items!eHpL4RtnEuKfq0X6.ak51w1CZcpN6ZqFD",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "EXw9rpQ17FwEJZEi",
+      "_key": "!actors.items!eHpL4RtnEuKfq0X6.EXw9rpQ17FwEJZEi",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Tibanna Mynock",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "K8krFhHodtKDMU4i",
+      "sourceBook": "Dawn of Defiance 3: The Queen of Air and Darkness"
+    }
+  }
+}
