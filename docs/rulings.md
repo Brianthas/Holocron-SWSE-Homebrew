@@ -371,7 +371,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 98 beasts from the printed stat blocks (`tools/convert/beast-blocks.json`, each with its book and page), with this
 system's hit points, base attack, Defenses and feats. The points below are my readings unless marked as his.
 
-- **No natural armor.** The house rules' Reflex has none, so a printed 18 with natural armor in it is not carried over.
+- **No natural armor** (Bryan, 2026-12-28: "keep them without it, we need to adjust anyways"). A beast's Reflex is 10, 3/4 of its
+  level, DEX and size; the natural armor in a printed Reflex is not carried over.
 - **Natural weapon dice printed for a beast stand where its size gives others** (27 weapons). A natural weapon added on
   the sheet still takes its dice from its size.
 - A pack or swarm has twice its base creature's hit points, a Damage Threshold 10 higher and area attacks (Threats of
