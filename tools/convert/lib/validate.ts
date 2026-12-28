@@ -1,13 +1,12 @@
 // Checks packs/_source as it stands, whoever wrote it: the converter, a hand edit, a merge. Each check
 // tests one thing and names the file it found it in. CI runs it on every push.
 
-import { existsSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
 import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
 import { BANNED_TREES, REMOVED_POWERS } from "../rules.ts";
 import { fileName } from "./pack.ts";
-import { pictureFile } from "./pictures.ts";
 import { classTable } from "./rules-tables.ts";
 
 export interface PackFile { pack: string; file: string; doc: unknown }
@@ -24,6 +23,8 @@ export interface SystemManifest {
 }
 export const SYSTEM = JSON.parse(readFileSync(SYSTEM_JSON, "utf8")) as SystemManifest;
 const folderPacks = (folders: PackFolder[] = []): string[] => folders.flatMap((f) => [...(f.packs ?? []), ...folderPacks(f.folders)]);
+/** Every picture in static/icons as a pack's `img` names it. Matched by case, which Windows ignores and a Linux host does not. */
+const PICTURES = new Set(readdirSync(new URL("../../../static/icons", import.meta.url), { recursive: true }).map((f) => `systems/holocron/icons/${String(f).replaceAll("\\", "/")}`));
 const ID = /^[A-Za-z0-9]{16}$/;
 const DOC_KEYS = "_id,_key,effects,flags,folder,img,name,sort,system,type";
 const EFFECT_KEYS = "_id,_key,disabled,duration,flags,img,name,system,transfer,type";
@@ -74,7 +75,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
     if (!isObject(doc) || !isObject(doc["system"]) || !isObject(doc["flags"]) || !Array.isArray(doc["effects"])) { fail("not an item document"); continue; }
     const system = doc["system"];
     if (keys(doc) !== DOC_KEYS) fail(`top-level keys ${keys(doc)}, expected ${DOC_KEYS}`);
-    if ("img" in doc && !existsSync(pictureFile(String(doc["img"])))) fail(`no picture ${JSON.stringify(doc["img"])} in static/icons`);
+    if ("img" in doc && !PICTURES.has(String(doc["img"]))) fail(`no picture ${JSON.stringify(doc["img"])} in static/icons`);
     const id = String(doc["_id"]);
     if (!ID.test(id)) fail(`_id "${id}" is not 16 letters and digits`);
     if (doc["_key"] !== `!items!${id}`) fail(`_key ${JSON.stringify(doc["_key"])} does not match _id`);

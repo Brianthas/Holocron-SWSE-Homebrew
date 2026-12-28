@@ -67,8 +67,9 @@ describe("the validator's document checks", () => {
     expect(broken(at, (d) => { delete d.img; })).toEqual([`${at}: top-level keys ${keys}, expected ${withImg}`]);
   });
   it("rejects a picture whose file is missing", () => {
-    const img = "systems/holocron/icons/weapons/lightsaber-pink.webp";
-    expect(broken("weapons/staff.json", (d) => { d.img = img; })).toEqual([`weapons/staff.json: no picture "${img}" in static/icons`]);
+    for (const img of ["systems/holocron/icons/weapons/lightsaber-pink.webp", "systems/holocron/icons/weapons/Staff.webp"]) {
+      expect(broken("weapons/staff.json", (d) => { d.img = img; })).toEqual([`weapons/staff.json: no picture "${img}" in static/icons`]);
+    }
   });
   it("rejects a file name the converter would not write", () => {
     expect(broken(TOUGHNESS, () => {}, "toughness-2.json")).toEqual(["feats/toughness-2.json: file should be toughness.json"]);
