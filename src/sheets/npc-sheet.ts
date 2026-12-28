@@ -3,7 +3,7 @@ import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../config/abilities.
 import { actionTag } from "../config/actions.ts";
 import { SIZES, type SizeKey } from "../config/sizes.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
-import type { WeaponData } from "../data/actor/character.ts";
+import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackKey, type NpcModel } from "../data/actor/npc.ts";
 import { damageTypeOf, rollAttack } from "../dice/attack.ts";
 import { checkDialog, rollCheck, useSecondWind } from "../dice/check.ts";
@@ -110,10 +110,11 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const items = (actor.items.contents as Item_[]).toSorted(byName);
     const rows = await Promise.all(items.filter((i) => !["weapon", "class", "forcePower", "species"].includes(i.type)).map((i) => this.#row(i)));
     const of = (type: string) => rows.filter((r) => r.type === type);
-    const max = s.hpMax.total;
+    const max = s.hpMax.total, owner = s.owner, given = s.companionLevel;
     return Object.assign(context, {
       img: actor.img, name: actor.name, cl: npc.cl, speed: npc.speed, editable: this.isEditable,
       level: s.level, canLower: s.level > 1, canRaise: s.level < maxLevel(npc.kind),
+      given: owner && given !== null && given !== s.level ? { level: given, tooltip: `${owner.name} is level ${(owner.system as CharacterModel).progression.length}: a companion like this is level ${given}` } : null,
       classes: s.hasClassLevels ? await this.#classes() : null,
       sizes: SIZES.map((value) => ({ value, label: capital(value), selected: value === npc.size })),
       kinds: Object.entries(NPC_KINDS).map(([value, label]) => ({ value, label, selected: value === npc.kind })),
@@ -350,7 +351,8 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     if (d["class"]) return this.#replaceClass(d["class"], value);
     if (d["addClass"]) return Boolean(value) && this.#addClass(await fromUuid(value) as Item_ | null);
     if (d["addNatural"]) return Boolean(value) && this.#addNatural(value);
-    if (d["companion"]) return this.#update({ "system.npc.companionOf": value });
+    // Its owner gives it its level; let go, it keeps the one it had.
+    if (d["companion"]) return this.#update({ "system.npc.companionOf": value, "system.npc.level": Math.max(1, s().level), "system.npc.typed.level": null });
     return false;
   }
 
@@ -398,8 +400,10 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
 
   static async #level(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     await this.#change(async () => {
-      const { kind, level } = this.#npc.npc, next = level + Number(target.dataset["by"]);
-      if (next >= 1 && next <= maxLevel(kind)) await this.#actor.update({ "system.npc.level": next } as never);
+      const s = this.#npc, next = s.level + Number(target.dataset["by"]), given = s.companionLevel;
+      if (next < 1 || next > maxLevel(s.npc.kind)) return;
+      // A companion's is worked out: another one stands typed over it.
+      await this.#actor.update((given === null ? { "system.npc.level": next } : { "system.npc.typed.level": next === given ? null : next }) as never);
     });
   }
 

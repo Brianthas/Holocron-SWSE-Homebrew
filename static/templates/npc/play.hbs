@@ -122,7 +122,7 @@
   </div>
 
   <div class="notes">
-    <div class="head"><h3>Notes</h3>{{#if companions}}<label class="kind">Companion of <select data-companion="true" id="{{rootId}}-companion" data-tooltip="Its token is linked to it, and a New Day rests it"><option value="">No one</option>{{#each companions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}</div>
+    <div class="head"><h3>Notes</h3>{{#if companions}}<label class="kind">Companion of <select data-companion="true" id="{{rootId}}-companion" data-tooltip="Its level comes from its owner's, its token is linked to it, and a New Day rests it"><option value="">No one</option>{{#each companions}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>{{/if}}</div>
     {{#if editable}}<prose-mirror name="system.details.biography" value="{{biography.source}}" toggled>{{{biography.enriched}}}</prose-mirror>{{else}}<div>{{{biography.enriched}}}</div>{{/if}}
   </div>
 </section>

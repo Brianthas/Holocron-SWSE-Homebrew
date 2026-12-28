@@ -3,7 +3,7 @@ import { SIZES } from "../src/config/sizes.ts";
 import { weaponDamage } from "../src/rules/attacks.ts";
 import { total, untyped } from "../src/rules/modifiers.ts";
 import {
-  averageRolls, damageEntry, naturalDice, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
+  averageRolls, companionLevel, damageEntry, naturalDice, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
 } from "../src/rules/npc.ts";
 import { hitPointMax } from "../src/rules/resources.ts";
 
@@ -38,6 +38,18 @@ describe("NPC level bonus, Defense points, proficiency and Stealth", () => {
     expect(npcStealth("droid", "small")).toBe(0);
     expect(npcStealth("beast", "colossal")).toBe(-20);
   });
+});
+
+describe("a companion's level, by its owner's (rulings.md, A companion's level)", () => {
+  const levels = (kind: "beast" | "heroic" | "nonheroic" | "droid") => Array.from({ length: 20 }, (_, i) => companionLevel(kind, i + 1));
+  it("is 3/4 for a beast and 1 less with class levels, both at least 2 below, and none below 1", () => {
+    expect(levels("beast")).toEqual([1, 1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 11, 12, 12, 13, 14, 15]);
+    expect(levels("heroic")).toEqual([1, 1, 1, 2, 2, 3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 14]);
+  });
+  it("is the owner's for a nonheroic one and a droid", () => {
+    for (const kind of ["nonheroic", "droid"] as const) expect(levels(kind)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  });
+  it("is 1 while the owner has no levels", () => expect(companionLevel("nonheroic", 0)).toBe(1));
 });
 
 describe("natural weapon dice (core rulebook, page 274)", () => {

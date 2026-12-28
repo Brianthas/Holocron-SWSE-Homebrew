@@ -18,6 +18,7 @@ import { onOpportunityTurn, resetOpportunities } from "./dice/opportunity.ts";
 import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
 import { registerSabersWindow } from "./kinetic/sabers-window.ts";
 import { registerKinetic } from "./kinetic/power.ts";
+import { registerCompanions } from "./companions.ts";
 import { registerSabers } from "./kinetic/sabers.ts";
 import { registerMigrations } from "./migrations.ts";
 import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
@@ -113,6 +114,7 @@ Hooks.once("init", () => {
     CONFIG.Combat.initiative.formula = "1d20 + @skillTotals.initiative.total";
   });
   register("tokens", registerTokens);
+  register("companions", registerCompanions);
   register("floating sabers", registerSabers);
   register("kinetic combat", () => {
     registerKinetic();

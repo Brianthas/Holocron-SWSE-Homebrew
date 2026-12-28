@@ -69,6 +69,9 @@
     .lvl b { min-width: 76px; text-align: center; font: 700 14px var(--hc-font-display); }
     .lvl b.n { min-width: 26px; }
     .lvl select { background: none; max-width: 150px; }
+    // A companion's level by its owner's, beside another one.
+    .given { border: 0; border-radius: 6px; padding: 5px 8px; background: rgb(0 0 0 / 0.45); color: #ffd98a; font: 600 13px/1.2 var(--hc-font-body); }
+    button.given:hover { text-decoration: underline; }
   }
 
   // Tabs

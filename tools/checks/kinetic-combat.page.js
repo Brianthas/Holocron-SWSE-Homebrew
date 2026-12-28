@@ -261,8 +261,8 @@ try {
   await adept.update({ "system.forcePoints.value": 0 });
   await raise(["Blue", "Green"], false);
   await hold(await hurt(5), 1);
-  await until(() => !sabers().length && !adept.getFlag("holocron", "kinetic"));
-  check("with no Force Point to roll again, a failed check drops them at once", !sabers().length && carry("Blue") === "hands", { left: sabers().length });
+  await until(() => !sabers().length && !adept.getFlag("holocron", "kinetic") && carry("Blue") !== "floating");
+  check("with no Force Point to roll again, a failed check drops them at once", !sabers().length && carry("Blue") === "hands", { left: sabers().length, blue: carry("Blue") });
   await adept.update({ "system.forcePoints.value": 5 });
 
   // Removing one, and the last.

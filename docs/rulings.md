@@ -382,7 +382,7 @@ system's hit points, base attack, Defenses and feats. The points below are my re
 
 ### A companion's level
 
-Not built yet. The rule (episode-vii, Companion): "A Nonheroic Class Companion has HD equal to your level. A Beast
+The rule (episode-vii, Companion): "A Nonheroic Class Companion has HD equal to your level. A Beast
 Companion has HD equal to 3/4 your level (minimum difference of your level - 2). A Heroic Class Companion has HD equal
 to 3/4 your level minus 1 (minimum difference of your level - 2)." The readings below are mine, made at Bryan's request
 (2026-12-27), and he can overturn them.
@@ -397,7 +397,10 @@ to 3/4 your level minus 1 (minimum difference of your level - 2)." The readings 
 - A creature built as a droid with no class levels goes by the nonheroic line.
 - Beast: 1, 1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 11, 12, 12, 13, 14, 15 for owner levels 1 to 20. Heroic: 1, 1, 1, 2, 2,
   3, 4, 5, 5, 6, 7, 8, 8, 9, 10, 11, 11, 12, 13, 14. Nonheroic: the owner's level.
-- Which class a heroic companion's levels go to is chosen by hand: the page does not say.
+- Which class a heroic companion's levels go to is chosen by hand: the page does not say. The sheet shows the level it
+  should be while it is another.
+- The level is worked out from the owner set in "Companion of", and follows the owner's. The + and - on the sheet set
+  another one over it. A companion let go, or whose owner is deleted, keeps the level it had.
 
 ## Tokens
 

@@ -4,7 +4,7 @@ import type { DefenseKey } from "../../rules/defenses.ts";
 import { conditionsOf } from "../../rules/conditions.ts";
 import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import {
-  averageRolls, maxLevel, NPC_KINDS, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, spreadPoints, typedDamage, typedOver,
+  averageRolls, companionLevel, maxLevel, NPC_KINDS, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, spreadPoints, typedDamage, typedOver,
   type Damage, type NpcKind,
 } from "../../rules/npc.ts";
 import { armorProficient, weaponGroups } from "../../rules/proficiency.ts";
@@ -21,7 +21,7 @@ function npcSchema() {
     ...characterSchema(),
     npc: new fields.SchemaField({
       kind: new fields.StringField({ required: true, blank: false, initial: "nonheroic", choices: Object.keys(NPC_KINDS) }),
-      /** Its level while it has no class levels; with them, level is the length of the progression. */
+      /** Its level while it has neither class levels nor an owner; with class levels, level is the length of the progression. */
       level: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 1, max: maxLevel("beast") }),
       size: new fields.StringField({ required: true, blank: false, initial: "medium", choices: [...SIZES] }),
       cl: text(),
@@ -61,7 +61,7 @@ export class NpcModel extends CharacterModel {
   }
 
   declare npc: NpcFields;
-  /** Worked-out totals with nothing temporary: hp, reflex, fortitude, will, dt, dr, skill_<key> and attack_<weapon id>. */
+  /** Worked-out totals with nothing temporary: a companion's level, hp, reflex, fortitude, will, dt, dr, skill_<key> and attack_<weapon id>. */
   declare standing: Record<string, Breakdown>;
   /** The same for damage, by weapon id. */
   declare standingDamage: Record<string, Damage>;
@@ -71,6 +71,21 @@ export class NpcModel extends CharacterModel {
 
   get hasClassLevels(): boolean {
     return this.npc.kind === "heroic";
+  }
+
+  /** The character it is a companion of, or null. */
+  get owner(): Actor.Implementation | null {
+    const owner = this.npc.companionOf ? (game.actors?.get(this.npc.companionOf) as Actor.Implementation | undefined) : undefined;
+    return owner?.type === "character" ? owner : null;
+  }
+
+  /**
+   * The level its owner's gives it; null without one. The owner's is counted off its stored progression,
+   * since a companion can be prepared before its owner is.
+   */
+  get companionLevel(): number | null {
+    const owner = this.owner;
+    return owner ? companionLevel(this.npc.kind, (owner.system as CharacterModel).progression.length) : null;
   }
 
   /** The number typed over a worked-out one, or null. */
@@ -92,7 +107,8 @@ export class NpcModel extends CharacterModel {
 
   protected override prepareLevels(): void {
     if (this.hasClassLevels) return super.prepareLevels();
-    const { kind, level } = this.npc;
+    const { kind } = this.npc, given = this.companionLevel;
+    const level = given === null ? this.npc.level : this.typedNumber("level") ?? given;
     this.classLevels = {};
     this.level = level;
     this.heroicLevel = 0;
@@ -103,7 +119,7 @@ export class NpcModel extends CharacterModel {
 
   protected override hitPoints(): Breakdown {
     if (this.hasClassLevels) return super.hitPoints(averageRolls(this.classOfLevels().slice(1).map((c) => (c?.system as { hitDie?: number } | undefined)?.hitDie ?? 0)));
-    const { kind, size, level } = this.npc;
+    const { kind, size } = this.npc, { level } = this;
     return hitPointMax({
       firstLevel: npcFirstHp(kind), firstLabel: `${NPC_KINDS[kind]} level 1`,
       laterRolls: averageRolls(Array<number>(level - 1).fill(npcHitDie(kind, size))),
@@ -185,6 +201,8 @@ export class NpcModel extends CharacterModel {
     super.prepareStatistics();
     this.prepareDamageReduction();
     if (this.hasClassLevels) return;
+    const owner = this.owner, given = this.companionLevel;
+    if (owner && given !== null) this.standing["level"] = total([untyped(`Companion of ${owner.name}`, given)]);
     // Force Points, Destiny and Second Wind come with class levels.
     const none = total([untyped("No class levels", 0)]);
     Object.assign(this, { forcePointsPerDay: none, secondWindMax: none, destinyMax: 0, pooledForceMax: 0 });

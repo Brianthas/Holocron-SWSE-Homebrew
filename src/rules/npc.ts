@@ -18,6 +18,17 @@ export const maxLevel = (kind: NpcKind): number => (kind === "heroic" ? 20 : 30)
 /** "NPC Classes have a Base Attack and Level Bonus to Defenses equal to 3/4 their total level." */
 export const npcLevelBonus = (level: number): number => Math.floor((level * 3) / 4);
 
+/**
+ * A companion's level (episode-vii, Companion; the readings are in rulings.md, A companion's level). A
+ * nonheroic one has its owner's. A beast has 3/4 of it, one with class levels 1 less than that, and both
+ * are at least 2 below their owner. None is below 1.
+ */
+export function companionLevel(kind: NpcKind, owner: number): number {
+  const share = Math.floor((owner * 3) / 4);
+  const level = kind === "beast" ? Math.min(share, owner - 2) : kind === "heroic" ? Math.min(share - 1, owner - 2) : owner;
+  return Math.max(1, level);
+}
+
 /** "HP at level 1": 24 for a beast, 18 for a nonheroic character. A droid has nonheroic levels. */
 export const npcFirstHp = (kind: NpcKind): number => (kind === "beast" ? 24 : 18);
 

@@ -1,4 +1,4 @@
-/* global game, ui, document, foundry, User, Actor, Scene, CONST, CONFIG, Event, MouseEvent, DataTransfer, DragEvent, MessageChannel, ChatMessage, getComputedStyle, __ONCE__ */
+/* global game, ui, fromUuid, document, foundry, User, Actor, Scene, CONST, CONFIG, Event, MouseEvent, DataTransfer, DragEvent, MessageChannel, ChatMessage, getComputedStyle, __ONCE__ */
 // The NPC sheet (src/sheets/npc-sheet.ts), driven through its own controls: a boss with class levels, a
 // beast and a squad of three. Numbers are worked out by hand from docs/rules/episode-vii.html (NPCs) and
 // the core rulebook, pages 273 to 275:
@@ -10,6 +10,7 @@
 //     Lightsaber 12+5+1+1 = +19, 3d8 + 5+6+2+2 = 15; Use the Force 6+5+4+5 = +20
 //   Nexu, beast 6, medium, STR 18 DEX 18 CON 17: 24+3 + 5 x (4+1+3) = 67; claw 4+4 = +8, 1d4 + 4+3 = 7
 //   Stormtrooper, nonheroic 4, CON 11: 18 + 3 x (3+1) = 30; rifle 3+0+1 = +4, 3d8
+//     as a companion, 46, 50 and 54 at 8, 9 and 10; as a beast of 6, 24 + 5 x (4+1) = 49
 //
 // Refuses any world but holocron-testing. Documents it creates carry flags.holocron.npcFixture; the
 // previous run's are listed and deleted by id before new ones are made.
@@ -423,16 +424,56 @@ try {
 
   // A companion.
   const player = game.users.getName("Rest Check Player") ?? await User.create({ name: "Rest Check Player", role: CONST.USER_ROLES.PLAYER });
-  const owner = await Actor.create({ name: "Probe Owner", type: "character", flags: FLAG, ownership: { default: 0, [player.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER } });
+  const jedi = (await fromUuid(uuidOf("Jedi"))).toObject(), levelsOf = (n) => Array.from({ length: n }, () => ({ class: jedi._id, hitPoints: 0, increases: [] }));
+  const owner = await Actor.create({ name: "Probe Owner", type: "character", flags: FLAG, items: [jedi], system: { progression: levelsOf(8) }, ownership: { default: 0, [player.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER } });
   await trooper.sheet.render({ force: true });
   await t.set("[data-companion]", owner.id, () => trooper.prototypeToken.actorLink);
   const linked = { link: trooper.prototypeToken.actorLink, disposition: trooper.prototypeToken.disposition, numbered: trooper.prototypeToken.appendNumber };
+  // Its level by its owner's (rulings.md): CON 11 and a d6 give 18 and 4 a level after the first.
+  const given = () => squash(t.q(".npc-band .given")), says = () => `${squash(t.q(".npc-band .lvl b, .npc-band .lv"))}, ${t.hp()}`;
+  await until(() => says() === "Level 8, 46/46");
+  const at8 = says();
+  await owner.update({ "system.progression": levelsOf(9) });
+  await until(() => says() === "Level 9, 50/50");
+  check("a nonheroic companion takes its level 8 owner's level, and the 9th when the owner takes it, hit points too, on the open sheet", at8 === "Level 8, 46/46" && says() === "Level 9, 50/50" && trooper._source.system.hp.value === 50 && !given(), { at8, at9: says(), given: given() });
+  for (let i = 0; i < 2; i++) t.q('[data-action="level"][data-by="-1"]').click();
+  await until(() => says() === "Level 7, 42/42");
+  const over = { says: says(), given: given(), typed: trooper.system.npc.typed.level };
+  await owner.update({ "system.progression": levelsOf(10) });
+  await until(() => /10/.test(given() ?? ""));
+  over.stays = says();
+  over.now = given();
+  await owner.update({ "system.progression": levelsOf(9) });
+  await until(() => /9/.test(given() ?? ""));
+  await t.click('.npc-band [data-action="back"]', () => says() === "Level 9, 50/50");
+  check("two quick clicks on - set level 7 over it, which stays while its owner levels; the link puts the owner's back",
+    over.says === "Level 7, 42/42" && /9$/.test(over.given ?? "") && over.typed === 7 && over.stays === "Level 7, 42/42" && /10$/.test(over.now ?? "") && says() === "Level 9, 50/50" && trooper.system.npc.typed.level === null, { over, after: says() });
+  await t.set("[data-kind]", "beast", () => trooper.system.npc.kind === "beast");
+  await until(() => says() === "Level 6, 49/49");
+  const asBeast = says();
+  await t.set("[data-kind]", "heroic", () => t.q("[data-class]"));
+  await until(() => given());
+  const asHero = { says: squash(t.q(".npc-band .lv")), given: given() };
+  await t.set("[data-kind]", "nonheroic", () => says() === "Level 9, 50/50");
+  check("of a level 9 owner a beast is level 6, and one with class levels says it should be level 5", asBeast === "Level 6, 49/49" && asHero.says === "Level 6" && asHero.given === "Should be level 5" && says() === "Level 9, 50/50", { asBeast, asHero, after: says() });
   await trooper.update({ "system.hp.value": 1 });
   await nexu.update({ "system.hp.value": 1 });
   await game.holocron.newDay();
-  check("New Day rests a player's companion and no other NPC", trooper.system.hp.value === 30 && nexu.system.hp.value === 1, { companion: trooper.system.hp.value, other: nexu.system.hp.value });
+  check("New Day rests a player's companion and no other NPC", trooper.system.hp.value === 50 && nexu.system.hp.value === 1, { companion: trooper.system.hp.value, other: nexu.system.hp.value });
   await t.set("[data-companion]", "", () => !trooper.prototypeToken.actorLink);
   check("Companion of links its token, friendly and without a number; No one unlinks it", linked.link && !linked.numbered && linked.disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY && !trooper.prototypeToken.actorLink && trooper.prototypeToken.appendNumber, { linked, after: trooper.prototypeToken.actorLink });
+
+  await until(() => says() === "Level 9, 50/50");
+  const free = { says: says(), stored: trooper._source.system.npc.level };
+  await t.set("[data-companion]", owner.id, () => trooper.prototypeToken.actorLink);
+  await owner.update({ "system.progression": levelsOf(10) });
+  await until(() => says() === "Level 10, 54/54");
+  await settle();
+  await owner.delete();
+  await until(() => trooper._source.system.npc.level === 10);
+  await settle();
+  check("let go, or with its owner deleted, a companion keeps the level it had", free.says === "Level 9, 50/50" && free.stored === 9 && says() === "Level 10, 54/54" && trooper._source.system.npc.level === 10, { free, after: says(), stored: trooper._source.system.npc.level });
+  await t.set("[data-companion]", "");
 
   // The body scrolls.
   trooper.sheet.setPosition({ width: 560, height: 360 });

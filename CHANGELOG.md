@@ -16,6 +16,9 @@
     rolls each of them. A weapon's window, on an NPC, sets whether it is one.
   - Its tokens are unlinked, hostile and numbered, so one sheet runs a squad. "Companion of" a character links its
     token instead, and a New Day rests it.
+  - A companion's level comes from its owner's and follows it: 3/4 of it for a beast, all of it for a nonheroic one or a
+    droid. Another level set with + and - stands over it, with a link back. One with class levels shows the level it
+    should be.
 - A Beasts compendium: 98 beasts with their natural weapons, species traits, feats, talents and Force powers, worked out
   by the house rules from their printed stat blocks. Each says which book and page it is from. Dragged onto a scene, a
   beast is hostile, unlinked, numbered and its size.
