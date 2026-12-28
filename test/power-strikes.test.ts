@@ -79,8 +79,10 @@ describe("withDice: Twin Strike's other Lightsaber", () => {
     expect(withDice("2d8 + 3", "2d6")).toBe("2d8 + 2d6 + 3");
     expect(withDice("2d8", "1d10")).toBe("2d8 + 1d10");
   });
-  it("refuses a formula or dice that are not NdM", () => {
-    expect(() => withDice("5 + 2", "2d8")).toThrow();
+  it("puts the dice before damage that has none", () => {
+    expect(withDice("5 + 2", "2d8")).toBe("2d8 + 5 + 2");
+  });
+  it("refuses dice that are not NdM", () => {
     expect(() => withDice("2d8", "2d8x")).toThrow();
   });
 });

@@ -1,5 +1,6 @@
 import { buffDice, buffValue, POWER_BUFFS } from "../config/power-buffs.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
+import { isCombatant } from "../data/actor/kinds.ts";
 import { withDice } from "../rules/attacks.ts";
 import type { PowerFlag } from "./force.ts";
 
@@ -41,7 +42,7 @@ export function castStart(actor: Actor.Implementation): object {
 /** Whether the actor's turn is still to come this round: its next turn then ends in this round, not the next. */
 function turnToCome(actor: Actor.Implementation): boolean {
   const combat = combatOf(actor);
-  const own = combat?.turns.findIndex((c) => c.actorId === actor.id) ?? -1;
+  const own = combat?.turns.findIndex((c) => isCombatant(c, actor)) ?? -1;
   return own > (combat?.turn ?? 0);
 }
 

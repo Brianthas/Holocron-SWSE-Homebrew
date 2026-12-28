@@ -5,6 +5,7 @@ import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { POWER_DAMAGE, type PowerDefense } from "../config/power-damage.ts";
 import { SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
+import { isStatted } from "../data/actor/kinds.ts";
 import type { Outcome } from "../rules/damage.ts";
 import { bandsReached, type Band } from "../rules/force.ts";
 import { powerText } from "../rules/power-text.ts";
@@ -298,7 +299,7 @@ export async function spendSecret(message: ChatMessage.Implementation, secret: s
 export async function onCombatEnd(combat: Combat.Implementation): Promise<void> {
   if (!game.users.activeGM?.isSelf) return;
   const actors = new Set<Actor.Implementation>();
-  for (const combatant of combat.combatants) if (combatant.actor?.type === "character") actors.add(combatant.actor as Actor.Implementation);
+  for (const combatant of combat.combatants) if (isStatted(combatant.actor as Actor.Implementation | null)) actors.add(combatant.actor as Actor.Implementation);
   for (const actor of actors) await readyAllPowers(actor);
 }
 

@@ -63,8 +63,7 @@ export async function spendDenials(used: readonly { effect: ActiveEffect.Impleme
 }
 
 const actorAt = (uuid: string): Actor.Implementation | null => (fromUuidSync(uuid) as { actor?: Actor.Implementation | null } | null)?.actor ?? null;
-const isDroid = (actor: Actor.Implementation | null) =>
-  actor?.items.some((i) => i.type === "species" && (i.system as { droid?: boolean }).droid === true) === true;
+const isDroid = (actor: Actor.Implementation | null) => (actor?.system as Partial<CharacterModel> | undefined)?.droid === true;
 
 /** The affected targets a power card can deny their Dexterity bonus, while none has been chosen: droids only for Technometry. */
 export function denialOffer(flag: PowerFlag): { uuid: string; name: string }[] {

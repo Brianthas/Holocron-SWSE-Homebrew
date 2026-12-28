@@ -45,16 +45,17 @@ export function weaponAttack({ bab, ability, bonuses = [] }: { bab: number; abil
  * rulings.md: half level is added to damage on attacks). `doubled` adds the ability twice
  * (weaponAbilities). Returns the dice, the flat part as a breakdown, and the roll formula; zero terms are left out.
  */
-export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDice = 0, doubled = false }: {
+export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDice = 0, doubled = false, levelLabel = "Half heroic level" }: {
   dice: string;
   ability: AbilityTerm;
   heroicLevel: number;
   bonuses?: readonly Modifier[];
   extraDice?: number;
   doubled?: boolean;
+  levelLabel?: string;
 }): { dice: string; flat: Breakdown; formula: string } {
   const abilityTerm = doubled ? untyped(`${ability.label} x2 (${ability.mod})`, ability.mod * 2) : untyped(ability.label, ability.mod);
-  const flat = total([abilityTerm, untyped("Half heroic level", Math.floor(heroicLevel / 2)), ...bonuses]);
+  const flat = total([abilityTerm, untyped(levelLabel, Math.floor(heroicLevel / 2)), ...bonuses]);
   const terms = flat.applied.filter((m) => m.value !== 0).map((m) => (m.value > 0 ? ` + ${m.value}` : ` - ${-m.value}`));
   const all = addDice(dice, extraDice);
   return { dice: all, flat, formula: `${all}${terms.join("")}` };
@@ -63,20 +64,22 @@ export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDi
 /**
  * A damage formula with another weapon's dice added (Twin Strike: "add the base damage of your other
  * Lightsaber"): dice of the same size join the leading term ("2d8 + 3" with "2d8" is "4d8 + 3"), so
- * the table enters one total; other dice follow it ("2d8 + 3" with "2d6" is "2d8 + 2d6 + 3").
+ * the table enters one total; other dice follow it ("2d8 + 3" with "2d6" is "2d8 + 2d6 + 3"), and lead a
+ * formula with none ("1 + 3").
  */
 export function withDice(formula: string, dice: string): string {
   const lead = /^(\d+)d(\d+)/.exec(formula.trim());
   const add = /^(\d+)d(\d+)$/.exec(dice.trim());
-  if (!lead || !add) throw new Error(`cannot add "${dice}" to "${formula}"`);
+  if (!add) throw new Error(`cannot add "${dice}" to "${formula}"`);
+  if (!lead) return `${add[0]} + ${formula.trim()}`;
   const rest = formula.trim().slice(lead[0].length);
   return lead[2] === add[2] ? `${Number(lead[1]) + Number(add[1])}d${lead[2]}${rest}` : `${lead[0]} + ${add[0]}${rest}`;
 }
 
-/** "3d6" with one extra die is "4d6". A die expression that is not "NdM" cannot take extra dice. */
+/** "3d6" with one extra die is "4d6"; the flat 1 of a tiny natural weapon (rules/npc.ts) is a die with one face. A die expression that is not "NdM" cannot take extra dice. */
 export function addDice(dice: string, extra: number): string {
   if (!extra) return dice;
-  const match = /^(\d+)d(\d+)$/.exec(dice.trim());
+  const match = /^(\d+)d(\d+)$/.exec(dice.trim() === "1" ? "1d1" : dice.trim());
   if (!match) throw new Error(`cannot add ${extra} dice to "${dice}"`);
   return `${Number(match[1]) + extra}d${match[2]}`;
 }

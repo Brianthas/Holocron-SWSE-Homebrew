@@ -1,6 +1,7 @@
 import { dialogWindow } from "../apps/window.ts";
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
+import { isCombatant } from "../data/actor/kinds.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { firstAidDc, firstAidTo, healTo } from "../rules/resources.ts";
 import { highest } from "../rules/swaps.ts";
@@ -20,7 +21,7 @@ export async function setInitiative(actor: Actor.Implementation, total: number):
   for (const combat of game.combats ?? []) {
     if (!combat.active) continue;
     for (const combatant of combat.combatants) {
-      if (combatant.actorId === actor.id && combatant.id) await combat.setInitiative(combatant.id, total);
+      if (isCombatant(combatant, actor) && combatant.id) await combat.setInitiative(combatant.id, total);
     }
   }
 }

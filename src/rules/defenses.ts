@@ -19,6 +19,8 @@ export interface DefenseInputs {
   size?: number;
   /** Bonuses from effects: feats, talents, equipment. */
   bonuses?: readonly Modifier[];
+  /** What the level bonus is called; an NPC's can be 3/4 of its level (rules/npc.ts). */
+  levelLabel?: string;
 }
 
 /** Worn armor, as far as Reflex is concerned: its name and what replaces the DEX term. */
@@ -46,10 +48,10 @@ export function maneuverDefense(from: { label: string; mod: number }, bonuses: r
  * A defense: 10 + heroic level + ability modifier + Defense points (+ size for Reflex) + bonuses
  * (core rulebook p145, with episode-vii's Defense points in place of the class bonus).
  */
-export function defense({ heroicLevel, ability, points, size = 0, bonuses = [] }: DefenseInputs): Breakdown {
+export function defense({ heroicLevel, ability, points, size = 0, bonuses = [], levelLabel = "Heroic level" }: DefenseInputs): Breakdown {
   return total([
     untyped("Base", 10),
-    untyped("Heroic level", heroicLevel),
+    untyped(levelLabel, heroicLevel),
     untyped(ability.label, ability.mod),
     untyped("Defense points", points),
     ...(size ? [untyped("Size", size)] : []),

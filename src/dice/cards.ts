@@ -1,5 +1,7 @@
 import { accentOf, applyAccent } from "../appearance.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
+import { isStatted } from "../data/actor/kinds.ts";
+import type { NpcModel } from "../data/actor/npc.ts";
 import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
 import { denialExtends, denialOffer, denyDexterity, extendDenial } from "./against.ts";
 import { groupLabel, rollDamage, totalAgainst, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
@@ -42,19 +44,19 @@ function actorOf(uuid: string): Actor.Implementation | null {
   return doc instanceof foundry.documents.Actor ? (doc as Actor.Implementation) : null;
 }
 
-/** What the card can know about a target: organic or not from its species, and its worn armor's DR, which needs Armor Proficiency. */
+/** What the card can know about a target: organic or not, and its worn armor's DR, which needs Armor Proficiency. An NPC has a DR of its own. */
 function targetInfo(actor: Actor.Implementation | null): TargetInfo {
-  if (actor?.type !== "character") return { organic: null, armor: null };
-  const species = actor.items.find((i) => i.type === "species")?.system as { droid?: boolean } | undefined;
+  if (!isStatted(actor)) return { organic: null, armor: null };
+  const { droid, damageReduction } = actor.system as CharacterModel & Partial<Pick<NpcModel, "damageReduction">>;
+  if (damageReduction) return { organic: !droid, armor: damageReduction };
   const armor = !armorProficient(actor.items) ? undefined : actor.items.find((i) => {
     const s = i.system as { worn?: boolean; damageReduction?: number };
     return i.type === "armor" && s.worn === true && (s.damageReduction ?? 0) > 0;
   });
   const a = armor?.system as { damageReduction: number; drBypass: string } | undefined;
-  return { organic: species?.droid !== true, armor: armor && a ? { name: armor.name, dr: a.damageReduction, bypass: a.drBypass } : null };
+  return { organic: !droid, armor: armor && a ? { name: armor.name, dr: a.damageReduction, bypass: a.drBypass } : null };
 }
 
-const hasHp = (actor: Actor.Implementation | null): actor is Actor.Implementation => actor?.type === "character";
 const chipsHtml = (chips: Chip[]) => chips.map((c) => `<span class="dchip${c.immune ? " immune" : ""}">${escape(c.text)}</span>`).join("");
 const tookHtml = (a: Applied) => `<span class="dchip took">Took ${a.n}${game.user.isGM ? `<span class="gm-only"> (HP ${a.hpBefore} to ${a.hpAfter})</span>` : ""}</span>`;
 const rollOf = (flag: DamageFlag) => ({ total: flag.total, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss });
@@ -86,7 +88,7 @@ function selectedRow(flag: DamageFlag, canEdit: boolean): string {
   }
   const token = canvas?.ready ? canvas.tokens?.controlled[0] : undefined;
   const actor = (token?.actor as Actor.Implementation | null | undefined) ?? null;
-  if (!token || !hasHp(actor) || !actor.isOwner) {
+  if (!token || !isStatted(actor) || !actor.isOwner) {
     return '<div class="dmg-row sel-row"><div><div>Selected token</div><div class="chips-line"><span class="dchip">Select a token on the canvas to apply this damage to it</span></div></div><span></span><span></span></div>';
   }
   const info = targetInfo(actor), roll = rollOf(flag);
@@ -108,7 +110,7 @@ function damageLive(message: ChatMessage.Implementation, flag: DamageFlag): stri
     const r = damageFor(targetInfo(actor), outcome, roll);
     const [cls, label] = OUTCOME_LABELS[outcome];
     const applied = flag.applied.find((a) => a.uuid === t.uuid);
-    const may = canEdit && hasHp(actor) && actor.isOwner;
+    const may = canEdit && isStatted(actor) && actor.isOwner;
     let btn = "<span></span>";
     if (applied && may) btn = `<button type="button" class="btn" data-hc="undo" data-uuid="${escape(t.uuid)}">Undo</button>`;
     else if (!applied && may && r.n > 0) {
@@ -131,7 +133,7 @@ async function take(actor: Actor.Implementation, n: number, uuid: string, name: 
 
 async function giveBack(a: Applied): Promise<void> {
   const actor = actorOf(a.uuid);
-  if (!hasHp(actor)) return;
+  if (!isStatted(actor)) return;
   const hp = (actor.system as CharacterModel).hp;
   await actor.update({ system: { hp: { value: hp.value + a.fromHp, temp: hp.temp + a.fromTemp } } } as never);
 }
@@ -142,7 +144,7 @@ async function onDamageAction(message: ChatMessage.Implementation, flag: DamageF
   const applyRow = async (uuid: string) => {
     const t = flag.targets.find((x) => x.uuid === uuid);
     const actor = actorOf(uuid);
-    if (!t || !hasHp(actor) || applied.some((a) => a.uuid === uuid)) return;
+    if (!t || !isStatted(actor) || applied.some((a) => a.uuid === uuid)) return;
     const outcome = rowOutcome(flag, t);
     const n = damageFor(targetInfo(actor), outcome, roll).n;
     if (n > 0) applied.push(await take(actor, n, uuid, t.name, outcome));
@@ -158,7 +160,7 @@ async function onDamageAction(message: ChatMessage.Implementation, flag: DamageF
   } else if (action === "apply-selected") {
     const token = canvas?.tokens?.controlled[0];
     const actor = (token?.actor as Actor.Implementation | null | undefined) ?? null;
-    if (!token || !hasHp(actor) || flag.selected) return;
+    if (!token || !isStatted(actor) || flag.selected) return;
     const how = button.dataset["how"] === "half" ? "half" : "selected";
     const n = damageFor(targetInfo(actor), how, roll).n;
     const selected = await take(actor, n, token.document.uuid ?? "", token.name ?? actor.name, how);

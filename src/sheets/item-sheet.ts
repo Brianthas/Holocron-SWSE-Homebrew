@@ -1,5 +1,6 @@
 import { accentOf, applyAccent } from "../appearance.ts";
 import { dialogWindow } from "../apps/window.ts";
+import { isStatted } from "../data/actor/kinds.ts";
 import { addItem } from "./add-item.ts";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
@@ -83,7 +84,7 @@ export abstract class HolocronItemSheet extends HandlebarsApplicationMixin(found
   /** Who the Add button gives the item to: a character this user owns, for an item no one has. */
   get #receiver(): Actor.Implementation | null {
     const actor = this.#recipient ?? (game.user.character as Actor.Implementation | null);
-    return this.givable && !this.owner && actor?.type === "character" && actor.isOwner ? actor : null;
+    return this.givable && !this.owner && isStatted(actor) && actor.isOwner ? actor : null;
   }
 
   override async _prepareContext(options: never) {

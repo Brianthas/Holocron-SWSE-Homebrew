@@ -1,5 +1,6 @@
 import { TOKEN_SQUARES, type SizeKey } from "./config/sizes.ts";
 import type { CharacterModel } from "./data/actor/character.ts";
+import { isStatted } from "./data/actor/kinds.ts";
 
 /** What a prototype token and a placed token share here. */
 interface Sized { width: number; height: number; depth: number; flags: Record<string, unknown> }
@@ -50,13 +51,19 @@ export async function syncTokenSize(actor: Actor.Implementation): Promise<void> 
 export const isWriter = (userId: string): boolean => (game.users.activeGM?.id ?? userId) === game.user.id;
 
 /** A new character's token: linked, friendly, sighted, with its name and bars shown to its owners. */
-const CHARACTER_TOKEN: Record<string, unknown> = {
+const characterToken = (): Record<string, unknown> => ({
   actorLink: true,
   disposition: CONST.TOKEN_DISPOSITIONS.FRIENDLY,
   "sight.enabled": true,
   displayName: CONST.TOKEN_DISPLAY_MODES.OWNER,
   displayBars: CONST.TOKEN_DISPLAY_MODES.OWNER,
-};
+});
+/** A companion's token is a character's: one creature, with one set of hit points. */
+export const companionToken = (): Record<string, unknown> => ({ ...characterToken(), appendNumber: false });
+/** An NPC's: each one placed is its own creature, hostile and numbered. */
+export const npcToken = (): Record<string, unknown> => ({
+  ...characterToken(), actorLink: false, disposition: CONST.TOKEN_DISPOSITIONS.HOSTILE, "sight.enabled": false, appendNumber: true,
+});
 
 /** Adds "Size from the actor" to core's token config windows, under their size fields. */
 function renderSizeLink(app: { actor?: Actor.Implementation | null; token?: unknown }, html: HTMLElement): void {
@@ -91,19 +98,22 @@ function renderSizeLink(app: { actor?: Actor.Implementation | null; token?: unkn
 function onBarEntry(
   { attribute, value, isDelta, isBar }: { attribute: string; value: number; isDelta: boolean; isBar: boolean }, updates: Record<string, unknown>, actor: Actor.Implementation,
 ): void {
-  if (!isBar || attribute !== "hp" || actor.type !== "character") return;
+  if (!isBar || attribute !== "hp" || !isStatted(actor)) return;
   const { hp, hpMax } = actor.system as CharacterModel;
   updates["system.hp.value"] = Math.min(isDelta ? hp.value + value : value, hpMax.total);
 }
 
 export function registerTokens(): void {
-  CONFIG.Actor.trackableAttributes = { character: { bar: ["hp", "forcePoints"], value: [] } } as never;
+  CONFIG.Actor.trackableAttributes = { character: { bar: ["hp", "forcePoints"], value: [] }, npc: { bar: ["hp", "forcePoints"], value: [] } } as never;
   Hooks.on("modifyTokenAttribute", onBarEntry as never);
 
   // Only what the creation data leaves out: a duplicate or an import keeps its own token.
   Hooks.on("preCreateActor", (actor: Actor.Implementation, data: { prototypeToken?: object | null }) => {
-    if (actor.type !== "character") return;
-    const missing = Object.entries(CHARACTER_TOKEN).filter(([key]) => !foundry.utils.hasProperty(data.prototypeToken ?? {}, key));
+    if (!isStatted(actor)) return;
+    const npc = actor.type !== "character";
+    // An NPC starts at full hit points: it has a maximum before it has a class.
+    if (npc && !foundry.utils.hasProperty(data, "system.hp.value")) actor.updateSource({ system: { hp: { value: (actor.system as CharacterModel).hpMax.total } } } as never);
+    const missing = Object.entries(npc ? npcToken() : characterToken()).filter(([key]) => !foundry.utils.hasProperty(data.prototypeToken ?? {}, key));
     if (missing.length) actor.updateSource({ prototypeToken: foundry.utils.expandObject(Object.fromEntries(missing)) } as never);
   });
 

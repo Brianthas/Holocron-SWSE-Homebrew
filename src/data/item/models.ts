@@ -2,11 +2,12 @@ import { ABILITIES } from "../../config/abilities.ts";
 import { CHOICE_LIST_KEYS } from "../../config/choices.ts";
 import { DROID_SYSTEM_GROUP_KEYS } from "../../config/droids.ts";
 import { FORCE_DESCRIPTOR_KEYS } from "../../config/force.ts";
-import { SIZES } from "../../config/sizes.ts";
+import { SIZES, type SizeKey } from "../../config/sizes.ts";
 import { WEAPON_GROUP_KEYS } from "../../config/weapons.ts";
 import { OTHER_ABILITIES } from "../../rules/attacks.ts";
 import { bladePicture } from "../../rules/blades.ts";
 import { CARRY_STATES, SLOT_SIZES, WEAPON_HANDS } from "../../rules/inventory.ts";
+import { NATURAL_KEYS, naturalDice } from "../../rules/npc.ts";
 
 // Item models. The converter fills them from the fork's packs; fields hold what the house tables and
 // the fork's data carry, and the character's derivation reads them.
@@ -208,6 +209,10 @@ function weaponSchema() {
     crystal: new fields.SchemaField({ name: text(), attack: whole(), damage: whole() }),
     /** The character's unarmed attack, which the sheet builds and never stores (src/dice/unarmed.ts). */
     unarmed: new fields.BooleanField({ initial: false }),
+    /** A beast's natural weapon (rules/npc.ts), whose dice go by its size; "other" for one with dice of its own, blank for a made weapon. */
+    natural: new fields.StringField({ required: true, blank: true, initial: "", choices: [...NATURAL_KEYS] }),
+    /** How many of a natural weapon it has: "Attack with everything" rolls each once. */
+    count: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 1 }),
     slot: slot(),
     carry: carry("floating"),
   };
@@ -218,12 +223,14 @@ export class WeaponModel extends foundry.abstract.TypeDataModel<ReturnType<typeo
   }
 
   /**
-   * A lightsaber's picture has its blade in the weapon's own colour, else the character's. Only the
+   * A natural weapon's dice go by the size of the NPC that has it. A lightsaber's picture has its blade in the weapon's own colour, else the character's. Only the
    * prepared `img` changes: the stored one, which a player may have picked, stays as it is.
    */
   override prepareBaseData() {
     super.prepareBaseData();
     const item = this.parent;
+    const size = (item.actor?.system as { npc?: { size?: SizeKey } } | undefined)?.npc?.size;
+    this.damage = (size && naturalDice(this.natural, size)) ?? this.damage;
     const own = this.fx.color ?? (item.actor?.system as { fx?: { saberColor?: string | null } } | undefined)?.fx?.saberColor;
     item.img = bladePicture(item._source.img ?? "", own ? String(own) : null) as typeof item.img;
   }

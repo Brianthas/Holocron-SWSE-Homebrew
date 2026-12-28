@@ -1,4 +1,5 @@
 import type { CharacterModel } from "./data/actor/character.ts";
+import { isStatted } from "./data/actor/kinds.ts";
 
 /**
  * A long rest (rulings.md, Hit points and healing: Rest): hit points to full, Force Points to their
@@ -64,10 +65,10 @@ export function onRestMessage(message: ChatMessage.Implementation): void {
   if (actor) void expireRestEffects(actor);
 }
 
-/** New Day: a long rest for every character a player owns, posted as one summary. GM only. */
+/** New Day: a long rest for every character and companion a player owns, posted as one summary. GM only. */
 export async function newDay(): Promise<Record<string, string[]>> {
   if (!game.user.isGM) throw new Error("New Day is for the GM");
-  const party = game.actors.filter((a) => a.type === "character" && a.hasPlayerOwner);
+  const party = game.actors.filter((a) => isStatted(a as Actor.Implementation) && a.hasPlayerOwner);
   const summary: Record<string, string[]> = {};
   for (const actor of party) summary[actor.name] = await longRest(actor, { chat: false });
   const escape = (text: string) => foundry.utils.escapeHTML(text);

@@ -1,4 +1,5 @@
 import type { CharacterModel } from "../data/actor/character.ts";
+import { isStatted } from "../data/actor/kinds.ts";
 import { ABILITIES, type AbilityKey } from "../config/abilities.ts";
 import { armorFacts, armorText, type ArmorFields, type ItemFact } from "../rules/armor.ts";
 import { addsContext } from "./feat-info.ts";
@@ -12,7 +13,7 @@ const fieldsOf = (item: Item.Implementation) => item.system as unknown as ArmorF
  */
 export async function armorInfo(item: Item.Implementation, owner: Actor.Implementation | null) {
   const armor = fieldsOf(item);
-  const character = owner?.type === "character" ? (owner.system as CharacterModel) : null;
+  const character = isStatted(owner) ? (owner.system as CharacterModel) : null;
   const mods = character ? Object.fromEntries(ABILITIES.map((a) => [a, character.scores[a].mod])) as Record<AbilityKey, number> : null;
   const idle = !character ? "" : !armor.worn ? "Counts while worn" : !character.armorProficient ? "Needs Armor Proficiency" : "";
   return {

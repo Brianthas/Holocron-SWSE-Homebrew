@@ -1,6 +1,7 @@
 import "./styles/holocron.scss";
 import { registerAppearanceSettings } from "./appearance.ts";
 import { CharacterModel } from "./data/actor/character.ts";
+import { NpcModel } from "./data/actor/npc.ts";
 import { ITEM_MODELS } from "./data/item/models.ts";
 import { registerChanges } from "./effects/changes.ts";
 import { registerConditions } from "./effects/conditions.ts";
@@ -51,7 +52,7 @@ function register(label: string, step: () => void): void {
 Hooks.once("init", () => {
   (CONFIG as unknown as Record<string, unknown>)["HOLOCRON"] = HOLOCRON;
   register("data models", () => {
-    Object.assign(CONFIG.Actor.dataModels, { character: CharacterModel });
+    Object.assign(CONFIG.Actor.dataModels, { character: CharacterModel, npc: NpcModel });
     Object.assign(CONFIG.Item.dataModels, ITEM_MODELS);
   });
   register("effects", () => {

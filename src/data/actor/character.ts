@@ -28,9 +28,10 @@ import { UNARMED_ID, unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
 /**
  * The weapon fields an attack reads. `damageTwoHanded`: its dice held in two hands, when they differ.
- * `unarmed`: the unarmed attack, which takes `*.unarmed` changes too.
+ * `unarmed`: the unarmed attack, which takes `*.unarmed` changes too. `natural`: a bite, a claw or
+ * another natural weapon (rules/npc.ts).
  */
-export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; slot?: SlotSize; carry?: Carry; double?: boolean; reducesDual?: boolean; crystal?: Crystal }
+export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; natural?: string; slot?: SlotSize; carry?: Carry; double?: boolean; reducesDual?: boolean; crystal?: Crystal }
 
 const fields = foundry.data.fields;
 const int = (initial: number, min?: number) =>
@@ -39,7 +40,7 @@ const ability = () => new fields.SchemaField({ base: int(10, 1) });
 const trained = () => new fields.SchemaField({ trained: new fields.BooleanField({ initial: false }) });
 const pool = () => new fields.SchemaField({ value: int(0, 0) });
 
-function characterSchema() {
+export function characterSchema() {
   return {
     /** Scores as set at creation, before species, level increases and effects. */
     abilities: new fields.SchemaField({ str: ability(), dex: ability(), con: ability(), int: ability(), wis: ability(), cha: ability() }),
@@ -129,6 +130,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   }
 
   declare size: SizeKey;
+  /** A droid by its species, or an NPC built as one. */
+  declare droid: boolean;
   declare level: number;
   declare heroicLevel: number;
   declare bab: number;
@@ -196,14 +199,19 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.problems = [];
   }
 
-  /** Whether a skill is trained: marked on the sheet, granted by an effect, or Stealth for a Small species ("Skill Training", episode-vii, Species). */
+  /** What size does to Stealth: a modifier, or training for a Small species ("Skill Training", episode-vii, Species). */
+  protected sizeStealth(): { bonus: number; trained: boolean } {
+    return { bonus: SIZE_STEALTH[this.size] ?? 0, trained: this.size === "small" };
+  }
+
+  /** Whether a skill is trained: marked on the sheet, granted by an effect, or Stealth by size. */
   isTrained(key: SkillKey): boolean {
-    return this.skills[key].trained || (key === "stealth" && this.size === "small") || (this.grants["skill.trained"] ?? []).some((g) => g.value === key);
+    return this.skills[key].trained || (key === "stealth" && this.sizeStealth().trained) || (this.grants["skill.trained"] ?? []).some((g) => g.value === key);
   }
 
   /** A skill's bonuses from the species: Skill Focus "with [the skill] as a trained skill", and Large's Stealth. */
   private speciesSkillBonuses(key: SkillKey): Modifier[] {
-    const stealth = key === "stealth" ? SIZE_STEALTH[this.size] : undefined;
+    const stealth = key === "stealth" ? this.sizeStealth().bonus : 0;
     return [
       ...(this.isTrained(key) ? (this.grants["skill.focus"] ?? []).filter((g) => g.value === key).map((g) => ({ label: g.label, value: 5, type: "competence" })) : []),
       ...(stealth ? [untyped(`Size (${this.size})`, stealth)] : []),
@@ -245,7 +253,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.skillAbilities = perSkill((key) => abilities[key].key);
     const own = perSkill((key) => withAbility(key, abilities[key]));
     const other = (key: SkillKey, g: Grant) => standIn(SKILLS[g.value as SkillKey].label, g.label, own[g.value as SkillKey], { skill: own[key], ability: abilities[key].label });
-    this.skillTotals = perSkill((key) => highest(own[key], this.swaps(`swap.skill.${key}`).filter((g) => !isAbility(g.value)).map((g) => other(key, g)), (b) => b.total));
+    this.skillTotals = perSkill((key) => this.settled(`skill_${key}`, highest(own[key], this.swaps(`swap.skill.${key}`).filter((g) => !isAbility(g.value)).map((g) => other(key, g)), (b) => b.total)));
     this.skillSwaps = perSkill((key) => this.swaps(`swap.skill.${key}`, true)
       // "any Knowledge skill you are not Trained in".
       .filter((g) => g.label !== "Insight of the Force" || !this.isTrained(key))
@@ -281,7 +289,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
    * The bonuses an attack or damage roll with this weapon collects (weaponSelectors). Advantageous Strike:
    * "a +5 bonus on Attacks of Opportunity with melee weapons you are proficient with".
    */
-  weaponModifiers(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): Modifier[] {
+  weaponModifiers(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean; natural?: string }, opportunity = false): Modifier[] {
     const proficient = isProficient(weapon, this.weaponGroups);
     return this.weaponSelectors(roll, weapon, opportunity).flatMap((selector) => this.modifiers[selector] ?? [])
       .filter((m) => proficient || m.label !== "Advantageous Strike");
@@ -358,7 +366,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   }
 
   /** The attack penalty for a weapon the character is not proficient with; empty when it is. */
-  proficiencyPenalty(weapon: { group: string; unarmed?: boolean }): Modifier[] {
+  proficiencyPenalty(weapon: { group: string; unarmed?: boolean; natural?: string }): Modifier[] {
     return isProficient(weapon, this.weaponGroups) ? [] : [notProficient(this.hasFlag("ancientKnowledge"))];
   }
 
@@ -382,24 +390,46 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return weaponDamage({ dice: weapon.damage, ability: this.abilityTerm(this.skillAbilities.useTheForce), heroicLevel: this.heroicLevel, bonuses: crystalTerms(weapon.crystal, "damage") });
   }
 
+  /** The level half of which goes on this weapon's damage, and what the term is called. */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- an NPC's depends on the weapon
+  protected damageLevel(weapon: WeaponData): { level: number; label: string } {
+    return { level: this.heroicLevel, label: "Half heroic level" };
+  }
+
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
   damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number; opportunity?: boolean } = {}): ReturnType<typeof weaponDamage> {
     if (weapon.carry === "floating") return this.floatingDamageFor(weapon);
     const { damage, doubled, twoHanded } = this.abilitiesFor(weapon);
+    const { level, label } = this.damageLevel(weapon);
     return weaponDamage({
       dice: (twoHanded && weapon.hands === "either" && weapon.damageTwoHanded) || weapon.damage,
       ability: this.abilityTerm(damage),
-      heroicLevel: this.heroicLevel,
+      heroicLevel: level,
+      levelLabel: label,
       bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...crystalTerms(weapon.crystal, "damage"), ...(extra.bonuses ?? [])],
       extraDice: this.weaponExtraDice(weapon, extra.opportunity) + (extra.dice ?? 0),
       doubled,
     });
   }
 
+  /** Size, levels and scores, then the effects that read them, then every statistic. */
   override prepareDerivedData(): void {
-    const items = this.parent.items;
-    const species = items.find((i) => i.type === "species");
-    const speciesData = species?.system as { size?: string; sizeChoices?: string[] } | undefined;
+    this.prepareBuild();
+    // Effects in the "derived" phase read the scores and levels above and add labelled bonuses.
+    this.parent.applyActiveEffects("derived");
+    this.prepareStatistics();
+  }
+
+  /** A statistic's finished total. An NPC's typed number stands over it (data/actor/npc.ts). */
+  protected settled(_key: string, breakdown: Breakdown): Breakdown {
+    return breakdown;
+  }
+
+  /** Size, levels, base attack, proficiencies and ability scores. */
+  protected prepareBuild(): void {
+    const species = this.parent.items.find((i) => i.type === "species");
+    const speciesData = species?.system as { size?: string; sizeChoices?: string[]; droid?: boolean } | undefined;
+    this.droid = speciesData?.droid === true;
     // A species with size choices takes the one picked at creation (rulings.md, Content: Killik).
     let size = String(speciesData?.size ?? "medium");
     if (speciesData?.sizeChoices?.length) {
@@ -408,8 +438,28 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     }
     this.size = (SIZES as readonly string[]).includes(size) ? (size as SizeKey) : "medium";
 
-    // Levels come from the progression. An entry whose class item is missing counts toward level
-    // (the level was taken) but not heroic level, and is reported.
+    this.prepareLevels();
+
+    // Ability scores: base, the size's fixed adjustments, the +2 choice and level increases.
+    const choice = this.speciesChoice === "" ? null : (this.speciesChoice as AbilityKey);
+    const increases = this.progression.flatMap((entry) => entry.increases);
+    this.prepareScores((a) => abilityScore(a, { base: this.abilities[a].base, size: this.size, speciesChoice: choice, increases: increases.filter((x) => x === a).length }));
+  }
+
+  /** Each score before effects, then "ability.*" bonuses, which are authored in the "initial" phase so they apply before this runs. */
+  protected prepareScores(score: (a: AbilityKey) => number): void {
+    this.scores = Object.fromEntries(ABILITIES.map((a) => {
+      const breakdown = total([{ label: "Score", value: score(a), type: null }, ...(this.modifiers[`ability.${a}`] ?? [])]);
+      return [a, { value: breakdown.total, mod: abilityMod(breakdown.total), breakdown }];
+    })) as Record<AbilityKey, { value: number; mod: number; breakdown: Breakdown }>;
+  }
+
+  /**
+   * Levels come from the progression. An entry whose class item is missing counts toward level (the level
+   * was taken) but not heroic level, and is reported.
+   */
+  protected prepareLevels(): void {
+    const items = this.parent.items;
     const classOf = (id: string) => items.get(id);
     this.classLevels = {};
     let heroicLevel = 0;
@@ -428,35 +478,68 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.bab = heroicLevel;
     this.weaponGroups = weaponGroups(Object.keys(this.classLevels).map((id) => (classOf(id)?.system ?? {}) as { weaponProficiencies?: string[] }), items);
     this.armorProficient = armorProficient(items);
+  }
 
-    // Ability scores: base, the size's fixed adjustments, the +2 choice, level increases, and
-    // "ability.*" bonuses, which are authored in the "initial" phase so they apply before this runs.
-    const choice = this.speciesChoice === "" ? null : (this.speciesChoice as AbilityKey);
-    const increases = this.progression.flatMap((entry) => entry.increases);
-    this.scores = Object.fromEntries(ABILITIES.map((a) => {
-      const base = abilityScore(a, { base: this.abilities[a].base, size: this.size, speciesChoice: choice, increases: increases.filter((x) => x === a).length });
-      const breakdown = total([{ label: "Score", value: base, type: null }, ...(this.modifiers[`ability.${a}`] ?? [])]);
-      return [a, { value: breakdown.total, mod: abilityMod(breakdown.total), breakdown }];
-    })) as Record<AbilityKey, { value: number; mod: number; breakdown: Breakdown }>;
+  /** The class taken at level 1. */
+  protected get firstClass(): Item.Implementation | undefined {
+    return this.parent.items.get(this.progression[0]?.class ?? "") as Item.Implementation | undefined;
+  }
 
-    // Effects in the "derived" phase read the scores and levels above and add labelled bonuses.
-    this.parent.applyActiveEffects("derived");
+  /** The class of each level, in order; undefined for one that is gone. */
+  protected classOfLevels(): (Item.Implementation | undefined)[] {
+    return this.progression.map((entry) => this.parent.items.get(entry.class) as Item.Implementation | undefined);
+  }
 
-    const first = this.progression[0] ? classOf(this.progression[0].class) : undefined;
-    // Hit points: the starting class's level-1 hit points, later levels' die results, CON per level.
-    this.hpMax = hitPointMax({
+  /** Hit points: the starting class's level-1 hit points, later levels' die results, CON per level. */
+  protected hitPoints(laterRolls: readonly number[] = this.progression.slice(1).map((entry) => entry.hitPoints)): Breakdown {
+    const first = this.firstClass;
+    return hitPointMax({
       firstLevel: (first?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0,
       firstLabel: first ? `${first.name} level 1` : "No level 1",
-      laterRolls: this.progression.slice(1).map((entry) => entry.hitPoints),
+      laterRolls,
       conMod: this.scores.con.mod,
       bonuses: this.modifiers["hp.max"] ?? [],
     });
-    this.hpState = hpState(this.hp.value, this.hpMax.total);
+  }
+
+  /** The dice healing may roll: one for each class taken. */
+  protected hitDice(): number[] {
+    return Object.keys(this.classLevels).map((id) => (this.parent.items.get(id)?.system as { hitDie?: number } | undefined)?.hitDie ?? 0);
+  }
+
+  /** What level adds to each Defense, and what the term is called. */
+  protected levelBonus(): { value: number; label: string } {
+    return { value: this.heroicLevel, label: "Heroic level" };
+  }
+
+  /** The Defense points in each Defense. */
+  protected pointsAssigned(): Record<DefenseKey, number> {
+    return this.defensePoints;
+  }
+
+  /** The conditions on the character, its hit point state among them. */
+  protected conditionsNow(): ReadonlySet<string> {
+    const { statuses } = this.parent as Actor.Implementation;
     // On every client as soon as the hit points change; the effect that draws it is stored just after
     // (effects/hp-state.ts), and until then a token's label would be the one for no hit points left.
+    if (this.hpStatus) statuses.add(this.hpStatus);
+    return conditionsOf(statuses);
+  }
+
+  /** The unarmed attack's die, or null for a size with none. */
+  protected unarmedDie(): number | null {
+    const has = (type: string, name: string) => this.parent.items.some((i) => i.type === type && i.name === name);
+    return unarmedDie(this.size, has("feat", "Teräs Käsi Training") && has("talent", "Teräs Käsi Basics"));
+  }
+
+  /** Everything that reads the scores, levels and effects. */
+  protected prepareStatistics(): void {
+    const items = this.parent.items;
+    const first = this.firstClass;
+    this.hpMax = this.settled("hp", this.hitPoints());
+    this.hpState = hpState(this.hp.value, this.hpMax.total);
     this.hpStatus = this.hpMax.total > 0 && this.hpState !== "healthy" ? this.hpState : null;
-    if (this.hpStatus) (this.parent as Actor.Implementation).statuses.add(this.hpStatus);
-    this.conditions = conditionsOf((this.parent as Actor.Implementation).statuses);
+    this.conditions = this.conditionsNow();
 
     // One suit of armor counts. The sheet's Worn button takes the others off; two can still arrive worn.
     const suits = items.filter((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
@@ -477,35 +560,38 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const { term: reflex, lost, atRisk } = helpless ? { term: { label: "Helpless (DEX 0)", mod: SCORE_ZERO }, lost: 0, atRisk: 0 } : reflexTerm(
       reflexAbilityTerm(this.abilityTerm("dex"), armor), this.swapTerms("swap.defense.reflex"), Boolean(denied));
     this.defenseConditions = { ...(helpless ? { reflex: "Helpless" } : denied ? { reflex: denied } : {}), ...(unconscious ? { will: "Unconscious" } : {}) };
+    const level = this.levelBonus();
+    const assigned = this.pointsAssigned();
     this.defenses = Object.fromEntries(DEFENSES.map((d) => {
       const term = d === "will" && unconscious ? { label: "Unconscious (WIS 0)", mod: SCORE_ZERO } : bestTerm(this.abilityTerm(DEFENSE_ABILITY[d]), this.swapTerms(`swap.defense.${d}`));
-      return [d, defense({
-        heroicLevel: this.heroicLevel,
+      return [d, this.settled(d, defense({
+        heroicLevel: level.value,
+        levelLabel: level.label,
         ability: d === "reflex" ? reflex : term,
-        points: this.defensePoints[d],
+        points: assigned[d],
         size: d === "reflex" ? REFLEX_SIZE_MODIFIER[this.size] : 0,
         bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? [...this.deflection(), ...(denied && lost ? [untyped(denied, -lost)] : [])] : [])],
-      })];
+      }))];
     })) as Record<DefenseKey, Breakdown>;
     this.reflexDexterity = atRisk;
-    this.maneuver = maneuverDefense(
+    this.maneuver = this.settled("dt", maneuverDefense(
       bestTerm({ label: DEFENSE_LABELS.fortitude, mod: this.defenses.fortitude.total }, this.swaps("swap.dt").map((g) => ({ label: `${DEFENSE_LABELS.will} (${g.label})`, mod: this.defenses.will.total }))),
-      this.modifiers["dt"] ?? []);
+      this.modifiers["dt"] ?? []));
 
     const checkPenalty = (worn?.system as { armorCheckPenalty?: number } | undefined)?.armorCheckPenalty ?? 0;
     this.prepareSkills(checkPenalty ? [untyped(`${worn?.name} check penalty`, -checkPenalty)] : []);
 
-    const droid = (speciesData as { droid?: boolean } | undefined)?.droid === true;
     this.speeds = speeds({
       size: this.size,
       armor: worn ? { name: worn.name, penalty: (worn.system as { speedPenalty?: number }).speedPenalty ?? 0 } : null,
-      systems: items.filter((i) => droid && i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true).map((i) => i.name),
+      systems: items.filter((i) => this.droid && i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true).map((i) => i.name),
       juggernaut: talent("Juggernaut"), longStride: talent("Long Stride"),
       bonuses: this.modifiers["speed"] ?? [],
       stopped: stopped(this.conditions),
     });
 
     // Trained skills: a skill an effect grants is free; the ones marked by hand count against this.
+    const speciesData = items.find((i) => i.type === "species")?.system;
     const traitNames = ((speciesData as { traits?: { name: string }[] } | undefined)?.traits ?? []).map((t) => t.name);
     this.trainedSkillsAllowed = trainedSkillsAllowed({
       firstClass: first ? { name: first.name ?? "Class", skills: (first.system as { trainedSkills?: number }).trainedSkills ?? 0 } : null,
@@ -517,7 +603,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.trainedSkillsMarked = SKILL_KEYS.filter((k) => this.skills[k].trained).length;
 
     // Choices the sheet's controls prevent, reported when the data holds them anyway.
-    if (choice && !speciesChoiceAllowed(choice, this.size, droid)) {
+    const choice = this.speciesChoice === "" ? null : (this.speciesChoice as AbilityKey);
+    if (choice && !speciesChoiceAllowed(choice, this.size, this.droid)) {
       this.problems.push(`A Small species may not put its +2 on ${ABILITY_LABELS[choice]} (episode-vii, Species).`);
     }
     const limits = defensePointLimits(this.level);
@@ -528,7 +615,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
     this.secondWindMax = total([{ label: "Base", value: 1, type: null }, ...(this.modifiers["secondWind"] ?? [])]);
     this.healing = healing({
-      hitDice: Object.keys(this.classLevels).map((id) => (classOf(id)?.system as { hitDie?: number } | undefined)?.hitDie ?? 0),
+      hitDice: this.hitDice(),
       conMod: this.scores.con.mod,
       level: this.level,
       bonuses: this.modifiers["healing.received"] ?? [],
@@ -563,8 +650,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
     const glove = gloves[0];
     if (gloves.length > 1) this.problems.push(`${gloves.map((g) => g.name).join(", ")} are all worn; one pair of gloves counts (${glove?.name}).`);
-    const larger = items.some((i) => i.type === "feat" && i.name === "Teräs Käsi Training") && items.some((i) => i.type === "talent" && i.name === "Teräs Käsi Basics");
-    const die = unarmedDie(this.size, larger);
+    const die = this.unarmedDie();
     const gloveData = glove ? { type: (glove.system as { unarmed: string }).unarmed, off: (glove.system as { switchedOff?: boolean }).switchedOff === true } : null;
     this.unarmed = die ? { ...unarmedWeapon(die, gloveData), glove: glove?.name ?? null, gloveId: glove?.id ?? null, gloveOff: gloveData?.off === true } : null;
     this.fullAttackPlan = this.planFullAttack();

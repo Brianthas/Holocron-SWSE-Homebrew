@@ -14,8 +14,8 @@ import { fillChoice, isGrantKind, isSelector, isSwap, type GrantKind } from "./s
  * All three run in the "derived" phase, which CharacterModel.prepareDerivedData applies once
  * ability scores and levels exist. A change naming a key outside the grammar is reported and skipped.
  */
-export interface Grant { value: string; label: string; condition?: string }
-export interface ExtraDice { value: number; label: string }
+export interface Grant { value: string; label: string; condition?: string; temporary?: true }
+export interface ExtraDice { value: number; label: string; temporary?: true }
 
 /** The collections the handlers fill, reset by the character model on every prepare. */
 export interface EffectTargets {
@@ -31,7 +31,7 @@ interface Change {
   condition?: string;
   against?: string[];
   /** Core sets this to the change's ActiveEffect (active-effect.mjs); a transferred effect's parent is its item. */
-  effect?: { name?: string; parent?: { system?: unknown } | null };
+  effect?: { name?: string; parent?: { system?: unknown; documentName?: string } | null };
 }
 type Target = { system?: unknown; name?: string };
 
@@ -55,6 +55,8 @@ const targets = (target: Target) => {
 const report = (target: Target, change: Change, problem: string) =>
   console.error(`holocron | ${change.effect?.name ?? "an effect"} on ${target.name ?? "a document"}: ${problem} (key "${change.key}", value ${JSON.stringify(change.value)})`);
 const label = (change: Change) => change.effect?.name ?? "Effect";
+/** An effect on the actor itself (a Force power's, a stance's) and not on an item it has. */
+const lasting = (change: Change): { temporary?: true } => (change.effect?.parent?.documentName === "Actor" ? { temporary: true } : {});
 
 /**
  * A change's number: a number, or a formula over the character's data ("@level", "5 + @level"),
@@ -93,6 +95,7 @@ function applyBonus(target: Target, change: Change, options?: { replacementData?
     type: change.bonusType || null,
     condition: change.condition || null,
     ...(change.against?.length ? { against: change.against } : {}),
+    ...lasting(change),
   });
 }
 
@@ -103,7 +106,7 @@ function applyGrant(target: Target, change: Change): void {
   const value = String(change.value ?? "").trim();
   if (!value) return report(target, change, "grants nothing");
   if (change.key.startsWith("swap.") && !isSwap(change.key, value)) return report(target, change, "cannot stand in for that");
-  (t.grants[change.key] ??= []).push({ value, label: label(change), ...(change.condition ? { condition: change.condition } : {}) });
+  (t.grants[change.key] ??= []).push({ value, label: label(change), ...(change.condition ? { condition: change.condition } : {}), ...lasting(change) });
 }
 
 function applyDice(target: Target, change: Change): void {
@@ -114,5 +117,5 @@ function applyDice(target: Target, change: Change): void {
   if (!key.startsWith("damage.") || !isSelector(key)) return report(target, change, "not a damage selector");
   const value = Number(change.value);
   if (!Number.isInteger(value) || value === 0) return report(target, change, "value is not a whole number of dice");
-  (t.dice[key] ??= []).push({ value, label: label(change) });
+  (t.dice[key] ??= []).push({ value, label: label(change), ...lasting(change) });
 }

@@ -1,4 +1,5 @@
 import type { CharacterModel } from "../data/actor/character.ts";
+import { isStatted } from "../data/actor/kinds.ts";
 import { isWriter } from "../tokens.ts";
 
 /**
@@ -39,7 +40,7 @@ export function syncHpState(actor: Actor.Implementation): Promise<void> {
     for (const each of [actor, ...copies]) {
       // Deleted while it waited its turn.
       const here = each?.isToken ? each.token?.parent?.tokens.has(each.token.id ?? "") : game.actors.has(each?.id ?? "");
-      if (each && here && each.type === "character") await sync(each);
+      if (each && here && isStatted(each)) await sync(each);
     }
   }).catch((error: unknown) => console.error(`holocron | the hit point status of ${actor.name}`, error));
   return queue;

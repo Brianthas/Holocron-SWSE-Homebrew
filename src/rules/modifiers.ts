@@ -8,6 +8,8 @@ export interface Modifier {
   condition?: string | null;
   /** The creatures (actor uuids) that condition names: the bonus counts against them (`versus`). */
   against?: readonly string[];
+  /** From an effect on the creature itself, which ends, and not from an item it has. An NPC's typed number leaves it on top (rules/npc.ts). */
+  temporary?: true;
 }
 
 export interface Breakdown {
