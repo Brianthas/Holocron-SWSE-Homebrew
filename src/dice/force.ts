@@ -95,6 +95,8 @@ export interface PowerFlag {
   extended?: boolean;
   /** A next-attack buff's Force Point dice were spent (dice/buffs.ts). */
   boosted?: boolean;
+  /** With Combat Trance and Improved Battle Strike both, this use gets the latter (dice/buffs.ts). */
+  improved?: boolean;
   /** The creatures (actor uuids) an `against` buff was used on (Prescience; dice/buffs.ts). */
   against?: { uuid: string; name: string }[];
   /** The target denied its Dexterity bonus against the caster's next attack (dice/against.ts). */

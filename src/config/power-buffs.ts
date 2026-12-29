@@ -30,9 +30,10 @@ export interface PowerBuff {
   /**
    * A next-attack buff: used up by the caster's next attack roll, unused for `rounds` rounds at most
    * (1: "before the end of your next turn"). `dice` reads the band's extra damage dice; `forceDice`
-   * is the Force Point option's; `trance` names the talent that repeats the attack bonus each round.
+   * is the Force Point option's; `trance` names the talent that repeats the attack bonus each round, and
+   * `technique` the one that keeps bonus and dice for a whole full attack.
    */
-  next?: { rounds: number; dice: RegExp; forceDice: string; trance: string };
+  next?: { rounds: number; dice: RegExp; forceDice: string; trance: string; technique: string };
   /**
    * Extra dice on every unarmed attack while it lasts. `dice` reads them from the band; `type` names
    * them on the effect.
@@ -49,10 +50,11 @@ export const POWER_BUFFS: Record<string, PowerBuff> = {
   // additional 1d6 points of damage if the attack hits." "Special: You can spend a Force Point to deal
   // an additional 2d6 points of damage on your next attack." Combat Trance: "you gain the Force
   // Power's bonus on attack rolls on your first melee attack made each round until the end of the
-  // encounter. If you do not attack in a round, this effect ends."
+  // encounter. If you do not attack in a round, this effect ends." Improved Battle Strike: "you can apply
+  // the bonus to attack rolls and damage rolls for all attacks made during a full attack action."
   "Battle Strike": {
     selectors: ["attack.all"], bonusType: "force", pattern: /\+(\d+) Force bonus on your next attack roll/,
-    next: { rounds: 1, dice: /additional (\d+d6) points of damage/, forceDice: "2d6", trance: "Combat Trance" },
+    next: { rounds: 1, dice: /additional (\d+d6) points of damage/, forceDice: "2d6", trance: "Combat Trance", technique: "Improved Battle Strike" },
   },
   // "Until the start of your next turn, all your Unarmed melee attacks deal +1d6 points of fire
   // damage." Worn gloves leave an attack unarmed (Bryan, 2026-12-10: "unarmed and gloves both count

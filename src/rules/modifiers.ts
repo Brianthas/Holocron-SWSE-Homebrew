@@ -10,6 +10,8 @@ export interface Modifier {
   against?: readonly string[];
   /** From an effect on the creature itself, which ends, and not from an item it has. An NPC's typed number leaves it on top (rules/npc.ts). */
   temporary?: true;
+  /** The id of that effect, so a roll's popup can tell which effect a row is from (apps/roll-popup.ts). */
+  effect?: string;
 }
 
 export interface Breakdown {

@@ -11,6 +11,7 @@
   .num { font-family: var(--hc-font-num); font-variant-numeric: tabular-nums; }
   .note, .hint { font-size: 12px; font-weight: 400; color: var(--hc-muted); }
   .hint { margin: 0; }
+  .hint.denial { margin-top: 6px; color: var(--hc-text); }
 
   h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 14px 0 2px; padding-bottom: 4px; border: 0; border-bottom: 1px solid var(--hc-accent-line); font: 700 15px var(--hc-font-display); color: var(--hc-text); }
   h3 .num { font-size: 16px; color: var(--hc-accent-text); }

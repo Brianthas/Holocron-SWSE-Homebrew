@@ -2,6 +2,7 @@ import { buffDice, buffValue, POWER_BUFFS } from "../config/power-buffs.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isCombatant } from "../data/actor/kinds.ts";
 import { withDice } from "../rules/attacks.ts";
+import { landed } from "./dice3d.ts";
 import type { PowerFlag } from "./force.ts";
 
 /**
@@ -9,16 +10,21 @@ import type { PowerFlag } from "./force.ts";
  * (Battle Strike) also carries its damage dice until an attack uses them (`dice`), and `used` once
  * one has. With Combat Trance (`trance`) it carries the rounds it was cast in and last attacked in,
  * and `melee` once re-armed for the first melee attack of a round; `ended` when a round passes with
- * no attack.
+ * no attack. With Improved Battle Strike (`improved`) a full attack keeps it: `during` from that
+ * attack's first swing until the turn ends or Full Attack is switched off.
  */
 export interface BuffFlag {
   message: string; name: string;
   dice?: string | null; used?: boolean;
   trance?: boolean; castRound?: number | null; attackedRound?: number | null; melee?: boolean; ended?: boolean;
+  improved?: boolean; during?: boolean;
 }
 
 // fvtt-types gives a stored effect and ActiveEffect.Implementation different `changes` types; only getFlag is read.
 const flagOf = (effect: object) => (effect as { getFlag(scope: string, key: string): unknown }).getFlag("holocron", "powerBuff") as BuffFlag | undefined;
+/** An attack has used the buff: a reroll or a Force Point no longer changes it. */
+const begun = (effect: object): boolean => { const f = flagOf(effect); return f?.used === true || f?.during === true; };
+const has = (actor: Actor.Implementation, type: "talent" | "feature", name: string): boolean => actor.items.some((i) => i.type === type && i.name === name);
 const buffOf = (actor: Actor.Implementation, name: string) => actor.effects.filter((e) => flagOf(e)?.name === name);
 /**
  * The started combat the actor fights in. Not game.combat: that is the combat the tracker shows
@@ -55,8 +61,9 @@ function turnToCome(actor: Actor.Implementation): boolean {
  * A next-attack buff lasts `next.rounds` rounds and ends at the caster's turn end once they have
  * passed (core's rounds duration with expiry "turnEnd": cast in round 1, it ends at the caster's turn
  * end in round 2). Its name carries the band's dice, with the Force Point option's added once spent
- * (`power.boosted`). With the `trance` talent, cast in combat, it lasts the encounter (rulings.md, The Force). A reroll
- * after an attack used it changes nothing.
+ * (`power.boosted`). With the `trance` talent, cast in combat, it lasts the encounter (rulings.md, The Force); with the
+ * `technique`, a full attack keeps it. One use gets one of the two: with both, Combat Trance unless its card
+ * says otherwise (`power.improved`). A reroll after an attack used it changes nothing.
  *
  * A buff with `expiry` "turnStart" ends at the start of the caster's next turn (out of combat, when
  * world time advances). An unarmed one (Convection) carries no bonus, only the band's dice, named on
@@ -77,10 +84,10 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
   const value = flag.reached.length && (!buff.against || against.length) ? buffValue(buff, text) : null;
   const existing = buffOf(actor, flag.name);
   const mine = existing.find((e) => flagOf(e)?.message === message.id);
-  if (mine && flagOf(mine)?.used) return;
+  if (mine && begun(mine)) return;
   const others = existing.filter((e) => e !== mine && !(buff.against && e.active)).map((e) => e.id ?? "");
   if (others.length) await actor.deleteEmbeddedDocuments("ActiveEffect", others);
-  const form = buff.form && flag.reached.length && actor.items.some((i) => i.type === "talent" && i.name === buff.form?.talent) ? buff.form : null;
+  const form = buff.form && flag.reached.length && has(actor, "talent", buff.form.talent) ? buff.form : null;
   if (value === null && !form) {
     if (mine) await mine.delete();
     return;
@@ -98,11 +105,15 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
   const banded = next || unarmed ? buffDice(buff, text) : null;
   const dice = next && banded && flag.boosted ? withDice(banded, next.forceDice) : banded;
   // The talent lasts "until the end of the encounter": out of combat the power's own duration applies.
-  const trance = Boolean(next && combatOf(actor) && actor.items.some((i) => i.type === "talent" && i.name === next.trance));
+  const technique = Boolean(next && has(actor, "feature", next.technique));
+  const trance = Boolean(next && combatOf(actor) && has(actor, "talent", next.trance) && !(technique && flag.improved));
+  // Between the two the flags and the duration differ, so the effect is made again, from when the first was.
+  const was = mine && next && (flagOf(mine)?.trance === true) !== trance ? (mine.toObject() as unknown as { start: { round: number | null } }).start : null;
   const powerBuff: BuffFlag = {
     message: message.id ?? "", name: flag.name,
     ...(next || unarmed ? { dice } : {}),
-    ...(trance ? { trance, castRound: combatRound(actor), attackedRound: null } : {}),
+    ...(trance ? { trance, castRound: was?.round ?? combatRound(actor), attackedRound: null } : {}),
+    ...(technique && !trance ? { improved: true } : {}),
   };
   const rounds = next?.rounds ?? (buff.expiry === "nextTurnEnd" && !turnToCome(actor) ? 1 : 0);
   const duration = trance || flag.extended ? { expiry: "combatEnd" }
@@ -113,11 +124,12 @@ export async function syncBuff(actor: Actor.Implementation, message: ChatMessage
     img: power.img,
     duration,
     // Core counts a duration in rounds from `start`, taken from game.combat unless given.
-    ...(mine ? {} : { start: castStart(actor) }),
+    ...(was ? { start: was } : mine ? {} : { start: castStart(actor) }),
     flags: { holocron: { powerBuff } },
     system: { changes },
   };
-  if (mine) await mine.update(data as never);
+  if (was) await mine?.delete();
+  if (mine && !was) await mine.update(data as never);
   else await actor.createEmbeddedDocuments("ActiveEffect", [data] as never);
 }
 
@@ -132,34 +144,47 @@ export const nextAttackBuffs = (actor: Actor.Implementation, category: string): 
     return Boolean(f && POWER_BUFFS[f.name]?.next && e.active && (!f.melee || category === "melee"));
   }) as ActiveEffect.Implementation[];
 
-/**
- * The active unarmed buffs (Convection) on an unarmed attack, by name, with their dice. None for any
- * other weapon. They are not used up.
- */
-export function unarmedBuffs(actor: Actor.Implementation, weapon: { unarmed?: boolean }): { names: string[]; dice: string[] } {
-  if (weapon.unarmed !== true) return { names: [], dice: [] };
-  const flags = actor.effects.contents.flatMap((e): BuffFlag[] => {
-    const f = flagOf(e);
-    return f && POWER_BUFFS[f.name]?.unarmed && e.active && f.dice ? [f] : [];
-  });
-  return { names: flags.map((f) => f.name), dice: flags.map((f) => f.dice ?? "") };
-}
+/** A power's extra damage dice, by the power's name. */
+export interface BuffDice { label: string; dice: string }
+
+/** The dice these buffs add. A Combat Trance buff that has come back has none. */
+export const diceOf = (buffs: readonly object[]): BuffDice[] =>
+  buffs.flatMap((e) => { const f = flagOf(e); return f?.dice ? [{ label: f.name, dice: f.dice }] : []; });
+
+/** The dice of the active unarmed buffs (Convection) on an unarmed attack. None for any other weapon. They are not used up. */
+export const unarmedBuffs = (actor: Actor.Implementation, weapon: { unarmed?: boolean }): BuffDice[] =>
+  weapon.unarmed === true ? diceOf(actor.effects.filter((e) => Boolean(e.active && POWER_BUFFS[flagOf(e)?.name ?? ""]?.unarmed))) : [];
+
+/** Whether a full attack keeps the buff for its next swing (Improved Battle Strike). */
+export const keptInFullAttack = (effect: object): boolean => flagOf(effect)?.improved === true;
+
+/** What using a next-attack buff up writes. */
+const SPENT = { disabled: true, "flags.holocron.powerBuff.dice": null, "flags.holocron.powerBuff.used": true };
 
 /**
- * After an attack card: each buff it used switches off and gives up its dice. A Combat Trance buff
+ * After an attack card: each buff it used switches off and gives up its dice, or with Improved Battle
+ * Strike, in a swing of a full attack (`full`), stays to the end of this turn. A Combat Trance buff
  * notes the round of every attack the caster makes; one it used comes back for the next round's first
  * melee attack (onTranceRound).
  */
-export async function spendNextAttack(actor: Actor.Implementation, used: readonly ActiveEffect.Implementation[]): Promise<void> {
+export async function spendNextAttack(actor: Actor.Implementation, used: readonly ActiveEffect.Implementation[], full = false): Promise<void> {
   const round = combatRound(actor);
   for (const effect of actor.effects) {
     const f = flagOf(effect);
     if (!f || !POWER_BUFFS[f.name]?.next || f.ended) continue;
     const update: Record<string, unknown> = {};
     if (f.trance) update["flags.holocron.powerBuff.attackedRound"] = round;
-    if (used.includes(effect as ActiveEffect.Implementation)) Object.assign(update, { disabled: true, "flags.holocron.powerBuff.dice": null, "flags.holocron.powerBuff.used": true });
+    if (used.includes(effect as ActiveEffect.Implementation)) {
+      if (!f.improved || !full) Object.assign(update, SPENT);
+      else if (!f.during) Object.assign(update, { "flags.holocron.powerBuff.during": true, duration: { value: null, expiry: "turnEnd" } });
+    }
     if (Object.keys(update).length) await effect.update(update as never);
   }
+}
+
+/** Full Attack switched off: a buff its swings were keeping is used up. */
+export async function endFullAttackBuffs(actor: Actor.Implementation): Promise<void> {
+  for (const effect of actor.effects) if (flagOf(effect)?.during && !flagOf(effect)?.used) await effect.update(SPENT as never);
 }
 
 /**
@@ -248,7 +273,7 @@ export async function extendBuff(message: ChatMessage.Implementation): Promise<b
   if (!flag || !actor || !buffOption(flag)) return false;
   if (POWER_BUFFS[flag.name]?.against) return aimBuff(message, flag, actor);
   const mine = buffOf(actor, flag.name).find((e) => flagOf(e)?.message === message.id);
-  if (!mine || flagOf(mine)?.used) {
+  if (!mine || begun(mine)) {
     ui.notifications?.warn(mine ? `${flag.name} is already used.` : `A later ${flag.name} has replaced this one.`);
     return false;
   }
@@ -261,4 +286,42 @@ export async function extendBuff(message: ChatMessage.Implementation): Promise<b
   await syncBuff(actor, message);
   await actor.update({ system: { forcePoints: { value: left - 1 } } } as never);
   return true;
+}
+
+/**
+ * Which of Combat Trance and Improved Battle Strike this use gets, for a character with both, in combat,
+ * until an attack uses the buff: "they do not stack or chain their effects" (rulings.md, The Force).
+ * Null when there is nothing to choose.
+ */
+export function buffChoice(message: ChatMessage.Implementation, flag: PowerFlag): { now: string; other: string } | null {
+  const next = POWER_BUFFS[flag.name]?.next, actor = message.speakerActor as Actor.Implementation | null;
+  if (!next || !actor || !combatOf(actor) || !has(actor, "talent", next.trance) || !has(actor, "feature", next.technique)) return null;
+  const mine = buffOf(actor, flag.name).find((e) => flagOf(e)?.message === message.id);
+  if (!mine || begun(mine)) return null;
+  return flagOf(mine)?.improved ? { now: next.technique, other: next.trance } : { now: next.trance, other: next.technique };
+}
+
+/** Changes that choice to the other one. */
+export async function switchBuff(message: ChatMessage.Implementation): Promise<void> {
+  const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
+  const actor = message.speakerActor as Actor.Implementation | null;
+  if (!flag || !actor) return;
+  const choice = buffChoice(message, flag);
+  if (!choice) {
+    ui.notifications?.warn(`${flag.name} is already used.`);
+    return;
+  }
+  await message.update({ "flags.holocron.power.improved": choice.other === POWER_BUFFS[flag.name]?.next?.technique } as never);
+  await syncBuff(actor, message);
+}
+
+/**
+ * A next-attack buff made, used or gone: its power card shows whether there is still a choice, and is drawn
+ * before the effect exists, so it is drawn again. Hooked to an effect's create, update and delete.
+ */
+export async function onBuffChange(effect: ActiveEffect.Implementation): Promise<void> {
+  const f = flagOf(effect), message = f && POWER_BUFFS[f.name]?.next ? game.messages?.get(f.message) : undefined;
+  if (!message) return;
+  await landed(message);
+  void ui.chat?.updateMessage(message);
 }

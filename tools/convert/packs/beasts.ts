@@ -10,7 +10,7 @@ import type { AbilityKey } from "../../../src/config/abilities.ts";
 import { REFLEX_SIZE_MODIFIER, TOKEN_SQUARES, type SizeKey } from "../../../src/config/sizes.ts";
 import type { SkillKey } from "../../../src/config/skills.ts";
 import { abilityMod } from "../../../src/rules/abilities.ts";
-import { averageRolls, NATURAL_WEAPONS, naturalDice, npcFirstHp, npcHitDie, npcLevelBonus } from "../../../src/rules/npc.ts";
+import { averageRolls, damageEntry, NATURAL_WEAPONS, naturalDice, npcFirstHp, npcHitDie, npcLevelBonus } from "../../../src/rules/npc.ts";
 import { attachEffect, bonus } from "../lib/changes.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { heldItem, readPack, type ActorDoc, type OutputDoc, type Report } from "../lib/pack.ts";
@@ -114,7 +114,10 @@ export function convertBeasts(packs: ReadonlyMap<string, OutputDoc[]>, report: R
 
     for (const w of b.weapons) {
       const weapon = own(w.name, "weapon", weaponSystem(b, w));
-      if (w.damage) typedDamage[weapon._id] = w.damage.replace("+", " + ");
+      if (!w.damage) continue;
+      const damage = damageEntry(w.damage);
+      if (damage) typedDamage[weapon._id] = damage;
+      else report.problem(PACK, source, `${w.name}: "${w.damage}" is not damage`);
     }
     for (const t of b.traits) {
       const shared = BLOCKS.traits[t.name];

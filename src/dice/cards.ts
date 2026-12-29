@@ -13,7 +13,7 @@ import { POWER_CHECKS } from "../config/power-checks.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
 import { armorProficient } from "../rules/proficiency.ts";
-import { buffOption, extendBuff } from "./buffs.ts";
+import { buffChoice, buffOption, extendBuff, switchBuff } from "./buffs.ts";
 import { landed } from "./dice3d.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
 import { concentrationLive, kineticResult, onKineticAction, promptLive, type Concentration, type KineticPrompt } from "../kinetic/power.ts";
@@ -197,6 +197,7 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
   else if (["maintain", "let-end", "concentrate", "drop"].includes(action)) await onKineticAction(message, action);
   else if (action === "willing") await toggleWilling(message);
   else if (action === "extend") await extendBuff(message);
+  else if (action === "switch-buff") await switchBuff(message);
   else if (action === "deny") await denyDexterity(message, button.dataset["uuid"] ?? "");
   else if (action === "extend-denial") await extendDenial(message);
   else if (action === "strike") await strikeFromPower(message, button.dataset["weapon"] ?? "");
@@ -295,14 +296,20 @@ function strikeButtons(message: ChatMessage.Implementation, flag: PowerFlag): st
 
 /**
  * A buff power's option (Dark Rage's extension, Battle Strike's dice, Prescience's creatures), for the
- * caster's owners (dice/buffs.ts), after a line naming the creatures a buff is used on.
+ * caster's owners (dice/buffs.ts), after a line naming the creatures a buff is used on. With Combat Trance and
+ * Improved Battle Strike, also which of the two this use gets.
  */
 function extendButton(message: ChatMessage.Implementation, flag: PowerFlag): string {
   const against = POWER_BUFFS[flag.name]?.against && flag.reached.length ? flag.against ?? [] : null;
   const line = against ? `<div class="hint">${against.length ? `Against ${escape(against.map((t) => t.name).join(" and "))}.` : "No target yet. Target the creature, then press."}</div>` : "";
   const label = buffOption(flag);
-  if (!label || !message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return line;
-  return `${line}<div class="btns"><button type="button" class="btn" data-hc="extend">${escape(label)}</button></div>`;
+  if (!message.speakerActor?.isOwner || !message.canUserModify(game.user, "update")) return line;
+  const choice = buffChoice(message, flag);
+  const buttons = [
+    ...(label ? [`<button type="button" class="btn" data-hc="extend">${escape(label)}</button>`] : []),
+    ...(choice ? [`<button type="button" class="btn" data-hc="switch-buff">Use ${escape(choice.other)} instead</button>`] : []),
+  ].join("");
+  return `${line}${choice ? `<div class="hint">This use gets ${escape(choice.now)}.</div>` : ""}${buttons ? `<div class="btns">${buttons}</div>` : ""}`;
 }
 
 /**

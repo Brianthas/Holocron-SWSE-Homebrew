@@ -10,13 +10,14 @@ import { HolocronEffectModel } from "./effects/model.ts";
 import { addHealthLabels } from "./health-labels.ts";
 import { onChatContextOptions, onControlToken, onReactionChange, renderCard } from "./dice/cards.ts";
 import { onReactionMessage, onTurnChange, resetDueling } from "./dice/reaction.ts";
-import { onTranceRound } from "./dice/buffs.ts";
+import { onBuffChange, onTranceRound } from "./dice/buffs.ts";
 import { registerTray } from "./dice/tray.ts";
 import { onCombatEnd } from "./dice/force.ts";
 import { registerFlanking } from "./dice/flanking.ts";
 import { onOpportunityTurn, resetOpportunities } from "./dice/opportunity.ts";
 import { CompendiumBrowser, registerBrowserSettings } from "./apps/browser.ts";
 import { registerSabersWindow } from "./kinetic/sabers-window.ts";
+import { registerRollPopup } from "./apps/roll-popup.ts";
 import { registerKinetic } from "./kinetic/power.ts";
 import { registerCompanions } from "./companions.ts";
 import { registerSabers } from "./kinetic/sabers.ts";
@@ -119,6 +120,7 @@ Hooks.once("init", () => {
   register("kinetic combat", () => {
     registerKinetic();
     registerSabersWindow();
+    registerRollPopup();
   });
   register("flanking", () => registerFlanking(redrawAttacks));
   register("conditions", registerConditions);
@@ -160,6 +162,7 @@ Hooks.once("init", () => {
   // Combat Trance: Battle Strike's bonus comes back each round, or ends (dice/buffs.ts).
   register("combat trance", () => {
     Hooks.on("combatTurnChange", (combat: Combat.Implementation, previous: { round?: number | null }, current: { round?: number | null }) => void onTranceRound(combat, previous, current));
+    for (const name of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) Hooks.on(name as never, ((effect: ActiveEffect.Implementation) => void onBuffChange(effect)) as never);
   });
   register("combat end", () => {
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => void onCombatEnd(combat));

@@ -31,7 +31,7 @@ interface Change {
   condition?: string;
   against?: string[];
   /** Core sets this to the change's ActiveEffect (active-effect.mjs); a transferred effect's parent is its item. */
-  effect?: { name?: string; parent?: { system?: unknown; documentName?: string } | null };
+  effect?: { id?: string | null; name?: string; parent?: { system?: unknown; documentName?: string } | null };
 }
 type Target = { system?: unknown; name?: string };
 
@@ -96,6 +96,7 @@ function applyBonus(target: Target, change: Change, options?: { replacementData?
     condition: change.condition || null,
     ...(change.against?.length ? { against: change.against } : {}),
     ...lasting(change),
+    ...(lasting(change).temporary && change.effect?.id ? { effect: change.effect.id } : {}),
   });
 }
 

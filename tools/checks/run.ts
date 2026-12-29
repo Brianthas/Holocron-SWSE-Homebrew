@@ -53,7 +53,7 @@ if (page.includes("= __PACK_COUNTS__")) page = page.replace("= __PACK_COUNTS__",
 if (page.includes("= __BEASTS__")) page = page.replace("= __BEASTS__", () => `= ${JSON.stringify(beasts())}`);
 // The pack probe embeds every compendium item and the sheet check drives every control; the
 // others answer well inside a minute.
-const report = JSON.parse((await evaluate(page, ["packs", "beasts", "sheet", "browser", "cards", "powers", "items", "feat-sheet", "power-sheet"].includes(name) ? 300000 : 60000)) as string) as Report;
+const report = JSON.parse((await evaluate(page, ["packs", "popup-buffs", "beasts", "sheet", "browser", "cards", "powers", "items", "feat-sheet", "power-sheet"].includes(name) ? 300000 : 60000)) as string) as Report;
 
 if (report.refused) {
   console.error(`${name}: refused: ${report.refused}; open the holocron-testing world first`);

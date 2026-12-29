@@ -7,6 +7,11 @@
   spends a Force Point for 2d20; Flanking and Attack of Opportunity are there too. The button shows the total and Enter
   rolls it. The card then rolls the damage as it was set; Shift+click on it opens the damage again. Shift+click on Attack
   or Damage rolls with no popup. An NPC is the other way round: a click rolls, Shift opens the popup.
+  - What the attack uses up whatever is switched (Battle Strike, a denied Dexterity bonus) has no switch and says so.
+  - A bonus typed but not added counts when the roll is made. One that is no number or dice keeps the popup open.
+- Improved Battle Strike: during a full attack Battle Strike's bonus and dice stay for every attack. With Combat Trance as
+  well, the power's card has a button to pick which one the use gets.
+- Chat cards: a long button wraps instead of stretching the card past the chat's width.
 - NPCs: one sheet for beasts, nonheroic people, droids and bosses with class levels, with two tabs, Play and Talents &
   Feats. "Built as" sets which rules work out its hit points, Defenses, base attack, damage and skills from its level,
   size and scores (docs/rulings.md, NPCs). With class levels, each class has its own level buttons, and Force Points,

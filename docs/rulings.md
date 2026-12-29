@@ -338,6 +338,17 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   attack rolls on your first melee attack made each round until the end of the encounter. If you do
   not attack in a round, this effect ends." Out of combat there is no encounter for it to last, so
   the power's own duration applies.
+- **Battle Strike is used by the next attack, whatever it is, and cannot be held back** (Bryan, 2026-12-28: "its
+  always next attack."): "Gain a +1 Force bonus on your next attack roll made before the end of your next turn".
+- **Improved Battle Strike keeps the bonus and the dice for a whole full attack**: "When you use the battle strike
+  power, you can apply the bonus to attack rolls and damage rolls for all attacks made during a full attack action."
+  (The Force Unleashed Campaign Guide). It ends with that turn, or when Full Attack is switched off. An Attack of
+  Opportunity and a Force power's own attack are no part of a full attack. The Force Point's 2d6 stay with the
+  rest of the dice (my reading).
+- **Combat Trance and Improved Battle Strike are one or the other** (Bryan, 2026-12-28: "they do not stack or chain
+  their effects with improved battle strike, so one or the other."). Each use of Battle Strike gets one of them. A
+  character with both picks on its card, until an attack uses it; it starts on Combat Trance. Out of combat Combat
+  Trance does nothing, so Improved Battle Strike applies.
 - **Extended Force Grip: 18 squares** (Bryan, 2026-12-09: "force grip is 18 squares with the
   technique"). The errata cuts Force Grip's base range to 6 squares; the technique's printed 18
   stands.

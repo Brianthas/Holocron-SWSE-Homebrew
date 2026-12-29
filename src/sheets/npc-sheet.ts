@@ -160,7 +160,6 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       })),
       allSkills: this.#allSkillsShown, skillCount: SKILL_KEYS.length,
       companions: game.user.isGM ? (game.actors.filter((a) => a.type === "character") as Actor.Implementation[]).toSorted(byName).map((a) => ({ id: a.id, name: a.name, selected: a.id === npc.companionOf })) : null,
-      companion: Boolean(npc.companionOf),
       biography: { source: s.details.biography ?? "", enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(s.details.biography ?? "", { relativeTo: actor }) },
     });
   }

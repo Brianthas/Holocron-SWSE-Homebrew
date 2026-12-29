@@ -1,5 +1,6 @@
 import type { CharacterModel } from "../data/actor/character.ts";
-import { castStart } from "../dice/buffs.ts";
+import { isCombatant } from "../data/actor/kinds.ts";
+import { castStart, combatOf, endFullAttackBuffs } from "../dice/buffs.ts";
 import type { FullAttackPicks } from "../rules/full-attack.ts";
 import { inTurn } from "../sheets/in-turn.ts";
 
@@ -7,6 +8,12 @@ const effectsOf = (actor: Actor.Implementation) => actor.effects.filter((e) => e
 
 /** The full attack under way, or undefined. */
 export const fullAttackEffect = (actor: Actor.Implementation) => effectsOf(actor).find((e) => e.active);
+
+/** Whether an attack made now is a swing of a full attack: it is on, and in combat it is the character's turn. The switch stays on until the next turn starts. */
+export function inFullAttack(actor: Actor.Implementation): boolean {
+  const combat = combatOf(actor);
+  return Boolean(fullAttackEffect(actor)) && (!combat || Boolean(combat.combatant && isCombatant(combat.combatant, actor)));
+}
 
 const changesFor = (actor: Actor.Implementation) => {
   const { penalty } = (actor.system as CharacterModel).fullAttackPlan;
@@ -23,6 +30,7 @@ export async function toggleFullAttack(actor: Actor.Implementation): Promise<voi
     const on = fullAttackEffect(actor);
     const old = effectsOf(actor).map((e) => e.id ?? "");
     if (old.length) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
+    if (on) await endFullAttackBuffs(actor);
     if (on || (actor.system as CharacterModel).fullAttackPlan.attacks < 2) return;
     await actor.createEmbeddedDocuments("ActiveEffect", [{
       name: "Full Attack",
@@ -41,7 +49,9 @@ export async function pickFullAttack(actor: Actor.Implementation, picks: Partial
     await actor.update({ system: { fullAttack: picks } } as never);
     const on = fullAttackEffect(actor);
     if (!on) return;
-    if ((actor.system as CharacterModel).fullAttackPlan.attacks < 2) await on.delete();
-    else await on.update({ system: { changes: changesFor(actor) } } as never);
+    if ((actor.system as CharacterModel).fullAttackPlan.attacks < 2) {
+      await on.delete();
+      await endFullAttackBuffs(actor);
+    } else await on.update({ system: { changes: changesFor(actor) } } as never);
   });
 }

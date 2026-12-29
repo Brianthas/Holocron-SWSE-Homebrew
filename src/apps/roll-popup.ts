@@ -1,8 +1,11 @@
 import { accentOf, applyAccent } from "../appearance.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
-import { damageRowsFor, type AttackChoices, type AttackFlag } from "../dice/attack.ts";
+import { denialsUsed } from "../dice/against.ts";
+import { damageRowsFor, userTargets, type AttackChoices, type AttackFlag } from "../dice/attack.ts";
+import { keptInFullAttack, nextAttackBuffs, type BuffFlag } from "../dice/buffs.ts";
 import { FLANKING, flankingSwitch, flankingUsed } from "../dice/flanking.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
+import { inFullAttack } from "../effects/full-attack.ts";
 import { beaten, damageOf, rowEntry, rowsOf, rowTotal, type DamageRows, type DiceRow, type RollRow } from "../rules/roll-rows.ts";
 import { signed } from "../sheets/breakdown.ts";
 import { dialogWindow } from "./window.ts";
@@ -35,7 +38,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["holocron", "hc-roll"],
     position: { width: 420 },
     actions: { add: RollPopup.#add, drop: RollPopup.#drop, critical: RollPopup.#critical },
-    form: { handler: RollPopup.#roll, closeOnSubmit: true, submitOnChange: false },
+    form: { handler: RollPopup.#roll, closeOnSubmit: false, submitOnChange: false },
   };
 
   static override PARTS = {
@@ -78,17 +81,34 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
 
+  /**
+   * What the attack uses up whatever is switched (rulings.md, The Force: Battle Strike), by effect id and by
+   * power name, with the note its rows carry in place of a switch.
+   */
+  #used(): Map<string, string> {
+    if (this.#spec.section !== "attack") return new Map();
+    const full = !this.#opportunity && inFullAttack(this.actor);
+    return new Map(nextAttackBuffs(this.actor, (this.weapon.system as unknown as WeaponData).category).flatMap((e): [string, string][] => {
+      const note = full && keptInFullAttack(e) ? "on every attack of this full attack" : "used by this attack";
+      return [[e.id ?? "", note], [(e.getFlag("holocron", "powerBuff") as BuffFlag).name, note]];
+    }));
+  }
+
   override async _prepareContext() {
     const { attack, versus, damage } = this.#rows();
     const system = this.actor.system as CharacterModel, attacks = this.#spec.section === "attack";
+    const used = this.#used();
     const flat = (section: Section, rows: RollRow[]) => {
       const under = beaten(rows);
       return rows.map((r) => ({
-        key: `${section}:${r.id}`, dom: `${this.id}-${section}-${r.id.slugify({ strict: true })}`, label: r.label, on: r.on, added: r.added, value: signed(r.value), locked: false,
-        note: under.has(r.id) ? `${r.type ?? ""}, does not stack` : [r.type, r.condition].filter(Boolean).join(", "), under: under.has(r.id),
+        key: `${section}:${r.id}`, dom: `${this.id}-${section}-${r.id.slugify({ strict: true })}`, label: r.label, on: r.on, added: r.added, value: signed(r.value), locked: used.has(r.effect ?? ""),
+        note: [r.type, under.has(r.id) ? "does not stack" : r.condition, used.get(r.effect ?? "")].filter(Boolean).join(", "), under: under.has(r.id),
       }));
     };
-    const dice = damage.dice.map((d) => ({ key: `dice:${d.id}`, dom: `${this.id}-dice-${d.id.slugify({ strict: true })}`, label: d.label, on: d.on, added: d.added, value: d.base ? d.dice : `+${d.dice}`, note: "", locked: d.base === true, under: false }));
+    const dice = damage.dice.map((d) => {
+      const note = d.added || d.base ? undefined : used.get(d.label);
+      return { key: `dice:${d.id}`, dom: `${this.id}-dice-${d.id.slugify({ strict: true })}`, label: d.label, on: d.on, added: d.added, value: d.base ? d.dice : `+${d.dice}`, note: note ?? "", locked: d.base === true || note !== undefined, under: false };
+    });
     const box = (section: Section) => ({
       section, name: this.#draft[`${section}-name`] ?? "", value: this.#draft[`${section}-value`] ?? "", example: section === "damage" ? "+2, 1d6" : "+2",
       types: TYPES.map((value) => ({ value, label: value || "untyped", selected: value === (this.#draft[`${section}-type`] ?? "") })),
@@ -97,6 +117,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     const { formula } = damageOf(damage);
     return {
       rootId: this.id, attacks,
+      denials: attacks ? denialsUsed(this.actor, userTargets().map((t) => t.actor?.uuid ?? "")).map((d) => d.flag.name) : [],
       attack: { rows: flat("attack", attack), own: box("attack") }, damage: { rows: [...dice, ...flat("damage", damage.flat)], own: box("damage") },
       opportunity: this.#spec.card ? null : { on: this.#opportunity },
       point: attacks && system.forcePointsPerDay.total > 0 ? { on: this.#twice && points > 0, left: points } : null,
@@ -144,17 +165,34 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     if (this.rendered) void this.render();
   }
 
-  #addRow(section: Section): void {
+  /** What is typed in a section's own row, or null with a warning when it is no number or dice. */
+  #typed(section: Section): ReturnType<typeof rowEntry> {
     const typed = this.#draft[`${section}-value`] ?? "", entry = rowEntry(typed, section === "damage");
-    if (!entry) {
-      ui.notifications?.warn(section === "damage" ? `A number or dice, like +2 or 1d6; "${typed}" is neither.` : `A number, like +2 or -1; "${typed}" is not.`);
-      return;
-    }
+    if (!entry) ui.notifications?.warn(section === "damage" ? `A number or dice, like +2 or 1d6; "${typed}" is neither.` : `A number, like +2 or -1; "${typed}" is not.`);
+    return entry;
+  }
+
+  #put(section: Section, entry: NonNullable<ReturnType<typeof rowEntry>>): void {
     const label = this.#draft[`${section}-name`]?.trim() || "Other", id = `own-${foundry.utils.randomID()}`;
     if ("dice" in entry) this.#added.dice.push({ id, label, dice: entry.dice, on: true, added: true });
     else this.#added[section].push({ id, label, value: entry.value, type: this.#draft[`${section}-type`] || null, on: true, added: true });
     for (const box of ["name", "value", "type"]) delete this.#draft[`${section}-${box}`];
+  }
+
+  #addRow(section: Section): void {
+    const entry = this.#typed(section);
+    if (!entry) return;
+    this.#put(section, entry);
     void this.render();
+  }
+
+  /** Before a roll: what is typed and not added yet counts too. False when any of it is no number or dice, with nothing added. */
+  #addTyped(): boolean {
+    const sections = (["attack", "damage"] as const).filter((s) => (s === "damage" || this.#spec.section === "attack") && this.#draft[`${s}-value`]?.trim());
+    const entries = sections.map((s) => ({ section: s, entry: this.#typed(s) }));
+    if (entries.some((e) => !e.entry)) return false;
+    for (const { section, entry } of entries) if (entry) this.#put(section, entry);
+    return true;
   }
 
   static #add(this: RollPopup, _event: PointerEvent, target: HTMLElement): void {
@@ -175,15 +213,18 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   static async #roll(this: RollPopup): Promise<void> {
+    if (!this.#addTyped()) return;
     const { attack, versus, damage } = this.#rows();
-    if (this.#spec.section === "damage") return this.#answer({ damage: { crit: this.#spec.card?.crit === true, rows: damage } });
-    this.#answer({ attack: {
+    if (this.#spec.section === "damage") this.#answer({ damage: { crit: this.#spec.card?.crit === true, rows: damage } });
+    else this.#answer({ attack: {
       parts: rowTotal(attack, versus), damage, opportunity: this.#opportunity, twice: this.#twice,
       flanking: attack.some((r) => r.id === FLANKING.label && r.on),
     } });
+    await this.close();
   }
 
   static async #critical(this: RollPopup): Promise<void> {
+    if (!this.#addTyped()) return;
     this.#answer({ damage: { crit: true, rows: this.#rows().damage } });
     await this.close();
   }
@@ -192,6 +233,17 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onClose(options as never);
     this.#resolve(null);
   }
+}
+
+/**
+ * An open popup follows its user's targets: they decide which denied Dexterity bonus the attack uses. The
+ * hook fires for every user, once a token.
+ */
+export function registerRollPopup(): void {
+  const redraw = foundry.utils.debounce(() => {
+    for (const app of foundry.applications.instances.values()) if (app instanceof RollPopup) app.redrawAttacks();
+  }, 50);
+  Hooks.on("targetToken", (user: User.Implementation) => { if (user.isSelf) redraw(); });
 }
 
 /** Opens the popup, in place of one still open for the same roll. */

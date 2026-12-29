@@ -3,7 +3,8 @@ import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
 import { damageOf, damageRows, type DamageRows } from "../rules/roll-rows.ts";
-import { nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffFlag } from "./buffs.ts";
+import { inFullAttack } from "../effects/full-attack.ts";
+import { diceOf, nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffDice, type BuffFlag } from "./buffs.ts";
 import { attackAgainst, defenseAgainst, denialsUsed, dexterityLost, spendDenials } from "./against.ts";
 import { kineticOf } from "../kinetic/sabers.ts";
 import { KINETIC_COMBAT, kineticPoint } from "../rules/kinetic-combat.ts";
@@ -50,7 +51,7 @@ export interface AttackFlag {
   twice?: boolean;
   /** What this attack used (Battle Strike, a denied Dexterity bonus), by power, and the dice they add to its damage. */
   buffs?: string[];
-  buffDice?: string[];
+  buffDice?: BuffDice[];
   /** The damage half of the attack's popup as it was left, which the damage card rolls (apps/roll-popup.ts). */
   damage?: DamageRows;
 }
@@ -117,7 +118,7 @@ export const cardHtml = async (title: string, tags: string[], roll: Roll, extra 
   </div>`;
 
 /** The current user's targets, as token documents. */
-const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets].map((t) => t.document as TokenDocument.Implementation);
+export const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets].map((t) => t.document as TokenDocument.Implementation);
 
 /**
  * Rolls a weapon attack against each target's Reflex Defense (rules/damage.ts attackOutcome): the
@@ -175,11 +176,11 @@ export async function rollAttack(
   });
 
   // Next-attack buffs (Battle Strike): their bonus is in the roll already; their dice go on the card.
-  // Unarmed buffs (Convection) add their dice to an unarmed attack and stay.
+  // Unarmed buffs (Convection) add their dice to an unarmed attack and stay; one switched off in the popup is not on the card.
   const used = floating ? [] : nextAttackBuffs(actor, redirectFrom ? "ranged" : data.category);
-  const lasting = unarmedBuffs(actor, redirectFrom ? {} : data);
-  const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.names, ...denials.map((d) => d.flag.name)];
-  const buffDice = [...used.flatMap((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).dice ?? []), ...lasting.dice];
+  const lasting = unarmedBuffs(actor, redirectFrom ? {} : data).filter((b) => !choices || choices.damage.dice.some((d) => d.on && !d.added && d.label === b.label));
+  const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.map((b) => b.label), ...denials.map((d) => d.flag.name)];
+  const buffDice = [...diceOf(used), ...lasting];
   const type = damageTypeOf(data);
   const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
@@ -201,7 +202,8 @@ export async function rollAttack(
     flags: { holocron: { attack: flag } },
   } as never);
   if (message) {
-    await spendNextAttack(actor, used);
+    // A power's own attack, an Attack of Opportunity and a bolt sent back are no swing of a full attack.
+    await spendNextAttack(actor, used, !opportunity && !strike && !redirectFrom && inFullAttack(actor));
     await spendDenials(denials);
     if (opportunity) await spendOpportunity(actor);
     if (twice) await actor.update({ system: { forcePoints: { value: system.forcePoints.value - 1 } } } as never);
@@ -224,9 +226,7 @@ export function damageRowsFor(
   const damage = system.damageFor(data, {
     opportunity: seizes, ...(strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {}),
   });
-  const buffs = (next ? nextAttackBuffs(actor, data.category) : []).map((e) => e.getFlag("holocron", "powerBuff") as BuffFlag), lasting = unarmedBuffs(actor, data);
-  const more = attack ? (attack.buffDice ?? []).map((dice) => ({ label: "Force power", dice }))
-    : [...buffs.flatMap((b) => (b.dice ? [{ label: b.name, dice: b.dice }] : [])), ...lasting.dice.map((dice, i) => ({ label: lasting.names[i] ?? "", dice }))];
+  const more = attack ? attack.buffDice ?? [] : [...(next ? diceOf(nextAttackBuffs(actor, data.category)) : []), ...unarmedBuffs(actor, data)];
   return damageRows(damage, name, [...system.weaponExtraDice(data, seizes), ...(strike?.dice ? [{ label: strike.power, value: strike.dice }] : [])],
     [...(strike?.otherDice ? [{ label: strike.power, dice: strike.otherDice }] : []), ...more]);
 }

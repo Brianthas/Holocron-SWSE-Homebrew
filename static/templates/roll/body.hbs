@@ -28,6 +28,7 @@
   {{#if attacks}}
   <h3>Attack <span class="num">{{total}}</span></h3>
   <div class="rows" data-section="attack">{{#each attack.rows}}{{> row}}{{/each}}</div>
+  {{#each denials}}<p class="hint denial">{{this}}: used by this attack</p>{{/each}}
   {{> own attack.own}}
   {{/if}}
   <h3>Damage <span class="num">{{formula}}</span></h3>
