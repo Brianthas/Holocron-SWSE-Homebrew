@@ -50,6 +50,7 @@
     "verify:conditions": "node tools/checks/run.ts conditions",
     "verify:full-attack": "node tools/checks/run.ts full-attack",
     "verify:roll-popup": "node tools/checks/run.ts roll-popup",
+    "verify:criticals": "node tools/checks/run.ts criticals",
     "verify:popup-buffs": "node tools/checks/run.ts popup-buffs",
     "verify:popup-options": "node tools/checks/run.ts popup-options",
     "verify:npc":"node tools/checks/run.ts npc",

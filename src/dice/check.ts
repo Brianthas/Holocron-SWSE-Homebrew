@@ -5,7 +5,7 @@ import { isCombatant } from "../data/actor/kinds.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { firstAidDc, firstAidTo, healingSkill, healTo } from "../rules/resources.ts";
 import { highest } from "../rules/swaps.ts";
-import { cardHtml, labelledFormula } from "./attack.ts";
+import { cardHtml, chatMode, labelledFormula } from "./attack.ts";
 import { askCheckEntry, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
@@ -52,7 +52,7 @@ export async function rollCheck(
   if (spend) await actor.update({ system: { forcePoints: { value: system.forcePoints.value - 1 } } } as never);
   const flag: CheckFlag = { skill: key, advantage: spend, other, total: roll.total ?? 0, formula, modifier };
   const custom = card?.(roll.total ?? 0);
-  const tags = [...(spend ? ["Force Point"] : []), ...(custom?.tags ?? []), ...(entry === "foundry" ? [] : [TABLE_TAG])];
+  const tags = [...(spend ? ["Force Point"] : []), ...(custom?.tags ?? ["Skill check"]), ...(entry === "foundry" ? [] : [TABLE_TAG])];
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
@@ -60,7 +60,7 @@ export async function rollCheck(
     content: await cardHtml(custom?.title ?? SKILLS[key].label, tags, roll, custom?.extra ?? ""),
     // Core's own initiative rolls carry this flag; Dice So Nice reads it to hide the tracker's number until the dice land.
     flags: { ...(key === "initiative" && { core: { initiativeRoll: true } }), holocron: { check: flag, ...custom?.flags } },
-  } as never);
+  } as never, chatMode());
   if (key === "initiative") await setInitiative(actor, roll.total ?? 0);
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }
@@ -125,8 +125,9 @@ export async function useSecondWind(actor: Actor.Implementation): Promise<ChatMe
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
     flavor: `Second Wind: heals ${after - before} (${before} to ${after})`,
+    content: await cardHtml("Second Wind", ["Swift Action"], roll),
     flags: { holocron: { secondWind: { before, after, rolled: roll.total ?? 0 } } },
-  } as never);
+  } as never, chatMode());
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }
 
@@ -184,6 +185,6 @@ export async function firstAid(actor: Actor.Implementation): Promise<ChatMessage
     flavor: "First Aid",
     content: await cardHtml("First Aid", [skill, ...(entered ? [TABLE_TAG] : [])], roll, result),
     flags: { holocron: { firstAid: { before, after, over: answer.over, dc } } },
-  } as never);
+  } as never, chatMode());
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }

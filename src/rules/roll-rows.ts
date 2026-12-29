@@ -1,4 +1,5 @@
 import { addDice, withDice, type Damage } from "./attacks.ts";
+import { largerDice } from "./criticals.ts";
 import { total, type Breakdown, type Modifier } from "./modifiers.ts";
 
 /**
@@ -9,10 +10,10 @@ import { total, type Breakdown, type Modifier } from "./modifiers.ts";
 /** A flat term. `id` is its label and which one of that label it is, so its switch keeps when the rest is worked out again. */
 export interface RollRow extends Modifier { id: string; on: boolean; added?: true }
 /**
- * Dice of a damage roll. `base` are the weapon's own, which cannot be switched off. `copies`: how many times the
+ * Dice of a damage roll. `base` are the weapon's own, which cannot be switched off; `sized` are more of their size. `copies`: how many times the
  * talent that gives them was taken, all on one row.
  */
-export interface DiceRow { id: string; label: string; dice: string; on: boolean; condition?: string; copies?: number; base?: true; added?: true }
+export interface DiceRow { id: string; label: string; dice: string; on: boolean; condition?: string; copies?: number; base?: true; sized?: true; added?: true }
 export interface DamageRows { dice: DiceRow[]; flat: RollRow[] }
 
 const numbered = () => {
@@ -62,13 +63,13 @@ export function damageRows(
   // Damage typed over is one set of dice, whatever it was made of (rules/npc.ts, typedDamage).
   const given = damage.own === undefined ? extra.filter((e) => e.condition) : extra;
   const fewer = given.reduce((n, e) => (typeof e.value === "number" && e.value < 0 ? n + e.value : n), 0);
-  const joined = new Map<string, { label: string; condition?: string | undefined; n: number; faces: string; copies: number }>();
+  const joined = new Map<string, { label: string; condition?: string | undefined; n: number; faces: string; copies: number; sized: boolean }>();
   for (const { label, value, condition } of given) {
     const [n, size] = typeof value === "number" ? [value, null] : value.split("d");
     if (Number(n) < 0) continue;
     const key = [label, condition, size].join("|"), row = joined.get(key);
     if (row) Object.assign(row, { n: row.n + Number(n), copies: row.copies + 1 });
-    else joined.set(key, { label, condition, n: Number(n), faces: size ?? faces, copies: 1 });
+    else joined.set(key, { label, condition, n: Number(n), faces: size ?? faces, copies: 1, sized: !size });
   }
   // Typed damage with no dice has its number in the place of the dice, and a flat total of 0.
   const flat = damage.flat.total === total(damage.flat.applied).total ? rowsOf(damage.flat) : [];
@@ -76,7 +77,7 @@ export function damageRows(
     dice: [
       { id: id(weapon), label: weapon, dice: damage.own === undefined ? damage.dice : addDice(damage.own, fewer), on: true, base: true },
       ...[...joined.values()].map((e): DiceRow => ({
-        id: id(e.label), label: e.label, dice: `${e.n}d${e.faces}`, on: !e.condition, ...(e.condition ? { condition: e.condition } : {}), ...(e.copies > 1 ? { copies: e.copies } : {}),
+        id: id(e.label), label: e.label, dice: `${e.n}d${e.faces}`, on: !e.condition, ...(e.condition ? { condition: e.condition } : {}), ...(e.copies > 1 ? { copies: e.copies } : {}), ...(e.sized ? { sized: true } : {}),
       })),
       ...more.map((m): DiceRow => ({ id: id(m.label), label: m.label, dice: m.dice, on: true })),
     ],
@@ -91,6 +92,18 @@ export function damageOf({ dice, flat }: DamageRows): { formula: string; flat: B
   const base = dice.find((d) => d.base)?.dice ?? "0";
   return { formula: dice.filter((d) => d.on && !d.base).map((d) => d.dice).reduce(withDice, `${base}${numbers}`), flat: sum };
 }
+
+/** The rows of an unarmed critical with Tae-Jitsu Training: the attack's own dice one step larger. */
+export const largerRows = ({ dice, flat }: DamageRows): DamageRows => ({ dice: dice.map((d) => (d.base || d.sized ? { ...d, dice: largerDice(d.dice) } : d)), flat });
+
+/** A label as a roll's formula takes one: square brackets would end it. */
+export const rollLabel = (label: string): string => label.replace(/\[/g, "(").replace(/\]/g, ")");
+
+const PLAIN_DICE = /^\d+(d\d+)?$/;
+
+/** Dice as a formula with what each set is from: "2d8[Lightsaber] + 1d6[Sentinel Strike]". Damage typed over can be several sets. */
+export const labelledDice = (dice: readonly { label: string; dice: string }[]): string =>
+  dice.map((d) => `${PLAIN_DICE.test(d.dice) ? d.dice : `(${d.dice})`}[${rollLabel(d.label)}]`).join(" + ");
 
 /**
  * What is typed for a row of one's own: "2", "+2", "-1", or for damage dice as well, "2d6". Null for

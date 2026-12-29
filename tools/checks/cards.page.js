@@ -1,4 +1,4 @@
-/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Combat, Hooks, MouseEvent, Event, document, setTimeout, MessageChannel, getComputedStyle */
+/* global game, canvas, ui, foundry, CONFIG, Actor, Scene, Combat, ChatMessage, Roll, Hooks, MouseEvent, Event, document, setTimeout, MessageChannel, getComputedStyle */
 // Attack and damage cards (mockup 2), evaluated inside the running client by tools/checks/run.ts.
 // The dice are forced through CONFIG.Dice.randomUniform (core maps a value u to the face
 // ceil((1 - u) * faces), dice.mjs:366) and put back afterwards. Every result is read off the chat
@@ -122,13 +122,18 @@ const shown = async (message) => {
   await ui.chat.updateMessage(message);
   return ui.chat.element.querySelector(`.message[data-message-id="${message.id}"]`);
 };
-const rows = (el) => [...el.querySelectorAll(".dmg-row:not(.sel-row), .target")].map((r) => ({
-  text: r.querySelector("div > div, span")?.textContent.trim(),
-  result: r.querySelector(".result")?.textContent.trim(),
-  n: r.querySelector(".dmg-final")?.textContent.trim(),
-  chips: [...r.querySelectorAll(".dchip")].map((c) => c.textContent.trim()),
-  button: r.querySelector("button")?.textContent.trim() ?? null,
-}));
+const rows = (el) => {
+  const lines = [...(el?.querySelectorAll(".dmg-row:not(.sel-row), .target") ?? [])], out = el?.querySelector(".res .out");
+  // One target alone has no line: it stands beside the total.
+  const alone = out?.querySelector(".result:not(.accent)") && ![undefined, "No target"].includes(out.querySelector(".sub")?.textContent) ? [out] : [];
+  return (lines.length ? lines : alone).map((r) => ({
+    text: (r === out ? [".sub", ".why", ".gm-only"].map((s) => r.querySelector(s)?.textContent.trim() ?? "").join(" ") : r.querySelector("div > div, span")?.textContent.trim()),
+    result: r.querySelector(".result")?.textContent.trim(),
+    n: r.querySelector(".dmg-final")?.textContent.trim(),
+    chips: [...r.querySelectorAll(".dchip")].map((c) => c.textContent.trim()),
+    button: r.querySelector("button")?.textContent.trim() ?? null,
+  }));
+};
 const press = async (el, selector, hook = "updateChatMessage") => {
   const done = waitHook(hook);
   const button = el.querySelector(selector);
@@ -171,7 +176,7 @@ try {
     d1.rolls[0]?.total === 17 && r[0]?.n === "17" && r[0].chips.includes("Battle Armor DR 2: bypassed by lightsabers") && r[0].button === "Apply"
     && r[1]?.n === "0" && r[1].chips.includes("Miss: no damage") && r[1].button === null,
     { total: d1.rolls[0]?.total, rows: r });
-  check("with no token selected, the selected row asks for one", el.querySelector(".sel-row")?.textContent.includes("Select a token on the canvas"), { row: el.querySelector(".sel-row")?.textContent.trim() });
+  check("with targets and no token selected, nothing asks for one", !el.querySelector(".sel-row") && !el.textContent.includes("Select a token"), { body: el.querySelector(".hc-body")?.textContent.trim() });
 
   // 3. Apply: temporary hit points first (5), then 12 from 30. Undo gives both back.
   await press(el, `button[data-hc="apply"][data-uuid="${tokenOf(trooper).document.uuid}"]`);
@@ -203,6 +208,48 @@ try {
     && r[1]?.n === String(g) && r[2]?.n === "0" && r[2].chips.includes(`Miss: half (${g} to ${Math.floor(g / 2)})`) && r[2].chips.includes("Droid: immune to Stun")
     && el.querySelector('button[data-hc="apply-all"]'),
     { total: g, rows: r });
+
+  // The card's look: its head, and the list a click opens.
+  target(trooper);
+  const look = await attack("Lightsaber", reflex(trooper) - saberBonus);
+  const folded = (card) => ({ open: !card.querySelector(".sum").hidden, says: [".res", ".more"].map((s) => card.querySelector(s).getAttribute("aria-expanded")).join() });
+  const head = look.el.querySelector(".message-header"), art = head.querySelector(".hc-art");
+  check("the head: the speaker's name, the weapon, what it is, and with no picture of its own the speaker's face; Foundry's flavor line and roll are not shown",
+    head.querySelector(".message-sender").textContent.trim() === "Cards Attacker" && head.querySelector(".card-title h4").textContent === "Lightsaber" && [...head.querySelectorAll(".tag:not(.quiet)")].map((t) => t.textContent).join() === "Melee attack,Energy"
+    && art.matches(".face") && art.getAttribute("src") === head.querySelector(".hc-token").getAttribute("src") && [".flavor-text", ".dice-roll"].every((s) => getComputedStyle(look.el.querySelector(s)).display === "none"),
+    { head: head.textContent.replace(/\s+/g, " ").trim(), art: art.getAttribute("src") });
+  const list = () => [...look.el.querySelectorAll(".sum > div")].map((d) => [d.querySelector("span").firstChild.textContent, Number(d.querySelector("b").textContent)]);
+  const parts = list(), closed = folded(look.el);
+  look.el.querySelector(".res").click();
+  const opened = folded(look.el);
+  look.el = await shown(look.message);
+  const kept = folded(look.el);
+  look.el.querySelector(".more").click();
+  const shut = folded(look.el);
+  check("a click on the result opens every die and bonus, which add up to the total; it stays open when the card is drawn again, and a click on its row closes it",
+    !closed.open && closed.says === "false,false" && opened.open && opened.says === "true,true" && kept.open && !shut.open && shut.says === "false,false"
+    && parts[0][0] === "1d20" && parts.at(-1)[0] === "Total" && parts.at(-1)[1] === look.message.rolls[0].total && parts.slice(0, -1).reduce((n, [, v]) => n + v, 0) === parts.at(-1)[1] && parts.length > 2,
+    { closed, opened, kept, shut, parts });
+
+  // Nothing targeted: no verdict, and the damage waits for a token.
+  target();
+  const bareAttack = await attack("Lightsaber", 12);
+  const bareOut = [".word", ".sub"].map((s) => bareAttack.el.querySelector(`.out ${s}`)?.textContent);
+  const bareDamage = await shown(await press(bareAttack.el, 'button[data-hc="damage"]', "createChatMessage"));
+  check("with nothing targeted the attack reads vs Reflex, No target, and its damage asks for a token", bareOut.join() === "vs Reflex,No target" && bareDamage.querySelector(".hc-body")?.textContent.trim() === "Select a token to apply this damage to it" && !bareDamage.querySelector(".dmg-row"),
+    { out: bareOut, body: bareDamage.querySelector(".hc-body")?.textContent.trim() });
+
+  // A card from before the list: no labels on its dice, no damage before the critical, no picture.
+  const before = await new Roll("(3d8 + 2) * 2").evaluate();
+  const stored = await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor: attacker }), rolls: [before], flavor: "Lightsaber damage",
+    content: `<div class="holocron holocron-card"><div class="card-title"><h4>Lightsaber damage</h4><div class="tags"><span class="tag type-energy">Energy</span><span class="tag">Critical</span></div></div>${await before.render()}<div class="hc-extra"></div><div class="hc-live"></div></div>`,
+    flags: { holocron: { damage: { weapon: "Lightsaber", type: "Energy", group: "lightsabers", halfOnMiss: false, total: before.total, crit: true, attackId: null, targets: [{ name: "Cards Scout", uuid: tokenOf(scout).document.uuid, outcome: "crit" }], applied: [], selected: null } } },
+  });
+  const past = await shown(stored), old1 = rows(past)[0];
+  check("a critical from before gets the new look: its title, the damage before the critical, its sum, and Apply",
+    past.querySelector(".message-header h4:not(.message-sender)")?.textContent === "Lightsaber damage" && past.querySelector(".x2")?.textContent === `${before.total / 2} x2Critical` && past.querySelector(".total")?.textContent === String(before.total)
+    && [...past.querySelectorAll(".sum > div > span")].map((s) => s.firstChild.textContent).join() === "3d8,Modifier,Before the critical,Critical,Total" && old1?.n === String(before.total) && old1.button === "Apply", { row: old1, times: past.querySelector(".x2")?.textContent });
 
   // Without Armor Proficiency the same card gives the trooper no DR; with the feat back, it does.
   await trooper.items.getName("Armor Proficiency").delete();
@@ -270,13 +317,14 @@ try {
     synthetic().system.hp.value === 20 && el.querySelector('[data-hc="apply-selected"]'), { token: synthetic().system.hp.value });
   canvas.tokens.releaseAll();
 
-  // 8. Critical from the sheet: the whole result doubles.
+  // 8. Critical from the sheet: the whole result doubles, and the card gives the damage before it.
   const p2 = await askAndRoll("crit", 6, 6, 6);
   el = await shown(p2.message);
   const tags = [...el.querySelectorAll(".card-title .tag")].map((t) => t.textContent.trim());
-  check("Critical doubles the whole result: (18 + DEX) x 2, tagged Critical",
-    p2.message.rolls[0]?.total === (18 + attacker.system.scores.dex.mod) * 2 && tags.includes("Critical"),
-    { total: p2.message.rolls[0]?.total, formula: p2.message.rolls[0]?.formula, tags });
+  const once = 18 + attacker.system.scores.dex.mod, times = el.querySelector(".x2")?.textContent.replace(/\s+/g, " ").trim();
+  check("Critical doubles the whole result: (18 + DEX) x 2, titled Critical damage, with the damage before it beside the total",
+    p2.message.rolls[0]?.total === once * 2 && tags.includes("Critical damage") && times === `${once} x2Critical` && el.querySelector(".total")?.textContent === String(once * 2),
+    { total: p2.message.rolls[0]?.total, formula: p2.message.rolls[0]?.formula, tags, times });
 
   // 9. A natural 20 at the droid: Critical on the attack card, and its damage card doubles.
   target(droid);
@@ -368,7 +416,7 @@ try {
   const after4 = rows(a4el), dmg4 = rows(el);
   check(`Force Point reroll of a missed attack to a natural 20: both targets Critical, tagged "Rerolled, was ${was4}", one Force Point spent; the damage card's rows turn to Hit (17, Apply), not doubled`,
     entry && before4.every((r) => r.result === "Miss" && r.n === "0") && after4.every((r) => r.result === "Critical") && tagsOf(a4el).includes(`Rerolled, was ${was4}`)
-    && fp() === fp4 - 1 && a4el.querySelector('[data-hc="damage"]')?.textContent.trim() === "Roll critical damage" && a4el.querySelector(".hc-live .hint")?.textContent.includes(REROLL)
+    && fp() === fp4 - 1 && a4el.querySelector('[data-hc="damage"]')?.textContent.trim() === "Roll critical damage" && !a4el.textContent.includes("Right-click")
     && dmg4[0]?.result === "Hit" && dmg4[0].n === "17" && dmg4[0].button === "Apply" && d4.rolls[0].total === 17,
     { entry: Boolean(entry), before: before4, after: after4, damage: dmg4, tags: tagsOf(a4el), fp: [fp4, fp()] });
 
@@ -380,7 +428,7 @@ try {
   sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${lift.id}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
   const p4 = await created;
   let pel = await shown(p4);
-  const bandsOf = (card) => [...card.querySelectorAll(".bands tr")].map((tr) => tr.className);
+  const bandsOf = (card) => [...card.querySelectorAll(".ladder .band")].map((b) => (b.matches(".top") ? "reached" : b.matches(".met") ? "cleared" : "dim"));
   const b1 = bandsOf(pel), powerTotal = p4.rolls[0].total;
   entry = await menuEntry(pel);
   force(20, 20 - utf);
@@ -452,7 +500,7 @@ try {
     entry = await menuEntry(cel);
     entry?.click();
     await pollFor(() => thrown.length > 1, 1000);
-    const flying = { total: c4.rolls[0].total, text: (await shown(c4)).querySelector(".dice-total")?.textContent.trim(), fp: fp(), thrown: [...thrown], offered: Boolean(entry) };
+    const flying = { total: c4.rolls[0].total, text: (await shown(c4)).querySelector(".res .total")?.textContent.trim(), fp: fp(), thrown: [...thrown], offered: Boolean(entry) };
     updated = waitHook("updateChatMessage", (m) => m.id === c4.id);
     land?.(true);
     await updated;
@@ -878,6 +926,34 @@ try {
   game.user.targets.forEach((t) => t.setTarget(false, { releaseOthers: false }));
 }
 check("every forced die was used", forced.length === 0, { left: forced.length });
+
+// The privacy picked under the chat log reaches every card.
+const mode = game.settings.get("core", "messageMode"), privacy = [];
+try {
+  await jedi.sheet.render({ force: true });
+  const saber = jedi.items.find((i) => i.type === "weapon");
+  const post = async (press) => {
+    const made = waitHook("createChatMessage");
+    press();
+    const { whisper, blind } = await made;
+    return { whisper: [...whisper], blind };
+  };
+  for (const to of ["gm", "blind", "self", "public"]) {
+    await game.settings.set("core", "messageMode", to);
+    const find = (selector) => jedi.sheet.element.querySelector(selector);
+    const attack = await post(() => rollNow(find(`[data-action="attack"][data-item-id="${saber.id}"], [data-item-id="${saber.id}"] [data-action="attack"]`)));
+    const button = () => document.querySelector(`.chat-message[data-message-id="${game.messages.contents.at(-1).id}"] [data-hc="damage"]`);
+    for (const end = Date.now() + 5000; !button() && Date.now() < end;) await tick();
+    privacy.push({ to, attack, damage: await post(() => button().click()), check: await post(() => rollNow(find('[data-action="rollSkill"][data-skill="stealth"]'))) });
+  }
+} finally {
+  await game.settings.set("core", "messageMode", mode);
+  await jedi.sheet.close();
+}
+const gms = game.users.filter((u) => u.isGM).map((u) => u.id);
+const sent = { gm: { whisper: gms, blind: false }, blind: { whisper: gms, blind: true }, self: { whisper: [game.user.id], blind: false }, public: { whisper: [], blind: false } };
+check("an attack, its damage and a skill check go to whom the chat's privacy mode says",
+  privacy.length === 4 && privacy.every((p) => [p.attack, p.damage, p.check].every((m) => JSON.stringify(m) === JSON.stringify(sent[p.to]))), privacy);
 await sheet.close();
 return JSON.stringify({ world: game.world.id, build: globalThis.CONFIG?.HOLOCRON?.buildId, results });
 })();

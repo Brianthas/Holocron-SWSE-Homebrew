@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+- New chat cards. The head shows the picture of the weapon or power, or the speaker's own, in the speaker's accent. Under it
+  are the d20, the total and what it did: Hit, Miss, Critical, the DC reached. The cards follow the interface's theme,
+  dark or light, and cards already in the log take the new look.
+  - A click on the result opens Rolls and bonuses: every die and every bonus with its source.
+  - One target stands beside the total, several have a line each. With nothing targeted the card says "vs Reflex, No target".
+  - Critical damage shows the damage before it and the multiplier beside the total, like 30 x2, then 60.
+  - A Force power's DC that was reached is written out. The others are one line each until clicked.
+  - Rests, Second Wind, First Aid and items sent to chat have the same head.
+- Critical hits past a natural 20 at double damage. Triple Crit's x3 counts for the weapon group it was taken for. Vaapad, Extended Critical Range and Echani Expertise widen the range; a roll in it that misses is a miss.
+  Critical Strike, Flèche and Knowledge is Power are rows in the popup, off until ticked. Any hit on a Dying target is a
+  critical, Tempered Aggression's is judged by its margin, and Tae-Jitsu Training's larger die counts.
+  - Both krayt dragons' Triple Crit is for Simple Weapons, which their natural weapons are.
+- Attacks, damage, checks, Second Wind, First Aid and items sent to chat follow the privacy picked under the chat log
+  (Private to GMs, Blind, Self). They went to everyone before. A private attack asks for Block or Deflect only of those
+  who can read its card.
+- A feat or talent for one weapon is for one weapon group. Triple Crit and Brutal Attack ask for the group, as Weapon
+  Focus does. Accurate Blow, Flurry Attack, Mandalorian Ferocity, Twin Attack and Withdrawal Strike store the group they
+  are taken for. The bonus dice of Brutal Attack, Accurate Blow and Mandalorian Ferocity count for that group alone.
+- A beast can take a weapon group feat for its natural weapons.
 - Attack and Damage open a popup on a character. Every bonus is a row with a switch, a conditional one off to start with,
   and a bonus that does not stack says so. Rows of your own take a number, or dice for damage, with a bonus type. A tick
   spends a Force Point for 2d20; Flanking and Attack of Opportunity are there too. The button shows the total and Enter
@@ -168,7 +187,7 @@
   half, to the token you control, through that token's own DR and immunity, and to an unlinked
   token's own actor. Applying needs ownership of the target and of the card, so a player applies to
   their own character from their own card and the GM to anyone. A critical doubles the whole
-  result. Cards follow chat's light theme.
+  result.
 - A weapon with several damage types (Blaster Pistol: Energy or Stun) shows its type as a button on
   Play; a click switches to the next, and attack and damage cards use it.
 - Force Point reroll (mockup 2): right-click a check, power or attack card, "Spend a Force Point:
@@ -177,7 +196,7 @@
   warns and changes nothing. A power's bands, an attack's per-target results and an Initiative
   score follow the new total, and so do the unapplied rows of a damage card already rolled from the
   attack (a new natural 20 reads as a hit there, since its damage was rolled already). Offered to
-  the card's speaker's owners; the card says so under the roll.
+  the card's speaker's owners.
 - Sheet settings (mockup 1): a gear in the sheet's title bar, for the owner and the GM. Accent
   colour (six presets or any colour), portrait shape (round, square, token), and "Enter my own roll
   results". The accent colours the sheet, with black or white text on it, whichever contrasts more
@@ -275,8 +294,7 @@
   Makashi Riposte's half damage on a miss. Saber Swarm and Rising Whirlwind count Attack 1 of 2 and
   2 of 2; the button goes once the power's attacks are made. Twin Strike and Rising Whirlwind need
   two Lightsabers in hands. Movement, pushes, the disarm attempt, Sarlacc Sweep's secondary damage,
-  Tempered Aggression's critical by margin, Rising Whirlwind's bonus hit points, Lightsaber Form
-  talent riders and each power's Force Point option stay as text on the card.
+  Rising Whirlwind's bonus hit points, Lightsaber Form talent riders and each power's Force Point option stay as text on the card.
 - Battle Strike puts "Battle Strike +1, Nd6" on the caster at DC 15, 20 or 25 (1d6, 2d6, 3d6). The
   caster's next attack, from the sheet or a power card, takes the +1 Force bonus and a "Battle
   Strike" tag, and its damage card adds the dice; the attack uses the effect up. Unused, it ends at
@@ -398,8 +416,7 @@
   and dark, and on chat cards: they use a darker or lighter shade of the accent. Header bands, buttons
   and stripes keep the exact colour. Pale yellow text on a chat card could hardly be read. Trained
   marks and filled pips have an outline in the same shade.
-- Chat cards have darker hit, miss, critical, damage type and note colours, for chat's parchment. The
-  light sheet's green, amber and orange are darker too.
+- The light sheet's green, amber and orange are darker.
 - The Languages card asks for a character's trade language with "Choice not set" until one is picked,
   in Play mode too. A species whose own language is Galactic Basic, Huttese or Ryl (Human, Hutt and
   Twi'lek among them) speaks only that one, and below INT 10 there is none to pick. One picked earlier
@@ -561,9 +578,8 @@
   list after the first, marked "Taken, can repeat", up to its limit where it has one. It hid every taken talent.
 - Savage Attack, Twin Weapon Style, Dash and Blast and the talents that move a character in a full attack are
   played from their text.
-- Nothing stops a character that cannot act from rolling. Talents and powers that give a condition, bonuses
-  against a flat-footed target (Sneak Attack, Cunning Attack), and an attack on a Dying character being a
-  critical hit are played from their text.
+- Nothing stops a character that cannot act from rolling. Talents and powers that give a condition are played
+  from their text.
 - Feats, talents and species traits that put one statistic in place of another now count: 47 of them, which were
   text only. For Defenses: Force of Personality, Idealist, Strength of Conviction (Will), Predictive Defense, Battle
   Precognition, Intuit Danger (Reflex), Resilient Strength, Body Control (Fortitude). Fight Through Pain

@@ -14,13 +14,9 @@
 // and dark redefines it. Foundry puts the user's theme class on <body> and a sheet's own theme class
 // on the window, so a window set to light stays light inside a dark interface.
 
-.holocron {
-  --hc-accent: #7b4fd6;
-  --hc-on-accent: #ffffff;
+@mixin light {
   // The accent as text or an icon: its own hue, dark enough for 4.5:1 on every light sheet background.
   --hc-accent-text: oklch(from var(--hc-accent) min(l, 0.44) c h);
-  --hc-accent-soft: color-mix(in oklab, var(--hc-accent) 16%, transparent);
-  --hc-accent-line: color-mix(in oklab, var(--hc-accent) 55%, var(--hc-border));
 
   --hc-bg: #eef0f5;
   --hc-surface: #ffffff;
@@ -38,16 +34,9 @@
   --hc-tag-energy: #1f6fbf;
   --hc-tag-stun: #3a52b8;
   --hc-tag-physical: #7a5f2c;
-
-  --hc-font-body: "Roboto", system-ui, sans-serif;
-  --hc-font-display: "Chakra Petch", "Roboto", sans-serif;
-  --hc-font-num: "Roboto Mono", ui-monospace, monospace;
 }
 
-// Chat cards keep the light set: core draws every chat message on light parchment, whatever the
-// interface theme (templates/sidebar/tabs/chat/log.hbs and notifications.hbs, chat-popout.mjs).
-.theme-dark .holocron:not(.theme-light, .holocron-card),
-.holocron.theme-dark {
+@mixin dark {
   --hc-accent-text: oklch(from var(--hc-accent) max(l, 0.76) c h);
 
   --hc-bg: #0e111a;
@@ -68,18 +57,33 @@
   --hc-tag-physical: #c9b28a;
 }
 
-// Chat's parchment is darker than any sheet background, and a card's rows tint it further, so a card's
-// text colours are darker than the light set's.
-.holocron.holocron-card {
-  --hc-accent-text: oklch(from var(--hc-accent) min(l, 0.38) c h);
-  --hc-muted: #484f61;
-  --hc-success: #005d22;
-  --hc-failure: #9f1208;
-  --hc-critical: #754400;
-  --hc-tag-energy: #004e9b;
-  --hc-tag-stun: #3046ab;
-  --hc-tag-physical: #664b16;
+// A chat card's result rows are tinted, so these text colours are darker than the light set's.
+@mixin light-card {
+  @include light;
+  --hc-failure: #b52f22;
+  --hc-muted: #535a6d;
+  --hc-tag-energy: #1b63ad;
+  --hc-tag-physical: #6d5425;
 }
+
+.holocron {
+  --hc-accent: #7b4fd6;
+  --hc-on-accent: #ffffff;
+  --hc-accent-soft: color-mix(in oklab, var(--hc-accent) 16%, transparent);
+  --hc-accent-line: color-mix(in oklab, var(--hc-accent) 55%, var(--hc-border));
+  @include light;
+
+  --hc-font-body: "Roboto", system-ui, sans-serif;
+  --hc-font-display: "Chakra Petch", "Roboto", sans-serif;
+  --hc-font-num: "Roboto Mono", ui-monospace, monospace;
+}
+.holocron-message { @include light-card; }
+
+.theme-dark .holocron:not(.theme-light),
+.holocron.theme-dark { @include dark; }
+
+// Chat is part of the interface, which has a theme of its own; <body> has the one for windows.
+#interface.theme-light .holocron-message { @include light-card; }
 
 // F1 debug sheet. Foundry's .window-content does not scroll, so the body is the bounded scroller.
 .holocron.debug-sheet {
@@ -126,27 +130,6 @@
     }
   }
 }
-
-// Force power card in chat: mockup 2's band table. Chat sits outside .holocron, so the tokens are
-// not there; the chat-card slice brings the speaker's accent.
-.holocron-power {
-  display: grid;
-  gap: 6px;
-  margin-top: 6px;
-
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-  .tag { border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.8; }
-  .hint { margin: 0; font-size: 12px; opacity: 0.8; }
-  .bands { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  .bands tr { background: none; }
-  .bands td { padding: 4px 6px; border-top: 1px solid color-mix(in oklab, currentColor 20%, transparent); }
-  .bands td:first-child { font-weight: 700; width: 52px; white-space: nowrap; }
-  .bands tr.reached td { background: color-mix(in oklab, #7b4fd6 22%, transparent); font-weight: 600; }
-  .bands tr.dim td { opacity: 0.55; }
-}
-
-// A table in a text sent to chat: core breaks words anywhere, which split "15" over two lines.
-.holocron-item table { overflow-wrap: normal; word-break: normal; }
 
 .holocron-breakdown {
   table {

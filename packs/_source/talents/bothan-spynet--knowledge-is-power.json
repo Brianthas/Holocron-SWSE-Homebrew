@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "cFTlDXJB2G6376zm",
+      "_key": "!items.effects!Y6JDgjf2H8cSc9Zf.cFTlDXJB2G6376zm",
+      "name": "Knowledge is Power",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "critical.range.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against the target you designated"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

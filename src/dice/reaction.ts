@@ -80,7 +80,8 @@ const promptKey = (attackId: string, target: string) => `${attackId}:${target}`;
 
 /**
  * Hooked to createChatMessage: an attack card raises the prompts, once its 3D dice have landed; a
- * reaction card closes the others.
+ * reaction card closes the others. The prompt names the attack's total, so a private attack raises it only for who may
+ * read the card.
  */
 export async function onReactionMessage(message: ChatMessage.Implementation): Promise<void> {
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
@@ -88,7 +89,7 @@ export async function onReactionMessage(message: ChatMessage.Implementation): Pr
     void open.get(promptKey(reaction.attackId, reaction.target))?.close();
     return;
   }
-  if (!message.getFlag("holocron", "attack")) return;
+  if (!message.getFlag("holocron", "attack") || !message.isContentVisible) return;
   await landed(message);
   // Read after the dice land: another owner may have answered, or the attack been rerolled.
   const flag = message.getFlag("holocron", "attack") as AttackFlag | undefined;
@@ -144,7 +145,7 @@ export async function react(message: ChatMessage.Implementation, flag: AttackFla
   const penalty = duelingPenalty(uses, shiiCho);
   const dc = totalAgainst(flag, target);
   const card = await rollCheck(actor, "useTheForce", {
-    terms: penalty ? [{ label: `Dueling Stance, used ${uses} times${shiiCho ? " (Shii-Cho)" : ""}`, value: -penalty }] : [],
+    terms: penalty ? [{ label: `Dueling Stance, used ${uses} ${uses === 1 ? "time" : "times"}${shiiCho ? " (Shii-Cho)" : ""}`, value: -penalty }] : [],
   }, (total) => ({
     title: `Dueling Stance: ${kind}`, tags: ["Reaction"], extra: "", flavor: `Dueling Stance: ${kind}`,
     flags: { reaction: { attackId, target: target.uuid, kind, dc, success: negates(total, dc), soresuUsed: false } satisfies ReactionFlag },

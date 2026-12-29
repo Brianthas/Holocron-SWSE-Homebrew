@@ -162,7 +162,7 @@ try {
   await until(() => live(hit)?.querySelector('[data-hc="damage"]'));
   force(8, 2, 2, 2);
   const dealt = await card("damage", () => click(live(hit).querySelector('[data-hc="damage"]')));
-  check("its card rolls the damage as it was left, with no popup: 3d8 of 2 + 3 + 2 - 1 = 10", dealt.rolls[0].formula === "3d8 + 3 + 2 - 1" && dealt.rolls[0].total === 10 && !popups().length, { formula: dealt.rolls[0].formula, total: dealt.rolls[0].total });
+  check("its card rolls the damage as it was left, with no popup: 3d8 of 2 + 3 + 2 - 1 = 10", dealt.rolls[0].formula === "3d8[Lightsaber] + 3[DEX] + 2[Half heroic level] - 1[Other]" && dealt.rolls[0].total === 10 && !popups().length, { formula: dealt.rolls[0].formula, total: dealt.rolls[0].total });
 
   // Shift on the card opens the damage half again.
   await open(() => click(live(hit).querySelector('[data-hc="damage"]'), { shiftKey: true }));
@@ -172,7 +172,7 @@ try {
   force(8, 1, 1, 1, 1);
   const more = await card("damage", submit);
   await closed();
-  check("and rolls what is switched there, on the same attack", more.rolls[0].formula === "4d8 + 3 + 2 - 1" && more.getFlag("holocron", "damage").attackId === hit.id, { formula: more.rolls[0].formula });
+  check("and rolls what is switched there, on the same attack", more.rolls[0].formula === "3d8[Lightsaber] + 1d8[Extra Die] + 3[DEX] + 2[Half heroic level] - 1[Other]" && more.getFlag("holocron", "damage").attackId === hit.id, { formula: more.rolls[0].formula });
 
   // A natural 20: the card doubles, and so does its popup.
   await open(() => click(button(duelist, "attack", saber)));

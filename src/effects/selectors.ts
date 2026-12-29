@@ -18,6 +18,8 @@ const GRAMMAR: RegExp[] = [
   /^hp\.max$/,
   new RegExp(`^skill\\.(all|${alternatives(SKILL_KEYS)})$`),
   new RegExp(`^(attack|damage)\\.(?:opportunity\\.)?(all|melee|ranged|unarmed|group\\.(${alternatives(WEAPON_GROUP_KEYS)}))$`),
+  // The lowest natural roll that is a critical, one lower for each +1, and the damage multiplier (rules/criticals.ts).
+  new RegExp(`^critical\\.(range|multiplier)\\.(all|melee|ranged|unarmed|group\\.(${alternatives(WEAPON_GROUP_KEYS)}))$`),
   /^speed$/,
   /^healing\.received$/,
   /^forcePoints$/,
@@ -79,9 +81,10 @@ export const isGrantKind = (key: string): key is GrantKind => (GRANT_KINDS as re
  * The "flag" grants the character reads: "extendedCapacity" doubles carrying (episode-vii);
  * "ancientKnowledge" is the Rakata's smaller penalty for an unfamiliar weapon (rules/proficiency.ts);
  * "ataru" lets a Lightsaber held in two hands use DEX (rules/attacks.ts); "lightsaberDefense" is that
- * talent in use, and "jarKaiTriple" Twin Strike's change to it (rules/lightsaber-defense.ts).
+ * talent in use, and "jarKaiTriple" Twin Strike's change to it (rules/lightsaber-defense.ts); "taeJitsu" rolls
+ * an unarmed critical's damage on larger dice (rules/criticals.ts).
  */
-export const GRANT_FLAGS = ["extendedCapacity", "ancientKnowledge", "ataru", "lightsaberDefense", "jarKaiTriple"] as const;
+export const GRANT_FLAGS = ["extendedCapacity", "ancientKnowledge", "ataru", "lightsaberDefense", "jarKaiTriple", "taeJitsu"] as const;
 export type GrantFlag = (typeof GRANT_FLAGS)[number];
 /** Flags only a timed effect carries while a talent or power is in use; the bonus editor does not offer them. */
 export const USE_FLAGS: readonly GrantFlag[] = ["lightsaberDefense", "jarKaiTriple"];

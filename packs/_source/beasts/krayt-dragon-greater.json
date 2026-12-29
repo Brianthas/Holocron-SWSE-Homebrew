@@ -454,7 +454,7 @@
       "type": "feat",
       "img": "systems/holocron/icons/feats/triple-crit.webp",
       "system": {
-        "description": "<p>Choose one type of Weapon, such as a Blaster Pistol, Vibrodagger, or Lightsaber. You deal more damage on a Critical Hit with that Weapon.</p><p><b>Prerequisite:</b> Base Attack Bonus +8</p><p><b>Effect:</b> Choose one Weapon with which you are proficient. When you score a Critical Hit with the selected weapon, you deal triple damage. You may select \"Unarmed Attack\" as a Weapon for purposes of this Feat.</p><p><b>Normal:</b> A Critical Hit normally deals double damage to the target.</p><p><b>Special:</b> You can gain this Feat multiple times. The effects do not stack. Each time you take this Feat, it applies to a different Weapon. It's possible to take Triple Crit with a specific Vehicle Weapon.</p>",
+        "description": "<p>You deal more damage on a Critical Hit with the weapons of one group.</p><p><b>Prerequisite:</b> Base Attack Bonus +8</p><p><b>Effect:</b> Choose one weapon group with which you are proficient. When you score a Critical Hit with a weapon from that group, you deal triple damage. Unarmed attacks are Simple Weapons.</p><p><b>Normal:</b> A Critical Hit normally deals double damage to the target.</p><p><b>Special:</b> You can gain this Feat multiple times. The effects do not stack. Each time you take this Feat, it applies to a different weapon group.</p>",
         "prerequisite": {
           "text": "Base Attack Bonus 8",
           "nodes": {
@@ -464,11 +464,35 @@
           }
         },
         "repeatable": true,
-        "choice": "",
-        "choiceList": "",
+        "choice": "simple",
+        "choiceList": "tripleCrit",
         "action": ""
       },
-      "effects": [],
+      "effects": [
+        {
+          "_id": "LUj46DlBg5UJIbga",
+          "_key": "!actors.items.effects!bBveOjrvqH9yaz91.b0c0GOuK9JQOZRyV.LUj46DlBg5UJIbga",
+          "name": "Triple Crit",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "critical.multiplier.group.{choice}",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
       "folder": null,
       "sort": 0,
       "flags": {

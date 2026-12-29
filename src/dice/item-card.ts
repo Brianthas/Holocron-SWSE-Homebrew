@@ -3,6 +3,7 @@ import { armorPost } from "../sheets/armor-info.ts";
 import { nameWithChoice } from "../sheets/choice.ts";
 import { equipmentPost } from "../sheets/equipment-info.ts";
 import { droidSystemPost } from "../sheets/record-info.ts";
+import { chatMode, tagHtml } from "./attack.ts";
 import { powerPost } from "./force.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
@@ -22,8 +23,8 @@ export async function postItem(actor: Actor.Implementation, item: Item.Implement
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     flavor: `${escape(nameWithChoice(item))}${data.action ? ` (${escape(data.action)})` : ""}`,
-    content: `<div class="holocron-item">${POSTS[item.type]?.(item, actor) ?? data.description ?? ""}</div>`,
-    flags: { holocron: { item: { uuid: item.uuid } } },
-  } as never);
+    content: `<div class="card-title"><h4>${escape(nameWithChoice(item))}</h4><div class="tags">${data.action ? tagHtml(data.action) : ""}</div></div><div class="holocron-item">${POSTS[item.type]?.(item, actor) ?? data.description ?? ""}</div>`,
+    flags: { holocron: { item: { uuid: item.uuid }, art: item.img } },
+  } as never, chatMode());
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }

@@ -23,6 +23,10 @@ describe("change descriptions", () => {
     expect(describeChange({ key: "damage.ranged", type: "dice", value: 1, condition: "when you use it" })).toBe("+1 die of ranged damage when you use it");
     expect(describeChange({ key: "damage.group.lightsabers", type: "dice", value: "1d6" })).toBe("+1d6 damage with Lightsabers");
   });
+  it("name a critical's range and multiplier", () => {
+    expect(describeChange({ key: "critical.range.group.rifles", type: "bonus", value: 1 })).toBe("+1 critical range with Rifles");
+    expect(describeChange({ key: "critical.multiplier.group.{choice}", type: "bonus", value: 1 })).toBe("+1 critical multiplier with the chosen group");
+  });
   it("describe dice, grants and unknown keys", () => {
     expect(describeChange({ key: "damage.unarmed", type: "dice", value: 1 })).toBe("+1 die of unarmed damage");
     expect(describeChange({ key: "damage.all", type: "dice", value: 2 })).toBe("+2 dice of damage");

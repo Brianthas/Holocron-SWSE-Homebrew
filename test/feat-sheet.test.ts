@@ -89,7 +89,7 @@ describe("the bonus editor", () => {
         expect(new Set(list.map((o) => o.value)).size).toBe(list.length);
       }
     }
-    expect(options("rule").map((o) => o.value)).toEqual(["extendedCapacity", "ancientKnowledge", "ataru"]);
+    expect(options("rule").map((o) => o.value)).toEqual(["extendedCapacity", "ancientKnowledge", "ataru", "taeJitsu"]);
     expect(options("dice").every((o) => o.value.startsWith("damage."))).toBe(true);
   });
   it("offers the item's own choice only where it has one, and speed", () => {

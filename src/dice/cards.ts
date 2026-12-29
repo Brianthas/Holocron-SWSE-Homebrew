@@ -1,5 +1,4 @@
 import { askDamage } from "../apps/roll-popup.ts";
-import { accentOf, applyAccent } from "../appearance.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isStatted } from "../data/actor/kinds.ts";
 import type { NpcModel } from "../data/actor/npc.ts";
@@ -14,21 +13,28 @@ import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
 import { armorProficient } from "../rules/proficiency.ts";
 import { buffChoice, buffOption, extendBuff, switchBuff } from "./buffs.ts";
+import { drawHead, ladderHtml, resultHtml, toggleOpen, type Tone, type Verdict } from "./card-face.ts";
 import { landed } from "./dice3d.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
-import { concentrationLive, kineticResult, onKineticAction, promptLive, type Concentration, type KineticPrompt } from "../kinetic/power.ts";
+import { concentrationFace, kineticVerdict, onKineticAction, promptLive, type Concentration, type KineticPrompt } from "../kinetic/power.ts";
 import { weaponOf } from "./unarmed.ts";
 import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
 
 /**
- * Attack and damage cards (mockup 2). The stored content holds the title, tags and roll; the part
- * that depends on who is looking (the GM's margins, Apply buttons) and on live documents (a target's
- * armor, the selected token) is drawn into `.hc-live` each time core renders the message.
+ * Chat cards. The stored content holds the title, tags and roll; the rest is drawn into `.hc-live` each time
+ * core renders the message, since it depends on who is looking (the GM's margins, Apply buttons) and on live
+ * documents (a target's armor, the selected token). card-face.ts draws the head, the result and its list.
  */
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 
-const OUTCOME_LABELS: Record<Outcome, [string, string]> = {
+/** What a card's result says beside its total, and what stands under it. */
+interface Face { verdict?: Verdict; body: string }
+
+/** A target with what the card's roll did to it. `gm`: the GM's margin. */
+interface Judged { name: string; tone: Tone; word: string; why?: string; gm?: string }
+
+const OUTCOME_LABELS: Record<Outcome, [Tone, string]> = {
   hit: ["hit", "Hit"], crit: ["crit", "Critical"], miss: ["miss", "Miss"], untargeted: ["", "Targeted"],
   nodefense: ["", "No defense set"], selected: ["", "Selected"], half: ["", "Half"], deflected: ["negated", "Negated"],
   willing: ["", "Willing"],
@@ -59,25 +65,35 @@ function targetInfo(actor: Actor.Implementation | null): TargetInfo {
 }
 
 const chipsHtml = (chips: Chip[]) => chips.map((c) => `<span class="dchip${c.immune ? " immune" : ""}">${escape(c.text)}</span>`).join("");
+const chipsLine = (chips: string) => (chips ? `<div class="chips-line">${chips}</div>` : "");
 const tookHtml = (a: Applied) => `<span class="dchip took">Took ${a.n}${game.user.isGM ? `<span class="gm-only"> (HP ${a.hpBefore} to ${a.hpAfter})</span>` : ""}</span>`;
-const rollOf = (flag: DamageFlag) => ({ total: flag.total, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss });
+const rollOf = (flag: DamageFlag) => ({ total: flag.total, before: flag.before, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss });
 
-function attackLive(message: ChatMessage.Implementation, flag: AttackFlag): string {
-  const gm = game.user.isGM;
-  const rows = flag.targets.length
-    ? flag.targets.map((t) => {
-      // A successful Block or Deflect shows as that word on the attack card (mockup 2).
-      const reaction = reactionTo(message.id ?? "", t.uuid);
-      const [cls, label] = reaction?.success ? ["negated", reaction.kind === "Block" ? "Blocked" : "Deflected"] : OUTCOME_LABELS[t.outcome];
-      // A bonus against this target alone is not in the roll above: the row gives the total it makes.
-      const own = t.why ? ` <span class="why">${escape(t.why)}: ${totalAgainst(flag, t)}</span>` : "";
-      const margin = `${marginText(t.reflex, totalAgainst(flag, t), flag.natural)}${t.reflexWhy ? ` (${t.reflexWhy})` : ""}`;
-      return `<div class="target"><span>${escape(t.name)}${own}${gm ? ` <span class="gm-only">${escape(margin)}</span>` : ""}</span><span class="result ${cls}">${label}</span></div>`;
-    }).join("")
-    : `<div class="hint">No target.${flag.natural === 20 ? " Natural 20: a critical hit." : flag.natural === 1 ? " Natural 1: a miss." : ""} Damage can go to a selected token.</div>`;
-  const owner = message.speakerActor?.isOwner === true;
-  const button = owner ? `<div class="btns"><button type="button" class="btn primary" data-hc="damage" data-tooltip="Shift: choose what counts">${flag.crit ? "Roll critical damage" : "Roll damage"}</button></div>` : "";
-  return `<div class="targets">${rows}</div>${button}`;
+const targetHtml = (t: Judged, button = "") =>
+  `<div class="target"><span>${escape(t.name)}${t.why ? ` <span class="why">${escape(t.why)}</span>` : ""}${t.gm && game.user.isGM ? ` <span class="gm-only">${escape(t.gm)}</span>` : ""}${button}</span><span class="result ${t.tone}">${escape(t.word)}</span></div>`;
+const targetsHtml = (rows: string[]) => (rows.length ? `<div class="targets">${rows.join("")}</div>` : "");
+
+/** One target stands beside the total. Several have a line each, and beside the total only what they all share. */
+function sharedVerdict(targets: Judged[]): Verdict {
+  const [first, ...more] = targets;
+  if (!first) return {};
+  if (!more.length) return { tone: first.tone, word: first.word, sub: first.name, why: first.why ?? "", gm: first.gm ?? "" };
+  const same = more.every((t) => t.word === first.word);
+  return { ...(same ? { tone: first.tone, word: first.word } : {}), sub: `${targets.length} targets` };
+}
+
+function attackFace(message: ChatMessage.Implementation, flag: AttackFlag): Face {
+  const judged = flag.targets.map((t): Judged => {
+    // A successful Block or Deflect shows as that word on the attack card (mockup 2).
+    const reaction = reactionTo(message.id ?? "", t.uuid);
+    const [tone, word]: [Tone, string] = reaction?.success ? ["negated", reaction.kind === "Block" ? "Blocked" : "Deflected"] : t.outcome === "nodefense" ? ["", "vs Reflex"] : OUTCOME_LABELS[t.outcome];
+    // A bonus against this target alone is not in the roll above: the line gives the total it makes.
+    return { name: t.name, tone, word, why: t.why ? `${t.why}: ${totalAgainst(flag, t)}` : "", gm: `${marginText(t.reflex, totalAgainst(flag, t), flag.natural)}${t.reflexWhy ? ` (${t.reflexWhy})` : ""}` };
+  });
+  const [tone, word]: [Tone, string] = flag.natural === 20 ? OUTCOME_LABELS.crit : flag.natural === 1 ? OUTCOME_LABELS.miss : ["", "vs Reflex"];
+  const verdict = judged.length ? sharedVerdict(judged) : { tone, word, sub: "No target", why: flag.crit && !tone ? "Critical if it hits" : "" };
+  const button = message.speakerActor?.isOwner === true ? `<div class="btns"><button type="button" class="btn primary" data-hc="damage" data-tooltip="Shift: choose what counts">${flag.crit ? "Roll critical damage" : "Roll damage"}</button></div>` : "";
+  return { verdict, body: targetsHtml(judged.length > 1 ? judged.map((t) => targetHtml(t)) : []) + button };
 }
 
 /** The selected-token row: full or half to the token the user controls, through that token's own DR and immunity. */
@@ -85,12 +101,12 @@ function selectedRow(flag: DamageFlag, canEdit: boolean): string {
   if (!canEdit) return "";
   if (flag.selected) {
     const s = flag.selected;
-    return `<div class="dmg-row done sel-row"><div><div>${escape(s.name)} <span class="result">Selected</span></div><div class="chips-line">${s.how === "half" ? '<span class="dchip">Half</span>' : ""}${tookHtml(s)}</div></div><span class="dmg-final">${s.n}</span><button type="button" class="btn" data-hc="undo-selected">Undo</button></div>`;
+    return `<div class="dmg-row done sel-row"><div><div>${escape(s.name)} <span class="result">Selected</span></div>${chipsLine(`${s.how === "half" ? '<span class="dchip">Half</span>' : ""}${tookHtml(s)}`)}</div><span class="dmg-final">${s.n}</span><button type="button" class="btn" data-hc="undo-selected">Undo</button></div>`;
   }
   const token = canvas?.ready ? canvas.tokens?.controlled[0] : undefined;
   const actor = (token?.actor as Actor.Implementation | null | undefined) ?? null;
   if (!token || !isStatted(actor) || !actor.isOwner) {
-    return '<div class="dmg-row sel-row"><div><div>Selected token</div><div class="chips-line"><span class="dchip">Select a token on the canvas to apply this damage to it</span></div></div><span></span><span></span></div>';
+    return flag.targets.length ? "" : '<div class="hint">Select a token to apply this damage to it</div>';
   }
   const info = targetInfo(actor), roll = rollOf(flag);
   const full = damageFor(info, "selected", roll), half = damageFor(info, "half", roll);
@@ -98,10 +114,10 @@ function selectedRow(flag: DamageFlag, canEdit: boolean): string {
     full.n > 0 ? `<button type="button" class="btn primary" data-hc="apply-selected" data-how="selected">Apply ${full.n}</button>` : "",
     half.n > 0 ? `<button type="button" class="btn" data-hc="apply-selected" data-how="half">Half ${half.n}</button>` : "",
   ].join("");
-  return `<div class="dmg-row sel-row"><div><div>${escape(token.name ?? actor.name)} <span class="result">Selected</span></div><div class="chips-line">${chipsHtml(full.chips)}</div></div><span class="dmg-final">${full.n}</span><span class="btns">${btns}</span></div>`;
+  return `<div class="dmg-row sel-row"><div><div>${escape(token.name ?? actor.name)} <span class="result">Selected</span></div>${chipsLine(chipsHtml(full.chips))}</div><span class="dmg-final">${full.n}</span><span class="btns">${btns}</span></div>`;
 }
 
-function damageLive(message: ChatMessage.Implementation, flag: DamageFlag): string {
+function damageFace(message: ChatMessage.Implementation, flag: DamageFlag): Face {
   const canEdit = message.canUserModify(game.user, "update");
   const roll = rollOf(flag);
   let open = 0;
@@ -118,10 +134,11 @@ function damageLive(message: ChatMessage.Implementation, flag: DamageFlag): stri
       btn = `<button type="button" class="btn primary" data-hc="apply" data-uuid="${escape(t.uuid)}">Apply</button>`;
       open += 1;
     }
-    return `<div class="dmg-row${applied ? " done" : ""}"><div><div>${escape(t.name)} <span class="result ${cls}">${label}</span></div><div class="chips-line">${chipsHtml(r.chips)}${applied ? tookHtml(applied) : ""}</div></div><span class="dmg-final">${r.n}</span>${btn}</div>`;
+    return `<div class="dmg-row${applied ? " done" : r.n ? "" : " zero"}"><div><div>${escape(t.name)} <span class="result ${cls}">${label}</span></div>${chipsLine(chipsHtml(r.chips) + (applied ? tookHtml(applied) : ""))}</div><span class="dmg-final">${r.n}</span>${btn}</div>`;
   }).join("");
   const all = open > 1 ? '<div class="btns"><button type="button" class="btn" data-hc="apply-all">Apply all</button></div>' : "";
-  return `<div class="targets">${rows}${all}${selectedRow(flag, canEdit)}</div>`;
+  const body = rows + all + selectedRow(flag, canEdit);
+  return { body: body ? `<div class="targets">${body}</div>` : "" };
 }
 
 /** Damage off temporary hit points first, then hit points (rules/damage.ts takeDamage). */
@@ -210,55 +227,52 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
   }
 }
 
-/** The speaker's token image in the card head (mockup 2), from the speaking token, else the actor's prototype. */
-function addTokenImage(message: ChatMessage.Implementation, html: HTMLElement): void {
-  const actor = message.speakerActor;
-  if (!actor) return;
-  const token = message.speaker.scene && message.speaker.token ? game.scenes?.get(message.speaker.scene)?.tokens.get(message.speaker.token) : null;
-  const src = token?.texture.src ?? actor.prototypeToken?.texture.src ?? actor.img;
-  if (!src) return;
-  html.querySelector(".hc-token")?.remove();
-  const img = document.createElement("img");
-  img.className = "hc-token";
-  img.src = src;
-  img.alt = "";
-  html.querySelector(".message-header")?.prepend(img);
-}
-
 const DEFENSE_NAMES = { reflex: "Reflex", fortitude: "Fortitude", will: "Will" } as const;
 
+/** The DC a power's check reached, or the lowest when it reached none. `table` is the stored card's DCs. */
+function reachedDc(table: Element): Verdict {
+  const dc = table.querySelector("tr.reached td")?.textContent;
+  return dc ? { tone: "accent", word: dc } : { tone: "miss", word: `Below ${table.querySelector("td")?.textContent ?? "its DC"}` };
+}
+
 /**
- * A power card's live part: the Lightsaber attack a power makes, and the range secrets the caster
+ * A power card's live part: the DC reached, the Lightsaber attack a power makes, and the range secrets the caster
  * can still spend, for any power. For a
  * power compared to a Defense, also each target judged against the one its text names (the GM sees the
  * margin, and Fortitude's size bonus); for a damaging one, Roll damage for the owner while a band with
  * dice is reached.
  */
-function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string {
+function powerFace(message: ChatMessage.Implementation, flag: PowerFlag, table: Element | null): Face {
   const spec = POWER_DAMAGE[flag.name];
   const compared = spec?.defense ?? POWER_CHECKS[flag.name]?.defense ?? null;
   const secrets = strikeButtons(message, flag) + secretButtons(message, flag) + extendButton(message, flag) + denialButtons(message, flag);
   const total = message.rolls[0]?.total ?? 0;
-  if (flag.kinetic) return kineticResult(total) + secrets;
-  if (!spec && !compared) return secrets;
-  const gm = game.user.isGM;
+  if (flag.kinetic) return { verdict: kineticVerdict(total), body: secrets };
   const canEdit = message.canUserModify(game.user, "update");
-  const rows = (flag.targets ?? []).map((t, i) => {
-    let [cls, label] = OUTCOME_LABELS[t.outcome];
+  const judged = (flag.targets ?? []).map((t, i): Judged & { button: string } => {
+    let [tone, word] = OUTCOME_LABELS[t.outcome];
     // Move Object's first target is the one moved: willing, moved, or resisting.
     const moved = spec?.bySize === true && i === 0;
     // A power that deals no damage affects its target or not.
-    if (!spec && t.outcome !== "nodefense") label = t.outcome === "hit" ? "Affected" : "Resisted";
-    if (moved) [cls, label] = flag.willing ? ["", "Willing"] : t.outcome === "miss" ? ["miss", "Resisted"] : ["hit", "Moved"];
+    if (!spec && t.outcome !== "nodefense") word = t.outcome === "hit" ? "Affected" : "Resisted";
+    if (moved) [tone, word] = flag.willing ? ["", "Willing"] : t.outcome === "miss" ? ["miss", "Resisted"] : ["hit", "Moved"];
     const defenseKey = t.defenseName ?? compared;
     const name = defenseKey ? DEFENSE_NAMES[defenseKey] : "";
     const margin = t.defense === null ? `no ${name} Defense set`
       : `vs ${name} ${t.defense}${t.sizeBonus ? ` (size +${t.sizeBonus})` : ""}${t.why ? ` (${t.why})` : ""}, ${total >= t.defense ? `by ${total - t.defense}` : `missed by ${t.defense - total}`}`;
-    const showMargin = gm && defenseKey && !(moved && flag.willing);
-    const toggle = moved && canEdit ? ` <button type="button" class="btn" data-hc="willing">${flag.willing ? "Mark resisting" : "Mark willing"}</button>` : "";
-    return `<div class="target"><span>${escape(t.name)}${showMargin ? ` <span class="gm-only">${escape(margin)}</span>` : ""}${toggle}</span><span class="result ${cls}">${label}</span></div>`;
-  }).join("");
-  if (!spec) return `${rows ? `<div class="targets">${rows}</div>` : ""}${secrets}`;
+    if (t.outcome === "nodefense") word = `vs ${name}`;
+    return {
+      name: t.name, tone, word, gm: defenseKey && !(moved && flag.willing) ? margin : "",
+      button: moved && canEdit ? ` <button type="button" class="btn" data-hc="willing">${flag.willing ? "Mark resisting" : "Mark willing"}</button>` : "",
+    };
+  });
+  // Move Object's moved creature has a button of its own, so its targets are always lines.
+  const alone = judged.length === 1 && !spec?.bySize && compared !== null;
+  const dc = table ? reachedDc(table) : compared ? { word: `vs ${DEFENSE_NAMES[compared]}` } : {};
+  const verdict: Verdict = alone ? sharedVerdict(judged)
+    : { ...dc, sub: judged.length > 1 ? `${judged.length} targets` : judged[0]?.name ?? (compared || spec?.bySize ? "No target" : "") };
+  const rows = targetsHtml(alone || !(compared || spec?.bySize) ? [] : judged.map((t) => targetHtml(t, t.button)));
+  if (!spec) return { verdict, body: rows + secrets };
   const actor = message.speakerActor as Actor.Implementation | null;
   const item = actor?.items.get(flag.itemId);
   const dice = item ? powerDamageDice(item as Item.Implementation, flag) : null;
@@ -266,7 +280,7 @@ function powerLive(message: ChatMessage.Implementation, flag: PowerFlag): string
   const button = actor?.isOwner && dice ? `<div class="btns"><button type="button" class="btn primary" data-hc="power-damage">${label}</button></div>` : "";
   // Move Object: which token is which, and the one call the card cannot make (a willing creature).
   const hint = spec.bySize ? '<div class="hint">The first target is the one moved, against its Will Defense; marked willing, it does not resist, and takes no damage unless it is hurled at something. The others are what it is hurled at, against Reflex. A hurled creature takes the damage even when it misses.</div>' : "";
-  return `${rows ? `<div class="targets">${rows}</div>` : ""}${secrets}${button}${hint}`;
+  return { verdict, body: rows + secrets + button + hint };
 }
 
 /**
@@ -326,15 +340,15 @@ function denialButtons(message: ChatMessage.Implementation, flag: PowerFlag): st
 }
 
 /** A Block or Deflect card's result against the attack total (mockup 2). */
-function reactionLive(flag: ReactionFlag): string {
+function reactionFace(flag: ReactionFlag): Face {
   const done = flag.kind === "Block" ? "Blocked" : "Deflected";
-  const text = flag.success ? `${done}: attack negated` : `Not ${done.toLowerCase()}`;
-  const row = `<div class="targets"><div class="target"><span>DC ${flag.dc}: ${text}</span><span class="result ${flag.success ? "negated" : "miss"}">${flag.success ? "Success" : "Failed"}</span></div></div>`;
+  const verdict: Verdict = flag.success ? { tone: "negated", word: done, sub: `DC ${flag.dc}: attack negated` } : { tone: "miss", word: "Failed", sub: `DC ${flag.dc}: not ${done.toLowerCase()}` };
   // Redirection Stance's counter-attack, for the defender's owners while this turn's is unused.
   const counter = counterActor(flag) ? counterFor(flag) : null;
-  if (counter === "redirect") return `${row}<div class="btns"><button type="button" class="btn primary" data-hc="counter">Redirection Stance: send the bolt back</button></div><div class="hint">Once per turn. Target another creature first: your ranged attack roll; a hit deals the bolt's weapon damage.</div>`;
-  if (counter === "riposte") return `${row}<div class="btns"><button type="button" class="btn primary" data-hc="counter">Redirection Stance: Riposte</button></div><div class="hint">Once per turn: a Lightsaber attack against the attacker.</div>`;
-  return row;
+  const body = counter === "redirect" ? `<div class="btns"><button type="button" class="btn primary" data-hc="counter">Redirection Stance: send the bolt back</button></div><div class="hint">Once per turn. Target another creature first: your ranged attack roll; a hit deals the bolt's weapon damage.</div>`
+    : counter === "riposte" ? `<div class="btns"><button type="button" class="btn primary" data-hc="counter">Redirection Stance: Riposte</button></div><div class="hint">Once per turn: a Lightsaber attack against the attacker.</div>`
+      : "";
+  return { verdict, body };
 }
 
 async function onCounterAction(message: ChatMessage.Implementation, reaction: ReactionFlag, action: string): Promise<void> {
@@ -356,31 +370,59 @@ export async function onReactionChange(message: ChatMessage.Implementation): Pro
   }
 }
 
-/** Fills a Holocron card's live part and wires its buttons. Hooked to renderChatMessageHTML. */
-export function renderCard(message: ChatMessage.Implementation, html: HTMLElement): void {
-  const live = html.querySelector<HTMLElement>(".holocron-card .hc-live");
-  if (!live) return;
-  html.classList.add("holocron-message");
-  // The speaker's accent, read now, so a changed accent recolours old cards too (mockup 1).
-  const accent = accentOf(message.speakerActor as Actor.Implementation | null);
-  html.style.setProperty("--speaker", accent);
-  const card = html.querySelector<HTMLElement>(".holocron-card");
-  if (card) applyAccent(card, accent);
-  addTokenImage(message, html);
+/** Hit points a healing roll restored (Second Wind; First Aid's card stores its own line). */
+const healedHtml = ({ before, after }: { before: number; after: number }) => targetsHtml([targetHtml({ name: `Hit points ${before} to ${after}`, tone: "hit", word: "Healed" })]);
+
+/** What a card's flags make of its roll. */
+function faceOf(message: ChatMessage.Implementation, card: HTMLElement): Face {
   const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
   const damage = message.getFlag("holocron", "damage") as DamageFlag | undefined;
   const reaction = message.getFlag("holocron", "reaction") as ReactionFlag | undefined;
   const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
   const prompt = message.getFlag("holocron", "kinetic") as KineticPrompt | undefined;
   const concentration = message.getFlag("holocron", "concentration") as Concentration | undefined;
-  if (attack) live.innerHTML = attackLive(message, attack);
-  else if (damage) live.innerHTML = damageLive(message, damage);
-  else if (reaction) live.innerHTML = reactionLive(reaction);
-  else if (power) live.innerHTML = powerLive(message, power);
-  else if (prompt) live.innerHTML = promptLive(message, prompt);
-  else if (concentration) live.innerHTML = concentrationLive(message, concentration);
-  if (canReroll(message)) live.insertAdjacentHTML("beforeend", `<div class="hint">Right-click this card: ${REROLL_LABEL}.</div>`);
+  const healed = message.getFlag("holocron", "secondWind");
+  if (attack) return attackFace(message, attack);
+  if (damage) return damageFace(message, damage);
+  if (reaction) return reactionFace(reaction);
+  if (power) return powerFace(message, power, card.querySelector(".hc-extra .bands"));
+  if (prompt) return { body: promptLive(message, prompt) };
+  if (concentration) return concentrationFace(message, concentration);
+  return { body: healed ? healedHtml(healed) : "" };
+}
+
+/**
+ * Draws a Holocron message: its head, the result of its roll with the list behind it, a power's DCs, then its
+ * targets, buttons and text. Hooked to renderChatMessageHTML. A message kept from this user stays core's.
+ */
+export function renderCard(message: ChatMessage.Implementation, html: HTMLElement): void {
+  const content = html.querySelector<HTMLElement>(".message-content"), ours = message.flags.holocron as object | undefined;
+  let card = html.querySelector<HTMLElement>(".holocron-card");
+  if (!content || !message.isContentVisible || (!card && !Object.keys(ours ?? {}).length)) return;
+  if (!card) {
+    card = document.createElement("div");
+    card.append(...content.childNodes);
+    content.append(card);
+  }
+  // The message is the .holocron element, so the head and the card share its colours.
+  card.className = "holocron-card";
+  html.classList.add("holocron", "holocron-message");
+  drawHead(message, html);
+  const { verdict = {}, body } = faceOf(message, card);
+  const live = card.querySelector<HTMLElement>(".hc-live") ?? document.createElement("div"), extra = card.querySelector(".hc-extra");
+  const under = document.createElement("div");
+  under.className = "hc-body";
+  // A message's own text: a rest, an item sent to chat, why Kinetic Combat ended.
+  under.append(...[...card.children].filter((el) => !el.matches(".dice-roll, .hc-extra, .hc-live")));
+  under.insertAdjacentHTML("beforeend", body);
+  const table = extra?.querySelector(".bands");
+  if (table) table.outerHTML = ladderHtml(table, message.id ?? "");
+  live.className = "hc-live";
+  live.innerHTML = resultHtml(message, verdict);
+  live.append(...(extra?.childElementCount ? [extra] : []), ...(under.childElementCount ? [under] : []));
+  card.replaceChildren(...card.querySelectorAll(":scope > .dice-roll"), live);
   live.addEventListener("click", (event) => {
+    if (toggleOpen(live, event.target as HTMLElement)) return;
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-hc]");
     if (!button || button.disabled) return;
     button.disabled = true;

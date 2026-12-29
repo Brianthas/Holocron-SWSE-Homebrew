@@ -681,8 +681,8 @@ const rollPowerWith = async (id, other) => {
   dialog.element.querySelector('[data-action="roll"]').click();
   const m = await message;
   const html = await m.renderHTML();
-  const rows = [...html.querySelectorAll(".bands tr")].map((tr) => ({ dc: Number(tr.cells[0].textContent.replace("DC ", "")), cls: tr.className }));
-  return { flavor: m.flavor, total: m.rolls[0].total, shownTotal: html.querySelector(".dice-total")?.textContent.trim(), rows, utf: actor.system.skillTotals.useTheForce.total, natural: m.rolls[0].dice[0].total };
+  const rows = [...html.querySelectorAll(".ladder .band")].map((b) => ({ dc: Number(b.querySelector("b").textContent.replace("DC ", "")), cls: b.matches(".top") ? "reached" : b.matches(".met") ? "cleared" : "dim" }));
+  return { flavor: m.flavor, total: m.rolls[0].total, shownTotal: html.querySelector(".res .total")?.textContent.trim(), rows, utf: actor.system.skillTotals.useTheForce.total, natural: m.rolls[0].dice[0].total };
 };
 const single = await rollPowerWith(moveObject.id, 20);
 const onlyBest = ({ rows, total }) => {

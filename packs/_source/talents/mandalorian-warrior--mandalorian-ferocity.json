@@ -18,10 +18,34 @@
     "repeatable": true,
     "maxTimes": 0,
     "choice": "",
-    "choiceList": "",
+    "choiceList": "mandalorianFerocity",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "NVOX17QJSHnuLx5p",
+      "_key": "!items.effects!i3SdISRYWbGJtPl2.NVOX17QJSHnuLx5p",
+      "name": "Mandalorian Ferocity",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.group.{choice}",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "once per encounter, in a round you make more than one attack"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

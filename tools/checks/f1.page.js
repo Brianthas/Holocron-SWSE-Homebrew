@@ -108,7 +108,7 @@ const damageMessage = once("createChatMessage");
 sheet.element.querySelector('[data-action="damage"]').click();
 const damage = await damageMessage;
 const roll = damage.rolls[0];
-check("damage formula is 3d6 + 2", roll?.formula === "3d6 + 2" && roll.dice[0]?.number === 3 && roll.dice[0]?.faces === 6, { formula: roll?.formula });
+check("damage formula is 3d6 + 2, each named", roll?.formula === "3d6[Blaster Pistol] + 2[DEX]" && roll.dice[0]?.number === 3 && roll.dice[0]?.faces === 6, { formula: roll?.formula });
 
 // 7. Delete the feat: Reflex drops by exactly 1, in the data and on the re-rendered sheet.
 const feat = jedi.items.find((i) => i.name === "Improved Defenses");

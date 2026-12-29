@@ -4,17 +4,18 @@
  * options come from, and every list leaves out the choices already taken for itself:
  *
  * - "proficient": weapon groups the character is proficient with
+ * - "melee": the ones of those with melee weapons
  * - "notProficient": weapon groups it is not proficient with
  * - "exotic": exotic weapons it is not proficient with (the house weapon table has none)
  * - "trainedSkills": its trained skills
  * - "lightsaberForms": Lightsaber Forms talents it does not have
  * - list keys: the choices taken for those lists; with two keys, the choices taken for both
  *
- * `fork` is the fork's option name, which the converter maps from. Greater Penetrating Attack has no
+ * `fork` is the fork's option name, which the converter maps from; a list with none is one the fork had no choice for. Greater Penetrating Attack has no
  * case in the fork's dialog, so it offered nothing; here it draws from Penetrating Attack, as the
  * other Greater talents draw from their base (Bryan, 2026-11-03; rulings.md, Talent trees).
  */
-export type ChoiceSource = "proficient" | "notProficient" | "exotic" | "trainedSkills" | "lightsaberForms" | readonly string[];
+export type ChoiceSource = "proficient" | "melee" | "notProficient" | "exotic" | "trainedSkills" | "lightsaberForms" | readonly string[];
 
 export const CHOICE_LISTS = {
   weaponFocus: { fork: "AVAILABLE_WEAPON_FOCUS", from: "proficient" },
@@ -28,6 +29,14 @@ export const CHOICE_LISTS = {
   penetratingAttack: { fork: "AVAILABLE_PENETRATING_ATTACK", from: ["weaponFocus"] },
   returnFire: { fork: "AVAILABLE_RETURN_FIRE", from: ["weaponFocus"] },
   criticalStrike: { fork: "AVAILABLE_CRITICAL_STRIKE", from: ["weaponFocus"] },
+  // The converter gives these their list (attack-bonuses.ts). One weapon is one weapon group (rulings.md, Attacks).
+  tripleCrit: { fork: "", from: "proficient" },
+  flurryAttack: { fork: "", from: "proficient" },
+  mandalorianFerocity: { fork: "", from: "proficient" },
+  brutalAttack: { fork: "", from: ["weaponFocus"] },
+  accurateBlow: { fork: "", from: "melee" },
+  twinAttack: { fork: "", from: "melee" },
+  withdrawalStrike: { fork: "", from: "melee" },
   // Homebrew in the fork (choice.mjs:303): Weapon Specialization is the only prerequisite.
   greaterWeaponSpecialization: { fork: "AVAILABLE_GREATER_WEAPON_SPECIALIZATION", from: ["weaponSpecialization"] },
   disarmingAttack: { fork: "AVAILABLE_DISARMING_ATTACK", from: ["weaponSpecialization"] },

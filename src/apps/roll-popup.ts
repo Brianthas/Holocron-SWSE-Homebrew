@@ -6,7 +6,9 @@ import { keptInFullAttack, nextAttackBuffs, type BuffFlag } from "../dice/buffs.
 import { FLANKING, flankingSwitch, flankingUsed } from "../dice/flanking.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
 import { inFullAttack } from "../effects/full-attack.ts";
-import { beaten, damageOf, linkOf, rowEntry, rowsOf, rowTotal, type DamageRows, type DiceRow, type RollRow } from "../rules/roll-rows.ts";
+import { criticalFrom, CRITICAL_TIMES, rangeText } from "../rules/criticals.ts";
+import { total } from "../rules/modifiers.ts";
+import { beaten, damageOf, largerRows, linkOf, rowEntry, rowsOf, rowTotal, type DamageRows, type DiceRow, type RollRow } from "../rules/roll-rows.ts";
 import { signed } from "../sheets/breakdown.ts";
 import { dialogWindow } from "./window.ts";
 
@@ -23,7 +25,7 @@ interface DamageChoices { crit: boolean; rows: DamageRows }
 type Answer = { attack: AttackChoices } | { damage: DamageChoices };
 
 /** What it is opened for: an attack with the damage that follows, or damage alone. `card`: the attack card the damage is rolled from, whose critical is known. */
-interface Spec { section: Section; card?: { rows: DamageRows; crit: boolean; title: string } | undefined }
+interface Spec { section: Section; card?: { rows: DamageRows; crit: boolean; times: number; title: string } | undefined }
 
 const idOf = (actor: Actor_, weapon: Item_, spec: Spec) => `holocron-roll-${spec.section}-${(actor.uuid ?? "").replaceAll(".", "-")}-${weapon.id}`;
 
@@ -68,7 +70,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /** The rows as they stand now: worked out again from the character, with the switches and one's own rows on top. */
-  #rows(): { attack: RollRow[]; versus: ReturnType<typeof rowTotal>["situational"]; damage: DamageRows } {
+  #rows(): { attack: RollRow[]; range: RollRow[]; versus: ReturnType<typeof rowTotal>["situational"]; damage: DamageRows } {
     const system = this.actor.system as CharacterModel, data = this.weapon.system as unknown as WeaponData;
     const put = <R extends RollRow | DiceRow>(section: string, rows: R[]): R[] => rows.map((r) => ({ ...r, on: this.#switches.get(`${section}:${r.id}`) ?? r.on }));
     const attack = this.#spec.section === "attack" ? system.attackFor(data, [], this.#opportunity) : null;
@@ -76,6 +78,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     const damage = this.#spec.card?.rows ?? damageRowsFor(this.actor, system, data, this.weapon.name, { opportunity: this.#opportunity, next: this.#spec.section === "attack" });
     return {
       attack: attack ? put("attack", [...rowsOf(attack), ...flanks, ...this.#added.attack]) : [],
+      range: attack ? put("range", rowsOf(total(system.criticalFor(data).range))) : [],
       versus: attack?.situational.filter((m) => m.against) ?? [],
       damage: { dice: put("dice", [...damage.dice, ...this.#added.dice]), flat: put("damage", [...damage.flat, ...this.#added.damage]) },
     };
@@ -83,9 +86,9 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Moves a row's switch, and with it every other row that is part of the same choice (linkOf). */
   #switch(key: string, on: boolean): void {
-    const { attack, damage } = this.#rows();
+    const { attack, range, damage } = this.#rows();
     const rows = [
-      ...attack.map((r) => ({ key: `attack:${r.id}`, link: linkOf(r) })), ...damage.dice.map((r) => ({ key: `dice:${r.id}`, link: linkOf(r) })), ...damage.flat.map((r) => ({ key: `damage:${r.id}`, link: linkOf(r) })),
+      ...attack.map((r) => ({ key: `attack:${r.id}`, link: linkOf(r) })), ...range.map((r) => ({ key: `range:${r.id}`, link: linkOf(r) })), ...damage.dice.map((r) => ({ key: `dice:${r.id}`, link: linkOf(r) })), ...damage.flat.map((r) => ({ key: `damage:${r.id}`, link: linkOf(r) })),
     ];
     const link = rows.find((r) => r.key === key)?.link;
     for (const r of rows) if (r.key === key || (link && r.link === link)) this.#switches.set(r.key, on);
@@ -104,8 +107,13 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     }));
   }
 
+  /** The lowest natural roll that is a critical, with the rows that are on. */
+  #from(range: readonly RollRow[]): number {
+    return criticalFrom(range.filter((r) => r.on).map((r) => r.value));
+  }
+
   override async _prepareContext() {
-    const { attack, versus, damage } = this.#rows();
+    const { attack, range, versus, damage } = this.#rows();
     const system = this.actor.system as CharacterModel, attacks = this.#spec.section === "attack";
     const used = this.#used();
     const flat = (section: Section, rows: RollRow[]) => {
@@ -124,14 +132,21 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
       types: TYPES.map((value) => ({ value, label: value || "untyped", selected: value === (this.#draft[`${section}-type`] ?? "") })),
     });
     const points = system.forcePoints.value;
-    const { formula } = damageOf(damage);
+    const critical = this.#spec.card?.crit === true, data = this.weapon.system as unknown as WeaponData;
+    const { formula } = damageOf(critical && data.unarmed && system.hasFlag("taeJitsu") ? largerRows(damage) : damage);
+    const from = this.#from(range);
+    const widens = range.map((r) => ({
+      key: `range:${r.id}`, dom: `${this.id}-range-${r.id.slugify({ strict: true })}`, label: r.label, on: r.on, value: rangeText(criticalFrom([r.value])),
+      note: ["critical range", r.condition].filter(Boolean).join(", "), locked: false, under: false,
+    }));
     return {
       rootId: this.id, attacks,
       denials: attacks ? denialsUsed(this.actor, userTargets().map((t) => t.actor?.uuid ?? "")).map((d) => d.flag.name) : [],
-      attack: { rows: flat("attack", attack), own: box("attack") }, damage: { rows: [...dice, ...flat("damage", damage.flat)], own: box("damage") },
+      attack: { rows: [...flat("attack", attack), ...widens], own: box("attack") }, damage: { rows: [...dice, ...flat("damage", damage.flat)], own: box("damage") },
       opportunity: this.#spec.card ? null : { on: this.#opportunity },
       point: attacks && system.forcePointsPerDay.total > 0 ? { on: this.#twice && points > 0, left: points } : null,
-      total: signed(rowTotal(attack, versus).total), twice: this.#twice && points > 0, formula, asksCritical: !attacks && !this.#spec.card, critical: this.#spec.card?.crit === true,
+      total: signed(rowTotal(attack, versus).total), twice: this.#twice && points > 0, formula, asksCritical: !attacks && !this.#spec.card, critical, range: from < 20 ? rangeText(from) : null,
+      times: this.#spec.card?.times ?? system.criticalFor(data).times,
     } as never;
   }
 
@@ -224,10 +239,10 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #roll(this: RollPopup): Promise<void> {
     if (!this.#addTyped()) return;
-    const { attack, versus, damage } = this.#rows();
+    const { attack, range, versus, damage } = this.#rows();
     if (this.#spec.section === "damage") this.#answer({ damage: { crit: this.#spec.card?.crit === true, rows: damage } });
     else this.#answer({ attack: {
-      parts: rowTotal(attack, versus), damage, opportunity: this.#opportunity, twice: this.#twice,
+      parts: rowTotal(attack, versus), criticalFrom: this.#from(range), damage, opportunity: this.#opportunity, twice: this.#twice,
       flanking: attack.some((r) => r.id === FLANKING.label && r.on),
     } });
     await this.close();
@@ -273,7 +288,7 @@ export async function askAttack(actor: Actor_, weapon: Item_): Promise<AttackCho
  * whose weapon and damage it is, another's for a redirected bolt. Null when closed.
  */
 export async function askDamage(actor: Actor_, weapon: Item_, attack?: AttackFlag, owner: Actor_ = actor): Promise<DamageChoices | null> {
-  const card = attack && { crit: attack.crit, title: attack.weapon, rows: damageRowsFor(actor, owner.system as CharacterModel, weapon.system as unknown as WeaponData, weapon.name, { attack }) };
+  const card = attack && { crit: attack.crit, times: attack.critical?.times ?? CRITICAL_TIMES, title: attack.weapon, rows: damageRowsFor(actor, owner.system as CharacterModel, weapon.system as unknown as WeaponData, weapon.name, { attack }) };
   const answer = await ask(actor, weapon, { section: "damage", card });
   return answer && "damage" in answer ? answer.damage : null;
 }

@@ -43,6 +43,7 @@ async function choiceState(actor: Actor.Implementation): Promise<ChoiceState> {
   const forms = [...(index ?? [])].filter((e) => (e as { system?: { tree?: string } }).system?.tree === "Lightsaber Forms").map((e) => e.name ?? "");
   return {
     proficient: s.weaponGroups,
+    natural: actor.items.some((i) => i.type === "weapon" && Boolean((i.system as { natural?: string }).natural)),
     taken,
     trainedSkills: SKILL_KEYS.filter((k) => s.isTrained(k)).map((k) => ({ key: k, label: SKILLS[k].label })),
     forms,
@@ -92,6 +93,7 @@ export async function askOne(title: string, label: string, options: ChoiceOption
 
 const NO_OPTIONS = {
   proficient: "no weapon group it is proficient with that is not already chosen",
+  melee: "no melee weapon group it is proficient with that is not already chosen",
   notProficient: "proficient with every weapon group",
   exotic: "the weapon table has no exotic weapons",
   trainedSkills: "no trained skill is left. Open the padlock on the character sheet and train one on Play",

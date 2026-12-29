@@ -21,6 +21,7 @@ export const FLAG_TEXT: Record<GrantFlag, string> = {
   ataru: "DEX with a Lightsaber held in two hands, twice for damage",
   lightsaberDefense: "Lightsaber Defense's deflection bonus to Reflex Defense while a Lightsaber is in hands",
   jarKaiTriple: "Jar'Kai triples Lightsaber Defense's bonus instead of doubling it",
+  taeJitsu: "Unarmed critical damage on a die one size larger, up to d12",
 };
 
 /** What a bonus or dice change applies to, or null for a key outside the grammar's known shapes. */
@@ -31,6 +32,12 @@ export function targetText(key: string): string | null {
   if (head === "defense") return DEFENSE_TEXT[rest] ?? null;
   // A choice feat whose choice is not set yet still names what it will apply to.
   if (head === "skill") return rest === "all" ? "all skills" : rest === CHOICE_TOKEN ? "the chosen skill" : SKILLS[rest as SkillKey]?.label ?? null;
+  if (head === "critical") {
+    const what = `critical ${rest}`, [, , scope = "", name = ""] = key.split(".");
+    if (scope === "all") return what;
+    if (scope === "group") return `${what} with ${name === CHOICE_TOKEN ? "the chosen group" : WEAPON_GROUPS[name as WeaponGroupKey] ?? name}`;
+    return `${what} with ${scope} attacks`;
+  }
   if (head === "attack" || head === "damage") {
     if (rest === "opportunity") return `${targetText(key.replace(".opportunity", ""))} on Attacks of Opportunity`;
     if (rest === "all") return head;

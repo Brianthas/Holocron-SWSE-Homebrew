@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { weaponAttack, weaponDamage, withDice } from "../src/rules/attacks.ts";
 import { total, untyped, type Modifier } from "../src/rules/modifiers.ts";
 import { typedDamage } from "../src/rules/npc.ts";
-import { beaten, damageOf, damageRows, linkOf, rowEntry, rowsOf, rowTotal } from "../src/rules/roll-rows.ts";
+import { beaten, damageOf, damageRows, labelledDice, largerRows, linkOf, rowEntry, rowsOf, rowTotal } from "../src/rules/roll-rows.ts";
 
 const typed = (label: string, value: number, type: string): Modifier => ({ label, value, type });
 const off = <R extends { label: string }>(rows: R[], label: string): R[] => rows.map((r) => (r.label === label ? { ...r, on: false } : r));
@@ -46,6 +46,18 @@ describe("the rows of an attack", () => {
     const again = rowTotal(rowsOf(b), b.situational.filter((m) => m.against));
     expect(again.total).toBe(4);
     expect(again.situational.map((m) => m.label)).toEqual(["Marked"]);
+  });
+});
+
+describe("dice in a roll's formula", () => {
+  it("carry what gives them, with no bracket that would end the label", () => {
+    expect(labelledDice([{ label: "Lightsaber", dice: "2d8" }, { label: "Aim [x]", dice: "1d6" }])).toBe("2d8[Lightsaber] + 1d6[Aim (x)]");
+    expect(labelledDice([{ label: "Typed", dice: "2d6 + 1d4" }])).toBe("(2d6 + 1d4)[Typed]");
+  });
+  it("one step larger on a Tae-Jitsu critical: the attack's own size only", () => {
+    const damage = weaponDamage({ dice: "1d8", ability: { label: "Strength", mod: 2 }, heroicLevel: 1, extraDice: 1 });
+    const rows = damageRows(damage, "Unarmed", [{ label: "Feat", value: 1 }], [{ label: "Convection", dice: "1d8" }]);
+    expect(largerRows(rows).dice.map((d) => d.dice)).toEqual(["1d10", "1d10", "1d8"]);
   });
 });
 

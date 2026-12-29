@@ -1,98 +1,344 @@
-// Attack and damage cards in chat (mockup 2). The card is a .holocron element, so it takes the
-// design tokens, always the light set (holocron.scss).
+// Chat cards. dice/cards.ts makes the whole message the .holocron element, so its head and its card share the
+// design tokens (holocron.scss) and follow the interface's theme.
 
-// The head takes the speaker's accent (--speaker, set per message in dice/cards.ts).
-.chat-message.holocron-message .message-header {
-  border-left: 4px solid var(--speaker, #7b4fd6);
-  padding-left: 6px;
-  background: color-mix(in oklab, var(--speaker, #7b4fd6) 14%, transparent);
-  border-radius: 3px;
+.chat-message.holocron-message {
+  --head-text: #f1f3fa;
+  --head-muted: #ccd1e0;
+  // Core's own text colours, for text sent to chat (an item's headings, tables and links).
+  --color-text-primary: var(--hc-text);
+  --color-text-secondary: var(--hc-muted);
+  --color-text-emphatic: var(--hc-text);
+  --color-text-hyperlink: var(--hc-accent-text);
+  --color-form-label: var(--hc-text);
+  --table-row-color-odd: color-mix(in oklab, var(--hc-text) 5%, transparent);
+  --table-row-color-even: transparent;
+
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--hc-border);
+  border-radius: 7px;
+  background: var(--hc-surface);
+  color: var(--hc-text);
+  font: 13px/1.4 var(--hc-font-body);
+
+  &:has(.res.is-crit) { border-color: var(--hc-critical); }
+  &:has(.res.is-miss) .hc-art { filter: grayscale(1) brightness(0.6); }
+
+  // Dark in both themes, so the picture has one background to fade into.
+  .message-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 10px;
+    align-content: center;
+    min-height: 66px;
+    padding: 9px 10px;
+    overflow: hidden;
+    background: linear-gradient(90deg, color-mix(in oklab, var(--speaker) 48%, #0d1018), color-mix(in oklab, var(--speaker) 14%, #0d1018));
+    color: var(--head-text);
+    line-height: 1.3;
+
+    // A message with no speaker's token (New Day) has its words alone.
+    &:not(:has(.hc-token)) { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; }
+    > * { grid-column: 2; position: relative; }
+  }
+
+  .hc-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 128px;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+    mask-image: linear-gradient(90deg, transparent, #000 62%);
+
+    &.face { object-position: 50% 18%; opacity: 0.55; }
+  }
 
   .hc-token {
-    width: 32px;
-    height: 32px;
-    flex: none;
-    margin-right: 6px;
-    border: 2px solid var(--speaker, #7b4fd6);
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    border: 2px solid color-mix(in oklab, var(--speaker) 60%, #fff);
     border-radius: 50%;
+    background: #0d1018;
     object-fit: cover;
     object-position: top;
   }
+
+  .message-sender { font: 12px/1.3 var(--hc-font-body); color: var(--head-muted); padding-right: 74px; overflow: hidden; text-overflow: ellipsis; }
+  .whisper-to { font-size: 11px; color: var(--head-muted); }
+  .flavor-text { display: none; }
+
+  .message-metadata {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    gap: 6px;
+    align-items: center;
+    padding: 0 5px;
+    border-radius: 3px;
+    background: rgb(8 10 16 / 0.72);
+    font-size: 11px;
+    line-height: 1.4;
+
+    a { color: inherit; font-size: 11px; margin: 0; }
+  }
+
+  .card-title {
+    padding-right: 74px;
+
+    h4 { margin: 0; border: 0; font: 700 17px/1.15 var(--hc-font-display); text-wrap: balance; }
+  }
+  .tags { font-size: 11px; color: var(--head-muted); }
+  .tag { display: inline; }
+  .tag.quiet { display: none; }
+  .tag:not(.quiet) ~ .tag:not(.quiet)::before { content: ", "; }
+
+  .message-content { padding: 0; }
 }
 
-.holocron.holocron-card {
-  display: grid;
-  // Never wider than the chat log, whatever a line holds.
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  color: var(--hc-text);
-  font-family: var(--hc-font-body);
+.holocron-card {
+  // Its number and its faces are in the result.
+  > .dice-roll { display: none; }
+  .hint { margin: 0; font-size: 12px; color: var(--hc-muted); }
 
-  .card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .card-title h4 { margin: 0; border: none; font: 700 14px var(--hc-font-display); letter-spacing: 0.03em; }
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
-  .tag {
-    padding: 1px 6px;
-    border-radius: 3px;
-    font: 600 10px/1.5 var(--hc-font-display);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    border: 1px solid var(--hc-border);
+  .hc-live button { height: auto; min-height: 0; margin: 0; color: inherit; box-shadow: none; }
+
+  // The result: the die, the total, what it did. A click opens the list of rolls and bonuses.
+  .res {
+    position: relative;
+    display: grid;
+    grid-template-columns: 50px auto minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 0;
+    background: var(--hc-raised);
+    font: inherit;
+    text-align: left;
+    white-space: normal;
+    overflow: hidden;
+    cursor: pointer;
+
+    > * { position: relative; }
+    &:hover { background: color-mix(in oklab, var(--hc-text) 5%, var(--hc-raised)); }
+    &.no-die { grid-template-columns: auto minmax(0, 1fr); }
+    &.is-hit { background: linear-gradient(270deg, color-mix(in oklab, var(--hc-success) 20%, var(--hc-raised)), var(--hc-raised) 70%); }
+    &.is-miss { background: linear-gradient(270deg, color-mix(in oklab, var(--hc-failure) 22%, var(--hc-raised)), var(--hc-raised)); }
+    &.is-miss .total { color: var(--hc-muted); }
+
+    &.is-crit {
+      background: linear-gradient(270deg, color-mix(in oklab, var(--hc-critical) 26%, var(--hc-raised)), color-mix(in oklab, var(--hc-critical) 12%, var(--hc-raised)));
+
+      // Rays from the die, or on a damage card from its multiplier.
+      &::before {
+        content: "";
+        position: absolute;
+        left: 35px;
+        top: 50%;
+        width: 640px;
+        height: 640px;
+        translate: -50% -50%;
+        background: repeating-conic-gradient(color-mix(in oklab, var(--hc-critical) 26%, transparent) 0 7deg, transparent 7deg 20deg);
+        mask-image: radial-gradient(#000 4%, transparent 40%);
+      }
+      &.dmg::before { left: calc(100% - 46px); mask-image: radial-gradient(circle closest-side, transparent 11%, #000 17%, transparent 80%); }
+      .d20, .total { color: var(--hc-critical); }
+      .d20 text { fill: var(--hc-critical); }
+      .d20 .face { fill: var(--hc-critical); fill-opacity: 0.2; }
+    }
+  }
+  .total { font: 700 42px/1 var(--hc-font-display); font-variant-numeric: tabular-nums; }
+
+  .d20 {
+    display: block;
+    width: 50px;
+    height: 54px;
     color: var(--hc-muted);
 
-    &.type-energy { color: var(--hc-tag-energy); border-color: color-mix(in oklab, var(--hc-tag-energy) 50%, transparent); }
-    &.type-stun { color: var(--hc-tag-stun); border-color: color-mix(in oklab, var(--hc-tag-stun) 50%, transparent); }
-    &.type-physical { color: var(--hc-tag-physical); border-color: color-mix(in oklab, var(--hc-tag-physical) 50%, transparent); }
+    path { fill: none; stroke: currentColor; stroke-linejoin: round; }
+    .face { stroke-width: 2; }
+    .edges { stroke-opacity: 0.45; }
+    text { font: 700 17px var(--hc-font-display); fill: var(--hc-text); text-anchor: middle; }
   }
-  .dice-roll { margin: 0; }
-  .hint { font-size: 12px; color: var(--hc-muted); }
+  .is-fumble .d20 {
+    color: var(--hc-failure);
 
-  .targets { display: grid; gap: 4px; }
-  .target, .dmg-row {
-    display: grid;
-    gap: 8px;
-    align-items: center;
-    font-size: 13px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    background: color-mix(in oklab, var(--hc-text) 7%, transparent);
+    .face { fill: var(--hc-failure); }
+    .edges { stroke: var(--hc-surface); }
+    text { fill: var(--hc-surface); }
   }
-  .target { grid-template-columns: minmax(0, 1fr) auto; }
-  .dmg-row { grid-template-columns: minmax(0, 1fr) auto auto; padding: 5px 8px; }
-  .dmg-row.done { background: color-mix(in oklab, var(--hc-success) 14%, transparent); }
-  .dmg-row.sel-row { border: 1px dashed var(--hc-border); }
-  .result { font: 700 11px var(--hc-font-display); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .out { text-align: right; }
+  .word { display: block; font: 700 20px/1.1 var(--hc-font-display); }
+  .word.plain { font-size: 15px; color: var(--hc-muted); }
+  .out .sub { display: block; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
   .result.hit { color: var(--hc-success); }
   .result.miss { color: var(--hc-failure); }
   .result.crit { color: var(--hc-critical); }
-  .result.negated { color: var(--hc-accent-text); }
-  .target .why { font-size: 11px; color: var(--hc-accent-text); }
-  .gm-only { font-size: 11px; color: var(--hc-muted); font-family: var(--hc-font-num); }
-  .chips-line { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-  .dchip { font-size: 11px; color: var(--hc-muted); border: 1px solid var(--hc-border); border-radius: 3px; padding: 0 5px; }
-  .dchip.immune { color: var(--hc-accent-text); border-color: var(--hc-accent-line); }
-  .dchip.took { color: var(--hc-success); border-color: color-mix(in oklab, var(--hc-success) 50%, transparent); }
-  .dmg-final { font: 700 16px var(--hc-font-num); min-width: 2.5ch; text-align: right; }
+  .result:is(.negated, .accent) { color: var(--hc-accent-text); }
+  .gm-only { font-size: 11px; color: var(--hc-muted); }
+  .why { font-size: 11px; color: var(--hc-accent-text); }
+  .out :is(.gm-only, .why), .target :is(.gm-only, .why) { display: block; }
+  // On a row's tint, muted and accent text are too faint.
+  .out :is(.gm-only, .why) { color: color-mix(in oklab, var(--hc-text) 80%, var(--hc-muted)); }
 
-  .btns { display: flex; flex-wrap: wrap; gap: 6px; }
-  button.btn {
-    flex: none;
-    width: auto;
-    height: auto;
-    min-height: 0;
-    border: 1px solid var(--hc-border);
-    background: color-mix(in oklab, var(--hc-text) 7%, transparent);
-    color: var(--hc-text);
-    border-radius: 5px;
+  .more {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
     padding: 4px 10px;
-    font: 600 12px var(--hc-font-body);
-    line-height: 1.4;
+    border: solid var(--hc-border);
+    border-width: 1px 0;
+    border-radius: 0;
+    background: var(--hc-raised);
+    font: 500 12px/1.4 var(--hc-font-body);
     cursor: pointer;
-    max-width: 100%;
-    white-space: normal;
 
-    &:hover { border-color: var(--hc-accent); }
-    &.primary { background: var(--hc-accent); color: var(--hc-on-accent); border-color: var(--hc-accent); }
+    &:not(:hover) { color: var(--hc-muted); }
+    &::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; margin: 0 3px 4px 0; }
+    &[aria-expanded="true"]::after { rotate: 225deg; margin: 4px 3px 0 0; }
+  }
+  .sum {
+    display: grid;
+    gap: 4px;
+    padding: 7px 10px 8px;
+    border-bottom: 1px solid var(--hc-border);
+    background: var(--hc-raised);
+    font-size: 12px;
+
+    &[hidden] { display: none; }
+    > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+    b { font: 700 13px var(--hc-font-num); }
+    :is(.sub, .all) { border-top: 1px solid var(--hc-border); padding-top: 4px; }
+    .all { font-weight: 700; }
+    .rolled { display: inline-flex; flex-wrap: wrap; gap: 3px; margin-left: 6px; vertical-align: middle; }
+    i { font: 700 12px/18px var(--hc-font-display); min-width: 20px; height: 20px; text-align: center; border: 1px solid var(--hc-muted); border-radius: 3px; }
+    i.max { color: var(--hc-critical); border-color: var(--hc-critical); }
+    i.min { color: var(--hc-failure); border-color: var(--hc-failure); }
+    i.off { opacity: 0.6; text-decoration: line-through; border-style: dashed; }
+  }
+
+  // Damage and healing
+  .res.dmg {
+    --type: var(--hc-text);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+
+    &.type-energy { --type: var(--hc-tag-energy); }
+    &.type-stun { --type: var(--hc-tag-stun); }
+    &.type-physical { --type: var(--hc-tag-physical); }
+    &:is(.type-healing, .type-hit-points) { --type: var(--hc-success); }
+    .total { font-size: 46px; color: var(--type); }
+    .typ { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--type); }
+  }
+  .faces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    i { font: 700 14px/24px var(--hc-font-display); min-width: 25px; height: 26px; text-align: center; border: 1px solid color-mix(in oklab, var(--type) 60%, var(--hc-border)); border-radius: 4px; }
+    i.max { background: color-mix(in oklab, var(--type) 26%, transparent); }
+  }
+  .x2 {
+    font: 700 24px/1 var(--hc-font-display);
+    color: var(--hc-critical);
+    text-align: center;
+    white-space: nowrap;
+
+    b { color: var(--hc-text); }
+    span { display: block; margin-top: 2px; font-size: 12px; }
+  }
+
+  .hc-extra { padding: 8px 10px 0; }
+  .hc-extra:last-child { padding-bottom: 10px; }
+  .hc-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 9px 10px 10px; }
+
+  .targets { display: grid; gap: 8px; }
+  .target, .dmg-row { display: grid; gap: 2px 10px; align-items: center; }
+  .target { grid-template-columns: minmax(0, 1fr) auto; }
+  .dmg-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  :is(.target, .dmg-row) + :is(.target, .dmg-row) { padding-top: 8px; border-top: 1px solid var(--hc-border); }
+  :is(.target, .dmg-row) .result { font: 700 13px var(--hc-font-display); }
+  .dmg-row .result { margin-left: 4px; }
+  .dmg-final { font: 700 22px/1 var(--hc-font-display); font-variant-numeric: tabular-nums; text-align: right; }
+  .dmg-row.done .dmg-final { color: var(--hc-success); }
+  .dmg-row.zero .dmg-final { color: var(--hc-muted); }
+  .chips-line { display: grid; font-size: 12px; color: var(--hc-muted); }
+  .dchip.immune { color: var(--hc-accent-text); }
+  .dchip.took { color: var(--hc-success); }
+
+  .btns { display: grid; gap: 6px; }
+  .hc-live button.btn {
+    width: 100%;
+    padding: 5px 10px;
+    border: 1px solid var(--hc-border);
+    border-radius: 5px;
+    background: var(--hc-raised);
+    font: 600 12px/1.3 var(--hc-font-body);
+    white-space: normal;
+    cursor: pointer;
+
+    &:hover { border-color: var(--hc-accent-text); }
+    &.primary { padding-block: 8px; border-color: transparent; background: var(--hc-accent); color: var(--hc-on-accent); font: 600 14px/1.25 var(--hc-font-display); }
+    &.primary:hover { background: color-mix(in oklab, var(--hc-accent) 86%, #000); }
     &:disabled { opacity: 0.5; cursor: wait; }
   }
+  .target button.btn { width: auto; }
+  .dmg-row > button.btn { width: 66px; padding: 6px 0; font-size: 13px; }
+  .dmg-row > .btns { grid-column: 1 / -1; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+
+  // A Force power's DCs, met ones joined by the accent
+  .ladder { display: grid; margin: 6px -10px 0; }
+  .ladder .band {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px 46px minmax(0, 1fr);
+    gap: 6px;
+    align-items: start;
+    width: 100%;
+    padding: 5px 10px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    white-space: normal;
+    cursor: pointer;
+
+    &:not(.top) { color: var(--hc-muted); }
+    &:hover:not(.top) { background: var(--hc-raised); }
+    &::before { content: ""; position: absolute; left: 18px; top: 0; bottom: 0; width: 2px; background: var(--hc-border); }
+    &.met::before { background: var(--hc-accent-text); }
+    &.top::before { background: linear-gradient(var(--hc-accent-text) 17px, var(--hc-border) 17px); }
+    &:first-child::before { top: 14px; }
+    &:last-child::before { bottom: calc(100% - 14px); }
+    i { position: relative; width: 10px; height: 10px; margin: 4px 0 0 4px; rotate: 45deg; background: var(--hc-surface); border: 2px solid var(--hc-border); }
+    &.met i { background: var(--hc-accent-text); border-color: var(--hc-accent-text); }
+    b { font: 700 14px/1.35 var(--hc-font-display); }
+    span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    &[aria-expanded="true"] span { white-space: normal; }
+    &.top { padding-block: 8px; color: var(--hc-text); background: color-mix(in oklab, var(--hc-accent) 17%, transparent); opacity: 1; cursor: default; }
+    &.top b { color: var(--hc-accent-text); }
+  }
+
+  // A Force power sent to chat with no roll: its DCs as a table.
+  .holocron-power { display: grid; gap: 6px; }
+  .bands { width: 100%; margin: 0; border-collapse: collapse; }
+  .bands td { padding: 4px 6px; border-top: 1px solid var(--hc-border); }
+  .bands td:first-child { font-weight: 700; width: 52px; white-space: nowrap; }
+
+  // Text sent to chat. Core breaks words anywhere in a table, which split "15" over two lines.
+  .holocron-item table { overflow-wrap: normal; word-break: normal; }
+  ul { margin: 0; padding-left: 18px; }
 }
+
+.chat-message.holocron-message :is(.res, .more, .band):focus-visible { outline: 2px solid var(--hc-accent-text); outline-offset: -2px; }
+// Core outlines a button after a mouse click too.
+.chat-message.holocron-message button:focus:not(:focus-visible) { outline: none; }

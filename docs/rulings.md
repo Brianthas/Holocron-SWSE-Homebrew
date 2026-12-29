@@ -66,6 +66,15 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - Bonuses of the same type do not stack; the highest applies. Untyped bonuses stack.
 - Critical hits multiply by 2 unless a weapon or feat says otherwise. A natural 1 always misses and
   a natural 20 always hits.
+- **Triple Crit makes it 3, for one weapon group** (Attacks: a feat for one weapon). "The effects do not stack." No other feat, talent or Force power raises the multiplier. The multiplier is of the whole result.
+- **Critical range:** each +1 (Vaapad, Extended Critical Range, Echani Expertise) lowers the roll by one more. The attack
+  must still hit: only a natural 20 hits by itself. Flèche's natural 17 is a range of its own, which the +1s do not widen.
+  "Area Effects and Burst Effects can only crit on Natural 20" (episode-vii). A bolt sent back by Redirect Shot has no
+  weapon group, so Extended Critical Range does not count for it.
+- "Attacks against a Dying character are considered critical hits" (episode-vii): any hit on one is.
+- One attack against several targets can be a critical against some of them. Its damage is rolled once, and the others
+  take the damage before the multiplier.
+- Tae-Jitsu Training puts an unarmed critical's own dice one size up, to d12. Dice from elsewhere (Convection) stay.
 - Half level is added to damage on attacks.
 - **Damage order** (Bryan, 2026-09-24): damage is halved first (a miss that deals half, a partial
   Dueling Stance), then DR comes off.
@@ -236,6 +245,11 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Martial Arts I, II and III give no dodge bonus** (Bryan, from tovec, 2026-11-01): each only adds
   one die to unarmed damage ("increases the number of dice by one per feat", episode-vii, Feats).
   Martial Arts I still keeps unarmed attacks from provoking attacks of opportunity.
+- **A feat or talent for one weapon is for one weapon group** (Bryan, 2026-12-29: "feats that would only be for one weapon
+  etc now target groups- so like lightsabers, pistols, rifles etc based on the grouping in the homebrew rules"). The
+  groups are episode-vii's weapon tables: Simple, Advanced Melee, Lightsabers, Pistols, Rifles, Heavy Weapons. So Triple
+  Crit takes a group the character is proficient with, and Brutal Attack one it has Weapon Focus in. A krayt dragon's
+  printed Triple Crit (bite) is Simple Weapons, which its other natural weapon is too.
 - **Unarmed attacks are light Simple melee weapons** (Core errata, p. 120: "Unarmed attacks and
   natural weapons are considered light simple weapons in which all characters are proficient").
   The die is episode-vii's Species table, UNARMED DMG: Small d4, Medium d6, Large d8. Teräs Käsi

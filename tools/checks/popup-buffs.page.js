@@ -158,7 +158,7 @@ try {
   type("damage", "value", "4");
   const doubled = await card("damage", () => click(popup().querySelector('[data-action="critical"]')));
   await until(() => !popups().length);
-  check("and so does one left when Critical is pressed", / 4\)? ?\) \* 2|\+ 4\) \* 2/.test(doubled.rolls[0].formula) && doubled.getFlag("holocron", "damage").crit === true, { formula: doubled.rolls[0].formula });
+  check("and so does one left when Critical is pressed", doubled.rolls[0].formula.includes("+ 4[Other]) * 2[Critical]") && doubled.getFlag("holocron", "damage").crit === true, { formula: doubled.rolls[0].formula });
   ui.notifications.warn = warn;
 
   // Convection: never used up, and off the card when its row is off.

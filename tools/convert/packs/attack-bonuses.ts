@@ -1,6 +1,7 @@
 // What feats and talents add to an attack or its damage when something is true that the sheet cannot see: an
 // Aim, a Charge, a kind of target. Each is a bonus or dice with a condition, so the roll popup offers it
-// switched off (src/rules/roll-rows.ts). Changes of one item with one condition share a switch there.
+// switched off (src/rules/roll-rows.ts). Changes of one item with one condition share a switch there. What widens a
+// critical's range or raises its multiplier is here too (src/rules/criticals.ts).
 //
 // `text` is the line of the item that gives it. The run fails when that line is not in the item's text, and
 // when an entry is for no item, so a change in the source cannot slip past.
@@ -9,11 +10,13 @@
 // or rolled at the table, bonuses of "your Class Level" (more than one class reaches most trees), and weapons
 // the compendiums do not have.
 
-import { attachEffect, bonus, dice, type ChangeOut } from "../lib/changes.ts";
+import type { ChoiceListKey } from "../../../src/config/choices.ts";
+import { attachEffect, bonus, dice, grant, type ChangeOut } from "../lib/changes.ts";
 import { slugify } from "../lib/ids.ts";
 import type { OutputDoc, Report } from "../lib/pack.ts";
 
-export type AttackBonuses = Record<string, { text: string; changes: ChangeOut[] }>;
+/** `choiceList`: the choice the item's text asks for, where the source has none. */
+export type AttackBonuses = Record<string, { text: string; changes: ChangeOut[]; choiceList?: ChoiceListKey }>;
 
 /** A bonus on attack rolls and one on damage rolls of one size, type and condition. */
 const both = (scope: string, amount: number, bonusType: string, condition: string): ChangeOut[] =>
@@ -41,6 +44,7 @@ export const FEAT_BONUSES: AttackBonuses = {
   "Careful Shot": { text: "If you Aim before making a ranged attack, you gain a +1 bonus on your attack roll.", changes: [bonus("attack.ranged", 1, "", AIMED)] },
   "Collateral Damage": { text: "make a second attack at a -2 penalty against a second target", changes: [bonus("attack.ranged", -2, "", "on its attack against the second target")] },
   "Cornered": { text: "you gain a +2 bonus on attack rolls against opponents that threaten you", changes: [bonus("attack.all", 2, "", "against one who threatens you while you cannot Withdraw")] },
+  "Critical Strike": { text: "you can take two consecutive Swift Actions in the same round to increase the critical threat range of your next melee attack by 1", changes: [bonus("critical.range.group.{choice}", 1, "", "on a melee attack after two Swift Actions")] },
   "Cunning Attack": { text: "You gain a +2 bonus on attack rolls against a Flat-Footed enemy", changes: [bonus("attack.all", 2, "", FLAT_FOOTED)] },
   "Deadeye": { text: "increase the damage you deal by an additional weapon die", changes: [dice("damage.ranged", 1, AIMED)] },
   "Deadly Sniper": {
@@ -52,6 +56,7 @@ export const FEAT_BONUSES: AttackBonuses = {
     text: "you gain a +2 bonus on damage rolls against Droid enemies, or +4 if you are using a weapon that deals Ion Damage",
     changes: [bonus("damage.all", 2, "", "against droids"), bonus("damage.all", 2, "", "more against droids with Ion damage")],
   },
+  "Flèche": { text: "Once per encounter, when you Charge, you can turn any natural attack roll of 17+ into a Critical Hit.", changes: [bonus("critical.range.all", 3, "", `${CHARGE}, once per encounter`)] },
   "Flurry": { text: "You take a -5 penalty to your Reflex Defense, but you gain a +2 bonus on your melee attack rolls.", changes: [bonus("attack.melee", 2, "", USED)] },
   "Hijkata Training": { text: "you can make an Attack of Opportunity with an Unarmed Attack at a -5 penalty against that enemy", changes: [bonus("attack.opportunity.unarmed", -5, "", "when an enemy's hit gave it to you")] },
   "Improved Disarm": { text: "You gain a +5 bonus on any melee attack roll made to Disarm an opponent.", changes: [bonus("attack.melee", 5, "", "to Disarm")] },
@@ -82,7 +87,10 @@ export const FEAT_BONUSES: AttackBonuses = {
   "Relentless Attack": { text: "you gain a +2 competence bonus on your next attack roll made before the end of your next turn against the missed target", changes: [bonus("attack.group.{choice}", 2, "competence", "on your next attack against the target you missed")] },
   "Savage Attack": { text: "you deal +1 die of damage on each successful attack remaining in the Full Attack made against that target", changes: [dice("damage.group.{choice}", 1, "after the first attack of your Full Attack hit the target")] },
   "Separatist Military Training": { text: "you gain a +1 circumstance bonus on any one attack roll you make on your turn", changes: [bonus("attack.all", 1, "circumstance", "on one attack a turn while adjacent to an ally")] },
+  "Tae-Jitsu Training": { text: "the damage dealt by your attack increases by one die step, to a maximum of d12", changes: [grant("flag", "taeJitsu")] },
   "Trench Warrior": { text: "you gain a +1 circumstance bonus on your attack rolls against that target", changes: [bonus("attack.all", 1, "circumstance", "beside a wall or object that gives you Cover from the target")] },
+  "Triple Crit": { text: "When you score a Critical Hit with a weapon from that group, you deal triple damage.", changes: [bonus("critical.multiplier.group.{choice}", 1)], choiceList: "tripleCrit" },
+  "Withdrawal Strike": { text: "select a single Exotic Weapon (Melee) or melee weapon group with which you are proficient", changes: [], choiceList: "withdrawalStrike" },
   "Zero Range": {
     text: "you gain a +1 bonus on the attack roll and deal +1 die of damage on a hit",
     changes: [bonus("attack.ranged", 1, "", "against a target adjacent to you"), dice("damage.ranged", 1, "against a target adjacent to you")],
@@ -91,7 +99,17 @@ export const FEAT_BONUSES: AttackBonuses = {
 
 /** A name two trees share has its tree after it. */
 export const TALENT_BONUSES: AttackBonuses = {
-  "Accurate Blow": { text: "the attack roll exceeds the target's Reflex Defense by 5 or more, you deal +1 die of damage with the attack", changes: [dice("damage.melee", 1, "with your chosen group when the attack beats Reflex by 5")] },
+  "Vaapad": { text: "When attacking with a Lightsaber, you score a critical hit on a natural roll of 19 or 20.", changes: [bonus("critical.range.group.lightsabers", 1)] },
+  "Echani Expertise": { text: "When making an Unarmed attack, you extend your critical threat range by 1", changes: [bonus("critical.range.unarmed", 1)] },
+  "Extended Critical Range (Heavy Weapons)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.heavyWeapons", 1)] },
+  "Extended Critical Range (Rifles)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.rifles", 1)] },
+  "Extended Critical Range (Simple Weapons)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.simple", 1)] },
+  "Extended Critical Range (Pistols)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.pistols", 1)] },
+  "Flurry Attack": { text: "Choose a single Weapon Group or Exotic Weapon you are proficient with.", changes: [], choiceList: "flurryAttack" },
+  "Mandalorian Ferocity": { text: "when making more than one attack in a round, you can add one damage die to each successful hit with the selected weapon group", changes: [dice("damage.group.{choice}", 1, "once per encounter, in a round you make more than one attack")], choiceList: "mandalorianFerocity" },
+  "Twin Attack": { text: "Choose one Exotic Weapon or one of the following weapon groups: Advanced Melee, Lightsabers, or Simple Weapons.", changes: [], choiceList: "twinAttack" },
+  "Knowledge is Power": { text: "for the remainder of the encounter you score a Critical Hit against that target on a natural roll of 19 or 20", changes: [bonus("critical.range.all", 1, "", "against the target you designated")] },
+  "Accurate Blow": { text: "the attack roll exceeds the target's Reflex Defense by 5 or more, you deal +1 die of damage with the attack", changes: [dice("damage.group.{choice}", 1, "on a melee attack that beats Reflex by 5")], choiceList: "accurateBlow" },
   "Adrenaline Surge": { text: "gain a +1 morale bonus to your attack rolls and Defenses until the end of your next turn", changes: [bonus("attack.all", 1, "morale", USED)] },
   "Ambush (Republic Commando)": { text: "you deal +2 dice of damage with the attack", changes: [dice("damage.all", 2, "against one who has not acted yet")] },
   "Ambush Specialist": { text: "You gain a +2 morale bonus to attack rolls against your Prime Target until the end of the encounter.", changes: [bonus("attack.all", 2, "morale", PRIME_TARGET)] },
@@ -100,7 +118,7 @@ export const TALENT_BONUSES: AttackBonuses = {
   "Battle Meditation": { text: "a +1 insight bonus on attack rolls that lasts until the end of the encounter", changes: [bonus("attack.all", 1, "insight", "while it lasts")] },
   "Bigger Bang": { text: "the Grenade deals an additional die of damage when used", changes: [dice("damage.ranged", 1, "with a Grenade you made with Improvised Device")] },
   "Bolstered Numbers": { text: "gain a +2 morale bonus to attack rolls until the end of the encounter", changes: [bonus("attack.all", 2, "morale", "after you use Recruit Enemy")] },
-  "Brutal Attack": { text: "deals +1 die of damage on that attack", changes: [dice("damage.all", 1, "with your chosen weapon when the damage beats the Damage Threshold")] },
+  "Brutal Attack": { text: "deals +1 die of damage on that attack", changes: [dice("damage.group.{choice}", 1, "when the damage beats the Damage Threshold")], choiceList: "brutalAttack" },
   "Cantina Brawler": { text: "While Flanked, you gain a +2 bonus on Unarmed attack rolls and damage rolls.", changes: both("unarmed", 2, "", "while Flanked") },
   "Channel Anger": { text: "gain a +2 Rage bonus on melee attack rolls and melee damage rolls", changes: both("melee", 2, "rage", "while it lasts") },
   "Close-Quarters Fighter": { text: "you gain a +1 circumstance bonus to your melee attack rolls against that target", changes: [bonus("attack.melee", 1, "circumstance", "against a target adjacent to you")] },
@@ -193,6 +211,7 @@ export function applyAttackBonuses(packs: Map<string, OutputDoc[]>, report: Repo
       const [item] = named;
       if (!item || named.length > 1) { fail(`${named.length} documents of that name, expected 1`); continue; }
       if (!plain(String(item.system["description"])).includes(entry.text)) { fail(`its text does not say "${entry.text}"`); continue; }
+      if (entry.choiceList) item.system["choiceList"] = entry.choiceList;
       const [effect] = item.effects as { system: { changes: ChangeOut[] } }[];
       if (effect) effect.system.changes.push(...entry.changes);
       else attachEffect(item, [pack, ...(pack === "talents" ? [slugify(String(item.system["tree"]))] : []), slugify(item.name)].join(":"), entry.changes);

@@ -20,6 +20,7 @@ import {
   POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
 import { skill } from "../../rules/skills.ts";
+import { CRITICAL_TIMES, criticalTimes, type Critical } from "../../rules/criticals.ts";
 import { attackPenalties, cannotReact, conditionsOf, dexterityDenied, SCORE_ZERO, stopped } from "../../rules/conditions.ts";
 import { speeds, type Speed } from "../../rules/speed.ts";
 import { bestTerm, highest, reflexTerm, standIn, type ScopedSwap, type Term } from "../../rules/swaps.ts";
@@ -284,7 +285,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
    * The selectors a roll with this weapon collects: all, melee or ranged, its group, and unarmed for the
    * unarmed attack; for an Attack of Opportunity, the same again under "opportunity".
    */
-  private weaponSelectors(roll: "attack" | "damage", weapon: { category: string; group: string; unarmed?: boolean }, opportunity: boolean): string[] {
+  private weaponSelectors(roll: "attack" | "damage" | "critical.range" | "critical.multiplier", weapon: { category: string; group: string; unarmed?: boolean }, opportunity: boolean): string[] {
     const kinds = ["all", weapon.category, ...(weapon.group ? [`group.${weapon.group}`] : []), ...(weapon.unarmed ? ["unarmed"] : [])];
     return [...kinds.map((k) => `${roll}.${k}`), ...(opportunity ? kinds.map((k) => `${roll}.opportunity.${k}`) : [])];
   }
@@ -302,6 +303,19 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   /** Extra damage dice from damage.* dice changes (weaponSelectors), each with what gives it. Conditional ones are in no total. */
   weaponExtraDice(weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): ExtraDice[] {
     return this.weaponSelectors("damage", weapon, opportunity).flatMap((selector) => this.dice[selector] ?? []);
+  }
+
+  /**
+   * This character's critical hits with a weapon (rules/criticals.ts).
+   * "Area Effects and Burst Effects can only crit on Natural 20" (episode-vii). A floating saber takes no feat or talent
+   * but Weapon Focus and Combat Reflexes (rulings.md, The Force).
+   */
+  criticalFor(weapon: WeaponData & { area?: boolean }): Critical<Modifier> {
+    if (weapon.carry === "floating") return { range: [], times: CRITICAL_TIMES };
+    const range = this.weaponSelectors("critical.range", weapon, false), multiplier = this.weaponSelectors("critical.multiplier", weapon, false);
+    const given = (selectors: string[]) => selectors.flatMap((selector) => this.modifiers[selector] ?? []);
+    const raises = given(multiplier).filter((m) => !m.condition), times = criticalTimes(raises.map((m) => m.value));
+    return { range: weapon.area ? [] : given(range), times, ...(times > CRITICAL_TIMES ? { by: raises.find((m) => m.value === times - CRITICAL_TIMES)!.label } : {}) };
   }
 
   /** The abilities this character's attack and damage with the weapon use (src/rules/attacks.ts). */

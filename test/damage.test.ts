@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attackOutcome, damageFor, marginText, takeDamage, type DamageRoll, type DamageTarget } from "../src/rules/damage.ts";
+import { attackOutcome, damageFor, isCritical, marginText, takeDamage, type DamageRoll, type DamageTarget } from "../src/rules/damage.ts";
 
 // Mockup 2's sample cards: Battle Armor DR 2/Lightsabers (episode-vii armor table).
 const trooper: DamageTarget = { organic: true, armor: { name: "Battle Armor", dr: 2, bypass: "lightsabers" } };
@@ -17,6 +17,25 @@ describe("attack outcome (rulings.md, Combat)", () => {
     expect(attackOutcome(20, 5, 30)).toBe("crit");
     expect(attackOutcome(20, 5, null)).toBe("crit");
     expect(attackOutcome(1, 40, 10)).toBe("miss");
+  });
+  it("a widened range is a critical only on a hit, from its lowest roll up", () => {
+    expect(attackOutcome(19, 20, 16, { from: 19 })).toBe("crit");
+    expect(attackOutcome(18, 20, 16, { from: 19 })).toBe("hit");
+    expect(attackOutcome(19, 15, 16, { from: 19 })).toBe("miss");
+  });
+  it("beating the defense by the margin, or hitting a Dying target, is a critical", () => {
+    expect(attackOutcome(10, 21, 16, { margin: 5 })).toBe("crit");
+    expect(attackOutcome(10, 20, 16, { margin: 5 })).toBe("hit");
+    expect(attackOutcome(10, 16, 16, { dying: true })).toBe("crit");
+    expect(attackOutcome(10, 15, 16, { dying: true })).toBe("miss");
+  });
+  it("rolls critical damage for any target it is one against, and in the range with nothing to compare it to", () => {
+    expect(isCritical(12, 20, ["hit", "crit"])).toBe(true);
+    expect(isCritical(12, 20, ["hit"])).toBe(false);
+    expect(isCritical(19, 19, [])).toBe(true);
+    expect(isCritical(19, 19, ["nodefense"])).toBe(true);
+    expect(isCritical(19, 19, ["miss"])).toBe(false);
+    expect(isCritical(18, 19, [])).toBe(false);
   });
   it("no Reflex Defense gives no verdict", () => {
     expect(attackOutcome(12, 30, null)).toBe("nodefense");
@@ -37,6 +56,13 @@ describe("damage per target (mockup 2; rulings.md, Combat)", () => {
   it("a miss deals nothing, or half before DR for a half-on-a-miss weapon (21 to 10, then 8)", () => {
     expect(damageFor(trooper, "miss", saber)).toEqual({ n: 0, chips: [{ text: "Miss: no damage" }] });
     expect(damageFor(trooper, "miss", grenade)).toEqual({ n: 8, chips: [{ text: "Miss: half (21 to 10)" }, { text: "Battle Armor DR 2 (10 to 8)" }] });
+  });
+  it("on critical damage, a target only hit takes the damage before the multiplier, and a half is of that", () => {
+    const crit = { ...saber, total: 46, before: 23 };
+    expect(damageFor(unknown, "crit", crit)).toEqual({ n: 46, chips: [] });
+    expect(damageFor(unknown, "hit", crit)).toEqual({ n: 23, chips: [{ text: "No critical (46 to 23)" }] });
+    expect(damageFor(unknown, "miss", { ...crit, halfOnMiss: true }).n).toBe(11);
+    expect(damageFor(unknown, "half", crit).n).toBe(23);
   });
   it("DR applies to Stun; a droid is immune to Stun and an organic to Ion", () => {
     expect(damageFor(trooper, "hit", grenade).n).toBe(19);

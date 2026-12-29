@@ -9,14 +9,26 @@ export type Outcome = "hit" | "crit" | "miss" | "nodefense" | "untargeted" | "se
 /**
  * A natural 20 always hits and is a critical; a natural 1 always misses (rulings.md, Combat).
  * Otherwise the attack hits when the total equals or beats Reflex Defense; with no Reflex Defense
- * known there is no verdict.
+ * known there is no verdict. A hit is a critical from the natural roll `from` up ("if you roll anything other than a
+ * Natural 20 and still miss the target, you do not score a Critical Hit"), by `margin` over Reflex Defense (Tempered
+ * Aggression), and on a Dying target ("Attacks against a Dying character are considered critical hits", episode-vii).
  */
-export function attackOutcome(natural: number, total: number, reflex: number | null): "hit" | "crit" | "miss" | "nodefense" {
+export function attackOutcome(
+  natural: number, total: number, reflex: number | null, { from = 20, margin, dying = false }: { from?: number; margin?: number | undefined; dying?: boolean | undefined } = {},
+): "hit" | "crit" | "miss" | "nodefense" {
   if (natural === 20) return "crit";
   if (natural === 1) return "miss";
   if (reflex === null) return "nodefense";
-  return total >= reflex ? "hit" : "miss";
+  if (total < reflex) return "miss";
+  return natural >= from || dying || (margin !== undefined && total - reflex >= margin) ? "crit" : "hit";
 }
+
+/**
+ * Whether an attack's damage is a critical's: on a natural 20, on a critical against any target, and from the
+ * natural roll `from` up with nothing to compare it to, since it is one if it hits.
+ */
+export const isCritical = (natural: number, from: number, outcomes: readonly Outcome[]): boolean =>
+  natural === 20 || outcomes.includes("crit") || (natural >= from && outcomes.every((o) => o === "nodefense"));
 
 /** The GM's line under a target: the margin, or the die that decided it. */
 export function marginText(reflex: number | null, total: number, natural: number): string {
@@ -25,8 +37,8 @@ export function marginText(reflex: number | null, total: number, natural: number
   return total >= reflex ? `vs Reflex ${reflex}, by ${total - reflex}` : `vs Reflex ${reflex}, missed by ${reflex - total}`;
 }
 
-/** What a damage roll carries into each target's row. `group` is the weapon group key. */
-export interface DamageRoll { total: number; type: string; group: string; groupLabel: string; halfOnMiss: boolean }
+/** What a damage roll carries into each target's row. `group` is the weapon group key; `before`, a critical's damage before its multiplier. */
+export interface DamageRoll { total: number; before?: number | undefined; type: string; group: string; groupLabel: string; halfOnMiss: boolean }
 
 /**
  * What the card knows about a target. `organic` is null when the target has no statblock to say;
@@ -41,19 +53,21 @@ const halve = (n: number) => Math.floor(n / 2);
 
 /**
  * One target's damage, with a chip for each step that changed it, in this order: a miss (none, or
- * half for a half-on-a-miss weapon) or a half chosen by hand, immunity by type ("Droids and all
+ * half for a half-on-a-miss weapon) or a half chosen by hand, of the damage before the multiplier where a
+ * critical was another target's, immunity by type ("Droids and all
  * other non-organic targets are immune to Stun Damage. Organic targets are immune to Ion Damage.",
  * episode-vii), then armor DR unless the weapon's group bypasses it. Halving comes before DR, and DR
  * applies to every type, Stun included (rulings.md, Combat).
  */
 export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRoll): { n: number; chips: Chip[] } {
-  let n = roll.total;
+  let n = (outcome === "hit" || outcome === "miss") && roll.before !== undefined ? roll.before : roll.total;
   const chips: Chip[] = [];
   // A successful Block or Deflect negates the attack (rulings.md, Dueling Stance).
   if (outcome === "deflected") return { n: 0, chips: [{ text: "Dueling Stance: negated" }] };
   // A willing creature only moved by Move Object takes none of its damage (Bryan, 2026-12-09).
   if (outcome === "willing") return { n: 0, chips: [{ text: "Willing: no damage" }] };
   if (outcome === "miss" && !roll.halfOnMiss) return { n: 0, chips: [{ text: "Miss: no damage" }] };
+  if (outcome === "hit" && n !== roll.total) chips.push({ text: `No critical (${roll.total} to ${n})` });
   if (outcome === "miss" || outcome === "half") {
     chips.push({ text: `${outcome === "miss" ? "Miss: half" : "Half"} (${n} to ${halve(n)})` });
     n = halve(n);

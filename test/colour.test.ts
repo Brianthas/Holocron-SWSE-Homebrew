@@ -22,7 +22,7 @@ describe("text on an accent (mockup 1)", () => {
   });
 });
 
-// The stylesheet's own values. Chat cards and the accent as text need a browser: verify:colours.
+// The stylesheet's own values. A chat card's tinted rows and the accent as text need a browser: tools/checks/colours.page.js.
 describe("text colours in the stylesheet", () => {
   const dir = new URL("../src/styles/", import.meta.url);
   const css = readFileSync(new URL("holocron.scss", dir), "utf8");
@@ -31,8 +31,8 @@ describe("text colours in the stylesheet", () => {
     if (from < 0) throw new Error(`no "${start}" in holocron.scss`);
     return Object.fromEntries([...css.slice(from, css.indexOf("\n}", from)).matchAll(/--hc-([a-z-]+): (#[0-9a-f]{6});/g)].map((m) => [m[1]!, m[2]!]));
   };
-  const light = block("\n.holocron {");
-  const themes = { light, dark: { ...light, ...block("\n.holocron.theme-dark {") } };
+  const light = block("\n@mixin light {");
+  const themes = { light, dark: block("\n@mixin dark {"), "light card": { ...light, ...block("\n@mixin light-card {") } };
   const texts = ["text", "muted", "success", "failure", "critical", "warn", "tag-energy", "tag-stun", "tag-physical"];
 
   it.each(Object.entries(themes))("%s: every status and tag colour keeps 4.5:1 on every background", (_name, t) => {

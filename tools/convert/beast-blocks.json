@@ -202,7 +202,7 @@
       "space": "6x6 squares",
       "reach": "4 squares",
       "trained": ["athletics","perception"],
-      "feats": [{"name":"Improved Defenses"},{"name":"Powerful Charge"},{"name":"Skill Focus","choice":"perception"},{"name":"Triple Crit"}],
+      "feats": [{"name":"Improved Defenses"},{"name":"Powerful Charge"},{"name":"Skill Focus","choice":"perception"},{"name":"Triple Crit","choice":"simple"}],
       "dr": 10,
       "drAll": false,
       "weapons": [
@@ -1125,7 +1125,7 @@
       "space": "8x8 squares",
       "reach": "6 squares",
       "trained": ["perception","stealth"],
-      "feats": [{"name":"Improved Defenses"},{"name":"Powerful Charge"},{"name":"Skill Focus","choice":"stealth"},{"name":"Triple Crit"}],
+      "feats": [{"name":"Improved Defenses"},{"name":"Powerful Charge"},{"name":"Skill Focus","choice":"stealth"},{"name":"Triple Crit","choice":"simple"}],
       "dr": 15,
       "drAll": false,
       "weapons": [

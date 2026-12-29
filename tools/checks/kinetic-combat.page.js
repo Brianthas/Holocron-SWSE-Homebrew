@@ -179,7 +179,7 @@ try {
   await until(() => live(damage)?.querySelector('[data-hc="apply"]'));
   click(live(damage).querySelector('[data-hc="apply"]'));
   await until(() => foe.system.hp.value !== hpBefore);
-  check("its damage card rolls that saber's damage and applies it", damage.rolls[0].formula.replace(/\s/g, "") === "3d8+3+2" && hpBefore - foe.system.hp.value === damage.rolls[0].total, { formula: damage.rolls[0].formula, took: hpBefore - foe.system.hp.value });
+  check("its damage card rolls that saber's damage and applies it", damage.rolls[0].formula.replace(/\[[^\]]*\]|\s/g, "") === "3d8+3+2" && hpBefore - foe.system.hp.value === damage.rolls[0].total, { formula: damage.rolls[0].formula, took: hpBefore - foe.system.hp.value });
 
   // Moving: those beside the character follow, the one sent out stays.
   const was = Object.fromEntries(sabers().map((t) => [t.name, at(t)]));

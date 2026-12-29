@@ -2,7 +2,8 @@
 // already; a survey of the 329 entries in the transcription (2026-11-01) found these missing. Each
 // entry is applied to its document's text and must match exactly once, or the run fails, so
 // an entry the source text has absorbed or reworded is caught instead of skipped. Entries the house
-// rules override are not here (rulings.md, General: the house rules supersede the errata).
+// rules override are not here (rulings.md, General: the house rules supersede the errata). Brutal Attack's
+// weapon group is a ruling, not an erratum.
 
 import type { OutputDoc, Report } from "./lib/pack.ts";
 
@@ -73,6 +74,18 @@ export const ERRATA: Erratum[] = [
     // The errata's sentence, without its "(including doubling damage from a critical hit)", which the text already has.
     replace: "exceeding an opponent's Damage Threshold deals +1 die of damage on that attack. You determine damage and compare it to your target's Damage Threshold first, then add the extra die of damage when applicable.",
     source: "Knights of the Old Republic errata p44: Brutal Attack",
+  },
+  {
+    pack: "talents", name: "Brutal Attack",
+    find: "Choose a single weapon with which you posses the Weapon Focus feat.",
+    replace: "Choose a single weapon group with which you possess the Weapon Focus feat.",
+    source: "rulings.md, Attacks: one weapon is one weapon group",
+  },
+  {
+    pack: "talents", name: "Brutal Attack",
+    find: "it applies to a different weapon.",
+    replace: "it applies to a different weapon group.",
+    source: "rulings.md, Attacks: one weapon is one weapon group",
   },
 ];
 

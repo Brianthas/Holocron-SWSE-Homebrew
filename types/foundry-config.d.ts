@@ -71,6 +71,12 @@ declare module "fvtt-types/configuration" {
         rest?: string[];
         /** New Day's changes per character name. */
         newDay?: Record<string, string[]>;
+        /** The hit points Second Wind restored (src/dice/check.ts). */
+        secondWind?: { before: number; after: number; rolled: number };
+        /** The level whose hit points were rolled (src/sheets/character-sheet.ts). */
+        hitDie?: number;
+        /** The picture of what the card is for: a weapon, a power, an item. */
+        art?: string | null;
       };
     };
     Actor: {

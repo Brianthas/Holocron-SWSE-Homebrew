@@ -35,7 +35,31 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "laTifXZ0Lec5cZLi",
+      "_key": "!items.effects!HFZPO6h6gVKkSeUU.laTifXZ0Lec5cZLi",
+      "name": "Tae-Jitsu Training",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "flag",
+            "type": "grant",
+            "value": "taeJitsu",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

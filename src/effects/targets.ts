@@ -58,6 +58,7 @@ export function targetGroups(kind: ChangeKind, choice: "group" | "skill" | null)
   if (kind === "rule") return [{ label: "Special rules", options: GRANT_FLAGS.filter((f) => !USE_FLAGS.includes(f)).map((f) => ({ value: f, label: FLAG_TEXT[f] })) }];
   return [
     byKey("Attack", weaponKeys("attack", chosen)), ...damage, byKey("Attack of Opportunity", weaponKeys("attack.opportunity", chosen)),
+    byKey("Critical range, 1 lower for each +1", weaponKeys("critical.range", chosen)), byKey("Critical multiplier", weaponKeys("critical.multiplier", chosen)),
     byKey("Defenses", ["defense.reflex", "defense.fortitude", "defense.will", "dt"]),
     byKey("Skills", ["skill.all", ...(choice === "skill" ? [`skill.${CHOICE_TOKEN}`] : []), ...SKILL_KEYS.map((k) => `skill.${k}`)]),
     byKey("Hit points", ["hp.max", "healing.received", "secondWind"]),

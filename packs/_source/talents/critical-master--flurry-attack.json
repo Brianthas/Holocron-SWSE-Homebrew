@@ -18,7 +18,7 @@
     "repeatable": true,
     "maxTimes": 0,
     "choice": "",
-    "choiceList": "",
+    "choiceList": "flurryAttack",
     "action": "No Action"
   },
   "effects": [],

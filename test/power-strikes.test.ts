@@ -15,7 +15,9 @@ function fromText(text: string): StrikeBand {
   const minus = n(/-(\d+) penalty on your damage roll/);
   const bonus = n(/\+(\d+) Force bonus to the attack roll/);
   const penalty = n(/made at a -(\d+) penalty/);
+  const critical = n(/beat the target's Reflex Defense by (\d+) or more, the attack is considered a Critical Hit/);
   const band: StrikeBand = {};
+  if (critical) band.critical = critical;
   if (dice) band.dice = dice;
   if (plus) band.damage = plus;
   if (minus) band.damage = -minus;

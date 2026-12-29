@@ -66,7 +66,7 @@ export async function strikeFromPower(message: ChatMessage.Implementation, weapo
   const spec: StrikeFlag = {
     power: flag.name, keepHigher: strike.keepHigher === true, attack: band.attack ?? 0, attackType: strike.attackType ?? null,
     damage: band.damage ?? 0, dice: band.dice ?? 0, otherDice: other ? (other.system as { damage?: string }).damage ?? null : null,
-    halfOnMiss: strike.halfOnMiss === true,
+    halfOnMiss: strike.halfOnMiss === true, ...(band.critical ? { critical: band.critical } : {}),
   };
   const attack = await rollAttack(actor, weapon, { strike: spec, opportunity: strike.opportunity === true });
   if (attack) await message.update({ "flags.holocron.power.strikes": (flag.strikes ?? 0) + 1 } as never);

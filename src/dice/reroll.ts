@@ -1,5 +1,5 @@
 import type { CharacterModel } from "../data/actor/character.ts";
-import { attackOutcome, type Outcome } from "../rules/damage.ts";
+import { attackOutcome, isCritical, type Outcome } from "../rules/damage.ts";
 import { negates } from "../rules/dueling.ts";
 import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { setInitiative, type CheckFlag } from "./check.ts";
@@ -29,8 +29,8 @@ const rolling = new Set<string>();
  * formula (a card from before it was stored uses the roll's own), or entered at the table the same
  * way the first roll could be. A power's bands, an attack's per-target results, a Block or Deflect's
  * success and an Initiative score follow the new total; so do the unapplied rows of a damage card
- * already rolled from the attack, where a new natural 20 reads as a hit (its damage was rolled
- * already, so it is not doubled). With 3D dice the card changes once they land. False when nothing
+ * already rolled from the attack, where a new critical reads as a hit (its damage was rolled
+ * already, so it is not multiplied). With 3D dice the card changes once they land. False when nothing
  * changed: the table entry was closed, the card was deleted meanwhile, or it already has a reroll
  * under way. `pay` runs once the roll is made, before its dice are thrown.
  */
@@ -105,13 +105,13 @@ async function replaceRoll(
   // The targets a damage card already rolled from this card should follow: an attack's, or a power's.
   let followed: { uuid: string; outcome: Outcome }[] | null = null;
   if (attack) {
-    const natural = roll.dice[0]?.total ?? 0;
+    const natural = roll.dice[0]?.total ?? 0, from = attack.critical?.from ?? 20;
     const targets = attack.targets.map((t) => {
-      const outcome = attackOutcome(natural, total + (t.bonus ?? 0), t.reflex);
+      const outcome = attackOutcome(natural, total + (t.bonus ?? 0), t.reflex, { from, margin: attack.critical?.margin, dying: t.dying });
       return { ...t, outcome, hit: outcome === "hit" || outcome === "crit" };
     });
     followed = targets;
-    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": natural === 20, "flags.holocron.attack.targets": targets });
+    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": isCritical(natural, from, targets.map((t) => t.outcome)), "flags.holocron.attack.targets": targets });
   }
   if (power?.targets) {
     const targets = rejudge(power.targets, power.name, total, power.willing === true);
@@ -132,7 +132,7 @@ async function replaceRoll(
 
 /**
  * The unapplied rows of every damage card rolled from a card take that card's new outcomes. A new
- * natural 20 reads as a hit: the damage was rolled already, so it is not doubled.
+ * critical reads as a hit on damage rolled without one: it was rolled already, so it is not multiplied.
  */
 export async function followDamage(sourceId: string, outcomes: { uuid: string; outcome: Outcome }[]): Promise<void> {
   for (const m of game.messages?.contents ?? []) {
@@ -141,7 +141,7 @@ export async function followDamage(sourceId: string, outcomes: { uuid: string; o
     const targets = damage.targets.map((t) => {
       const now = outcomes.find((a) => a.uuid === t.uuid);
       if (!now || damage.applied.some((a) => a.uuid === t.uuid)) return t;
-      return { ...t, outcome: now.outcome === "crit" ? "hit" as const : now.outcome };
+      return { ...t, outcome: now.outcome === "crit" && !damage.crit ? "hit" as const : now.outcome };
     });
     await m.update({ "flags.holocron.damage.targets": targets } as never);
   }

@@ -102,10 +102,22 @@ const shown = async (message) => {
   await ui.chat.updateMessage(message);
   return ui.chat.element.querySelector(`.message[data-message-id="${message.id}"]`);
 };
-const rows = (el) => [...(el?.querySelectorAll(".dmg-row:not(.sel-row), .hc-live .target") ?? [])].map((r) => ({
-  text: r.querySelector("div > div, span")?.textContent.trim(), result: r.querySelector(".result")?.textContent.trim(),
-  n: r.querySelector(".dmg-final")?.textContent.trim(), chips: [...r.querySelectorAll(".dchip")].map((c) => c.textContent.trim()),
-}));
+const rows = (el) => {
+  const lines = [...(el?.querySelectorAll(".dmg-row:not(.sel-row), .target") ?? [])], out = el?.querySelector(".res .out");
+  // One target alone has no line: it stands beside the total.
+  const alone = out?.querySelector(".result:not(.accent)") && ![undefined, "No target"].includes(out.querySelector(".sub")?.textContent) ? [out] : [];
+  return (lines.length ? lines : alone).map((r) => ({
+    text: (r === out ? [".sub", ".why", ".gm-only"].map((s) => r.querySelector(s)?.textContent.trim() ?? "").join(" ") : r.querySelector("div > div, span")?.textContent.trim()),
+    result: r.querySelector(".result")?.textContent.trim(),
+    n: r.querySelector(".dmg-final")?.textContent.trim(), chips: [...r.querySelectorAll(".dchip")].map((c) => c.textContent.trim()),
+  }));
+};
+// A roll's formula with its dice added up: each set in it is labelled with what gives it.
+const formulaOf = (message) => {
+  const formula = message?.rolls[0].formula, sets = {};
+  const rest = formula?.replace(/(^| \+ )(\d+)(d\d+)\[[^\]]*\]/g, (_all, _sign, n, die) => { sets[die] = (sets[die] ?? 0) + Number(n); return ""; });
+  return formula && Object.entries(sets).map(([die, n]) => `${n}${die}`).join(" + ") + rest;
+};
 const until = async (test) => { for (const end = Date.now() + 5000; !test() && Date.now() < end;) await tick(); return test(); };
 // A card's Force Point reroll entry, from its right-click menu. The click is sent again while no new
 // menu shows: a card drawn again after the click loses it.
@@ -178,8 +190,8 @@ try {
   const bd = await rollDamage(blast.el, 6, 4, 5);
   const bdRows = rows(bd.el);
   check("its damage is 2d6 (forced 9) + WIS 2 = 11, no half level; Near takes 11, Far's miss takes 0",
-    bd.message?.rolls[0].total === 11 && bd.message.rolls[0].formula === "2d6 + 2[WIS]" && bdRows[0]?.n === "11" && bdRows[1]?.n === "0" && bdRows[1].chips.includes("Miss: no damage"),
-    { formula: bd.message?.rolls[0].formula, total: bd.message?.rolls[0].total, rows: bdRows });
+    bd.message?.rolls[0].total === 11 && formulaOf(bd.message) === "2d6 + 2[WIS]" && bdRows[0]?.n === "11" && bdRows[1]?.n === "0" && bdRows[1].chips.includes("Miss: no damage"),
+    { formula: formulaOf(bd.message), total: bd.message?.rolls[0].total, rows: bdRows });
 
   // A Force Point reroll of the Blast to a natural 20 re-judges Far, and the damage card follows.
   const entry = await menuEntry(blast.el);
@@ -219,9 +231,10 @@ try {
   target(near);
   const hatred = await cast("Hatred", 15 - utf);
   const hd = await rollDamage(hatred.el, 6, 4);
-  check("Hatred names no defense: the target reads Targeted and takes 1d6 (4) + 2 in full",
-    rows(hatred.el)[0]?.result === "Targeted" && !rows(hatred.el)[0].text.includes("vs") && hd.message?.rolls[0].total === 6 && rows(hd.el)[0]?.n === "6",
-    { power: rows(hatred.el), damage: rows(hd.el) });
+  const hated = hatred.el.querySelector(".res .out")?.textContent.replace(/\s+/g, " ").trim();
+  check("Hatred names no defense: the card has the DC reached and the target's name, not judged, and it takes 1d6 (4) + 2 in full",
+    hated === "DC 15Powers Near" && rows(hd.el)[0]?.result === "Targeted" && hd.message?.rolls[0].total === 6 && rows(hd.el)[0]?.n === "6",
+    { power: hated, damage: rows(hd.el) });
 
   // Battle Strike adds to the caster's next attack: its card offers no damage roll.
   const strike = await cast("Battle Strike", 20 - utf);
@@ -241,7 +254,7 @@ try {
   check(`Force Lightning at ${def(near, "reflex")}: Near Hit takes 26, Far Miss takes half (13); the button names 8d6`,
     damageButton(lightning.el)?.textContent.trim() === "Roll damage (8d6 + casting modifier)" && rows(lightning.el)[0]?.result === "Hit" && rows(lightning.el)[1]?.result === "Miss"
     && ld.message?.rolls[0].total === 26 && ldRows[0]?.n === "26" && ldRows[1]?.n === "13" && ldRows[1].chips.includes("Miss: half (26 to 13)"),
-    { power: rows(lightning.el), formula: ld.message?.rolls[0].formula, damage: ldRows });
+    { power: rows(lightning.el), formula: formulaOf(ld.message), damage: ldRows });
 
   // Rend: a natural 20 doubles the whole result; a hit without one does not.
   target(near);
@@ -249,9 +262,9 @@ try {
   const r20 = await rollDamage(rend20.el, 6, 2, 2, 2);
   const rendLow = await cast("Rend", 15);
   const rLow = await rollDamage(rendLow.el, 6, 2, 2, 2);
-  check("Rend on a natural 20 deals double, (3d6 + 2) x 2 = 16, tagged Critical; on a 15 it deals 8",
-    r20.message?.rolls[0].total === 16 && [...r20.el.querySelectorAll(".card-title .tag")].some((t) => t.textContent.trim() === "Critical") && rLow.message?.rolls[0].total === 8,
-    { crit: r20.message?.rolls[0].formula, critTotal: r20.message?.rolls[0].total, plain: rLow.message?.rolls[0].total });
+  check("Rend on a natural 20 deals double, (3d6 + 2) x 2 = 16, tagged Critical damage; on a 15 it deals 8",
+    r20.message?.rolls[0].total === 16 && [...r20.el.querySelectorAll(".card-title .tag")].some((t) => t.textContent.trim() === "Critical damage") && rLow.message?.rolls[0].total === 8,
+    { crit: formulaOf(r20.message), critTotal: r20.message?.rolls[0].total, plain: rLow.message?.rolls[0].total });
 
   // Move Object at 22 lifts up to Large; the damage is the band of the size moved, asked for.
   target(big);
@@ -278,9 +291,9 @@ try {
   const m1 = await moveDamage(null, 6, 2, 2, 2, 2);
   const m2 = await moveDamage("Medium", 6, 3, 3);
   check("Move Object at 22: the dialog offers Medium and Large, presets the Large target's size; Large rolls 4d6 + 2 (10), Medium 2d6 + 2 (8); the card says how the two defenses work",
-    damageButton(move.el)?.textContent.trim() === "Roll damage (by size moved)" && move.el.querySelector(".hc-live .hint")?.textContent.includes("Will Defense")
-    && m1.offered.join() === "Medium (2d6),Large (4d6)" && m1.preset === "Large (4d6)" && m1.message?.rolls[0].formula === "4d6 + 2[WIS]" && m1.message.rolls[0].total === 10
-    && m2.message?.rolls[0].formula === "2d6 + 2[WIS]" && m2.message.rolls[0].total === 8,
+    damageButton(move.el)?.textContent.trim() === "Roll damage (by size moved)" && move.el.querySelector(".hc-body .hint")?.textContent.includes("Will Defense")
+    && m1.offered.join() === "Medium (2d6),Large (4d6)" && m1.preset === "Large (4d6)" && formulaOf(m1.message) === "4d6 + 2[WIS]" && m1.message.rolls[0].total === 10
+    && formulaOf(m2.message) === "2d6 + 2[WIS]" && m2.message.rolls[0].total === 8,
     { offered: m1.offered, preset: m1.preset, large: m1.message?.rolls[0].total, medium: m2.message?.rolls[0].total });
 
   // The house rule: "Move Object damage is capped to the size of the character or object being
@@ -289,8 +302,8 @@ try {
   const mh = await moveDialog(moveHigh.message, null, 6, 2, 2, 2, 2);
   check("a check of 27 lifts up to Huge, but moving the Large target still deals the Large band: 4d6 + 2 (10), not 6d6",
     mh.offered.join() === "Medium (2d6),Large (4d6),Huge (6d6)" && mh.preset === "Large (4d6)" && !mh.warning
-    && mh.message?.rolls[0].formula === "4d6 + 2[WIS]" && mh.message.rolls[0].total === 10,
-    { offered: mh.offered, preset: mh.preset, formula: mh.message?.rolls[0].formula });
+    && formulaOf(mh.message) === "4d6 + 2[WIS]" && mh.message.rolls[0].total === 10,
+    { offered: mh.offered, preset: mh.preset, formula: formulaOf(mh.message) });
   // A check of 17 lifts only Medium: the Large target cannot be moved, and the dialog says so.
   const moveLow = await cast("Move Object", 17 - utf);
   const ml = await moveDialog(moveLow.message, null, 6);
@@ -351,7 +364,7 @@ try {
   const thrust = await cast("Force Thrust", 2);
   const td = await rollDamage(thrust.el, 6, 5);
   check("Force Thrust offers 1d6 + casting modifier at any result, its target unjudged: 7",
-    damageButton(thrust.el)?.textContent.trim() === "Roll damage (1d6 + casting modifier)" && rows(thrust.el)[0]?.result === "Targeted" && td.message?.rolls[0].total === 7 && rows(td.el)[0]?.n === "7",
+    damageButton(thrust.el)?.textContent.trim() === "Roll damage (1d6 + casting modifier)" && rows(td.el)[0]?.result === "Targeted" && td.message?.rolls[0].total === 7 && rows(td.el)[0]?.n === "7",
     { power: rows(thrust.el), total: td.message?.rolls[0].total });
 
   // Ballistakinesis: 3d8 against Reflex, nothing on a miss (no Force Point spent).
@@ -362,8 +375,8 @@ try {
   const bkdRows = rows(bkd.el);
   check("Ballistakinesis at 15: Near Hit, Far Miss; Roll damage offers 3d8 + casting modifier: 9 + 2 = 11 to Near, 0 to Far",
     bk[0]?.result === "Hit" && bk[1]?.result === "Miss" && damageButton(ballista.el)?.textContent.trim() === "Roll damage (3d8 + casting modifier)"
-    && bkd.message?.rolls[0].formula === "3d8 + 2[WIS]" && bkdRows[0]?.n === "11" && bkdRows[1]?.n === "0",
-    { rows: bk, formula: bkd.message?.rolls[0].formula, damage: bkdRows });
+    && formulaOf(bkd.message) === "3d8 + 2[WIS]" && bkdRows[0]?.n === "11" && bkdRows[1]?.n === "0",
+    { rows: bk, formula: formulaOf(bkd.message), damage: bkdRows });
 
   // Range (rulings.md, The Force): techniques always on; secrets spent from the card, no limit per round.
   // Its own block: the names below are reused from the steps above.
@@ -553,11 +566,11 @@ try {
     const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
     (await shown(attack)).querySelector('button[data-hc="damage"]')?.click();
     const d = await dealt;
-    return d ? { formula: d.rolls[0].formula, total: d.rolls[0].total, flag: d.getFlag("holocron", "damage"), tags: [...(await shown(d)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()) } : null;
+    return d ? { formula: formulaOf(d), total: d.rolls[0].total, flag: d.getFlag("holocron", "damage"), tags: [...(await shown(d)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()) } : null;
   };
   const read = async (a, dice) => (a ? {
     title: (await shown(a)).querySelector(".card-title h4")?.textContent.trim(), bonus: a.getFlag("holocron", "attack").bonus, natural: a.getFlag("holocron", "attack").natural,
-    formula: a.rolls[0].formula, tags: [...(await shown(a)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()), damage: await damageOf(a, dice), message: a,
+    formula: formulaOf(a), tags: [...(await shown(a)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()), damage: await damageOf(a, dice), message: a,
   } : null);
   const swing = async (weapon, dice) => {
     force(20, 10);
@@ -635,7 +648,7 @@ try {
   entry?.click();
   await rerolled;
   check("its Force Point reroll rolls 2d20 keep the higher again (15 and 4 read 15)",
-    entry && as.message.getFlag("holocron", "attack").natural === 15 && as.message.rolls[0].formula.startsWith("2d20kh") && duelist.system.forcePoints.value === fpBefore - 1,
+    entry && as.message.getFlag("holocron", "attack").natural === 15 && formulaOf(as.message).startsWith("2d20kh") && duelist.system.forcePoints.value === fpBefore - 1,
     { natural: as?.message.getFlag("holocron", "attack").natural, fp: duelist.system.forcePoints.value });
 
   // At the table (the switch's own control is the cards check's): the attack and its reroll each ask
@@ -734,7 +747,7 @@ try {
     const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
     (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
     const d = await dealt;
-    return { bonus: a.getFlag("holocron", "attack").bonus, tags: [...(await shown(a)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()), formula: d?.rolls[0].formula, damage: d?.rolls[0].total };
+    return { bonus: a.getFlag("holocron", "attack").bonus, tags: [...(await shown(a)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()), formula: formulaOf(d), damage: d?.rolls[0].total };
   };
   target(near);
   const saber0 = await swing(striker, "Lightsaber", 3);
@@ -785,8 +798,8 @@ try {
   const tableDamage = await dealtAtTable;
   await striker.update({ "system.settings.rollAtTable": false });
   check("at the table, the damage entry asks for one total of the 3d8 and the 1d6, and the card reads it so",
-    askedDamage?.includes("Total of your 3d8 + 1d6") && tableDamage?.rolls[0].formula.startsWith("12[3d8 + 1d6 rolled at the table]") && tableDamage.rolls[0].total === saber0.damage - 3 + 12,
-    { askedDamage, formula: tableDamage?.rolls[0].formula, total: tableDamage?.rolls[0].total });
+    askedDamage?.includes("Total of your 3d8 + 1d6") && formulaOf(tableDamage).startsWith("12[3d8 + 1d6 rolled at the table]") && tableDamage.rolls[0].total === saber0.damage - 3 + 12,
+    { askedDamage, formula: formulaOf(tableDamage), total: tableDamage?.rolls[0].total });
 
   // In combat: cast on the striker's turn in round 1, unused, it outlasts that turn's end and ends at
   // the striker's turn end in round 2.
@@ -881,7 +894,7 @@ try {
     (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
     const d = await dealt;
     return { title: (await shown(a)).querySelector(".card-title h4")?.textContent.trim(), weaponId: a.getFlag("holocron", "attack").weaponId, bonus: a.getFlag("holocron", "attack").bonus,
-      formula: d?.rolls[0].formula, total: d?.rolls[0].total, weapon: d?.getFlag("holocron", "damage").weapon, tags: d ? [...(await shown(d)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()) : [] };
+      formula: formulaOf(d), total: d?.rolls[0].total, weapon: d?.getFlag("holocron", "damage").weapon, tags: d ? [...(await shown(d)).querySelectorAll(".tags .tag")].map((t) => t.textContent.trim()) : [] };
   };
   const wear = async (name) => {
     const id = brawler.items.getName(name).id;
@@ -1046,8 +1059,8 @@ try {
   rollNow(rowOf(pyro)?.querySelector('[data-action="damage"]'));
   const direct = await dealt;
   check("with Combat Gloves worn, the unarmed attack still takes it (2d6 gloved + 2d6 fire = 4d6); so does the Damage button with no attack card",
-    gloveFire?.formula?.startsWith("4d6") && gloveFire.total === fist0.total + 3 && direct?.rolls[0].formula.startsWith("4d6") && direct.rolls[0].total === fist0.total + 3,
-    { gloveFire, direct: direct?.rolls[0].formula });
+    gloveFire?.formula?.startsWith("4d6") && gloveFire.total === fist0.total + 3 && formulaOf(direct).startsWith("4d6") && direct.rolls[0].total === fist0.total + 3,
+    { gloveFire, direct: formulaOf(direct) });
 
   // In combat: cast on the pyro's turn, still on through the next combatant's turn, off at the pyro's next turn.
   const [pyroToken] = await scene.createEmbeddedDocuments("Token", [{ ...(await pyro.getTokenDocument({ x: 600, y: 650 })).toObject(), actorLink: true }]);
@@ -1105,7 +1118,7 @@ try {
     const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
     (await shown(a)).querySelector('button[data-hc="damage"]')?.click();
     const d = await dealt;
-    return { bonus: a.getFlag("holocron", "attack").bonus, tagged: [...(await shown(a)).querySelectorAll(".tags .tag")].some((t) => t.textContent.trim() === "Attack of Opportunity"), formula: d?.rolls[0].formula };
+    return { bonus: a.getFlag("holocron", "attack").bonus, tagged: [...(await shown(a)).querySelectorAll(".tags .tag")].some((t) => t.textContent.trim() === "Attack of Opportunity"), formula: formulaOf(d) };
   };
   target(near);
 

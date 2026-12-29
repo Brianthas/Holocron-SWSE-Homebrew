@@ -1,7 +1,7 @@
 // Rules text from a document, wherever it is shown: its headings take the sheet's font and size, not
 // Foundry's. Checkboxes take the character's accent.
 
-.holocron :is(.text, .desc, .description, .hc-biography) :is(h1, h2, h3, h4, h5, h6) {
+.holocron :is(.text, .desc, .description, .hc-biography, .holocron-item) :is(h1, h2, h3, h4, h5, h6) {
   margin: 12px 0 4px;
   padding: 0;
   border: 0;

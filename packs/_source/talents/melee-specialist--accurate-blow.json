@@ -14,7 +14,7 @@
     "repeatable": false,
     "maxTimes": 0,
     "choice": "",
-    "choiceList": "",
+    "choiceList": "accurateBlow",
     "action": ""
   },
   "effects": [
@@ -29,12 +29,12 @@
       "system": {
         "changes": [
           {
-            "key": "damage.melee",
+            "key": "damage.group.{choice}",
             "type": "dice",
             "value": 1,
             "phase": "derived",
             "bonusType": "",
-            "condition": "with your chosen group when the attack beats Reflex by 5"
+            "condition": "on a melee attack that beats Reflex by 5"
           }
         ]
       },

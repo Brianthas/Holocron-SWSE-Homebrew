@@ -1,6 +1,7 @@
 import { dialogWindow } from "../apps/window.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { checkDialog, rollCheck } from "../dice/check.ts";
+import type { Verdict } from "../dice/card-face.ts";
 import { rollPower, type PowerFlag } from "../dice/force.ts";
 import { CARRY_LABELS, type Carry } from "../rules/inventory.ts";
 import { concentrationDc, FIRST_MOVE, KINETIC_DC, type Crystal } from "../rules/kinetic-combat.ts";
@@ -122,11 +123,11 @@ export async function settleKinetic(actor: Owner, message: Message): Promise<voi
   openSabers(actor);
 }
 
-/** The use card's result line. */
-export function kineticResult(total: number): string {
-  const done = total >= KINETIC_DC;
-  return `<div class="targets"><div class="target"><span>DC ${KINETIC_DC}: ${done ? "the sabers rise" : "no saber leaves your hands"}</span><span class="result ${done ? "hit" : "miss"}">${done ? "Success" : "Failed"}</span></div></div>`;
-}
+const checkVerdict = (total: number, dc: number, held: string, lost: string): Verdict =>
+  (total >= dc ? { tone: "hit", word: "Success", sub: `DC ${dc}: ${held}` } : { tone: "miss", word: "Failed", sub: `DC ${dc}: ${lost}` });
+
+/** The use card's result. */
+export const kineticVerdict = (total: number): Verdict => checkVerdict(total, KINETIC_DC, "the sabers rise", "no saber leaves your hands");
 
 // Upkeep and concentration.
 
@@ -159,11 +160,13 @@ export function promptLive(message: Message, { damage, done }: KineticPrompt): s
   return `<div>${line}</div><div class="btns">${buttons}</div>`;
 }
 
-/** A concentration check's live part: failed, it waits for a new roll or for the sabers to be let go. */
-export function concentrationLive(message: Message, { dc, dropped }: Concentration): string {
-  const held = (message.rolls[0]?.total ?? 0) >= dc;
-  const row = `<div class="targets"><div class="target"><span>DC ${dc}: ${held ? "every saber stays up" : "every saber drops"}</span><span class="result ${held ? "hit" : "miss"}">${held ? "Success" : "Failed"}</span></div></div>`;
-  return held || dropped || !mayAnswer(message) ? row : `${row}<div class="btns"><button type="button" class="btn primary" data-hc="drop">Let the sabers drop</button></div>`;
+/** A concentration check's result: failed, it waits for a new roll or for the sabers to be let go. */
+export function concentrationFace(message: Message, { dc, dropped }: Concentration): { verdict: Verdict; body: string } {
+  const total = message.rolls[0]?.total ?? 0;
+  return {
+    verdict: checkVerdict(total, dc, "every saber stays up", "every saber drops"),
+    body: total >= dc || dropped || !mayAnswer(message) ? "" : '<div class="btns"><button type="button" class="btn primary" data-hc="drop">Let the sabers drop</button></div>',
+  };
 }
 
 export async function onKineticAction(message: Message, action: string): Promise<void> {

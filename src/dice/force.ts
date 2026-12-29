@@ -15,7 +15,9 @@ import { POWER_CHECKS } from "../config/power-checks.ts";
 import type { KineticUse } from "../kinetic/power.ts";
 import { defenseAgainst } from "./against.ts";
 import { syncBuff, userTarget } from "./buffs.ts";
+import { CRITICAL_TIMES } from "../rules/criticals.ts";
 import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
+import { total as totalOf, untyped } from "../rules/modifiers.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 
@@ -51,7 +53,7 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
       tags: [...data.descriptors.map((d) => FORCE_DESCRIPTORS[d]), actionTag(data.action)].filter(Boolean),
       extra: html,
       flavor: `Use the Force (${escape(power.name ?? "")})`,
-      flags: { power: flag },
+      flags: { power: flag, art: power.img },
     };
   });
   // A buff power (Dark Rage) puts its bonus on the caster at the band reached.
@@ -209,11 +211,10 @@ export async function rollPowerDamage(actor: Actor.Implementation, power: Item.I
   const { skillAbilities, scores } = actor.system as CharacterModel;
   const ability = skillAbilities.useTheForce;
   const mod = scores[ability].mod;
-  const formula = `${dice}${mod ? ` ${mod < 0 ? "-" : "+"} ${Math.abs(mod)}[${ABILITY_LABELS[ability]}]` : ""}`;
   const crit = spec.critOnNatural20 === true && message.rolls[0]?.dice[0]?.total === 20;
   return postDamage(actor, {
-    name: flag.name, formula, modifier: mod, crit, type: spec.type, group: "", halfOnMiss: spec.halfOnMiss, attackId: message.id ?? null,
-    ...(flag.targets ? { targets: flag.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })) } : {}),
+    name: flag.name, dice: [{ label: flag.name, dice }], flat: totalOf([untyped(ABILITY_LABELS[ability], mod)]), critical: crit ? { times: CRITICAL_TIMES } : null, art: power.img ?? "", type: spec.type, group: "", halfOnMiss: spec.halfOnMiss, attackId: message.id ?? null,
+    ...(flag.targets ? { targets: flag.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: crit && t.outcome === "hit" ? "crit" as const : t.outcome })) } : {}),
   });
 }
 

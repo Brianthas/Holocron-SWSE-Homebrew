@@ -30,7 +30,31 @@
     "choiceList": "criticalStrike",
     "action": "2 Swift Actions"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zQ1k6fYpHVhsNUvs",
+      "_key": "!items.effects!7xNwGB1m1AnnkCPQ.zQ1k6fYpHVhsNUvs",
+      "name": "Critical Strike",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "critical.range.group.{choice}",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on a melee attack after two Swift Actions"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -118,7 +118,7 @@ try {
   const dealt = await card("damage", () => click(live(crit).querySelector('[data-hc="damage"]')));
   CONFIG.Dice.randomUniform = realUniform;
   check("a critical doubles the ticked dice with the rest: 7d8 + 2d6 of ones + 6 is 15, twice",
-    crit.rolls[0].total === 25 && dealt.rolls[0].formula === "(7d8 + 2d6 + 3 + 2 + 1) * 2" && dealt.rolls[0].total === 30 && dealt.getFlag("holocron", "damage").total === 30,
+    crit.rolls[0].total === 25 && dealt.rolls[0].formula === "(3d8[Lightsaber] + 3d8[Sneak Attack] + 1d8[Rapid Strike] + 2d6[Sentinel Strike] + 3[DEX] + 2[Half heroic level] + 1[Melee Smash]) * 2[Critical]" && dealt.rolls[0].total === 30 && dealt.getFlag("holocron", "damage").total === 30,
     { attack: crit.rolls[0].total, formula: dealt.rolls[0].formula, rolled: dealt.rolls[0].total, total: dealt.getFlag("holocron", "damage").total });
 
   // The ranged half, and a score that changes the penalty.

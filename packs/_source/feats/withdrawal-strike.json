@@ -16,7 +16,7 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": "",
+    "choiceList": "withdrawalStrike",
     "action": ""
   },
   "effects": [],

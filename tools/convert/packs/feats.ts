@@ -71,6 +71,14 @@ export const HOUSE_TEXT: Record<string, { replace: [string, string][]; source: s
     ],
     source: "rulings.md, Attacks: no dodge bonus, one die per feat",
   },
+  "Triple Crit": {
+    replace: [
+      ["<p>Choose one type of Weapon", "<p>You deal more damage on a Critical Hit with the weapons of one group.</p>"],
+      ["<p><b>Effect:</b> Choose one Weapon with which", "<p><b>Effect:</b> Choose one weapon group with which you are proficient. When you score a Critical Hit with a weapon from that group, you deal triple damage. Unarmed attacks are Simple Weapons.</p>"],
+      ["<p><b>Special:</b> You can gain this Feat multiple times.", "<p><b>Special:</b> You can gain this Feat multiple times. The effects do not stack. Each time you take this Feat, it applies to a different weapon group.</p>"],
+    ],
+    source: "rulings.md, Attacks: one weapon is one weapon group",
+  },
 };
 
 /** Repeatable by the house rules though the fork does not mark it. */

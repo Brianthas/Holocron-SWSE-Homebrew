@@ -1,8 +1,9 @@
 import { DAMAGE_TYPES, WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
-import { attackOutcome, type Outcome } from "../rules/damage.ts";
+import { CRITICAL_TIMES, criticalFrom, type CriticalFlag } from "../rules/criticals.ts";
+import { attackOutcome, isCritical, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
-import { damageOf, damageRows, type DamageRows } from "../rules/roll-rows.ts";
+import { damageOf, damageRows, labelledDice, largerRows, rollLabel, type DamageRows } from "../rules/roll-rows.ts";
 import { inFullAttack } from "../effects/full-attack.ts";
 import { diceOf, nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffDice, type BuffFlag } from "./buffs.ts";
 import { attackAgainst, defenseAgainst, denialsUsed, dexterityLost, spendDenials } from "./against.ts";
@@ -11,14 +12,15 @@ import { KINETIC_COMBAT, kineticPoint } from "../rules/kinetic-combat.ts";
 import { flankingTerms, saberFlanking } from "./flanking.ts";
 import { spendOpportunity } from "./opportunity.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
+import { withDice } from "../rules/attacks.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
 
 /**
  * One target of an attack, as the attack card judged it. `uuid` is the target's token; `reflex` is its
  * Reflex Defense against this attacker, with `reflexWhy` naming what changed it. `bonus` is what the
- * attack adds against this target alone, from `why` (dice/against.ts).
+ * attack adds against this target alone, from `why` (dice/against.ts). `dying`: a hit on it is a critical.
  */
-export interface AttackTarget { name: string; uuid: string; reflex: number | null; outcome: Outcome; hit: boolean; bonus?: number; why?: string; reflexWhy?: string }
+export interface AttackTarget { name: string; uuid: string; reflex: number | null; outcome: Outcome; hit: boolean; bonus?: number; why?: string; reflexWhy?: string; dying?: true }
 
 /** The attack total against one of its targets. */
 export const totalAgainst = (flag: AttackFlag, target: AttackTarget): number => flag.total + (target.bonus ?? 0);
@@ -31,6 +33,8 @@ export interface AttackFlag {
   natural: number;
   total: number;
   crit: boolean;
+  /** What its critical is judged and multiplied by; cards from before it was stored are a natural 20 at double. */
+  critical?: CriticalFlag;
   targets: AttackTarget[];
   /** The roll's formula, so a Force Point reroll rolls or enters it again. */
   formula: string;
@@ -56,17 +60,17 @@ export interface AttackFlag {
   damage?: DamageRows;
 }
 
-/** What an attack's popup was left at. `parts` is the attack bonus with Flanking in it, `twice` a Force Point spent for 2d20. */
-export interface AttackChoices { parts: Breakdown; damage: DamageRows; opportunity: boolean; flanking: boolean; twice: boolean }
+/** What an attack's popup was left at. `parts` is the attack bonus with Flanking in it, `criticalFrom` the lowest natural roll that is a critical, `twice` a Force Point spent for 2d20. */
+export interface AttackChoices { parts: Breakdown; criticalFrom: number; damage: DamageRows; opportunity: boolean; flanking: boolean; twice: boolean }
 
 /**
  * A Force power's attack (config/power-strikes.ts), at the band reached: the attack term, 2d20 keep
  * the higher, and what the damage roll adds (flat damage, dice of the weapon's size, the other
- * Lightsaber's dice, half damage on a miss).
+ * Lightsaber's dice, half damage on a miss), and `critical`, the margin over Reflex Defense that makes it a critical.
  */
 export interface StrikeFlag {
   power: string; keepHigher: boolean; attack: number; attackType: string | null;
-  damage: number; dice: number; otherDice: string | null; halfOnMiss: boolean;
+  damage: number; dice: number; otherDice: string | null; halfOnMiss: boolean; critical?: number;
 }
 
 /** One row of a damage card: a target and how the card treats it. */
@@ -83,6 +87,8 @@ export interface DamageFlag {
   halfOnMiss: boolean;
   total: number;
   crit: boolean;
+  /** A critical's damage before its multiplier. */
+  before?: number;
   attackId: string | null;
   targets: DamageTarget[];
   applied: Applied[];
@@ -93,7 +99,7 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 
 /** "1d20 + 1[Base attack bonus] + 2[DEX]": each term keeps its label in the roll. */
 export const labelledFormula = (die: string, parts: Breakdown) =>
-  [die, ...parts.applied.filter((m) => m.value !== 0).map((m) => `${m.value < 0 ? "-" : "+"} ${Math.abs(m.value)}[${m.label}]`)].join(" ");
+  [die, ...parts.applied.filter((m) => m.value !== 0).map((m) => `${m.value < 0 ? "-" : "+"} ${Math.abs(m.value)}[${rollLabel(m.label)}]`)].join(" ");
 
 /** The weapon's damage type: the one picked, which can be one the weapon does not list, else its first. */
 export const damageTypeOf = (data: { damageTypes?: string[]; damageType?: string }): string =>
@@ -103,6 +109,15 @@ export const groupLabel = (group: string): string => WEAPON_GROUPS[group as Weap
 
 /** A tag naming a damage type is coloured for it. */
 export const tagHtml = (t: string) => `<span class="tag${DAMAGE_TYPES.includes(t) ? ` type-${t.toLowerCase()}` : ""}">${escape(t)}</span>`;
+
+/**
+ * The privacy mode picked under the chat log, for a card's creation: core applies one to a message only when it is
+ * given (chat-message.mjs #_preCreate). In Character counts as public: it would put the card in a speech bubble.
+ */
+export const chatMode = (): never => {
+  const mode = game.settings.get("core", "messageMode" as never) as string;
+  return { messageMode: mode === "ic" ? "public" : mode } as never;
+};
 
 /**
  * The card's stored part: title, tags, the roll, and `extra` drawn from the total (a power's bands).
@@ -159,6 +174,8 @@ export async function rollAttack(
   const total = roll.total ?? 0;
 
   const attacked = (chosen ?? userTargets()).filter((token) => token.actor);
+  const critical = system.criticalFor(redirectFrom ? { category: "ranged", group: "", damage: data.damage } : data);
+  const from = choices?.criticalFrom ?? criticalFrom(critical.range.filter((m) => !m.condition).map((m) => m.value));
   const denials = floating ? [] : denialsUsed(actor, attacked.map((token) => token.actor?.uuid ?? ""));
   const targets: AttackTarget[] = attacked.flatMap((token) => {
     const target = token.actor as Actor.Implementation | null;
@@ -168,10 +185,11 @@ export async function rollAttack(
     const denied = denials.find((d) => d.flag.uuid === target.uuid);
     const reflex = defense.value === null ? null : defense.value - (denied ? dexterityLost(target) : 0);
     const reflexWhy = [defense.why, denied ? "Dexterity bonus denied" : ""].filter(Boolean).join(", ");
-    const outcome = attackOutcome(natural, total + bonus, reflex);
+    const dying = (target.system as Partial<CharacterModel>).hpState === "dying";
+    const outcome = attackOutcome(natural, total + bonus, reflex, { from, margin: strike?.critical, dying });
     return [{
       name: token.name ?? target.name, uuid: token.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit",
-      ...(why ? { bonus, why } : {}), ...(reflexWhy ? { reflexWhy } : {}),
+      ...(why ? { bonus, why } : {}), ...(reflexWhy ? { reflexWhy } : {}), ...(dying ? { dying } : {}),
     }];
   });
 
@@ -185,7 +203,8 @@ export async function rollAttack(
   const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
-    weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction,
+    weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: isCritical(natural, from, targets.map((t) => t.outcome)), targets, formula, reaction,
+    critical: { from, times: critical.times, ...(strike?.critical ? { margin: strike.critical } : {}), ...(critical.by ? { by: critical.by } : {}) },
     category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}), ...(opportunity ? { opportunity } : {}),
     ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
   };
@@ -196,11 +215,11 @@ export async function rollAttack(
     // Core shows a roll only when the content has no elements of its own (chat-message.mjs
     // #renderRollContent), so the card carries the roll's HTML itself.
     content: await cardHtml(title, [
-      data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(opportunity ? ["Attack of Opportunity"] : []),
+      data.category === "melee" ? "Melee attack" : "Ranged attack", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(opportunity ? ["Attack of Opportunity"] : []),
       ...(floating ? [KINETIC_COMBAT] : []), ...(flanked ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
     ], roll),
-    flags: { holocron: { attack: flag } },
-  } as never);
+    flags: { holocron: { attack: flag, art: weapon.img } },
+  } as never, chatMode());
   if (message) {
     // A power's own attack, an Attack of Opportunity and a bolt sent back are no swing of a full attack.
     await spendNextAttack(actor, used, !opportunity && !strike && !redirectFrom && inFullAttack(actor));
@@ -233,7 +252,8 @@ export function damageRowsFor(
 
 /**
  * Rolls a weapon's damage: weapon dice + the damage ability + half heroic level + bonuses, the whole
- * result doubled on a critical (rulings.md, Combat). From an attack card the rows follow that card's
+ * result multiplied on a critical (rulings.md, Combat), by what the attack card recorded or the character's own multiplier
+ * with the weapon. From an attack card the rows follow that card's
  * results; otherwise they are the current targets, at full damage. `damageFrom` computes the damage
  * from another character: a redirected bolt deals its shooter's damage, dice and modifiers.
  * `opportunity` is read off the attack card when there is one. `rows` are what the damage's popup was left at.
@@ -248,56 +268,60 @@ export async function rollDamage(
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string; halfOnMiss?: boolean };
   const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
   const strike = attackFlag?.strike;
-  const damage = damageOf(rows ?? damageRowsFor(actor, system, data, weapon.name, { attack: attackFlag, opportunity }));
+  const all = rows ?? damageRowsFor(actor, system, data, weapon.name, { attack: attackFlag, opportunity });
+  const { dice, flat } = crit && data.unarmed && system.hasFlag("taeJitsu") ? largerRows(all) : all;
+  const critical = attackFlag ? attackFlag.critical ?? { times: CRITICAL_TIMES } : system.criticalFor(data);
   return postDamage(actor, {
     name: strike ? attackFlag.weapon : weapon.name,
-    formula: damage.formula,
-    modifier: damage.flat.total, crit, type: damageTypeOf(data), group: data.group,
+    dice: dice.filter((d) => d.on), flat: damageOf({ dice, flat }).flat, critical: crit ? critical : null, type: damageTypeOf(data), group: data.group, art: weapon.img ?? "",
     halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
   });
 }
 
 /**
- * Rolls a damage formula and posts its card. At the table one total is entered for all its dice (a
+ * Rolls damage and posts its card. At the table one total is entered for all its dice (a
  * Lightsaber's 3d8 and Battle Strike's 2d6 together) and the modifiers added; closing the entry rolls
- * nothing. Rows are `targets`, or the current targets at full damage. A critical doubles the whole
+ * nothing. Rows are `targets`, or the current targets at full damage. A critical multiplies the whole
  * result.
  */
 export async function postDamage(actor: Actor.Implementation, spec: {
-  name: string; formula: string; modifier: number; crit: boolean; type: string; group: string; halfOnMiss: boolean;
-  attackId: string | null; targets?: DamageTarget[] | undefined;
+  name: string; dice: { label: string; dice: string }[]; flat: Breakdown; critical: { times: number; by?: string } | null; type: string; group: string; halfOnMiss: boolean;
+  attackId: string | null; targets?: DamageTarget[] | undefined; art: string;
 }): Promise<ChatMessage.Implementation | null> {
-  let formula = spec.formula;
-  const dice = tableDice(formula);
+  let formula = labelledDice(spec.dice);
+  const together = spec.dice.map((d) => d.dice).reduce(withDice), dice = tableDice(together);
   let entered = false;
   if (dice.length && rollsAtTable(actor)) {
     const all = dice.join(" + ");
     const most = dice.reduce((n, d) => { const [count, faces] = d.split("d").map(Number); return n + (count ?? 0) * (faces ?? 0); }, 0);
     const entry = await askTable({
-      title: `${spec.name}: damage`, what: `${all}${spec.crit ? " (critical: the whole result doubles)" : ""}`,
-      faceLabel: `Total of your ${all}`, faces: most, modifier: spec.modifier, allowTotal: false,
+      title: `${spec.name}: damage`, what: `${all}${spec.critical ? ` (critical: the whole result x${spec.critical.times})` : ""}`,
+      faceLabel: `Total of your ${all}`, faces: most, modifier: spec.flat.total, allowTotal: false,
     });
     if (!entry) return null;
     if (entry !== "foundry") {
-      formula = enteredDice(formula, entry.face ?? 0);
+      formula = enteredDice(together, entry.face ?? 0);
       entered = true;
     }
   }
-  const roll = await new Roll(spec.crit ? `(${formula}) * 2` : formula).evaluate();
+  formula = labelledFormula(formula, spec.flat);
+  const critical = spec.critical;
+  const roll = await new Roll(critical ? `(${formula}) * ${critical.times}[${rollLabel(["Critical", ...(critical.by ? [critical.by] : [])].join(", "))}]` : formula).evaluate();
+  const total = roll.total ?? 0;
   const targets: DamageTarget[] = spec.targets
     ?? userTargets().flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.uuid ?? "", outcome: "untargeted" as const }] : []));
   const flag: DamageFlag = {
-    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, total: roll.total ?? 0, crit: spec.crit,
+    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, total, crit: critical !== null, ...(critical ? { before: Math.round(total / critical.times) } : {}),
     attackId: spec.attackId, targets, applied: [], selected: null,
   };
-  const tags = [...(spec.type ? [spec.type] : []), ...(spec.crit ? ["Critical"] : []), ...(spec.halfOnMiss ? ["Half damage on a miss"] : []), ...(entered ? [TABLE_TAG] : [])];
+  const tags = [critical ? "Critical damage" : "Damage", ...(spec.type ? [spec.type] : []), ...(spec.halfOnMiss ? ["Half damage on a miss"] : []), ...(entered ? [TABLE_TAG] : [])];
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
     flavor: `${escape(spec.name)} damage`,
-    content: await cardHtml(`${spec.name} damage`, tags, roll),
-    flags: { holocron: { damage: flag } },
-  } as never);
+    content: await cardHtml(spec.name, tags, roll),
+    flags: { holocron: { damage: flag, art: spec.art } },
+  } as never, chatMode());
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }

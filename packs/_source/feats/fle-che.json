@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "8QUwlVEJ70lwIpZJ",
+      "_key": "!items.effects!dA5OkQGJaTsd3F9f.8QUwlVEJ70lwIpZJ",
+      "name": "Flèche",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "critical.range.all",
+            "type": "bonus",
+            "value": 3,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on a Charge, once per encounter"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

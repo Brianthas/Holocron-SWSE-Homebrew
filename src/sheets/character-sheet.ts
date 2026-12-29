@@ -758,7 +758,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       if (entry !== "foundry") formula = enteredDice(formula, entry.face ?? 0);
     }
     const roll = await new Roll(formula).evaluate();
-    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.actor as Actor.Stored }), flavor: `Level ${level} hit points (${cls.name})` });
+    await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor: this.actor as Actor.Stored }), flavor: `Level ${level} hit points (${cls.name})`, flags: { holocron: { hitDie: level } } } as never);
     return roll.total ?? null;
   }
 

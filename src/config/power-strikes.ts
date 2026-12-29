@@ -11,6 +11,8 @@ export interface StrikeBand {
   damage?: number;
   /** Extra dice of the weapon's own size: Vornskr's Ferocity's "+1 die of damage". */
   dice?: number;
+  /** Tempered Aggression: "If you beat the target's Reflex Defense by 10 or more, the attack is considered a Critical Hit." */
+  critical?: number;
 }
 
 export interface PowerStrike {
@@ -48,7 +50,7 @@ export const POWER_STRIKES: Record<string, PowerStrike> = {
   "Sarlacc Sweep": {},
   "Shien Deflection": {},
   "Swift Flank": {},
-  "Tempered Aggression": {},
+  "Tempered Aggression": { bands: { 30: { critical: 10 }, 35: { critical: 5 }, 40: { critical: 2 } } },
   "Twin Strike": { twoSabers: true, otherSaber: true, attackType: "force", bands: { 25: { attack: 1 }, 30: { attack: 2 } } },
   "Unhindered Charge": {},
   "Vornskr's Ferocity": { bands: { 20: { dice: 1 }, 25: { dice: 2 }, 30: { dice: 3 }, 35: { dice: 4 } } },

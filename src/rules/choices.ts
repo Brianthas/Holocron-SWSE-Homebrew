@@ -5,6 +5,8 @@ import { WEAPON_GROUPS, WEAPON_GROUP_KEYS, type WeaponGroupKey } from "../config
 export interface ChoiceState {
   /** Weapon groups the character is proficient with: its classes' and its Weapon Proficiency choices. */
   proficient: ReadonlySet<string>;
+  /** It has a natural weapon: a Simple Weapon "in which all characters are proficient" (rulings.md, Attacks). */
+  natural: boolean;
   /** The choices already taken for each list. */
   taken: ReadonlyMap<string, readonly string[]>;
   trainedSkills: readonly { key: string; label: string }[];
@@ -14,6 +16,9 @@ export interface ChoiceState {
 }
 export interface ChoiceOption { value: string; label: string }
 
+/** The groups with melee weapons: "Advanced Melee, Lightsabers, or Simple Weapons (Melee)" (Accurate Blow). */
+const MELEE_GROUPS: readonly WeaponGroupKey[] = ["simple", "advancedMelee", "lightsabers"];
+
 const group = (key: string): ChoiceOption => ({ value: key, label: WEAPON_GROUPS[key as WeaponGroupKey] ?? key });
 
 /** The options a choice list offers this character, leaving out the choices already taken for it. */
@@ -21,7 +26,7 @@ export function choiceOptions(list: ChoiceListKey, state: ChoiceState): ChoiceOp
   const from = CHOICE_LISTS[list].from;
   const taken = new Set(state.taken.get(list) ?? []);
   let options: ChoiceOption[];
-  if (from === "proficient") options = WEAPON_GROUP_KEYS.filter((g) => state.proficient.has(g)).map(group);
+  if (from === "proficient" || from === "melee") options = (from === "melee" ? MELEE_GROUPS : WEAPON_GROUP_KEYS).filter((g) => state.proficient.has(g) || (state.natural && g === "simple")).map(group);
   else if (from === "notProficient") options = WEAPON_GROUP_KEYS.filter((g) => !state.proficient.has(g)).map(group);
   else if (from === "exotic") options = [];
   else if (from === "trainedSkills") options = state.trainedSkills.map((s) => ({ value: s.key, label: s.label }));
