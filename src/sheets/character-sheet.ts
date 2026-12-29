@@ -44,7 +44,7 @@ import { useKinetic } from "../kinetic/power.ts";
 import { saberOf, sabersOf } from "../kinetic/sabers.ts";
 import { KINETIC_COMBAT } from "../rules/kinetic-combat.ts";
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
-import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
+import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, onlyBinary, speciesLanguage, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { inTurn } from "./in-turn.ts";
 import { openSheetSettings } from "./settings.ts";
@@ -138,11 +138,17 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const species = actor.items.find((i) => i.type === "species");
     const droid = (species?.system as { droid?: boolean } | undefined)?.droid === true;
     const editMode = this.#editMode && this.isEditable;
-    const speech = species ? { name: species.name, ...(species.system as { language: string; droid: boolean }) } satisfies SpeciesSpeech : null;
+    const speech = species ? { name: species.name, ...(species.system as { language: string; droid: boolean }), vocabulator: s.hasSystem("Vocabulator") ? s.languages.vocabulator : null } satisfies SpeciesSpeech : null;
     const trade = tradeLanguage(speech, s.languageTier.speakingInt, s.languages.alsoSpeaks);
     const linguist = actor.items.some((i) => i.type === "feat" && i.name === "Linguist");
-    const linguistUnset = linguist && Boolean(species) && !droid && !s.languages.linguist.trim();
-    if (!trade.unset && !linguistUnset) this.#pickingLanguage = false;
+    // Languages typed in, each asked for until it is set.
+    const typed = ([
+      ["vocabulator", s.hasSystem("Vocabulator"), "Vocabulator language", "Set by its manufacturer, like Galactic Basic"],
+      ["linguist", linguist && !onlyBinary(speech), "Linguist language", "Any one language"],
+      ["translator", s.hasSystem("Vocabulator") && s.hasSystem("Translator Unit"), "Translator Unit language", "Usually Galactic Basic, Huttese or Ryl"],
+    ] as const).filter(([, has]) => has).map(([key, , label, placeholder]) => ({ key, label, placeholder, value: s.languages[key], unset: Boolean(species) && !s.languages[key].trim() }));
+    const languageUnset = trade.unset || typed.some((l) => l.unset);
+    if (!languageUnset) this.#pickingLanguage = false;
     const buy = s.abilityEntry === "buy";
     const spent = pointBuySpent(ABILITIES.map((a) => s.abilities[a].base));
     const increases = s.progression.flatMap((entry) => entry.increases);
@@ -253,10 +259,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       },
       trained: { marked: s.trainedSkillsMarked, allowed: s.trainedSkillsAllowed.total, over: s.trainedSkillsMarked > s.trainedSkillsAllowed.total, tooltip: breakdownHtml("Trained skills", s.trainedSkillsAllowed) },
       languages: {
-        spoken: spokenLanguages(speech, trade.chosen, linguist ? s.languages.linguist : "", s.languages.other).join(", "),
+        spoken: spokenLanguages(speech, trade.chosen, typed.filter((l) => l.key !== "vocabulator").map((l) => l.value), s.languages.other).join(", "),
         open: new Intl.ListFormat("en", { type: "disjunction" }).format(trade.options), other: s.languages.other, ownTrade: trade.own, unset: trade.unset, chosen: trade.chosen, linguist,
-        ask: !editMode && !this.#pickingLanguage && (trade.unset || linguistUnset),
-        linguistPicker: linguist && (editMode || (this.#pickingLanguage && linguistUnset)), linguistLanguage: s.languages.linguist,
+        ask: !editMode && !this.#pickingLanguage && languageUnset,
+        binary: onlyBinary(speech), noneYet: Boolean(speech) && !speciesLanguage(speech), typed: typed.filter((l) => editMode || (this.#pickingLanguage && l.unset)),
         picker: trade.options.length > 0 && (editMode || (this.#pickingLanguage && trade.unset)),
         options: trade.options.map((l) => ({ value: l, selected: trade.chosen === l })),
       },

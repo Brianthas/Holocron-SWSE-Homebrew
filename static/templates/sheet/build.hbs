@@ -81,17 +81,17 @@
         </select>
       </div>
       {{/if}}
-      {{#if languages.linguistPicker}}
-      <label class="label">Linguist language
-        <input type="text" name="system.languages.linguist" value="{{languages.linguistLanguage}}" placeholder="Any one language">
+      {{#each languages.typed}}
+      <label class="label">{{label}}
+        <input type="text" name="system.languages.{{key}}" value="{{value}}" placeholder="{{placeholder}}">
       </label>
-      {{/if}}
+      {{/each}}
       {{#if editMode}}
       <label class="label">Other languages spoken
         <input type="text" name="system.languages.other" value="{{languages.other}}" placeholder="As the GM decides, separated by commas">
       </label>
       {{/if}}
-      <div class="hint">{{#if languages.open}}Also speaks one trade language: {{languages.open}}.{{else if languages.ownTrade}}A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language.{{else}}No trade language below INT 10.{{/if}}{{#if languages.linguist}} Linguist adds one more, of any kind.{{/if}} INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
+      <div class="hint">{{#if languages.binary}}Without a Vocabulator a droid speaks only Binary.{{else if languages.noneYet}}A Vocabulator takes away speaking Binary and gives the droid a language of its own, set by the manufacturer.{{else}}{{#if languages.open}}Also speaks one trade language: {{languages.open}}.{{else if languages.ownTrade}}A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language.{{else}}No trade language below INT 10.{{/if}}{{#if languages.linguist}} Linguist adds one more, of any kind.{{/if}}{{/if}} INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
     </div>
   </div>
 

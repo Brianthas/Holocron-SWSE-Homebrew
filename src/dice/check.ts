@@ -3,7 +3,7 @@ import { SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isCombatant } from "../data/actor/kinds.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
-import { firstAidDc, firstAidTo, healTo } from "../rules/resources.ts";
+import { firstAidDc, firstAidTo, healingSkill, healTo } from "../rules/resources.ts";
 import { highest } from "../rules/swaps.ts";
 import { cardHtml, labelledFormula } from "./attack.ts";
 import { askCheckEntry, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
@@ -134,14 +134,14 @@ export async function useSecondWind(actor: Actor.Implementation): Promise<ChatMe
  * First Aid from someone else (mockup 1, "Healed by someone"; episode-vii, Healing): this character's
  * healing (Hit Die + CON + level + healing received) plus the amount the healer's Treat Injury check
  * beat the DC by, 20, or 30 while Dying, when healing starts from 0 hit points. A failed check needs
- * nothing here (Bryan, 2026-09-24): the button is not pressed. At the table the die's face is asked
+ * nothing here (Bryan, 2026-09-24): the button is not pressed. A droid's healer rolls Mechanics. At the table the die's face is asked
  * for in the same dialog; left blank, Foundry rolls it.
  */
 export async function firstAid(actor: Actor.Implementation): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   if (!system.healing.die || system.hpState === "dead") return null;
   const dying = system.hpState === "dying";
-  const dc = firstAidDc(dying);
+  const dc = firstAidDc(dying), skill = healingSkill(system.droid);
   const die = system.healing.die;
   const table = rollsAtTable(actor);
   const signed = (n: number) => (n < 0 ? `- ${Math.abs(n)}` : `+ ${n}`);
@@ -154,7 +154,7 @@ export async function firstAid(actor: Actor.Implementation): Promise<ChatMessage
   const answer = await foundry.applications.api.DialogV2.wait({
     renderOptions: dialogWindow(),
     classes: ["holocron", "hc-table"],
-    window: { title: `Healed: First Aid (Treat Injury DC ${dc})` },
+    window: { title: `Healed: First Aid (${skill} DC ${dc})` },
     content,
     buttons: [
       { action: "cancel", label: "Cancel" },
@@ -182,7 +182,7 @@ export async function firstAid(actor: Actor.Implementation): Promise<ChatMessage
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
     flavor: "First Aid",
-    content: await cardHtml("First Aid", ["Treat Injury", ...(entered ? [TABLE_TAG] : [])], roll, result),
+    content: await cardHtml("First Aid", [skill, ...(entered ? [TABLE_TAG] : [])], roll, result),
     flags: { holocron: { firstAid: { before, after, over: answer.over, dc } } },
   } as never);
   return (message as ChatMessage.Implementation | undefined) ?? null;

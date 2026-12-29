@@ -155,6 +155,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - Level 1: the class's level-1 hit points + Constitution modifier.
 - Later levels: roll the class die + Constitution modifier, or take floor(die / 2) + 1 +
   Constitution modifier.
+- **A droid's healer rolls Mechanics** (episode-vii, Healing: "Droids benefit from all forms of healing as an organic
+  character, however replace Medical Kit with Toolkit and Treat Injury with Mechanics check"). The DCs stay 20 and 30.
 - Second Wind: 1 use unless a feat adds more; heals Hit Die + Constitution modifier + level.
 - **Temporary hit points absorb damage first** (Bryan, 2026-11-03); the rest comes off hit points.
 - **Rest is a long rest** (Bryan, 2026-09-25): hit points to full, Force Points to their per-day
@@ -178,6 +180,11 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   that speaks Ryl as basic language" (Bryan, 2026-12-21, confirmed with the GM). Linguist adds a language
   of any kind, whatever the INT; its +4 INT is for understanding only, where Primitive's -4 is for
   speaking too. The sheet asks for each until it is chosen.
+- **A droid speaks only Binary without a Vocabulator** (episode-vii, Languages: "Without a Vocabulator they can only speak
+  Binary"), and languages the GM grants. With one installed it no longer speaks Binary, is "granted another language as
+  their default Species language" and speaks a trade language as any species does. It understands Binary "regardless of
+  Intelligence total". The language is typed on the sheet, since its manufacturer decides it. A Translator Unit then adds one
+  more ("Assuming the Droid can speak, it also grants the ability to speak one other language", episode-vii, Droids).
 
 ## Attacks
 
@@ -408,6 +415,13 @@ system's hit points, base attack, Defenses and feats. The points below are my re
 - Damage Reduction that depends on something, as a Taozin's does, is text.
 - A Dathomiri Rancor, printed as beast 9 / scout 3, is a beast of level 12.
 - The fork's 98 other beasts are "Homebrew Content" on the wiki, in no book, and are left out (Content, above).
+
+### Point buy
+
+The NPC sheet counts what the scores cost, beside the usual budget (episode-vii, Non-Player Characters and Companion):
+nonheroic 15, with class levels 20 or 25, a beast 15, 20 or 25, a companion 15 whatever it is built as. It is a count, not
+a limit. A droid with no class levels goes by the nonheroic line, as its level does. A score past 18 cannot be bought, and
+the count is left out.
 
 ### A companion's level
 

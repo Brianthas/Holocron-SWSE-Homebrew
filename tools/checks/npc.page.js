@@ -350,6 +350,16 @@ for (const action of ["opportunity", "flanking"]) {
 check("Attack of Opportunity and Flanking switch on and off", flips.join() === "false,true,false,false,true,false", { flips });
 await t.set('[data-ability="dex"]', "15", () => trooper.system.abilities.dex.base === 15);
 await until(() => t.box(`attack_${rifle.id}`) === "+6");
+// 15, 14, 10 and 10 with 12 and 11: read off the count, then past the budget, then past what can be bought.
+const count = () => { const e = t.q(".pb-count"); return e ? { text: squash(e), over: e.classList.contains("over"), color: getComputedStyle(e).color } : null; };
+const bought = count();
+await t.set('[data-ability="str"]', "18", () => trooper.system.abilities.str.base === 18);
+const beyond = count();
+await t.set('[data-ability="str"]', "19", () => trooper.system.abilities.str.base === 19);
+const unbuyable = count();
+await t.set('[data-ability="str"]', "12", () => trooper.system.abilities.str.base === 12);
+check("the point buy is counted beside a nonheroic NPC's 15, in red past it, and left out with a 19", bought?.text === "Point buy 10. Usual: 15." && !bought.over
+  && beyond?.text === "Point buy 25. Usual: 15." && beyond.over && beyond.color !== bought.color && unbuyable === null, { bought, beyond, unbuyable });
 const quick = { attack: t.box(`attack_${rifle.id}`), mod: squash(t.q('[data-ability="dex"]').closest(".abil").querySelector("b")) };
 await t.set('[data-ability="dex"]', "11", () => trooper.system.abilities.dex.base === 11);
 await t.set("[data-temp]", "8", () => trooper.system.hp.temp === 8);

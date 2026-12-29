@@ -76,6 +76,10 @@ export function characterSchema() {
     languages: new fields.SchemaField({
       /** One of Galactic Basic, Huttese or Ryl, spoken besides the species language (INT 10+); blank until picked. */
       alsoSpeaks: new fields.StringField({ required: true, blank: true, initial: "" }),
+      /** The language a droid's Vocabulator gives it in place of Binary (episode-vii, Languages); blank until typed. */
+      vocabulator: new fields.StringField({ required: true, blank: true, initial: "" }),
+      /** The language a Translator Unit adds for a droid that can speak (episode-vii, Droids); blank until typed. */
+      translator: new fields.StringField({ required: true, blank: true, initial: "" }),
       /** The language Linguist adds, any one (episode-vii, Languages); blank until typed. */
       linguist: new fields.StringField({ required: true, blank: true, initial: "" }),
       /** Further languages the character speaks, as the GM decides, separated by commas (rulings.md). */
@@ -427,6 +431,11 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return breakdown;
   }
 
+  /** Whether it is a droid with this system installed. */
+  hasSystem(name: string): boolean {
+    return this.droid && this.parent.items.some((i) => i.type === "droidSystem" && i.name === name && (i.system as { installed?: boolean }).installed === true);
+  }
+
   /** Size, levels, base attack, proficiencies and ability scores. */
   protected prepareBuild(): void {
     const species = this.parent.items.find((i) => i.type === "species");
@@ -630,7 +639,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     Object.assign(this.forcePoints, { max: this.forcePointsPerDay.total });
     this.pooledForceMax = POOLED_FORCE_MAX;
     this.darkSideMax = darkSideMax(this.scores.wis.value);
-    this.languageTier = languages(this.scores.int.value, this.modifiers["languages.int"] ?? []);
+    this.languageTier = languages(this.scores.int.value, this.modifiers["languages.int"] ?? [], this.hasSystem("Vocabulator"));
     this.slots = carrySlots({
       strScore: this.scores.str.value,
       strMod: this.scores.str.mod,

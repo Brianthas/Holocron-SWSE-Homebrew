@@ -78,6 +78,9 @@ export function healing({ hitDice, conMod, level, bonuses = [] }: {
 /** Hit points after healing, which stops at the maximum (mockup 1's heal). */
 export const healTo = (current: number, amount: number, max: number): number => Math.max(current, Math.min(max, current + amount));
 
+/** What a healer rolls: droids "replace Medical Kit with Toolkit and Treat Injury with Mechanics check" (episode-vii, Healing). */
+export const healingSkill = (droid: boolean): string => (droid ? "Mechanics" : "Treat Injury");
+
 /**
  * First Aid (episode-vii, Healing): "a DC 20 Treat Injury check. For every point you exceed the DC you
  * heal an additional +1." On a Dying character it is "DC 30, which heals them as normal (beginning
@@ -105,39 +108,49 @@ export function hpEntry(text: string, current: number): number | null {
  * bonuses. Characters always understand and speak their species language, so below the table's first
  * row nothing is added.
  */
-export function languages(intScore: number, bonuses: readonly Modifier[] = []): { effectiveInt: Breakdown; speakingInt: number; understands: string } {
+export function languages(intScore: number, bonuses: readonly Modifier[] = [], vocabulator = false): { effectiveInt: Breakdown; speakingInt: number; understands: string } {
   const effectiveInt = total([untyped("INT", intScore), ...bonuses]);
   const n = effectiveInt.total;
   const trade = "Galactic Basic, Huttese, or Ryl";
-  const understands = n >= 20 ? "Commons, Rares, and Secrets" : n >= 16 ? "Commons and Rares" : n >= 12 ? "Commons, including Binary"
+  const tier = n >= 20 ? "Commons, Rares, and Secrets" : n >= 16 ? "Commons and Rares" : n >= 12 ? "Commons, including Binary"
     : n >= 8 ? trade : "Species language only";
+  // A droid with a Vocabulator keeps "understanding of Binary regardless of Intelligence total"; Commons has it already.
+  const understands = vocabulator && n < 12 ? `${tier}, and Binary` : tier;
   // Linguist and a Translator Unit raise INT for understanding only; Primitive lowers it for speaking too.
   const speakingInt = total([untyped("INT", intScore), ...bonuses.filter((b) => b.value < 0)]).total;
   return { effectiveInt, speakingInt, understands };
 }
 
-export interface SpeciesSpeech { name: string; language: string; droid: boolean }
+/** `vocabulator`: the language a droid's installed Vocabulator gives it, blank until set; null or left out without one. */
+export interface SpeciesSpeech { name: string; language: string; droid: boolean; vocabulator?: string | null }
 
-/** The species language (episode-vii, Languages); a droid's is Binary. */
-export const speciesLanguage = (species: SpeciesSpeech | null): string => (species ? species.language || (species.droid ? "Binary" : species.name) : "");
+/** "Without a Vocabulator they can only speak Binary" (episode-vii, Languages). */
+export const onlyBinary = (species: SpeciesSpeech | null): boolean => Boolean(species?.droid) && (species?.vocabulator ?? null) === null;
+
+/** The species language (episode-vii, Languages); a droid's is Binary, or the one its Vocabulator gives it in Binary's place. */
+export function speciesLanguage(species: SpeciesSpeech | null): string {
+  if (!species) return "";
+  return species.droid && !onlyBinary(species) ? (species.vocabulator ?? "").trim() : species.language || (species.droid ? "Binary" : species.name);
+}
 
 export const TRADE_LANGUAGES = ["Galactic Basic", "Huttese", "Ryl"];
 
 /**
  * The trade languages a character may pick as its second (rulings.md, Languages): none below INT 10,
  * and none for a species whose own language is one of them (`own`). `chosen` is the stored pick when it is one of them. `unset` says a
- * pick is owed; a droid is never asked, since only one with a Vocabulator speaks anything but Binary.
+ * pick is owed. A droid has none without a Vocabulator, or before the Vocabulator's own language is set.
  */
 export function tradeLanguage(species: SpeciesSpeech | null, speakingInt: number, stored: string): { own: boolean; options: string[]; chosen: string; unset: boolean } {
-  const own = TRADE_LANGUAGES.includes(speciesLanguage(species));
-  const options = speakingInt >= 10 && !own ? TRADE_LANGUAGES : [];
+  const language = speciesLanguage(species), own = TRADE_LANGUAGES.includes(language);
+  const waits = Boolean(species) && (onlyBinary(species) || !language);
+  const options = speakingInt >= 10 && !own && !waits ? TRADE_LANGUAGES : [];
   const chosen = options.includes(stored) ? stored : "";
-  return { own, options, chosen, unset: Boolean(species && !species.droid && options.length && !chosen) };
+  return { own, options, chosen, unset: Boolean(species && options.length && !chosen) };
 }
 
-/** Every language a character speaks, once each: the species language, the trade language chosen, Linguist's, and the ones the GM granted. */
-export function spokenLanguages(species: SpeciesSpeech | null, trade: string, linguist: string, granted: string): string[] {
-  const all = [speciesLanguage(species), trade, ...linguist.split(","), ...granted.split(",")].map((l) => l.trim()).filter(Boolean);
+/** Every language a character speaks, once each: the species language, the trade language chosen, those a feat or system adds, and the ones the GM granted. A droid that speaks only Binary has the GM's besides. */
+export function spokenLanguages(species: SpeciesSpeech | null, trade: string, added: readonly string[], granted: string): string[] {
+  const all = [speciesLanguage(species), ...(onlyBinary(species) ? [] : [trade, ...added.flatMap((l) => l.split(","))]), ...granted.split(",")].map((l) => l.trim()).filter(Boolean);
   return all.filter((l, i) => all.findIndex((other) => other.toLowerCase() === l.toLowerCase()) === i);
 }
 

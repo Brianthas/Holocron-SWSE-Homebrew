@@ -19,6 +19,14 @@ export const maxLevel = (kind: NpcKind): number => (kind === "heroic" ? 20 : 30)
 export const npcLevelBonus = (level: number): number => Math.floor((level * 3) / 4);
 
 /**
+ * The point buy an NPC is built with (episode-vii, Non-Player Characters and Companion): "When I build
+ * Nonheroic Characters I'll use 15 point buy", "When I build Heroic Characters I'll use 20 or 25 point buy, depending on role", "When I
+ * build Beasts I may use 15, 20, or 25 point buy, depending on role", "Companions are built using 15 point buy".
+ */
+export const npcPointBuy = (kind: NpcKind, companion: boolean): number[] =>
+  companion ? [15] : kind === "beast" ? [15, 20, 25] : kind === "heroic" ? [20, 25] : [15];
+
+/**
  * A companion's level (episode-vii, Companion; the readings are in rulings.md, A companion's level). A
  * nonheroic one has its owner's. A beast has 3/4 of it, one with class levels 1 less than that, and both
  * are at least 2 below their owner. None is below 1.

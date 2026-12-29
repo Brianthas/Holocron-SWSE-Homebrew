@@ -37,6 +37,7 @@
   <div class="abils">
     {{#each abilities}}<label class="abil"><span>{{label}}</span><b class="num" data-tooltip-html="{{tooltip}}">{{mod}}</b><input type="text" class="box own" id="{{@root.rootId}}-ab-{{key}}" data-ability="{{key}}" value="{{base}}" autocomplete="off">{{#if now}}<span class="now-is">Now {{now}}</span>{{/if}}</label>{{/each}}
   </div>
+  {{#with pointBuy}}<div class="hint pb-count{{#if over}} over{{/if}}">Point buy {{spent}}. Usual: {{budget}}.</div>{{/with}}
 
   <div class="cols">
     <div class="stack">

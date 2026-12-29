@@ -192,6 +192,7 @@
   }
 
   .abils { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .pb-count.over { color: var(--hc-failure); }
   .abil {
     display: grid;
     grid-template-columns: 1fr auto;

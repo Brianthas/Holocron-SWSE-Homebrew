@@ -3,7 +3,7 @@ import { SIZES } from "../src/config/sizes.ts";
 import { weaponDamage } from "../src/rules/attacks.ts";
 import { total, untyped } from "../src/rules/modifiers.ts";
 import {
-  averageRolls, companionLevel, damageEntry, naturalDice, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
+  averageRolls, companionLevel, damageEntry, naturalDice, npcPointBuy, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
 } from "../src/rules/npc.ts";
 import { hitPointMax } from "../src/rules/resources.ts";
 
@@ -37,6 +37,14 @@ describe("NPC level bonus, Defense points, proficiency and Stealth", () => {
     expect(npcStealth("beast", "small")).toBe(5);
     expect(npcStealth("droid", "small")).toBe(0);
     expect(npcStealth("beast", "colossal")).toBe(-20);
+  });
+});
+
+describe("the point buy an NPC is built with (rulings.md, Point buy)", () => {
+  it("goes by what it is built as, and is 15 for any companion", () => {
+    const kinds = ["nonheroic", "droid", "heroic", "beast"] as const;
+    expect(kinds.map((k) => npcPointBuy(k, false))).toEqual([[15], [15], [20, 25], [15, 20, 25]]);
+    expect(kinds.map((k) => npcPointBuy(k, true))).toEqual([[15], [15], [15], [15]]);
   });
 });
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { untyped } from "../src/rules/modifiers.ts";
 import {
-  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healTo, hitDieEntry, hitPointMax, hpEntry, hpState, languages, spokenLanguages, tradeLanguage,
+  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healingSkill, healTo, hitDieEntry, hitPointMax, hpEntry, hpState, languages, spokenLanguages, tradeLanguage,
 } from "../src/rules/resources.ts";
 
 describe("Force Points per day (episode-vii)", () => {
@@ -71,14 +71,18 @@ describe("a level's hit die result as typed", () => {
 describe("languages spoken", () => {
   const human = { name: "Human", language: "Galactic Basic", droid: false };
   it("lists the species language, the trade language, Linguist's and the GM's, in that order", () => {
-    expect(spokenLanguages(human, "Huttese", "Shyriiwook", "Sith, Bocce")).toEqual(["Galactic Basic", "Huttese", "Shyriiwook", "Sith", "Bocce"]);
+    expect(spokenLanguages(human, "Huttese", ["Shyriiwook"], "Sith, Bocce")).toEqual(["Galactic Basic", "Huttese", "Shyriiwook", "Sith", "Bocce"]);
   });
   it("names a language after the species when it has no other name, and a droid's is Binary", () => {
-    expect([{ name: "Talz", language: "", droid: false }, { name: "Astromech", language: "", droid: true }].map((s) => spokenLanguages(s, "", "", ""))).toEqual([["Talz"], ["Binary"]]);
+    expect([{ name: "Talz", language: "", droid: false }, { name: "Astromech", language: "", droid: true }].map((s) => spokenLanguages(s, "", [""], ""))).toEqual([["Talz"], ["Binary"]]);
+  });
+  it("a droid without a Vocabulator speaks Binary and what the GM grants; with one, its language in Binary's place and the rest", () => {
+    const droid = (vocabulator: string | null) => ({ name: "Astromech", language: "", droid: true, vocabulator });
+    expect([null, "", " Bocce "].map((v) => spokenLanguages(droid(v), "Ryl", ["Sith"], "Shyriiwook"))).toEqual([["Binary", "Shyriiwook"], ["Ryl", "Sith", "Shyriiwook"], ["Bocce", "Ryl", "Sith", "Shyriiwook"]]);
   });
   it("lists a language once, and nothing for a blank", () => {
-    expect(spokenLanguages(human, "Galactic Basic", "", " huttese, Huttese,, ")).toEqual(["Galactic Basic", "huttese"]);
-    expect(spokenLanguages(null, "", "", "")).toEqual([]);
+    expect(spokenLanguages(human, "Galactic Basic", [""], " huttese, Huttese,, ")).toEqual(["Galactic Basic", "huttese"]);
+    expect(spokenLanguages(null, "", [""], "")).toEqual([]);
   });
 });
 
@@ -100,8 +104,13 @@ describe("the trade language (rulings.md, Languages)", () => {
   it("a pick made before INT fell below 10 does not count", () => {
     expect(tradeLanguage(bothan, 8, "Huttese").chosen).toBe("");
   });
-  it("a droid may pick but is not asked, and nothing is asked before there is a species", () => {
-    expect(tradeLanguage({ name: "Astromech", language: "", droid: true }, 12, "")).toMatchObject({ unset: false, options: { length: 3 } });
+  it("a droid has none without a Vocabulator or before its language is set, then as any species; nothing is asked before there is a species", () => {
+    const droid = (vocabulator: string | null) => ({ name: "Astromech", language: "", droid: true, vocabulator });
+    expect([droid(null), droid(""), droid("Bocce"), droid("Galactic Basic")].map((s) => tradeLanguage(s, 12, "Ryl"))).toEqual([
+      { own: false, options: [], chosen: "", unset: false }, { own: false, options: [], chosen: "", unset: false },
+      { own: false, options: ["Galactic Basic", "Huttese", "Ryl"], chosen: "Ryl", unset: false }, { own: true, options: [], chosen: "", unset: false },
+    ]);
+    expect(tradeLanguage(droid("Bocce"), 12, "").unset).toBe(true);
     expect(tradeLanguage(null, 12, "").unset).toBe(false);
   });
 });
@@ -112,6 +121,14 @@ describe("languages by INT (episode-vii table)", () => {
       "Species language only", "Galactic Basic, Huttese, or Ryl", "Galactic Basic, Huttese, or Ryl",
       "Commons, including Binary", "Commons and Rares", "Commons, Rares, and Secrets",
     ]);
+  });
+  it("a Vocabulator keeps Binary understood below INT 12, where Commons does not have it yet", () => {
+    expect([7, 11, 12, 16].map((i) => languages(i, [], true).understands)).toEqual([
+      "Species language only, and Binary", "Galactic Basic, Huttese, or Ryl, and Binary", "Commons, including Binary", "Commons and Rares",
+    ]);
+  });
+  it("a droid's healer rolls Mechanics", () => {
+    expect([healingSkill(true), healingSkill(false)]).toEqual(["Mechanics", "Treat Injury"]);
   });
   it("speaks by INT without Linguist's 4, and with Primitive's -4", () => {
     expect(languages(8, [untyped("Linguist", 4)])).toMatchObject({ speakingInt: 8, understands: "Commons, including Binary" });

@@ -20,7 +20,8 @@ import { longRest } from "../rest.ts";
 import { DEFENSES, DEFENSE_LABELS } from "../rules/defenses.ts";
 import { KINETIC_COMBAT } from "../rules/kinetic-combat.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
-import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
+import { pointBuySpent } from "../rules/build.ts";
+import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, npcPointBuy, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
 import { addItem, grantStartingFeat } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
@@ -111,6 +112,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const rows = await Promise.all(items.filter((i) => !["weapon", "class", "forcePower", "species"].includes(i.type)).map((i) => this.#row(i)));
     const of = (type: string) => rows.filter((r) => r.type === type);
     const max = s.hpMax.total, owner = s.owner, given = s.companionLevel;
+    const spent = pointBuySpent(ABILITIES.map((a) => s.abilities[a].base)), budget = npcPointBuy(npc.kind, Boolean(owner));
     return Object.assign(context, {
       img: actor.img, name: actor.name, cl: npc.cl, speed: npc.speed, editable: this.isEditable,
       level: s.level, canLower: s.level > 1, canRaise: s.level < maxLevel(npc.kind),
@@ -140,6 +142,8 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
         key: a, label: ABILITY_LABELS[a], base: s.abilities[a].base, mod: signed(s.scores[a].mod), now: s.scores[a].value === s.abilities[a].base ? "" : s.scores[a].value,
         tooltip: breakdownHtml(ABILITY_LABELS[a], s.scores[a].breakdown),
       })),
+      // Nothing to count once a score is past 18, which cannot be bought.
+      pointBuy: spent === null ? null : { spent, budget: new Intl.ListFormat("en", { type: "disjunction" }).format(budget.map(String)), over: spent > Math.max(...budget) },
       attacks: this.#attacks(items), beast: npc.kind === "beast", natural: items.some((i) => i.type === "weapon" && naturalOf(i).natural),
       naturalKinds: Object.entries(NATURAL_WEAPONS).map(([value, { label }]) => ({ value, label })),
       opportunity: opportunitySwitch(actor).on, flanking: { used: flankingUsed(), on: flankingSwitch(actor) },

@@ -14,6 +14,9 @@
   - A bonus typed but not added counts when the roll is made. One that is no number or dice keeps the popup open.
 - Improved Battle Strike: during a full attack Battle Strike's bonus and dice stay for every attack. With Combat Trance as
   well, the power's card has a button to pick which one the use gets.
+- NPCs: the point buy the scores cost, beside the usual budget for what it is built as.
+- A droid speaks only Binary until a Vocabulator is installed. With one, the sheet asks for the language it speaks in
+  Binary's place, then for a trade language, and a Translator Unit adds one more. First Aid on a droid is a Mechanics check.
 - Extra dice on a feat, talent or item can have a condition, and can be dice of their own, like 1d6.
 - Chat cards: a long button wraps instead of stretching the card past the chat's width.
 - NPCs: one sheet for beasts, nonheroic people, droids and bosses with class levels, with two tabs, Play and Talents &
