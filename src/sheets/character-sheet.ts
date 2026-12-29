@@ -4,6 +4,7 @@ import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { damageRowsFor, damageTypeOf } from "../dice/attack.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
+import { dyingContext, rollDying, setDying } from "../dice/dying.ts";
 import { readyAllPowers, rollPower } from "../dice/force.ts";
 import { actionTag } from "../config/actions.ts";
 import { useAbility } from "../dice/item-card.ts";
@@ -30,7 +31,7 @@ import { FORCE_DESCRIPTORS } from "../config/force.ts";
 import { featureSlots, forcePowersKnown } from "../rules/force.ts";
 import { accessGroups, accessibleTrees } from "../rules/talent-access.ts";
 import { levelLabel, levelsTaken, progressionSlots, type Pick, type SlotKind } from "../rules/slots.ts";
-import { BANNED_TREES, TRADITIONS } from "../config/talents.ts";
+import { BANNED_TREES, classAbilityTree, TRADITIONS } from "../config/talents.ts";
 import { describeChange, type ChangeLike } from "../effects/describe.ts";
 import { isHpState } from "../effects/hp-state.ts";
 import { fillChoice } from "../effects/selectors.ts";
@@ -88,8 +89,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       levelUpStart: CharacterSheet.#levelUpStart, levelUpCancel: CharacterSheet.#levelUpCancel, levelClass: CharacterSheet.#levelClass,
       levelHp: CharacterSheet.#levelHp, removeLevel: CharacterSheet.#removeLevel, increasePick: CharacterSheet.#increasePick,
       increaseSave: CharacterSheet.#increaseSave, cycleCarry: CharacterSheet.#cycleCarry, toggleWorn: CharacterSheet.#toggleWorn,
-      toggleInstalled: CharacterSheet.#toggleInstalled, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
-      rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind, firstAid: CharacterSheet.#firstAid,
+      toggleInstalled: CharacterSheet.#toggleInstalled, toggleHidden: CharacterSheet.#toggleHidden, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
+      rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind, rollDying: CharacterSheet.#rollDying, treatDying: CharacterSheet.#treatDying, setDying: CharacterSheet.#setDying, firstAid: CharacterSheet.#firstAid,
       darkSide: CharacterSheet.#darkSide, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
       toggleCondition: CharacterSheet.#toggleCondition, toggleFullAttack: CharacterSheet.#toggleFullAttack, deleteEffect: CharacterSheet.#deleteEffect,
@@ -100,7 +101,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   };
 
   static override PARTS = {
-    sidebar: { template: `${TEMPLATES}/sidebar.hbs`, scrollable: [""] },
+    sidebar: { template: `${TEMPLATES}/sidebar.hbs`, templates: [`${TEMPLATES}/dying.hbs`], scrollable: [""] },
     band: { template: `${TEMPLATES}/band.hbs` },
     tabs: { template: "templates/generic/tab-navigation.hbs" },
     play: { template: `${TEMPLATES}/play.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
@@ -192,6 +193,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         heals: s.healing.die ? `1d${s.healing.die} ${signed(s.healing.flat.total).replace(/^([+-])/, "$1 ")}` : "",
         healsTooltip: breakdownHtml(`Heals 1d${s.healing.die} +`, s.healing.flat),
         hidden: s.hpState === "dying" || s.hpState === "dead",
+        dying: dyingContext(actor as Actor.Implementation),
         canUse: s.secondWind.value > 0 && s.healing.die > 0 && !cannotWind(s.conditions) && this.isEditable,
       },
       // First Aid from someone else (episode-vii, Healing): DC 20, or 30 while Dying. Not once Dead.
@@ -446,6 +448,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       }))),
       droidSystems: droid ? await Promise.all(of("droidSystem").map(async (i) => ({
         id: i.id, name: i.name, img: ownPicture(i.img), installed: (i.system as { installed?: boolean }).installed === true,
+        size: SLOT_LABELS[(i.system as { slot?: SlotSize }).slot ?? "light"], hidden: (i.system as { hidden?: boolean }).hidden === true,
         info: this.#expanded.has(i.id ?? "") ? await recordInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))) : null,
       credits: s.credits,
@@ -655,7 +658,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       const classLevel = (counts.get(entry.class) ?? 0) + 1;
       counts.set(entry.class, classLevel);
       return {
-        info: { level: i + 1, classLevel, base: sys?.category === "base", techniqueLevels: sys?.techniqueLevels ?? [], secretLevels: sys?.secretLevels ?? [] },
+        info: { level: i + 1, classLevel, base: sys?.category === "base", abilities: classAbilityTree(cls?.name ?? "") !== null, techniqueLevels: sys?.techniqueLevels ?? [], secretLevels: sys?.secretLevels ?? [] },
         className: cls?.name ?? "", startingFeat: sys?.category === "base" && classLevel === 1 ? sys.startingFeat ?? "" : "",
       };
     });
@@ -827,6 +830,18 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (this.isEditable) await useSecondWind(this.actor as Actor.Implementation);
   }
 
+  static async #rollDying(this: CharacterSheet): Promise<void> {
+    if (this.isEditable) await rollDying(this.actor as Actor.Implementation);
+  }
+
+  static async #treatDying(this: CharacterSheet): Promise<void> {
+    if (this.isEditable) await rollDying(this.actor as Actor.Implementation, true);
+  }
+
+  static async #setDying(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    if (this.isEditable) await setDying(this.actor as Actor.Implementation, target.dataset["part"] ?? "");
+  }
+
   /** Carried, then In hands (if the hands have room for it), then Stowed (src/rules/inventory.ts). */
   static async #cycleCarry(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
@@ -842,11 +857,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (this.isEditable && item?.type === "equipment") await stepQuantity(item as Item.Implementation, Number(target.dataset["step"]));
   }
 
-  /** Edit mode: an equipment item's size, none, Light, Kit (src/rules/inventory.ts, nextSize). */
+  /** Edit mode: an equipment item's or droid system's size, none, Light, Kit (src/rules/inventory.ts, nextSize). */
   static async #cycleSize(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     if (!this.#editMode) return;
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (item?.type === "equipment") await item.update({ "system.slot": nextSize((item.system as { slot: SlotSize }).slot) } as never);
+    if (item?.type === "equipment" || item?.type === "droidSystem") await item.update({ "system.slot": nextSize((item.system as { slot: SlotSize }).slot) } as never);
   }
 
   /** Armor or gloves on or off. */
@@ -858,6 +873,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #toggleInstalled(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item?.type === "droidSystem") await item.update({ "system.installed": !(item.system as { installed?: boolean }).installed } as never);
+  }
+
+  /** Edit mode: a droid system hidden, or not. */
+  static async #toggleHidden(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    if (!this.#editMode) return;
+    const item = this.actor.items.get(target.dataset["itemId"] ?? "");
+    if (item?.type === "droidSystem") await item.update({ "system.hidden": !(item.system as { hidden?: boolean }).hidden } as never);
   }
 
   /** Removes an item, after Foundry's own confirmation. Edit mode only. */

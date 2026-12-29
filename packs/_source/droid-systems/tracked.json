@@ -9,7 +9,9 @@
     "group": "locomotion",
     "cost": "20 x Cost Factor x (Base Speed Squared)",
     "requires": "",
-    "installed": false
+    "installed": false,
+    "slot": "none",
+    "hidden": false
   },
   "effects": [],
   "folder": null,

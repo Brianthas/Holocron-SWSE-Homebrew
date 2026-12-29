@@ -255,7 +255,7 @@ try {
   const slipped = await hold(await hurt(8), 17 - utf());
   const waits = [live(slipped).textContent.includes("Failed"), Boolean(live(slipped).querySelector('[data-hc="drop"]')), sabers().length];
   const ended = await card(() => click(live(slipped).querySelector('[data-hc="drop"]')), (m) => m.content.includes("Kinetic Combat ends"));
-  await until(() => !adept.getFlag("holocron", "kinetic") && carry("Short") !== "floating" && !win());
+  await until(() => !adept.getFlag("holocron", "kinetic") && ["Blue", "Green", "Short"].every((n) => carry(n) !== "floating") && !win());
   check("17 against DC 18 fails: it waits for a Force Point reroll, and Let the sabers drop takes down all three", same(waits, [true, true, 3]) && !sabers().length && ended.content.includes("Concentration was lost"), { waits, left: sabers().length, ended: ended.content });
   check("each Lightsaber is back where it was carried", same([carry("Blue"), carry("Green"), carry("Short")], ["hands", "stowed", "carried"]), [carry("Blue"), carry("Green"), carry("Short")]);
 

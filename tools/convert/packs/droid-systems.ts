@@ -11,6 +11,7 @@ import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { pictureFor } from "../lib/pictures.ts";
+import { houseLine } from "../lib/rules-tables.ts";
 
 const PACK = "droid-systems";
 const GROUP_BY_LABEL = new Map(Object.entries(DROID_SYSTEM_GROUPS).map(([key, label]) => [label as string, key as DroidSystemGroupKey]));
@@ -47,11 +48,24 @@ function houseTranslator(report: Report): OutputDoc {
   report.note("house droid systems", `Translator Unit: ${TRANSLATOR_PAGE}, Droids (Bryan, 2026-11-01: "use the house translator unit")`);
   const item: OutputDoc = {
     _id: id, _key: `!items!${id}`, name: "Translator Unit", type: "droidSystem", img, effects: [], folder: null, sort: 0,
-    system: { description: lines.map((t) => `<p>${t}</p>`).join(""), group: "translator", cost, requires: "", installed: false },
+    system: { description: lines.map((t) => `<p>${t}</p>`).join(""), group: "translator", cost, requires: "", installed: false, slot: "light", hidden: false },
     flags: { holocron: { sourceBook: "" } },
   };
   attachEffect(item, seed, [bonus("languages.int", 4)]);
   return item;
+}
+
+/** A language for the Translator Unit: "Individual translation packs cost 50 credits (modified by rarity) ...". It is data for the unit and takes no slot. */
+function translationPack(report: Report): OutputDoc {
+  const line = houseLine("Individual translation packs cost");
+  const cost = /cost (\d+) credits/.exec(line)?.[1] ?? "";
+  const seed = `${PACK}:translation-pack`, id = idFor(seed);
+  report.note("house droid systems", `Translation Pack: ${TRANSLATOR_PAGE}, Droids`);
+  return {
+    _id: id, _key: `!items!${id}`, name: "Translation Pack", type: "droidSystem", img: pictureFor("droidSystem", "Translator Unit"), effects: [], folder: null, sort: 0,
+    system: { description: `<p>${line}</p><p>Name the language in the item's name, and add it to the languages the droid speaks or understands.</p>`, group: "translator", cost, requires: "Translator Unit", installed: false, slot: "none", hidden: false },
+    flags: { holocron: { sourceBook: "" } },
+  };
 }
 
 /** Change and field keys, each read or dropped with its reason. */
@@ -107,7 +121,7 @@ function convertOne(doc: SourceDoc, sourcePack: string, report: Report): OutputD
   const seed = `${PACK}:${slugify(doc.name)}`;
   const item = itemDoc(seed, doc.name, "droidSystem", {
     description, group, cost: String(doc.system["cost"] ?? ""), requires,
-    installed: false,
+    installed: false, slot: group === "locomotion" ? "none" : "light", hidden: false,
   }, doc, { sourceBook: String(doc.system["source"] ?? "") || cleaned.sourceBook });
   // "allows the Droid to use a Deception check instead of a Use Computer check on any security device that
   // requires organic biometric identification."
@@ -125,6 +139,6 @@ export function convertDroidSystems(report: Report): OutputDoc[] {
     const item = convertOne(doc, "equipment", report);
     if (item) out.push(item);
   }
-  out.push(houseTranslator(report));
+  out.push(houseTranslator(report), translationPack(report));
   return out;
 }

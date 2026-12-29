@@ -1,18 +1,19 @@
 /**
  * The picks each level earns (mockup 1's Progression slots), from the level-up guide's table: a
  * feat at odd total levels, a talent every level, and a class feat at even levels of a base class
- * (the count resets for a second class; prestige classes get none). Level 1 adds a species feat for
+ * (the count resets for a second class; prestige classes get none). The first level of a class with
+ * class abilities adds the free one (config/talents.ts). Level 1 adds a species feat for
  * a species with the Bonus Feat trait. Force power slots come from Force Training taken at the level,
  * and technique and secret slots from the class's techniqueLevels and secretLevels.
  */
-export type SlotKind = "speciesFeat" | "feat" | "classFeat" | "talent" | "power" | "technique" | "secret";
+export type SlotKind = "speciesFeat" | "feat" | "classFeat" | "talent" | "ability" | "power" | "technique" | "secret";
 export const SLOT_KIND_LABELS: Record<SlotKind, string> = {
-  speciesFeat: "Species feat", feat: "Feat", classFeat: "Class feat", talent: "Talent", power: "Force power", technique: "Force technique", secret: "Force secret",
+  speciesFeat: "Species feat", feat: "Feat", classFeat: "Class feat", talent: "Talent", ability: "Class ability", power: "Force power", technique: "Force technique", secret: "Force secret",
 };
 /** Slot kinds a feat fills. */
 export const FEAT_SLOTS: readonly SlotKind[] = ["speciesFeat", "feat", "classFeat"];
 
-export interface LevelInfo { level: number; classLevel: number; base: boolean; techniqueLevels: readonly number[]; secretLevels: readonly number[] }
+export interface LevelInfo { level: number; classLevel: number; base: boolean; abilities?: boolean; techniqueLevels: readonly number[]; secretLevels: readonly number[] }
 /** An item that filled a slot: the level and kind it records. */
 export interface Pick { id: string; name: string; level: number; kind: SlotKind; tree?: string }
 /** One copy of a Force power, with the level whose slot it filled when that is recorded. */
@@ -25,6 +26,7 @@ export function levelSlotKinds(info: LevelInfo, speciesBonusFeat: boolean): Slot
   if (info.level % 2 === 1) kinds.push("feat");
   if (info.base && info.classLevel % 2 === 0) kinds.push("classFeat");
   kinds.push("talent");
+  if (info.abilities && info.classLevel === 1) kinds.push("ability");
   if (info.techniqueLevels.includes(info.classLevel)) kinds.push("technique");
   if (info.secretLevels.includes(info.classLevel)) kinds.push("secret");
   return kinds;

@@ -7,6 +7,7 @@ import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as Targ
 import { denialExtends, denialOffer, denyDexterity, extendDenial } from "./against.ts";
 import { groupLabel, rollDamage, totalAgainst, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
+import { dyingVerdict } from "./dying.ts";
 import { canReroll, forcePointReroll, REROLL_LABEL, toggleWilling } from "./reroll.ts";
 import { POWER_BUFFS } from "../config/power-buffs.ts";
 import { POWER_CHECKS } from "../config/power-checks.ts";
@@ -144,17 +145,18 @@ function damageFace(message: ChatMessage.Implementation, flag: DamageFlag): Face
 
 /** Damage off temporary hit points first, then hit points (rules/damage.ts takeDamage). */
 async function take(actor: Actor.Implementation, n: number, uuid: string, name: string, how: Outcome): Promise<Applied> {
-  const hp = (actor.system as CharacterModel).hp;
+  const { hp, dying } = actor.system as CharacterModel, before = { ...dying };
   const t = takeDamage(hp.value, hp.temp, n);
   await actor.update({ system: { hp: { value: t.hp, temp: t.temp } } } as never);
-  return { uuid, name, n, fromHp: t.fromHp, fromTemp: t.fromTemp, hpBefore: hp.value, hpAfter: t.hp, how };
+  return { uuid, name, n, fromHp: t.fromHp, fromTemp: t.fromTemp, hpBefore: hp.value, hpAfter: t.hp, how, dying: before };
 }
 
+/** Not healing: Dying goes back to what it was, with the hit points. */
 async function giveBack(a: Applied): Promise<void> {
   const actor = actorOf(a.uuid);
   if (!isStatted(actor)) return;
-  const hp = (actor.system as CharacterModel).hp;
-  await actor.update({ system: { hp: { value: hp.value + a.fromHp, temp: hp.temp + a.fromTemp } } } as never);
+  const { hp, dying } = actor.system as CharacterModel;
+  await actor.update({ system: { hp: { value: hp.value + a.fromHp, temp: hp.temp + a.fromTemp }, dying: { ...a.dying ?? dying } } } as never);
 }
 
 async function onDamageAction(message: ChatMessage.Implementation, flag: DamageFlag, action: string, button: HTMLElement): Promise<void> {
@@ -382,11 +384,12 @@ function faceOf(message: ChatMessage.Implementation, card: HTMLElement): Face {
   const power = message.getFlag("holocron", "power") as PowerFlag | undefined;
   const prompt = message.getFlag("holocron", "kinetic") as KineticPrompt | undefined;
   const concentration = message.getFlag("holocron", "concentration") as Concentration | undefined;
-  const healed = message.getFlag("holocron", "secondWind");
+  const healed = message.getFlag("holocron", "secondWind"), dying = message.getFlag("holocron", "dying");
   if (attack) return attackFace(message, attack);
   if (damage) return damageFace(message, damage);
   if (reaction) return reactionFace(reaction);
   if (power) return powerFace(message, power, card.querySelector(".hc-extra .bands"));
+  if (dying) return { verdict: dyingVerdict(dying), body: "" };
   if (prompt) return { body: promptLive(message, prompt) };
   if (concentration) return concentrationFace(message, concentration);
   return { body: healed ? healedHtml(healed) : "" };

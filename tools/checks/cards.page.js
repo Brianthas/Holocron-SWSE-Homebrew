@@ -315,6 +315,18 @@ try {
   el = await shown(p1.message);
   check("Undo gives the token its 20 back and the row offers Apply again",
     synthetic().system.hp.value === 20 && el.querySelector('[data-hc="apply-selected"]'), { token: synthetic().system.hp.value });
+  // Undo is not healing: a Dying character's rounds and its next roll go back to what they were.
+  await synthetic().update({ "system.hp.value": -3 });
+  await synthetic().update({ "system.dying.rounds": 1 });
+  const dying = () => { const { rounds, healed, damaged } = synthetic().system.dying; return [synthetic().system.hp.value, rounds, healed, damaged].join(); };
+  el = await shown(p1.message);
+  await press(el, '[data-hc="apply-selected"][data-how="selected"]');
+  const marked = dying();
+  el = await shown(p1.message);
+  await press(el, '[data-hc="undo-selected"]');
+  const restored = dying();
+  check("damage on a Dying token marks it damaged, and Undo takes the mark back without counting as healing", marked === `${-3 - pistol},1,false,true` && restored === "-3,1,false,false", { marked, restored });
+  await synthetic().update({ "system.hp.value": 20 });
   canvas.tokens.releaseAll();
 
   // 8. Critical from the sheet: the whole result doubles, and the card gives the damage before it.

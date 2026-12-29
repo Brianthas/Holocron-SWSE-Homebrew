@@ -90,6 +90,15 @@ const read = () => ({
 const binary = read();
 check("a droid without a Vocabulator speaks only Binary, is asked for nothing, and the hint says why", droid.system.droid && !droid.system.hasSystem("Vocabulator")
   && binary.speaks === "SpeaksBinary" && !binary.trade && !binary.box && binary.hint === "Without a Vocabulator a droid speaks only Binary" && binary.understands === "Galactic Basic, Huttese, or Ryl", binary);
+const trees = () => [...sheet.element.querySelectorAll('[data-card="trees"] [data-group="Droid"] .chip')].map((c) => c.dataset.tree);
+const degrees = trees();
+const kind = droid.items.getName("Astromech");
+await kind.update({ "system.droid": false });
+await until(() => !trees().length);
+const none = trees();
+await kind.update({ "system.droid": true });
+await until(() => trees().length);
+check("a droid's talent trees list the five degrees under Droid; with a species that is no droid they are gone", degrees.join() === "1st-Degree Droid,2nd-Degree Droid,3rd-Degree Droid,4th-Degree Droid,5th-Degree Droid" && !none.length && trees().length === 5, { degrees, none });
 await droid.items.getName("Vocabulator").update({ "system.installed": true });
 await until(() => card().querySelector('[data-action="pickLanguage"]'));
 const owed = read();
@@ -119,6 +128,27 @@ if (unit) { unit.value = "Huttese"; unit.dispatchEvent(new Event("change", { bub
 await until(() => read().speaks.includes("Huttese"));
 const three = read();
 check("a Translator Unit asks for one more language and adds it", three.speaks === "SpeaksGalactic Basic, Huttese", three);
+// The slots they use: "Each System takes up, at least, one Light slot per system. Hidden Systems take up twice as many".
+sheet.changeTab("inventory", "primary");
+const light = () => sheet.element.querySelector('[data-capacity="light"] .num').textContent.trim().split(" / ")[0];
+const unitRow = () => sheet.element.querySelector(`[data-list="droidSystems"] [data-item-id="${droid.items.getName("Translator Unit").id}"].list-row`);
+const press = async (action, done) => { unitRow().querySelector(`[data-action="${action}"]`).click(); await until(done); };
+const slots = { play: [light(), unitRow().querySelector(".tag")?.textContent.trim(), Boolean(unitRow().querySelector('[data-action="cycleSize"]'))] };
+sheet.element.querySelector('[data-action="toggleMode"]').click();
+await until(() => unitRow()?.querySelector('[data-action="toggleHidden"]'));
+await press("toggleHidden", () => light() === "3");
+slots.hidden = [light(), unitRow().querySelector('[data-action="toggleHidden"]').textContent.trim()];
+await press("cycleSize", () => light() === "1");
+slots.kit = [light(), sheet.element.querySelector('[data-capacity="kit"] .num').textContent.trim().split(" / ")[0]];
+await press("cycleSize", () => unitRow().querySelector('[data-action="cycleSize"]').textContent.trim() === "No size");
+slots.none = light();
+await press("toggleInstalled", () => droid.items.getName("Translator Unit").system.installed === false);
+await droid.items.getName("Vocabulator").update({ "system.installed": false });
+await until(() => light() === "0");
+slots.removed = light();
+sheet.element.querySelector('[data-action="toggleMode"]').click();
+check("two installed systems use two Light slots; one hidden uses twice its own, as a Kit two Kit slots, with no size none; removed they use none", JSON.stringify(slots) === JSON.stringify({ play: ["2", "Light", false], hidden: ["3", "Hidden"], kit: ["1", "2"], none: "1", removed: "0" })
+  && sys("Walking")?.slot === "none", { slots, walking: sys("Walking")?.slot });
 const titles = [];
 for (const who of [droid, actor]) {
   if (who === actor) await actor.update({ "flags.core.sheetClass": "" });

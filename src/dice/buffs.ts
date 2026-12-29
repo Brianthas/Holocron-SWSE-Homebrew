@@ -188,6 +188,16 @@ export async function endFullAttackBuffs(actor: Actor.Implementation): Promise<v
 }
 
 /**
+ * What switches off each effect the actor sustains: its power buffs, and Lightsaber Defense
+ * (effects/lightsaber-defense.ts). A Combat Trance buff an attack has used is off already and is marked
+ * ended, so a new round does not bring it back.
+ */
+export const sustained = (actor: Actor.Implementation): object[] => actor.effects.filter((e) => {
+  const f = flagOf(e);
+  return f ? !e.disabled || (f.trance === true && !f.ended) : !e.disabled && e.getFlag("holocron", "lightsaberDefense") === true;
+}).map((e) => ({ _id: e.id, disabled: true, ...(flagOf(e)?.trance ? { "flags.holocron.powerBuff.ended": true } : {}) }));
+
+/**
  * Combat Trance at a new round (active GM, one writer): a buff whose caster attacked in the round
  * that ended, or cast it then, comes back for the first melee attack of this round; one whose caster
  * did not attack ends ("If you do not attack in a round, this effect ends"). Hooked to combatTurnChange.

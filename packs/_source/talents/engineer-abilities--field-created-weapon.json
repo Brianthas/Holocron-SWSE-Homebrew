@@ -1,0 +1,52 @@
+{
+  "_id": "qSSfa7URip8OPOD0",
+  "_key": "!items!qSSfa7URip8OPOD0",
+  "name": "Field-Created Weapon",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/engineer.webp",
+  "effects": [
+    {
+      "_id": "OMCfqtowh3AAJ6iP",
+      "_key": "!items.effects!qSSfa7URip8OPOD0.OMCfqtowh3AAJ6iP",
+      "name": "Field-Created Weapon",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": "floor(@levelIn.engineer / 2)",
+            "phase": "derived",
+            "bonusType": "equipment",
+            "condition": "with the weapon you created"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>As a Standard Action, you make a Mechanics check (DC 20) to create a melee or ranged weapon of your choice from the parts of other technological objects. The parts are useless afterward. The base value of the weapon can be no more than 600 credits x your Engineer level, and you may only create weapons you are proficient with. If it needs an energy cell, you create one with it at no cost.</p><p>The weapon grants you, and only you, an equipment bonus on attack rolls equal to one-half your Engineer level. You can use this ability once per encounter, and at the end of the encounter the weapon is destroyed.</p>",
+    "tree": "Engineer Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": "Standard Action"
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Clone Wars Campaign Guide"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "_id": "QNXilgAiCXqsXMJT",
+  "_key": "!items!QNXilgAiCXqsXMJT",
+  "name": "Create Cover",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/agent.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>Starting at 2nd level, as a Standard Action you can designate a number of squares equal to or less than one-half your Agent level, all within 6 squares of you. They are filled with low objects and give anyone adjacent to them Cover against distant attackers. At least one of the squares must be adjacent to you.</p><p>You can use this ability more than once per encounter, provided the squares you designate across all uses never exceed one-half your Agent level.</p>",
+    "tree": "Agent Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": "Standard Action"
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Rebellion Era Campaign Guide"
+    }
+  }
+}

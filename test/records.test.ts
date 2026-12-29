@@ -31,9 +31,12 @@ it("a base class's level-1 numbers, and a prestige class's Force levels", () => 
 });
 
 it("a droid system's price is credits, a printed formula, or left out", () => {
-  const cost = (c: string) => lines(droidSystemFacts({ group: "sensor", cost: c, requires: "", installed: false }))[1];
-  expect([cost("5000"), cost("20 x Cost Factor"), cost("-500"), cost("0")]).toEqual(["Cost: 5,000 credits", "Cost: 20 x Cost Factor", "Cost: -500", undefined]);
-  expect(lines(droidSystemFacts(systems["Translator Unit"]!))).toEqual(["Type: Translator Units", "Cost: 5,000 credits"]);
+  const cost = (c: string) => lines(droidSystemFacts({ group: "sensor", cost: c, requires: "", installed: false, slot: "light", hidden: false }))[1];
+  expect([cost("5000"), cost("20 x Cost Factor"), cost("-500"), cost("0")]).toEqual(["Cost: 5,000 credits", "Cost: 20 x Cost Factor", "Cost: -500", "Size: Light installed"]);
+  expect(lines(droidSystemFacts(systems["Translator Unit"]!))).toEqual(["Type: Translator Units", "Cost: 5,000 credits", "Size: Light installed"]);
+  expect(lines(droidSystemFacts({ ...systems["Translator Unit"]!, hidden: true })).at(-1)).toBe("Size: Light installed, hidden: twice the slots");
+  // "Do not factor in frame and locomotion elements into carrying capacity."
+  expect(Object.entries(systems).filter(([, s]) => s.slot === "none").map(([name, s]) => (s.group === "locomotion" ? "locomotion" : name)).filter((n, i, all) => all.indexOf(n) === i).sort()).toEqual(["Translation Pack", "locomotion"]);
   expect(Object.values(systems).every((s) => !lines(droidSystemFacts(s)).some((l) => l.includes("undefined")))).toBe(true);
 });
 

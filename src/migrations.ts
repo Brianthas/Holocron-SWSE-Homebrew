@@ -1,3 +1,4 @@
+import { classAbilityTree } from "./config/talents.ts";
 import { migrateHpStates } from "./effects/hp-state.ts";
 import { grantSpeciesFeat, speciesFeats } from "./sheets/add-item.ts";
 import { migrateTokens } from "./tokens.ts";
@@ -192,6 +193,23 @@ async function migrateBursts(): Promise<void> {
   }));
 }
 
+/**
+ * Migration 15: copies of the classes with abilities (config/talents.ts) gain those as a talent tree, and copies of
+ * the droid systems and the Healing Stimulant take their size from the compendium, by name.
+ */
+async function migrateAbilitiesAndSlots(): Promise<void> {
+  const fields = async (pack: string, field: string) => new Map([...(await game.packs?.get(pack)?.getIndex({ fields: [`system.${field}`] } as never) ?? [])]
+    .map((e) => [e.name, (e as unknown as { system: Record<string, unknown> }).system[field]] as const));
+  const sizes = await fields("holocron.droid-systems", "slot"), gear = await fields("holocron.equipment", "slot");
+  await updateCopies((items) => [...items].flatMap((item): Update[] => {
+    const name = item.name, tree = item.type === "class" ? classAbilityTree(name) : null;
+    const trees = tree ? (item.system as unknown as { talentTrees: string[] }).talentTrees : [];
+    if (tree && !trees.includes(tree)) return [{ _id: item.id, system: { talentTrees: [...trees, tree].sort() } }];
+    if (item.type === "droidSystem" && sizes.has(name)) return [{ _id: item.id, system: { slot: sizes.get(name) } }];
+    return item.type === "equipment" && name === "Healing Stimulant" && gear.has(name) ? [{ _id: item.id, system: { slot: gear.get(name) } }] : [];
+  }));
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -208,6 +226,7 @@ const MIGRATIONS: Migration[] = [
   { version: 12, label: "abilities and skills that stand in for others", run: migrateSwaps },
   { version: 13, label: "bonus feats of species", run: migrateSpeciesFeats },
   { version: 14, label: "bursts of weapons", run: migrateBursts },
+  { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

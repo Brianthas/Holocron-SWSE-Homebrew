@@ -3,6 +3,7 @@ import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { CRITICAL_TIMES, criticalFrom, type CriticalFlag } from "../rules/criticals.ts";
 import { attackOutcome, isCritical, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
+import type { Dying } from "../rules/dying.ts";
 import { damageOf, damageRows, labelledDice, largerRows, rollLabel, type DamageRows } from "../rules/roll-rows.ts";
 import { inFullAttack } from "../effects/full-attack.ts";
 import { diceOf, nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffDice, type BuffFlag } from "./buffs.ts";
@@ -82,8 +83,8 @@ export interface StrikeFlag {
 /** One row of a damage card: a target and how the card treats it. */
 export interface DamageTarget { name: string; uuid: string; outcome: Outcome }
 
-/** Damage taken through a card, so Undo can give back exactly that. */
-export interface Applied { uuid: string; name: string; n: number; fromHp: number; fromTemp: number; hpBefore: number; hpAfter: number; how: Outcome }
+/** Damage taken through a card, so Undo can give back exactly that. `dying`: what Dying was before it (rules/dying.ts). */
+export interface Applied { uuid: string; name: string; n: number; fromHp: number; fromTemp: number; hpBefore: number; hpAfter: number; how: Outcome; dying?: Dying }
 
 /** What a damage card records. `applied` holds the target rows applied; `selected` the one applied to a selected token. */
 export interface DamageFlag {

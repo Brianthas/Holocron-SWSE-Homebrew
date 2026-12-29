@@ -9,7 +9,9 @@
     "group": "miscellaneous",
     "cost": "10 x Cost Factor",
     "requires": "",
-    "installed": false
+    "installed": false,
+    "slot": "light",
+    "hidden": false
   },
   "effects": [],
   "folder": null,

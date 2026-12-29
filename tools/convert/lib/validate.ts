@@ -31,8 +31,8 @@ const DOC_KEYS = "_id,_key,effects,flags,folder,img,name,sort,system,type";
 const ACTOR_KEYS = "_id,_key,effects,flags,folder,img,items,name,prototypeToken,sort,system,type";
 const EFFECT_KEYS = "_id,_key,disabled,duration,flags,img,name,system,transfer,type";
 const CHANGE_KEYS = "bonusType,condition,key,phase,type,value";
-/** A bonus worked out from the character's level and ability scores. Whether it gives a whole number is a test's business (convert.test.ts). */
-const FORMULA = /^(?=.*@)(?:[\d\s+\-*/().,?:>=]|floor|max|min|@level\b|@scores\.(?:str|dex|con|int|wis|cha)\.(?:mod|value)\b)+$/;
+/** A bonus worked out from the character's level, its levels in one class, and its ability scores. Whether it gives a whole number is a test's business (convert.test.ts). */
+const FORMULA = /^(?=.*@)(?:[\d\s+\-*/().,?:>=]|floor|max|min|@level\b|@levelIn\.(?:agent|engineer|operative)\b|@scores\.(?:str|dex|con|int|wis|cha)\.(?:mod|value)\b)+$/;
 /** The effect type src/holocron.ts registers HolocronEffectModel for. */
 const EFFECT_TYPE = "base";
 
@@ -120,7 +120,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
               if (!isChoiceSelector(key)) fail(`${at}: not a bonus selector once its choice is filled (src/effects/selectors.ts)`);
               if (!system["choiceList"]) fail(`${at}: names {choice}, but the item has no choice list`);
             } else if (!isSelector(key)) fail(`${at}: not a bonus selector (src/effects/selectors.ts)`);
-            if (!(typeof value === "number" && Number.isFinite(value)) && !(typeof value === "string" && FORMULA.test(value))) fail(`${at}: value ${JSON.stringify(value)} is neither a number nor a formula over @level and @scores`);
+            if (!(typeof value === "number" && Number.isFinite(value)) && !(typeof value === "string" && FORMULA.test(value))) fail(`${at}: value ${JSON.stringify(value)} is neither a number nor a formula over @level, @levelIn and @scores`);
             // A bonus type the text never states is a typo or an invention: it decides what stacks.
             if (typeof bonusType === "string" && bonusType && !(/^[a-z]+$/.test(bonusType) && new RegExp(`\\b${bonusType}\\b`).test(description))) fail(`${at}: bonus type "${bonusType}" is not stated in the item's name or text`);
             break;
@@ -132,7 +132,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
             break;
           case "dice":
             if (!key.startsWith("damage.") || !(key.includes(CHOICE_TOKEN) ? isChoiceSelector(key) && system["choiceList"] : isSelector(key))) fail(`${at}: not a damage selector`);
-            if (extraDiceValue(value) !== value) fail(`${at}: value ${JSON.stringify(value)} is not a whole number of dice, or dice like "1d6"`);
+            if (extraDiceValue(value) !== value && !(typeof value === "string" && FORMULA.test(value))) fail(`${at}: value ${JSON.stringify(value)} is not a whole number of dice, dice like "1d6" or a formula over @level, @levelIn and @scores`);
             break;
           default:
             fail(`${at}: change type ${JSON.stringify(change["type"])} is not bonus, grant or dice (src/effects/changes.ts)`);

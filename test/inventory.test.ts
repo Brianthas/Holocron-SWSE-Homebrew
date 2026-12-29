@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HANDS, handsFor, handsFree, nextCarry, nextSize, slotsUsed } from "../src/rules/inventory.ts";
+import { HANDS, handsFor, handsFree, nextCarry, nextSize, slotsUsed, systemCarried } from "../src/rules/inventory.ts";
 
 describe("slots used (episode-vii, Equipment)", () => {
   it("counts carried items by size and quantity, and nothing in hands or stowed", () => {
@@ -22,6 +22,14 @@ describe("slots used (episode-vii, Equipment)", () => {
   });
   it("doubles integrated equipment", () => {
     expect(slotsUsed([{ slot: "light", carry: "carried", quantity: 2, integrated: true }, { slot: "kit", carry: "carried", integrated: true }])).toEqual({ light: 4, kit: 2 });
+  });
+});
+
+describe("a droid's systems (droids page, Systems)", () => {
+  it("take their size installed, twice when hidden, and nothing when removed or a frame or locomotion element", () => {
+    const used = (...systems: Parameters<typeof systemCarried>[0][]) => slotsUsed(systems.map(systemCarried));
+    expect(used({ slot: "light", hidden: false, installed: true }, { slot: "kit", hidden: true, installed: true })).toEqual({ light: 1, kit: 2 });
+    expect(used({ slot: "light", hidden: true, installed: false }, { slot: "none", hidden: true, installed: true })).toEqual({ light: 0, kit: 0 });
   });
 });
 

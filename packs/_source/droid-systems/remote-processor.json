@@ -9,7 +9,9 @@
     "group": "processor",
     "cost": "0",
     "requires": "",
-    "installed": false
+    "installed": false,
+    "slot": "light",
+    "hidden": false
   },
   "effects": [],
   "folder": null,

@@ -104,7 +104,7 @@ const message = await made;
 const post = document.createElement("div");
 post.innerHTML = message.content;
 const sent = [...post.querySelectorAll("p")].map(squash);
-check("Send to chat posts its type, cost, bonus and text", message.flavor === "Translator Unit" && sent.slice(0, 3).join("|") === "Type: Translator Units|Cost: 5,000 credits|Adds: +4 INT for languages" && sent[3].startsWith("Translator Units cost"), { sent });
+check("Send to chat posts its type, cost, size, bonus and text", message.flavor === "Translator Unit" && sent.slice(0, 4).join("|") === "Type: Translator Units|Cost: 5,000 credits|Size: Light installed|Adds: +4 INT for languages" && sent[4].startsWith("Translator Units cost"), { sent });
 await message.delete();
 
 const pencil = '[data-list="droidSystems"] [data-action="openItem"]';

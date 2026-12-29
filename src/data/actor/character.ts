@@ -4,12 +4,12 @@ import { REFLEX_SIZE_MODIFIER, SIZE_STEALTH, SIZES, type SizeKey } from "../../c
 import type { EffectTargets, ExtraDice, Grant } from "../../effects/changes.ts";
 import { FLAT_FOOTED } from "../../config/conditions.ts";
 import type { GrantFlag, SwapKind } from "../../effects/selectors.ts";
-import { TRADITIONS } from "../../config/talents.ts";
+import { CLASS_ABILITY_TREES, TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type Damage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
-import { handsFor, slotsUsed, type Carry, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
+import { handsFor, slotsUsed, systemCarried, type Carry, type CarriedItem, type DroidSystemSize, type SlotSize } from "../../rules/inventory.ts";
 import { isAreaAttack } from "../../rules/dueling.ts";
 import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
@@ -68,6 +68,14 @@ export function characterSchema() {
       Object.fromEntries(SKILL_KEYS.map((key) => [key, trained()])) as Record<SkillKey, ReturnType<typeof trained>>,
     ),
     hp: new fields.SchemaField({ value: int(0), temp: int(0, 0) }),
+    /** The rolls of a Dying character (rules/dying.ts). */
+    dying: new fields.SchemaField({
+      rounds: int(0, 0),
+      healed: new fields.BooleanField({ initial: false }),
+      damaged: new fields.BooleanField({ initial: false }),
+      treated: new fields.BooleanField({ initial: false }),
+      combat: new fields.StringField({ required: true, blank: true, initial: "" }),
+    }),
     /** Second Wind uses left today. */
     secondWind: pool(),
     forcePoints: pool(),
@@ -271,6 +279,16 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       })));
   }
 
+  /** Levels in each class that has class abilities, which count "your Agent level" ("@levelIn.agent" in an effect). */
+  get levelIn(): Record<string, number> {
+    const levels = Object.fromEntries(Object.keys(CLASS_ABILITY_TREES).map((name) => [name.toLowerCase(), 0]));
+    for (const [id, n] of Object.entries(this.classLevels ?? {})) {
+      const name = (this.parent.items.get(id)?.name ?? "").toLowerCase();
+      if (name in levels) levels[name] = (levels[name] ?? 0) + n;
+    }
+    return levels;
+  }
+
   /** What tree access is computed from: the classes taken with their trees, Force Sensitivity, and the stored choices. */
   get accessInput(): AccessInput {
     const items = this.parent.items;
@@ -278,6 +296,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       classes: Object.keys(this.classLevels ?? {}).map((id) => items.get(id)).filter((i) => i?.type === "class")
         .map((i) => ({ name: i?.name ?? "", trees: (i?.system as { talentTrees?: string[] } | undefined)?.talentTrees ?? [] })),
       forceSensitive: items.some((i) => i.type === "feat" && i.name === "Force Sensitivity"),
+      droid: this.droid,
       ...this.talentAccess,
     };
   }
@@ -664,7 +683,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       lightBonuses: this.modifiers["slots.light"] ?? [],
       kitBonuses: this.modifiers["slots.kit"] ?? [],
     });
-    this.slotsUsed = slotsUsed(items.filter((i) => i.type === "weapon" || i.type === "equipment").map((i) => i.system as unknown as CarriedItem));
+    const systems = this.droid ? items.filter((i) => i.type === "droidSystem").map((i) => systemCarried(i.system as unknown as DroidSystemSize)) : [];
+    this.slotsUsed = slotsUsed([...items.filter((i) => i.type === "weapon" || i.type === "equipment").map((i) => i.system as unknown as CarriedItem), ...systems]);
 
     this.opportunities = opportunitiesPerRound(this.scores.dex.mod, items.some((i) => i.type === "feat" && i.name === "Combat Reflexes"),
       { flatFooted: this.conditions.has(FLAT_FOOTED), barred: cannotReact(this.conditions) });

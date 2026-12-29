@@ -17,6 +17,13 @@ export function snapshotTables(): string[][][] {
       [...(row[1] ?? "").matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => cellText(cell[1] ?? ""))));
 }
 
+/** The one list item of the snapshot that starts with these words, as text. */
+export function houseLine(start: string): string {
+  const items = [...readFileSync(SNAPSHOT, "utf8").matchAll(/<li>([^<]*)/g)].map((m) => cellText(m[1] ?? "")).filter((t) => t.startsWith(start));
+  if (items.length !== 1) throw new Error(`episode-vii.html has ${items.length} list items starting "${start}", expected 1`);
+  return items[0] ?? "";
+}
+
 export interface WeaponRow { group: string; name: string; size: string; damage: string; special: string }
 
 /**

@@ -1,0 +1,52 @@
+{
+  "_id": "Cs74t3jB5Awcifnb",
+  "_key": "!items!Cs74t3jB5Awcifnb",
+  "name": "Surprise Attack",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/operative.webp",
+  "effects": [
+    {
+      "_id": "s6h9RQXKdSNNDev0",
+      "_key": "!items.effects!Cs74t3jB5Awcifnb.s6h9RQXKdSNNDev0",
+      "name": "Surprise Attack",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": "floor(@levelIn.operative / 2)",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against one Flat-Footed or denied DEX or unaware of you, first attack of the round"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>When you attack a target that is unaware of you or otherwise Flat-Footed, you gain a bonus on your first attack roll in a round against that target equal to one-half your Operative level.</p>",
+    "tree": "Operative Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": ""
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Clone Wars Campaign Guide"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "_id": "9kgAMPch6qZPHtfm",
+  "_key": "!items!9kgAMPch6qZPHtfm",
+  "name": "Destructive Saboteur",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/engineer.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>Starting at 2nd level, you always deal double damage to unattended objects and Vehicles.</p>",
+    "tree": "Engineer Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": ""
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Force Unleashed Campaign Guide"
+    }
+  }
+}

@@ -4,6 +4,7 @@
 // key fails the run. Tree access does not come from pack data (Holocron CLAUDE.md), so categories,
 // possibleProviders and bonusTalentTree are dropped; the trees each class reaches are rulings.
 
+import { CLASS_ABILITY_TREES } from "../../../src/config/talents.ts";
 import { SKILLS } from "../../../src/config/skills.ts";
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { actionCost } from "../action-cost.ts";
@@ -15,6 +16,7 @@ import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { pictureFor } from "../lib/pictures.ts";
+import { CLASS_ABILITIES } from "./class-abilities.ts";
 
 const PACK = "talents";
 
@@ -164,7 +166,7 @@ export const TALENT_KEYS: Record<string, Mapper> = {
  * Talents the house rules allow that the fork does not have, written from the ruling's text. Who
  * may take one is the class's access (rulings.md, Talent trees), not the item's.
  */
-export const HOUSE_TALENTS = [
+export const HOUSE_TALENTS: { name: string; tree: string; cls?: string; description: string; prerequisite: { text: string; nodes: Prerequisite | null }; sourceBook: string; source: string }[] = [
   {
     name: "Telekinetic Vigilance",
     tree: "Zeison Sha",
@@ -173,12 +175,16 @@ export const HOUSE_TALENTS = [
     sourceBook: "Star Wars Saga Edition Jedi Academy Training Manual",
     source: "rulings.md, Talent trees: Zeison Sha (Bryan, from tovec, 2026-11-01)",
   },
+  ...CLASS_ABILITIES.map(({ cls, name, book, page, text }) => ({
+    name, tree: CLASS_ABILITY_TREES[cls], cls, description: text.map((t) => `<p>${t}</p>`).join(""),
+    prerequisite: { text: "", nodes: null }, sourceBook: book, source: `episode-vii, New Prestige Classes; ${book}, page ${page}`,
+  })),
 ];
 
 function houseTalent(entry: (typeof HOUSE_TALENTS)[number], report: Report): OutputDoc {
   const seed = `${PACK}:${slugify(entry.tree)}:${slugify(entry.name)}`;
   const id = idFor(seed);
-  const img = pictureFor("talent", entry.name, entry.tree);
+  const img = entry.cls ? pictureFor("class", entry.cls) : pictureFor("talent", entry.name, entry.tree);
   report.note("house talents", `${entry.tree}/${entry.name}: ${entry.source}`);
   return {
     _id: id, _key: `!items!${id}`, name: entry.name, type: "talent", img, effects: [], folder: null, sort: 0,
@@ -187,7 +193,7 @@ function houseTalent(entry: (typeof HOUSE_TALENTS)[number], report: Report): Out
   };
 }
 
-/** Prerequisites whose tree in the fork leaves out part of the printed text. */
+/** Prerequisites whose tree in the fork leaves out part of the printed text, or whose text says less than its tree. */
 const PREREQUISITE_TREES: Record<string, { apply: (p: Prerequisite) => Prerequisite; reason: string }> = {
   "SpyNet Agent": {
     apply: (p) => ({
@@ -195,6 +201,10 @@ const PREREQUISITE_TREES: Record<string, { apply: (p: Prerequisite) => Prerequis
       children: [{ text: "Bothan species", requirement: "Bothan", type: "SPECIES" }, { ...p, text: "two Talents from the Infiltration Talent Tree" }],
     }),
     reason: 'the text is "Bothan, or two Talents from the Infiltration Talent Tree"; the tree had only the talents',
+  },
+  "Weapon Specialization": {
+    apply: (p) => ({ ...p, text: "Weapon Focus (#payload#)" }),
+    reason: 'episode-vii, Feats: "Weapon Specialization is considered a Feat or Talent, requiring Weapon Focus as prerequisite."; the text still offered one Exotic Weapon',
   },
 };
 

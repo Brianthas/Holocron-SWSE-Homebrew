@@ -9,7 +9,9 @@
     "group": "station",
     "cost": "10000",
     "requires": "",
-    "installed": false
+    "installed": false,
+    "slot": "light",
+    "hidden": false
   },
   "effects": [],
   "folder": null,

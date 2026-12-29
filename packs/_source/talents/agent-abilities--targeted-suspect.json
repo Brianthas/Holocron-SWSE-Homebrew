@@ -1,0 +1,52 @@
+{
+  "_id": "4b5OC1ThxksXqoRW",
+  "_key": "!items!4b5OC1ThxksXqoRW",
+  "name": "Targeted Suspect",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/agent.webp",
+  "effects": [
+    {
+      "_id": "rkEpl7NXZsO0ahlx",
+      "_key": "!items.effects!4b5OC1ThxksXqoRW.rkEpl7NXZsO0ahlx",
+      "name": "Targeted Suspect",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": "floor(@levelIn.agent / 2)",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against the suspect you observed"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>If you spend a Full-Round Action observing an opponent in combat, you gain a bonus on attack rolls and Deception, Perception and Persuasion checks against that opponent equal to one-half your Agent level (rounded down). The benefits last for the remainder of the encounter.</p><p>You cannot use this ability until after your opponent has acted during combat.</p>",
+    "tree": "Agent Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": "Full-Round Action"
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Force Unleashed Campaign Guide"
+    }
+  }
+}

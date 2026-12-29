@@ -6,9 +6,10 @@
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { bonus, attachEffect, type ChangeOut } from "../lib/changes.ts";
 import { cleanDescription, textNotIn } from "../lib/html.ts";
-import { slugify } from "../lib/ids.ts";
+import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
-import { armorTable, weaponTable } from "../lib/rules-tables.ts";
+import { pictureFor } from "../lib/pictures.ts";
+import { armorTable, houseLine, weaponTable } from "../lib/rules-tables.ts";
 
 const GROUP_BY_HEADING = new Map(Object.entries(WEAPON_GROUPS).map(([key, label]) => [label.toUpperCase(), key]));
 const SLOT_BY_SIZE: Record<string, string> = { "Light": "light", "2 Light": "twoLight", "Kit": "kit", "2 Kits": "twoKits" };
@@ -164,6 +165,21 @@ const KEPT_PAGES = new Set(["Holocrons", "Sith Artifacts"]);
 const VARIABLE_COSTS = new Set(["See Below", "100000 + bacta * 100"]);
 /** Books the fork names wrongly. Electrobinoculars: core rulebook p. 136. */
 const SOURCE_BOOKS: Record<string, string> = { Electrobinoculars: "Star Wars Saga Edition Core Rulebook" };
+/** "Light objects include: ... Medical Stims" (episode-vii, Equipment), and First Aid takes "a Medical Kit or Healing Stim". */
+const HEALING_STIM = "Healing Stimulant";
+
+/** "Vocal Modulators cost 5000 ..." (episode-vii, Equipment). The page gives it no size. */
+function vocalModulator(report: Report): OutputDoc {
+  const line = houseLine("Vocal Modulators cost");
+  const seed = "equipment:vocal-modulator", id = idFor(seed);
+  report.note("house equipment", "Vocal Modulator: episode-vii, Equipment");
+  return {
+    _id: id, _key: `!items!${id}`, name: "Vocal Modulator", type: "equipment", img: pictureFor("equipment", "Vid-Vox Scrambler"), effects: [], folder: null, sort: 0,
+    system: { description: `<p>${line}</p>`, quantity: 1, cost: Number(/cost (\d+)/.exec(line)?.[1]), slot: "none", carry: "carried", integrated: false, unarmed: "", worn: false, switchedOff: false },
+    flags: { holocron: { sourceBook: "", category: "" } },
+  };
+}
+
 export function convertEquipment(report: Report): OutputDoc[] {
   const PACK = "equipment";
   const out: OutputDoc[] = [];
@@ -190,13 +206,15 @@ export function convertEquipment(report: Report): OutputDoc[] {
     const light = Number(doc.system["lightSlotCost"] ?? 0);
     const kit = Number(doc.system["kitSlotCost"] ?? 0);
     if ((light && kit) || light > 1 || kit > 1) { fail(`slots: light ${light}, kit ${kit}`); continue; }
-    const slot = kit ? "kit" : light ? "light" : "none";
+    const slot = kit ? "kit" : light || doc.name === HEALING_STIM ? "light" : "none";
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "equipment", {
       description: cleaned.html, quantity: 1, cost, slot, carry: "carried", integrated: false, unarmed: "", worn: false, switchedOff: false,
     }, doc, { sourceBook: SOURCE_BOOKS[doc.name] ?? (String(doc.system["source"] ?? "") || cleaned.sourceBook), category: subtype }));
   }
+  if (!out.some((d) => d.name === HEALING_STIM)) report.problems.push({ pack: PACK, name: HEALING_STIM, message: "not in the pack: the house rules make it a Light item" });
+  out.push(vocalModulator(report));
   return out;
 }
 

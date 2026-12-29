@@ -1,6 +1,6 @@
 import { DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
-import { FORCE_SENSITIVITY_TREES } from "../config/talents.ts";
+import { classAbilityTree, FORCE_SENSITIVITY_TREES } from "../config/talents.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import { actionTag } from "../config/actions.ts";
 import { SLOT_LABELS, type SlotSize } from "../rules/inventory.ts";
@@ -64,7 +64,7 @@ export interface Slot { level: number; kind: SlotKind; cls: string }
 /** The rows Add can serve: a Browse target's, or the feats and talents a level slot takes. */
 type RowKind = BrowseTarget | "feats" | "talents";
 const SLOT_ROWS: Record<SlotKind, RowKind> = {
-  speciesFeat: "feats", feat: "feats", classFeat: "feats", talent: "talents", power: "powers", technique: "techniques", secret: "secrets",
+  speciesFeat: "feats", feat: "feats", classFeat: "feats", talent: "talents", ability: "talents", power: "powers", technique: "techniques", secret: "secrets",
 };
 const ROW_TAB: Record<RowKind, Tab> = { ...TARGET_TAB, feats: "feats", talents: "talents" };
 /** Species rarity groups, in order (the species rarity page); droids are their own group (Bryan). */
@@ -204,11 +204,13 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
 
   /**
    * The trees the character can use (the Build tab's Talent tree access card), or null with no
-   * character. From a talent slot, only the trees that slot's class may use (core rulebook p54).
+   * character. From a talent slot, only the trees that slot's class may use (core rulebook p54); from a
+   * class ability slot, only that class's abilities.
    */
   #mine(): Set<string> | null {
     const system = this.#character?.system as { accessInput?: AccessInput } | undefined;
     if (!system?.accessInput) return null;
+    if (this.#slot?.kind === "ability") return new Set([classAbilityTree(this.#slot.cls) ?? ""]);
     return this.#slot?.kind === "talent" ? accessibleTreesFor(system.accessInput, this.#slot.cls) : accessibleTrees(system.accessInput);
   }
 
@@ -348,7 +350,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     if (this.#tab === "talents") {
       const tagged = this.#tagTrees(data);
       const mine = this.#mine();
-      const onlyMine = Boolean(mine) && game.settings.get("holocron", ONLY_MINE);
+      const onlyMine = Boolean(mine) && (this.#slot?.kind === "ability" || game.settings.get("holocron", ONLY_MINE));
       // Unmet prerequisites are marked, never blocked (mockup 3); with no character nothing is marked.
       const pc = this.#character ? prereqCharacter(this.#character, data.traditionTrees) : null;
       const missing = new Map(data.talents.map((t) => [t.uuid, pc ? unmet(t.nodes, pc) : []]));
@@ -356,7 +358,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       const list = data.talents.filter((t) => this.#match(t.name, t.tree) && (!tagged || tagged.has(t.tree)) && (!this.#trees.size || this.#trees.has(t.tree))
         && (!onlyMine || mine?.has(t.tree)) && (!onlyQualified || !missing.get(t.uuid)?.length) && this.#canTake(t));
       // From a talent slot a tree the slot's class may not use is marked; Add still works (warn, never block).
-      const outside = (tree: string) => (this.#slot?.kind === "talent" && mine && !mine.has(tree) ? `Not a ${this.#slot.cls} tree` : "");
+      const outside = (tree: string) => (this.#slot?.kind === "talent" && mine && !mine.has(tree) ? `Not ${/^[AEIOU]/.test(this.#slot.cls) ? "an" : "a"} ${this.#slot.cls} tree` : "");
       const row = (t: Data["talents"][number]) => {
         const miss = missing.get(t.uuid) ?? [];
         const warn = this.#order === "name" ? outside(t.tree) : "";

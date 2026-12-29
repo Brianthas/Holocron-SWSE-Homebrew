@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- Dying: a character below 0 hit points has a Dying card in Second Wind's place, and an NPC with class levels has it under
+  its Second Wind. It counts the rounds without healing up to the level and rolls the d20: a natural 20 is up with 1 hit
+  point. Healed gives advantage and Damaged disadvantage. Both follow the hit points and can be clicked. Treat Injury at
+  DC 15, Mechanics on a droid, rolls at once and gives advantage until damaged. Out of rounds, the card says the
+  character dies; the GM sets Dead. Dropping below 0 switches off the character's power bonuses and Lightsaber Defense.
+- The Agent's, Engineer's and Operative's class abilities are in the Talents compendium as a tree for each class: Create
+  Cover, Mark, Field-Created Weapon and nine more. The class's first level has a Class ability slot for the free one, and
+  the others are taken as talents. What they add to an attack is a row in the popup, by the level in that class.
+- An installed droid system uses slots: one Light, or the size set for it in Edit mode, and twice as many when it is
+  Hidden. A locomotion system uses none.
+- A droid can take talents from the five Droid-Degree trees, whatever its class.
+- New: the Vocal Modulator, and the Translation Pack for a droid's Translator Unit. The Healing Stimulant is a Light item.
+- The text of Force Sensitivity, Linguist and Skill Training says what the rules in play say: no droid restriction, no
+  class skills, and Linguist's 4 higher Intelligence with one more spoken language. Weapon Specialization asks for
+  Weapon Focus in the group it is taken for.
+- Wrath of the Dark Side and Telepathic Influence no longer give up regaining Force powers on a natural 20, which a natural
+  20 does not do.
 - New chat cards. The head shows the picture of the weapon or power, or the speaker's own, in the speaker's accent. Under it
   are the d20, the total and what it did: Hit, Miss, Critical, the DC reached. The cards follow the interface's theme,
   dark or light, and cards already in the log take the new look.

@@ -9,7 +9,9 @@
     "group": "miscellaneous",
     "cost": "5000",
     "requires": "",
-    "installed": false
+    "installed": false,
+    "slot": "light",
+    "hidden": false
   },
   "effects": [
     {

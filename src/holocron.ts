@@ -5,6 +5,7 @@ import { NpcModel } from "./data/actor/npc.ts";
 import { ITEM_MODELS } from "./data/item/models.ts";
 import { registerChanges } from "./effects/changes.ts";
 import { registerConditions } from "./effects/conditions.ts";
+import { endSustained, onDyingTurn, onHitPoints } from "./dice/dying.ts";
 import { registerHpStates } from "./effects/hp-state.ts";
 import { HolocronEffectModel } from "./effects/model.ts";
 import { addHealthLabels } from "./health-labels.ts";
@@ -125,6 +126,11 @@ Hooks.once("init", () => {
   register("flanking", () => registerFlanking(redrawAttacks));
   register("conditions", registerConditions);
   register("hit point statuses", registerHpStates);
+  register("dying", () => {
+    Hooks.on("preUpdateActor" as never, onHitPoints as never);
+    Hooks.on("updateActor" as never, ((actor: Actor.Implementation, _changed: object, _options: object, userId: string) => void endSustained(actor, userId)) as never);
+    Hooks.on("combatTurnChange", (combat: Combat.Implementation, previous: { combatantId?: string | null }) => void onDyingTurn(combat, previous));
+  });
   register("health labels", () => Hooks.once("ready", () => void addHealthLabels()));
   register("token art", registerTokenArt);
   register("appearance", registerAppearanceSettings);

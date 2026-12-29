@@ -102,7 +102,9 @@ try {
   }
   const expectedChanges = items.reduce((n, i) => n + i.effects.reduce((m, e) => m + e.system.changes.length, 0), 0);
   const chosen = actors.reduce((n, a) => n + a.items.filter((i) => i.system.choice).length, 0);
-  check("with armor worn, droid systems installed and choice feats chosen (17), every change reaches the character", changes === expectedChanges && !unapplied.length && chosen === 17,
+  // Unarmed Stun's dice come from Operative levels, which the probes have none of: 0 dice add nothing.
+  check("with armor worn, droid systems installed and choice feats chosen (17), every change reaches the character, all but Unarmed Stun's 0 dice",
+    changes === expectedChanges && unapplied.join() === "Unarmed Stun: dice damage.unarmed" && chosen === 17,
     { changes, expectedChanges, chosen, unapplied });
 
   const totals = actors.map((a) => [a.system.defenses.reflex.total, a.system.defenses.fortitude.total, a.system.defenses.will.total, a.system.hpMax.total]);

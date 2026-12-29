@@ -4,7 +4,7 @@
       <span class="num total" data-tooltip-html="{{inventory.light.tooltip}}">{{inventory.light.used}} / {{inventory.light.total}}</span></div>
     <div class="cap{{#if inventory.kit.over}} over{{/if}}" data-capacity="kit"><span class="label">Kit</span><div class="meter"><i style="width: {{inventory.kit.percent}}%"></i></div>
       <span class="num total" data-tooltip-html="{{inventory.kit.tooltip}}">{{inventory.kit.used}} / {{inventory.kit.total}}</span></div>
-    <div class="hint">Only carried gear uses slots. One Kit can be carried in both hands on top. Drag items from a compendium onto the sheet to add them.</div>
+    <div class="hint">Only carried gear and installed droid systems use slots. One Kit can be carried in both hands on top. Drag items from a compendium onto the sheet to add them.</div>
   </div>
 
   {{#*inline "carriedList"}}
@@ -63,7 +63,9 @@
       {{#each inventory.droidSystems}}
       <div class="list-row" data-item-id="{{id}}">
         <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}
-          <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button></div>
+          <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>
+          {{#if @root.editMode}}<button type="button" class="tag size-cycle" data-action="cycleSize" data-item-id="{{id}}" data-tooltip="Size: none, Light, Kit. An installed system uses at least one Light slot; a frame or locomotion element uses none.">{{#if size}}{{size}}{{else}}No size{{/if}}</button><button type="button" class="tag size-cycle" data-action="toggleHidden" data-item-id="{{id}}" aria-pressed="{{#if hidden}}true{{else}}false{{/if}}" data-tooltip="A hidden system uses twice the slots">{{#if hidden}}Hidden{{else}}Not hidden{{/if}}</button>
+          {{else}}{{#if size}}<span class="tag">{{size}}</span>{{/if}}{{#if hidden}}<span class="tag">Hidden</span>{{/if}}{{/if}}</div>
         <div class="end">
           <button type="button" class="btn icon" data-action="useItem" data-item-id="{{id}}" aria-label="Send {{name}} to chat" data-tooltip="Send to chat"><i class="fa-solid fa-comment" inert></i></button>{{#if @root.editMode}}<button type="button" class="btn icon" data-action="openItem" data-item-id="{{id}}" aria-label="Edit {{name}}" data-tooltip="Edit"><i class="fa-solid fa-pen" inert></i></button>{{/if}}
           <button type="button" class="btn{{#if installed}} primary{{/if}}" data-action="toggleInstalled" data-item-id="{{id}}" aria-pressed="{{#if installed}}true{{else}}false{{/if}}" {{#unless @root.editable}}disabled{{/unless}}>{{#if installed}}Installed{{else}}Removed{{/if}}</button>

@@ -7,6 +7,7 @@ import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackKey, type NpcModel } from "../data/actor/npc.ts";
 import { damageRowsFor, damageTypeOf, rollAttack } from "../dice/attack.ts";
 import { checkDialog, rollCheck, useSecondWind } from "../dice/check.ts";
+import { dyingContext, rollDying, setDying } from "../dice/dying.ts";
 import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
 import { rollPower } from "../dice/force.ts";
 import { useAbility } from "../dice/item-card.ts";
@@ -69,7 +70,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       rollSkill: NpcSheet.#rollSkill, attack: NpcSheet.#attack, damage: NpcSheet.#damage, everything: NpcSheet.#everything, addAttack: NpcSheet.#addAttack, count: NpcSheet.#count,
       damageType: NpcSheet.#damageType, opportunity: NpcSheet.#opportunity, flanking: NpcSheet.#flanking, toggleFullAttack: NpcSheet.#fullAttack,
       powerPip: NpcSheet.#powerPip, power: NpcSheet.#power, moreCopies: NpcSheet.#moreCopies, fewerCopies: NpcSheet.#fewerCopies,
-      secondWind: NpcSheet.#secondWind, rest: NpcSheet.#rest, addTrait: NpcSheet.#addTrait, useItem: NpcSheet.#useItem, openItem: NpcSheet.#openItem, expand: NpcSheet.#expand,
+      secondWind: NpcSheet.#secondWind, rollDying: NpcSheet.#rollDying, treatDying: NpcSheet.#treatDying, setDying: NpcSheet.#setDying, rest: NpcSheet.#rest, addTrait: NpcSheet.#addTrait, useItem: NpcSheet.#useItem, openItem: NpcSheet.#openItem, expand: NpcSheet.#expand,
       remove: NpcSheet.#remove, inUse: NpcSheet.#inUse, drAll: NpcSheet.#drAll, endEffect: NpcSheet.#endEffect, undo: NpcSheet.#undo,
     },
   };
@@ -77,7 +78,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
   static override PARTS = {
     band: { template: `${TEMPLATES}/band.hbs` },
     tabs: { template: `${TEMPLATES}/tabs.hbs` },
-    play: { template: `${TEMPLATES}/play.hbs`, templates: [`${TEMPLATES}/row.hbs`, `${ITEM_TEMPLATES}/feat-info.hbs`, `${ITEM_TEMPLATES}/power-info.hbs`, `${ITEM_TEMPLATES}/gear-info.hbs`], scrollable: [""] },
+    play: { template: `${TEMPLATES}/play.hbs`, templates: [`${TEMPLATES}/row.hbs`, "systems/holocron/templates/sheet/dying.hbs", `${ITEM_TEMPLATES}/feat-info.hbs`, `${ITEM_TEMPLATES}/power-info.hbs`, `${ITEM_TEMPLATES}/gear-info.hbs`], scrollable: [""] },
     talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${TEMPLATES}/row.hbs`, `${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
   };
 
@@ -137,6 +138,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       pools: s.hasClassLevels ? {
         points: s.forcePoints.value, pointsMax: s.forcePointsPerDay.total, destiny: s.destiny.value, destinyMax: s.destinyMax,
         wind: s.secondWind.value > 0 && s.hpState !== "dying" && s.hpState !== "dead" && !cannotWind(s.conditions), windLabel: s.secondWind.value > 0 ? "Second Wind" : "Wind used",
+        dying: dyingContext(actor),
       } : null,
       effects: (actor.effects.contents as ActiveEffect.Implementation[]).filter((e) => !isHpState(e) && !e.disabled).map((e) => ({ id: e.id, name: e.name })),
       abilities: ABILITIES.map((a) => ({
@@ -513,6 +515,18 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
 
   static async #secondWind(this: NpcSheet): Promise<void> {
     await useSecondWind(this.#actor);
+  }
+
+  static async #rollDying(this: NpcSheet): Promise<void> {
+    await rollDying(this.#actor);
+  }
+
+  static async #treatDying(this: NpcSheet): Promise<void> {
+    await rollDying(this.#actor, true);
+  }
+
+  static async #setDying(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    await setDying(this.#actor, target.dataset["part"] ?? "");
   }
 
   static async #rest(this: NpcSheet): Promise<void> {

@@ -1,0 +1,28 @@
+{
+  "_id": "8Wefv975UgQV84L1",
+  "_key": "!items!8Wefv975UgQV84L1",
+  "name": "Lead Infiltrator",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/operative.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>Starting at 4th level, you can make a Stealth check for a number of allies within line of sight equal to your Charisma bonus (minimum one), using your check result in place of their Stealth checks. At 8th level you double the number of allies.</p><p>Allies must stay within your line of sight to keep this bonus.</p>",
+    "tree": "Operative Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": ""
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Force Unleashed Campaign Guide"
+    }
+  }
+}

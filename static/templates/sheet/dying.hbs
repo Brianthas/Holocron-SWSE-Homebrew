@@ -1,0 +1,12 @@
+<div class="dying-card" data-resource="dying">
+  <div class="row"><span class="label">Dying</span><button type="button" class="flag" data-action="setDying" data-part="round" data-tooltip="Rounds without healing. Click to add one; after the last it starts again.">{{round}}</button></div>
+  <div class="row"><span>Natural 20</span>
+    <button type="button" class="btn primary" data-action="rollDying" {{#unless canRoll}}disabled{{/unless}}>{{roll}}</button></div>
+  <div class="row">
+    <button type="button" class="flag" data-action="setDying" data-part="healed" aria-pressed="{{#if healed}}true{{else}}false{{/if}}" data-tooltip="Healed since the last roll: advantage">Healed</button>
+    <button type="button" class="flag" data-action="setDying" data-part="damaged" aria-pressed="{{#if damaged}}true{{else}}false{{/if}}" data-tooltip="Damaged since the last roll: disadvantage">Damaged</button>
+  </div>
+  <div class="row"><span>{{skill}}</span>
+    <button type="button" class="btn" data-action="treatDying" {{#unless canRoll}}disabled{{/unless}} data-tooltip="Someone made this check on you. It counts as healed with no hit points: roll at once, then with advantage every round until damaged">Roll now</button></div>
+  <div class="hint">{{#if over}}Not healed in time: the character dies.{{else}}{{#if how}}Rolls {{how}}. {{/if}}A 20 is up with 1 hit point. Dead {{dead}}.{{/if}}</div>
+</div>

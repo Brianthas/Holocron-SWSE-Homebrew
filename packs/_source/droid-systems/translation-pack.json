@@ -1,0 +1,24 @@
+{
+  "_id": "J0sv8Sqdn9L03Xgo",
+  "_key": "!items!J0sv8Sqdn9L03Xgo",
+  "name": "Translation Pack",
+  "type": "droidSystem",
+  "img": "systems/holocron/icons/droid-systems/translator-unit.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>Individual translation packs cost 50 credits (modified by rarity), must be installed one at a time taking one hour per language.</p><p>Name the language in the item's name, and add it to the languages the droid speaks or understands.</p>",
+    "group": "translator",
+    "cost": "50",
+    "requires": "Translator Unit",
+    "installed": false,
+    "slot": "none",
+    "hidden": false
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": ""
+    }
+  }
+}

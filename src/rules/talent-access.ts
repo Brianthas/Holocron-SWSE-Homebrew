@@ -1,9 +1,9 @@
-import { BANNED_TREES, FORCE_SENSITIVITY_TREES, JEDI_ORDER_TREES, TRADITIONS } from "../config/talents.ts";
+import { BANNED_TREES, DROID_DEGREE_TREES, FORCE_SENSITIVITY_TREES, JEDI_ORDER_TREES, TRADITIONS } from "../config/talents.ts";
 
 /**
  * Talent tree access (mockup 1's card). Each group says which class's talent slots may use it; "any"
  * serves every class (core rulebook p54: a level's talent comes from that class's trees, or the
- * Force trees with Force Sensitivity; a tree added by hand joins every class, confirmed by Bryan
+ * Force trees with Force Sensitivity, or a droid's degree trees; a tree added by hand joins every class, confirmed by Bryan
  * with the GM, 2026-09-25).
  */
 export interface AccessGroup { label: string; cls: string; trees: string[] }
@@ -11,6 +11,7 @@ export interface AccessInput {
   /** The classes taken, with the trees each grants (the class item's talentTrees). */
   classes: readonly { name: string; trees: readonly string[] }[];
   forceSensitive: boolean;
+  droid: boolean;
   tradition: string;
   traditionTree: string;
   added: readonly string[];
@@ -27,6 +28,7 @@ export function traditionTrees(tradition: string, traditionTree: string): string
 export function accessGroups(input: AccessInput): AccessGroup[] {
   const groups: AccessGroup[] = [];
   if (input.forceSensitive) groups.push({ label: "Force Sensitivity", cls: "any", trees: [...FORCE_SENSITIVITY_TREES] });
+  if (input.droid) groups.push({ label: "Droid", cls: "any", trees: [...DROID_DEGREE_TREES] });
   for (const c of input.classes) {
     if (c.name === "Jedi") {
       // Another tradition replaces the Jedi Order trees; the rest of the class's trees stay.

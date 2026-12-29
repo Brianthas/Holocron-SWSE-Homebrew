@@ -1,0 +1,52 @@
+{
+  "_id": "ELmzupaNLbZlsEzm",
+  "_key": "!items!ELmzupaNLbZlsEzm",
+  "name": "Unarmed Stun",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/operative.webp",
+  "effects": [
+    {
+      "_id": "S4XcxD6G9qua2Pfz",
+      "_key": "!items.effects!ELmzupaNLbZlsEzm.S4XcxD6G9qua2Pfz",
+      "name": "Unarmed Stun",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.unarmed",
+            "type": "dice",
+            "value": "floor((@levelIn.operative + 2) / 4)",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when it deals Stun damage"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>Starting at 2nd level, you can use your Unarmed attacks to deal Stun damage. You must say so before the attack is made, and you deal +1 die of damage on that Unarmed attack, which deals Stun damage. At 6th level the extra damage increases to +2 dice, and at 10th level to +3 dice.</p>",
+    "tree": "Operative Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": ""
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Force Unleashed Campaign Guide"
+    }
+  }
+}

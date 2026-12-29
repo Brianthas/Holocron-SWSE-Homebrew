@@ -1,0 +1,33 @@
+// The Dying card (templates/sheet/dying.hbs), in the character sheet's sidebar and under an NPC's Second Wind.
+
+.holocron .dying-card {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--hc-failure);
+  border-radius: 6px;
+  background: var(--hc-raised);
+
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .label { font: 600 10.5px/1.2 var(--hc-font-display); text-transform: uppercase; letter-spacing: 0.09em; color: var(--hc-failure); }
+  .row span:not(.label) { font-size: 13px; white-space: nowrap; }
+  button.flag {
+    flex: none;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 2px 7px;
+    border: 1px solid var(--hc-border);
+    border-radius: 4px;
+    background: none;
+    color: var(--hc-muted);
+    font: 600 12px/1.4 var(--hc-font-body);
+    cursor: pointer;
+
+    &:hover { border-color: currentColor; }
+    &[aria-pressed="true"] { color: var(--hc-text); border-color: var(--hc-accent); background: var(--hc-accent-soft); }
+    &:disabled { opacity: 0.5; cursor: default; }
+  }
+  .hint { margin: 0; }
+}
+.holocron.hc-npc .dying-card { margin-top: 10px; }

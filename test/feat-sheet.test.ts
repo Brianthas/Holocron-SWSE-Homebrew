@@ -117,15 +117,18 @@ describe("the bonus editor", () => {
   });
   it("every formula in the packs is a whole number at every level and score, and reads in words", () => {
     const run = (s: string) => new Function("floor", "max", "min", `return ${s}`)(Math.floor, Math.max, Math.min) as unknown;
-    const found = [...packs.feat, ...packs.talent].flatMap((d) => d.effects.flatMap((e) => e.system.changes.filter((c) => c.type === "bonus" && typeof c.value === "string").map((c) => ({ name: d.name, change: c, value: String(c.value) }))));
+    const found = [...packs.feat, ...packs.talent].flatMap((d) => d.effects.flatMap((e) => e.system.changes.filter((c) => ["bonus", "dice"].includes(c.type) && String(c.value).includes("@")).map((c) => ({ name: d.name, change: c, value: String(c.value) }))));
     expect(found.length).toBeGreaterThan(5);
     for (const { name, change, value } of found) {
       for (let level = 1; level <= 20; level++) for (let score = 1; score <= 40; score++) {
-        const text = value.replace(/@level/g, String(level)).replace(/@scores\.\w+\.value/g, String(score)).replace(/@scores\.\w+\.mod/g, `(${Math.floor((score - 10) / 2)})`);
+        const text = value.replace(/@level(?:In\.\w+)?\b/g, String(level)).replace(/@scores\.\w+\.value/g, String(score)).replace(/@scores\.\w+\.mod/g, `(${Math.floor((score - 10) / 2)})`);
         expect(Number.isInteger(run(text)), `${name}: ${text}`).toBe(true);
       }
       expect(describeChange(change), name).not.toContain("@");
     }
+    // "At 6th level the extra damage increases to +2 dice, and at 10th level to +3 dice", from +1 at 2nd.
+    const stun = found.find((f) => f.name === "Unarmed Stun")?.value ?? "";
+    expect([1, 2, 5, 6, 9, 10].map((n) => run(stun.replace("@levelIn.operative", String(n))))).toEqual([0, 1, 1, 2, 2, 3]);
   });
   it("offers for every swap only what may stand in, and not the ability it already uses", () => {
     for (const { value } of options("swap")) {

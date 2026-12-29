@@ -14,6 +14,19 @@ import type { OutputDoc, Report } from "./lib/pack.ts";
 interface Erratum { pack: string; name: string; find: string; replace: string; source: string; field?: "prerequisite.text" | "target" }
 
 export const ERRATA: Erratum[] = [
+  // Not errata: two talents that give up a recovery the house rules do not have. The rest of each stands.
+  {
+    pack: "talents", name: "Wrath of the Dark Side",
+    find: "you can choose not to regain all of your spent Force Powers as normal and instead the targets damaged by the Force Power take",
+    replace: "you can choose to have the targets damaged by the Force Power take",
+    source: 'episode-vii, Force Power Changes: "You DO NOT regain all expended force powers when you roll a natural 20."',
+  },
+  {
+    pack: "talents", name: "Telepathic Influence",
+    find: "instead of regaining all your spent Force Powers, you may instead choose to grant",
+    replace: "you may choose to grant",
+    source: 'episode-vii, Force Power Changes: "You DO NOT regain all expended force powers when you roll a natural 20."',
+  },
   {
     pack: "talents", name: "Fool's Luck",
     // The wiki copy lost the list of benefits; it is the printed list (Core p46), with the errata applied.

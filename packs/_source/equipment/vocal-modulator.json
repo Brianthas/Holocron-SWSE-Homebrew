@@ -1,0 +1,27 @@
+{
+  "_id": "wgql4h5E8jApVOq9",
+  "_key": "!items!wgql4h5E8jApVOq9",
+  "name": "Vocal Modulator",
+  "type": "equipment",
+  "img": "systems/holocron/icons/equipment/vid-vox-scrambler.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>Vocal Modulators cost 5000 and modify speech to allow its user to achieve specific sounds they cannot achieve with their original vocal arrangements.</p>",
+    "quantity": 1,
+    "cost": 5000,
+    "slot": "none",
+    "carry": "carried",
+    "integrated": false,
+    "unarmed": "",
+    "worn": false,
+    "switchedOff": false
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "",
+      "category": ""
+    }
+  }
+}

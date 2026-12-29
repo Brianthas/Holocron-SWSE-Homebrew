@@ -46,6 +46,7 @@ describe("a roll taken apart for its card", () => {
   it("marks the die that was not kept", () => {
     const [d20] = rollParts([die(20, [9, 16], "", ["kh"])]).parts;
     expect(d20).toEqual({ label: "2d20, the higher", value: 16, dice: { faces: 20, rolled: [{ n: 9, dropped: true }, { n: 16, dropped: false }] } });
+    expect(rollParts([die(20, [9, 16], "", ["kl"])]).parts[0]?.label).toBe("2d20, the lower");
   });
   it("critical damage has its parts, the damage before it and the multiplier", () => {
     const inside = [die(8, [8, 5], "Lightsaber"), op("+"), n(3, "Half level")];

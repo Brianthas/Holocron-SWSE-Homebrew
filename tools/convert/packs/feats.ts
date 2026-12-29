@@ -42,6 +42,27 @@ export const HOUSE_FEATS = [
  */
 const MARTIAL_ARTS_SPECIAL = "<p><b>Special:</b> A situation that makes you lose your Dexterity bonus to Reflex Defense (";
 export const HOUSE_TEXT: Record<string, { replace: [string, string][]; source: string }> = {
+  "Force Sensitivity": {
+    replace: [
+      ["<p><b>Prerequisite:</b> Cannot be a Droid", "<p><b>Prerequisite:</b> None. Anyone can take it, Droids included.</p>"],
+      ["<p><b>Effect:</b> You can make Use the Force checks, and Use the Force is considered a Class Skill", "<p><b>Effect:</b> You can make Use the Force checks, and you gain 1 extra Force Point per day. In addition, whenever you gain a Talent, you have the option of selecting a Force Talent instead. You must meet the prerequisites of the Force Talent to select it.</p>"],
+    ],
+    source: 'episode-vii, Feats: "Ignore the prerequisite for Force Sensitivity. Anyone can take it, including non-force sensitives and Droids."; Classes: no list of skills per class',
+  },
+  "Linguist": {
+    replace: [
+      ["<p><b>Effect:</b> You gain a number of additional Languages", "<p><b>Effect:</b> Your Intelligence counts as 4 higher for the purposes of understanding languages. You can also speak another language of your choice, if you are physically capable of it.</p>"],
+      ["<p><b>Special:</b> You can take this Feat more than once.", "<p><b>Special:</b> You can take this Feat more than once.</p>"],
+    ],
+    source: 'episode-vii, Languages: "Linguist effectively considers the Intelligence of the character to be 4 higher for the purposes of understanding languages. It also grants the character the ability to speak another language of their choice. Assuming they are physically capable."',
+  },
+  "Skill Training": {
+    replace: [
+      ["<p><b>Effect:</b> Choose one Untrained Skill from your list of Class Skills.", "<p><b>Effect:</b> Choose one Untrained Skill. You become Trained in that Skill.</p>"],
+      ["<p><b>Special:</b> This Feat may be selected multiple times.", "<p><b>Special:</b> This Feat may be selected multiple times. Each time you take this Feat, it applies to a different Skill.</p>"],
+    ],
+    source: 'episode-vii, Classes: "There is no longer a list of skills per class. Characters may choose to train in any skills they wish."',
+  },
   "Armor Proficiency": {
     replace: [
       ["<p>You are proficient with Light Armor", "<p>You are proficient with armor.</p>"],

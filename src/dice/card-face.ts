@@ -56,7 +56,7 @@ export function resultHtml(message: ChatMessage.Implementation, verdict: Verdict
   const total = roll.total ?? 0, key = `${message.id}:sum`;
   const attack = message.getFlag("holocron", "attack"), check = message.getFlag("holocron", "check") as CheckFlag | undefined;
   const d20 = all.parts.find((p) => p.dice?.faces === 20), open = `data-open="${escape(key)}" aria-expanded="${opened.has(key)}"`;
-  if (!attack && !check) {
+  if (!attack && !check && !message.getFlag("holocron", "dying")) {
     const damage = message.getFlag("holocron", "damage") as DamageFlag | undefined, { times } = all;
     const type = damage ? damage.type : message.getFlag("holocron", "hitDie") ? "Hit points" : "Healing";
     const faces = all.parts.flatMap((p) => (p.dice ? p.dice.rolled.map((d) => faceHtml(d.n, p.dice!.faces, d.dropped)) : [])).join("");

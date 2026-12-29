@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { JEDI_ORDER_TREES, TRADITIONS } from "../src/config/talents.ts";
+import { DROID_DEGREE_TREES, JEDI_ORDER_TREES, TRADITIONS } from "../src/config/talents.ts";
 import { accessGroups, accessibleTrees, accessibleTreesFor, traditionTrees, type AccessInput } from "../src/rules/talent-access.ts";
 
 const pack = (dir: string) => readdirSync(`packs/_source/${dir}`).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(`packs/_source/${dir}/${f}`, "utf8")));
@@ -9,7 +9,7 @@ const jedi = pack("classes").find((c) => c.name === "Jedi");
 const soldier = pack("classes").find((c) => c.name === "Soldier");
 const base: AccessInput = {
   classes: [{ name: "Jedi", trees: jedi.system.talentTrees }, { name: "Soldier", trees: soldier.system.talentTrees }],
-  forceSensitive: true, tradition: "jediOrder", traditionTree: "", added: [], removed: [],
+  forceSensitive: true, droid: false, tradition: "jediOrder", traditionTree: "", added: [], removed: [],
 };
 
 describe("traditions against episode-vii", () => {
@@ -54,6 +54,12 @@ describe("tree access", () => {
     expect(accessibleTrees({ ...base, forceSensitive: false }).has("Alter")).toBe(false);
     const edited = accessibleTrees({ ...base, removed: ["Commando"], added: ["Duelist", "Iron Knight"] });
     expect([edited.has("Commando"), edited.has("Duelist"), edited.has("Iron Knight")]).toEqual([false, true, true]);
+  });
+  it("a droid's talent slots of every class use the packs' five degree trees; anyone else's do not", () => {
+    expect([...DROID_DEGREE_TREES]).toEqual([...talentTrees].filter((t) => /Degree Droid$/.test(t)).sort());
+    const has = (input: AccessInput) => DROID_DEGREE_TREES.filter((t) => accessibleTreesFor(input, "Soldier").has(t)).length;
+    expect([has({ ...base, droid: true }), has(base)]).toEqual([5, 0]);
+    expect(accessibleTreesFor({ ...base, droid: true }, "Soldier").has("Droid Commander")).toBe(false);
   });
   it("a class's slot uses its own trees, the Force trees and added trees, never another class's", () => {
     const soldierSlot = accessibleTreesFor({ ...base, added: ["Duelist"] }, "Soldier");

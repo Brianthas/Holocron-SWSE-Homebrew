@@ -1,0 +1,28 @@
+{
+  "_id": "RYGdCzaO8hriFXft",
+  "_key": "!items!RYGdCzaO8hriFXft",
+  "name": "Fugitive",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/engineer.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>Once per encounter, starting at 2nd level, you can move 1 additional square when you use the Withdraw action. The bonus increases by 1 at every even Engineer level after that (+2 squares at 4th, +3 at 6th, +4 at 8th, and +5 at 10th).</p>",
+    "tree": "Engineer Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": "No Action"
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Scum and Villainy"
+    }
+  }
+}

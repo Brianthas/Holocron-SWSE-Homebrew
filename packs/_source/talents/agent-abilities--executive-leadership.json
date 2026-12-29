@@ -1,0 +1,28 @@
+{
+  "_id": "DGk9zNYUDBCTZkXb",
+  "_key": "!items!DGk9zNYUDBCTZkXb",
+  "name": "Executive Leadership",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/agent.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>As a Swift Action, a number of times per encounter equal to half your Agent level, you can grant an ally within line of sight one of these until the end of their turn, your choice: base speed increased by 2 squares, a +2 morale bonus to attack rolls, or a +2 morale bonus to all Defenses.</p>",
+    "tree": "Agent Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": "Swift Action"
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+    }
+  }
+}

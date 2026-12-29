@@ -1,0 +1,28 @@
+{
+  "_id": "FFUFkhGAgdfov9wv",
+  "_key": "!items!FFUFkhGAgdfov9wv",
+  "name": "No Tools Required",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/engineer.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>You can use parts of machines and electronics as tools, so you need no Security Kit or Tool Kit for Mechanics or Use Computer checks that would normally require one. You are always considered to be using a Tool Kit or Security Kit, even when you do not have one.</p>",
+    "tree": "Engineer Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": ""
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Rebellion Era Campaign Guide"
+    }
+  }
+}

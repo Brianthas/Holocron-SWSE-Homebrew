@@ -1,0 +1,52 @@
+{
+  "_id": "f3qA4RcMoIiODYTs",
+  "_key": "!items!f3qA4RcMoIiODYTs",
+  "name": "Veteran Privateer",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/agent.webp",
+  "effects": [
+    {
+      "_id": "ijGjak3Y8u4zRSRp",
+      "_key": "!items.effects!f3qA4RcMoIiODYTs.ijGjak3Y8u4zRSRp",
+      "name": "Veteran Privateer",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": "when you use it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>When you make an attack roll, you can gain a +2 competence bonus to that attack roll. You can do this a number of times per encounter equal to one-half your Agent level (rounded down).</p>",
+    "tree": "Agent Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": ""
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Scum and Villainy"
+    }
+  }
+}

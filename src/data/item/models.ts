@@ -298,8 +298,8 @@ export class EquipmentModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 }
 
 /**
- * A droid system: installed or removed, using no slots (Mockup 1, droid systems), following the
- * fork's design where only an installed system counts. The cost is the printed one, often a
+ * A droid system: installed or removed, where only an installed one counts and uses its slots
+ * (rules/inventory.ts, systemCarried). The cost is the printed one, often a
  * formula of the droid's Cost Factor.
  */
 function droidSystemSchema() {
@@ -310,6 +310,10 @@ function droidSystemSchema() {
     /** What the system needs first, as printed ("Requires Walking"). */
     requires: text(),
     installed: new fields.BooleanField({ initial: false }),
+    /** The slots it takes installed; "none" for a frame or locomotion element. */
+    slot: new fields.StringField({ required: true, blank: false, initial: "light", choices: [...SLOT_SIZES] }),
+    /** A hidden system: twice the slots. */
+    hidden: new fields.BooleanField({ initial: false }),
   };
 }
 export class DroidSystemModel extends foundry.abstract.TypeDataModel<ReturnType<typeof droidSystemSchema>, Item.Implementation> {

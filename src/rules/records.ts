@@ -2,6 +2,7 @@ import { DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.
 import type { SizeKey } from "../config/sizes.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { ItemFact } from "./armor.ts";
+import { SLOT_LABELS, type SlotSize } from "./inventory.ts";
 import { speciesLanguage } from "./resources.ts";
 
 /** The stored fields (src/data/item/models.ts) of the items a character has but does not carry or use from a list. */
@@ -10,7 +11,7 @@ export interface ClassFields {
   category: "base" | "prestige" | "nonheroic" | "beast"; heroic: boolean; hitDie: number; hpFirstLevel: number; trainedSkills: number; weaponProficiencies: WeaponGroupKey[];
   startingFeat: string; talentTrees: string[]; talents: string[]; traditionApproval: boolean; techniqueLevels: number[]; secretLevels: number[];
 }
-export interface DroidSystemFields { group: DroidSystemGroupKey; cost: string; requires: string; installed: boolean }
+export interface DroidSystemFields { group: DroidSystemGroupKey; cost: string; requires: string; installed: boolean; slot: SlotSize; hidden: boolean }
 export interface FeatureFields { category: string; power: string; repeatable: boolean }
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -51,6 +52,7 @@ export const droidSystemFacts = (d: DroidSystemFields): ItemFact[] => only([
   { label: "Type", text: DROID_SYSTEM_GROUPS[d.group] },
   Boolean(d.cost) && d.cost !== "0" && { label: "Cost", text: /^[0-9]+$/.test(d.cost) ? `${Number(d.cost).toLocaleString("en-US")} credits` : d.cost },
   Boolean(d.requires) && { label: "Requires", text: d.requires },
+  { label: "Size", text: d.slot === "none" ? "Uses no slots" : `${SLOT_LABELS[d.slot]} installed${d.hidden ? ", hidden: twice the slots" : ""}` },
 ]);
 
 export const featureFacts = (f: FeatureFields): ItemFact[] => only([

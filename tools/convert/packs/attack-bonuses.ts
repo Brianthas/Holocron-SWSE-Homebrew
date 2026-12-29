@@ -7,7 +7,7 @@
 // when an entry is for no item, so a change in the source cannot slip past.
 //
 // Left as text: bonuses for allies, vehicles and their weapons, Force powers alone, numbers that are counted
-// or rolled at the table, bonuses of "your Class Level" (more than one class reaches most trees), and weapons
+// or rolled at the table, bonuses of "your Class Level" where more than one class reaches the tree, and weapons
 // the compendiums do not have.
 
 import type { ChoiceListKey } from "../../../src/config/choices.ts";
@@ -99,6 +99,13 @@ export const FEAT_BONUSES: AttackBonuses = {
 
 /** A name two trees share has its tree after it. */
 export const TALENT_BONUSES: AttackBonuses = {
+  // The class abilities (class-abilities.ts), whose class level is always that class's.
+  "Targeted Suspect": { text: "you gain a bonus on attack rolls and Deception, Perception and Persuasion checks against that opponent equal to one-half your Agent level", changes: [bonus("attack.all", "floor(@levelIn.agent / 2)", "", "against the suspect you observed")] },
+  "Veteran Privateer": { text: "you can gain a +2 competence bonus to that attack roll", changes: [bonus("attack.all", 2, "competence", USED)] },
+  "Field-Created Weapon": { text: "an equipment bonus on attack rolls equal to one-half your Engineer level", changes: [bonus("attack.all", "floor(@levelIn.engineer / 2)", "equipment", "with the weapon you created")] },
+  "Mark": { text: "you gain a bonus equal to one-half your Operative level (rounded down) on damage rolls against that opponent", changes: [bonus("damage.all", "floor(@levelIn.operative / 2)", "", "against your mark")] },
+  "Surprise Attack": { text: "you gain a bonus on your first attack roll in a round against that target equal to one-half your Operative level", changes: [bonus("attack.all", "floor(@levelIn.operative / 2)", "", `${FLAT_FOOTED} or unaware of you, first attack of the round`)] },
+  "Unarmed Stun": { text: "you deal +1 die of damage on that Unarmed attack", changes: [dice("damage.unarmed", "floor((@levelIn.operative + 2) / 4)", "when it deals Stun damage")] },
   "Vaapad": { text: "When attacking with a Lightsaber, you score a critical hit on a natural roll of 19 or 20.", changes: [bonus("critical.range.group.lightsabers", 1)] },
   "Echani Expertise": { text: "When making an Unarmed attack, you extend your critical threat range by 1", changes: [bonus("critical.range.unarmed", 1)] },
   "Extended Critical Range (Heavy Weapons)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.heavyWeapons", 1)] },

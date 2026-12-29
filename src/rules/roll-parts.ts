@@ -37,9 +37,9 @@ function partsOf(terms: readonly RollTermLike[], from = ""): RollPart[] {
     const terms = inner(t);
     if (terms) return partsOf(terms, label).map((p) => ({ ...p, value: s * p.value }));
     if (!t.faces) return value ? [{ label: label || "Modifier", value }] : [];
-    const name = `${t.number ?? t.results?.length ?? 1}d${t.faces}`, higher = t.modifiers?.some((m) => m.startsWith("kh")) ? ", the higher" : "";
+    const name = `${t.number ?? t.results?.length ?? 1}d${t.faces}`, kept = t.modifiers?.some((m) => m.startsWith("kh")) ? ", the higher" : t.modifiers?.some((m) => m.startsWith("kl")) ? ", the lower" : "";
     return [{
-      label: label ? `${label} ${name}` : `${name}${higher}`, value,
+      label: label ? `${label} ${name}` : `${name}${kept}`, value,
       dice: { faces: t.faces, rolled: (t.results ?? []).map((r) => ({ n: r.result, dropped: r.active === false })) },
     }];
   });

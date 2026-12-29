@@ -2,8 +2,7 @@
  * Carrying (episode-vii, Equipment). Items take Light or Kit slots by size; carried items use them.
  * An item in hands uses none (Bryan, 2026-12-10: "if its in hands its not stowed, and the weight is
  * specifically for stowed items"); of a stack in hands, one is held and the rest are carried.
- * "Integrated Equipment takes up twice as many slots." Worn armor and installed droid systems
- * use none (their size is "none"). A Lightsaber floating with Kinetic Combat is in no hand and uses
+ * "Integrated Equipment takes up twice as many slots." Worn armor uses none. A Lightsaber floating with Kinetic Combat is in no hand and uses
  * none either; it goes in and out of that state with its token (src/kinetic/sabers.ts), never by hand.
  */
 
@@ -47,7 +46,15 @@ export function slotsUsed(items: readonly CarriedItem[]): { light: number; kit: 
 }
 
 /**
- * An equipment item's size, cycled by hand: none, Light, Kit, none (the SWSE fork's equipment tab).
+ * A droid's installed system: "Each System takes up, at least, one Light slot per system. Hidden Systems take
+ * up twice as many slots as normal." A frame or locomotion element has no size: "Do not factor in frame and
+ * locomotion elements into carrying capacity" (droids page, Systems). A removed one uses nothing.
+ */
+export interface DroidSystemSize { slot: SlotSize; hidden: boolean; installed: boolean }
+export const systemCarried = ({ slot, hidden, installed }: DroidSystemSize): CarriedItem => ({ slot, integrated: hidden, carry: installed ? "carried" : "stowed" });
+
+/**
+ * An equipment item's or droid system's size, cycled by hand: none, Light, Kit, none (the SWSE fork's equipment tab).
  * Gear the house tables do not list converts as "none", and the player sets it.
  */
 export function nextSize(current: SlotSize): SlotSize {

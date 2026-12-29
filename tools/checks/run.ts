@@ -51,6 +51,13 @@ const ONCE = `(hook) => {
 page = page.replace("= __ONCE__", () => `= ${ONCE}`);
 if (page.includes("= __PACK_COUNTS__")) page = page.replace("= __PACK_COUNTS__", () => `= ${JSON.stringify(counts())}`);
 if (page.includes("= __BEASTS__")) page = page.replace("= __BEASTS__", () => `= ${JSON.stringify(beasts())}`);
+// Foundry is muted while the checks roll, and its sound put back after.
+page = `(async () => {
+  const muted = game.audio.globalMute;
+  game.audio.globalMute = true;
+  try { return await ${page.trim().replace(/;$/, "")}
+  } finally { game.audio.globalMute = muted; }
+})()`;
 // The pack probe embeds every compendium item and the sheet check drives every control; the
 // others answer well inside a minute.
 const report = JSON.parse((await evaluate(page, ["packs", "popup-buffs", "popup-options", "beasts", "sheet", "browser", "cards", "powers", "items", "feat-sheet", "power-sheet"].includes(name) ? 300000 : 60000)) as string) as Report;

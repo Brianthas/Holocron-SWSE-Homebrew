@@ -11,6 +11,7 @@
 // prerequisites ("The only prerequisites for ANY Prestige Class are having Heroic Levels and
 // roleplay justification"), all episode-vii, Classes and Prestige Classes.
 
+import { classAbilityTree } from "../../../src/config/talents.ts";
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { isFanContent } from "../lib/changes.ts";
 import { cleanDescription } from "../lib/html.ts";
@@ -139,6 +140,8 @@ export function convertClasses(report: Report): OutputDoc[] {
         else if (!trees.includes(t)) trees.push(t);
       }
     }
+    const abilities = classAbilityTree(doc.name);
+    if (abilities) trees.push(abilities);
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "class", {

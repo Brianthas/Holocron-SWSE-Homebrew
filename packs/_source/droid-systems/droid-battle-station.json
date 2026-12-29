@@ -9,7 +9,9 @@
     "group": "station",
     "cost": "50000 per 100 Droids",
     "requires": "",
-    "installed": false
+    "installed": false,
+    "slot": "light",
+    "hidden": false
   },
   "effects": [],
   "folder": null,

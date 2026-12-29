@@ -30,6 +30,7 @@
         <button type="button" class="btn" data-action="secondWind" {{#unless wind}}disabled{{/unless}}>{{windLabel}}</button>
         <button type="button" class="btn" data-action="rest" data-tooltip="Hit points, Force Points, powers and Second Wind">Rest</button>
       </div>
+      {{#with dying}}{{> "systems/holocron/templates/sheet/dying.hbs" this}}{{/with}}
       {{/with}}
     </div>
   </div>

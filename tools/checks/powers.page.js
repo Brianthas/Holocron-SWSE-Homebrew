@@ -118,6 +118,8 @@ const formulaOf = (message) => {
   const rest = formula?.replace(/(^| \+ )(\d+)(d\d+)\[[^\]]*\]/g, (_all, _sign, n, die) => { sets[die] = (sets[die] ?? 0) + Number(n); return ""; });
   return formula && Object.entries(sets).map(([die, n]) => `${n}${die}`).join(" + ") + rest;
 };
+// Time for a change that should not come: half a second.
+const settle = async () => { for (const end = Date.now() + 500; Date.now() < end;) await tick(); };
 const until = async (test) => { for (const end = Date.now() + 5000; !test() && Date.now() < end;) await tick(); return test(); };
 // A card's Force Point reroll entry, from its right-click menu. The click is sent again while no new
 // menu shows: a card drawn again after the click loses it.
@@ -538,6 +540,20 @@ try {
     back && replaced && extendLabel === "Dark Rage: until the end of the encounter, Force Point" && afterExtend.fp === fpBefore - 1
     && afterExtend.rage?.expiry === "combatEnd" && afterExtend.button === 0 && passed && survived?.active === true && ofCard(rageX.message)?.active === false,
     { replaced, extendLabel, afterExtend, survived, after: state(ofCard(rageX.message)) });
+
+  // "A Dying character ... cannot activate or sustain any abilities": off below 0 hit points, not at 0, and healing does not bring it back.
+  const full = rager.system.hp.value;
+  const rageD = await cast("Dark Rage", 20 - utf, rager);
+  await until(() => ofCard(rageD.message)?.active);
+  const held = [];
+  for (const value of [0, -1, full]) {
+    await rager.update({ "system.hp.value": value });
+    if (value < 0) await until(() => !ofCard(rageD.message)?.active);
+    await settle();
+    held.push([value, ofCard(rageD.message)?.active, (rager.system.modifiers["attack.melee"] ?? []).some((m) => m.label.startsWith("Dark Rage"))]);
+  }
+  check("Dark Rage stays at 0 hit points, goes when its owner is Dying, and is still off once healed",
+    JSON.stringify(held) === JSON.stringify([[0, true, true], [-1, false, false], [full, false, false]]), { held });
   }
 
   {
@@ -869,6 +885,21 @@ try {
   await until(() => strikes(entranced)[0]?.getFlag("holocron", "powerBuff")?.ended === true);
   check("round 3 with no attack: back on at its start, then ended when round 4 starts",
     r3 === true && bs(entranced)[0]?.active === false && bs(entranced)[0].flag.ended === true, { r3, after: bs(entranced) });
+
+  // Dropped after the round's attack used it, and healed: the next round does not bring it back.
+  await cast("Battle Strike", 20 - sutf, entranced);
+  await until(() => strikes(entranced).length === 1 && strikes(entranced)[0].active);
+  await swing(entranced, "Lightsaber", 5);
+  await until(() => strikes(entranced)[0]?.active === false);
+  const usedUp = bs(entranced)[0].flag.ended ?? false;
+  const health = entranced.system.hp.value;
+  await entranced.update({ "system.hp.value": -1 });
+  await until(() => strikes(entranced)[0]?.getFlag("holocron", "powerBuff")?.ended === true);
+  await entranced.update({ "system.hp.value": health });
+  await turn(() => trance.nextRound());
+  await settle();
+  check("Combat Trance used this round, then Dying and healed: it does not come back when the next round starts",
+    usedUp === false && bs(entranced)[0]?.active === false && bs(entranced)[0].flag.ended === true, { usedUp, after: bs(entranced) });
   await trance.delete();
   await striker.sheet.close();
   await entranced.sheet.close();

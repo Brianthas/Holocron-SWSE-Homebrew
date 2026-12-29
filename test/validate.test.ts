@@ -169,8 +169,8 @@ describe("the validator's effect and change checks", () => {
     expect(broken(TOUGHNESS, (d) => { change(d).phase = "initial"; })).toEqual(['feats/toughness.json: change "hp.max": phase "initial", expected "derived"']);
     expect(broken("armor/power-armor.json", (d) => { d.effects[0].system.changes[0].phase = "derived"; })).toEqual(['armor/power-armor.json: change "ability.str": phase "derived", expected "initial"']);
   });
-  it("rejects a bonus value that is neither a number nor a formula over @level and @scores", () => {
-    expect(broken(TOUGHNESS, (d) => { change(d).value = "five"; })).toEqual(['feats/toughness.json: change "hp.max": value "five" is neither a number nor a formula over @level and @scores']);
+  it("rejects a bonus value that is neither a number nor a formula over @level, @levelIn and @scores", () => {
+    expect(broken(TOUGHNESS, (d) => { change(d).value = "five"; })).toEqual(['feats/toughness.json: change "hp.max": value "five" is neither a number nor a formula over @level, @levelIn and @scores']);
   });
   it("rejects a bonus type the item's text never states", () => {
     expect(broken(TOUGHNESS, (d) => { change(d).bonusType = "morale"; })).toEqual(['feats/toughness.json: change "hp.max": bonus type "morale" is not stated in the item\'s name or text']);
@@ -192,8 +192,8 @@ describe("the validator's effect and change checks", () => {
   });
   it("rejects extra dice that are not whole or not on damage", () => {
     const dice = (d: Doc) => d.effects[0].system.changes[0];
-    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = 1.5; })).toEqual(['feats/martial-arts-i.json: change "damage.unarmed": value 1.5 is not a whole number of dice, or dice like "1d6"']);
-    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = "d6"; })).toEqual(['feats/martial-arts-i.json: change "damage.unarmed": value "d6" is not a whole number of dice, or dice like "1d6"']);
+    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = 1.5; })).toEqual(['feats/martial-arts-i.json: change "damage.unarmed": value 1.5 is not a whole number of dice, dice like "1d6" or a formula over @level, @levelIn and @scores']);
+    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = "d6"; })).toEqual(['feats/martial-arts-i.json: change "damage.unarmed": value "d6" is not a whole number of dice, dice like "1d6" or a formula over @level, @levelIn and @scores']);
     expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = "1d6"; dice(d).condition = "against droids"; })).toEqual([]);
     expect(broken("feats/martial-arts-i.json", (d) => { dice(d).key = "attack.unarmed"; })).toEqual(['feats/martial-arts-i.json: change "attack.unarmed": not a damage selector']);
   });

@@ -8,6 +8,17 @@ export const FORCE_SENSITIVITY_TREES = ["Alter", "Control", "Dark Side", "Guardi
  */
 export const BANNED_TREES = new Set(["Agent of Ossus", "Aing-Tii Monk", "Iron Knight", "White Current Adept", "Zeison Sha"]);
 
+/**
+ * The trees of class abilities: the class "may select one of the following class abilities for free. The
+ * others may be taken as talents" (episode-vii, New Prestige Classes). The free one has a slot of its own at
+ * the class's first level (rules/slots.ts).
+ */
+export const CLASS_ABILITY_TREES = { Agent: "Agent Abilities", Engineer: "Engineer Abilities", Operative: "Operative Abilities" } as const;
+export const classAbilityTree = (cls: string): string | null => (Object.hasOwn(CLASS_ABILITY_TREES, cls) ? CLASS_ABILITY_TREES[cls as keyof typeof CLASS_ABILITY_TREES] : null);
+
+/** "Droids can select from all Droid-Degree talent trees as long as it makes sense for their design and character" (droids page, Talent Trees). */
+export const DROID_DEGREE_TREES = ["1st-Degree Droid", "2nd-Degree Droid", "3rd-Degree Droid", "4th-Degree Droid", "5th-Degree Droid"] as const;
+
 /** The Jedi trees another tradition replaces; Lightsaber Combat stays with every Jedi (rulings.md, Talent trees). */
 export const JEDI_ORDER_TREES = ["Jedi Consular", "Jedi Guardian", "Jedi Sentinel"] as const;
 

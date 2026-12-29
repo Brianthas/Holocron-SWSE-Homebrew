@@ -1,0 +1,52 @@
+{
+  "_id": "3sKJXgcLl1N2LyDT",
+  "_key": "!items!3sKJXgcLl1N2LyDT",
+  "name": "Mark",
+  "type": "talent",
+  "img": "systems/holocron/icons/classes/operative.webp",
+  "effects": [
+    {
+      "_id": "Xdym2iGPDJhSom6e",
+      "_key": "!items.effects!3sKJXgcLl1N2LyDT.Xdym2iGPDJhSom6e",
+      "name": "Mark",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": "floor(@levelIn.operative / 2)",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against your mark"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>At the start of the encounter, you can select a single target within line of sight to be your mark. For the duration of the encounter, you gain a bonus equal to one-half your Operative level (rounded down) on damage rolls against that opponent. This damage is doubled on a Critical Hit. If you reduce your target to 0 Hit Points, you may place your mark on another target within line of sight as a Free Action.</p><p>As a Swift Action, you can sacrifice the bonus to render your target Flat-Footed against your next attack made before the end of your turn. Once you sacrifice this bonus, it is lost for the remainder of the encounter.</p>",
+    "tree": "Operative Abilities",
+    "prerequisite": {
+      "text": "",
+      "nodes": null
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": "Swift Action"
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Scum and Villainy"
+    }
+  }
+}

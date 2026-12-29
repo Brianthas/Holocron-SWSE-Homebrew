@@ -61,7 +61,7 @@ const label = (change: Change) => change.effect?.name ?? "Effect";
 const lasting = (change: Change): { temporary?: true } => (change.effect?.parent?.documentName === "Actor" ? { temporary: true } : {});
 
 /**
- * A change's number: a number, or a formula over the character's data ("@level", "5 + @level"),
+ * A change's number: a number, or a formula over the character's data ("@level", "floor(@levelIn.agent / 2)"),
  * resolved against the roll data Foundry passes the handler (Actor#getRollData, the character's
  * model with its levels and scores already derived). An unresolved reference is not read as 0.
  */
@@ -112,13 +112,16 @@ function applyGrant(target: Target, change: Change): void {
   (t.grants[change.key] ??= []).push({ value, label: label(change), ...(change.condition ? { condition: change.condition } : {}), ...lasting(change) });
 }
 
-function applyDice(target: Target, change: Change): void {
+function applyDice(target: Target, change: Change, options?: { replacementData?: object }): void {
   const t = targets(target);
   if (!t) return;
   const key = selectorOf(change);
   if (key === null) return;
   if (!key.startsWith("damage.") || !isSelector(key)) return report(target, change, "not a damage selector");
-  const value = extraDiceValue(change.value);
+  const counted = String(change.value).includes("@") ? numeric(change.value, options?.replacementData) : null;
+  // A number of dice that is still 0 at this level adds none.
+  if (counted === 0) return;
+  const value = extraDiceValue(counted ?? change.value);
   if (value === null || (change.condition && Number(value) < 0)) return report(target, change, "value is not a number of dice, or dice like 1d6");
   (t.dice[key] ??= []).push({ value, label: label(change), ...(change.condition ? { condition: change.condition } : {}), ...lasting(change) });
 }

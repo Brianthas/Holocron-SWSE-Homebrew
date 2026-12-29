@@ -22,6 +22,9 @@ describe("slots per level (level-up guide)", () => {
     expect(levelSlotKinds(level(3, { classLevel: 2 }), false)).toEqual(["feat", "classFeat", "talent"]);
     expect(levelSlotKinds(level(4, { classLevel: 2, base: false }), false)).toEqual(["talent"]);
     expect(levelSlotKinds(level(1), true)).toEqual(["speciesFeat", "feat", "talent"]);
+    // "may select one of the following class abilities for free": once, at the class's first level.
+    expect(levelSlotKinds(level(7, { classLevel: 1, base: false, abilities: true }), false)).toEqual(["feat", "talent", "ability"]);
+    expect(levelSlotKinds(level(8, { classLevel: 2, base: false, abilities: true }), false)).toEqual(["talent"]);
     expect(levelSlotKinds(level(6, { classLevel: 2, base: false, techniqueLevels: [2, 4] }), false)).toEqual(["talent", "technique"]);
   });
 });

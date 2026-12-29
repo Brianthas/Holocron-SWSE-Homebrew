@@ -9,7 +9,9 @@
     "group": "hardened",
     "cost": "1000 x Cost Factor",
     "requires": "Large or Huge or Colossal or Gargantuan",
-    "installed": false
+    "installed": false,
+    "slot": "light",
+    "hidden": false
   },
   "effects": [],
   "folder": null,

@@ -49,7 +49,7 @@ export function targetText(key: string): string | null {
 
 /**
  * A number with its sign, or a formula in words where it is of a kind the packs use: "+half level",
- * "+CHA (at least 1)", "-2 (-5 with STR under 13)". Any other is shown as written.
+ * "+half Agent level", "+CHA (at least 1)", "-2 (-5 with STR under 13)". Any other is shown as written.
  */
 function amount(value: unknown): string {
   const n = Number(value);
@@ -57,12 +57,16 @@ function amount(value: unknown): string {
   const text = String(value), ability = (key = "") => ABILITY_LABELS[key as AbilityKey] ?? key;
   const half = /^floor\(@level \/ 2\)( - \d+)?$/.exec(text);
   if (half) return `+half level${half[1] ?? ""}`;
+  const inClass = /^floor\(@levelIn\.(\w+) \/ 2\)$/.exec(text);
+  if (inClass) return `+half ${capital(inClass[1])} level`;
   const least = /^max\(1, @scores\.(\w+)\.mod\)$/.exec(text);
   if (least) return `+${ability(least[1])} (at least 1)`;
   const score = /^@scores\.(\w+)\.value >= (\d+) \? (-\d+) : (-\d+)$/.exec(text);
   if (score) return `${score[3]} (${score[4]} with ${ability(score[1])} under ${score[2]})`;
   return `+(${text})`;
 }
+
+const capital = (word = ""): string => word.charAt(0).toUpperCase() + word.slice(1);
 
 /** "CHA in place of WIS for Will Defense", "Use the Force in place of Persuasion (change a beast's Attitude)". */
 function swapText(kind: string, value: string, condition = ""): string {
@@ -88,6 +92,9 @@ export function describeChange(change: ChangeLike): string {
   if (change.type === "dice") {
     const n = Number(change.value);
     const on = targetText(change.key);
+    // Unarmed Stun: a die more at every fourth level of its class, from the second.
+    const fourth = /^floor\(\(@levelIn\.(\w+) \+ 2\) \/ 4\)$/.exec(String(change.value));
+    if (fourth) return `+1 die of ${on ?? change.key}${when} from ${capital(fourth[1])} level 2, +2 from level 6, +3 from level 10`;
     if (Number.isNaN(n)) return `+${String(change.value)} ${on ?? change.key}${when}`;
     return `${n < 0 ? n : `+${n}`} ${Math.abs(n) === 1 ? "die" : "dice"} of ${on ?? change.key}${when}`;
   }

@@ -13,6 +13,9 @@
     <div class="hp-bar" aria-hidden="true"><i style="width: {{hp.percent}}%"></i></div>
   </div>
 
+  {{#with secondWind.dying}}
+  <div class="block">{{> "systems/holocron/templates/sheet/dying.hbs" this}}</div>
+  {{/with}}
   {{#unless secondWind.hidden}}
   <div class="block">
     <div class="resource-card" data-resource="secondWind">

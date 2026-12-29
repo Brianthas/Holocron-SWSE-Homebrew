@@ -23,7 +23,7 @@ npm run verify:talents  # converted talents from packs/_source, read off the she
 npm run verify:species  # converted species: size, abilities, Reflex, the Killik size choice
 npm run verify:classes  # converted classes embed; level-1 HP and BAB; Jedi Master's access
 npm run verify:gear     # converted weapons and armor: attack, damage, worn armor's Reflex and STR, proficiency
-npm run verify:droids   # converted droid systems embed; the Translator Unit installed and removed
+npm run verify:droids   # converted droid systems embed; the Translator Unit installed and removed; the slots a droid's systems use
 npm run verify:packs    # the built compendiums load, and every item embeds and prepares cleanly
 npm run verify:beasts   # every beast comes out of its compendium and its sheet shows the converter's numbers
 npm run verify:sheet    # the character sheet, driven through its own controls
@@ -51,6 +51,8 @@ npm run verify:popup-buffs # what an attack uses up, such as Battle Strike: lock
 npm run verify:swaps    # abilities and skills that stand in for others: the sheet, the check dialog, the chat card, the item window's editor
 npm run verify:species-feats # what a species gives besides its size, dropped on the sheet from the compendium
 npm run verify:npc      # the NPC sheet, driven through its own controls: a boss with class levels, a beast, a squad of three, a companion
+npm run verify:dying    # a Dying character's rolls, on the character sheet, an NPC's token and with dice rolled at the table
+npm run verify:class-abilities # the free class ability's slot, the others from a talent slot, and what they add by class level
 ```
 
 `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run packs:build` run in

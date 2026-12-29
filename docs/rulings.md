@@ -51,6 +51,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Lightsaber Combat** stays open to every Jedi, whatever the tradition. (Bryan and tovec,
   2026-09-23.)
 - **Ithorian Priesthood** is not offered: no tree exists for it.
+- **A droid** has the five Droid-Degree trees with any class: "Droids can select from all Droid-Degree talent trees as long
+  as it makes sense for their design and character" (droids page). Whether one makes sense is the table's.
 - **Zeison Sha** (Bryan, from tovec, 2026-11-01): every talent in the tree is banned except
   Telekinetic Vigilance, which only a Force Disciple, Jedi Master or Sith Lord can take, the way
   those classes gain Many Shades of the Force independent from the banned Aing-Tii Monk tree
@@ -189,6 +191,20 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Death** (Bryan, 2026-09-25): a character at exactly minus their maximum hit points is still
   dying; below that, they are dead ("You can have a maximum number of negative HP equal to your full
   normal HP before you die").
+- **Dying** (episode-vii, Healing): "Every round, a Dying Character can roll a d20 and on a Natural 20 are no longer dying
+  and have 1 HP." They "must be healed within a number of rounds equal to their level or else they die". Where the page
+  leaves something open (my readings):
+  - Each roll is a round, and any healing starts the count again.
+  - "If the character was successfully healed since the end of their last turn by any method (and return to negative HP),
+    they roll with Advantage. If damaged, they also roll with Disadvantage." Healing that leaves them below 0 counts too.
+    With both, they roll one d20. The blow that drops a character is not damage taken while Dying: if it were, one healed
+    and dropped again would never have the advantage.
+  - Treat Injury at DC 15 "is considered healed and gains no HP, but does roll an attempt to rise now and rolls with
+    advantage for all future rolls (unless damaged again)": the roll made at once has the advantage and is no round, and
+    damage from before the treatment no longer counts.
+  - They "lose concentration on any effects, cannot take any actions, and cannot activate or sustain any abilities":
+    Kinetic Combat ends, and their power bonuses and Lightsaber Defense are switched off. Healing does not bring them back.
+  - Out of rounds, the sheet says the character dies and the GM sets Dead.
 
 ## Languages
 
@@ -300,6 +316,11 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **"Any Force Tradition, with some limitations"** for Force Disciples, Jedi Masters and Sith Lords
   (Bryan, 2026-09-25): they get their stated trees automatically, and may also take a talent from
   any Force Tradition tree they have no access to, one talent at a time, with GM approval.
+
+- **Class abilities** (episode-vii, New Prestige Classes): the Agent, the Engineer and the Operative each "may select one
+  of the following class abilities for free. The others may be taken as talents". Each class has its four as a talent
+  tree. "Your class level" in their text is the level in that class (my reading): in the books each belongs to one class
+  too. A level the text starts at stays ("Starting at 2nd level").
 
 ## The Force
 
@@ -517,6 +538,11 @@ to 3/4 your level minus 1 (minimum difference of your level - 2)." The readings 
 - **Translator Unit** (Bryan, 2026-11-01: "use the house translator unit"): one droid system, not
   the book's four DC variants. 5000 credits and 50-credit translation packs per `episode-vii`; the
   droids page's 10 000 and 100 lose (General). +4 INT for languages while installed.
+- **A droid's installed systems use slots** (droids page, Systems): "Do not factor in frame and locomotion elements into
+  carrying capacity. Each System takes up, at least, one Light slot per system. Hidden Systems take up twice as many
+  slots as normal." Each converts as one Light and its size is set on the sheet; the page gives no larger sizes. An
+  upgrade "from the Tech Specialist or Superior Tech abilities" takes no slot: it is written on the system it upgrades.
+  A Translation Pack takes none, as it is a language in the Translator Unit (my reading).
 - **A bonus on equipment counts while it is carried or in hands**, not while it is stowed or used up;
   on gloves, while they are worn (Bryan, 2026-12-26: "yep"). No item in the
   compendium stores a bonus; this is for ones added by hand.

@@ -176,6 +176,17 @@ try {
   await until(() => !tripled()); await look();
   check("it lasts through the other's turn and ends as the guard's turn starts; used again it is still tripled until that turn ends, then doubled",
     JSON.stringify(seen) === JSON.stringify([[1, "Other", 1, true, 17], [2, "Guard", 0, true, 11], [2, "Guard", 1, true, 17], [2, "Other", 1, false, 15]]), { seen });
+
+  // Dying ends it, and healing does not bring it back.
+  await use();
+  const full = guard.system.hp.value, dropped = [active().length];
+  for (const value of [-1, full]) {
+    await guard.update({ "system.hp.value": value });
+    if (value < 0) await until(() => active().length === 0);
+    dropped.push(active().length);
+  }
+  check("Lightsaber Defense goes when the character is Dying and is still off once healed", JSON.stringify(dropped) === "[1,0,0]" && await until(() => guard.system.defenses.reflex.total === base) && await reflex() === base,
+    { dropped, reflex: await reflex(), base });
   await combat.delete();
   await scene.delete();
 } finally {
