@@ -1,7 +1,7 @@
 import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../../config/abilities.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../../config/skills.ts";
 import { REFLEX_SIZE_MODIFIER, SIZE_STEALTH, SIZES, type SizeKey } from "../../config/sizes.ts";
-import type { EffectTargets, Grant } from "../../effects/changes.ts";
+import type { EffectTargets, ExtraDice, Grant } from "../../effects/changes.ts";
 import { FLAT_FOOTED } from "../../config/conditions.ts";
 import type { GrantFlag, SwapKind } from "../../effects/selectors.ts";
 import { TRADITIONS } from "../../config/talents.ts";
@@ -295,9 +295,9 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       .filter((m) => proficient || m.label !== "Advantageous Strike");
   }
 
-  /** Extra damage dice of the weapon's size, from damage.* dice changes (weaponSelectors). */
-  weaponExtraDice(weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): number {
-    return this.weaponSelectors("damage", weapon, opportunity).flatMap((selector) => this.dice[selector] ?? []).reduce((n, d) => n + d.value, 0);
+  /** Extra damage dice of the weapon's size, from damage.* dice changes (weaponSelectors), each with what gives it. */
+  weaponExtraDice(weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): ExtraDice[] {
+    return this.weaponSelectors("damage", weapon, opportunity).flatMap((selector) => this.dice[selector] ?? []);
   }
 
   /** The abilities this character's attack and damage with the weapon use (src/rules/attacks.ts). */
@@ -407,7 +407,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       heroicLevel: level,
       levelLabel: label,
       bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...crystalTerms(weapon.crystal, "damage"), ...(extra.bonuses ?? [])],
-      extraDice: this.weaponExtraDice(weapon, extra.opportunity) + (extra.dice ?? 0),
+      extraDice: this.weaponExtraDice(weapon, extra.opportunity).reduce((n, d) => n + d.value, extra.dice ?? 0),
       doubled,
     });
   }

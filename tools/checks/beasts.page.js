@@ -40,7 +40,7 @@ try {
   await nexuInPack.sheet.render({ force: true });
   const hpInPack = nexuInPack.sheet.element.querySelector('[data-num="hp"]')?.value ?? nexuInPack.sheet.element.textContent.match(/\b67\b/)?.[0];
   check("a beast opens from the compendium itself", hpInPack === "67", { hpInPack });
-  await nexuInPack.sheet.close();
+  await nexuInPack.sheet.close({ animate: false });
 
   await Actor.createDocuments(docs.map((d) => {
     const data = game.actors.fromCompendium(d);
@@ -68,7 +68,8 @@ try {
     const token = !t.actorLink && t.appendNumber && t.disposition === CONST.TOKEN_DISPOSITIONS.HOSTILE && t.displayName === CONST.TOKEN_DISPLAY_MODES.OWNER && t.displayBars === CONST.TOKEN_DISPLAY_MODES.OWNER;
     if (JSON.stringify(got) !== JSON.stringify(expected) || badRoll || !token) wrong[a.name] = { got, expected, token, rolls, problems: a.system.problems };
     shown[a.name] = { rolls, dt: q('[data-num="dt"]')?.value };
-    await a.sheet.close();
+    // A closing animation can wait on a hidden tab, once for each of them.
+    await a.sheet.close({ animate: false });
   }
   check("each sheet shows the converter's hit points, Reflex and attacks, with a hostile unlinked token of its size", actors.length > 0 && !Object.keys(wrong).length,
     { sheets: Object.keys(shown).length, wrong: Object.keys(wrong).length, first: Object.fromEntries(Object.entries(wrong).slice(0, 5)) });

@@ -389,14 +389,14 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (item) await HolocronItemSheet.open(item as Item.Implementation);
   }
 
-  static async #attack(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+  static async #attack(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const weapon = weaponOf(this.actor as Actor.Implementation, target.dataset["itemId"] ?? "");
-    if (weapon) await attackButton(this.actor as Actor.Implementation, weapon);
+    if (weapon) await attackButton(this.actor as Actor.Implementation, weapon, event.shiftKey);
   }
 
-  static async #damage(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+  static async #damage(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const weapon = weaponOf(this.actor as Actor.Implementation, target.dataset["itemId"] ?? "");
-    if (weapon) await damageButton(this.actor as Actor.Implementation, weapon);
+    if (weapon) await damageButton(this.actor as Actor.Implementation, weapon, event.shiftKey);
   }
 
   /** The Play tab's damage-type tag steps through the weapon's own types (mockup 1: the blaster's Energy / Stun), and back to them from another. */
@@ -980,7 +980,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const item = weaponOf(this.actor as Actor.Implementation, id);
     if (!item) return;
     const actor = this.actor as Actor.Implementation;
-    if (item.type === "weapon") await attackButton(actor, item as Item.Implementation);
+    if (item.type === "weapon") await attackButton(actor, item as Item.Implementation, event.shiftKey);
     else if (item.type === "forcePower") await this.#powerRoll(item as Item.Implementation, event.shiftKey);
     else await useAbility(actor, item as Item.Implementation);
   }

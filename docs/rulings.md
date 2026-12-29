@@ -181,6 +181,14 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 
 ## Attacks
 
+- **One popup covers an attack and its damage** (Bryan, 2026-12-28: "why not have the popup cover both attack and
+  damage?"). Every bonus is a row to switch on or off for that roll, with rows of the player's own. Bonuses of one type
+  still do not stack. A conditional bonus starts off, for the player to judge. The attack's card rolls the damage as the
+  popup left it.
+- **A click opens the popup on a character and rolls at once on an NPC; Shift does the opposite** (Bryan, 2026-12-28:
+  "yep"), as skill checks and Force powers do.
+- **A Force Point is a tick in the popup**, for 2d20 keep the higher on the attack (Bryan, 2026-12-28: "use force point
+  could be a checkmark so it rolls the attack with advantage").
 - **Flanking gives +2 on melee attacks, by a switch the player sets** (Bryan, 2026-12-26: "flanking should be a dial
   you turn on in the attack when you roll it", "should be a switch for everyone"). Nothing detects it. It never
   applies to a ranged attack (core rulebook, page 159). A floating Lightsaber flanks with another character,

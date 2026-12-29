@@ -1,4 +1,5 @@
-import { askCritical, rollAttack, rollDamage } from "../dice/attack.ts";
+import { askAttack, askDamage } from "../apps/roll-popup.ts";
+import { rollAttack, rollDamage } from "../dice/attack.ts";
 import { clearOpportunityClick, opportunitySwitch } from "../dice/opportunity.ts";
 import { openSabers } from "../kinetic/sabers-window.ts";
 
@@ -13,18 +14,22 @@ export function redrawAttacks(): void {
 /** A floating Lightsaber attacks from its own window, against someone next to it (kinetic/sabers-window.ts). */
 const floats = (weapon: Item.Implementation): boolean => (weapon.system as unknown as { carry?: string }).carry === "floating";
 
-/** An Attack button: attacks with the Attack of Opportunity switch as it stands; an attack made clears a click on it. */
-export async function attackButton(actor: Actor.Implementation, weapon: Item.Implementation): Promise<void> {
+/** A click asks first on a character and rolls at once on an NPC; with Shift, the other way round (Bryan, 2026-12-28). */
+const asks = (actor: Actor.Implementation, shift: boolean): boolean => (actor.type === "character") !== shift;
+
+/** An Attack button: its popup, or the attack with the Flanking and Attack of Opportunity switches as they stand. An attack made clears a click on the latter. */
+export async function attackButton(actor: Actor.Implementation, weapon: Item.Implementation, shift: boolean): Promise<void> {
   if (floats(weapon)) return openSabers(actor);
-  if (!await rollAttack(actor, weapon, { opportunity: opportunitySwitch(actor).on })) return;
+  const choices = asks(actor, shift) ? await askAttack(actor, weapon) : undefined;
+  if (choices === null) return;
+  if (!await rollAttack(actor, weapon, choices ? { choices } : { opportunity: opportunitySwitch(actor).on })) return;
   clearOpportunityClick(actor);
   redrawAttacks();
 }
 
-/** A Damage button: with no attack card it cannot know whether it was a critical, so it asks (mockup 2). */
-export async function damageButton(actor: Actor.Implementation, weapon: Item.Implementation): Promise<void> {
+/** A Damage button, with no attack card: its popup, which has the critical too, or a normal roll. */
+export async function damageButton(actor: Actor.Implementation, weapon: Item.Implementation, shift: boolean): Promise<void> {
   if (floats(weapon)) return openSabers(actor);
-  const opportunity = opportunitySwitch(actor).on;
-  const crit = await askCritical(weapon.name);
-  if (crit !== null) await rollDamage(actor, weapon, { crit, opportunity });
+  const choices = asks(actor, shift) ? await askDamage(actor, weapon) : { crit: false };
+  if (choices) await rollDamage(actor, weapon, { ...choices, opportunity: opportunitySwitch(actor).on });
 }

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Attack and Damage open a popup on a character. Every bonus is a row with a switch, a conditional one off to start with,
+  and a bonus that does not stack says so. Rows of your own take a number, or dice for damage, with a bonus type. A tick
+  spends a Force Point for 2d20; Flanking and Attack of Opportunity are there too. The button shows the total and Enter
+  rolls it. The card then rolls the damage as it was set; Shift+click on it opens the damage again. Shift+click on Attack
+  or Damage rolls with no popup. An NPC is the other way round: a click rolls, Shift opens the popup.
 - NPCs: one sheet for beasts, nonheroic people, droids and bosses with class levels, with two tabs, Play and Talents &
   Feats. "Built as" sets which rules work out its hit points, Defenses, base attack, damage and skills from its level,
   size and scores (docs/rulings.md, NPCs). With class levels, each class has its own level buttons, and Force Points,
@@ -150,8 +155,8 @@
   first; Undo gives back exactly what was taken. A Selected token row applies the damage, full or
   half, to the token you control, through that token's own DR and immunity, and to an unlinked
   token's own actor. Applying needs ownership of the target and of the card, so a player applies to
-  their own character from their own card and the GM to anyone. The sheet's Damage button asks
-  Normal or Critical; a critical doubles the whole result. Cards follow chat's light theme.
+  their own character from their own card and the GM to anyone. A critical doubles the whole
+  result. Cards follow chat's light theme.
 - A weapon with several damage types (Blaster Pistol: Energy or Stun) shows its type as a button on
   Play; a click switches to the next, and attack and damage cards use it.
 - Force Point reroll (mockup 2): right-click a check, power or attack card, "Spend a Force Point:

@@ -1,0 +1,9 @@
+<footer class="roll-foot">
+  {{#if attacks}}
+  <button type="submit" class="btn primary" id="{{rootId}}-roll">Attack: {{#if twice}}2d20, keep the higher, {{else}}1d20 {{/if}}{{total}}</button>
+  <p class="hint">Its card rolls the damage as set here.</p>
+  {{else}}
+  <button type="submit" class="btn primary" id="{{rootId}}-roll">{{#if critical}}Critical: ({{formula}}) &times; 2{{else}}Damage: {{formula}}{{/if}}</button>
+  {{#if asksCritical}}<button type="button" class="btn" data-action="critical">Critical: &times; 2</button>{{/if}}
+  {{/if}}
+</footer>

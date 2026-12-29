@@ -10,6 +10,8 @@
 // previous run's are listed and deleted by id before new ones are made.
 
 (async () => {
+/** Shift+click, which rolls a character's attack or damage without its popup (roll-popup.page.js has the popup). */
+const rollNow = (el) => el?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
@@ -314,7 +316,7 @@ try {
   await until(() => row("Blue") !== offRows[0]);
   const onRows = [row("Blue"), row("Blaster Pistol")];
   face(10);
-  const swing = await card(() => click(sheet.element.querySelector(`[data-action="attack"][data-item-id="${item("Blue").id}"]`)), (m) => m.flags.holocron?.attack);
+  const swing = await card(() => rollNow(sheet.element.querySelector(`[data-action="attack"][data-item-id="${item("Blue").id}"]`)), (m) => m.flags.holocron?.attack);
   await game.settings.set("holocron", "flanking", false);
   await until(() => !flank());
   check("Flanking on the sheet adds 2 to melee and nothing to ranged, the attack rolls it, and the setting takes it away",

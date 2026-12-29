@@ -1,3 +1,4 @@
+import { askDamage } from "../apps/roll-popup.ts";
 import { accentOf, applyAccent } from "../appearance.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isStatted } from "../data/actor/kinds.ts";
@@ -75,7 +76,7 @@ function attackLive(message: ChatMessage.Implementation, flag: AttackFlag): stri
     }).join("")
     : `<div class="hint">No target.${flag.natural === 20 ? " Natural 20: a critical hit." : flag.natural === 1 ? " Natural 1: a miss." : ""} Damage can go to a selected token.</div>`;
   const owner = message.speakerActor?.isOwner === true;
-  const button = owner ? `<div class="btns"><button type="button" class="btn primary" data-hc="damage">${flag.crit ? "Roll critical damage" : "Roll damage"}</button></div>` : "";
+  const button = owner ? `<div class="btns"><button type="button" class="btn primary" data-hc="damage" data-tooltip="Shift: choose what counts">${flag.crit ? "Roll critical damage" : "Roll damage"}</button></div>` : "";
   return `<div class="targets">${rows}</div>${button}`;
 }
 
@@ -174,7 +175,7 @@ async function onDamageAction(message: ChatMessage.Implementation, flag: DamageF
   await message.update({ "flags.holocron.damage.applied": applied } as never);
 }
 
-async function onAction(message: ChatMessage.Implementation, button: HTMLButtonElement): Promise<void> {
+async function onAction(message: ChatMessage.Implementation, button: HTMLButtonElement, shift: boolean): Promise<void> {
   const action = button.dataset["hc"] ?? "";
   const attack = message.getFlag("holocron", "attack") as AttackFlag | undefined;
   const damage = message.getFlag("holocron", "damage") as DamageFlag | undefined;
@@ -188,7 +189,9 @@ async function onAction(message: ChatMessage.Implementation, button: HTMLButtonE
       ui.notifications?.warn(`${attack.weapon} is no longer on ${owner?.name ?? "the character"}.`);
       return;
     }
-    await rollDamage(actor, weapon as Item.Implementation, { crit: attack.crit, attack: message, ...(attack.redirectFrom ? { damageFrom: owner } : {}) });
+    // Shift asks again what the damage counts; the card has the attack's own answer.
+    const choices = shift ? await askDamage(actor, weapon as Item.Implementation, attack, owner) : { crit: attack.crit };
+    if (choices) await rollDamage(actor, weapon as Item.Implementation, { ...choices, attack: message, ...(attack.redirectFrom ? { damageFrom: owner } : {}) });
   } else if (reaction) await onCounterAction(message, reaction, action);
   else if (damage) await onDamageAction(message, damage, action, button);
   else if (["maintain", "let-end", "concentrate", "drop"].includes(action)) await onKineticAction(message, action);
@@ -374,7 +377,7 @@ export function renderCard(message: ChatMessage.Implementation, html: HTMLElemen
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-hc]");
     if (!button || button.disabled) return;
     button.disabled = true;
-    void onAction(message, button).finally(() => { button.disabled = false; });
+    void onAction(message, button, event.shiftKey).finally(() => { button.disabled = false; });
   });
 }
 

@@ -8,6 +8,8 @@
 // the previous run's are listed and deleted by id before new ones are made.
 
 (async () => {
+/** Shift+click, which rolls a character's attack or damage without its popup (roll-popup.page.js has the popup). */
+const rollNow = (el) => el?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
@@ -143,7 +145,7 @@ const bonusOf = (name) => Number(weaponRow(name).querySelector(".meta b").textCo
 const attack = async (name, face) => {
   force(20, face);
   const created = waitHook("createChatMessage");
-  weaponRow(name).querySelector('[data-action="attack"]').click();
+  rollNow(weaponRow(name).querySelector('[data-action="attack"]'));
   const message = await created;
   return { message, el: await shown(message) };
 };
@@ -225,25 +227,24 @@ try {
   check("undoing both puts the trooper and the scout back", trooper.system.hp.value === 30 && trooper.system.hp.temp === 5 && scout.system.hp.value === 25,
     { trooper: hp(trooper), scout: hp(scout) });
 
-  // 6. Damage from the sheet with no attack: it asks Normal or Critical. Normal, nothing targeted.
+  // 6. Damage from the sheet with no attack: its popup rolls a normal hit or a critical. Normal, nothing targeted.
   target();
   const askAndRoll = async (answer, ...faces) => {
-    const dialog = waitHook("renderDialogV2");
+    const dialog = waitHook("renderApplicationV2", (app) => app.title === "Blaster Pistol: damage");
     const created = waitHook("createChatMessage");
     weaponRow("Blaster Pistol").querySelector('[data-action="damage"]').click();
     const app = await dialog;
-    // The window header's own buttons carry data-action too; the answers are the form's.
-    const offered = [...app.element.querySelectorAll("form button[data-action]")].map((b) => b.textContent.trim());
+    const buttons = [...app.element.querySelectorAll(".roll-foot button")], offered = buttons.map((b) => b.textContent.trim());
     force(6, ...faces);
-    app.element.querySelector(`button[data-action="${answer}"]`).click();
+    buttons[answer === "crit" ? 1 : 0].click();
     const message = await created;
     return { message, offered };
   };
   const p1 = await askAndRoll("normal", 3, 3, 3);
   const pistol = p1.message.rolls[0]?.total;
   el = await shown(p1.message);
-  check(`the sheet's Damage asks Normal or Critical; Normal rolls 3d6 + DEX (${pistol}) with no target rows`,
-    p1.offered.join() === "Normal,Critical" && pistol === 9 + attacker.system.scores.dex.mod && rows(el).length === 0,
+  check(`the sheet's Damage opens its popup, with a normal hit or a critical; normal rolls 3d6 + DEX (${pistol}) with no target rows`,
+    p1.offered.length === 2 && p1.offered[0].startsWith("Damage: 3d6") && p1.offered[1].startsWith("Critical") && pistol === 9 + attacker.system.scores.dex.mod && rows(el).length === 0,
     { offered: p1.offered, total: pistol, formula: p1.message.rolls[0]?.formula });
 
   // 7. The selected token: controlling the droid's unlinked token redraws the card with its row.
@@ -827,7 +828,7 @@ try {
 
   // An attack entered as a natural 20, then its critical damage entered as 12 for the 3d8.
   target(trooper);
-  const t5 = await tableEntry(() => weaponRow("Lightsaber").querySelector('[data-action="attack"]').click(), { face: 20 });
+  const t5 = await tableEntry(() => rollNow(weaponRow("Lightsaber").querySelector('[data-action="attack"]')), { face: 20 });
   tEl = t5.message ? await shown(t5.message) : null;
   const flatDamage = Number(weaponRow("Lightsaber").querySelectorAll(".meta b")[1].textContent.split("+")[1] ?? 0);
   const t6 = tEl ? await tableEntry(() => tEl.querySelector('button[data-hc="damage"]').click(), { face: 12 }) : {};

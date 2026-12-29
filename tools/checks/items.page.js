@@ -1,4 +1,4 @@
-/* global game, foundry, ui, document, Actor, Item, Event, CONFIG, MessageChannel, fromUuid, getComputedStyle, HTMLInputElement, __PACK_DOCS__ */
+/* global MouseEvent, game, foundry, ui, document, Actor, Item, Event, CONFIG, MessageChannel, fromUuid, getComputedStyle, HTMLInputElement, __PACK_DOCS__ */
 // The weapon sheet (mockup 4), opened by a weapon's name and driven through its own controls.
 // pack-docs: weapons/lightsaber, weapons/shotosaber, weapons/vibroblade, weapons/crystal-macuahuitl, weapons/blaster-pistol, talents/lightsaber-forms--ataru, equipment/comlink
 //
@@ -10,6 +10,8 @@
 //   Crystal Macuahuitl: 2d8 in one hand, 2d10 in two.
 
 (async () => {
+/** Shift+click, which rolls a character's attack or damage without its popup (roll-popup.page.js has the popup). */
+const rollNow = (el) => el?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
@@ -157,15 +159,12 @@ try {
   CONFIG.Dice.randomUniform = () => (forced.length ? forced.shift() : realUniform());
   forced.push(0.52);
   let last = newest()?.id;
-  press(sheet, '[data-action="attack"]');
+  rollNow(sheet.element.querySelector('[data-action="attack"]'));
   await until(() => newest()?.id !== last && newest()?.getFlag("holocron", "attack"));
   const attack = newest().getFlag("holocron", "attack");
   last = newest().id;
   forced.push(0.001, 0.001, 0.001);
-  press(sheet, '[data-action="damage"]');
-  let dialog;
-  await until(() => (dialog = [...foundry.applications.instances.values()].find((a) => a.title === "Lightsaber: damage only")?.element?.querySelector('[data-action="normal"]')));
-  dialog?.click();
+  rollNow(sheet.element.querySelector('[data-action="damage"]'));
   await until(() => newest()?.id !== last && newest()?.getFlag("holocron", "damage"));
   const damage = newest().getFlag("holocron", "damage");
   check("its buttons roll: d20 + 7 on an attack card, and 3d8 + 5 Ion on a damage card", attack?.bonus === 7 && attack.total === attack.natural + 7 && damage?.type === "Ion" && damage.total === newest().rolls[0].dice[0].total + 5
@@ -174,7 +173,7 @@ try {
   actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').click();
   await until(() => cards(sheet).attackOf === "Attack, Attack of Opportunity");
   opportunity = { shown: cards(sheet).attackOf, before: actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').getAttribute("aria-pressed") };
-  press(sheet, '[data-action="attack"]');
+  rollNow(sheet.element.querySelector('[data-action="attack"]'));
   await until(() => game.messages.size > count);
   await until(() => cards(sheet).attackOf === "Attack" && actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').getAttribute("aria-pressed") === "false");
   Object.assign(opportunity, { flag: newest().getFlag("holocron", "attack")?.opportunity, after: actor.sheet.element.querySelector('[data-action="toggleOpportunity"]').getAttribute("aria-pressed"), shownAfter: cards(sheet).attackOf });

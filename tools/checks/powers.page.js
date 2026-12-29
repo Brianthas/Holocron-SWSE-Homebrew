@@ -8,6 +8,8 @@
 // the previous run's are listed and deleted by id before new ones are made.
 
 (async () => {
+/** Shift+click, which rolls a character's attack or damage without its popup (roll-popup.page.js has the popup). */
+const rollNow = (el) => el?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
@@ -443,7 +445,7 @@ try {
   const swing = async (name, dice = 3) => {
     force(20, 10);
     const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
-    row(name).querySelector('[data-action="attack"]').click();
+    rollNow(row(name).querySelector('[data-action="attack"]'));
     const a = await made;
     force(6, ...Array(dice).fill(1));
     const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
@@ -560,7 +562,7 @@ try {
   const swing = async (weapon, dice) => {
     force(20, 10);
     const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
-    duelist.sheet.element.querySelector(`.list-row[data-item-id="${weapon.id}"] [data-action="attack"]`)?.click();
+    rollNow(duelist.sheet.element.querySelector(`.list-row[data-item-id="${weapon.id}"] [data-action="attack"]`));
     return read(await made, dice);
   };
   const strike = async (power, weapon, d20s, dice) => {
@@ -725,7 +727,7 @@ try {
     if (!who.sheet.rendered) await who.sheet.render({ force: true });
     force(20, 10);
     const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
-    who.sheet.element.querySelector(`.list-row[data-item-id="${who.items.getName(name).id}"] [data-action="attack"]`)?.click();
+    rollNow(who.sheet.element.querySelector(`.list-row[data-item-id="${who.items.getName(name).id}"] [data-action="attack"]`));
     const a = await made;
     if (!a) return null;
     force(8, ...Array(dice).fill(1));
@@ -776,7 +778,7 @@ try {
     return what;
   };
   const attacked = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
-  await enter(() => striker.sheet.element.querySelector(`.list-row[data-item-id="${striker.items.getName("Lightsaber").id}"] [data-action="attack"]`)?.click(), 10);
+  await enter(() => rollNow(striker.sheet.element.querySelector(`.list-row[data-item-id="${striker.items.getName("Lightsaber").id}"] [data-action="attack"]`)), 10);
   const tableAttack = await attacked;
   const dealtAtTable = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
   const askedDamage = tableAttack ? await enter(async () => (await shown(tableAttack)).querySelector('button[data-hc="damage"]')?.click(), 12) : null;
@@ -868,7 +870,7 @@ try {
   await brawler.sheet.render({ force: true });
   const rowOf = (who) => who.sheet.element?.querySelector(`.list-row[data-item-id="${UNARMED}"]`);
   const shownRow = (who) => { const r = rowOf(who); return r ? { name: r.querySelector(".nm")?.textContent.trim(), type: r.querySelector(".tag")?.textContent.trim(), damage: r.querySelectorAll(".meta b")[1]?.textContent.trim() } : null; };
-  const punch = async (dice, click = () => rowOf(brawler)?.querySelector('[data-action="attack"]')?.click()) => {
+  const punch = async (dice, click = () => rollNow(rowOf(brawler)?.querySelector('[data-action="attack"]'))) => {
     force(20, 10);
     const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
     click();
@@ -938,7 +940,7 @@ try {
   rowOf(brawler)?.querySelector('[data-action="togglePin"]')?.click();
   await until(() => brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`));
   const chip = brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`)?.textContent.trim();
-  const pinned = await punch(4, () => brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`)?.click());
+  const pinned = await punch(4, () => rollNow(brawler.sheet.element.querySelector(`.pin-chip[data-pin-id="${UNARMED}"]`)));
   check("the Unarmed row pins under the row's name; its chip makes the same attack", chip === "Unarmed (Shock Gloves)" && pinned?.weaponId === UNARMED && pinned.title === "Unarmed (Shock Gloves)"
     && pinned.formula?.startsWith("4d6"), { chip, pinned });
 
@@ -1010,8 +1012,8 @@ try {
   const putil = pyro.system.skillTotals.useTheForce.total;
   const convections = () => pyro.effects.filter((e) => e.getFlag("holocron", "powerBuff")?.name === "Convection");
   const conv = () => convections().map((e) => ({ name: e.name, active: e.active, expiry: e.duration.expiry, changes: e.system.changes.length, dice: e.getFlag("holocron", "powerBuff").dice }));
-  const pyroPunch = (dice) => punch(dice, () => rowOf(pyro)?.querySelector('[data-action="attack"]')?.click());
-  const staffSwing = (dice) => punch(dice, () => pyro.sheet.element.querySelector(`.list-row[data-item-id="${pyro.items.getName("Electrostaff").id}"] [data-action="attack"]`)?.click());
+  const pyroPunch = (dice) => punch(dice, () => rollNow(rowOf(pyro)?.querySelector('[data-action="attack"]')));
+  const staffSwing = (dice) => punch(dice, () => rollNow(pyro.sheet.element.querySelector(`.list-row[data-item-id="${pyro.items.getName("Electrostaff").id}"] [data-action="attack"]`)));
   const fist0 = await pyroPunch(1);
   const staff0 = await staffSwing(3);
   // punch returns the damage card's tags; the attack card's are read here.
@@ -1038,12 +1040,10 @@ try {
   await gloveOn;
   await until(() => shownRow(pyro)?.name === "Unarmed (Combat Gloves)");
   const gloveFire = await pyroPunch(4);
-  // The Damage button with no attack card: "Normal" in its prompt.
+  // The Damage button with no attack card.
   force(6, 1, 1, 1, 1);
-  const asked = waitHook("renderDialogV2");
   const dealt = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "damage")));
-  rowOf(pyro)?.querySelector('[data-action="damage"]')?.click();
-  (await asked)?.element.querySelector('button[data-action="normal"]')?.click();
+  rollNow(rowOf(pyro)?.querySelector('[data-action="damage"]'));
   const direct = await dealt;
   check("with Combat Gloves worn, the unarmed attack still takes it (2d6 gloved + 2d6 fire = 4d6); so does the Damage button with no attack card",
     gloveFire?.formula?.startsWith("4d6") && gloveFire.total === fist0.total + 3 && direct?.rolls[0].formula.startsWith("4d6") && direct.rolls[0].total === fist0.total + 3,
@@ -1098,7 +1098,7 @@ try {
   const hit = async (name, dice) => {
     force(20, 10);
     const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
-    row(name)?.querySelector('[data-action="attack"]')?.click();
+    rollNow(row(name)?.querySelector('[data-action="attack"]'));
     const a = await made;
     if (!a) return null;
     force(a.getFlag("holocron", "attack").weapon === "Lightsaber" ? 8 : 6, ...Array(dice).fill(1));
@@ -1324,7 +1324,7 @@ try {
     const bonus = Number(el()?.querySelector(".meta b")?.textContent.trim());
     force(20, total - bonus);
     const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "attack")));
-    el()?.querySelector('[data-action="attack"]')?.click();
+    rollNow(el()?.querySelector('[data-action="attack"]'));
     const message = await made;
     const card = message ? await shown(message) : null;
     return { message, card, total: message?.rolls[0].total, rows: rows(card), tags: [...(card?.querySelectorAll(".tags .tag") ?? [])].map((t) => t.textContent.trim()) };

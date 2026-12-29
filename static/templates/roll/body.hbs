@@ -1,0 +1,36 @@
+<section class="roll-body">
+  {{#*inline "row"}}
+  <div class="roll-row{{#unless on}} off{{/unless}}{{#if under}} under{{/if}}">
+    <label for="{{dom}}"><b>{{label}}</b>{{#if note}}<span class="note">{{note}}</span>{{/if}}</label>
+    <span class="num">{{value}}</span>
+    {{#if added}}<button type="button" class="drop" data-action="drop" data-row="{{key}}" aria-label="Take {{label}} off">&times;</button>
+    {{else if locked}}<span></span>
+    {{else}}<input type="checkbox" id="{{dom}}" data-row="{{key}}" {{#if on}}checked{{/if}}>{{/if}}
+  </div>
+  {{/inline}}
+  {{#*inline "own"}}
+  <div class="own" data-own="{{section}}">
+    <input type="text" id="{{@root.rootId}}-{{section}}-name" data-draft="{{section}}-name" value="{{name}}" placeholder="Something else" aria-label="What it is from" autocomplete="off">
+    <input type="text" class="num" id="{{@root.rootId}}-{{section}}-value" data-draft="{{section}}-value" value="{{value}}" placeholder="{{example}}" aria-label="Its value" autocomplete="off">
+    <select id="{{@root.rootId}}-{{section}}-type" data-draft="{{section}}-type" aria-label="Its bonus type" data-tooltip="Bonuses of the same type do not stack">{{#each types}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    <button type="button" data-action="add">Add</button>
+  </div>
+  {{/inline}}
+
+  {{#if point}}
+  <label class="roll-switch point"><input type="checkbox" id="{{rootId}}-point" data-switch="point" {{#if point.on}}checked{{/if}} {{#unless point.left}}disabled{{/unless}}>
+    <span><b>Spend a Force Point</b><span class="note">{{#if point.left}}Rolls 2d20 and keeps the higher. {{point.left}} left{{else}}None left{{/if}}</span></span></label>
+  {{/if}}
+  {{#if opportunity}}
+  <label class="roll-switch"><input type="checkbox" id="{{rootId}}-opportunity" data-switch="opportunity" {{#if opportunity.on}}checked{{/if}}><b>Attack of Opportunity</b></label>
+  {{/if}}
+
+  {{#if attacks}}
+  <h3>Attack <span class="num">{{total}}</span></h3>
+  <div class="rows" data-section="attack">{{#each attack.rows}}{{> row}}{{/each}}</div>
+  {{> own attack.own}}
+  {{/if}}
+  <h3>Damage <span class="num">{{formula}}</span></h3>
+  <div class="rows" data-section="damage">{{#each damage.rows}}{{> row}}{{/each}}</div>
+  {{> own damage.own}}
+</section>

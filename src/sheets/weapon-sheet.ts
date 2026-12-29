@@ -164,12 +164,12 @@ export class WeaponSheet extends HolocronItemSheet {
     await super.saveField(input);
   }
 
-  static async #attack(this: WeaponSheet): Promise<void> {
-    if (this.owner) await attackButton(this.owner, this.item as Item.Implementation);
+  static async #attack(this: WeaponSheet, event: PointerEvent): Promise<void> {
+    if (this.owner) await attackButton(this.owner, this.item as Item.Implementation, event.shiftKey);
   }
 
-  static async #damage(this: WeaponSheet): Promise<void> {
-    if (this.owner) await damageButton(this.owner, this.item as Item.Implementation);
+  static async #damage(this: WeaponSheet, event: PointerEvent): Promise<void> {
+    if (this.owner) await damageButton(this.owner, this.item as Item.Implementation, event.shiftKey);
   }
 
   /** Warns, naming what is held, when the other items in hands leave fewer than `needed` hands free. */

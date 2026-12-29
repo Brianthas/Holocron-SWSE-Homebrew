@@ -63,7 +63,7 @@
           <div class="acts">
             {{#if attack}}<span class="hit{{#if attack.typed}} typed{{/if}}">{{> box attack}}</span>
             <span class="dmg{{#if damage.typed}} typed{{/if}}"><input type="text" class="box" id="{{@root.rootId}}-d-{{id}}" data-damage="{{id}}" value="{{damage.value}}" aria-label="{{name}} damage" autocomplete="off"></span>{{else}}<span class="hint">Floating, with Kinetic Combat</span>{{/if}}
-            <button type="button" class="btn go" data-action="attack" data-item-id="{{id}}">Attack</button><button type="button" class="btn" data-action="damage" data-item-id="{{id}}">Damage</button>
+            <button type="button" class="btn go" data-action="attack" data-item-id="{{id}}" data-tooltip="Rolls at once (Shift: choose what counts)">Attack</button><button type="button" class="btn" data-action="damage" data-item-id="{{id}}" data-tooltip="Rolls a normal hit (Shift: choose what counts, or a critical)">Damage</button>
             <span class="kind tip" data-tooltip-html="{{tooltip}}">parts</span>
             {{#if attack}}{{> back attack path=(concat "system.npc.typed." attack.key)}}{{> now attack}}{{> back damage path=(concat "system.npc.typedDamage." id)}}{{> now damage}}{{/if}}
           </div>

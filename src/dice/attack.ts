@@ -1,9 +1,8 @@
-import { dialogWindow } from "../apps/window.ts";
 import { DAMAGE_TYPES, WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackOutcome, type Outcome } from "../rules/damage.ts";
 import { reactionFor, type ReactionKind } from "../rules/dueling.ts";
-import { withDice } from "../rules/attacks.ts";
+import { damageOf, damageRows, type DamageRows } from "../rules/roll-rows.ts";
 import { nextAttackBuffs, spendNextAttack, unarmedBuffs, type BuffFlag } from "./buffs.ts";
 import { attackAgainst, defenseAgainst, denialsUsed, dexterityLost, spendDenials } from "./against.ts";
 import { kineticOf } from "../kinetic/sabers.ts";
@@ -52,7 +51,12 @@ export interface AttackFlag {
   /** What this attack used (Battle Strike, a denied Dexterity bonus), by power, and the dice they add to its damage. */
   buffs?: string[];
   buffDice?: string[];
+  /** The damage half of the attack's popup as it was left, which the damage card rolls (apps/roll-popup.ts). */
+  damage?: DamageRows;
 }
+
+/** What an attack's popup was left at. `parts` is the attack bonus with Flanking in it, `twice` a Force Point spent for 2d20. */
+export interface AttackChoices { parts: Breakdown; damage: DamageRows; opportunity: boolean; flanking: boolean; twice: boolean }
 
 /**
  * A Force power's attack (config/power-strikes.ts), at the band reached: the attack term, 2d20 keep
@@ -127,22 +131,24 @@ const userTargets = (): TokenDocument.Implementation[] => [...game.user.targets]
  * bonuses apply, the card is tagged, and in combat it counts against the round (dice/opportunity.ts).
  * `floating` makes it the attack of a saber up with Kinetic Combat (kinetic/direct-sabers.ts): its own few
  * bonuses, no Force power waiting for the character's next attack, and `twice` spends a Force Point for
- * 2d20. Any other melee attack takes the Flanking switch (dice/flanking.ts).
+ * 2d20. Any other melee attack takes the Flanking switch (dice/flanking.ts). `choices` are what the
+ * attack's popup was left at, in place of the switches and the bonus worked out here.
  */
 export async function rollAttack(
   actor: Actor.Implementation, weapon: Item.Implementation,
-  { targets: chosen, redirectFrom, strike, opportunity = false, floating }: {
+  { targets: chosen, redirectFrom, strike, opportunity: switched = false, floating, choices }: {
     targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation; strike?: StrikeFlag; opportunity?: boolean;
-    floating?: { flanks: boolean; twice: boolean };
+    floating?: { flanks: boolean; twice: boolean }; choices?: AttackChoices;
   } = {},
 ): Promise<ChatMessage.Implementation | null> {
-  const system = actor.system as CharacterModel;
+  const system = actor.system as CharacterModel, opportunity = choices?.opportunity ?? switched;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string };
   const flanking = floating ? saberFlanking(floating.flanks) : redirectFrom ? [] : flankingTerms(actor, data.category);
   const extra = [...(strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : []), ...flanking];
-  const parts = floating ? system.floatingAttackFor(data, [...flanking, ...kineticPoint(kineticOf(actor)?.point === true)]) : redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
+  const flanked = choices ? choices.flanking : flanking.length > 0;
+  const parts = choices ? choices.parts : floating ? system.floatingAttackFor(data, [...flanking, ...kineticPoint(kineticOf(actor)?.point === true)]) : redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
   const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
-  const twice = floating?.twice === true && system.forcePoints.value > 0;
+  const twice = (floating ?? choices)?.twice === true && system.forcePoints.value > 0;
   const keepHigher = strike?.keepHigher === true || twice;
   const formula = labelledFormula(keepHigher ? "2d20kh" : "1d20", parts);
   const entry = rollsAtTable(actor) ? await askCheckEntry(`${title}: attack`, keepHigher, parts.total) : "foundry";
@@ -180,7 +186,7 @@ export async function rollAttack(
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: natural === 20, targets, formula, reaction,
     category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}), ...(opportunity ? { opportunity } : {}),
-    ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}),
+    ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
   };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
@@ -190,7 +196,7 @@ export async function rollAttack(
     // #renderRollContent), so the card carries the roll's HTML itself.
     content: await cardHtml(title, [
       data.category === "melee" ? "Melee" : "Ranged", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(opportunity ? ["Attack of Opportunity"] : []),
-      ...(floating ? [KINETIC_COMBAT] : []), ...(flanking.length ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
+      ...(floating ? [KINETIC_COMBAT] : []), ...(flanked ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
     ], roll),
     flags: { holocron: { attack: flag } },
   } as never);
@@ -204,21 +210,25 @@ export async function rollAttack(
 }
 
 /**
- * Asks whether a damage roll with no attack card behind it is a critical (mockup 2; v1.4.8 of the
- * fork). Null when closed.
+ * A weapon's damage as rows, for its popup and its roll. From an attack card (`attack`): the rows its popup was
+ * left at, or without one what the card records, a Force power's band and dice included. With no card, the
+ * character's switches and the unarmed buffs active now, and with `next` the ones the next attack uses (Battle
+ * Strike). `system` is the weapon's owner's.
  */
-export async function askCritical(name: string): Promise<boolean | null> {
-  const result = await foundry.applications.api.DialogV2.wait({
-    renderOptions: dialogWindow(),
-    window: { title: `${name}: damage only` },
-    content: "<p>No attack roll here, so which was it?</p>",
-    buttons: [
-      { action: "normal", label: "Normal", default: true, callback: () => "normal" },
-      { action: "crit", label: "Critical", callback: () => "crit" },
-    ],
-    rejectClose: false,
-  } as never) as unknown;
-  return result === "normal" ? false : result === "crit" ? true : null;
+export function damageRowsFor(
+  actor: Actor.Implementation, system: CharacterModel, data: WeaponData, name: string, { attack, opportunity = false, next = false }: { attack?: AttackFlag | undefined; opportunity?: boolean; next?: boolean } = {},
+): DamageRows {
+  if (attack?.damage) return attack.damage;
+  if (attack?.floating) return damageRows(system.floatingDamageFor(data), name);
+  const strike = attack?.strike, seizes = attack ? attack.opportunity === true : opportunity;
+  const damage = system.damageFor(data, {
+    opportunity: seizes, ...(strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {}),
+  });
+  const buffs = (next ? nextAttackBuffs(actor, data.category) : []).map((e) => e.getFlag("holocron", "powerBuff") as BuffFlag), lasting = unarmedBuffs(actor, data);
+  const more = attack ? (attack.buffDice ?? []).map((dice) => ({ label: "Force power", dice }))
+    : [...buffs.flatMap((b) => (b.dice ? [{ label: b.name, dice: b.dice }] : [])), ...lasting.dice.map((dice, i) => ({ label: lasting.names[i] ?? "", dice }))];
+  return damageRows(damage, name, [...system.weaponExtraDice(data, seizes), ...(strike?.dice ? [{ label: strike.power, value: strike.dice }] : [])],
+    [...(strike?.otherDice ? [{ label: strike.power, dice: strike.otherDice }] : []), ...more]);
 }
 
 /**
@@ -226,27 +236,22 @@ export async function askCritical(name: string): Promise<boolean | null> {
  * result doubled on a critical (rulings.md, Combat). From an attack card the rows follow that card's
  * results; otherwise they are the current targets, at full damage. `damageFrom` computes the damage
  * from another character: a redirected bolt deals its shooter's damage, dice and modifiers.
- * `opportunity` is read off the attack card when there is one.
+ * `opportunity` is read off the attack card when there is one. `rows` are what the damage's popup was left at.
  */
 export async function rollDamage(
   actor: Actor.Implementation, weapon: Item.Implementation,
-  { crit = false, attack = null, damageFrom, opportunity = false }: {
-    crit?: boolean; attack?: ChatMessage.Implementation | null; damageFrom?: Actor.Implementation; opportunity?: boolean;
+  { crit = false, attack = null, damageFrom, opportunity = false, rows }: {
+    crit?: boolean; attack?: ChatMessage.Implementation | null; damageFrom?: Actor.Implementation; opportunity?: boolean; rows?: DamageRows;
   } = {},
 ): Promise<ChatMessage.Implementation | null> {
   const system = (damageFrom ?? actor).system as CharacterModel;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string; halfOnMiss?: boolean };
   const attackFlag = attack?.getFlag("holocron", "attack") as AttackFlag | undefined;
   const strike = attackFlag?.strike;
-  const damage = attackFlag?.floating ? system.floatingDamageFor(data) : system.damageFor(data, {
-    opportunity: attackFlag ? attackFlag.opportunity === true : opportunity,
-    ...(strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {}),
-  });
-  // From an attack card, the buff dice it recorded; with no card, the unarmed buffs active now.
-  const buffDice = attackFlag ? attackFlag.buffDice ?? [] : unarmedBuffs(actor, data).dice;
+  const damage = damageOf(rows ?? damageRowsFor(actor, system, data, weapon.name, { attack: attackFlag, opportunity }));
   return postDamage(actor, {
     name: strike ? attackFlag.weapon : weapon.name,
-    formula: [...(strike?.otherDice ? [strike.otherDice] : []), ...buffDice].reduce(withDice, damage.formula),
+    formula: damage.formula,
     modifier: damage.flat.total, crit, type: damageTypeOf(data), group: data.group,
     halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),

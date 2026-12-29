@@ -9,6 +9,8 @@
 // the previous run's are listed and deleted by id before new ones are made.
 
 (async () => {
+/** Shift+click, which rolls a character's attack or damage without its popup (roll-popup.page.js has the popup). */
+const rollNow = (el) => el?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
@@ -93,7 +95,7 @@ const during = await shows(["-2", "-2", "-2", "-2"]);
 check("with Dual Weapon Mastery I it is -3; started, every attack goes from +1 to -2", mastery === "2 attacks at -3" && same(during, ["-2", "-2", "-2", "-2"]), { mastery, during });
 
 const posted = once("createChatMessage");
-click(sheet.element.querySelector(`[data-action="attack"][data-item-id="${idOf("Shotosaber")}"]`));
+rollNow(sheet.element.querySelector(`[data-action="attack"][data-item-id="${idOf("Shotosaber")}"]`));
 const flag = (await posted).getFlag("holocron", "attack");
 check("the Shotosaber's Attack button rolls at -2, with the full attack named in the roll", flag.bonus === -2 && flag.formula.includes("- 3[Full Attack]"), { bonus: flag.bonus, formula: flag.formula });
 

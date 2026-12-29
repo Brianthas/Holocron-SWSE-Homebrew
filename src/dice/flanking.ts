@@ -6,7 +6,7 @@ import { opportunities } from "./opportunity.ts";
  * player sets it with a switch; nothing reads positions. A world setting takes the switch away.
  */
 const SETTING = "flanking";
-const TERM: Modifier = untyped("Flanking", 2);
+export const FLANKING: Modifier = untyped("Flanking", 2);
 
 export const flankingUsed = (): boolean => game.settings.get("holocron", SETTING);
 
@@ -36,7 +36,7 @@ export function clickFlanking(actor: Actor.Implementation): void {
 
 /** What the switch adds to an attack of this category now. */
 export const flankingTerms = (actor: Actor.Implementation, category: string): Modifier[] =>
-  (category === "melee" && flankingSwitch(actor) ? [TERM] : []);
+  (category === "melee" && flankingSwitch(actor) ? [FLANKING] : []);
 
 /** What a floating saber's own switch adds (apps/direct-sabers.ts). */
-export const saberFlanking = (flanks: boolean): Modifier[] => (flanks && flankingUsed() ? [TERM] : []);
+export const saberFlanking = (flanks: boolean): Modifier[] => (flanks && flankingUsed() ? [FLANKING] : []);

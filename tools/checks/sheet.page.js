@@ -8,6 +8,8 @@
 //   Galactic Basic, Huttese, or Ryl (episode-vii, Languages table).
 
 (async () => {
+/** Shift+click, which rolls a character's attack or damage without its popup (roll-popup.page.js has the popup). */
+const rollNow = (el) => el?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
   return JSON.stringify({ refused: `world ${game.world.id}, system ${game.system.id}` });
 }
@@ -157,7 +159,7 @@ check("tabs: Play first; Build shows WIS 10 and the language tier; Notes holds t
 // Attack posts a card.
 {
   const posted = once("createChatMessage");
-  el().querySelector('.list-row [data-action="attack"]').click();
+  rollNow(el().querySelector('.list-row [data-action="attack"]'));
   const message = await posted;
   // Core leaves a roll out of a card with content of its own, so the card must carry it.
   const shownTotal = (await message.renderHTML()).querySelector(".dice-total")?.textContent.trim();
@@ -862,7 +864,7 @@ check("pinning: the Blaster Pistol's pin, a right-click on Defensive Stance, and
 
 const chip = (id) => el().querySelector(`[data-list="pins"] [data-pin-id="${id}"]`);
 let card = nextMessage();
-chip(pistol.id).click();
+rollNow(chip(pistol.id));
 const chipAttack = await card;
 await act(`[data-list="pins"] [data-pin-id="stance"]`, "createActiveEffect");
 const stanceFromChip = actor.effects.some((e) => e.statuses.has("defensiveStance"));

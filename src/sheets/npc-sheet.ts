@@ -527,14 +527,14 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
 
   /* Attacks */
 
-  static async #attack(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+  static async #attack(this: NpcSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const weapon = weaponOf(this.#actor, target.dataset["itemId"] ?? "");
-    if (weapon) await attackButton(this.#actor, weapon);
+    if (weapon) await attackButton(this.#actor, weapon, event.shiftKey);
   }
 
-  static async #damage(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+  static async #damage(this: NpcSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const weapon = weaponOf(this.#actor, target.dataset["itemId"] ?? "");
-    if (weapon) await damageButton(this.#actor, weapon);
+    if (weapon) await damageButton(this.#actor, weapon, event.shiftKey);
   }
 
   /** Every natural weapon once, each of several, with no penalty (core rulebook, page 274). */
