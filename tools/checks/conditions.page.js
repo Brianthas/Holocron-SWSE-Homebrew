@@ -166,6 +166,21 @@ try {
   await actor.update({ "system.hp.value": 30 });
   await until(() => !actor.effects.size);
   check("healed, it is not", same(await now(), up), { now: await now() });
+
+  // "You must be conscious and not helpless in order to Second Wind."
+  await actor.update({ "system.hp.value": 10, "system.secondWind.value": 1 });
+  const wind = () => el().querySelector('[data-action="secondWind"]'), winds = {};
+  await until(() => wind() && !wind().disabled);
+  winds.none = wind().disabled;
+  for (const id of ["helpless", "unconscious", "prone"]) {
+    await toggle(id);
+    await now();
+    winds[id] = wind().disabled;
+    if (winds[id]) wind().click();
+    await toggle(id);
+    await now();
+  }
+  check("Second Wind waits while Helpless or Unconscious, and not while Prone", same(winds, { none: false, helpless: true, unconscious: true, prone: false }) && actor.system.secondWind.value === 1 && actor.system.hp.value === 10, winds);
 } finally {
   await actor.sheet.close();
   await actor.delete();

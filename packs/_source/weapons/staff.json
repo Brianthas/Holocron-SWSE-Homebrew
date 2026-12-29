@@ -16,6 +16,8 @@
     "hands": "either",
     "thrown": false,
     "halfOnMiss": false,
+    "halfAtFive": false,
+    "burst": 0,
     "area": false,
     "double": true,
     "reducesDual": false,

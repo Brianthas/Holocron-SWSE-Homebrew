@@ -132,6 +132,30 @@ check("Charisma for the attack carries the damage with it; Intelligence for the 
   && !sheet.element.querySelector(`${ATTACK_ABILITY} option[value="con"]`), { cha, int });
 enter(sheet, DAMAGE_ABILITY, "");
 await until(() => saber.system.damageAbility === "");
+
+// "This effect only works on weapons wielded single handed": two sabers, one in each hand, both count.
+const fencing = await (async () => { const p = game.packs.get("holocron.talents"); return (await p.getDocument(p.index.getName("Noble Fencing Style")._id)).toObject(); })();
+const [style, second] = [(await actor.createEmbeddedDocuments("Item", [fencing]))[0], (await actor.createEmbeddedDocuments("Item", [{ ...embed("weapons/lightsaber"), name: "Second Saber" }]))[0]];
+const were = saber.system.carry;
+await actor.updateEmbeddedDocuments("Item", [{ _id: saber.id, "system.carry": "hands" }, { _id: second.id, "system.carry": "hands" }]);
+await until(() => playRow("Second Saber"));
+const other = await open("Second Saber");
+enter(other, ATTACK_ABILITY, "cha");
+await until(() => cards(other).attack === "+6" && cards(sheet).attack === "+6");
+const pair = [cards(sheet), cards(other)];
+await other.close();
+await second.delete();
+press(sheet, '[data-action="setGrip"][data-value="two"]');
+await until(() => cards(sheet).attack === "+5");
+const twoHanded = { ...cards(sheet), barred: sheet.element.querySelector(`${ATTACK_ABILITY} option[value="cha"]`).disabled, hint: squash(sheet.element).includes("Noble Fencing Style is for a weapon in one hand"), kept: saber.system.attackAbility };
+press(sheet, '[data-action="setGrip"][data-value="one"]');
+await until(() => cards(sheet).attack === "+6");
+const inOne = cards(sheet);
+check("Noble Fencing Style: Charisma for attack and damage with a saber in each hand, not with one saber in two hands, and again back in one",
+  pair.every((p) => p.attack === "+6" && p.damageTerms.startsWith("+3 (CHA)")) && twoHanded.attack === "+5" && twoHanded.damageTerms.startsWith("+4 (STR x2 (2))") && twoHanded.barred && twoHanded.hint && twoHanded.kept === "cha" && inOne.attack === "+6",
+  { pair, twoHanded, inOne });
+await style.delete();
+await saber.update({ "system.carry": were });
 enter(sheet, ATTACK_ABILITY, "");
 await until(() => cards(sheet).attack === "+7");
 await actor.update({ "system.abilities.str.base": 20 });

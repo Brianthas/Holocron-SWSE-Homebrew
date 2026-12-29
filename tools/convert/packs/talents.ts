@@ -222,6 +222,14 @@ export function talentTreeGroups(): Map<string, Set<string>> {
   return groups;
 }
 
+/** Text of the fork's put in the words of rulings.md (Attacks). */
+const REWORDED: Record<string, [string, string]> = {
+  "Noble Fencing Style": [
+    "<p>This talent now applies to both attack AND damage rolls (not attack-only), and is selected as a per-attack toggle rather than automatic. It works only on a weapon wielded single-handed.</p>",
+    "<p>Charisma counts for damage as well as attack. Choose it as the weapon's attack ability. It works only on a weapon held in one hand; with a weapon in each hand it works on both.</p>",
+  ],
+};
+
 export function convertTalents(report: Report): OutputDoc[] {
   const all = readPack(PACK);
   const folders = new Map(all.filter((d) => String(d["_key"]).startsWith("!folders!")).map((f) => [f._id, f.name]));
@@ -260,6 +268,11 @@ export function convertTalents(report: Report): OutputDoc[] {
 
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
+    const reworded = REWORDED[doc.name];
+    if (reworded) {
+      if (!cleaned.html.includes(reworded[0])) report.problem(PACK, doc, "the text to reword is not there");
+      cleaned.html = cleaned.html.replace(reworded[0], () => reworded[1]);
+    }
     const name = plainName(doc.name, folder);
     if (name !== doc.name) report.note("shared names", `${name}: ${treeName(folder)}`);
     const tree = treeName(folder);

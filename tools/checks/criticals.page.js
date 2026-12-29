@@ -141,6 +141,67 @@ try {
   check("the card says who is in the area, and a reroll to a 20 keeps to the same: a critical on the first target alone",
     same(first, [["Hit", null], ["Hit", "In the area"]]) && same(rerolled, [["Critical", null], ["Hit", "In the area"]]), { first, rerolled });
 
+  // "When attacking a square there is a -5 penalty and must hit DC 10. Natural 20s always hit but do not provide a critical effect."
+  const said = (m) => [...m.querySelectorAll(".card-title .tag, .tags .tag")].map(text);
+  const asked = async (item, natural, ticks, ...at) => {
+    target(...at);
+    click(button("attack", item));
+    await until(() => popup()?.querySelector('button[type="submit"]'));
+    await settle();
+    const rows = () => Object.fromEntries([...popup().querySelectorAll('[data-section="attack"] .roll-row')].filter((r) => ["Burst", "At a square", "Half damage on a miss"].includes(text(r.querySelector("b"))))
+      .map((r) => [text(r.querySelector("b")), r.querySelector("input").checked]));
+    const bonus = () => Number(/([+-]\d+)$/.exec(text(popup().querySelector('button[type="submit"]')))[1]);
+    const opened = { rows: rows(), bonus: bonus() };
+    for (const name of ticks) {
+      const was = bonus();
+      [...popup().querySelectorAll('[data-section="attack"] .roll-row')].find((r) => text(r.querySelector("b")) === name).querySelector("input").click();
+      await until(() => JSON.stringify(rows()) !== JSON.stringify(opened.rows) || bonus() !== was, 1500);
+      await settle();
+    }
+    const set = { rows: rows(), bonus: bonus(), range: /A critical on/.test(text(popup())) };
+    force(natural);
+    const attack = await posted("attack", () => popup().querySelector('button[type="submit"]').click());
+    CONFIG.Dice.randomUniform = realUniform;
+    await until(() => !popup());
+    const flag = attack.getFlag("holocron", "attack"), card = live(attack), press = card.querySelector('[data-hc="damage"]'), tags = said(card.closest(".message"));
+    const result = { total: flag.total, reaction: flag.reaction, word: text(card.querySelector(".word")), under: text(card.querySelector(".out")), press: text(press), targets: flag.targets.map((t) => t.outcome), tags };
+    const damage = await posted("damage", () => click(press)), dealt = damage.getFlag("holocron", "damage");
+    const lines = [...live(damage).querySelectorAll(".dmg-row:not(.sel-row)")].map((r) => [text(r.querySelector(".result")), Number(text(r.querySelector(".dmg-final")))]);
+    return { opened, set, ...result, lines, rolled: dealt.total, crit: dealt.crit };
+  };
+  const [cannon, assault] = await sniper.createEmbeddedDocuments("Item", [await fromPack("weapons", "Repeating Cannon"), await fromPack("weapons", "Assault Cannon")]).then((made) => ["Repeating Cannon", "Assault Cannon"].map((n) => made.find((i) => i.name === n)));
+  await until(() => button("attack", assault));
+
+  const near = await asked(grenade, 8, [], easy), spread = await asked(grenade, 12, [], easy, hard);
+  check("a Grenade's popup offers Burst and At a square: both off on one target, the burst on with two, for -5",
+    same(near.opened.rows, { Burst: false, "At a square": false }) && same(spread.opened.rows, { Burst: true, "At a square": false }) && spread.opened.bonus === near.opened.bonus - 5
+    && spread.total === 12 + spread.opened.bonus && spread.tags.includes("Burst") && !near.tags.includes("Burst"), { near, spread });
+  const plus = near.opened.bonus - 5, at = (total) => total - plus;
+  const square = { under: await asked(grenade, at(9), ["At a square"], easy, hard), ten: await asked(grenade, at(10), ["At a square"], easy, hard), over: await asked(grenade, 13, ["At a square"], easy, hard), twenty: await asked(grenade, 20, ["At a square"], down, hard) };
+  const half = (r) => Math.floor(r.rolled / 2);
+  check("at a square there is one -5, not two, and the burst's row is gone",
+    Object.values(square).every((s) => same(s.set.rows, { "At a square": true }) && s.set.bonus === plus && !s.set.range && s.tags.includes("At a square")), { plus, square });
+  check("a total of 9 misses the square and nobody takes damage; at 10 each Reflex Defense is compared, a miss for half",
+    square.under.total === 9 && same(square.under.targets, ["wide", "wide"]) && same(square.under.lines, [["Miss", 0], ["Miss", 0]])
+    && square.ten.total === 10 && square.ten.targets[1] === "miss" && square.ten.lines[1][1] === half(square.ten)
+    && same(square.over.targets, ["hit", "miss"]) && same(square.over.lines, [["Hit", square.over.rolled], ["Miss", half(square.over)]]), square);
+  check("a natural 20 at a square hits everyone, a Reflex Defense out of reach and a Dying creature included, with no critical",
+    same(square.twenty.targets, ["hit", "hit"]) && square.twenty.press === "Roll damage" && !square.twenty.crit && same(square.twenty.lines, [["Hit", square.twenty.rolled], ["Hit", square.twenty.rolled]]), square.twenty);
+  const empty = { hit: await asked(grenade, 13, ["At a square"]), miss: await asked(grenade, 2, ["At a square"]), twenty: await asked(grenade, 20, ["At a square"]) };
+  check("with nobody targeted the card says whether the square was hit",
+    same(Object.values(empty).map((e) => e.word), ["Hit", "Miss", "Hit"]) && /At a square, DC 10/.test(empty.hit.under) && empty.twenty.press === "Roll damage", empty);
+  const bolts = { one: await asked(cannon, 12, [], easy), burst: await asked(cannon, 20, [], easy, hard), assault: await asked(assault, 5, [], hard), chosen: await asked(assault, 5, ["Half damage on a miss"], hard) };
+  check("a Repeating Cannon's shot can be deflected and its burst cannot; a 20 with the burst is a critical on the first target alone",
+    bolts.one.reaction === "Deflect" && bolts.burst.reaction === null && bolts.burst.opened.bonus === bolts.one.opened.bonus - 5 && same(bolts.burst.targets, ["crit", "hit"]), bolts);
+  check("an Assault Cannon deals nothing on a miss, or half with its choice, for -5",
+    same(bolts.assault.opened.rows, { "Half damage on a miss": false }) && same(bolts.assault.lines, [["Miss", 0]]) && bolts.chosen.set.bonus === bolts.assault.opened.bonus - 5 && same(bolts.chosen.lines, [["Miss", half(bolts.chosen)]]), bolts);
+  // Shift, with no popup: the burst counts on two targets, as in the popup.
+  target(easy, hard);
+  force(12);
+  const quick = await posted("attack", () => click(button("attack", cannon), { shiftKey: true }));
+  CONFIG.Dice.randomUniform = realUniform;
+  check("Shift+click on two targets takes the burst's -5 too", quick.getFlag("holocron", "attack").bonus === bolts.burst.opened.bonus && said(live(quick).closest(".message")).includes("Burst"), { bonus: quick.getFlag("holocron", "attack").bonus });
+
   // Tae-Jitsu Training: the popup's row has the die that is rolled.
   const fist = async (natural) => {
     target(easy);

@@ -38,6 +38,10 @@ export const stopped = (all: ReadonlySet<string>): string | null =>
 export const cannotReact = (all: ReadonlySet<string>): string | null =>
   first(all, { dead: "Dead", unconscious: "Unconscious", helpless: "Helpless", pinned: "Pinned", [STANCE]: "Defensive Stance" });
 
+/** What keeps a character from Second Wind, or null: "You must be conscious and not helpless in order to Second Wind" (episode-vii, Healing). */
+export const cannotWind = (all: ReadonlySet<string>): string | null =>
+  first(all, { dead: "Dead", dying: "Dying", unconscious: "Unconscious", helpless: "Helpless" });
+
 /**
  * The attacker's own penalties. Prone: "-5 penalty on melee attack rolls" (core rulebook, page 161).
  * Grabbed: "-2 penalty on attack rolls unless it uses a natural weapon or a light weapon" (page 153);

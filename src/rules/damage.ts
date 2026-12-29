@@ -3,8 +3,10 @@
  * Pure: the chat cards read the live documents and pass plain values in.
  */
 
-/** How an attack card judged one target, or how a damage card was told to treat it. */
-export type Outcome = "hit" | "crit" | "miss" | "nodefense" | "untargeted" | "selected" | "half" | "deflected" | "willing";
+import { hitsSquare } from "./area.ts";
+
+/** How an attack card judged one target, or how a damage card was told to treat it. `wide`: in the area of an attack that missed its square. */
+export type Outcome = "hit" | "crit" | "miss" | "wide" | "nodefense" | "untargeted" | "selected" | "half" | "deflected" | "willing";
 
 /**
  * A natural 20 always hits and is a critical; a natural 1 always misses (rulings.md, Combat).
@@ -13,10 +15,17 @@ export type Outcome = "hit" | "crit" | "miss" | "nodefense" | "untargeted" | "se
  * Natural 20 and still miss the target, you do not score a Critical Hit"), by `margin` over Reflex Defense (Tempered
  * Aggression), and on a Dying target ("Attacks against a Dying character are considered critical hits", episode-vii).
  * `caught`: in the area of an attack aimed at another creature, where no hit is a critical (rulings.md, Combat).
+ * `square`: the attack's own total, when it is made at a square. That must hit first (rules/area.ts); then a natural 20
+ * hits everyone in the area, any other roll is compared to each Reflex Defense, and nothing is a critical.
  */
 export function attackOutcome(
-  natural: number, total: number, reflex: number | null, { from = 20, margin, dying = false, caught = false }: { from?: number; margin?: number | undefined; dying?: boolean | undefined; caught?: boolean | undefined } = {},
-): "hit" | "crit" | "miss" | "nodefense" {
+  natural: number, total: number, reflex: number | null, { from = 20, margin, dying = false, caught = false, square }: { from?: number; margin?: number | undefined; dying?: boolean | undefined; caught?: boolean | undefined; square?: number | undefined } = {},
+): "hit" | "crit" | "miss" | "wide" | "nodefense" {
+  if (square !== undefined) {
+    if (!hitsSquare(natural, square)) return "wide";
+    if (natural !== 20 && reflex === null) return "nodefense";
+    return natural === 20 || total >= (reflex ?? 0) ? "hit" : "miss";
+  }
   if (natural === 20) return caught ? "hit" : "crit";
   if (natural === 1) return "miss";
   if (reflex === null) return "nodefense";
@@ -27,10 +36,10 @@ export function attackOutcome(
 
 /**
  * Whether an attack's damage is a critical's: on a natural 20, on a critical against any target, and from the
- * natural roll `from` up with nothing to compare it to, since it is one if it hits.
+ * natural roll `from` up with nothing to compare it to, since it is one if it hits. Never at a square.
  */
-export const isCritical = (natural: number, from: number, outcomes: readonly Outcome[]): boolean =>
-  natural === 20 || outcomes.includes("crit") || (natural >= from && outcomes.every((o) => o === "nodefense"));
+export const isCritical = (natural: number, from: number, outcomes: readonly Outcome[], square = false): boolean =>
+  !square && (natural === 20 || outcomes.includes("crit") || (natural >= from && outcomes.every((o) => o === "nodefense")));
 
 /** The GM's line under a target: the margin, or the die that decided it. */
 export function marginText(reflex: number | null, total: number, natural: number): string {
@@ -68,6 +77,7 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
   if (outcome === "deflected") return { n: 0, chips: [{ text: "Dueling Stance: negated" }] };
   // A willing creature only moved by Move Object takes none of its damage (Bryan, 2026-12-09).
   if (outcome === "willing") return { n: 0, chips: [{ text: "Willing: no damage" }] };
+  if (outcome === "wide") return { n: 0, chips: [{ text: "Missed the square: no damage" }] };
   if (outcome === "miss" && !roll.halfOnMiss) return { n: 0, chips: [{ text: "Miss: no damage" }] };
   if (outcome === "hit" && n !== roll.total) chips.push({ text: `No critical (${roll.total} to ${n})` });
   if (outcome === "miss" || outcome === "half") {

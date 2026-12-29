@@ -181,6 +181,17 @@ async function migrateSpeciesFeats(): Promise<void> {
   }
 }
 
+/** Migration 14: copies of the weapons with a burst, or with half damage on a miss for a -5, take that from the compendium, by name. */
+async function migrateBursts(): Promise<void> {
+  interface Fields { burst: number; halfAtFive: boolean }
+  const index = await game.packs?.get("holocron.weapons")?.getIndex({ fields: ["system.burst", "system.halfAtFive"] } as never) ?? [];
+  const now = new Map([...index].map((e) => [e.name, (e as unknown as { system: Fields }).system] as const).filter(([, s]) => s.burst > 0 || s.halfAtFive));
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const s = item.type === "weapon" ? now.get(item.name) : undefined;
+    return s ? [{ _id: item.id, system: { burst: s.burst, halfAtFive: s.halfAtFive } }] : [];
+  }));
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -196,6 +207,7 @@ const MIGRATIONS: Migration[] = [
   { version: 11, label: "weapons that lower the two-weapon penalty", run: migrateReducesDual },
   { version: 12, label: "abilities and skills that stand in for others", run: migrateSwaps },
   { version: 13, label: "bonus feats of species", run: migrateSpeciesFeats },
+  { version: 14, label: "bursts of weapons", run: migrateBursts },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

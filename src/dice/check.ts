@@ -3,6 +3,7 @@ import { SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isCombatant } from "../data/actor/kinds.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
+import { cannotWind } from "../rules/conditions.ts";
 import { firstAidDc, firstAidTo, healingSkill, healTo } from "../rules/resources.ts";
 import { highest } from "../rules/swaps.ts";
 import { cardHtml, chatMode, labelledFormula } from "./attack.ts";
@@ -111,12 +112,12 @@ export async function checkDialog(actor: Actor.Implementation, key: SkillKey): P
 
 /**
  * Second Wind (episode-vii: a Swift Action, in or out of combat, regardless of hit points, while
- * conscious): uses one, rolls the healing (the highest Hit Die + CON + level + healing received) and
+ * conscious and not helpless): uses one, rolls the healing (the highest Hit Die + CON + level + healing received) and
  * heals up to the maximum.
  */
 export async function useSecondWind(actor: Actor.Implementation): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
-  if (system.secondWind.value < 1 || system.hpState === "dying" || system.hpState === "dead" || !system.healing.die) return null;
+  if (system.secondWind.value < 1 || system.hpState === "dying" || system.hpState === "dead" || cannotWind(system.conditions) || !system.healing.die) return null;
   const roll = await new Roll(labelledFormula(`1d${system.healing.die}`, system.healing.flat)).evaluate();
   const before = system.hp.value;
   const after = healTo(before, roll.total ?? 0, system.hpMax.total);

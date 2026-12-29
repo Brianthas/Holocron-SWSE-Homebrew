@@ -113,8 +113,8 @@ describe("armor and DT+5 (rulings.md, Combat; house armor table)", () => {
 
 describe("the abilities a weapon uses (episode-vii, Weapons)", () => {
   const mods = (str: number, dex: number) => ({ str, dex, con: 9, int: 5, wis: 6, cha: 7 });
-  const use = (weapon: object, m = mods(2, 4), ataru = false) => {
-    const { attack, damage, doubled } = weaponAbilities({ category: "melee", group: "lightsabers", ...weapon }, m, ataru);
+  const use = (weapon: object, m = mods(2, 4), ataru = false, noble = false) => {
+    const { attack, damage, doubled } = weaponAbilities({ category: "melee", group: "lightsabers", ...weapon }, m, ataru, noble);
     return [attack, damage, doubled];
   };
   it("takes the higher of STR and DEX for melee and thrown weapons, STR on a tie, and DEX for ranged", () => {
@@ -144,6 +144,13 @@ describe("the abilities a weapon uses (episode-vii, Weapons)", () => {
     expect(use({ category: "ranged", group: "heavyWeapons", damageAbility: "int" })).toEqual(["dex", "int", false]);
     expect(use({ hands: "two", attackAbility: "cha" })).toEqual(["cha", "cha", false]);
     expect(use({ hands: "two", attackAbility: "cha", damageAbility: "str" })).toEqual(["cha", "str", true]);
+  });
+  it("Noble Fencing Style: CHA for attack and damage in one hand, double weapons included, and STR x2 in two", () => {
+    const cha = { attackAbility: "cha", hands: "either" };
+    expect(use({ ...cha, grip: "one" }, mods(2, 4), false, true)).toEqual(["cha", "cha", false]);
+    expect(use({ attackAbility: "cha", hands: "one", double: true }, mods(2, 4), false, true)).toEqual(["cha", "cha", false]);
+    expect(use({ ...cha, grip: "two" }, mods(2, 4), false, true)).toEqual(["str", "str", true]);
+    expect(use({ hands: "two", attackAbility: "str", damageAbility: "cha" }, mods(2, 4), false, true)).toEqual(["str", "str", true]);
   });
 });
 

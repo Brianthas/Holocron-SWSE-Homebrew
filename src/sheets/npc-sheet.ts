@@ -23,6 +23,7 @@ import type { Breakdown } from "../rules/modifiers.ts";
 import { pointBuySpent } from "../rules/build.ts";
 import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, npcPointBuy, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
+import { cannotWind } from "../rules/conditions.ts";
 import { addItem, grantStartingFeat } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
@@ -135,7 +136,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       ],
       pools: s.hasClassLevels ? {
         points: s.forcePoints.value, pointsMax: s.forcePointsPerDay.total, destiny: s.destiny.value, destinyMax: s.destinyMax,
-        wind: s.secondWind.value > 0 && s.hpState !== "dying" && s.hpState !== "dead", windLabel: s.secondWind.value > 0 ? "Second Wind" : "Wind used",
+        wind: s.secondWind.value > 0 && s.hpState !== "dying" && s.hpState !== "dead" && !cannotWind(s.conditions), windLabel: s.secondWind.value > 0 ? "Second Wind" : "Wind used",
       } : null,
       effects: (actor.effects.contents as ActiveEffect.Implementation[]).filter((e) => !isHpState(e) && !e.disabled).map((e) => ({ id: e.id, name: e.name })),
       abilities: ABILITIES.map((a) => ({

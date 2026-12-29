@@ -2,6 +2,7 @@ import { askDamage } from "../apps/roll-popup.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isStatted } from "../data/actor/kinds.ts";
 import type { NpcModel } from "../data/actor/npc.ts";
+import { hitsSquare, SQUARE_DC } from "../rules/area.ts";
 import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
 import { denialExtends, denialOffer, denyDexterity, extendDenial } from "./against.ts";
 import { groupLabel, rollDamage, totalAgainst, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
@@ -35,7 +36,7 @@ interface Face { verdict?: Verdict; body: string }
 interface Judged { name: string; tone: Tone; word: string; why?: string; gm?: string }
 
 const OUTCOME_LABELS: Record<Outcome, [Tone, string]> = {
-  hit: ["hit", "Hit"], crit: ["crit", "Critical"], miss: ["miss", "Miss"], untargeted: ["", "Targeted"],
+  hit: ["hit", "Hit"], crit: ["crit", "Critical"], miss: ["miss", "Miss"], wide: ["miss", "Miss"], untargeted: ["", "Targeted"],
   nodefense: ["", "No defense set"], selected: ["", "Selected"], half: ["", "Half"], deflected: ["negated", "Negated"],
   willing: ["", "Willing"],
 };
@@ -88,10 +89,10 @@ function attackFace(message: ChatMessage.Implementation, flag: AttackFlag): Face
     const reaction = reactionTo(message.id ?? "", t.uuid);
     const [tone, word]: [Tone, string] = reaction?.success ? ["negated", reaction.kind === "Block" ? "Blocked" : "Deflected"] : t.outcome === "nodefense" ? ["", "vs Reflex"] : OUTCOME_LABELS[t.outcome];
     // A bonus against this target alone is not in the roll above: the line gives the total it makes.
-    return { name: t.name, tone, word, why: [t.caught ? "In the area" : "", t.why ? `${t.why}: ${totalAgainst(flag, t)}` : ""].filter(Boolean).join(", "), gm: `${marginText(t.reflex, totalAgainst(flag, t), flag.natural)}${t.reflexWhy ? ` (${t.reflexWhy})` : ""}` };
+    return { name: t.name, tone, word, why: [t.caught ? "In the area" : t.outcome === "wide" ? `Missed the square, DC ${SQUARE_DC}` : "", t.why ? `${t.why}: ${totalAgainst(flag, t)}` : ""].filter(Boolean).join(", "), gm: t.outcome === "wide" ? "" : `${marginText(t.reflex, totalAgainst(flag, t), flag.natural)}${t.reflexWhy ? ` (${t.reflexWhy})` : ""}` };
   });
-  const [tone, word]: [Tone, string] = flag.natural === 20 ? OUTCOME_LABELS.crit : flag.natural === 1 ? OUTCOME_LABELS.miss : ["", "vs Reflex"];
-  const verdict = judged.length ? sharedVerdict(judged) : { tone, word, sub: "No target", why: flag.crit && !tone ? "Critical if it hits" : "" };
+  const [tone, word]: [Tone, string] = flag.square ? OUTCOME_LABELS[hitsSquare(flag.natural, flag.total) ? "hit" : "wide"] : flag.natural === 20 ? OUTCOME_LABELS.crit : flag.natural === 1 ? OUTCOME_LABELS.miss : ["", "vs Reflex"];
+  const verdict = judged.length ? sharedVerdict(judged) : { tone, word, sub: flag.square ? `At a square, DC ${SQUARE_DC}` : "No target", why: flag.crit && !tone ? "Critical if it hits" : "" };
   const button = message.speakerActor?.isOwner === true ? `<div class="btns"><button type="button" class="btn primary" data-hc="damage" data-tooltip="Shift: choose what counts">${flag.crit ? "Roll critical damage" : "Roll damage"}</button></div>` : "";
   return { verdict, body: targetsHtml(judged.length > 1 ? judged.map((t) => targetHtml(t)) : []) + button };
 }

@@ -308,7 +308,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
   /**
    * This character's critical hits with a weapon (rules/criticals.ts).
-   * "Area Effects and Burst Effects can only crit on Natural 20" (episode-vii). A floating saber takes no feat or talent
+   * "Area Effects and Burst Effects can only crit on Natural 20 when targeting a character" (episode-vii; rules/area.ts). A floating saber takes no feat or talent
    * but Weapon Focus and Combat Reflexes (rulings.md, The Force).
    */
   criticalFor(weapon: WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean }): Critical<Modifier> {
@@ -322,7 +322,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   /** The abilities this character's attack and damage with the weapon use (src/rules/attacks.ts). */
   abilitiesFor(weapon: WieldedWeapon): ReturnType<typeof weaponAbilities> {
     const mods = Object.fromEntries(ABILITIES.map((a) => [a, this.scores[a].mod])) as Record<AbilityKey, number>;
-    return weaponAbilities(weapon, mods, this.hasFlag("ataru"));
+    const nobleFencing = this.parent.items.some((i) => i.type === "talent" && i.name === "Noble Fencing Style");
+    return weaponAbilities(weapon, mods, this.hasFlag("ataru"), nobleFencing);
   }
 
   /**

@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { CONDITIONS } from "../src/config/conditions.ts";
-import { attackOn, attackPenalties, cannotReact, conditionsOf, dexterityDenied, stopped } from "../src/rules/conditions.ts";
+import { attackOn, attackPenalties, cannotReact, cannotWind, conditionsOf, dexterityDenied, stopped } from "../src/rules/conditions.ts";
 
 const of = (...ids: string[]) => conditionsOf(ids);
 const term = (m: { label: string; value: number } | null) => m && [m.label, m.value];
@@ -36,6 +36,10 @@ describe("conditions", () => {
     const ids = [...CONDITIONS.map((c) => c.id), "dying", "dead", "staggered"];
     expect(ids.filter((id) => stopped(of(id)))).toEqual(["grabbed", "helpless", "immobilized", "pinned", "unconscious", "dying", "dead"]);
     expect(ids.filter((id) => cannotReact(of(id)))).toEqual(["defensiveStance", "helpless", "pinned", "unconscious", "dying", "dead"]);
+  });
+
+  it("Second Wind: \"You must be conscious and not helpless\" (episode-vii, Healing)", () => {
+    expect([...CONDITIONS.map((c) => c.id), "dying", "dead", "staggered"].filter((id) => cannotWind(of(id)))).toEqual(["helpless", "unconscious", "dying", "dead"]);
   });
 
   it("each picture of our own is in the build's files", () => {

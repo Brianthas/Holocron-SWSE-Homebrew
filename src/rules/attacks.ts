@@ -29,19 +29,21 @@ export interface WieldedWeapon {
  * of STR"; "Ranged weapons, including grenades, use DEX for attack and damage"; "Thrown weapons ...
  * may use STR or DEX". With Ataru a Lightsaber held in two hands may use DEX as well, twice for
  * damage. `legal` lists what the weapon takes by itself; `automatic` is the higher of those, STR on a
- * tie. A chosen DEX does not count while `dexBarred`. `doubled`: the damage adds its ability twice.
+ * tie. A chosen ability that is `barred` does not count: DEX in two hands, and CHA in two hands for one with Noble
+ * Fencing Style ("This effect only works on weapons wielded single handed"). `doubled`: the damage adds its ability twice.
  */
-export function weaponAbilities(weapon: WieldedWeapon, mods: Record<AbilityKey, number>, hasAtaru: boolean) {
+export function weaponAbilities(weapon: WieldedWeapon, mods: Record<AbilityKey, number>, hasAtaru: boolean, nobleFencing = false) {
   const melee = weapon.category === "melee";
   const twoHanded = melee && heldInTwo(weapon);
   const ataru = twoHanded && hasAtaru && weapon.group === "lightsabers";
   const dexBarred = twoHanded && !ataru;
   const legal: AbilityKey[] = dexBarred ? ["str"] : melee || weapon.thrown ? ["str", "dex"] : ["dex"];
   const automatic = legal.reduce((best, a) => (mods[a] > mods[best] ? a : best));
-  const chosen = (a = "") => (a && !(dexBarred && a === "dex") ? (a as AbilityKey) : null);
+  const barred: AbilityKey[] = [...(dexBarred ? ["dex" as const] : []), ...(twoHanded && nobleFencing ? ["cha" as const] : [])];
+  const chosen = (a = "") => (a && !barred.includes(a as AbilityKey) ? (a as AbilityKey) : null);
   const attack = chosen(weapon.attackAbility) ?? automatic;
   const damage = chosen(weapon.damageAbility) ?? attack;
-  return { twoHanded, ataru, dexBarred, legal, automatic, attack, damage, doubled: twoHanded && legal.includes(damage) };
+  return { twoHanded, ataru, dexBarred, barred, legal, automatic, attack, damage, doubled: twoHanded && legal.includes(damage) };
 }
 
 /** An attack roll's bonus: base attack bonus + the attack ability's modifier + bonuses (core rulebook p144). */

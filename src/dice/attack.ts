@@ -11,7 +11,7 @@ import { kineticOf } from "../kinetic/sabers.ts";
 import { KINETIC_COMBAT, kineticPoint } from "../rules/kinetic-combat.ts";
 import { flankingTerms, saberFlanking } from "./flanking.ts";
 import { spendOpportunity } from "./opportunity.ts";
-import { isAreaAttack } from "../rules/dueling.ts";
+import { areaChoice, areaRows, reachesArea, type AreaChoice, type AreaWeapon } from "../rules/area.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { withDice } from "../rules/attacks.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
@@ -58,12 +58,16 @@ export interface AttackFlag {
   /** What this attack used (Battle Strike, a denied Dexterity bonus), by power, and the dice they add to its damage. */
   buffs?: string[];
   buffDice?: BuffDice[];
+  /** Made at a square, not at a creature (rules/area.ts). */
+  square?: true;
+  /** Half damage on a miss was chosen for this attack. */
+  halfOnMiss?: true;
   /** The damage half of the attack's popup as it was left, which the damage card rolls (apps/roll-popup.ts). */
   damage?: DamageRows;
 }
 
-/** What an attack's popup was left at. `parts` is the attack bonus with Flanking in it, `criticalFrom` the lowest natural roll that is a critical, `twice` a Force Point spent for 2d20. */
-export interface AttackChoices { parts: Breakdown; criticalFrom: number; damage: DamageRows; opportunity: boolean; flanking: boolean; twice: boolean }
+/** What an attack's popup was left at. `parts` is the attack bonus with Flanking in it, `criticalFrom` the lowest natural roll that is a critical, `area` what the weapon's area was used for, `twice` a Force Point spent for 2d20. */
+export interface AttackChoices { parts: Breakdown; area: AreaChoice; criticalFrom: number; damage: DamageRows; opportunity: boolean; flanking: boolean; twice: boolean }
 
 /**
  * A Force power's attack (config/power-strikes.ts), at the band reached: the attack term, 2d20 keep
@@ -149,7 +153,7 @@ export const userTargets = (): TokenDocument.Implementation[] => [...game.user.t
  * bonuses apply, the card is tagged, and in combat it counts against the round (dice/opportunity.ts).
  * `floating` makes it the attack of a saber up with Kinetic Combat (kinetic/direct-sabers.ts): its own few
  * bonuses, no Force power waiting for the character's next attack, and `twice` spends a Force Point for
- * 2d20. Any other melee attack takes the Flanking switch (dice/flanking.ts). `choices` are what the
+ * 2d20. Any other melee attack takes the Flanking switch (dice/flanking.ts). A weapon with a burst uses it on more than one target. `choices` are what the
  * attack's popup was left at, in place of the switches and the bonus worked out here.
  */
 export async function rollAttack(
@@ -162,7 +166,10 @@ export async function rollAttack(
   const system = actor.system as CharacterModel, opportunity = choices?.opportunity ?? switched;
   const data = weapon.system as WeaponData & { damageTypes?: string[]; damageType?: string };
   const flanking = floating ? saberFlanking(floating.flanks) : redirectFrom ? [] : flankingTerms(actor, data.category);
-  const extra = [...(strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : []), ...flanking];
+  const attacked = (chosen ?? userTargets()).filter((token) => token.actor);
+  const w = data as WeaponData & AreaWeapon, plain = floating || redirectFrom || strike;
+  const spread = plain ? [] : areaRows(w, attacked.length).filter((r) => r.on), area = choices?.area ?? areaChoice(spread);
+  const extra = [...spread.map((r) => untyped(r.label, r.value)), ...(strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : []), ...flanking];
   const flanked = choices ? choices.flanking : flanking.length > 0;
   const parts = choices ? choices.parts : floating ? system.floatingAttackFor(data, [...flanking, ...kineticPoint(kineticOf(actor)?.point === true)]) : redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
   const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
@@ -175,11 +182,10 @@ export async function rollAttack(
   const natural = roll.dice[0]?.total ?? 0;
   const total = roll.total ?? 0;
 
-  const attacked = (chosen ?? userTargets()).filter((token) => token.actor);
   const critical = system.criticalFor(redirectFrom ? { category: "ranged", group: "", damage: data.damage } : data);
-  const from = choices?.criticalFrom ?? criticalFrom(critical.range.filter((m) => !m.condition).map((m) => m.value));
+  const reaches = !redirectFrom && reachesArea(w, area);
+  const from = reaches ? 20 : choices?.criticalFrom ?? criticalFrom(critical.range.filter((m) => !m.condition).map((m) => m.value));
   const denials = floating ? [] : denialsUsed(actor, attacked.map((token) => token.actor?.uuid ?? ""));
-  const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean }, area = !redirectFrom && isAreaAttack(w);
   const targets: AttackTarget[] = attacked.flatMap((token, i) => {
     const target = token.actor as Actor.Implementation | null;
     if (!target) return [];
@@ -189,8 +195,8 @@ export async function rollAttack(
     const reflex = defense.value === null ? null : defense.value - (denied ? dexterityLost(target) : 0);
     const reflexWhy = [defense.why, denied ? "Dexterity bonus denied" : ""].filter(Boolean).join(", ");
     const dying = (target.system as Partial<CharacterModel>).hpState === "dying";
-    const caught = area && i > 0;
-    const outcome = attackOutcome(natural, total + bonus, reflex, { from, margin: strike?.critical, dying, caught });
+    const caught = reaches && !area.square && i > 0;
+    const outcome = attackOutcome(natural, total + bonus, reflex, { from, margin: strike?.critical, dying, caught, ...(area.square ? { square: total } : {}) });
     return [{
       name: token.name ?? target.name, uuid: token.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit",
       ...(why ? { bonus, why } : {}), ...(reflexWhy ? { reflexWhy } : {}), ...(dying ? { dying } : {}), ...(caught ? { caught } : {}),
@@ -204,12 +210,12 @@ export async function rollAttack(
   const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.map((b) => b.label), ...denials.map((d) => d.flag.name)];
   const buffDice = [...diceOf(used), ...lasting];
   const type = damageTypeOf(data);
-  const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
+  const reaction = reactionFor({ category: data.category, type, area: w.area === true || area.burst || area.square, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
-    weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: isCritical(natural, from, targets.map((t) => t.outcome)), targets, formula, reaction,
+    weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: isCritical(natural, from, targets.map((t) => t.outcome), area.square), targets, formula, reaction,
     critical: { from, times: critical.times, ...(strike?.critical ? { margin: strike.critical } : {}), ...(critical.by ? { by: critical.by } : {}) },
     category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}), ...(opportunity ? { opportunity } : {}),
-    ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
+    ...(area.square ? { square: true } : {}), ...(area.half ? { halfOnMiss: true } : {}), ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
   };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
@@ -219,7 +225,7 @@ export async function rollAttack(
     // #renderRollContent), so the card carries the roll's HTML itself.
     content: await cardHtml(title, [
       data.category === "melee" ? "Melee attack" : "Ranged attack", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(opportunity ? ["Attack of Opportunity"] : []),
-      ...(floating ? [KINETIC_COMBAT] : []), ...(flanked ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
+      ...(area.square ? ["At a square"] : area.burst ? ["Burst"] : []), ...(floating ? [KINETIC_COMBAT] : []), ...(flanked ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
     ], roll),
     flags: { holocron: { attack: flag, art: weapon.img } },
   } as never, chatMode());
@@ -277,7 +283,7 @@ export async function rollDamage(
   return postDamage(actor, {
     name: strike ? attackFlag.weapon : weapon.name,
     dice: dice.filter((d) => d.on), flat: damageOf({ dice, flat }).flat, critical: crit ? critical : null, type: damageTypeOf(data), group: data.group, art: weapon.img ?? "",
-    halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true, attackId: attack?.id ?? null,
+    halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true || attackFlag?.halfOnMiss === true, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
   });
 }

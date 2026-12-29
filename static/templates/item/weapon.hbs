@@ -2,7 +2,7 @@
   {{#*inline "abilityOptions"}}
   <option value="">{{first}}</option>
   <optgroup label="This weapon">{{#each own}}<option value="{{value}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}</optgroup>
-  <optgroup label="With a talent, a power or your GM's word">{{#each others}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>
+  <optgroup label="With a talent, a power or your GM's word">{{#each others}}<option value="{{value}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}</optgroup>
   {{/inline}}
   {{#*inline "typeOptions"}}
   {{#if options.length}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/if}}
@@ -79,6 +79,8 @@
       <div class="checks">{{#each edit.types}}<label><input type="checkbox" id="{{@root.rootId}}-type-{{name}}" data-damage-type="{{name}}" {{#if on}}checked{{/if}}> {{name}}</label>{{/each}}</div></div>
     <div class="field"><label for="{{rootId}}-size">Size</label>
       <select id="{{rootId}}-size" data-field="system.slot">{{#each edit.sizes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="field"><label for="{{rootId}}-burst">Burst</label><input id="{{rootId}}-burst" type="number" min="0" step="1" data-field="system.burst" value="{{edit.burst}}">
+      <span class="hint">Squares around the target, at -5. 0: none.</span></div>
     <div class="field"><span class="l">Rules</span>
       <div class="checks">{{#each edit.rules}}<label><input type="checkbox" id="{{@root.rootId}}-{{key}}" data-field="system.{{key}}" {{#if on}}checked{{/if}}> {{label}}</label>{{/each}}</div></div>
   </section>

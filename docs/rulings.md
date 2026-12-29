@@ -69,13 +69,23 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Triple Crit makes it 3, for one weapon group** (Attacks: a feat for one weapon). "The effects do not stack." No other feat, talent or Force power raises the multiplier. The multiplier is of the whole result.
 - **Critical range:** each +1 (Vaapad, Extended Critical Range, Echani Expertise) lowers the roll by one more. The attack
   must still hit: only a natural 20 hits by itself. Flèche's natural 17 is a range of its own, which the +1s do not widen.
-  "Area Effects and Burst Effects can only crit on Natural 20" (episode-vii): the Flamethrower, grenades, and a
+  Area attacks take none of it (below): the Flamethrower, grenades, a Repeating Cannon's burst, and a
   beast's attack marked Area. A bolt sent back by Redirect Shot has no
   weapon group, so Extended Critical Range does not count for it.
 - "Attacks against a Dying character are considered critical hits" (episode-vii): any hit on one is.
 - **An area attack is a critical only on the creature it is aimed at** (Bryan, 2026-12-29: "area attacks only crit a
   creature when they are targeted, like a grenade that hits them specifically"): the first target. The others in the area
   take normal damage, on a natural 20 and when Dying too. Aimed at a Dying character, any hit is a critical.
+- **Area attacks and squares:** "Area Effects and Burst Effects can only crit on Natural 20 when targeting a character.
+  When attacking a square there is a -5 penalty and must hit DC 10. Natural 20s always hit but do not provide a critical
+  effect." (episode-vii, Weapons). What it leaves out is in the errata to the core rulebook, page 155: "if your modified
+  attack roll is equal to 10 or higher, compare the result to the Reflex Defense of every target in the area", and "A
+  natural 20 on an area attack roll automatically hits all targets within the affected area". So at a square a total
+  under 10 or a natural 1 does nothing; from 10 up each creature is hit, or missed for half; a 20 hits all of them.
+- **Bursts:** "2 square burst is at -5" (Grenade), "1 square burst is at -5" (Repeating Cannon). Targeting a second creature
+  turns it on. At a square the -5 is taken once (reading, not yet his). A burst cannot be deflected; the Repeating Cannon's
+  single shot can.
+- **Assault Cannon:** "May deal half damage on a miss at -5", chosen for each attack.
 - One attack against several targets can be a critical against some of them. Its damage is rolled once, and the others
   take the damage before the multiplier.
 - Tae-Jitsu Training puts an unarmed critical's own dice one size up, to d12. Dice from elsewhere (Convection) stay.
@@ -171,6 +181,7 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **A droid's healer rolls Mechanics** (episode-vii, Healing: "Droids benefit from all forms of healing as an organic
   character, however replace Medical Kit with Toolkit and Treat Injury with Mechanics check"). The DCs stay 20 and 30.
 - Second Wind: 1 use unless a feat adds more; heals Hit Die + Constitution modifier + level.
+- "You must be conscious and not helpless in order to Second Wind" (episode-vii, Healing).
 - **Temporary hit points absorb damage first** (Bryan, 2026-11-03); the rest comes off hit points.
 - **Rest is a long rest** (Bryan, 2026-09-25): hit points to full, Force Points to their per-day
   number, every Force power ready, Second Wind and per-day uses restored. The sheet's Rest does this
@@ -220,6 +231,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Held in two hands, a melee weapon uses STR and adds it twice to damage** ("Two-handed weapons
   cannot use DEX but provide STR x 2 damage instead of STR", episode-vii, Weapons). INT, WIS and CHA
   are never added twice.
+- **Noble Fencing Style** "adds Charisma to damage as well as attack. This effect only works on weapons wielded single
+  handed" (episode-vii, Noble). A saber in each hand counts, one saber in two hands does not (Bryan, 2026-12-29:
+  "dual wielding 2 1h sabers, you just cant 2h and use noble fencing").
 - **Ataru lets a Lightsaber held in two hands use DEX, and adds DEX twice to damage** (Bryan,
   2026-12-20: "I believe ataru (talent) lets you 2h and do dex, but thats it. it also adds 2x dex to
   damage"). No other weapon gets this. DEX on a Lightsaber in one hand needs no talent (Bryan,

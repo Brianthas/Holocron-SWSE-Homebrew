@@ -107,11 +107,11 @@ async function replaceRoll(
   if (attack) {
     const natural = roll.dice[0]?.total ?? 0, from = attack.critical?.from ?? 20;
     const targets = attack.targets.map((t) => {
-      const outcome = attackOutcome(natural, total + (t.bonus ?? 0), t.reflex, { from, margin: attack.critical?.margin, dying: t.dying, caught: t.caught });
+      const outcome = attackOutcome(natural, total + (t.bonus ?? 0), t.reflex, { from, margin: attack.critical?.margin, dying: t.dying, caught: t.caught, ...(attack.square ? { square: total } : {}) });
       return { ...t, outcome, hit: outcome === "hit" || outcome === "crit" };
     });
     followed = targets;
-    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": isCritical(natural, from, targets.map((t) => t.outcome)), "flags.holocron.attack.targets": targets });
+    Object.assign(update, { "flags.holocron.attack.natural": natural, "flags.holocron.attack.total": total, "flags.holocron.attack.crit": isCritical(natural, from, targets.map((t) => t.outcome), attack.square), "flags.holocron.attack.targets": targets });
   }
   if (power?.targets) {
     const targets = rejudge(power.targets, power.name, total, power.willing === true);

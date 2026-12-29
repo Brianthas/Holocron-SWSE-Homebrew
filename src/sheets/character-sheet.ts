@@ -11,6 +11,7 @@ import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../d
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
+import { cannotWind } from "../rules/conditions.ts";
 import { pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
 import { sabersMissing } from "../dice/strike.ts";
 import { addItem, grantStartingFeat, powerLevels } from "./add-item.ts";
@@ -191,7 +192,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         heals: s.healing.die ? `1d${s.healing.die} ${signed(s.healing.flat.total).replace(/^([+-])/, "$1 ")}` : "",
         healsTooltip: breakdownHtml(`Heals 1d${s.healing.die} +`, s.healing.flat),
         hidden: s.hpState === "dying" || s.hpState === "dead",
-        canUse: s.secondWind.value > 0 && s.healing.die > 0 && this.isEditable,
+        canUse: s.secondWind.value > 0 && s.healing.die > 0 && !cannotWind(s.conditions) && this.isEditable,
       },
       // First Aid from someone else (episode-vii, Healing): DC 20, or 30 while Dying. Not once Dead.
       firstAid: {

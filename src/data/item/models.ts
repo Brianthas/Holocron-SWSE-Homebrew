@@ -194,10 +194,13 @@ function weaponSchema() {
     thrown: new fields.BooleanField({ initial: false }),
     /**
      * "Half damage on a miss" (episode-vii weapon tables: Grenade, Blaster Carbine, Flamethrower,
-     * Repeating Cannon). The Assault Cannon's "May deal half damage on a miss at -5" is an option the
-     * attacker takes, so it is not this flag.
+     * Repeating Cannon).
      */
     halfOnMiss: new fields.BooleanField({ initial: false }),
+    /** "May deal half damage on a miss at -5" (Assault Cannon): the attacker's choice for each attack. */
+    halfAtFive: new fields.BooleanField({ initial: false }),
+    /** Squares its burst reaches: "2 square burst is at -5" (Grenade), "1 square burst is at -5" (Repeating Cannon). 0 for none. */
+    burst: new fields.NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
     area: new fields.BooleanField({ initial: false }),
     /** A double weapon, "3d6/3d6" in the weapon tables. A Lightsaber that is one counts as two for powers and talents (rulings.md, The Force). */
     double: new fields.BooleanField({ initial: false }),

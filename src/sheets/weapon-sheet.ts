@@ -22,7 +22,7 @@ const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", eith
 /** The weapon's stored fields (src/data/item/models.ts). */
 interface WeaponFields extends WeaponData, CarriedItem {
   description: string; category: "melee" | "ranged"; damageTwoHanded: string; damageTypes: string[]; damageType: string;
-  slot: SlotSize; carry: Carry; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; area: boolean; double: boolean; reducesDual: boolean; attackAbility: string; damageAbility: string;
+  slot: SlotSize; carry: Carry; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; halfAtFive: boolean; burst: number; area: boolean; double: boolean; reducesDual: boolean; attackAbility: string; damageAbility: string;
   fx: { color: string | null }; crystal: Crystal; natural: string; count: number;
 }
 
@@ -58,7 +58,7 @@ export class WeaponSheet extends HolocronItemSheet {
     const w = this.#weapon;
     return [
       WEAPON_GROUPS[w.group as WeaponGroupKey] ?? "", w.category === "melee" ? "Melee" : "Ranged", w.thrown ? "Thrown" : "", w.double ? "Double weapon" : "", SLOT_LABELS[w.slot],
-      w.halfOnMiss ? "Half on a miss" : "",
+      w.halfOnMiss ? "Half on a miss" : "", w.burst ? `Burst ${w.burst}` : "",
     ].filter(Boolean);
   }
 
@@ -90,7 +90,7 @@ export class WeaponSheet extends HolocronItemSheet {
     const type = damageTypeOf(w);
     const ability = (stored: string, first: string) => {
       const option = (a: AbilityKey): Option => ({
-        value: a, label: `${ABILITY_NAMES[a]} (${signed(s.scores[a].mod)})`, disabled: uses.dexBarred && a === "dex", selected: stored === a && !(uses.dexBarred && a === "dex"),
+        value: a, label: `${ABILITY_NAMES[a]} (${signed(s.scores[a].mod)})`, disabled: uses.barred.includes(a), selected: stored === a && !uses.barred.includes(a),
       });
       const own: AbilityKey[] = uses.dexBarred ? ["str", "dex"] : uses.legal;
       const others = (["str", "dex", ...OTHER_ABILITIES] as AbilityKey[]).filter((a) => !own.includes(a));
@@ -109,8 +109,11 @@ export class WeaponSheet extends HolocronItemSheet {
       damage: { total: `${damage.dice}${damage.flat.total ? ` ${signed(damage.flat.total).replace(/^([+-])/, "$1 ")}` : ""}`, type, terms: termsLine(damage.flat), tooltip: breakdownHtml("Damage", damage.flat) },
       attackAbility: ability(w.attackAbility, `Automatic: ${ABILITY_NAMES[uses.automatic]}, ${uses.legal.length > 1 ? "the better of Strength and Dexterity" : "the only one it takes"}`),
       damageAbility: ability(w.damageAbility, "Same as the attack"),
-      abilityHint: uses.ataru ? "Ataru: a Lightsaber in two hands may use Dexterity. Strength or Dexterity counts twice for damage."
-        : uses.dexBarred ? "Two-handed weapons cannot use Dexterity; Strength counts twice for damage." : "",
+      abilityHint: [
+        uses.ataru ? "Ataru: a Lightsaber in two hands may use Dexterity. Strength or Dexterity counts twice for damage."
+          : uses.dexBarred ? "Two-handed weapons cannot use Dexterity; Strength counts twice for damage." : "",
+        uses.barred.includes("cha") ? "Noble Fencing Style is for a weapon in one hand." : "",
+      ].filter(Boolean).join(" "),
       grips: w.hands === "either" ? [["one", "One"], ["two", "Two"]].map(([value, label]) => ({ value, label, on: w.grip === value })) : null,
       types: { own: types(w.damageTypes), variants: types(variants), other: types(other.filter((t) => !variants.includes(t))) },
       colour: kind ? {
@@ -142,8 +145,9 @@ export class WeaponSheet extends HolocronItemSheet {
       hands: Object.entries(HANDS_LABELS).map(([value, label]) => ({ value, label, on: w.hands === value })),
       either: w.hands === "either", damage: w.damage, damageTwoHanded: w.damageTwoHanded,
       types: this.#allTypes.map((t) => ({ name: t, on: w.damageTypes.includes(t) })),
+      burst: w.burst,
       sizes: options(Object.entries(SLOT_LABELS).map(([k, label]) => [k, label || "No size"]), w.slot),
-      rules: [["thrown", "Can be thrown", w.thrown], ["halfOnMiss", "Half damage on a miss", w.halfOnMiss], ["area", "Area", w.area], ["double", "Double weapon", w.double], ["reducesDual", "Two-weapon penalty 2 lower", w.reducesDual]].map(([key, label, on]) => ({ key, label, on })),
+      rules: [["thrown", "Can be thrown", w.thrown], ["halfOnMiss", "Half damage on a miss", w.halfOnMiss], ["halfAtFive", "Half damage on a miss at -5", w.halfAtFive], ["area", "Area", w.area], ["double", "Double weapon", w.double], ["reducesDual", "Two-weapon penalty 2 lower", w.reducesDual]].map(([key, label, on]) => ({ key, label, on })),
     };
   }
 
