@@ -12,14 +12,16 @@ export type Outcome = "hit" | "crit" | "miss" | "nodefense" | "untargeted" | "se
  * known there is no verdict. A hit is a critical from the natural roll `from` up ("if you roll anything other than a
  * Natural 20 and still miss the target, you do not score a Critical Hit"), by `margin` over Reflex Defense (Tempered
  * Aggression), and on a Dying target ("Attacks against a Dying character are considered critical hits", episode-vii).
+ * `caught`: in the area of an attack aimed at another creature, where no hit is a critical (rulings.md, Combat).
  */
 export function attackOutcome(
-  natural: number, total: number, reflex: number | null, { from = 20, margin, dying = false }: { from?: number; margin?: number | undefined; dying?: boolean | undefined } = {},
+  natural: number, total: number, reflex: number | null, { from = 20, margin, dying = false, caught = false }: { from?: number; margin?: number | undefined; dying?: boolean | undefined; caught?: boolean | undefined } = {},
 ): "hit" | "crit" | "miss" | "nodefense" {
-  if (natural === 20) return "crit";
+  if (natural === 20) return caught ? "hit" : "crit";
   if (natural === 1) return "miss";
   if (reflex === null) return "nodefense";
   if (total < reflex) return "miss";
+  if (caught) return "hit";
   return natural >= from || dying || (margin !== undefined && total - reflex >= margin) ? "crit" : "hit";
 }
 

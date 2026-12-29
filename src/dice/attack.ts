@@ -11,6 +11,7 @@ import { kineticOf } from "../kinetic/sabers.ts";
 import { KINETIC_COMBAT, kineticPoint } from "../rules/kinetic-combat.ts";
 import { flankingTerms, saberFlanking } from "./flanking.ts";
 import { spendOpportunity } from "./opportunity.ts";
+import { isAreaAttack } from "../rules/dueling.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { withDice } from "../rules/attacks.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
@@ -19,8 +20,9 @@ import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_T
  * One target of an attack, as the attack card judged it. `uuid` is the target's token; `reflex` is its
  * Reflex Defense against this attacker, with `reflexWhy` naming what changed it. `bonus` is what the
  * attack adds against this target alone, from `why` (dice/against.ts). `dying`: a hit on it is a critical.
+ * `caught`: in the area of an attack aimed at the first target, so no hit on it is a critical.
  */
-export interface AttackTarget { name: string; uuid: string; reflex: number | null; outcome: Outcome; hit: boolean; bonus?: number; why?: string; reflexWhy?: string; dying?: true }
+export interface AttackTarget { name: string; uuid: string; reflex: number | null; outcome: Outcome; hit: boolean; bonus?: number; why?: string; reflexWhy?: string; dying?: true; caught?: true }
 
 /** The attack total against one of its targets. */
 export const totalAgainst = (flag: AttackFlag, target: AttackTarget): number => flag.total + (target.bonus ?? 0);
@@ -177,7 +179,8 @@ export async function rollAttack(
   const critical = system.criticalFor(redirectFrom ? { category: "ranged", group: "", damage: data.damage } : data);
   const from = choices?.criticalFrom ?? criticalFrom(critical.range.filter((m) => !m.condition).map((m) => m.value));
   const denials = floating ? [] : denialsUsed(actor, attacked.map((token) => token.actor?.uuid ?? ""));
-  const targets: AttackTarget[] = attacked.flatMap((token) => {
+  const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean }, area = !redirectFrom && isAreaAttack(w);
+  const targets: AttackTarget[] = attacked.flatMap((token, i) => {
     const target = token.actor as Actor.Implementation | null;
     if (!target) return [];
     const { bonus, why } = attackAgainst(parts, redirectFrom ? "ranged" : data.category, target);
@@ -186,10 +189,11 @@ export async function rollAttack(
     const reflex = defense.value === null ? null : defense.value - (denied ? dexterityLost(target) : 0);
     const reflexWhy = [defense.why, denied ? "Dexterity bonus denied" : ""].filter(Boolean).join(", ");
     const dying = (target.system as Partial<CharacterModel>).hpState === "dying";
-    const outcome = attackOutcome(natural, total + bonus, reflex, { from, margin: strike?.critical, dying });
+    const caught = area && i > 0;
+    const outcome = attackOutcome(natural, total + bonus, reflex, { from, margin: strike?.critical, dying, caught });
     return [{
       name: token.name ?? target.name, uuid: token.uuid ?? "", reflex, outcome, hit: outcome === "hit" || outcome === "crit",
-      ...(why ? { bonus, why } : {}), ...(reflexWhy ? { reflexWhy } : {}), ...(dying ? { dying } : {}),
+      ...(why ? { bonus, why } : {}), ...(reflexWhy ? { reflexWhy } : {}), ...(dying ? { dying } : {}), ...(caught ? { caught } : {}),
     }];
   });
 
@@ -200,7 +204,6 @@ export async function rollAttack(
   const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.map((b) => b.label), ...denials.map((d) => d.flag.name)];
   const buffDice = [...diceOf(used), ...lasting];
   const type = damageTypeOf(data);
-  const w = data as WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean };
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: isCritical(natural, from, targets.map((t) => t.outcome)), targets, formula, reaction,

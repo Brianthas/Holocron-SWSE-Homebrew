@@ -1,4 +1,4 @@
-/* global game, foundry, document, CONFIG, Actor, Scene, MouseEvent, DragEvent, DataTransfer, MessageChannel, canvas */
+/* global game, foundry, document, ui, CONFIG, Actor, Scene, MouseEvent, DragEvent, DataTransfer, MessageChannel, canvas */
 // Critical hits past a natural 20 at double damage (src/rules/criticals.ts): what widens the range, Triple Crit's
 // x3, a Dying target, and the krayt dragons, through the sheet's and the cards' own buttons. Dice are forced.
 //
@@ -48,7 +48,7 @@ held.system.carry = "hands";
 held.system.crystal = { name: "", attack: 0, damage: 0 };
 const sniper = await Actor.create({
   name: "Criticals Sniper", type: "character", flags: FLAG,
-  system: { progression: Array(4).fill({ class: classId, hitPoints: 6 }), abilities: { dex: { base: 16 } }, hp: { value: 48 } },
+  system: { progression: Array(4).fill({ class: classId, hitPoints: 6 }), abilities: { dex: { base: 16 } }, hp: { value: 48 }, forcePoints: { value: 1 } },
   items: [human, jedi, held, await fromPack("weapons", "Blaster Pistol"), await fromPack("feats", "Triple Crit", "pistols"), await fromPack("talents", "Extended Critical Range (Pistols)"), await fromPack("feats", "Flèche"),
     await fromPack("talents", "Extended Critical Range (Simple Weapons)"), await fromPack("feats", "Tae-Jitsu Training"), await fromPack("weapons", "Grenade"), await fromPack("weapons", "Staff")],
 });
@@ -117,6 +117,30 @@ try {
   check("Extended Critical Range (Simple Weapons) counts for a Staff and not for a Grenade: a 19 is a critical with the one and a hit with the other, whose 20 is a critical",
     simple.staff.word === "Critical" && plain(simple.grenade) && simple.twenty.word === "Critical", simple);
 
+  // Only the creature it is aimed at, the first target, can take a critical from it.
+  const grenade = sniper.items.getName("Grenade");
+  const area = { atDown: await swing(grenade, 12, down, easy), atEasy: await swing(grenade, 12, easy, down), twenty: await swing(grenade, 20, easy, down) };
+  check("a Grenade aimed at a Dying target is a critical on it alone; aimed at another, a hit on the Dying one is only a hit; a 20 is a critical on the first target and a hit on the second",
+    same(area.atDown.rows, [["Critical", area.atDown.total], ["Hit", area.atDown.before]]) && area.atDown.times === 2
+    && area.atEasy.button === "Roll damage" && same(area.atEasy.rows, [["Hit", area.atEasy.total], ["Hit", area.atEasy.total]])
+    && same(area.twenty.rows, [["Critical", area.twenty.total], ["Hit", area.twenty.before]]), area);
+  target(easy, down);
+  force(12);
+  const thrown = await posted("attack", () => click(button("attack", grenade), { shiftKey: true }));
+  const verdicts = () => [...live(thrown).querySelectorAll(".target")].map((r) => [text(r.querySelector(".result")), text(r.querySelector(".why"))]);
+  const first = verdicts();
+  ui.chat.element.querySelector(`.message[data-message-id="${thrown.id}"]`).dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
+  const entry = () => [...document.querySelectorAll("#context-menu .context-item")].find((li) => /Force Point/.test(li.textContent));
+  if (!await until(entry)) throw new Error("the right-click menu has no Force Point entry");
+  force(20);
+  click(entry());
+  await until(() => thrown.getFlag("holocron", "attack").natural === 20);
+  await settle();
+  CONFIG.Dice.randomUniform = realUniform;
+  const rerolled = verdicts();
+  check("the card says who is in the area, and a reroll to a 20 keeps to the same: a critical on the first target alone",
+    same(first, [["Hit", null], ["Hit", "In the area"]]) && same(rerolled, [["Critical", null], ["Hit", "In the area"]]), { first, rerolled });
+
   // Tae-Jitsu Training: the popup's row has the die that is rolled.
   const fist = async (natural) => {
     target(easy);
@@ -128,6 +152,7 @@ try {
     await settle();
     const row = text(popup().querySelector('[data-section="damage"] .roll-row .num')), label = text(popup().querySelector('button[type="submit"]'));
     const damage = await posted("damage", () => popup().querySelector('button[type="submit"]').click());
+    await until(() => !popup()); // a closing popup is still found
     return { row, label: /\d+d\d+/.exec(label)?.[0], rolled: /\d+d\d+/.exec(damage.rolls[0].formula)?.[0] };
   };
   const fists = { hit: await fist(12), critical: await fist(20) };
@@ -180,6 +205,7 @@ try {
 } finally {
   CONFIG.Dice.randomUniform = realUniform;
   target(null);
+  for (const app of foundry.applications.instances.values()) if (app.element?.classList.contains("hc-roll")) await app.close({ animate: false });
   await sniper.sheet.close({ animate: false });
   await game.scenes.get(before)?.view();
 }

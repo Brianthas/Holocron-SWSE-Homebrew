@@ -29,6 +29,12 @@ describe("attack outcome (rulings.md, Combat)", () => {
     expect(attackOutcome(10, 16, 16, { dying: true })).toBe("crit");
     expect(attackOutcome(10, 15, 16, { dying: true })).toBe("miss");
   });
+  it("no hit on a creature caught in an area attack aimed at another is a critical, a natural 20's included", () => {
+    expect(attackOutcome(20, 5, 30, { caught: true })).toBe("hit");
+    expect(attackOutcome(12, 16, 16, { caught: true, dying: true })).toBe("hit");
+    expect(attackOutcome(12, 15, 16, { caught: true, dying: true })).toBe("miss");
+    expect(attackOutcome(12, 16, 16, { caught: false, dying: true })).toBe("crit");
+  });
   it("rolls critical damage for any target it is one against, and in the range with nothing to compare it to", () => {
     expect(isCritical(12, 20, ["hit", "crit"])).toBe(true);
     expect(isCritical(12, 20, ["hit"])).toBe(false);

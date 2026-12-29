@@ -73,6 +73,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   beast's attack marked Area. A bolt sent back by Redirect Shot has no
   weapon group, so Extended Critical Range does not count for it.
 - "Attacks against a Dying character are considered critical hits" (episode-vii): any hit on one is.
+- **An area attack is a critical only on the creature it is aimed at** (Bryan, 2026-12-29: "area attacks only crit a
+  creature when they are targeted, like a grenade that hits them specifically"): the first target. The others in the area
+  take normal damage, on a natural 20 and when Dying too. Aimed at a Dying character, any hit is a critical.
 - One attack against several targets can be a critical against some of them. Its damage is rolled once, and the others
   take the damage before the multiplier.
 - Tae-Jitsu Training puts an unarmed critical's own dice one size up, to d12. Dice from elsewhere (Convection) stay.

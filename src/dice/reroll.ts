@@ -107,7 +107,7 @@ async function replaceRoll(
   if (attack) {
     const natural = roll.dice[0]?.total ?? 0, from = attack.critical?.from ?? 20;
     const targets = attack.targets.map((t) => {
-      const outcome = attackOutcome(natural, total + (t.bonus ?? 0), t.reflex, { from, margin: attack.critical?.margin, dying: t.dying });
+      const outcome = attackOutcome(natural, total + (t.bonus ?? 0), t.reflex, { from, margin: attack.critical?.margin, dying: t.dying, caught: t.caught });
       return { ...t, outcome, hit: outcome === "hit" || outcome === "crit" };
     });
     followed = targets;
