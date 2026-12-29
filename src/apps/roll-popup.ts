@@ -113,8 +113,11 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   override async _prepareContext() {
-    const { attack, range, versus, damage } = this.#rows();
+    const { attack, range, versus, damage: plain } = this.#rows();
     const system = this.actor.system as CharacterModel, attacks = this.#spec.section === "attack";
+    const critical = this.#spec.card?.crit === true, data = this.weapon.system as unknown as WeaponData;
+    // The rows show the dice rollDamage will roll; it makes them larger itself, from the plain ones.
+    const damage = critical && data.unarmed && system.hasFlag("taeJitsu") ? largerRows(plain) : plain;
     const used = this.#used();
     const flat = (section: Section, rows: RollRow[]) => {
       const under = beaten(rows);
@@ -132,8 +135,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
       types: TYPES.map((value) => ({ value, label: value || "untyped", selected: value === (this.#draft[`${section}-type`] ?? "") })),
     });
     const points = system.forcePoints.value;
-    const critical = this.#spec.card?.crit === true, data = this.weapon.system as unknown as WeaponData;
-    const { formula } = damageOf(critical && data.unarmed && system.hasFlag("taeJitsu") ? largerRows(damage) : damage);
+    const { formula } = damageOf(damage);
     const from = this.#from(range);
     const widens = range.map((r) => ({
       key: `range:${r.id}`, dom: `${this.id}-range-${r.id.slugify({ strict: true })}`, label: r.label, on: r.on, value: rangeText(criticalFrom([r.value])),

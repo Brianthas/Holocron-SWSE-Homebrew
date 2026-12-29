@@ -10,6 +10,7 @@ import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type Damage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
 import { handsFor, slotsUsed, type Carry, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
+import { isAreaAttack } from "../../rules/dueling.ts";
 import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.ts";
 import { opportunitiesPerRound } from "../../rules/opportunity.ts";
 import { CHECK_PENALTY_SKILLS, armorProficient, isProficient, notProficient, weaponGroups } from "../../rules/proficiency.ts";
@@ -310,12 +311,12 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
    * "Area Effects and Burst Effects can only crit on Natural 20" (episode-vii). A floating saber takes no feat or talent
    * but Weapon Focus and Combat Reflexes (rulings.md, The Force).
    */
-  criticalFor(weapon: WeaponData & { area?: boolean }): Critical<Modifier> {
+  criticalFor(weapon: WeaponData & { area?: boolean; thrown?: boolean; halfOnMiss?: boolean }): Critical<Modifier> {
     if (weapon.carry === "floating") return { range: [], times: CRITICAL_TIMES };
     const range = this.weaponSelectors("critical.range", weapon, false), multiplier = this.weaponSelectors("critical.multiplier", weapon, false);
     const given = (selectors: string[]) => selectors.flatMap((selector) => this.modifiers[selector] ?? []);
     const raises = given(multiplier).filter((m) => !m.condition), times = criticalTimes(raises.map((m) => m.value));
-    return { range: weapon.area ? [] : given(range), times, ...(times > CRITICAL_TIMES ? { by: raises.find((m) => m.value === times - CRITICAL_TIMES)!.label } : {}) };
+    return { range: isAreaAttack(weapon) ? [] : given(range), times, ...(times > CRITICAL_TIMES ? { by: raises.find((m) => m.value === times - CRITICAL_TIMES)!.label } : {}) };
   }
 
   /** The abilities this character's attack and damage with the weapon use (src/rules/attacks.ts). */

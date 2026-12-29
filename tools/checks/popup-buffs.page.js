@@ -247,6 +247,15 @@ try {
   await fullAttack(improved, true);
   const seized = await swing(improved, "Lightsaber", seize);
   check("an Attack of Opportunity is no part of the full attack and uses it", seized.said?.[2] === `force, ${NEXT}` && seized.tagged && buff(improved).active === false, seized);
+  await strike(improved);
+  const castIn = one.round;
+  await turnOf(one, improved);
+  await fullAttack(improved, true);
+  const late = [await swing(improved), await swing(improved)], lasts = buff(improved)?.active, usedIn = one.round;
+  await one.nextTurn();
+  await until(() => !buff(improved)?.active);
+  check("cast in one round and used in a full attack of the next, both swings have it, and it ends with that turn",
+    usedIn === castIn + 1 && late.every((s) => hasIt(s, slow.bonus)) && lasts === true && !buff(improved)?.active, { castIn, usedIn, late, lasts });
   await one.delete();
   await improved.sheet.close({ animate: false });
 

@@ -14,6 +14,7 @@
   Critical Strike, Flèche and Knowledge is Power are rows in the popup, off until ticked. Any hit on a Dying target is a
   critical, Tempered Aggression's is judged by its margin, and Tae-Jitsu Training's larger die counts.
   - Both krayt dragons' Triple Crit is for Simple Weapons, which their natural weapons are.
+  - What widens the range does not count for the Flamethrower, a Grenade or a beast's area attack.
 - Attacks, damage, checks, Second Wind, First Aid and items sent to chat follow the privacy picked under the chat log
   (Private to GMs, Blind, Self). They went to everyone before. A private attack asks for Block or Deflect only of those
   who can read its card.

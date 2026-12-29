@@ -13,9 +13,9 @@ import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
 
 export const REROLL_LABEL = "Spend a Force Point: take a new roll";
 
-/** A check or attack card whose speaker the user owns and whose message the user may change. */
+/** A check or attack card the user can read, whose speaker the user owns and whose message the user may change. The author of a blind roll cannot read it. */
 export function canReroll(message: ChatMessage.Implementation | undefined): message is ChatMessage.Implementation {
-  if (!message?.rolls.length) return false;
+  if (!message?.rolls.length || !message.isContentVisible) return false;
   const flags = message.flags.holocron as Record<string, unknown> | undefined;
   return Boolean(flags?.["check"] || flags?.["attack"]) && message.speakerActor?.isOwner === true && message.canUserModify(game.user, "update");
 }

@@ -210,7 +210,8 @@ await settle();
 const used = { copies: copies(), lit: lit(), message: squash(document.createRange().createContextualFragment(newMessages().at(-1)?.content ?? "").firstElementChild)?.slice(0, 120) };
 check("Use rolls Use the Force and puts out one dot", used.copies === "1/2" && used.lit === 1 && newMessages().length > before, used);
 await b.click(b.row("Battle Strike", "powers").querySelectorAll(".pip")[0], () => copies() === "0/2");
-const spent = b.row("Battle Strike", "powers").querySelector('[data-action="power"]').disabled;
+const useOff = () => b.row("Battle Strike", "powers").querySelector('[data-action="power"]').disabled; // drawn after the copies change
+const spent = await until(useOff);
 await b.click(b.row("Battle Strike", "powers").querySelectorAll(".pip")[1], () => copies() === "1/2");
 check("a lit dot spends its copy and an empty one readies it; with none ready Use is off", spent && copies() === "1/2", { spent, copies: copies() });
 const grip = b.row("Force Grip", "powers").querySelector('[data-action="fewerCopies"]');

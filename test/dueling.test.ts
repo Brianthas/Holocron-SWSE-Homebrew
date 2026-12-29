@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { duelingPenalty, negates, reactionFor } from "../src/rules/dueling.ts";
+import { duelingPenalty, isAreaAttack, negates, reactionFor } from "../src/rules/dueling.ts";
 
 const ranged = { category: "ranged", type: "Energy", area: false, thrown: false, halfOnMiss: false };
 
@@ -14,6 +14,10 @@ describe("Dueling Stance (talent text; rulings.md, Combat)", () => {
     expect(reactionFor({ ...ranged, area: true, halfOnMiss: true, type: "Burn" })).toBeNull();
     expect(reactionFor({ ...ranged, thrown: true, halfOnMiss: true, type: "Stun" })).toBeNull();
     expect(reactionFor({ ...ranged, type: "Sonic" })).toBeNull();
+  });
+  it("an area attack: the Flamethrower and the Grenade, not the Blaster Carbine or a thrown knife", () => {
+    expect([{ area: true }, { thrown: true, halfOnMiss: true }].map(isAreaAttack)).toEqual([true, true]);
+    expect([{ halfOnMiss: true }, { thrown: true }, {}].map(isAreaAttack)).toEqual([false, false, false]);
   });
   it("a thrown weapon without half on a miss can still be deflected", () => {
     expect(reactionFor({ ...ranged, thrown: true })).toBe("Deflect");

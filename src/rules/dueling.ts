@@ -9,15 +9,20 @@ export type ReactionKind = "Block" | "Deflect";
 export interface AttackForReaction { category: string; type: string; area: boolean; thrown: boolean; halfOnMiss: boolean }
 
 /**
- * Block answers a melee attack, Deflect a ranged one. Deflect has no effect on other area attacks
- * (grenades, missiles, flamethrowers), and Sonic damage cannot be deflected (rulings.md, Dueling
- * Stance). In the house weapon tables that leaves out the Flamethrower (an area) and the Grenade
- * (the one ranged weapon thrown with half damage on a miss).
+ * Whether a weapon's attack is an area attack ("grenades, missiles, flamethrowers", rulings.md, Dueling Stance).
+ * In the house weapon tables: the Flamethrower, and the Grenade, the one weapon thrown with half damage on a miss.
+ */
+export const isAreaAttack = (weapon: { area?: boolean; thrown?: boolean; halfOnMiss?: boolean }): boolean =>
+  weapon.area === true || (weapon.thrown === true && weapon.halfOnMiss === true);
+
+/**
+ * Block answers a melee attack, Deflect a ranged one. Deflect has no effect on area attacks other than
+ * autofire, and Sonic damage cannot be deflected (rulings.md, Dueling Stance).
  */
 export function reactionFor(attack: AttackForReaction): ReactionKind | null {
   if (attack.type === "Sonic") return null;
   if (attack.category === "melee") return "Block";
-  if (attack.area || (attack.thrown && attack.halfOnMiss)) return null;
+  if (isAreaAttack(attack)) return null;
   return "Deflect";
 }
 

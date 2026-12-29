@@ -69,7 +69,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Triple Crit makes it 3, for one weapon group** (Attacks: a feat for one weapon). "The effects do not stack." No other feat, talent or Force power raises the multiplier. The multiplier is of the whole result.
 - **Critical range:** each +1 (Vaapad, Extended Critical Range, Echani Expertise) lowers the roll by one more. The attack
   must still hit: only a natural 20 hits by itself. Flèche's natural 17 is a range of its own, which the +1s do not widen.
-  "Area Effects and Burst Effects can only crit on Natural 20" (episode-vii). A bolt sent back by Redirect Shot has no
+  "Area Effects and Burst Effects can only crit on Natural 20" (episode-vii): the Flamethrower, grenades, and a
+  beast's attack marked Area. A bolt sent back by Redirect Shot has no
   weapon group, so Extended Critical Range does not count for it.
 - "Attacks against a Dying character are considered critical hits" (episode-vii): any hit on one is.
 - One attack against several targets can be a critical against some of them. Its damage is rolled once, and the others

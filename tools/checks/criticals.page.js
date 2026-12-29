@@ -2,8 +2,9 @@
 // Critical hits past a natural 20 at double damage (src/rules/criticals.ts): what widens the range, Triple Crit's
 // x3, a Dying target, and the krayt dragons, through the sheet's and the cards' own buttons. Dice are forced.
 //
-//   Sniper: Jedi 4, DEX 16, a Lightsaber and a Blaster Pistol. Triple Crit (Pistols), Extended Critical Range
-//     (Pistols), Flèche. The pistol is a critical on 19-20 at x3, the Lightsaber on 20 at x2.
+//   Sniper: Jedi 4, DEX 16, a Lightsaber, a Blaster Pistol, a Grenade and a Staff. Triple Crit (Pistols),
+//     Extended Critical Range (Pistols and Simple Weapons), Flèche, Tae-Jitsu Training. The pistol is a critical on
+//     19-20 at x3, the Staff on 19-20, the Lightsaber and the Grenade on 20 at x2.
 //   Easy, Hard (DEX 60) and Down (Dying) stand on the scene.
 //
 // Refuses any world but holocron-testing. Documents it creates carry flags.holocron.criticalsFixture; the previous
@@ -48,7 +49,8 @@ held.system.crystal = { name: "", attack: 0, damage: 0 };
 const sniper = await Actor.create({
   name: "Criticals Sniper", type: "character", flags: FLAG,
   system: { progression: Array(4).fill({ class: classId, hitPoints: 6 }), abilities: { dex: { base: 16 } }, hp: { value: 48 } },
-  items: [human, jedi, held, await fromPack("weapons", "Blaster Pistol"), await fromPack("feats", "Triple Crit", "pistols"), await fromPack("talents", "Extended Critical Range (Pistols)"), await fromPack("feats", "Flèche")],
+  items: [human, jedi, held, await fromPack("weapons", "Blaster Pistol"), await fromPack("feats", "Triple Crit", "pistols"), await fromPack("talents", "Extended Critical Range (Pistols)"), await fromPack("feats", "Flèche"),
+    await fromPack("talents", "Extended Critical Range (Simple Weapons)"), await fromPack("feats", "Tae-Jitsu Training"), await fromPack("weapons", "Grenade"), await fromPack("weapons", "Staff")],
 });
 const [easy, hard, down] = [await person("Easy"), await person("Hard", { dex: { base: 60 } }), await person("Down", {}, -5)];
 const saber = sniper.items.getName("Lightsaber"), pistol = sniper.items.getName("Blaster Pistol");
@@ -109,6 +111,28 @@ try {
   const two = await swing(saber, 12, down, easy);
   check("one attack on a Dying target and a healthy one: the critical is for the first, and the second takes the damage before it",
     two.times === 2 && two.total === two.before * 2 && same(two.rows, [["Critical", two.total], ["Hit", two.before]]), two);
+
+  // A Grenade is an area attack, and those are a critical only on a 20.
+  const simple = { grenade: await swing(sniper.items.getName("Grenade"), 19, easy), twenty: await swing(sniper.items.getName("Grenade"), 20, easy), staff: await swing(sniper.items.getName("Staff"), 19, easy) };
+  check("Extended Critical Range (Simple Weapons) counts for a Staff and not for a Grenade: a 19 is a critical with the one and a hit with the other, whose 20 is a critical",
+    simple.staff.word === "Critical" && plain(simple.grenade) && simple.twenty.word === "Critical", simple);
+
+  // Tae-Jitsu Training: the popup's row has the die that is rolled.
+  const fist = async (natural) => {
+    target(easy);
+    force(natural);
+    const attack = await posted("attack", () => click(button("attack", { id: "holocronUnarmed0" }), { shiftKey: true }));
+    CONFIG.Dice.randomUniform = realUniform;
+    click(live(attack).querySelector('[data-hc="damage"]'), { shiftKey: true });
+    await until(() => popup()?.querySelector('button[type="submit"]'));
+    await settle();
+    const row = text(popup().querySelector('[data-section="damage"] .roll-row .num')), label = text(popup().querySelector('button[type="submit"]'));
+    const damage = await posted("damage", () => popup().querySelector('button[type="submit"]').click());
+    return { row, label: /\d+d\d+/.exec(label)?.[0], rolled: /\d+d\d+/.exec(damage.rolls[0].formula)?.[0] };
+  };
+  const fists = { hit: await fist(12), critical: await fist(20) };
+  check("Tae-Jitsu Training: in the popup of an unarmed critical, the row, the button and the roll all have the larger die; a hit's have the plain one",
+    fists.hit.row === fists.hit.label && fists.hit.row === fists.hit.rolled && fists.critical.row === fists.critical.label && fists.critical.row === fists.critical.rolled && fists.hit.row !== fists.critical.row, fists);
 
   // The popup: each thing that widens the range has a switch.
   target(easy);
