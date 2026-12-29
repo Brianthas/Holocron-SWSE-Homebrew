@@ -169,15 +169,15 @@ describe("the validator's effect and change checks", () => {
     expect(broken(TOUGHNESS, (d) => { change(d).phase = "initial"; })).toEqual(['feats/toughness.json: change "hp.max": phase "initial", expected "derived"']);
     expect(broken("armor/power-armor.json", (d) => { d.effects[0].system.changes[0].phase = "derived"; })).toEqual(['armor/power-armor.json: change "ability.str": phase "derived", expected "initial"']);
   });
-  it("rejects a bonus value that is neither a number nor a formula", () => {
-    expect(broken(TOUGHNESS, (d) => { change(d).value = "five"; })).toEqual(['feats/toughness.json: change "hp.max": value "five" is neither a number nor a formula']);
+  it("rejects a bonus value that is neither a number nor a formula over @level and @scores", () => {
+    expect(broken(TOUGHNESS, (d) => { change(d).value = "five"; })).toEqual(['feats/toughness.json: change "hp.max": value "five" is neither a number nor a formula over @level and @scores']);
   });
   it("rejects a bonus type the item's text never states", () => {
     expect(broken(TOUGHNESS, (d) => { change(d).bonusType = "morale"; })).toEqual(['feats/toughness.json: change "hp.max": bonus type "morale" is not stated in the item\'s name or text']);
   });
   it("rejects a condition or bonus type on a change that is not a bonus", () => {
     const grant = (d: Doc) => d.effects[0].system.changes[0];
-    expect(broken("feats/extended-capacity.json", (d) => { grant(d).condition = "while carrying"; })).toEqual(['feats/extended-capacity.json: change "flag": only a bonus or a skill\'s swap takes a condition']);
+    expect(broken("feats/extended-capacity.json", (d) => { grant(d).condition = "while carrying"; })).toEqual(['feats/extended-capacity.json: change "flag": only a bonus, dice or a skill\'s swap takes a condition']);
     expect(broken("feats/extended-capacity.json", (d) => { Object.assign(grant(d), { key: "swap.skill.stealth", value: "useTheForce", condition: "at night" }); })).toEqual([]);
     expect(broken("feats/extended-capacity.json", (d) => { Object.assign(grant(d), { key: "swap.defense.will", value: "stealth" }); }))
       .toEqual(['feats/extended-capacity.json: change "swap.defense.will": "stealth" cannot stand in for it']);
@@ -192,7 +192,9 @@ describe("the validator's effect and change checks", () => {
   });
   it("rejects extra dice that are not whole or not on damage", () => {
     const dice = (d: Doc) => d.effects[0].system.changes[0];
-    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = 1.5; })).toEqual(['feats/martial-arts-i.json: change "damage.unarmed": value 1.5 is not a whole number of dice']);
+    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = 1.5; })).toEqual(['feats/martial-arts-i.json: change "damage.unarmed": value 1.5 is not a whole number of dice, or dice like "1d6"']);
+    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = "d6"; })).toEqual(['feats/martial-arts-i.json: change "damage.unarmed": value "d6" is not a whole number of dice, or dice like "1d6"']);
+    expect(broken("feats/martial-arts-i.json", (d) => { dice(d).value = "1d6"; dice(d).condition = "against droids"; })).toEqual([]);
     expect(broken("feats/martial-arts-i.json", (d) => { dice(d).key = "attack.unarmed"; })).toEqual(['feats/martial-arts-i.json: change "attack.unarmed": not a damage selector']);
   });
   it("rejects a change with a field the change schema does not have", () => {

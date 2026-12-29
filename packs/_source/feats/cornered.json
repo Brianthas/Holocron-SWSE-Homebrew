@@ -15,7 +15,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "yrNhoFisBWQpnyi9",
+      "_key": "!items.effects!JNRwtkmMas2h9xqB.yrNhoFisBWQpnyi9",
+      "name": "Cornered",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against one who threatens you while you cannot Withdraw"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

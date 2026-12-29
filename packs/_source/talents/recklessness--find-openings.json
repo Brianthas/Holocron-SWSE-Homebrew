@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "SdalYFxcRxCDYCeb",
+      "_key": "!items.effects!c4iZW0wAdyNOLLij.SdalYFxcRxCDYCeb",
+      "name": "Find Openings",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "morale",
+            "condition": "on your next attack after one misses you"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

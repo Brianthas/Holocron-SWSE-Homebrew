@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "VuiUoLMFXnlOCMGE",
+      "_key": "!items.effects!bq8Ym16q28atRN9k.VuiUoLMFXnlOCMGE",
+      "name": "Higher Yield",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "with one Explosive per encounter"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

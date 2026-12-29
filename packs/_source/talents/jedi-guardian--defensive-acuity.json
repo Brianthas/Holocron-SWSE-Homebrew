@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "4Z7bTVxrhNz60r1T",
+      "_key": "!items.effects!0pb4A3csd7PYTLjH.4Z7bTVxrhNz60r1T",
+      "name": "Defensive Acuity",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.group.lightsabers",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you Fight Defensively"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

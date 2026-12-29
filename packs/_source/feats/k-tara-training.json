@@ -30,7 +30,31 @@
     "choiceList": "",
     "action": "2 Swift Actions"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zb5m31E4SJbV9L7b",
+      "_key": "!items.effects!7DVHJiE7GAzNZrQS.zb5m31E4SJbV9L7b",
+      "name": "K'tara Training",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.unarmed",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against the Flat-Footed, one attack a turn"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

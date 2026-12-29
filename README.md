@@ -45,6 +45,10 @@ npm run verify:speed    # speed on Play: size, armor, Long Stride, Juggernaut, a
 npm run verify:conditions # the token's status menu and the Effects tab's switches: what each condition does to Defenses, attacks, speed and Attacks of Opportunity
 npm run verify:full-attack # Full Attack on Play: the weapon pickers, the penalty with its feats and talents, and when it ends
 npm run verify:roll-popup # the popup of an attack and its damage: its switches, your own bonuses, the Force Point, and what the card remembers
+npm run verify:popup-options # what feats and talents add to an attack: bonuses off until ticked, linked switches, copies on one row, the critical
+npm run verify:popup-buffs # what an attack uses up, such as Battle Strike: locked in the popup, spent once, and Improved Battle Strike's full attack
+npm run verify:swaps    # abilities and skills that stand in for others: the sheet, the check dialog, the chat card, the item window's editor
+npm run verify:species-feats # what a species gives besides its size, dropped on the sheet from the compendium
 npm run verify:npc      # the NPC sheet, driven through its own controls: a boss with class levels, a beast, a squad of three, a companion
 ```
 

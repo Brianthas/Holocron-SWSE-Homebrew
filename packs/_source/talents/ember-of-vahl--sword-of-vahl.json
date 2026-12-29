@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Br08QzMBZMAQnFvB",
+      "_key": "!items.effects!4rHnl6TL3JrJwfCC.Br08QzMBZMAQnFvB",
+      "name": "Sword of Vahl",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.group.simple",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "force",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

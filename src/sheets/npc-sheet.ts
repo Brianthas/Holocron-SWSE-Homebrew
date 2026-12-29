@@ -5,7 +5,7 @@ import { SIZES, type SizeKey } from "../config/sizes.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { attackKey, type NpcModel } from "../data/actor/npc.ts";
-import { damageTypeOf, rollAttack } from "../dice/attack.ts";
+import { damageRowsFor, damageTypeOf, rollAttack } from "../dice/attack.ts";
 import { checkDialog, rollCheck, useSecondWind } from "../dice/check.ts";
 import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
 import { rollPower } from "../dice/force.ts";
@@ -189,7 +189,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
         unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0,
         attack: s.standing[attackKey(id)] ? this.#box(attackKey(id), `${name} attack bonus`, attack, true) : null,
         damage: { id, value: shown, typed: typed !== null, back, now: damageText(damage) === shown ? "" : damageText(damage) },
-        tooltip: breakdownHtml("Attack", attack) + breakdownHtml(`Damage ${damage.dice} and`, damage.flat),
+        tooltip: breakdownHtml("Attack", attack) + breakdownHtml(`Damage ${damage.dice} and`, damage.flat, damageRowsFor(actor, s, data, name, { opportunity }).dice),
       };
     });
   }

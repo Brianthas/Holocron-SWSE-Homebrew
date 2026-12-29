@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { applyErrata } from "./errata.ts";
 import { fileName, Report, type OutputDoc } from "./lib/pack.ts";
+import { applyAttackBonuses } from "./packs/attack-bonuses.ts";
 import { convertBeasts } from "./packs/beasts.ts";
 import { convertClasses } from "./packs/classes.ts";
 import { convertDroidSystems } from "./packs/droid-systems.ts";
@@ -33,6 +34,7 @@ const packs = new Map<string, OutputDoc[]>([
   ["droid-systems", convertDroidSystems(report)],
 ]);
 applyErrata(packs, report);
+applyAttackBonuses(packs, report);
 packs.set("beasts", convertBeasts(packs, report));
 
 const stale: { pack: string; file: string }[] = [];

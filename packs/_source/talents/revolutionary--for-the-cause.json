@@ -21,7 +21,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "CkTM4Z2Iwd6RscgO",
+      "_key": "!items.effects!R7pj9TsgEMu2WFRs.CkTM4Z2Iwd6RscgO",
+      "name": "For the Cause",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "after damage beats your Damage Threshold or a near ally's"
+          },
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "after damage beats your Damage Threshold or a near ally's"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

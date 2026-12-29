@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "coLeacoyH1POl3Al",
+      "_key": "!items.effects!bYxKIeXlwRgG0vzN.coLeacoyH1POl3Al",
+      "name": "Adrenaline Surge",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "morale",
+            "condition": "when you use it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

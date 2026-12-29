@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "5nrA5P0kfHa7nxZt",
+      "_key": "!items.effects!J0QTdaKBydVjuQVF.5nrA5P0kfHa7nxZt",
+      "name": "Dark Side Scourge",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.melee",
+            "type": "bonus",
+            "value": "max(1, @scores.cha.mod)",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against one with a Dark Side Score"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
-import { CHOICE_TOKEN, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
+import { CHOICE_TOKEN, extraDiceValue, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
 import { BANNED_TREES, REMOVED_POWERS } from "../rules.ts";
 import { fileName } from "./pack.ts";
 import { BEAST_PICTURE } from "./pictures.ts";
@@ -31,6 +31,8 @@ const DOC_KEYS = "_id,_key,effects,flags,folder,img,name,sort,system,type";
 const ACTOR_KEYS = "_id,_key,effects,flags,folder,img,items,name,prototypeToken,sort,system,type";
 const EFFECT_KEYS = "_id,_key,disabled,duration,flags,img,name,system,transfer,type";
 const CHANGE_KEYS = "bonusType,condition,key,phase,type,value";
+/** A bonus worked out from the character's level and ability scores. Whether it gives a whole number is a test's business (convert.test.ts). */
+const FORMULA = /^(?=.*@)(?:[\d\s+\-*/().,?:>=]|floor|max|min|@level\b|@scores\.(?:str|dex|con|int|wis|cha)\.(?:mod|value)\b)+$/;
 /** The effect type src/holocron.ts registers HolocronEffectModel for. */
 const EFFECT_TYPE = "base";
 
@@ -109,7 +111,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
         // character.ts derives ability scores between the two phases.
         const phase = phaseOf(String(change["type"]), key);
         if (change["phase"] !== phase) fail(`${at}: phase ${JSON.stringify(change["phase"])}, expected "${phase}"`);
-        if (typeof change["condition"] !== "string" || (change["type"] !== "bonus" && !key.startsWith("swap.skill.") && change["condition"])) fail(`${at}: only a bonus or a skill's swap takes a condition`);
+        if (typeof change["condition"] !== "string" || (!["bonus", "dice"].includes(String(change["type"])) && !key.startsWith("swap.skill.") && change["condition"])) fail(`${at}: only a bonus, dice or a skill's swap takes a condition`);
         if (typeof bonusType !== "string" || (change["type"] !== "bonus" && bonusType)) fail(`${at}: only a bonus takes a bonus type`);
         switch (change["type"]) {
           case "bonus":
@@ -118,7 +120,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
               if (!isChoiceSelector(key)) fail(`${at}: not a bonus selector once its choice is filled (src/effects/selectors.ts)`);
               if (!system["choiceList"]) fail(`${at}: names {choice}, but the item has no choice list`);
             } else if (!isSelector(key)) fail(`${at}: not a bonus selector (src/effects/selectors.ts)`);
-            if (!(typeof value === "number" && Number.isFinite(value)) && !(typeof value === "string" && value.includes("@"))) fail(`${at}: value ${JSON.stringify(value)} is neither a number nor a formula`);
+            if (!(typeof value === "number" && Number.isFinite(value)) && !(typeof value === "string" && FORMULA.test(value))) fail(`${at}: value ${JSON.stringify(value)} is neither a number nor a formula over @level and @scores`);
             // A bonus type the text never states is a typo or an invention: it decides what stacks.
             if (typeof bonusType === "string" && bonusType && !(/^[a-z]+$/.test(bonusType) && new RegExp(`\\b${bonusType}\\b`).test(description))) fail(`${at}: bonus type "${bonusType}" is not stated in the item's name or text`);
             break;
@@ -129,8 +131,8 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
             else if (key.startsWith("swap.") && !isSwap(key, value)) fail(`${at}: "${String(value)}" cannot stand in for it`);
             break;
           case "dice":
-            if (!key.startsWith("damage.") || !isSelector(key)) fail(`${at}: not a damage selector`);
-            if (!Number.isInteger(value) || value === 0) fail(`${at}: value ${JSON.stringify(value)} is not a whole number of dice`);
+            if (!key.startsWith("damage.") || !(key.includes(CHOICE_TOKEN) ? isChoiceSelector(key) && system["choiceList"] : isSelector(key))) fail(`${at}: not a damage selector`);
+            if (extraDiceValue(value) !== value) fail(`${at}: value ${JSON.stringify(value)} is not a whole number of dice, or dice like "1d6"`);
             break;
           default:
             fail(`${at}: change type ${JSON.stringify(change["type"])} is not bonus, grant or dice (src/effects/changes.ts)`);

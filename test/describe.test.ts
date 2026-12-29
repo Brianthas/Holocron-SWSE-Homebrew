@@ -16,6 +16,13 @@ describe("change descriptions", () => {
     expect(describeChange({ key: "hp.max", type: "bonus", value: "@level" })).toBe("+1 HP per level");
     expect(describeChange({ key: "hp.max", type: "bonus", value: "5 + @level" })).toBe("+(5 + @level) HP");
   });
+  it("put the packs' formulas and conditional dice in words", () => {
+    expect(describeChange({ key: "damage.melee", type: "bonus", value: "max(1, @scores.cha.mod)" })).toBe("+CHA (at least 1) melee damage");
+    expect(describeChange({ key: "damage.melee", type: "bonus", value: "floor(@level / 2)", condition: "on a Charge" })).toBe("+half level melee damage on a Charge");
+    expect(describeChange({ key: "attack.ranged", type: "bonus", value: "@scores.str.value >= 13 ? -2 : -5", condition: "when you use it" })).toBe("-2 (-5 with STR under 13) ranged attack when you use it");
+    expect(describeChange({ key: "damage.ranged", type: "dice", value: 1, condition: "when you use it" })).toBe("+1 die of ranged damage when you use it");
+    expect(describeChange({ key: "damage.group.lightsabers", type: "dice", value: "1d6" })).toBe("+1d6 damage with Lightsabers");
+  });
   it("describe dice, grants and unknown keys", () => {
     expect(describeChange({ key: "damage.unarmed", type: "dice", value: 1 })).toBe("+1 die of unarmed damage");
     expect(describeChange({ key: "damage.all", type: "dice", value: 2 })).toBe("+2 dice of damage");

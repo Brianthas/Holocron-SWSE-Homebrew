@@ -17,7 +17,39 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "6Gc5qDFm6kh3krlP",
+      "_key": "!items.effects!jifL9WHo9jeUpTHq.6Gc5qDFm6kh3krlP",
+      "name": "Target Acquisition",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "circumstance",
+            "condition": "against the acquired target"
+          },
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "circumstance",
+            "condition": "against the acquired target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -51,6 +51,7 @@
     "verify:full-attack": "node tools/checks/run.ts full-attack",
     "verify:roll-popup": "node tools/checks/run.ts roll-popup",
     "verify:popup-buffs": "node tools/checks/run.ts popup-buffs",
+    "verify:popup-options": "node tools/checks/run.ts popup-options",
     "verify:npc":"node tools/checks/run.ts npc",
     "rules:snapshot": "node tools/snapshot-rules.ts",
     "packs:convert": "node tools/convert/convert.ts",

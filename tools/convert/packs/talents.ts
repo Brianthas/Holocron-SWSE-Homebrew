@@ -94,7 +94,7 @@ export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: strin
   },
   "Murderous Arts": {
     changes: [dice("damage.all", 1)],
-    source: 'episode-vii, New Prestige Classes: "Murderous Arts, which has no prerequisites, has the effect of +1 die, unless you have Mark in which case it is +2 dice." (the Mark half is not applied)',
+    source: 'episode-vii, New Prestige Classes: "Murderous Arts, which has no prerequisites, has the effect of +1 die, unless you have Mark in which case it is +2 dice." (the die for Mark is in attack-bonuses.ts)',
   },
 };
 

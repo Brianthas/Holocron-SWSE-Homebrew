@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "xnR3bhsHWNzi0yW5",
+      "_key": "!items.effects!gMmbl0sXdOWBWVXQ.xnR3bhsHWNzi0yW5",
+      "name": "Face the Foe",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "morale",
+            "condition": "when you have no Cover from the target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

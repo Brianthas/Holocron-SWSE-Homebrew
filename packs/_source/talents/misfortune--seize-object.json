@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Move Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "5QUGhcutqo8Gf8XO",
+      "_key": "!items.effects!llvTU0XPuA5Ea2hG.5QUGhcutqo8Gf8XO",
+      "name": "Seize Object",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": 10,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "to Disarm for an object, once per encounter"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -7,7 +7,7 @@ import type { GrantFlag, SwapKind } from "../../effects/selectors.ts";
 import { TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
-import { weaponAbilities, weaponAttack, weaponDamage, type WieldedWeapon } from "../../rules/attacks.ts";
+import { weaponAbilities, weaponAttack, weaponDamage, type Damage, type WieldedWeapon } from "../../rules/attacks.ts";
 import { defensePointLimits, speciesChoiceAllowed, trainedSkillsAllowed } from "../../rules/build.ts";
 import { handsFor, slotsUsed, type Carry, type CarriedItem, type SlotSize } from "../../rules/inventory.ts";
 import { deflectionBonus, type HeldSaber } from "../../rules/lightsaber-defense.ts";
@@ -295,7 +295,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       .filter((m) => proficient || m.label !== "Advantageous Strike");
   }
 
-  /** Extra damage dice of the weapon's size, from damage.* dice changes (weaponSelectors), each with what gives it. */
+  /** Extra damage dice from damage.* dice changes (weaponSelectors), each with what gives it. Conditional ones are in no total. */
   weaponExtraDice(weapon: { category: string; group: string; unarmed?: boolean }, opportunity = false): ExtraDice[] {
     return this.weaponSelectors("damage", weapon, opportunity).flatMap((selector) => this.dice[selector] ?? []);
   }
@@ -386,7 +386,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   }
 
   /** Its damage: the weapon's dice, half heroic level, the same ability and the saber's own bonus. */
-  floatingDamageFor(weapon: WeaponData): ReturnType<typeof weaponDamage> {
+  floatingDamageFor(weapon: WeaponData): Damage {
     return weaponDamage({ dice: weapon.damage, ability: this.abilityTerm(this.skillAbilities.useTheForce), heroicLevel: this.heroicLevel, bonuses: crystalTerms(weapon.crystal, "damage") });
   }
 
@@ -397,17 +397,19 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   }
 
   /** `extra`: flat terms and dice the attack adds for itself, a Force power's band (dice/strike.ts). */
-  damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number; opportunity?: boolean } = {}): ReturnType<typeof weaponDamage> {
+  damageFor(weapon: WeaponData, extra: { bonuses?: readonly Modifier[]; dice?: number; opportunity?: boolean } = {}): Damage {
     if (weapon.carry === "floating") return this.floatingDamageFor(weapon);
     const { damage, doubled, twoHanded } = this.abilitiesFor(weapon);
     const { level, label } = this.damageLevel(weapon);
+    const always = this.weaponExtraDice(weapon, extra.opportunity).filter((d) => !d.condition).map((d) => d.value);
     return weaponDamage({
       dice: (twoHanded && weapon.hands === "either" && weapon.damageTwoHanded) || weapon.damage,
       ability: this.abilityTerm(damage),
       heroicLevel: level,
       levelLabel: label,
       bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...crystalTerms(weapon.crystal, "damage"), ...(extra.bonuses ?? [])],
-      extraDice: this.weaponExtraDice(weapon, extra.opportunity).reduce((n, d) => n + d.value, extra.dice ?? 0),
+      extraDice: always.reduce<number>((n, v) => (typeof v === "number" ? n + v : n), extra.dice ?? 0),
+      fixedDice: always.filter((v) => typeof v === "string"),
       doubled,
     });
   }

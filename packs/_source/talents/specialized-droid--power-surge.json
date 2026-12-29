@@ -17,7 +17,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "MkEY2xCDUWGqpwSx",
+      "_key": "!items.effects!VTEEbNEUB43yNZXB.MkEY2xCDUWGqpwSx",
+      "name": "Power Surge",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "circumstance",
+            "condition": "while it lasts"
+          },
+          {
+            "key": "damage.melee",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "while it lasts"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

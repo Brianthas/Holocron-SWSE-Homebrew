@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "iMMNwgCvuchogeNe",
+      "_key": "!items.effects!XgJUwxlY5M9wm1QO.iMMNwgCvuchogeNe",
+      "name": "Vahl's Flame",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.melee",
+            "type": "dice",
+            "value": "1d6",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "while it lasts"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

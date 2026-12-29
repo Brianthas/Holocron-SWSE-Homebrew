@@ -19,7 +19,31 @@
     "choiceList": "savageAttack",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "wqmkkZLaQEQ2GNhH",
+      "_key": "!items.effects!xnBj5AfXkjNWjJP5.wqmkkZLaQEQ2GNhH",
+      "name": "Savage Attack",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.group.{choice}",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "after the first attack of your Full Attack hit the target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

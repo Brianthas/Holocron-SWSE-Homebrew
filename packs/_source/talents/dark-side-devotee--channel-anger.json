@@ -21,7 +21,39 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "DBf4xIYeF2fhWMKf",
+      "_key": "!items.effects!reVbLO0Mh7FY5BCs.DBf4xIYeF2fhWMKf",
+      "name": "Channel Anger",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "rage",
+            "condition": "while it lasts"
+          },
+          {
+            "key": "damage.melee",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "rage",
+            "condition": "while it lasts"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

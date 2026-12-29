@@ -30,7 +30,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "c5plaWj6VWcydFVQ",
+      "_key": "!items.effects!v7ZSitvmOMc9efky.c5plaWj6VWcydFVQ",
+      "name": "Dreadful Rage",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": 5,
+            "phase": "derived",
+            "bonusType": "rage",
+            "condition": "while Raging"
+          },
+          {
+            "key": "damage.melee",
+            "type": "bonus",
+            "value": 5,
+            "phase": "derived",
+            "bonusType": "rage",
+            "condition": "while Raging"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

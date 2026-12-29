@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Ya0TiY3O8dSezEuJ",
+      "_key": "!items.effects!UVDVy0nBJQGxh9oW.Ya0TiY3O8dSezEuJ",
+      "name": "Mandalorian Glory",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 5,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on your next attack after dropping a foe, once per encounter"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -30,7 +30,31 @@
     "choiceList": "",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "SB2ycKKFtaRl6pqI",
+      "_key": "!items.effects!EbdpPveh1vNftmFt.SB2ycKKFtaRl6pqI",
+      "name": "Collateral Damage",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.ranged",
+            "type": "bonus",
+            "value": -2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on its attack against the second target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

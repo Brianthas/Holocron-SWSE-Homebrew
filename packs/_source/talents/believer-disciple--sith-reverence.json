@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Rw1iEsdj3ScLCZDS",
+      "_key": "!items.effects!RmHp4X4CtywLnXjA.Rw1iEsdj3ScLCZDS",
+      "name": "Sith Reverence",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "morale",
+            "condition": "near an ally with a Dark Side Score as high as yours"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

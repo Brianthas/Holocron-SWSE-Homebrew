@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Swift Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "BM4fP5Psop1iaa3b",
+      "_key": "!items.effects!ru3Wy9Gnb8HLabi0.BM4fP5Psop1iaa3b",
+      "name": "Knowledge is Strength",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "morale",
+            "condition": "against the target of your Knowledge check"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

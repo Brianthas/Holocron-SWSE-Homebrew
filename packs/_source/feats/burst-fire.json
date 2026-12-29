@@ -19,7 +19,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "ImVnb8eDakKD2ggt",
+      "_key": "!items.effects!YDgXnoOLhCFPDLwR.ImVnb8eDakKD2ggt",
+      "name": "Burst Fire",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.ranged",
+            "type": "bonus",
+            "value": "@scores.str.value >= 13 ? -5 : -10",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it"
+          },
+          {
+            "key": "damage.ranged",
+            "type": "dice",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

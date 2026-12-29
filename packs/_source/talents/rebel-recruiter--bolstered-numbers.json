@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "hBFVMnhB1qiVguBw",
+      "_key": "!items.effects!QUsAC45M7vYfmOkn.hBFVMnhB1qiVguBw",
+      "name": "Bolstered Numbers",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "morale",
+            "condition": "after you use Recruit Enemy"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

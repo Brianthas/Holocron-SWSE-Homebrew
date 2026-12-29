@@ -1,6 +1,6 @@
 /* global game, foundry, ui, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // Talents and feats: the row a name opens on the character sheet, and the window (mockup 4) its pencil opens in Edit mode, driven through their own controls.
-// pack-docs: feats/weapon-focus, feats/toughness, feats/skill-focus, feats/dual-weapon-mastery-iii, feats/careful-shot, talents/lightsaber-combat--dueling-stance, talents/jedi-consular--adept-negotiator, talents/jedi-consular--aggressive-negotiator, talents/bothan-spynet--spynet-agent, talents/weapon-master--greater-weapon-focus, talents/sabotage--malicious-glitches, weapons/lightsaber
+// pack-docs: feats/weapon-focus, feats/toughness, feats/skill-focus, feats/dual-weapon-mastery-iii, feats/advantageous-attack, talents/lightsaber-combat--dueling-stance, talents/jedi-consular--adept-negotiator, talents/jedi-consular--aggressive-negotiator, talents/bothan-spynet--spynet-agent, talents/weapon-master--greater-weapon-focus, talents/sabotage--malicious-glitches, weapons/lightsaber
 //
 //   Feat Probe: Jedi 3, STR 14 (+2), every other ability 10, so BAB 3.
 //   Lightsaber: attack 3 + 2 = +5, and +6 with Weapon Focus (Lightsabers).
@@ -176,9 +176,9 @@ check("Dual Weapon Mastery III, none of it met, lists its four requirements unma
   lines(mastery, "prerequisites").length === 4 && lines(mastery, "prerequisites").every((l) => l.mark === "•") && !block(mastery, "prerequisites").querySelector(".warn"), lines(mastery, "prerequisites"));
 check("Dual Weapon Mastery III says what the system does for it, in place of the no-bonus line", squash(block(mastery, "automated"))?.includes("has no two-weapon penalty") && !block(mastery, "adds"), squash(block(mastery, "automated")));
 await mastery.close();
-const careful = await open("Careful Shot");
-check("a feat with no bonus and nothing automatic says to use its text", squash(block(careful, "adds"))?.includes("No automatic bonus") && !block(careful, "automated"), squash(block(careful, "adds")));
-await careful.close();
+const textOnly = await open("Advantageous Attack");
+check("a feat with no bonus and nothing automatic says to use its text", squash(block(textOnly, "adds"))?.includes("No automatic bonus") && !block(textOnly, "automated"), squash(block(textOnly, "adds")));
+await textOnly.close();
 
 // A talent's prerequisites follow the character while the window is open.
 const negotiator = await open("Aggressive Negotiator");

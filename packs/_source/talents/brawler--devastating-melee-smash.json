@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "GVUtdCqM8ErM9zaV",
+      "_key": "!items.effects!m2VkvVHpPgXUdjPj.GVUtdCqM8ErM9zaV",
+      "name": "Devastating Melee Smash",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.melee",
+            "type": "bonus",
+            "value": "floor(@level / 2) - 1",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it, with Melee Smash's +1"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

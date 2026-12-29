@@ -19,7 +19,31 @@
     "choiceList": "relentlessAttack",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "kBKBlo0Emo3zi3FT",
+      "_key": "!items.effects!7gzrHfghf2ni6vQn.kBKBlo0Emo3zi3FT",
+      "name": "Relentless Attack",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.group.{choice}",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": "on your next attack against the target you missed"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

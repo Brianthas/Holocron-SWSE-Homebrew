@@ -396,7 +396,39 @@
         "choiceList": "",
         "action": ""
       },
-      "effects": [],
+      "effects": [
+        {
+          "_id": "h3EuMllueBowGFLZ",
+          "_key": "!actors.items.effects!jiZDcloUnCw1tSzm.VV3reUZIhFguflWm.h3EuMllueBowGFLZ",
+          "name": "Powerful Charge",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "attack.melee",
+                "type": "bonus",
+                "value": 2,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": "on a Charge"
+              },
+              {
+                "key": "damage.melee",
+                "type": "bonus",
+                "value": "floor(@level / 2)",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": "on a Charge"
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
       "folder": null,
       "sort": 0,
       "flags": {

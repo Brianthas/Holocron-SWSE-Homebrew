@@ -21,7 +21,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "B7rrYFmPIlbqkH2H",
+      "_key": "!items.effects!YFY7xnEUplh2eTug.B7rrYFmPIlbqkH2H",
+      "name": "Inquisition",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against one with Force Sensitivity"
+          },
+          {
+            "key": "damage.all",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against one with Force Sensitivity"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zA2zNNvRGefiOcvy",
+      "_key": "!items.effects!q07WalxhALO5bBbn.zA2zNNvRGefiOcvy",
+      "name": "Reckless",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": "max(1, @scores.wis.mod)",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on a Charge"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

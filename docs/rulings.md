@@ -219,6 +219,13 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **A weapon and a fist are two weapons only in gloves**, and two fists never are (Bryan, 2026-12-26: "you could
   theoretically attack with a weapon and a fist (if wearing power gloves)"). Combat and Shock Gloves count as Power
   Gloves do (my reading, not yet confirmed).
+- **Every copy of a talent's extra dice is one row on the roll popup** (Bryan, 2026-12-28: "they should share one
+  checkbox, when you take it, it increases no matter from what source, also it is based off of damage die for the
+  weapon too"). Sneak Attack taken three times is "Sneak Attack x3", three of the weapon's dice ("Sneak Attack is
+  now +1 dice, instead of +1d6", episode-vii, Smuggler). Sentinel Strike shares one row the same way and stays d6s,
+  as its text has it.
+- **A bonus that depends on the moment starts switched off**, for the player to judge. What one feat gives and takes
+  for one use is one choice: ticking Rapid Shot's die ticks its attack penalty with it.
 - **Martial Arts I, II and III give no dodge bonus** (Bryan, from tovec, 2026-11-01): each only adds
   one die to unarmed damage ("increases the number of dice by one per feat", episode-vii, Feats).
   Martial Arts I still keeps unarmed attacks from provoking attacks of opportunity.

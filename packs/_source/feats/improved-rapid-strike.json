@@ -19,7 +19,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "BiVgpYnKQ9NrpqyX",
+      "_key": "!items.effects!g6PrTZkxQKPsF3QT.BiVgpYnKQ9NrpqyX",
+      "name": "Improved Rapid Strike",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": "@scores.dex.value >= 13 ? -5 : -10",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it"
+          },
+          {
+            "key": "damage.melee",
+            "type": "dice",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

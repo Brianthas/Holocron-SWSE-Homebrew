@@ -3,7 +3,7 @@ import { SKILLS, SKILL_KEYS } from "../config/skills.ts";
 import { WEAPON_GROUP_KEYS } from "../config/weapons.ts";
 import { DEFENSES, DEFENSE_ABILITY } from "../rules/defenses.ts";
 import { FLAG_TEXT, targetText } from "./describe.ts";
-import { CHOICE_TOKEN, GRANT_FLAGS, isSwap, SWAP_KINDS, USE_FLAGS } from "./selectors.ts";
+import { CHOICE_TOKEN, extraDiceValue, GRANT_FLAGS, isSwap, SWAP_KINDS, USE_FLAGS } from "./selectors.ts";
 
 /**
  * What a bonus editor offers (mockup 4, "Add a bonus"): the kinds of change, what each can apply to,
@@ -69,14 +69,15 @@ export function targetGroups(kind: ChangeKind, choice: "group" | "skill" | null)
 const LEVELS = Array.from({ length: 20 }, (_, i) => i + 1);
 
 /**
- * The amount typed for a bonus or for dice, or null when it is not one: a whole number other than 0,
- * or, for a bonus, a formula over "@level" that gives a whole number at every level. `evaluate` is
+ * The amount typed for a bonus or for dice, or null when it is not one: a whole number other than 0; for
+ * dice, dice of their own like "1d6" (selectors.ts, extraDiceValue); for a bonus, a formula over "@level" that gives a whole number at every level. `evaluate` is
  * Foundry's Roll.safeEval.
  */
 export function readAmount(kind: "bonus" | "dice", text: string, evaluate: (expression: string) => unknown): number | string | null {
   const typed = text.trim();
+  if (kind === "dice") return extraDiceValue(typed);
   if (/^[+-]?\d+$/.test(typed)) return Number(typed) || null;
-  if (kind === "dice" || !typed.includes("@level")) return null;
+  if (!typed.includes("@level")) return null;
   try {
     return LEVELS.every((level) => Number.isInteger(evaluate(typed.replace(/@level\b/g, String(level))))) ? typed : null;
   } catch {

@@ -3,9 +3,10 @@ import { SIZES, type SizeKey } from "../../config/sizes.ts";
 import type { DefenseKey } from "../../rules/defenses.ts";
 import { conditionsOf } from "../../rules/conditions.ts";
 import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
+import type { Damage } from "../../rules/attacks.ts";
 import {
   averageRolls, companionLevel, maxLevel, NPC_KINDS, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, spreadPoints, typedDamage, typedOver,
-  type Damage, type NpcKind,
+  type NpcKind,
 } from "../../rules/npc.ts";
 import { armorProficient, weaponGroups } from "../../rules/proficiency.ts";
 import { hitPointMax } from "../../rules/resources.ts";

@@ -4,6 +4,16 @@ import { total, untyped, type Breakdown, type Modifier } from "./modifiers.ts";
 
 interface AbilityTerm { label: string; mod: number }
 
+/** A weapon's damage. `own`: the weapon's dice before any extra; none for damage typed over (rules/npc.ts, typedDamage), which is one set. */
+export interface Damage {
+  dice: string;
+  own?: string;
+  /** The faces of the weapon's die, where a typed number stands in the place of the dice. */
+  faces?: string;
+  flat: Breakdown;
+  formula: string;
+}
+
 /** What a weapon can use beyond STR and DEX, "as feats and Force talents allow" (rulings.md, Attacks). */
 export const OTHER_ABILITIES: readonly AbilityKey[] = ["int", "wis", "cha"];
 
@@ -40,25 +50,28 @@ export function weaponAttack({ bab, ability, bonuses = [] }: { bab: number; abil
 }
 
 /**
- * A weapon's damage: weapon dice (plus any extra dice of the same size) + the damage ability's
+ * A weapon's damage: weapon dice (plus any extra dice of the same size, and any of their own) + the damage ability's
  * modifier + half heroic level, rounded down, + bonuses (core rulebook p144; episode-vii, as above;
  * rulings.md: half level is added to damage on attacks). `doubled` adds the ability twice
  * (weaponAbilities). Returns the dice, the flat part as a breakdown, and the roll formula; zero terms are left out.
  */
-export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDice = 0, doubled = false, levelLabel = "Half heroic level" }: {
+export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDice = 0, fixedDice = [], doubled = false, levelLabel = "Half heroic level" }: {
   dice: string;
   ability: AbilityTerm;
   heroicLevel: number;
   bonuses?: readonly Modifier[];
   extraDice?: number;
+  /** Extra dice of their own size, like "1d6". */
+  fixedDice?: readonly string[];
   doubled?: boolean;
   levelLabel?: string;
-}): { dice: string; flat: Breakdown; formula: string } {
+}): Damage {
   const abilityTerm = doubled ? untyped(`${ability.label} x2 (${ability.mod})`, ability.mod * 2) : untyped(ability.label, ability.mod);
   const flat = total([abilityTerm, untyped(levelLabel, Math.floor(heroicLevel / 2)), ...bonuses]);
   const terms = flat.applied.filter((m) => m.value !== 0).map((m) => (m.value > 0 ? ` + ${m.value}` : ` - ${-m.value}`));
-  const all = addDice(dice, extraDice);
-  return { dice: all, flat, formula: `${all}${terms.join("")}` };
+  const all = fixedDice.reduce(withDice, addDice(dice, extraDice));
+  // The flat 1 of a tiny natural weapon is a die as soon as another joins it.
+  return { dice: all, own: extraDice ? addDice(addDice(dice, 1), -1) : dice, flat, formula: `${all}${terms.join("")}` };
 }
 
 /**

@@ -19,7 +19,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "IXbRH6DmI1Qo8I6V",
+      "_key": "!items.effects!ojc3050JbHYikcm2.IXbRH6DmI1Qo8I6V",
+      "name": "Zero Range",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.ranged",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against a target adjacent to you"
+          },
+          {
+            "key": "damage.ranged",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against a target adjacent to you"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

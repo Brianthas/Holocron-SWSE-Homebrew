@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Move Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "kw06i3d7Sg2ecow0",
+      "_key": "!items.effects!mQxV3ZvmOdjVryCq.kw06i3d7Sg2ecow0",
+      "name": "Spotter",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "insight",
+            "condition": "against the target you spotted"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Free Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Lbh8UOQ9UR3QKzxw",
+      "_key": "!items.effects!p3AqfFPqbbA6FcRN.Lbh8UOQ9UR3QKzxw",
+      "name": "Ambush Specialist",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "morale",
+            "condition": "against your Prime Target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

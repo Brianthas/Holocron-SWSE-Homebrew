@@ -1,5 +1,5 @@
 import type { Modifier } from "../rules/modifiers.ts";
-import { fillChoice, isGrantKind, isSelector, isSwap, type GrantKind } from "./selectors.ts";
+import { extraDiceValue, fillChoice, isGrantKind, isSelector, isSwap, type GrantKind } from "./selectors.ts";
 
 /**
  * Holocron's Active Effect change types. None writes data: each adds to a collection on the actor's
@@ -9,13 +9,15 @@ import { fillChoice, isGrantKind, isSelector, isSwap, type GrantKind } from "./s
  *          and condition optional, and `against`, the creatures the condition names.
  *   grant  key: a grant kind ("skill.trained"), value: what is granted ("stealth"). A swap
  *          ("swap.defense.will", "cha") may have a condition, the uses of a skill it covers.
- *   dice   key: a damage selector ("damage.unarmed"), value: extra dice of the weapon's size.
+ *   dice   key: a damage selector ("damage.unarmed"), value: extra dice of the weapon's size, or dice of
+ *          their own ("1d6"); condition optional.
  *
  * All three run in the "derived" phase, which CharacterModel.prepareDerivedData applies once
  * ability scores and levels exist. A change naming a key outside the grammar is reported and skipped.
  */
 export interface Grant { value: string; label: string; condition?: string; temporary?: true }
-export interface ExtraDice { value: number; label: string; temporary?: true }
+/** `value`: how many dice of the weapon's size, or dice of their own ("1d6"). */
+export interface ExtraDice { value: number | string; label: string; condition?: string; temporary?: true }
 
 /** The collections the handlers fill, reset by the character model on every prepare. */
 export interface EffectTargets {
@@ -116,7 +118,7 @@ function applyDice(target: Target, change: Change): void {
   const key = selectorOf(change);
   if (key === null) return;
   if (!key.startsWith("damage.") || !isSelector(key)) return report(target, change, "not a damage selector");
-  const value = Number(change.value);
-  if (!Number.isInteger(value) || value === 0) return report(target, change, "value is not a whole number of dice");
-  (t.dice[key] ??= []).push({ value, label: label(change), ...lasting(change) });
+  const value = extraDiceValue(change.value);
+  if (value === null || (change.condition && Number(value) < 0)) return report(target, change, "value is not a number of dice, or dice like 1d6");
+  (t.dice[key] ??= []).push({ value, label: label(change), ...(change.condition ? { condition: change.condition } : {}), ...lasting(change) });
 }

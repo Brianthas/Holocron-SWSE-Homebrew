@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "YEowEK6mfphxUv4U",
+      "_key": "!items.effects!B35hXlavEKtEt5AK.YEowEK6mfphxUv4U",
+      "name": "Know Weakness",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "dice",
+            "value": "1d6",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "after you use Adversary Lore on the target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

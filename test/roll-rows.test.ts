@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { weaponAttack, weaponDamage, withDice } from "../src/rules/attacks.ts";
 import { total, untyped, type Modifier } from "../src/rules/modifiers.ts";
 import { typedDamage } from "../src/rules/npc.ts";
-import { beaten, damageOf, damageRows, rowEntry, rowsOf, rowTotal } from "../src/rules/roll-rows.ts";
+import { beaten, damageOf, damageRows, linkOf, rowEntry, rowsOf, rowTotal } from "../src/rules/roll-rows.ts";
 
 const typed = (label: string, value: number, type: string): Modifier => ({ label, value, type });
 const off = <R extends { label: string }>(rows: R[], label: string): R[] => rows.map((r) => (r.label === label ? { ...r, on: false } : r));
@@ -65,6 +65,54 @@ describe("the rows of damage", () => {
     expect(rows.dice.map((d) => [d.label, d.dice])).toEqual([["Lightsaber", "2d8"], ["Sneak Attack", "2d8"], ["Power Strike", "1d8"]]);
     expect(damageOf(rows).formula).toBe("5d8 + 2 + 2");
     expect(damageOf({ ...rows, dice: off(rows.dice, "Sneak Attack") }).formula).toBe("3d8 + 2 + 2");
+  });
+
+  it("start conditional dice off and out of the weapon's own, and add them switched on", () => {
+    const damage = weaponDamage({ dice: "3d8", ability, heroicLevel: 0, extraDice: 1 });
+    const rows = damageRows(damage, "Lightsaber", [{ label: "Always", value: 1 }, { label: "Sneak Attack", value: 1, condition: "against the Flat-Footed" }]);
+    expect(rows.dice.map((d) => [d.label, d.dice, d.on])).toEqual([["Lightsaber", "3d8", true], ["Always", "1d8", true], ["Sneak Attack", "1d8", false]]);
+    expect(damageOf(rows).formula).toBe("4d8 + 2");
+    expect(damageOf({ ...rows, dice: on(rows.dice, "Sneak Attack") }).formula).toBe("5d8 + 2");
+  });
+
+  it("put every copy of a talent on one row", () => {
+    const sneak = { label: "Sneak Attack", value: 1, condition: "against the Flat-Footed" }, sentinel = { label: "Sentinel Strike", value: "1d6", condition: "against the Flat-Footed" };
+    const rows = damageRows(weaponDamage({ dice: "2d6", ability, heroicLevel: 0 }), "Blaster", [sneak, sentinel, sneak, sentinel, sneak]);
+    expect(rows.dice.map((d) => [d.label, d.dice, d.copies])).toEqual([["Blaster", "2d6", undefined], ["Sneak Attack", "3d6", 3], ["Sentinel Strike", "2d6", 2]]);
+  });
+
+  it("keep dice of their own size beside the weapon's", () => {
+    const damage = weaponDamage({ dice: "3d8", ability, heroicLevel: 0, fixedDice: ["1d6"] });
+    expect([damage.dice, damage.formula]).toEqual(["3d8 + 1d6", "3d8 + 1d6 + 2"]);
+    const rows = damageRows(damage, "Lightsaber", [{ label: "Flame", value: "1d6" }, { label: "Weakness", value: "1d6", condition: "once known" }]);
+    expect(rows.dice.map((d) => [d.label, d.dice, d.on])).toEqual([["Lightsaber", "3d8", true], ["Flame", "1d6", true], ["Weakness", "1d6", false]]);
+    expect(damageOf(rows).formula).toBe(damage.formula);
+  });
+
+  it("take fewer dice off the weapon's own", () => {
+    const damage = weaponDamage({ dice: "3d8", ability, heroicLevel: 0, extraDice: 1 });
+    expect(damageOf(damageRows(damage, "Lightsaber", [{ label: "More", value: 2 }, { label: "Fewer", value: -1 }])).formula).toBe(damage.formula);
+  });
+
+  it("offer conditional dice beside damage typed over, of its first die or else the weapon's", () => {
+    const now = weaponDamage({ dice: "1d8", ability, heroicLevel: 0 }), sneak = [{ label: "Sneak Attack", value: 1, condition: "against the Flat-Footed" }];
+    for (const [text, formula] of [["3d6 + 7", "4d6 + 7"], ["5", "1d8 + 5"]] as const) {
+      const rows = damageRows(typedDamage(now, now, text), "Bite", sneak);
+      expect(damageOf({ ...rows, dice: on(rows.dice, "Sneak Attack") }).formula, text).toBe(formula);
+    }
+  });
+
+  it("take a flat 1 as a die with one face", () => {
+    const rows = damageRows(weaponDamage({ dice: "1", ability, heroicLevel: 0 }), "Bite", [{ label: "Sneak Attack", value: 2, condition: "against the Flat-Footed" }]);
+    expect(damageOf(rows).formula).toBe("1 + 2");
+    expect(damageOf({ ...rows, dice: on(rows.dice, "Sneak Attack") }).formula).toBe("2d1 + 1 + 2");
+  });
+
+  it("link the rows of one choice by name and condition, and no others", () => {
+    const shot = { label: "Rapid Shot", condition: "when you use it" };
+    expect(linkOf(shot)).toBe(linkOf({ ...shot }));
+    expect(linkOf(shot)).not.toBe(linkOf({ ...shot, condition: "on a Charge" }));
+    expect([linkOf({ label: "Rapid Shot", condition: null }), linkOf({ label: "Rapid Shot" })]).toEqual([null, null]);
   });
 
   it("never lose the weapon's own dice", () => {

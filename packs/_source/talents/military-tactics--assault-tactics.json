@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Move Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "O23qEskKEUzbuTHp",
+      "_key": "!items.effects!r9pfxN5SXGg0AMD2.O23qEskKEUzbuTHp",
+      "name": "Assault Tactics",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "dice",
+            "value": "1d6",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against the target you designated"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -17,7 +17,39 @@
     "choiceList": "",
     "action": "Standard Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "kCmKop4p9AI2E7Yv",
+      "_key": "!items.effects!6NlpHZbvAQt9LZx0.kCmKop4p9AI2E7Yv",
+      "name": "Rapid Alchemy",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "equipment",
+            "condition": "with the altered weapon"
+          },
+          {
+            "key": "damage.melee",
+            "type": "bonus",
+            "value": 5,
+            "phase": "derived",
+            "bonusType": "equipment",
+            "condition": "on one damage roll, ending its attack bonus"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

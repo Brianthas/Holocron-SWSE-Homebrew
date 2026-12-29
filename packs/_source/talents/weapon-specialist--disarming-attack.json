@@ -49,7 +49,31 @@
     "choiceList": "disarmingAttack",
     "action": "Free Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "PuiIG07eWS2eQfBz",
+      "_key": "!items.effects!5YdkiMdlpN2l2kyR.PuiIG07eWS2eQfBz",
+      "name": "Disarming Attack",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.group.{choice}",
+            "type": "bonus",
+            "value": 10,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "to Disarm, once per encounter"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

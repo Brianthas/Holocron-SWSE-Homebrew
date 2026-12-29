@@ -17,7 +17,39 @@
     "choiceList": "",
     "action": "2 Swift Actions"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "8WxWqOSCcgveb9N7",
+      "_key": "!items.effects!90reGwbfbDVVAp6N.8WxWqOSCcgveb9N7",
+      "name": "Targeting Package",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on your next attack after two Swift Actions, at Point-Blank Range"
+          },
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on your next attack after two Swift Actions, at Point-Blank Range"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

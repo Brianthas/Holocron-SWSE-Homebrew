@@ -1,5 +1,5 @@
 import { SIZES, type SizeKey } from "../config/sizes.ts";
-import { addDice } from "./attacks.ts";
+import { addDice, type Damage } from "./attacks.ts";
 import { total, untyped, type Breakdown } from "./modifiers.ts";
 import { averageHitDie } from "./resources.ts";
 
@@ -95,7 +95,7 @@ export function damageEntry(text: string): string | null {
   return /^\d+(d[1-9]\d*)?([+-]\d+(d[1-9]\d*)?)*$/.test(t) ? t.replace(/([+-])/g, " $1 ") : null;
 }
 
-export const TYPED = "Typed over";
+const TYPED = "Typed over";
 
 /**
  * A typed number standing over a worked-out one. `standing` is what the rules give with no condition and
@@ -106,8 +106,6 @@ export function typedOver(now: Breakdown, standing: number, typed: number | null
   if (typed === null || typed === undefined || typed === standing) return now;
   return total([...now.applied, ...now.suppressed, ...now.situational, untyped(TYPED, typed - standing)]);
 }
-
-export interface Damage { dice: string; flat: Breakdown; formula: string }
 
 const diceCount = (dice: string): number => Number(/^(\d+)d/.exec(dice)?.[1] ?? (dice === "1" ? 1 : 0));
 
@@ -122,7 +120,8 @@ export function typedDamage(now: Omit<Damage, "formula">, standing: Omit<Damage,
   const dice = terms.filter((t) => t.d).map((t, i) => (i ? `${t.sign < 0 ? " - " : " + "}${t.n}${t.d}` : `${t.sign < 0 ? "-" : ""}${addDice(`${t.n}${t.d}`, more)}`)).join("");
   const extra = now.flat.total - standing.flat.total;
   const flat = total([untyped(TYPED, own), ...(extra ? [untyped("Until it ends", extra)] : [])]);
-  if (!dice) return { dice: String(flat.total), flat: { ...flat, total: 0 }, formula: String(flat.total) };
+  const faces = /d(\d+)/.exec(now.dice)?.[1];
+  if (!dice) return { dice: String(flat.total), ...(faces ? { faces } : {}), flat: { ...flat, total: 0 }, formula: String(flat.total) };
   return { dice, flat, formula: `${dice}${flat.total ? ` ${flat.total < 0 ? "-" : "+"} ${Math.abs(flat.total)}` : ""}` };
 }
 

@@ -2,7 +2,7 @@ import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../config/abilities.
 import { SIZE_ABILITY_ADJUSTMENTS } from "../config/sizes.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
-import { damageTypeOf } from "../dice/attack.ts";
+import { damageRowsFor, damageTypeOf } from "../dice/attack.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { readyAllPowers, rollPower } from "../dice/force.ts";
 import { actionTag } from "../config/actions.ts";
@@ -222,7 +222,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         // Worn gloves switch on and off from the Unarmed row's tag, Combat Gloves too, which are Physical either way.
         const gloves = id === UNARMED_ID && Boolean(s.unarmed?.gloveId);
         return {
-          id, name, img, unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: damage.formula, damageTooltip: breakdownHtml("Damage", damage.flat),
+          id, name, img, unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: damage.formula, damageTooltip: breakdownHtml("Damage", damage.flat, damageRowsFor(actor, s, data, name, { opportunity: opportunity.on }).dice),
           type, typeClass: type.toLowerCase(), opens: id !== UNARMED_ID, switchable: gloves || types.length > 1 || (types.length === 1 && !types.includes(type)), pinned: pins.has(id),
           switchTooltip: gloves ? "Gloves: click to switch them on or off" : `Damage type: click to switch (${types.join(", ")})`,
         };

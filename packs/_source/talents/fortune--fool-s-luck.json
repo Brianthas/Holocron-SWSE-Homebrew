@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Standard Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mFrEwz2HT4w5cTci",
+      "_key": "!items.effects!PEni6D6t9rDlQoHx.mFrEwz2HT4w5cTci",
+      "name": "Fool's Luck",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": "when you chose attacks for it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

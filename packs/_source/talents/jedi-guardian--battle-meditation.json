@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Full-Round Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "FdWwDtO85qXQV832",
+      "_key": "!items.effects!CeqfyNerqZoc4vy7.FdWwDtO85qXQV832",
+      "name": "Battle Meditation",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "insight",
+            "condition": "while it lasts"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

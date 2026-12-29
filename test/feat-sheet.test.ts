@@ -115,6 +115,18 @@ describe("the bonus editor", () => {
       if (kind === "swap") expect(swapOptions(c.key).map((o) => o.value), d.name).toContain(c.value);
     }
   });
+  it("every formula in the packs is a whole number at every level and score, and reads in words", () => {
+    const run = (s: string) => new Function("floor", "max", "min", `return ${s}`)(Math.floor, Math.max, Math.min) as unknown;
+    const found = [...packs.feat, ...packs.talent].flatMap((d) => d.effects.flatMap((e) => e.system.changes.filter((c) => c.type === "bonus" && typeof c.value === "string").map((c) => ({ name: d.name, change: c, value: String(c.value) }))));
+    expect(found.length).toBeGreaterThan(5);
+    for (const { name, change, value } of found) {
+      for (let level = 1; level <= 20; level++) for (let score = 1; score <= 40; score++) {
+        const text = value.replace(/@level/g, String(level)).replace(/@scores\.\w+\.value/g, String(score)).replace(/@scores\.\w+\.mod/g, `(${Math.floor((score - 10) / 2)})`);
+        expect(Number.isInteger(run(text)), `${name}: ${text}`).toBe(true);
+      }
+      expect(describeChange(change), name).not.toContain("@");
+    }
+  });
   it("offers for every swap only what may stand in, and not the ability it already uses", () => {
     for (const { value } of options("swap")) {
       expect(swapOptions(value).length, value).toBeGreaterThan(0);
@@ -129,7 +141,7 @@ describe("the bonus editor", () => {
     const bonus = (text: string) => readAmount("bonus", text, evaluate);
     expect([bonus("2"), bonus("+2"), bonus(" -1 "), bonus("@level"), bonus("floor(@level / 2)"), bonus("5 + @level")]).toEqual([2, 2, -1, "@level", "floor(@level / 2)", "5 + @level"]);
     expect([bonus(""), bonus("0"), bonus("lots"), bonus("1.5"), bonus("@level / 2"), bonus("@levels"), bonus("@level +"), bonus("@cha")]).toEqual(Array(8).fill(null));
-    expect([readAmount("dice", "2", evaluate), readAmount("dice", "@level", evaluate)]).toEqual([2, null]);
+    expect(["2", "1d6", "2D8", "@level", "d6", "0", "1.5"].map((t) => readAmount("dice", t, evaluate))).toEqual([2, "1d6", "2d8", null, null, null, null]);
   });
 });
 

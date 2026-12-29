@@ -33,7 +33,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "ZyXVnrjhty1Dpcba",
+      "_key": "!items.effects!eDio9jBLoaspb7ir.ZyXVnrjhty1Dpcba",
+      "name": "Crushing Assault",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on your next attack after damaging the target with a Bludgeoning weapon"
+          },
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on your next attack after damaging the target with a Bludgeoning weapon"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

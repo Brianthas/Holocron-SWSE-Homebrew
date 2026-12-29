@@ -30,7 +30,31 @@
     "choiceList": "",
     "action": "Full-Round Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "gnxfeELfTotXqNt0",
+      "_key": "!items.effects!XpAp6whEINjpoGtw.gnxfeELfTotXqNt0",
+      "name": "Hijkata Training",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.opportunity.unarmed",
+            "type": "bonus",
+            "value": -5,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when an enemy's hit gave it to you"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -1,6 +1,5 @@
-import { addDice, withDice, type weaponDamage } from "./attacks.ts";
+import { addDice, withDice, type Damage } from "./attacks.ts";
 import { total, type Breakdown, type Modifier } from "./modifiers.ts";
-import { TYPED } from "./npc.ts";
 
 /**
  * A roll taken apart for its popup (apps/roll-popup.ts): each term and each set of dice is a row with a
@@ -9,8 +8,11 @@ import { TYPED } from "./npc.ts";
 
 /** A flat term. `id` is its label and which one of that label it is, so its switch keeps when the rest is worked out again. */
 export interface RollRow extends Modifier { id: string; on: boolean; added?: true }
-/** Dice of a damage roll. `base` are the weapon's own, which cannot be switched off. */
-export interface DiceRow { id: string; label: string; dice: string; on: boolean; base?: true; added?: true }
+/**
+ * Dice of a damage roll. `base` are the weapon's own, which cannot be switched off. `copies`: how many times the
+ * talent that gives them was taken, all on one row.
+ */
+export interface DiceRow { id: string; label: string; dice: string; on: boolean; condition?: string; copies?: number; base?: true; added?: true }
 export interface DamageRows { dice: DiceRow[]; flat: RollRow[] }
 
 const numbered = () => {
@@ -31,6 +33,9 @@ export function rowsOf(b: Breakdown): RollRow[] {
   return [...b.applied, ...b.suppressed, ...b.situational].filter((m) => m.value !== 0 && !m.against).map((m) => ({ ...m, id: id(m.label), on: !m.condition }));
 }
 
+/** What the switches of one feat or talent share: the attack penalty and the extra die of Rapid Shot are one choice. Null for a row on its own. */
+export const linkOf = (row: { label: string; condition?: string | null }): string | null => (row.condition ? `${row.label}|${row.condition}` : null);
+
 /** The rows that are on, as terms: a condition the player switched on is met. */
 const terms = (rows: readonly RollRow[]): Modifier[] => rows.filter((r) => r.on).map(({ label, value, type }) => ({ label, value, type }));
 
@@ -44,25 +49,36 @@ export function beaten(rows: readonly RollRow[]): Set<string> {
 }
 
 /**
- * A weapon's damage as rows: its own dice, then `extra` dice of its size by what gives them, which
- * `damage` already counts, then `more`: a power's or another weapon's dice, which it does not.
+ * A weapon's damage as rows: its own dice, then `extra` dice by what gives them, of the weapon's size or
+ * their own, then `more`: a power's or another weapon's dice. `damage` already counts the extra dice with no
+ * condition; one with a condition starts off, for the player to judge. A talent taken more than once is one
+ * row (rulings.md, Attacks).
  */
 export function damageRows(
-  damage: ReturnType<typeof weaponDamage>, weapon: string, extra: readonly { label: string; value: number }[] = [], more: readonly { label: string; dice: string }[] = [],
+  damage: Damage, weapon: string, extra: readonly { label: string; value: number | string; condition?: string }[] = [], more: readonly { label: string; dice: string }[] = [],
 ): DamageRows {
   const id = numbered();
-  const faces = /^\d+d(\d+)$/.exec(damage.dice)?.[1];
-  const given = extra.filter((e) => e.value > 0), n = given.reduce((sum, e) => sum + e.value, 0);
+  const faces = /\d+d(\d+)/.exec(damage.dice)?.[1] ?? damage.faces ?? "1";
   // Damage typed over is one set of dice, whatever it was made of (rules/npc.ts, typedDamage).
-  const split = n > 0 && !damage.flat.applied.some((m) => m.label === TYPED);
-  const row = (label: string, dice: string): DiceRow => ({ id: id(label), label, dice, on: true });
+  const given = damage.own === undefined ? extra.filter((e) => e.condition) : extra;
+  const fewer = given.reduce((n, e) => (typeof e.value === "number" && e.value < 0 ? n + e.value : n), 0);
+  const joined = new Map<string, { label: string; condition?: string | undefined; n: number; faces: string; copies: number }>();
+  for (const { label, value, condition } of given) {
+    const [n, size] = typeof value === "number" ? [value, null] : value.split("d");
+    if (Number(n) < 0) continue;
+    const key = [label, condition, size].join("|"), row = joined.get(key);
+    if (row) Object.assign(row, { n: row.n + Number(n), copies: row.copies + 1 });
+    else joined.set(key, { label, condition, n: Number(n), faces: size ?? faces, copies: 1 });
+  }
   // Typed damage with no dice has its number in the place of the dice, and a flat total of 0.
   const flat = damage.flat.total === total(damage.flat.applied).total ? rowsOf(damage.flat) : [];
   return {
     dice: [
-      { ...row(weapon, split ? addDice(damage.dice, -n) : damage.dice), base: true },
-      ...(split ? given.map((e) => row(e.label, `${e.value}d${faces}`)) : []),
-      ...more.map((m) => row(m.label, m.dice)),
+      { id: id(weapon), label: weapon, dice: damage.own === undefined ? damage.dice : addDice(damage.own, fewer), on: true, base: true },
+      ...[...joined.values()].map((e): DiceRow => ({
+        id: id(e.label), label: e.label, dice: `${e.n}d${e.faces}`, on: !e.condition, ...(e.condition ? { condition: e.condition } : {}), ...(e.copies > 1 ? { copies: e.copies } : {}),
+      })),
+      ...more.map((m): DiceRow => ({ id: id(m.label), label: m.label, dice: m.dice, on: true })),
     ],
     flat,
   };

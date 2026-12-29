@@ -319,7 +319,39 @@
         "choiceList": "",
         "action": ""
       },
-      "effects": [],
+      "effects": [
+        {
+          "_id": "lUQqz0RKvzMzuFSX",
+          "_key": "!actors.items.effects!Ls1tTIBbL9VxEERR.IcNqDHh9RlF4uz31.lUQqz0RKvzMzuFSX",
+          "name": "Rapid Strike",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "attack.melee",
+                "type": "bonus",
+                "value": "@scores.dex.value >= 13 ? -2 : -5",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": "when you use it (a Light weapon is always at -2)"
+              },
+              {
+                "key": "damage.melee",
+                "type": "dice",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": "when you use it (a Light weapon is always at -2)"
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
       "folder": null,
       "sort": 0,
       "flags": {

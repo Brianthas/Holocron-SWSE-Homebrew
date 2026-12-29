@@ -15,7 +15,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "XUxoADfnpqecA4kY",
+      "_key": "!items.effects!7bHqSJOEmKsIGtgM.XUxoADfnpqecA4kY",
+      "name": "Separatist Military Training",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "circumstance",
+            "condition": "on one attack a turn while adjacent to an ally"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

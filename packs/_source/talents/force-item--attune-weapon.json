@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Full-Round Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "S5qUDMOxtNLQOEnl",
+      "_key": "!items.effects!FLC4qRKfNCruc2PI.S5qUDMOxtNLQOEnl",
+      "name": "Attune Weapon",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "force",
+            "condition": "with the attuned weapon"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

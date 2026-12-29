@@ -6,7 +6,7 @@ import { keptInFullAttack, nextAttackBuffs, type BuffFlag } from "../dice/buffs.
 import { FLANKING, flankingSwitch, flankingUsed } from "../dice/flanking.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
 import { inFullAttack } from "../effects/full-attack.ts";
-import { beaten, damageOf, rowEntry, rowsOf, rowTotal, type DamageRows, type DiceRow, type RollRow } from "../rules/roll-rows.ts";
+import { beaten, damageOf, linkOf, rowEntry, rowsOf, rowTotal, type DamageRows, type DiceRow, type RollRow } from "../rules/roll-rows.ts";
 import { signed } from "../sheets/breakdown.ts";
 import { dialogWindow } from "./window.ts";
 
@@ -81,6 +81,16 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
 
+  /** Moves a row's switch, and with it every other row that is part of the same choice (linkOf). */
+  #switch(key: string, on: boolean): void {
+    const { attack, damage } = this.#rows();
+    const rows = [
+      ...attack.map((r) => ({ key: `attack:${r.id}`, link: linkOf(r) })), ...damage.dice.map((r) => ({ key: `dice:${r.id}`, link: linkOf(r) })), ...damage.flat.map((r) => ({ key: `damage:${r.id}`, link: linkOf(r) })),
+    ];
+    const link = rows.find((r) => r.key === key)?.link;
+    for (const r of rows) if (r.key === key || (link && r.link === link)) this.#switches.set(r.key, on);
+  }
+
   /**
    * What the attack uses up whatever is switched (rulings.md, The Force: Battle Strike), by effect id and by
    * power name, with the note its rows carry in place of a switch.
@@ -106,8 +116,8 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
       }));
     };
     const dice = damage.dice.map((d) => {
-      const note = d.added || d.base ? undefined : used.get(d.label);
-      return { key: `dice:${d.id}`, dom: `${this.id}-dice-${d.id.slugify({ strict: true })}`, label: d.label, on: d.on, added: d.added, value: d.base ? d.dice : `+${d.dice}`, note: note ?? "", locked: d.base === true || note !== undefined, under: false };
+      const note = d.added || d.base ? undefined : used.get(d.label), copies = d.copies ? ` x${d.copies}` : "";
+      return { key: `dice:${d.id}`, dom: `${this.id}-dice-${d.id.slugify({ strict: true })}`, label: `${d.label}${copies}`, on: d.on, added: d.added, value: d.base ? d.dice : `+${d.dice}`, note: note ?? d.condition ?? "", locked: d.base === true || note !== undefined, under: false };
     });
     const box = (section: Section) => ({
       section, name: this.#draft[`${section}-name`] ?? "", value: this.#draft[`${section}-value`] ?? "", example: section === "damage" ? "+2, 1d6" : "+2",
@@ -129,7 +139,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     await super._onFirstRender(context as never, options as never);
     this.element.addEventListener("change", (event) => {
       const { checked, dataset } = event.target as HTMLInputElement;
-      if (dataset["row"]) this.#switches.set(dataset["row"], checked);
+      if (dataset["row"]) this.#switch(dataset["row"], checked);
       else if (dataset["switch"] === "opportunity") this.#opportunity = checked;
       else if (dataset["switch"] === "point") this.#twice = checked;
       else return;

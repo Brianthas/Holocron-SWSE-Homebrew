@@ -310,7 +310,31 @@
         "choiceList": "",
         "action": "2 Swift Actions"
       },
-      "effects": [],
+      "effects": [
+        {
+          "_id": "mRMtoTxNSIpUVeWK",
+          "_key": "!actors.items.effects!pDBdGHDrP81KXZyM.dCkm8gD74ctu9crS.mRMtoTxNSIpUVeWK",
+          "name": "Mighty Swing",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "damage.melee",
+                "type": "dice",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": "after two Swift Actions"
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
       "folder": null,
       "sort": 0,
       "flags": {

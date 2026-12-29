@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Free Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "kdJ3OaLznoJW4ERj",
+      "_key": "!items.effects!Xj4ETJTg7zh2xEjS.kdJ3OaLznoJW4ERj",
+      "name": "Quickseeing",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "insight",
+            "condition": "against the target you read this turn"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

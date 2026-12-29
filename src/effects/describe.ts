@@ -40,10 +40,21 @@ export function targetText(key: string): string | null {
   return null;
 }
 
-/** A number with its sign; a formula other than "@level" is shown as written. */
+/**
+ * A number with its sign, or a formula in words where it is of a kind the packs use: "+half level",
+ * "+CHA (at least 1)", "-2 (-5 with STR under 13)". Any other is shown as written.
+ */
 function amount(value: unknown): string {
   const n = Number(value);
-  return Number.isFinite(n) ? (n < 0 ? String(n) : `+${n}`) : `+(${String(value)})`;
+  if (Number.isFinite(n)) return n < 0 ? String(n) : `+${n}`;
+  const text = String(value), ability = (key = "") => ABILITY_LABELS[key as AbilityKey] ?? key;
+  const half = /^floor\(@level \/ 2\)( - \d+)?$/.exec(text);
+  if (half) return `+half level${half[1] ?? ""}`;
+  const least = /^max\(1, @scores\.(\w+)\.mod\)$/.exec(text);
+  if (least) return `+${ability(least[1])} (at least 1)`;
+  const score = /^@scores\.(\w+)\.value >= (\d+) \? (-\d+) : (-\d+)$/.exec(text);
+  if (score) return `${score[3]} (${score[4]} with ${ability(score[1])} under ${score[2]})`;
+  return `+(${text})`;
 }
 
 /** "CHA in place of WIS for Will Defense", "Use the Force in place of Persuasion (change a beast's Attitude)". */
@@ -63,13 +74,14 @@ export function describeChange(change: ChangeLike): string {
     const on = targetText(change.key);
     if (!on) return `${change.key} ${amount(change.value)}`;
     const typed = change.bonusType ? ` ${change.bonusType} bonus to` : "";
-    // "@level" is the only formula in the packs (Toughness's hit points).
+    // Toughness's hit points.
     if (change.value === "@level") return `+1${typed} ${on} per level${when}`;
     return `${amount(change.value)}${typed} ${on}${when}`;
   }
   if (change.type === "dice") {
     const n = Number(change.value);
     const on = targetText(change.key);
+    if (Number.isNaN(n)) return `+${String(change.value)} ${on ?? change.key}${when}`;
     return `${n < 0 ? n : `+${n}`} ${Math.abs(n) === 1 ? "die" : "dice"} of ${on ?? change.key}${when}`;
   }
   if (change.type === "grant") {

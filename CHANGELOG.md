@@ -8,9 +8,13 @@
   rolls it. The card then rolls the damage as it was set; Shift+click on it opens the damage again. Shift+click on Attack
   or Damage rolls with no popup. An NPC is the other way round: a click rolls, Shift opens the popup.
   - What the attack uses up whatever is switched (Battle Strike, a denied Dexterity bonus) has no switch and says so.
+  - Feats and talents that count only at some moment are rows too, switched off, with that moment beside them: 34 feats and
+    79 talents, from Sneak Attack to Powerful Charge. An option with a penalty, like Rapid Shot, switches its penalty and
+    its extra die together. A talent taken more than once is one row, "Sneak Attack x3".
   - A bonus typed but not added counts when the roll is made. One that is no number or dice keeps the popup open.
 - Improved Battle Strike: during a full attack Battle Strike's bonus and dice stay for every attack. With Combat Trance as
   well, the power's card has a button to pick which one the use gets.
+- Extra dice on a feat, talent or item can have a condition, and can be dice of their own, like 1d6.
 - Chat cards: a long button wraps instead of stretching the card past the chat's width.
 - NPCs: one sheet for beasts, nonheroic people, droids and bosses with class levels, with two tabs, Play and Talents &
   Feats. "Built as" sets which rules work out its hit points, Defenses, base attack, damage and skills from its level,

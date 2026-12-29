@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "Reaction"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "FGShciswJseA85QV",
+      "_key": "!items.effects!a5Vs1l3ektzf0Ar7.FGShciswJseA85QV",
+      "name": "Melee Opportunist",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on the Reaction it gives"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

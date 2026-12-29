@@ -9,12 +9,14 @@ import { idFor } from "./ids.ts";
 import type { OutputDoc, Report, SourceDoc } from "./pack.ts";
 
 export interface ChangeOut { key: string; type: "bonus" | "grant" | "dice"; value: number | string; phase: "initial" | "derived"; bonusType: string; condition: string }
-export const bonus = (key: string, value: number | string, bonusType = ""): ChangeOut =>
-  ({ key, type: "bonus", value, phase: phaseOf("bonus", key), bonusType, condition: "" });
+/** `condition`: when it counts, in words that follow the bonus ("+2 attack against droids"); blank for always. */
+export const bonus = (key: string, value: number | string, bonusType = "", condition = ""): ChangeOut =>
+  ({ key, type: "bonus", value, phase: phaseOf("bonus", key), bonusType, condition });
 export const grant = (key: string, value: string): ChangeOut => ({ key, type: "grant", value, phase: "derived", bonusType: "", condition: "" });
 /** Lets `value` stand in for what `kind` names (src/effects/selectors.ts); `scope` limits it to some uses of a skill. */
 export const swap = (kind: SwapKind, value: string, scope = ""): ChangeOut => ({ ...grant(kind, value), condition: scope });
-export const dice = (key: string, value: number): ChangeOut => ({ key, type: "dice", value, phase: "derived", bonusType: "", condition: "" });
+/** `value`: dice of the weapon's size, or dice of their own ("1d6"). */
+export const dice = (key: string, value: number | string, condition = ""): ChangeOut => ({ key, type: "dice", value, phase: "derived", bonusType: "", condition });
 
 /** "You can take this Talent multiple times", "... up to two times", "more than once": the talents and feats whose text lets them be taken again. */
 export const SAYS_REPEATABLE = /\b(?:select|take) this (?:Talent|Feat) (?:multiple times|more than once|up to two times)|\bthis Talent may be selected multiple times/i;

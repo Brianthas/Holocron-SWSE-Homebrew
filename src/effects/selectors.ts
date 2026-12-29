@@ -41,6 +41,13 @@ export const isChoiceSelector = (key: string): boolean =>
 export const fillChoice = (key: string, choice: string): string | null =>
   !key.includes(CHOICE_TOKEN) ? key : choice ? key.replace(CHOICE_TOKEN, choice) : null;
 
+/** What a dice change adds: a whole number of the weapon's dice, or dice of their own ("1d6"). Null for anything else, and for 0. */
+export function extraDiceValue(value: unknown): number | string | null {
+  const text = String(value ?? "").trim().toLowerCase();
+  if (/^[1-9]\d*d[1-9]\d*$/.test(text)) return text;
+  return text !== "" && Number.isInteger(Number(text)) && Number(text) !== 0 ? Number(text) : null;
+}
+
 /** Ability bonuses apply in core's "initial" phase, before ability scores are derived (data/actor/character.ts); the rest in "derived". */
 export const phaseOf = (type: string, key: string): "initial" | "derived" => (type === "bonus" && key.startsWith("ability.") ? "initial" : "derived");
 

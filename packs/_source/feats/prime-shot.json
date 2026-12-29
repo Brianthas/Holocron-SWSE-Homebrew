@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zk7XXsVcpNnTSQxj",
+      "_key": "!items.effects!Mrxrx0Tfj4qiuGeg.zk7XXsVcpNnTSQxj",
+      "name": "Prime Shot",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.ranged",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "circumstance",
+            "condition": "at Short Range or closer with no ally nearer the target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

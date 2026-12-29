@@ -19,7 +19,31 @@
     "choiceList": "autofireAssault",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "33QVPFpks93bnWsG",
+      "_key": "!items.effects!IdRT1FIorvoZGY7h.33QVPFpks93bnWsG",
+      "name": "Autofire Assault",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.group.{choice}",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "with Autofire on the area you attacked last turn"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

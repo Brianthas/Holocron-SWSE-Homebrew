@@ -24,7 +24,8 @@ export abstract class ChangesSheet extends HolocronItemSheet {
       // A key the editor does not offer (speed, a choice the item no longer has) stays until changed.
       if (!groups.some((g) => g.options.some((o) => o.value === current))) groups.unshift({ label: "Set now", options: [{ value: current, label: targetText(current) ?? current }] });
       return {
-        id, amount: kind === "bonus" || kind === "dice" ? { value: String(change.value) } : null, typed: kind === "bonus" ? { type: change.bonusType, condition: change.condition } : null,
+        id, amount: kind === "bonus" || kind === "dice" ? { value: String(change.value) } : null, typed: kind === "bonus" ? { type: change.bonusType } : null,
+        when: kind === "bonus" || kind === "dice" ? { condition: change.condition } : null,
         swap: kind === "swap" ? { options: swapOptions(change.key).map((o) => option(o.value, `using ${o.label}`, String(change.value))), scope: change.key.startsWith("swap.skill.") ? { text: change.condition } : null } : null,
         kinds: Object.entries(CHANGE_KINDS).map(([value, label]) => option(value, label, kind)),
         groups: groups.map((g) => ({ label: g.label, options: g.options.map((o) => option(o.value, capital(o.label), current)) })),
@@ -72,7 +73,7 @@ export abstract class ChangesSheet extends HolocronItemSheet {
     if (part !== "amount" || (kind !== "bonus" && kind !== "dice")) return;
     const amount = readAmount(kind, value, (expression) => Roll.safeEval(expression));
     if (amount === null) {
-      ui.notifications?.warn(kind === "dice" ? `Extra dice are a whole number, like 1; "${value}" is not.`
+      ui.notifications?.warn(kind === "dice" ? `Extra dice are a whole number of the weapon's own, like 1, or dice like 1d6; "${value}" is neither.`
         : `A bonus is a whole number, or a formula with @level that gives one at every level, like floor(@level / 2); "${value}" is not.`);
       await this.render();
       return;

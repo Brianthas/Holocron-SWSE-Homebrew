@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "MQh7ET5LMNbeFV2d",
+      "_key": "!items.effects!vpAWdXxev1H1aBHC.MQh7ET5LMNbeFV2d",
+      "name": "Ambush",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "dice",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against one who has not acted yet"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

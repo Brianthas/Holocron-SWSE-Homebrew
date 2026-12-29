@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Full-Round Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "JKnSLsy3RFvHTqon",
+      "_key": "!items.effects!A9ea8PXymXK3liSA.JKnSLsy3RFvHTqon",
+      "name": "Surveillance",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "insight",
+            "condition": "against the target you surveyed"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

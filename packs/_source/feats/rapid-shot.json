@@ -19,7 +19,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "bqP4jXmk2cp9NuOs",
+      "_key": "!items.effects!pJkjINn9YLcGVOVy.bqP4jXmk2cp9NuOs",
+      "name": "Rapid Shot",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.ranged",
+            "type": "bonus",
+            "value": "@scores.str.value >= 13 ? -2 : -5",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it"
+          },
+          {
+            "key": "damage.ranged",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

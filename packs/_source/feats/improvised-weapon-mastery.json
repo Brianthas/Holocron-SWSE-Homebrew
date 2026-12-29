@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "PmDRL5IjSiHDoaHk",
+      "_key": "!items.effects!uKoT3HhrwSznF9RK.PmDRL5IjSiHDoaHk",
+      "name": "Improvised Weapon Mastery",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "dice",
+            "value": "1d6",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "with an Improvised Weapon"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

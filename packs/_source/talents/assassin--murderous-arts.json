@@ -35,6 +35,14 @@
             "phase": "derived",
             "bonusType": "",
             "condition": ""
+          },
+          {
+            "key": "damage.all",
+            "type": "dice",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "more against a Marked target"
           }
         ]
       },

@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "DJpWObyJoMrPrA5d",
+      "_key": "!items.effects!VcCaRoo8DkCM4zcq.DJpWObyJoMrPrA5d",
+      "name": "Sizing Up",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "insight",
+            "condition": "against the target you sized up"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

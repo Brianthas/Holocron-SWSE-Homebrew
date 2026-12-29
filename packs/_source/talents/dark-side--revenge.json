@@ -32,7 +32,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zNtRJ1Q8XSV8mF4g",
+      "_key": "!items.effects!vE72Icpv1MCIOZSg.zNtRJ1Q8XSV8mF4g",
+      "name": "Revenge",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "force",
+            "condition": "after an ally of your level or higher falls"
+          },
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "force",
+            "condition": "after an ally of your level or higher falls"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {
