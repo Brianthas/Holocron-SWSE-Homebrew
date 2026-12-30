@@ -53,6 +53,7 @@ import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, onlyBinary, speciesLan
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { inTurn } from "./in-turn.ts";
 import { openSheetSettings } from "./settings.ts";
+import { pickTrainedSkills } from "./skill-picker.ts";
 import { askTable, enteredDice, rollsAtTable } from "../dice/table.ts";
 import { accentOf, applyAccent } from "../appearance.ts";
 
@@ -90,7 +91,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       toggleMode: CharacterSheet.#toggleMode, abilityStep: CharacterSheet.#abilityStep, abilityEntry: CharacterSheet.#abilityEntry,
       speciesPick: CharacterSheet.#speciesPick, defenseStep: CharacterSheet.#defenseStep, toggleTrained: CharacterSheet.#toggleTrained,
       levelUpStart: CharacterSheet.#levelUpStart, levelUpCancel: CharacterSheet.#levelUpCancel, levelClass: CharacterSheet.#levelClass,
-      pickSize: CharacterSheet.#pickSize, showSkills: CharacterSheet.#showSkills,
+      pickSize: CharacterSheet.#pickSize, pickSkills: CharacterSheet.#pickSkills,
       levelHp: CharacterSheet.#levelHp, removeLevel: CharacterSheet.#removeLevel, increasePick: CharacterSheet.#increasePick,
       increaseSave: CharacterSheet.#increaseSave, cycleCarry: CharacterSheet.#cycleCarry, toggleWorn: CharacterSheet.#toggleWorn,
       toggleInstalled: CharacterSheet.#toggleInstalled, toggleHidden: CharacterSheet.#toggleHidden, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
@@ -317,7 +318,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
           slots: levelSlots[i] ?? [],
         };
       }),
-      ...this.#topContext(editMode, levelSlots, species as Item.Implementation | undefined),
+      ...this.#topContext(editMode, levelSlots, species as Item.Implementation | undefined, [...typed.filter((l) => l.unset).map((l) => l.label), ...(trade.unset ? ["Trade language"] : [])]),
       levelUp: await this.#levelUpContext(),
       inventory: await this.#inventoryContext(droid),
       force: await this.#forceContext(taken),
@@ -483,8 +484,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /** The top card: the species, a droid's job with it, the classes, and what is still to choose. */
-  #topContext(editMode: boolean, levelSlots: { level: number; kind: string; label: string; cls: string; canFill: boolean }[][], species: Item.Implementation | undefined) {
+  #topContext(editMode: boolean, levelSlots: { level: number; kind: string; label: string; cls: string; canFill: boolean }[][], species: Item.Implementation | undefined, languages: string[]) {
     const s = this.actor.system as CharacterModel;
+    const systems = this.actor.items.filter((i) => i.type === "droidSystem"), installed = systems.filter((i) => (i.system as { installed?: boolean }).installed);
     const degree = species ? DROID_DEGREES[species.name ?? ""] : undefined;
     const budget = s.abilityEntry === "buy" ? POINT_BUY_BUDGET - (pointBuySpent(ABILITIES.map((a) => s.abilities[a].base)) ?? POINT_BUY_BUDGET) : 0;
     const affordable = ABILITIES.some((a) => { const base = s.abilities[a].base; return base < POINT_BUY_MAX && (pointBuyCost(base + 1) ?? 0) - (pointBuyCost(base) ?? 0) <= budget; });
@@ -500,6 +502,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       ...(affordable ? [{ label: "Point buy", text: `${budget} left` }] : []),
       ...(points > 0 ? [{ label: "Defense points", text: `${points} left` }] : []),
       ...due.map((level) => ({ label: `Level ${level} abilities`, text: "+1 and +1" })),
+      ...languages.map((label) => ({ label, text: "not chosen" })),
     ];
     return {
       hasSpecies: Boolean(species), job: degree?.job ?? "", jobLine: degree?.line ?? "",
@@ -509,6 +512,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         return { name: item?.name ?? "Missing class", img: ownPicture(item?.img), levels, hitPoints };
       }),
       choices: { open: open.map((slot) => ({ ...slot, label: `Level ${slot.level} ${slot.label.toLowerCase()}` })), left, any: open.length > 0 || left.length > 0 || skills > 0, skills: skills > 0 },
+      systems: s.droid ? {
+        text: [...(installed.length ? [`${installed.length} installed`] : []), ...(systems.length > installed.length ? [`${systems.length - installed.length} removed`] : [])].join(", ") || "Add",
+        names: installed.map((i) => i.name).join(", "),
+      } : null,
       making: this.#making && editMode, levelling: this.#levelUp !== null && editMode && s.progression.length > 0, onlyLevel: s.progression.length === 1,
     };
   }
@@ -1010,9 +1017,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     await this.actor.update({ "system.speciesSize": target.dataset["size"] ?? "" } as never);
   }
 
-  /** Skills are trained on the Play tab. */
-  static #showSkills(this: CharacterSheet): void {
-    this.changeTab("play", "primary");
+  static async #pickSkills(this: CharacterSheet): Promise<void> {
+    if (this.#editMode && this.isEditable) await pickTrainedSkills(this.actor as Actor.Implementation);
   }
 
   /** Point buy's steppers: 1 to 18 (rulings.md, Character creation); entered scores use the inputs instead. */
@@ -1223,7 +1229,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   /** Opens the compendium browser to add to this character: Force powers, gear, a species. */
   static async #browse(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    await CompendiumBrowser.open({ actor: this.actor as Actor.Implementation, target: target.dataset["target"] as BrowseTarget });
+    await CompendiumBrowser.open({ actor: this.actor as Actor.Implementation, target: target.dataset["target"] as BrowseTarget, installed: target.dataset["installed"] === "true" });
   }
 
   /** A lit pip spends one, an empty pip restores one (mockup 1, sidebar pips). */

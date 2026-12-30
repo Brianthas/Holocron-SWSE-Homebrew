@@ -761,6 +761,15 @@
 }
 
 // The sheet's settings dialog (mockup 1). The dialog is a .holocron window, so it takes the tokens.
+.holocron.hc-skills {
+  color: var(--hc-text);
+
+  .hint { font-size: 12px; color: var(--hc-muted); }
+  .picked { display: flex; gap: 10px; align-items: baseline; b { font: 700 18px var(--hc-font-display); } &.over b { color: var(--hc-failure); } }
+  .picks { columns: 2; column-gap: 24px; max-height: 60vh; overflow-y: auto; }
+  .pick { display: flex; gap: 8px; align-items: center; padding: 3px 0; break-inside: avoid; cursor: pointer; .num { margin-left: auto; color: var(--hc-muted); white-space: nowrap; } }
+}
+
 .holocron.hc-settings {
   color: var(--hc-text);
 

@@ -108,7 +108,7 @@ const unsetOn = ["Greater Weapon Focus", "Skill Focus", "Toughness"].map((name) 
 unset("Skill Focus")?.click();
 await until(() => block(asSheet("Skill Focus"), "taken"));
 check("\"Choice not set\" shows on Talents & Feats for a talent and a feat, and opens the row; with no skill trained, Skill Focus says where to train one",
-  unsetOn.join() === "true,true,false" && squash(block(asSheet("Skill Focus"), "taken"))?.includes("train one on Play") && !item("Skill Focus").sheet.rendered, { unsetOn, taken: squash(block(asSheet("Skill Focus"), "taken")) });
+  unsetOn.join() === "true,true,false" && squash(block(asSheet("Skill Focus"), "taken"))?.includes("press Trained skills on Build") && !item("Skill Focus").sheet.rendered, { unsetOn, taken: squash(block(asSheet("Skill Focus"), "taken")) });
 await expand("Skill Focus");
 
 // The row: what the window says, in place.

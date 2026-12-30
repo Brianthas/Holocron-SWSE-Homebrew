@@ -17,6 +17,10 @@
   It affected Improved Sneak Attack and 11 feats. It is now struck through like the other removed feats.
 - Fixed: Distracting Attack was never met. Its prerequisite calls the talent Brutal Attack a feat.
 - Fixed: Attack Combo (Fire and Strike) never recognised the Attack Combo (Melee) and (Ranged) feats.
+- Trained skills on Build opens a picker, where it went to the Play tab. It counts as you tick, shows each skill's ability
+  modifier, and saves every pick at once.
+- Under the class, Build lists skills before feats and talents, and the languages still to choose.
+- A droid's Build card has Droid systems. One added there is installed. One added from the Inventory still waits to be.
 - Making a character: Build starts with a Species and class card, above the ability scores. Level 1 is a click on Jedi, Noble,
   Smuggler or Soldier, and starts with full hit points. Under it the card lists what is still to choose. Change class takes
   the class off again with the feat it started with. Level up is on this card too.

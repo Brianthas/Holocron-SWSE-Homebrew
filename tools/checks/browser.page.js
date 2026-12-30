@@ -718,6 +718,49 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   await s3.close();
 }
 
+// A droid's systems from Build come installed; from the Inventory they wait to be. Its Small size trains Stealth free.
+{
+  const soldier = await source("classes", "Soldier");
+  const droid = await Actor.create({ name: "Droid Probe", type: "character", flags: FLAG, items: [await source("species", "4th-Degree Droid"), soldier], system: { speciesSize: "small" } });
+  await droid.update({ "system.progression": [{ class: droid.items.find((i) => i.type === "class").id }] });
+  const s4 = droid.sheet;
+  await s4.render({ force: true });
+  s4.element.querySelector('[data-action="toggleMode"]').click();
+  const until = async (test) => { for (const end = Date.now() + 5000; !test() && Date.now() < end;) await new Promise((resolve) => { const c = new MessageChannel(); c.port1.onmessage = resolve; c.port2.postMessage(0); }); };
+  const chip = () => s4.element.querySelector('.still [data-target="droid"]');
+  const kinds = () => [...s4.element.querySelectorAll(".still .slot .kind")].map((k) => k.textContent.trim());
+  await until(chip);
+  const first = { text: chip()?.textContent.trim(), kinds: kinds() };
+  const add = async (button, name) => {
+    shown = rendered();
+    button.click();
+    await shown;
+    const banner = text(".cb-banner") ?? el().textContent.match(/Adding to[^.]*[.]/)?.[0];
+    const row = [...el().querySelectorAll(".result-row")].find((r) => r.querySelector(".rname").textContent.trim() === name);
+    row.querySelector('[data-action="add"]').click();
+    await until(() => droid.items.getName(name));
+    await app().close();
+    return { banner, installed: droid.items.getName(name)?._source.system.installed };
+  };
+  const fromBuild = await add(chip(), "Vocabulator");
+  await until(() => chip().textContent.includes("1 installed") && kinds().includes("Vocabulator language"));
+  const second = { text: chip().textContent.trim(), tooltip: chip().dataset.tooltip, kinds: kinds() };
+  const fromInventory = await add(s4.element.querySelector('[data-tab="inventory"] [data-action="browse"][data-target="droid"]'), "Translator Unit");
+  await until(() => chip().textContent.includes("1 removed"));
+  check("a droid's Build card adds its systems installed and asks for the Vocabulator's language; one from the Inventory is added removed", first.text === "Droid systemsAdd" && fromBuild.installed === true && fromBuild.banner?.includes("droid systems, installed.")
+    && second.text === "Droid systems1 installed" && second.tooltip === "Vocabulator" && !first.kinds.includes("Vocabulator language") && second.kinds.includes("Vocabulator language")
+    && fromInventory.installed === false && !fromInventory.banner?.includes("installed") && chip().textContent.includes("1 installed, 1 removed"), { first, fromBuild, second, fromInventory, last: chip().textContent.trim() });
+  check("skills and droid systems come before the feat", first.kinds.indexOf("Trained skills") < first.kinds.indexOf("Droid systems") && first.kinds.indexOf("Droid systems") < first.kinds.indexOf("Level 1 feat"), first.kinds);
+  s4.element.querySelector('.still [data-action="pickSkills"]').click();
+  await until(() => document.querySelector(".hc-skills .picked .n")?.textContent);
+  const stealth = document.querySelector('.hc-skills input[value="stealth"]');
+  const free = { checked: stealth.checked, disabled: stealth.disabled, says: stealth.closest("label").textContent.replace(/[^ -~]| +/g, " ").trim(), n: document.querySelector(".hc-skills .picked .n").textContent };
+  document.querySelector('.hc-skills [data-action="ok"]').click();
+  await until(() => !document.querySelector(".hc-skills"));
+  check("a Small droid's Stealth is ticked free in the skill picker, is not counted, and Save does not mark it", free.checked && free.disabled && free.says.includes("Free: Small size") && free.n === "0" && droid._source.system.skills.stealth.trained === false, free);
+  await s4.close();
+}
+
 // The results scroll (standing rule 19).
 shown = rendered();
 document.querySelector(".holocron-browser-button").click();

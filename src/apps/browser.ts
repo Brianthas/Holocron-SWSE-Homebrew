@@ -160,7 +160,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   /** The one browser window; a sheet's Browse button reopens it with its own target. */
   static #instance: CompendiumBrowser | null = null;
 
-  static async open(options: { tab?: Tab; actor?: Actor.Implementation | null; target?: BrowseTarget | null; slot?: Slot | null } = {}): Promise<CompendiumBrowser> {
+  static async open(options: { tab?: Tab; actor?: Actor.Implementation | null; target?: BrowseTarget | null; slot?: Slot | null; installed?: boolean } = {}): Promise<CompendiumBrowser> {
     const app = (CompendiumBrowser.#instance ??= new CompendiumBrowser());
     app.#reset(options);
     await app.render({ force: true });
@@ -174,6 +174,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   #target: BrowseTarget | null = null;
   /** A level slot being filled: one pick, then the window closes. */
   #slot: Slot | null = null;
+  /** Droid systems a droid starts with: added installed. Bought later, one waits in the inventory to be installed. */
+  #installed = false;
   #q = "";
   #treeQ = "";
   #trees = new Set<string>();
@@ -192,8 +194,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   /** The input to give focus back to after a render, by name. */
   #refocus: string | null = null;
 
-  #reset({ tab, actor = null, target = null, slot = null }: { tab?: Tab; actor?: Actor.Implementation | null; target?: BrowseTarget | null; slot?: Slot | null }): void {
+  #reset({ tab, actor = null, target = null, slot = null, installed = false }: { tab?: Tab; actor?: Actor.Implementation | null; target?: BrowseTarget | null; slot?: Slot | null; installed?: boolean }): void {
     this.#actor = actor;
+    this.#installed = installed;
     this.#target = target;
     this.#slot = slot;
     const slotRows = slot ? SLOT_ROWS[slot.kind] : null;
@@ -258,7 +261,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     // A slot and a species take one pick, so the button abandons it; the add-many modes keep what was added (mockup 3).
     const banner = slot && this.#actor ? `Filling ${this.#actor.name}'s level ${slot.level} ${SLOT_KIND_LABELS[slot.kind].toLowerCase()}. Pick one and press Add.`
       : onTargetTab && this.#actor && target === "species" ? `Choosing ${this.#actor.name}'s species. Pick one and press Add.`
-      : onTargetTab && this.#actor ? `Adding to ${this.#actor.name}'s ${TARGET_NOUN[target]}. Add as many as you like, then press Done.` : null;
+      : onTargetTab && this.#actor ? `Adding to ${this.#actor.name}'s ${TARGET_NOUN[target]}${this.#installed ? ", installed" : ""}. Add as many as you like, then press Done.` : null;
     return Object.assign(context, {
       data, tab: this.#tab, forceSub: this.#forceSub, equipSub: this.#equipSub,
       tabs: (Object.keys(TAB_LABELS) as Tab[]).map((t) => ({ id: t, label: TAB_LABELS[t], active: t === this.#tab })),
@@ -569,7 +572,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     const source = await fromUuid(target.dataset["uuid"] ?? "") as Item.Implementation | null;
     if (!source) return;
     const slot = this.#slot;
-    const added = await addItem(actor, source, slot ? { level: slot.level, kind: slot.kind } : undefined);
+    const added = await addItem(actor, source, slot ? { level: slot.level, kind: slot.kind } : undefined, this.#installed && source.type === "droidSystem" ? { installed: true } : {});
     if (added) ui.notifications?.info(`${source.name} added to ${actor.name}.`);
     // A slot and a species are one pick (mockup 3); the other targets add as many as wanted.
     if (slot || this.#target === "species") await this.close();

@@ -96,7 +96,7 @@ const NO_OPTIONS = {
   melee: "no melee weapon group it is proficient with that is not already chosen",
   notProficient: "proficient with every weapon group",
   exotic: "the weapon table has no exotic weapons",
-  trainedSkills: "no trained skill is left. Open the padlock on the character sheet and train one on Play",
+  trainedSkills: "no trained skill is left. Open the padlock on the character sheet and press Trained skills on Build",
   lightsaberForms: "every Lightsaber Form already",
   list: "nothing taken for the feat or talent this one builds on",
 } as const;

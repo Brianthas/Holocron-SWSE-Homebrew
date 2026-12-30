@@ -441,12 +441,37 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
     && blank._source.system.progression[0].class === cls.id && blank.system.hpMax.total === 30, { cls: cls?.name, levels: blank._source.system.progression.length, max: blank.system.hpMax.total });
   // CON raised while the character is made: Start playing opens Play, locked, with the hit points it came to.
   const still = [...sheet2.element.querySelectorAll(".still .slot .kind")].map((k) => k.textContent.trim());
+  // Trained skills are picked in a dialog on Build: one too many shows, Save stores the ticks, Cancel stores nothing.
+  {
+    const dialog = () => document.querySelector(".hc-skills"), box = (k) => dialog().querySelector(`input[value="${k}"]`);
+    const openPicker = async () => { find('.still [data-action="pickSkills"]').click(); await settled(() => dialog()?.querySelector(".picked .n")?.textContent); };
+    const stored = () => Object.entries(blank._source.system.skills).filter(([, v]) => v.trained).map(([k]) => k).sort().join();
+    const allowed = blank.system.trainedSkillsAllowed.total;
+    const order = ["useTheForce", "pilot", "perception", "acrobatics", "stealth", "survival", "mechanics"].slice(0, allowed + 1);
+    await openPicker();
+    const start = dialog().querySelector(".picked").textContent.replace(/[^ -~]| +/g, " ").trim(), rows = dialog().querySelectorAll('input[name="skill"]').length;
+    for (const k of order) box(k).click();
+    const over = { red: dialog().querySelector(".picked").classList.contains("over"), n: dialog().querySelector(".picked .n").textContent };
+    box(order.at(-1)).click();
+    const full = { red: dialog().querySelector(".picked").classList.contains("over"), n: dialog().querySelector(".picked .n").textContent };
+    dialog().querySelector('[data-action="ok"]').click();
+    const want = order.slice(0, allowed).sort().join();
+    await settled(() => stored() === want && !dialog() && find('.still [data-action="pickSkills"] .total')?.textContent.trim() === `${allowed} / ${allowed}`);
+    const saved = { stored: stored(), tab: sheet2.tabGroups.primary, chip: find('.still [data-action="pickSkills"] .total').textContent.trim(), waiting: find('.still [data-action="pickSkills"]').classList.contains("empty") };
+    await openPicker();
+    const ticked = [...dialog().querySelectorAll("input:checked")].map((i) => i.value).sort().join();
+    box("useTheForce").click();
+    dialog().querySelector('[data-action="cancel"]').click();
+    await settled(() => !dialog());
+    check("Trained skills on Build opens a picker and stays on Build: a tick too many shows red, Save stores the ticks, Cancel changes nothing", allowed > 1 && start.startsWith("0 / " + allowed) && start.includes("Jedi +") && over.red && over.n === String(allowed + 1)
+      && !full.red && full.n === String(allowed) && saved.stored === want && saved.tab === "build" && !saved.waiting && ticked === want && stored() === want, { start, rows, over, full, saved, ticked });
+  }
   await blank.update({ "system.abilities.con.base": 14 });
   await settled(() => find('.still [data-action="toggleMode"]'));
   find('.still [data-action="toggleMode"]').click();
   await settled(() => sheet2.tabGroups.primary === "play" && blank._source.system.hp.value === 32 && find('[data-action="toggleMode"]')?.textContent.trim() === "Play");
   const playing = { tab: sheet2.tabGroups.primary, lock: find('[data-action="toggleMode"]').textContent.trim(), hp: blank._source.system.hp.value, max: blank.system.hpMax.total, start: Boolean(find('.still [data-action="toggleMode"]')) };
-  check("what is still to choose is listed under the class, and Start playing goes to Play with full hit points", still.join() === "Level 1 feat,Level 1 talent,Species,Point buy,Defense points,Trained skills" && playing.tab === "play" && playing.lock === "Play" && playing.hp === 32 && playing.max === 32 && !playing.start, { still, playing });
+  check("what is still to choose is listed under the class, skills before the feat and talent, and Start playing goes to Play with full hit points", still.join() === "Species,Point buy,Defense points,Trade language,Trained skills,Level 1 feat,Level 1 talent" && playing.tab === "play" && playing.lock === "Play" && playing.hp === 32 && playing.max === 32 && !playing.start, { still, playing });
   await sheet2.close();
   await sheet2.render({ force: true });
   // Opened here with no class, then made and hurt by someone else while this sheet was closed.

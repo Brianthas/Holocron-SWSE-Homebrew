@@ -70,9 +70,11 @@
       </div>
       <div class="still">
         {{#if editMode}}{{#if classes.length}}<span class="label">{{#if choices.any}}Still to choose{{else}}Everything is chosen{{/if}}</span>
-        {{#each choices.open}}<button type="button" class="slot empty" data-action="fillSlot" data-level="{{level}}" data-kind="{{kind}}" data-class="{{cls}}"><span class="kind">{{label}}</span>Choose</button>{{/each}}
-        {{#each choices.left}}<span class="slot empty"><span class="kind">{{label}}</span>{{text}}</span>{{/each}}{{/if}}{{/if}}
-        {{#if classes.length}}<button type="button" class="slot{{#if editMode}}{{#if choices.skills}} empty{{/if}}{{/if}}" data-action="showSkills" aria-label="Trained skills, on the Play tab"><span class="kind">Trained skills</span><span class="total num{{#if trained.over}} over{{/if}}" data-tooltip-html="{{trained.tooltip}}">{{trained.marked}} / {{trained.allowed}}</span></button>{{/if}}
+        {{#each choices.left}}<span class="slot empty"><span class="kind">{{label}}</span>{{text}}</span>{{/each}}
+        <button type="button" class="slot{{#if choices.skills}} empty{{/if}}" data-action="pickSkills"><span class="kind">Trained skills</span><span class="total num{{#if trained.over}} over{{/if}}" data-tooltip-html="{{trained.tooltip}}">{{trained.marked}} / {{trained.allowed}}</span></button>
+        {{#if systems}}<button type="button" class="slot" data-action="browse" data-target="droid" data-installed="true"{{#if systems.names}} data-tooltip="{{systems.names}}"{{/if}}><span class="kind">Droid systems</span>{{systems.text}}</button>{{/if}}
+        {{#each choices.open}}<button type="button" class="slot empty" data-action="fillSlot" data-level="{{level}}" data-kind="{{kind}}" data-class="{{cls}}"><span class="kind">{{label}}</span>Choose</button>{{/each}}{{/if}}
+        {{else if classes.length}}<span class="slot"><span class="kind">Trained skills</span><span class="total num{{#if trained.over}} over{{/if}}" data-tooltip-html="{{trained.tooltip}}">{{trained.marked}} / {{trained.allowed}}</span></span>{{/if}}
         {{#if making}}{{#if classes.length}}<button type="button" class="btn primary" data-action="toggleMode">Start playing</button>{{/if}}{{/if}}
       </div>
     </div>

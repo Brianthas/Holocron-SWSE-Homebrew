@@ -61,9 +61,9 @@ export function powerLevels(power: Item.Implementation): number[] {
  * unless a class gives the same feat. Anything else is created as a new item. An item that fills a level
  * slot records it in its `slot` flag; a further copy of a power adds its level to the flag's `more`.
  * A choice feat or talent asks its choice first (sheets/choice.ts); cancelled, or with nothing to
- * choose, nothing is added and this returns null.
+ * choose, nothing is added and this returns null. `system` sets fields of a new item.
  */
-export async function addItem(actor: Actor.Implementation, source: Item.Implementation, slot?: { level: number; kind: SlotKind }): Promise<Item.Implementation | null> {
+export async function addItem(actor: Actor.Implementation, source: Item.Implementation, slot?: { level: number; kind: SlotKind }, system: object = {}): Promise<Item.Implementation | null> {
   if (source.type === "forcePower") {
     const known = actor.items.find((i) => i.type === "forcePower" && i.name === source.name);
     if (known) {
@@ -75,11 +75,11 @@ export async function addItem(actor: Actor.Implementation, source: Item.Implemen
       return known as Item.Implementation;
     }
   }
-  let choice = {};
+  let set: { system: object } = { system };
   if (choiceListOf(source)) {
     const picked = await askChoice(actor, source);
     if (!picked) return null;
-    choice = { system: { choice: picked.value } };
+    set = { system: { ...system, choice: picked.value } };
   }
   let feat = source.type === "species" ? speciesFeats(source)[0] : undefined;
   if (feat && speciesFeats(source).length > 1) {
@@ -95,7 +95,7 @@ export async function addItem(actor: Actor.Implementation, source: Item.Implemen
     delete bare.flags.holocron.slot;
     delete bare.flags.holocron.fromSpecies;
   }
-  const data = foundry.utils.mergeObject(foundry.utils.mergeObject(bare, slot ? { flags: { holocron: { slot } } } : {}, { inplace: false }), choice, { inplace: false });
+  const data = foundry.utils.mergeObject(foundry.utils.mergeObject(bare, slot ? { flags: { holocron: { slot } } } : {}, { inplace: false }), set, { inplace: false });
   const [created] = await actor.createEmbeddedDocuments("Item", [data]);
   if (created && old.length) await actor.deleteEmbeddedDocuments("Item", old.map((i) => i.id ?? ""));
   if (created && feat) await grantSpeciesFeat(actor, feat);

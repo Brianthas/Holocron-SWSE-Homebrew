@@ -220,9 +220,14 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     return { bonus: SIZE_STEALTH[this.size] ?? 0, trained: this.size === "small" };
   }
 
-  /** Whether a skill is trained: marked on the sheet, granted by an effect, or Stealth by size. */
+  /** What trains a skill without a pick: an effect, or Stealth by size. */
+  trainedBy(key: SkillKey): string[] {
+    return [...(key === "stealth" && this.sizeStealth().trained ? ["Small size"] : []), ...(this.grants["skill.trained"] ?? []).filter((g) => g.value === key).map((g) => g.label)];
+  }
+
+  /** Whether a skill is trained: marked on the sheet, or by something else. */
   isTrained(key: SkillKey): boolean {
-    return this.skills[key].trained || (key === "stealth" && this.sizeStealth().trained) || (this.grants["skill.trained"] ?? []).some((g) => g.value === key);
+    return this.skills[key].trained || this.trainedBy(key).length > 0;
   }
 
   /** A skill's bonuses from the species: Skill Focus "with [the skill] as a trained skill", and Large's Stealth. */
