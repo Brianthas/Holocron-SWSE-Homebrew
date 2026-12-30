@@ -1,7 +1,7 @@
-/* global game, foundry, Actor, __PACK_DOCS__ */
+/* global game, foundry, Actor, Event, MessageChannel, __PACK_DOCS__ */
 // Converted species on characters, read off the rendered sheet. The species are the converter's own
 // files in packs/_source.
-// pack-docs: species/human, species/jawa, species/hutt, species/killik, species/bothan, species/balosar, species/amani, species/taung
+// pack-docs: species/human, species/jawa, species/hutt, species/killik, species/bothan, species/balosar, species/amani, species/taung, species/2nd-degree-droid
 //
 //   Every probe: Jedi 1, all abilities 10, no +2 choice, no Defense points. Size sets STR and DEX
 //   (episode-vii, Species) and Reflex (Reflex = 10 + level 1 + DEX mod + size modifier):
@@ -94,6 +94,61 @@ const amani = await read(await character("Species Amani", "amani", "", 16));
 check("Amani: Resilient Fortitude 12; Primitive at INT 16 understands Commons, including Binary, and the tooltip names Primitive",
   amani.fortitude === "12" && amani.understands === "Commons, including Binary" && amani.understandsTip.includes("Primitive"),
   { fortitude: amani.fortitude, understands: amani.understands, understandsTip: amani.understandsTip });
+// A droid: one of the five Degrees, Small or Medium by choice, with the size table's abilities and no others.
+const pack = game.packs.get("holocron.species"), droids = pack.index.filter((e) => / Droid$/.test(e.name)).map((e) => e.name).sort();
+const droidOf = async (name, size) => {
+  const actor = await character(name, "2nd-degree-droid", size);
+  return { actor, shown: await read(actor) };
+};
+const none = await droidOf("Species Droid Unchosen", ""), tall = await droidOf("Species Droid Medium", "medium"), short = await droidOf("Species Droid Small", "small");
+check("the compendium has the five Degrees; a 2nd-Degree Droid asks for its size, Medium changes no ability, Small is STR 8 and DEX 12",
+  JSON.stringify(droids) === JSON.stringify(["1st", "2nd", "3rd", "4th", "5th"].map((n) => `${n}-Degree Droid`)) && none.shown.problems.some((p) => p.includes("small, medium by choice; no size has been chosen"))
+  && expect(tall.shown, "medium", "10", "10", "11") && expect(short.shown, "small", "8", "12", "13"), { droids, none: none.shown.problems, tall: tall.shown, short: short.shown });
+await short.actor.update({ "system.speciesChoice": "dex" });
+const small14 = await read(short.actor);
+await game.actors.getName("Species Jawa").update({ "system.speciesChoice": "dex" });
+const jawaDex = await read(game.actors.getName("Species Jawa"));
+await game.actors.getName("Species Jawa").update({ "system.speciesChoice": "" });
+check("a Small droid's +2 any may go to Dexterity (14), a Jawa's may not", small14.dex === "14" && !small14.problems.length && jawaDex.problems.length === 1 && jawaDex.problems[0].includes("A Small species may not put its +2 on"), { droid: small14, jawa: jawaDex });
+check("it counts as a droid, for damage and for the talent trees; a Jawa does not", [short.actor, game.actors.getName("Species Jawa")].map((a) => [a.system.droid, a.system.accessInput.droid].join()).join(" ") === "true,true false,false", { droid: short.actor.system.accessInput });
+
+// The same through the sheet a player uses: Change on Build, the Droid filter, Add, then Size and the +2.
+{
+  const until = async (test, ms = 5000) => { for (const end = Date.now() + ms; !test() && Date.now() < end;) await new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => r(); c.port2.postMessage(0); }); return test(); };
+  const jedi = foundry.utils.randomID();
+  const actor = await Actor.create({ name: "Species Droid Sheet", type: "character", flags: { holocron: FLAG.holocron }, system: { progression: [{ class: jedi }] },
+    items: [withoutKey(DOCS["species/human"]), { _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30 } }] });
+  const sheet = actor.sheet, q = (s) => sheet.element?.querySelector(s);
+  await sheet.render({ force: true });
+  sheet.changeTab("build", "primary");
+  const noSize = !q('select[name="system.speciesSize"]');
+  q('[data-action="toggleMode"]').click();
+  await until(() => q('[data-action="browse"][data-target="species"]'));
+  const humanSize = !q('select[name="system.speciesSize"]');
+  q('[data-action="browse"][data-target="species"]').click();
+  const app = () => [...foundry.applications.instances.values()].find((a) => a.constructor.name === "CompendiumBrowser" || a.element?.querySelector?.(".cb-count"));
+  await until(() => app()?.element?.querySelector(".result-row"));
+  const press = [...app().element.querySelectorAll("button, a")].find((b) => /^Droid/.test(b.textContent.trim()));
+  press?.click();
+  await until(() => app().element.querySelectorAll(".result-row").length === 5);
+  const listed = app().element.querySelectorAll(".result-row").length;
+  app().element.querySelector(`[data-action="add"][data-uuid="${pack.index.getName("3rd-Degree Droid").uuid}"]`).click();
+  await until(() => q('select[name="system.speciesSize"]'));
+  const select = q('select[name="system.speciesSize"]'), offered = [...select.options].map((o) => o.textContent.trim());
+  select.value = "small";
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+  await until(() => actor.system.size === "small" && q('select[name="system.speciesSize"]')?.value === "small" && !q('[data-action="speciesPick"][data-ability="dex"]')?.disabled);
+  q('[data-action="speciesPick"][data-ability="dex"]').click();
+  await until(() => actor.system.scores.dex.value === 14);
+  const made = { species: actor.items.find((i) => i.type === "species").name, size: actor.system.size, dex: actor.system.scores.dex.value, str: actor.system.scores.str.value, problems: [...actor.system.problems] };
+  q('[data-action="toggleMode"]').click();
+  await until(() => !q('select[name="system.speciesSize"]'));
+  const line = [...sheet.element.querySelectorAll('[data-card="identity"] .row')].map((r) => r.textContent.trim().replace(/ +/g, " ")).find((r) => r.startsWith("Size"))?.split(" ").filter(Boolean).join(" ");
+  check("on the sheet: the Droid filter lists five, Add takes the 3rd-Degree Droid, Size offers Small and Medium and asks until one is picked, +2 goes on DEX, and Play shows the size; a Human has no Size row",
+    noSize && humanSize && listed === 5 && offered.join() === "Choose one,Small,Medium" && made.species === "3rd-Degree Droid" && made.size === "small" && made.dex === 14 && made.str === 8 && !made.problems.some((p) => /size/.test(p)) && /Size\s*Small/.test(line ?? ""), { noSize, humanSize, listed, offered, made, line });
+  await sheet.close();
+}
+
 const humanItem = game.actors.getName("Species Human").items.find((i) => i.type === "species");
 check("Human keeps Bonus Trained Skill and Bonus Feat as traits, rarity common", JSON.stringify(humanItem.system.traits.map((t) => t.name)) === JSON.stringify(["Bonus Trained Skill", "Bonus Feat"])
   && humanItem.system.rarity === "common", { traits: humanItem.system.traits.map((t) => t.name), rarity: humanItem.system.rarity });

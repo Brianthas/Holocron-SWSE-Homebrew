@@ -17,7 +17,7 @@ it("a species' size, language and rarity", () => {
   expect(lines(speciesFacts("Bothan", species["Bothan"]!))).toEqual(["Size: Medium", `Speaks: ${species["Bothan"]!.language || "Bothan"}`, "Rarity: Common"]);
   expect(lines(speciesFacts("Killik", species["Killik"]!))[0]).toBe("Size: Small, medium or large, chosen when the character is made");
   expect(lines(speciesFacts("Ewok", species["Ewok"]!))).toContain("Rarity: Denied: only if the GM allows it");
-  const unlisted = Object.entries(species).filter(([, s]) => !s.rarity);
+  const unlisted = Object.entries(species).filter(([, s]) => !s.rarity && !s.droid);
   expect(unlisted.map(([name, s]) => lines(speciesFacts(name, s)).some((l) => l.startsWith("Rarity")))).toEqual([false]);
 });
 
@@ -38,6 +38,12 @@ it("a droid system's price is credits, a printed formula, or left out", () => {
   // "Do not factor in frame and locomotion elements into carrying capacity."
   expect(Object.entries(systems).filter(([, s]) => s.slot === "none").map(([name, s]) => (s.group === "locomotion" ? "locomotion" : name)).filter((n, i, all) => all.indexOf(n) === i).sort()).toEqual(["Translation Pack", "locomotion"]);
   expect(Object.values(systems).every((s) => !lines(droidSystemFacts(s)).some((l) => l.includes("undefined")))).toBe(true);
+});
+
+it("the five droid Degrees are Small or Medium by choice, speak Binary, and have no rarity", () => {
+  const droids = Object.entries(species).filter(([, s]) => s.droid);
+  expect(droids.map(([name]) => name)).toEqual(["1st", "2nd", "3rd", "4th", "5th"].map((n) => `${n}-Degree Droid`));
+  for (const [name, s] of droids) expect(lines(speciesFacts(name, s)).slice(0, 2)).toEqual(["Size: Small or medium, chosen when the character is made", "Speaks: Binary"]);
 });
 
 it("every species, class, droid system and Force feature reads without a gap", () => {

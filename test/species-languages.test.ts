@@ -8,8 +8,8 @@ const species = readdirSync(dir).map((f) => JSON.parse(readFileSync(new URL(f, d
 const said = (name: string) => (species.find((s) => s.name === name)?.system.description.split("<b>Languages:</b>")[1] ?? "").split("</p>")[0]?.replace(/<[^>]*>/g, "").toLowerCase() ?? "";
 
 describe("species languages", () => {
-  it("reads 132 species, and every entry names one", () => {
-    expect(species.length).toBe(132);
+  it("reads 137 species, and every entry names one", () => {
+    expect(species.length).toBe(137);
     expect(Object.keys(SPECIES_LANGUAGES).filter((name) => !species.some((s) => s.name === name))).toEqual([]);
   });
   it("each language is in its species' own text; Ithorian's text has none", () => {

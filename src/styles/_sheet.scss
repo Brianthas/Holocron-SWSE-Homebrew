@@ -461,7 +461,7 @@
     text-align: right;
   }
   button.sp-pick {
-    flex: none;
+    display: inline-flex;
     width: auto;
     min-height: 0;
     border: 1px dashed var(--hc-border);

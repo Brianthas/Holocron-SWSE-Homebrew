@@ -2,8 +2,8 @@
 // traits pack by name (providedItems), and its size is one of those traits. The fork's house-rules
 // pass already took out the ability and walking-speed traits the size table replaces ("The
 // following adjustments replace any relevant factors for species", episode-vii, Species); any left
-// are dropped here with that reason. The 14 droid models choose their size when built and wait for
-// the droid rules (M2).
+// are dropped here with that reason. Of the 14 droid models the five Degrees are written from the droids
+// page (droid-degrees.ts); the chassis and the Replica Droid are left out.
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -12,6 +12,7 @@ import { cleanDescription, textNotIn } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { languageOf } from "../species-languages.ts";
+import { convertDegree } from "./droid-degrees.ts";
 import { bonusFeat, conditionalFocus, PRINTED_NAMES, PRINTED_TEXT, traitChanges } from "./traits.ts";
 
 const PACK = "species";
@@ -68,7 +69,9 @@ export function convertSpecies(report: Report): OutputDoc[] {
       continue;
     }
     if (changesOf(doc).some((c) => c.key === "isDroid")) {
-      report.exclude(PACK, doc, "held: a droid model, built with the droid rules (M2)");
+      const degree = convertDegree(doc.name);
+      if (degree) out.push(itemDoc(`${PACK}:${slugify(degree.name)}`, degree.name, "species", degree.system, doc, { sourceBook: "Star Wars Saga Edition Core Rulebook" }));
+      else report.exclude(PACK, doc, "a droid chassis: a droid is one of the five Degrees (droids page, Program Core)");
       continue;
     }
     // categories repeat the trait names; choices are the near-human and Killik size dialogs, which

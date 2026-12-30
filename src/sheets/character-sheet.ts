@@ -179,6 +179,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       name: actor.name,
       speciesName: species?.name ?? "No species", speciesImg: ownPicture(species?.img),
       sizeLabel: capitalise(s.size),
+      // A species of several sizes (a droid, the Killik): the one this character is.
+      sizeOptions: ((species?.system as { sizeChoices?: string[] } | undefined)?.sizeChoices ?? []).map((value) => ({ value, label: capitalise(value), selected: value === s.speciesSize })),
+      sizeChosen: s.speciesSize !== "",
       classLine: Object.entries(s.classLevels).map(([id, n]) => `${actor.items.get(id)?.name ?? "Missing class"} ${n}`).join(" / "),
       level: s.level,
       bab: signed(s.bab),

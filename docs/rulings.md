@@ -51,6 +51,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Lightsaber Combat** stays open to every Jedi, whatever the tradition. (Bryan and tovec,
   2026-09-23.)
 - **Ithorian Priesthood** is not offered: no tree exists for it.
+- **A droid character's species is its Degree**, 1st to 5th (droids page, Program Core: "Each Droid will fall into one of the
+  following Classes, also called Degrees"). It changes no ability: "droids follow the same species setup as everyone else, so
+  the base classes dont come with ability changes" (Bryan, 2026-12-29). The size table does, and a Small droid's "any" may go to
+  Dexterity (episode-vii, Species). The page's scores for each class are "merely recommendations" and are in its text. Small or
+  Medium, chosen on the sheet: "You can choose to play a Medium or Small droid" (core rulebook, page 186), my reading beside a
+  house table that also has Large. The core rulebook's traits stay as text, without what the house rules replace.
 - **A droid** has the five Droid-Degree trees with any class: "Droids can select from all Droid-Degree talent trees as long
   as it makes sense for their design and character" (droids page). Whether one makes sense is the table's.
 - **Zeison Sha** (Bryan, from tovec, 2026-11-01): every talent in the tree is banned except
