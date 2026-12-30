@@ -70,7 +70,7 @@
       </div>
       <div class="still">
         {{#if editMode}}{{#if classes.length}}<span class="label">{{#if choices.any}}Still to choose{{else}}Everything is chosen{{/if}}</span>
-        {{#each choices.left}}<span class="slot empty"><span class="kind">{{label}}</span>{{text}}</span>{{/each}}
+        {{#each choices.left}}<button type="button" class="slot empty" data-action="goTo" data-to="{{to}}"><span class="kind">{{label}}</span>{{text}}</button>{{/each}}
         <button type="button" class="slot{{#if choices.skills}} empty{{/if}}" data-action="pickSkills"><span class="kind">Trained skills</span><span class="total num{{#if trained.over}} over{{/if}}" data-tooltip-html="{{trained.tooltip}}">{{trained.marked}} / {{trained.allowed}}</span></button>
         {{#if systems}}<button type="button" class="slot" data-action="browse" data-target="droid" data-installed="true"{{#if systems.names}} data-tooltip="{{systems.names}}"{{/if}}><span class="kind">Droid systems</span>{{systems.text}}</button>{{/if}}
         {{#each choices.open}}<button type="button" class="slot empty" data-action="fillSlot" data-level="{{level}}" data-kind="{{kind}}" data-class="{{cls}}"><span class="kind">{{label}}</span>Choose</button>{{/each}}{{/if}}
@@ -151,16 +151,28 @@
       </div>
       {{/if}}
       {{#each languages.typed}}
-      <label class="label">{{label}}
-        <input type="text" name="system.languages.{{key}}" value="{{value}}" placeholder="{{placeholder}}">
-      </label>
+      {{#if typing}}
+      <div class="row language"><span>{{label}}</span>
+        <input type="text" name="system.languages.{{key}}" data-language="{{key}}" value="{{value}}" placeholder="Type it, then Enter" aria-label="{{label}}">
+        <button type="button" class="btn" data-action="languageList" data-language="{{key}}">List</button>
+      </div>
+      {{else}}
+      <div class="row language"><span>{{label}}</span>
+        <select name="system.languages.{{key}}" data-language="{{key}}" aria-label="{{label}}">
+          <option value="" {{#unless value}}selected{{/unless}}>Choose one</option>
+          {{#if custom}}<option value="{{custom}}" selected>{{custom}}</option>{{/if}}
+          {{#each groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</optgroup>{{/each}}
+          <option value="" data-another="true">Another language...</option>
+        </select>
+      </div>
+      {{/if}}
       {{/each}}
       {{#if editMode}}
       <label class="label">Other languages spoken
         <input type="text" name="system.languages.other" value="{{languages.other}}" placeholder="As the GM decides, separated by commas">
       </label>
       {{/if}}
-      <div class="hint">{{#if languages.binary}}Without a Vocabulator a droid speaks only Binary.{{else if languages.noneYet}}A Vocabulator takes away speaking Binary and gives the droid a language of its own, set by the manufacturer.{{else}}{{#if languages.open}}Also speaks one trade language: {{languages.open}}.{{else if languages.ownTrade}}A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language.{{else}}No trade language below INT 10.{{/if}}{{#if languages.linguist}} Linguist adds one more, of any kind.{{/if}}{{/if}} INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
+      <div class="hint">{{#if languages.binary}}Without a Vocabulator a droid speaks only Binary.{{else if languages.noneYet}}A Vocabulator gives the droid a language of its own besides Binary, set by the manufacturer.{{else}}{{#if languages.open}}Also speaks one trade language: {{languages.open}}.{{else if languages.ownTrade}}A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language.{{else}}No trade language below INT 10.{{/if}}{{#if languages.linguist}} Linguist adds one more, of any kind.{{/if}}{{/if}} INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
     </div>
   </div>
 

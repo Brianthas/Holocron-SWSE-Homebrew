@@ -85,7 +85,7 @@ const card = () => sheet.element.querySelector('[data-card="languages"]');
 const read = () => ({
   speaks: card().querySelector('[data-resource="speaks"]').textContent.replace(/\s+/g, " ").trim(),
   understands: card().querySelector('[data-resource="understands"] .total').textContent.trim(),
-  hint: card().querySelector(".hint").textContent.trim().split(".")[0], trade: Boolean(card().querySelector("select")), box: Boolean(card().querySelector('[name="system.languages.vocabulator"]')),
+  hint: card().querySelector(".hint").textContent.trim().split(".")[0], trade: Boolean(card().querySelector('[name="system.languages.alsoSpeaks"]')), box: Boolean(card().querySelector('[name="system.languages.vocabulator"]')),
 });
 const binary = read();
 check("a droid without a Vocabulator speaks only Binary, is asked for nothing, and the hint says why", droid.system.droid && !droid.system.hasSystem("Vocabulator")
@@ -109,12 +109,28 @@ check("a droid's talent trees list the five degrees under Droid; with a species 
 await droid.items.getName("Vocabulator").update({ "system.installed": true });
 await until(() => card().querySelector('[data-action="pickLanguage"]'));
 const owed = read();
-check("with one installed Binary is gone from what it speaks and still understood, and its language is asked for before a trade language", owed.speaks === "SpeaksNone Choice not set"
+check("with one installed it still speaks and understands Binary, and its language is asked for before a trade language", owed.speaks === "SpeaksBinary Choice not set"
   && owed.understands === "Galactic Basic, Huttese, or Ryl, and Binary" && !owed.trade, owed);
 card().querySelector('[data-action="pickLanguage"]')?.click();
 await until(() => card().querySelector('[name="system.languages.vocabulator"]'));
+const list = [...card().querySelectorAll('select[name="system.languages.vocabulator"] option')].map((o) => o.textContent);
+const another = async () => {
+  const select = card().querySelector('select[name="system.languages.vocabulator"]');
+  if (!select) return;
+  select.selectedIndex = select.options.length - 1;
+  select.dispatchEvent(new Event("change", { bubbles: true }));
+  await until(() => card().querySelector('input[name="system.languages.vocabulator"]'));
+};
+await another();
+const boxed = Boolean(card().querySelector('input[name="system.languages.vocabulator"]'));
+card().querySelector('[data-action="languageList"]')?.click();
+await until(() => card().querySelector('select[name="system.languages.vocabulator"]'));
+const listed = Boolean(card().querySelector('select[name="system.languages.vocabulator"]'));
+await another();
+check("the Vocabulator's language is a list: the trade languages, then every species' own, then Another language, which opens a box; List goes back", list.slice(0, 4).join() === "Choose one,Galactic Basic,Huttese,Ryl" && list.at(-1) === "Another language..."
+  && list.includes("Shyriiwook") && list.includes("Bothese") && !list.includes("Binary") && new Set(list).size === list.length && list.length > 80 && boxed && listed, { boxed, listed, count: list.length, start: list.slice(0, 6), end: list.slice(-3) });
 const type = async (text) => {
-  const box = card().querySelector('[name="system.languages.vocabulator"]');
+  const box = card().querySelector('input[name="system.languages.vocabulator"]');
   if (!box) return;
   box.value = text;
   box.dispatchEvent(new Event("change", { bubbles: true }));
@@ -122,11 +138,20 @@ const type = async (text) => {
 };
 await type("Bocce");
 const bocce = read();
-check("typing Bocce saves it, lists it with the trade language already chosen, and closes the box", bocce.speaks === "SpeaksBocce, Ryl" && !bocce.box, bocce);
-await droid.update({ "system.languages.vocabulator": "Galactic Basic" });
+check("typing Bocce saves it, lists it with the trade language already chosen, and closes the box", bocce.speaks === "SpeaksBinary, Bocce, Ryl" && !bocce.box, bocce);
+// In Edit mode a language that is not on the list is shown as chosen; one on it is chosen in its place.
+sheet.element.querySelector('[data-action="toggleMode"]').click();
+const chooser = () => card().querySelector('select[name="system.languages.vocabulator"]');
+await until(chooser);
+const kept = chooser().value;
+chooser().value = "Galactic Basic";
+chooser().dispatchEvent(new Event("change", { bubbles: true }));
 await until(() => read().speaks.includes("Basic"));
+check("in Edit mode the list shows Bocce as chosen, and choosing Galactic Basic saves it", kept === "Bocce" && droid._source.system.languages.vocabulator === "Galactic Basic" && chooser().value === "Galactic Basic", { kept, now: chooser().value });
+sheet.element.querySelector('[data-action="toggleMode"]').click();
+await until(() => !chooser());
 const basic = read();
-check("a Vocabulator that speaks Galactic Basic adds no trade language", basic.speaks === "SpeaksGalactic Basic" && !basic.trade, basic);
+check("a Vocabulator that speaks Galactic Basic adds no trade language", basic.speaks === "SpeaksBinary, Galactic Basic" && !basic.trade, basic);
 await droid.items.getName("Translator Unit").update({ "system.installed": true });
 await until(() => card().querySelector('[data-action="pickLanguage"]'));
 card().querySelector('[data-action="pickLanguage"]')?.click();
@@ -134,7 +159,7 @@ const unit = await until(() => card().querySelector('[name="system.languages.tra
 if (unit) { unit.value = "Huttese"; unit.dispatchEvent(new Event("change", { bubbles: true })); }
 await until(() => read().speaks.includes("Huttese"));
 const three = read();
-check("a Translator Unit asks for one more language and adds it", three.speaks === "SpeaksGalactic Basic, Huttese", three);
+check("a Translator Unit asks for one more language and adds it", three.speaks === "SpeaksBinary, Galactic Basic, Huttese", three);
 // The slots they use: "Each System takes up, at least, one Light slot per system. Hidden Systems take up twice as many".
 sheet.changeTab("inventory", "primary");
 const light = () => sheet.element.querySelector('[data-capacity="light"] .num').textContent.trim().split(" / ")[0];

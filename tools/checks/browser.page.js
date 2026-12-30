@@ -565,14 +565,14 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   w = sheetRendered();
   ask()?.click();
   await w;
-  const typed = q('[data-card="languages"] input[name="system.languages.linguist"]');
+  const typed = q('[data-card="languages"] select[name="system.languages.linguist"]');
   const trade8 = Boolean(picker());
   if (typed) {
     typed.value = "Shyriiwook";
     await settle("updateActor", () => typed.dispatchEvent(new Event("change", { bubbles: true })));
     await s2.render();
   }
-  check("Linguist at INT 8 asks for one language of any kind and no trade language; typing it saves it and lists it", eight.speaking === 8 && eight.understands === 12
+  check("Linguist at INT 8 asks for one language of any kind and no trade language; choosing it from the list saves it and lists it", eight.speaking === 8 && eight.understands === 12
     && eight.line === "SpeaksBothese Choice not set" && typed && !trade8 && spoken() === "SpeaksBothese, Shyriiwook" && !ask(), { eight, trade8, line: spoken() });
   await probe.update({ "system.abilities.int.base": probe._source.system.abilities.int.base + 2 });
   await s2.render();
@@ -745,6 +745,17 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
   const fromBuild = await add(chip(), "Vocabulator");
   await until(() => chip().textContent.includes("1 installed") && kinds().includes("Vocabulator language"));
   const second = { text: chip().textContent.trim(), tooltip: chip().dataset.tooltip, kinds: kinds() };
+  // Its language: the button under the class goes to the list, and a pick there is saved.
+  s4.changeTab("build", "primary");
+  s4.element.querySelector('.still [data-action="goTo"][data-to="languages"]').click();
+  const list = s4.element.querySelector('select[name="system.languages.vocabulator"]');
+  const sent = s4.element.ownerDocument.activeElement === list;
+  list.value = "Huttese";
+  list.dispatchEvent(new Event("change", { bubbles: true }));
+  await until(() => droid._source.system.languages.vocabulator === "Huttese" && !kinds().includes("Vocabulator language"));
+  const speaks = s4.element.querySelector('[data-resource="speaks"]').textContent.replace(/[^ -~]| +/g, " ").trim();
+  const targets = [...s4.element.querySelectorAll('.still [data-action="goTo"]')].map((b) => [b.querySelector(".kind").textContent, Boolean(s4.element.querySelector(`[data-tab="build"] [data-card="${b.dataset.to}"]`))]);
+  check("the Vocabulator language button goes to its list; Huttese is saved and spoken besides Binary; every such button has a card to go to", sent && speaks === "SpeaksBinary, Huttese" && !kinds().includes("Vocabulator language") && targets.length > 1 && targets.every(([, there]) => there), { sent, speaks, targets });
   const fromInventory = await add(s4.element.querySelector('[data-tab="inventory"] [data-action="browse"][data-target="droid"]'), "Translator Unit");
   await until(() => chip().textContent.includes("1 removed"));
   check("a droid's Build card adds its systems installed and asks for the Vocabulator's language; one from the Inventory is added removed", first.text === "Droid systemsAdd" && fromBuild.installed === true && fromBuild.banner?.includes("droid systems, installed.")

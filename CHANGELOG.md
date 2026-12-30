@@ -20,6 +20,9 @@
 - Trained skills on Build opens a picker, where it went to the Play tab. It counts as you tick, shows each skill's ability
   modifier, and saves every pick at once.
 - Under the class, Build lists skills before feats and talents, and the languages still to choose.
+- The Vocabulator's, Linguist's and Translator Unit's languages are chosen from a list: the trade languages, then every species'
+  own. Another language, at its end, takes one that is not on it.
+- What is still to choose, under the class, is a button that goes to the card it is chosen on.
 - A droid's Build card has Droid systems. One added there is installed. One added from the Inventory still waits to be.
 - Making a character: Build starts with a Species and class card, above the ability scores. Level 1 is a click on Jedi, Noble,
   Smuggler or Soldier, and starts with full hit points. Under it the card lists what is still to choose. Change class takes
@@ -102,8 +105,8 @@
 - Improved Battle Strike: during a full attack Battle Strike's bonus and dice stay for every attack. With Combat Trance as
   well, the power's card has a button to pick which one the use gets.
 - NPCs: the point buy the scores cost, beside the usual budget for what it is built as.
-- A droid speaks only Binary until a Vocabulator is installed. With one, the sheet asks for the language it speaks in
-  Binary's place, then for a trade language, and a Translator Unit adds one more. First Aid on a droid is a Mechanics check.
+- A droid speaks only Binary until a Vocabulator is installed. With one, the sheet asks for the language it speaks
+  besides Binary, then for a trade language, and a Translator Unit adds one more. First Aid on a droid is a Mechanics check.
 - Extra dice on a feat, talent or item can have a condition, and can be dice of their own, like 1d6.
 - Chat cards: a long button wraps instead of stretching the card past the chat's width.
 - NPCs: one sheet for beasts, nonheroic people, droids and bosses with class levels, with two tabs, Play and Talents &

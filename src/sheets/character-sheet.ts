@@ -49,7 +49,7 @@ import { useKinetic } from "../kinetic/power.ts";
 import { saberOf, sabersOf } from "../kinetic/sabers.ts";
 import { KINETIC_COMBAT } from "../rules/kinetic-combat.ts";
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
-import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, onlyBinary, speciesLanguage, spokenLanguages, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
+import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, onlyBinary, speciesLanguage, spokenLanguages, speciesLanguages, TRADE_LANGUAGES, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
 import { inTurn } from "./in-turn.ts";
 import { openSheetSettings } from "./settings.ts";
@@ -91,7 +91,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       toggleMode: CharacterSheet.#toggleMode, abilityStep: CharacterSheet.#abilityStep, abilityEntry: CharacterSheet.#abilityEntry,
       speciesPick: CharacterSheet.#speciesPick, defenseStep: CharacterSheet.#defenseStep, toggleTrained: CharacterSheet.#toggleTrained,
       levelUpStart: CharacterSheet.#levelUpStart, levelUpCancel: CharacterSheet.#levelUpCancel, levelClass: CharacterSheet.#levelClass,
-      pickSize: CharacterSheet.#pickSize, pickSkills: CharacterSheet.#pickSkills,
+      pickSize: CharacterSheet.#pickSize, pickSkills: CharacterSheet.#pickSkills, goTo: CharacterSheet.#goTo, languageList: CharacterSheet.#languageList,
       levelHp: CharacterSheet.#levelHp, removeLevel: CharacterSheet.#removeLevel, increasePick: CharacterSheet.#increasePick,
       increaseSave: CharacterSheet.#increaseSave, cycleCarry: CharacterSheet.#cycleCarry, toggleWorn: CharacterSheet.#toggleWorn,
       toggleInstalled: CharacterSheet.#toggleInstalled, toggleHidden: CharacterSheet.#toggleHidden, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
@@ -138,6 +138,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #expanded = new Set<string>();
   /** Play mode: the pickers for languages still to be chosen are open, until none is left. */
   #pickingLanguage = false;
+  /** Languages being typed, after "Another language" in their picker. */
+  #typingLanguage = new Set<string>();
 
   redrawAttacks(): void {
     void this.render({ parts: ["play"] });
@@ -167,12 +169,18 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const speech = species ? { name: species.name, ...(species.system as { language: string; droid: boolean }), vocabulator: s.hasSystem("Vocabulator") ? s.languages.vocabulator : null } satisfies SpeciesSpeech : null;
     const trade = tradeLanguage(speech, s.languageTier.speakingInt, s.languages.alsoSpeaks);
     const linguist = actor.items.some((i) => i.type === "feat" && i.name === "Linguist");
-    // Languages typed in, each asked for until it is set.
+    // Languages of any kind, each asked for until it is set.
     const typed = ([
-      ["vocabulator", s.hasSystem("Vocabulator"), "Vocabulator language", "Set by its manufacturer, like Galactic Basic"],
-      ["linguist", linguist && !onlyBinary(speech), "Linguist language", "Any one language"],
-      ["translator", s.hasSystem("Vocabulator") && s.hasSystem("Translator Unit"), "Translator Unit language", "Usually Galactic Basic, Huttese or Ryl"],
-    ] as const).filter(([, has]) => has).map(([key, , label, placeholder]) => ({ key, label, placeholder, value: s.languages[key], unset: Boolean(species) && !s.languages[key].trim() }));
+      ["vocabulator", s.hasSystem("Vocabulator"), "Vocabulator language"],
+      ["linguist", linguist && !onlyBinary(speech), "Linguist language"],
+      ["translator", s.hasSystem("Vocabulator") && s.hasSystem("Translator Unit"), "Translator Unit language"],
+    ] as const).filter(([, has]) => has).map(([key, , label]) => ({ key, label, value: s.languages[key].trim(), unset: Boolean(species) && !s.languages[key].trim(), typing: this.#typingLanguage.has(key) }));
+    const speciesIndex = typed.length ? await game.packs?.get("holocron.species")?.getIndex({ fields: ["system.language", "system.droid"] } as never) ?? [] : [];
+    const others = speciesLanguages([...speciesIndex].map((e) => ({ name: e.name ?? "", ...(e as unknown as { system: { language: string; droid: boolean } }).system })));
+    const languageOptions = (value: string) => ({
+      custom: value && ![...TRADE_LANGUAGES, ...others].includes(value) ? value : "",
+      groups: [["Trade languages", TRADE_LANGUAGES], ["Species languages", others]].map(([label, list]) => ({ label, options: (list as string[]).map((l) => ({ value: l, selected: l === value })) })),
+    });
     const languageUnset = trade.unset || typed.some((l) => l.unset);
     if (!languageUnset) this.#pickingLanguage = false;
     const buy = s.abilityEntry === "buy";
@@ -292,7 +300,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         spoken: spokenLanguages(speech, trade.chosen, typed.filter((l) => l.key !== "vocabulator").map((l) => l.value), s.languages.other).join(", "),
         open: new Intl.ListFormat("en", { type: "disjunction" }).format(trade.options), other: s.languages.other, ownTrade: trade.own, unset: trade.unset, chosen: trade.chosen, linguist,
         ask: !editMode && !this.#pickingLanguage && languageUnset,
-        binary: onlyBinary(speech), noneYet: Boolean(speech) && !speciesLanguage(speech), typed: typed.filter((l) => editMode || (this.#pickingLanguage && l.unset)),
+        binary: onlyBinary(speech), noneYet: Boolean(speech) && !speciesLanguage(speech), typed: typed.filter((l) => editMode || (this.#pickingLanguage && l.unset)).map((l) => ({ ...l, ...languageOptions(l.value) })),
         picker: trade.options.length > 0 && (editMode || (this.#pickingLanguage && trade.unset)),
         options: trade.options.map((l) => ({ value: l, selected: trade.chosen === l })),
       },
@@ -380,6 +388,15 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       this.element.addEventListener("change", (event) => {
         const input = event.target as HTMLSelectElement;
         const pick = input.dataset["fullAttack"];
+        const language = input.dataset["language"];
+        if (language) {
+          // The form saves the value itself. "Another language" swaps the picker for a box, and a language typed swaps it back.
+          if (input.tagName === "SELECT" && input.selectedOptions[0]?.dataset["another"] === "true") {
+            this.#typingLanguage.add(language);
+            void this.render({ parts: ["build"] });
+          } else this.#typingLanguage.delete(language);
+          return;
+        }
         if (pick && this.isEditable) return void pickFullAttack(this.actor as Actor.Implementation, { [pick]: pick === "extra" ? Number(input.value) : input.value });
         const item = this.actor.items.get(input.closest<HTMLElement>(".feat-info")?.closest<HTMLElement>("[data-item-id]")?.dataset["itemId"] ?? "");
         if (item && this.isEditable) void item.update({ "system.choice": input.value } as never);
@@ -496,13 +513,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const open = levelSlots.flat().filter((slot) => slot.canFill);
     const unsized = Boolean((species?.system as { sizeChoices?: string[] } | undefined)?.sizeChoices?.length) && s.speciesSize === "";
     const left = [
-      ...(species ? [] : [{ label: "Species", text: "not chosen" }]),
-      ...(unsized ? [{ label: "Size", text: "not chosen" }] : []),
-      ...(species && s.speciesChoice === "" ? [{ label: "Species", text: "+2 to one ability" }] : []),
-      ...(affordable ? [{ label: "Point buy", text: `${budget} left` }] : []),
-      ...(points > 0 ? [{ label: "Defense points", text: `${points} left` }] : []),
-      ...due.map((level) => ({ label: `Level ${level} abilities`, text: "+1 and +1" })),
-      ...languages.map((label) => ({ label, text: "not chosen" })),
+      ...(species ? [] : [{ to: "identity", label: "Species", text: "not chosen" }]),
+      ...(unsized ? [{ to: "identity", label: "Size", text: "not chosen" }] : []),
+      ...(species && s.speciesChoice === "" ? [{ to: "abilities", label: "Species", text: "+2 to one ability" }] : []),
+      ...(affordable ? [{ to: "abilities", label: "Point buy", text: `${budget} left` }] : []),
+      ...(points > 0 ? [{ to: "defense-points", label: "Defense points", text: `${points} left` }] : []),
+      ...due.map((level) => ({ to: "progression", label: `Level ${level} abilities`, text: "+1 and +1" })),
+      ...languages.map((label) => ({ to: "languages", label, text: "not chosen" })),
     ];
     return {
       hasSpecies: Boolean(species), job: degree?.job ?? "", jobLine: degree?.line ?? "",
@@ -1217,6 +1234,22 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #pickLanguage(this: CharacterSheet): Promise<void> {
     this.#pickingLanguage = true;
     await this.render({ parts: ["build"] });
+  }
+
+  /** Back from typing a language to the list. */
+  static async #languageList(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    this.#typingLanguage.delete(target.dataset["language"] ?? "");
+    await this.render({ parts: ["build"] });
+  }
+
+  /** What is still to choose: shows the card it is chosen on, at its first empty field. */
+  static #goTo(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): void {
+    const card = this.element.querySelector<HTMLElement>(`[data-tab="build"] [data-card="${target.dataset["to"]}"]`);
+    if (!card) return;
+    card.scrollIntoView({ block: "center" });
+    [...card.querySelectorAll<HTMLSelectElement | HTMLInputElement>("select, input[type=text]")].find((e) => !e.value && e.name !== "system.languages.other")?.focus({ preventScroll: true });
+    const colour = getComputedStyle(card).getPropertyValue("--hc-accent");
+    card.animate([{ boxShadow: `0 0 0 2px ${colour}` }, { boxShadow: "0 0 0 2px transparent" }], 1500);
   }
 
   /** Edit mode: an empty level slot opens the browser to fill it (mockup 3). */

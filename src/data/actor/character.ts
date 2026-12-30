@@ -88,11 +88,11 @@ export function characterSchema() {
     languages: new fields.SchemaField({
       /** One of Galactic Basic, Huttese or Ryl, spoken besides the species language (INT 10+); blank until picked. */
       alsoSpeaks: new fields.StringField({ required: true, blank: true, initial: "" }),
-      /** The language a droid's Vocabulator gives it in place of Binary (episode-vii, Languages); blank until typed. */
+      /** The language a droid's Vocabulator gives it besides Binary (episode-vii, Languages); blank until chosen. */
       vocabulator: new fields.StringField({ required: true, blank: true, initial: "" }),
-      /** The language a Translator Unit adds for a droid that can speak (episode-vii, Droids); blank until typed. */
+      /** The language a Translator Unit adds for a droid that can speak (episode-vii, Droids); blank until chosen. */
       translator: new fields.StringField({ required: true, blank: true, initial: "" }),
-      /** The language Linguist adds, any one (episode-vii, Languages); blank until typed. */
+      /** The language Linguist adds, any one (episode-vii, Languages); blank until chosen. */
       linguist: new fields.StringField({ required: true, blank: true, initial: "" }),
       /** Further languages the character speaks, as the GM decides, separated by commas (rulings.md). */
       other: new fields.StringField({ required: true, blank: true, initial: "" }),

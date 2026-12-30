@@ -128,13 +128,18 @@ export interface SpeciesSpeech { name: string; language: string; droid: boolean;
 /** "Without a Vocabulator they can only speak Binary" (episode-vii, Languages). */
 export const onlyBinary = (species: SpeciesSpeech | null): boolean => Boolean(species?.droid) && (species?.vocabulator ?? null) === null;
 
-/** The species language (episode-vii, Languages); a droid's is Binary, or the one its Vocabulator gives it in Binary's place. */
+/** The species language (episode-vii, Languages); a droid's is Binary, or the one its Vocabulator gives it. */
 export function speciesLanguage(species: SpeciesSpeech | null): string {
   if (!species) return "";
   return species.droid && !onlyBinary(species) ? (species.vocabulator ?? "").trim() : species.language || (species.droid ? "Binary" : species.name);
 }
 
 export const TRADE_LANGUAGES = ["Galactic Basic", "Huttese", "Ryl"];
+
+/** The other languages a picker offers: every species' own, once each, A to Z. */
+export function speciesLanguages(species: readonly SpeciesSpeech[]): string[] {
+  return [...new Set(species.filter((s) => !s.droid).map(speciesLanguage))].filter((l) => !TRADE_LANGUAGES.includes(l)).sort((a, b) => a.localeCompare(b));
+}
 
 /**
  * The trade languages a character may pick as its second (rulings.md, Languages): none below INT 10,
@@ -149,9 +154,9 @@ export function tradeLanguage(species: SpeciesSpeech | null, speakingInt: number
   return { own, options, chosen, unset: Boolean(species && options.length && !chosen) };
 }
 
-/** Every language a character speaks, once each: the species language, the trade language chosen, those a feat or system adds, and the ones the GM granted. A droid that speaks only Binary has the GM's besides. */
+/** Every language a character speaks, once each: the species language, the trade language chosen, those a feat or system adds, and the ones the GM granted. A droid always speaks Binary (Bryan, 2026-12-30); one without a Vocabulator has only the GM's besides. */
 export function spokenLanguages(species: SpeciesSpeech | null, trade: string, added: readonly string[], granted: string): string[] {
-  const all = [speciesLanguage(species), ...(onlyBinary(species) ? [] : [trade, ...added.flatMap((l) => l.split(","))]), ...granted.split(",")].map((l) => l.trim()).filter(Boolean);
+  const all = [species?.droid ? "Binary" : "", speciesLanguage(species), ...(onlyBinary(species) ? [] : [trade, ...added.flatMap((l) => l.split(","))]), ...granted.split(",")].map((l) => l.trim()).filter(Boolean);
   return all.filter((l, i) => all.findIndex((other) => other.toLowerCase() === l.toLowerCase()) === i);
 }
 

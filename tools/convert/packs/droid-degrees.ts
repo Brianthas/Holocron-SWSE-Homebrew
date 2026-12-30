@@ -41,7 +41,7 @@ export function droidTraits(cls: string): { name: string; description: string }[
     { name: "Memory", description: p("A droid's Trained Skills, Feats and Talents can be reassigned with the Use Computer skill. A droid that does this to itself takes a -5 penalty on the check. A complete memory wipe makes it a basic model of its type, without the levels and abilities it gained.") },
     { name: "Shut Down", description: p("A droid that is shut down can take no actions and is effectively unconscious. Shutting down a willing droid is a Standard Action. An unwilling one must be grabbed, then shut down with a Mechanics check against its Will Defense as a Standard Action. One with Locked Access cannot be shut down unwillingly unless it is Helpless.") },
     { name: "Heuristic Processor", description: p("A droid can use only Acrobatics, Climb, Jump and Perception untrained, unless it has a Heuristic Processor. A droid player character has one.") },
-    { name: "Binary", description: p("A droid speaks Binary. With a Vocabulator it speaks another language, set by its manufacturer, in place of Binary, and still understands Binary.") },
+    { name: "Binary", description: p("A droid speaks Binary. With a Vocabulator it also speaks another language, set by its manufacturer.") },
   ];
 }
 

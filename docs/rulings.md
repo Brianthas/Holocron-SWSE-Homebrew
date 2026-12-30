@@ -246,10 +246,12 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   of any kind, whatever the INT; its +4 INT is for understanding only, where Primitive's -4 is for
   speaking too. The sheet asks for each until it is chosen.
 - **A droid speaks only Binary without a Vocabulator** (episode-vii, Languages: "Without a Vocabulator they can only speak
-  Binary"), and languages the GM grants. With one installed it no longer speaks Binary, is "granted another language as
-  their default Species language" and speaks a trade language as any species does. It understands Binary "regardless of
-  Intelligence total". The language is typed on the sheet, since its manufacturer decides it. A Translator Unit then adds one
-  more ("Assuming the Droid can speak, it also grants the ability to speak one other language", episode-vii, Droids).
+  Binary"), and languages the GM grants. With one installed it is "granted another language as their default Species language" and speaks a trade
+  language as any species does. Its manufacturer decides the language, so the sheet offers every species' language and takes
+  any other typed. A Translator Unit then adds one more ("Assuming the Droid can speak, it also grants the ability to speak one other language", episode-vii, Droids).
+- **A droid always speaks Binary, with a Vocabulator or without** (Bryan, 2026-12-30: "droids can always speak binary, no
+  matter what, just no normal language without a vocabulator"). This replaces the page's "Once a Droid has a Vocabulator
+  they are incapable of speaking Binary" (episode-vii, Droids).
 
 ## Attacks
 

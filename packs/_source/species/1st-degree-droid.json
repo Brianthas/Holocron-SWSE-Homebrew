@@ -47,7 +47,7 @@
       },
       {
         "name": "Binary",
-        "description": "<p>A droid speaks Binary. With a Vocabulator it speaks another language, set by its manufacturer, in place of Binary, and still understands Binary.</p>"
+        "description": "<p>A droid speaks Binary. With a Vocabulator it also speaks another language, set by its manufacturer.</p>"
       }
     ]
   },

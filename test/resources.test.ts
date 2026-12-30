@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { untyped } from "../src/rules/modifiers.ts";
 import {
-  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healingSkill, healTo, hitDieEntry, hitPointMax, hpEntry, hpState, languages, spokenLanguages, tradeLanguage,
+  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healingSkill, healTo, hitDieEntry, hitPointMax, hpEntry, hpState, languages, speciesLanguages, spokenLanguages, tradeLanguage,
 } from "../src/rules/resources.ts";
 
 describe("Force Points per day (episode-vii)", () => {
@@ -83,9 +83,13 @@ describe("languages spoken", () => {
   it("names a language after the species when it has no other name, and a droid's is Binary", () => {
     expect([{ name: "Talz", language: "", droid: false }, { name: "Astromech", language: "", droid: true }].map((s) => spokenLanguages(s, "", [""], ""))).toEqual([["Talz"], ["Binary"]]);
   });
-  it("a droid without a Vocabulator speaks Binary and what the GM grants; with one, its language in Binary's place and the rest", () => {
+  it("a droid without a Vocabulator speaks Binary and what the GM grants; with one, Binary, its own language and the rest", () => {
     const droid = (vocabulator: string | null) => ({ name: "Astromech", language: "", droid: true, vocabulator });
-    expect([null, "", " Bocce "].map((v) => spokenLanguages(droid(v), "Ryl", ["Sith"], "Shyriiwook"))).toEqual([["Binary", "Shyriiwook"], ["Ryl", "Sith", "Shyriiwook"], ["Bocce", "Ryl", "Sith", "Shyriiwook"]]);
+    expect([null, "", " Bocce "].map((v) => spokenLanguages(droid(v), "Ryl", ["Sith"], "Shyriiwook"))).toEqual([["Binary", "Shyriiwook"], ["Binary", "Ryl", "Sith", "Shyriiwook"], ["Binary", "Bocce", "Ryl", "Sith", "Shyriiwook"]]);
+  });
+  it("a picker offers every species' own language once, without the three trade languages or a droid's", () => {
+    const of = (name: string, language: string, droid = false) => ({ name, language, droid });
+    expect(speciesLanguages([of("Twi'lek", "Ryl"), of("Wookiee", "Shyriiwook"), of("Talz", ""), of("Sith Pureblood", "Sith"), of("Kissai", "Sith"), of("Astromech", "", true)])).toEqual(["Shyriiwook", "Sith", "Talz"]);
   });
   it("lists a language once, and nothing for a blank", () => {
     expect(spokenLanguages(human, "Galactic Basic", [""], " huttese, Huttese,, ")).toEqual(["Galactic Basic", "huttese"]);
