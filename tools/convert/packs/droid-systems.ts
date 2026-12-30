@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../../../src/config/droids.ts";
 import { attachEffect, bonus, swap } from "../lib/changes.ts";
-import { cleanDescription } from "../lib/html.ts";
+import { cleanDescription, rewriteParagraphs } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { pictureFor } from "../lib/pictures.ts";
@@ -21,6 +21,13 @@ const groupOf = (subtype: string) => GROUP_BY_LABEL.get(subtype.replace(/^Droid 
 /** Left out, each with the decision behind it. */
 const EXCLUDED: Record<string, string> = {
   "Shield Expansion Module": 'Bryan, 2026-09-24: "No personal shields" (episode-vii, Equipment)',
+};
+/** Paragraphs a ruling rewrites, each named by how it starts. */
+const HOUSE_TEXT: Record<string, { replace: [string, string][]; source: string }> = {
+  "Vocabulator": {
+    replace: [["<p>Costs 1,000 credits. A Vocabulator lets a Droid speak any language it knows", "<p>Costs 1,000 credits. A Vocabulator lets a Droid speak any language it knows; a Droid without one can speak only Binary. A Droid with a Vocabulator still speaks Binary, and gains another default Species language set by its manufacturer or the Vocabulator's.</p>"]],
+    source: "a Droid always speaks Binary (Bryan, 2026-12-30; rulings.md)",
+  },
 };
 /** The book's four Translator Units, replaced by the house unit (Bryan, 2026-11-01). */
 const BOOK_TRANSLATORS = /^Translator Unit \(DC \d+\)$/;
@@ -112,6 +119,13 @@ function convertOne(doc: SourceDoc, sourcePack: string, report: Report): OutputD
   // only description ("Droids of Large or greater size can be designed ...").
   const prerequisite = doc.system["prerequisite"] as { text?: string; children?: { text?: string }[] } | undefined;
   let description = cleaned.html;
+  const house = HOUSE_TEXT[doc.name];
+  if (house) {
+    const rewritten = rewriteParagraphs(description, house.replace);
+    for (const prefix of rewritten.missing) report.problem(sourcePack, doc, `house text: no paragraph starts ${JSON.stringify(prefix.slice(0, 60))}`);
+    description = rewritten.html;
+    report.note("house text", `${doc.name}: ${house.source}`);
+  }
   let requires = String(doc.system["requires"] ?? "");
   if (prerequisite) {
     if (description || requires) report.problem(sourcePack, doc, "a prerequisite beside a description or requires; read it before mapping");

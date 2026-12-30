@@ -48,6 +48,10 @@ export function accessibleTrees(input: AccessInput): Set<string> {
   return new Set([...accessGroups(input).flatMap((g) => g.trees).filter(usable), ...input.added]);
 }
 
+/** A member of the Sith: a Jedi of the Sith Order, or anyone with the Sith tree, which Sith Apprentice and Sith Lord grant. */
+export const isSith = (input: AccessInput): boolean =>
+  (input.tradition === "sithOrder" && input.classes.some((c) => c.name === "Jedi")) || accessibleTrees(input).has("Sith");
+
 /** The trees one class's talent slot may use: its own groups, the "any" groups, and added trees. */
 export function accessibleTreesFor(input: AccessInput, cls: string): Set<string> {
   const usable = (t: string) => !input.removed.includes(t) && !BANNED_TREES.has(t);

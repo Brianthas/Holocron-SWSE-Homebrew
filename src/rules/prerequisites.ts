@@ -1,4 +1,5 @@
 import { FEAT_OR_TALENT, NO_SUCH_SPECIES, REMOVED_FEATS, SKILL_RENAMES, TALENTS_CALLED_FEATS } from "../config/prerequisites.ts";
+import { THE_SITH } from "../config/talents.ts";
 
 /**
  * Talent prerequisites (mockup 3, item 3). The converted prerequisite is a tree of nodes; this says
@@ -34,9 +35,11 @@ export interface PrereqCharacter {
   secrets: number;
   /** The trees the character can use (rules/talent-access.ts). */
   unlockedTrees: ReadonlySet<string>;
+  /** A member of the Sith (rules/talent-access.ts). */
+  sith: boolean;
   /** Weapon groups the character is proficient with (rules/proficiency.ts), as keys ("advancedMelee"). */
   weaponGroups: ReadonlySet<string>;
-  /** Each tradition prerequisite's tree: every one in the packs sits on talents of a single tree. */
+  /** Each tradition prerequisite's tree: every one on a talent sits on talents of a single tree. */
   traditionTrees: ReadonlyMap<string, string>;
 }
 
@@ -113,6 +116,7 @@ export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): 
     }
     case "FORCE POWER": return fail(c.powers.has(req));
     case "TRADITION": {
+      if (req === THE_SITH) return fail(c.sith);
       const tree = c.traditionTrees.get(req);
       return fail(Boolean(tree && c.unlockedTrees.has(tree)));
     }

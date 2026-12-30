@@ -21,6 +21,9 @@ export const classAbilityTree = (cls: string): string | null => (Object.hasOwn(C
 /** "Droids can select from all Droid-Degree talent trees as long as it makes sense for their design and character" (droids page, Talent Trees). */
 export const DROID_DEGREE_TREES: readonly string[] = Object.keys(DROID_DEGREES);
 
+/** The tradition Dreadful Countenance asks for. No talent asks for it, so no talent says which tree is its own. */
+export const THE_SITH = "The Sith";
+
 /** The Jedi trees another tradition replaces; Lightsaber Combat stays with every Jedi (rulings.md, Talent trees). */
 export const JEDI_ORDER_TREES = ["Jedi Consular", "Jedi Guardian", "Jedi Sentinel"] as const;
 

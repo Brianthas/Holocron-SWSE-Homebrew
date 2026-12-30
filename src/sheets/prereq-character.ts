@@ -2,7 +2,7 @@ import { ABILITIES, ABILITY_NAMES } from "../config/abilities.ts";
 import { SKILLS, SKILL_KEYS } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { traditionTreeMap, type PrereqCharacter, type PrereqNode } from "../rules/prerequisites.ts";
-import { accessibleTrees } from "../rules/talent-access.ts";
+import { accessibleTrees, isSith } from "../rules/talent-access.ts";
 
 /** What the prerequisite check reads off a character (rules/prerequisites.ts), leaving out the item being checked: it does not meet its own. */
 export function prereqCharacter(actor: Actor.Implementation, traditionTrees: Map<string, string>, except = ""): PrereqCharacter {
@@ -21,6 +21,7 @@ export function prereqCharacter(actor: Actor.Implementation, traditionTrees: Map
     techniques: items.filter((i) => i.type === "feature" && (i.system as { category?: string }).category === "forceTechnique").length,
     secrets: items.filter((i) => i.type === "feature" && (i.system as { category?: string }).category === "forceSecret").length,
     unlockedTrees: accessibleTrees(s.accessInput),
+    sith: isSith(s.accessInput),
     weaponGroups: s.weaponGroups,
     traditionTrees,
   };

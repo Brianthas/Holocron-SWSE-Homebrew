@@ -15,6 +15,8 @@
   that is neither a Bothan nor has the talents it asks for.
 - Fixed: a prerequisite of Point-Blank Shot was never met, because the list of removed feats has no hyphen.
   It affected Improved Sneak Attack and 11 feats. It is now struck through like the other removed feats.
+- Fixed: Dreadful Countenance was never met. Its Sith tradition is a Jedi of the Sith Order, a Sith Apprentice or a Sith Lord.
+- Fixed: removing a level in the middle of a level up could leave a level of a class the character no longer has.
 - Fixed: Distracting Attack was never met. Its prerequisite calls the talent Brutal Attack a feat.
 - Fixed: Attack Combo (Fire and Strike) never recognised the Attack Combo (Melee) and (Ranged) feats.
 - Trained skills on Build opens a picker, where it went to the Play tab. It counts as you tick, shows each skill's ability
@@ -36,7 +38,8 @@
 - Droid characters: the Species compendium has the five Degrees, 1st to 5th. Each is Small, Medium or Large, chosen on the sheet,
   with +2 to one ability as every species has, Dexterity included for a Small droid.
 - A Killik's size can be picked, on Build in Edit mode. The sheet asked for it and had no control for it.
-- The compendium browser shows every size a droid or a Killik can be, and lists them under each size's filter.
+- The compendium browser shows every size a droid or a Killik can be, and lists them under each size's filter
+  and group.
 - Build's +2 buttons sit beside the number they add to.
 - An Unconscious the GM put on before a knock-out comes off in one click.
 - Dying: a character below 0 hit points has a Dying card in Second Wind's place, and an NPC with class levels has it under

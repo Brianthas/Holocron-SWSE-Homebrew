@@ -336,7 +336,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   disagree on its condition, the book counts (Ebruchi, The Unknown Regions, page 127).
 - **A tradition prerequisite** ("a member of The Krath") **is met when the character has that
   tradition's tree unlocked** (Bryan, 2026-09-25): by the tradition they chose, by a class that
-  grants the tree, or by the GM adding it by hand.
+  grants the tree, or by the GM adding it by hand. "The Sith", which only Dreadful Countenance asks
+  for, has no such tree: it is met by a Jedi of the Sith Order, or with the Sith tree, which Sith
+  Apprentice and Sith Lord grant (my reading of the same ruling).
 - **A prerequisite naming a feat that no longer exists is met** (Bryan, 2026-09-25): Dodge, Melee
   Defense, Point Blank Shot, Power Attack, Power Blast, Precise Shot, Unstoppable Combatant, Vitality
   Surge and Weapon Finesse.

@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DEFUNCT_FEATS, FEAT_OR_TALENT, NO_SUCH_SPECIES } from "../src/config/prerequisites.ts";
 import { SKILLS } from "../src/config/skills.ts";
+import { isSith } from "../src/rules/talent-access.ts";
 import { prereqDisplay, prereqHtml, skillsAsked, traditionTreeMap, unmet, type PrereqCharacter, type PrereqNode } from "../src/rules/prerequisites.ts";
 
 const pack = (name: string) => readdirSync(`packs/_source/${name}`).map((f) => JSON.parse(readFileSync(`packs/_source/${name}/${f}`, "utf8")));
@@ -16,7 +17,7 @@ const ep7 = readFileSync("docs/rules/episode-vii.html", "utf8").replace(/<[^>]*>
 const none: PrereqCharacter = {
   talents: [], feats: [], bab: 0, level: 1, species: "", droid: false, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
   scores: { Strength: 10, Dexterity: 10, Constitution: 10, Intelligence: 10, Wisdom: 10, Charisma: 10 },
-  unlockedTrees: new Set(), weaponGroups: new Set(), traditionTrees: traditionTreeMap(talents.map((t) => ({ tree: t.system.tree, nodes: t.system.prerequisite.nodes }))),
+  unlockedTrees: new Set(), sith: false, weaponGroups: new Set(), traditionTrees: traditionTreeMap(talents.map((t) => ({ tree: t.system.tree, nodes: t.system.prerequisite.nodes }))),
 };
 
 describe("house lists against episode-vii", () => {
@@ -40,6 +41,15 @@ describe("every prerequisite in the packs", () => {
       return unmet(n, { ...none, weaponGroups: new Set(["any"]), talents: talentRows, feats: feats.map((name) => ({ name, choice })) }).length > 0;
     }).map((n) => `${d.name}: ${n.text}`));
     expect(bad).toEqual([]);
+  });
+  it("names a tradition someone can be in: one whose tree has talents, or the Sith", () => {
+    const lord = pack("classes").find((c) => c.name === "Sith Lord");
+    const access = { classes: [{ name: "Sith Lord", trees: lord.system.talentTrees }], forceSensitive: true, droid: false, degree: "", tradition: "jediOrder", traditionTree: "", added: [], removed: [] };
+    const member = { ...none, unlockedTrees: new Set(talents.map((t) => t.system.tree as string)), sith: isSith(access) };
+    const asked = all.flatMap((d) => leaves(d.system.prerequisite.nodes).filter((n) => n.type === "TRADITION").map((n) => ({ n, name: d.name })));
+    expect(asked.length).toBeGreaterThan(100);
+    expect(asked.filter(({ n }) => unmet(n, member).length > 0).map(({ name, n }) => `${name}: ${n.text}`)).toEqual([]);
+    expect(asked.filter(({ n }) => unmet(n, none).length === 0)).toEqual([]);
   });
   it("a removed feat is met with or without its hyphen", () => {
     const far = pack("feats").find((f) => f.name === "Far Shot")?.system.prerequisite.nodes as PrereqNode;

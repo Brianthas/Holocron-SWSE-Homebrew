@@ -458,7 +458,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       });
       count = `${list.length} species`;
       if (this.#speciesGroup === "size") {
-        for (const z of SIZE_GROUPS) group(z, list.filter((s) => !s.droid && s.size === z).map(row));
+        // One that comes in several is under each, or under the ones the size filter asks for.
+        for (const z of SIZE_GROUPS) if (!this.#sizes.size || this.#sizes.has(z)) group(z, list.filter((s) => !s.droid && s.sizes.includes(z)).map(row));
         group("Droids", list.filter((s) => s.droid).map(row));
       } else for (const [, label] of RARITY_GROUPS) group(label, list.filter((s) => rarityLabel(s) === label).map(row));
     }

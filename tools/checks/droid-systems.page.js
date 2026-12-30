@@ -1,4 +1,4 @@
-/* global game, foundry, Actor, Event, Hooks, MessageChannel, __PACK_DOCS__ */
+/* global game, foundry, setTimeout, Actor, Event, Hooks, MessageChannel, __PACK_DOCS__ */
 // Converted droid systems on a character: they embed and validate, keep group, cost and requires,
 // start removed, and the installed toggle round-trips through _source. The house Translator Unit's
 // +4 INT for languages applies only while installed: the probe has INT 12, so the sheet's
@@ -148,6 +148,14 @@ chooser().value = "Galactic Basic";
 chooser().dispatchEvent(new Event("change", { bubbles: true }));
 await until(() => read().speaks.includes("Basic"));
 check("in Edit mode the list shows Bocce as chosen, and choosing Galactic Basic saves it", kept === "Bocce" && droid._source.system.languages.vocabulator === "Galactic Basic" && chooser().value === "Galactic Basic", { kept, now: chooser().value });
+// Another language keeps the one saved until another is typed: the box opens on it, and List shows it as chosen.
+await another();
+await new Promise((resolve) => setTimeout(resolve, 500));
+const opened = { stored: droid._source.system.languages.vocabulator, box: card().querySelector('input[name="system.languages.vocabulator"]')?.value };
+card().querySelector('[data-action="languageList"]')?.click();
+await until(chooser);
+check("Another language keeps Galactic Basic saved and opens its box on it; List goes back with it chosen", opened.stored === "Galactic Basic" && opened.box === "Galactic Basic"
+  && droid._source.system.languages.vocabulator === "Galactic Basic" && chooser().value === "Galactic Basic", { ...opened, after: chooser().value });
 sheet.element.querySelector('[data-action="toggleMode"]').click();
 await until(() => !chooser());
 const basic = read();

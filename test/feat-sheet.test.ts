@@ -17,7 +17,7 @@ const nodes = (type: "feat" | "talent", name: string): PrereqNode => {
 const none: PrereqCharacter = {
   talents: [], feats: [], bab: 0, level: 1, species: "", droid: false, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
   scores: { Strength: 10, Dexterity: 10, Constitution: 10, Intelligence: 10, Wisdom: 10, Charisma: 10 },
-  unlockedTrees: new Set(), weaponGroups: new Set(), traditionTrees: new Map(),
+  unlockedTrees: new Set(), sith: false, weaponGroups: new Set(), traditionTrees: new Map(),
 };
 const talents = (...list: [string, string][]) => ({ ...none, talents: list.map(([name, tree]) => ({ name, tree })) });
 

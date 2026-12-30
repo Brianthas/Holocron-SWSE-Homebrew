@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { DROID_DEGREE_TREES, JEDI_ORDER_TREES, TRADITIONS } from "../src/config/talents.ts";
-import { accessGroups, accessibleTrees, accessibleTreesFor, traditionTrees, type AccessInput } from "../src/rules/talent-access.ts";
+import { accessGroups, accessibleTrees, accessibleTreesFor, isSith, traditionTrees, type AccessInput } from "../src/rules/talent-access.ts";
 
 const pack = (dir: string) => readdirSync(`packs/_source/${dir}`).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(`packs/_source/${dir}/${f}`, "utf8")));
 const talentTrees = new Set(pack("talents").map((t) => t.system.tree as string));
@@ -11,6 +11,17 @@ const base: AccessInput = {
   classes: [{ name: "Jedi", trees: jedi.system.talentTrees }, { name: "Soldier", trees: soldier.system.talentTrees }],
   forceSensitive: true, droid: false, degree: "", tradition: "jediOrder", traditionTree: "", added: [], removed: [],
 };
+
+describe("the Sith", () => {
+  const withClass = (name: string) => ({ ...base, classes: [...base.classes, { name, trees: pack("classes").find((c) => c.name === name).system.talentTrees }] });
+  it("are Jedi of the Sith Order, Sith Apprentices and Sith Lords", () => {
+    expect([base, { ...base, tradition: "sithOrder" }, withClass("Sith Apprentice"), withClass("Sith Lord")].map(isSith)).toEqual([false, true, true, true]);
+  });
+  it("are not a Krath of another tradition, nor a Soldier whose tradition was set as a Jedi", () => {
+    expect(isSith({ ...base, tradition: "dathomiriWitches", traditionTree: "Krath" })).toBe(false);
+    expect(isSith({ ...base, tradition: "sithOrder", classes: base.classes.filter((c) => c.name !== "Jedi") })).toBe(false);
+  });
+});
 
 describe("traditions against episode-vii", () => {
   // "other Traditions include: the Sith Order (use Believer Disciple, Blazing Chain, or Krath), Baran

@@ -272,6 +272,23 @@ await tick("showDenied", null);
 await click('[data-action="tag"][data-key="size"][data-value="Large"]');
 const bySize = { droid: rowText("2nd-Degree Droid"), killik: rowText("Killik"), human: rowText("Human") };
 await click('[data-action="tag"][data-key="size"][data-value="Large"]');
+// Grouped by size, the Killik is under every size it can be, and under Large alone with the Large filter.
+const underSizes = () => {
+  let head = "";
+  const found = [];
+  for (const row of el().querySelectorAll(".group-head, .result-row")) {
+    if (row.matches(".group-head")) head = row.dataset.group;
+    else if (row.textContent.includes("Killik")) found.push(head);
+  }
+  return found.join();
+};
+await click('[data-action="seg"][data-key="speciesGroup"][data-value="size"]');
+const underAll = underSizes();
+await click('[data-action="tag"][data-key="size"][data-value="Large"]');
+const underLarge = underSizes(), heads = [...el().querySelectorAll(".group-head")].map((h) => h.dataset.group).join();
+await click('[data-action="tag"][data-key="size"][data-value="Large"]');
+await click('[data-action="seg"][data-key="speciesGroup"][data-value="rarity"]');
+check("grouped by size the Killik is under Small, Medium and Large; with the Large filter, under Large, and no other size is a group", underAll === "Small,Medium,Large" && underLarge === "Large" && heads === "Large,Droids", { underAll, underLarge, heads });
 await tick("showDenied", null, false);
 check("the Large filter lists a droid and the Killik, each tagged Small, Medium and Large, and no Human",
   [bySize.droid, bySize.killik].every((t) => /Small.*Medium.*Large/.test(t)) && bySize.human === "", bySize);

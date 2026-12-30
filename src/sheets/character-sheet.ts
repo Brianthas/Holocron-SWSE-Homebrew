@@ -384,19 +384,23 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         event.preventDefault();
         void this.#pin(row.dataset["pinId"] ?? "");
       });
+      // "Another language" swaps the picker for a box. The form would save the option's empty value over the language set, so
+      // the change is stopped on its way down, before the form hears it.
+      this.element.addEventListener("change", (event) => {
+        const input = event.target as HTMLSelectElement;
+        const language = input.dataset["language"];
+        if (!language || input.tagName !== "SELECT" || input.selectedOptions[0]?.dataset["another"] !== "true") return;
+        event.stopPropagation();
+        this.#typingLanguage.add(language);
+        void this.render({ parts: ["build"] });
+      }, { capture: true });
       // What an opened talent or feat was taken for: the one field a row saves on its item. And the full attack's picks.
       this.element.addEventListener("change", (event) => {
         const input = event.target as HTMLSelectElement;
         const pick = input.dataset["fullAttack"];
         const language = input.dataset["language"];
-        if (language) {
-          // The form saves the value itself. "Another language" swaps the picker for a box, and a language typed swaps it back.
-          if (input.tagName === "SELECT" && input.selectedOptions[0]?.dataset["another"] === "true") {
-            this.#typingLanguage.add(language);
-            void this.render({ parts: ["build"] });
-          } else this.#typingLanguage.delete(language);
-          return;
-        }
+        // The form saves the value itself; a language typed swaps the box back for the picker.
+        if (language) return void this.#typingLanguage.delete(language);
         if (pick && this.isEditable) return void pickFullAttack(this.actor as Actor.Implementation, { [pick]: pick === "extra" ? Number(input.value) : input.value });
         const item = this.actor.items.get(input.closest<HTMLElement>(".feat-info")?.closest<HTMLElement>("[data-item-id]")?.dataset["itemId"] ?? "");
         if (item && this.isEditable) void item.update({ "system.choice": input.value } as never);
@@ -809,6 +813,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       itemId = created?.id ?? undefined;
     }
     if (!itemId) return;
+    if (!this.actor.items.has(itemId)) return void ui.notifications?.warn(`${ref.name} was taken off this character. Choose the class again.`);
     const cls = itemId;
     let first = false;
     await this.#editProgression((progression) => {
@@ -893,6 +898,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   /** Removes the level on the button if it is still the last, and its class when that was the class's only level. */
   static async #removeLevel(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const level = Number(target.dataset["level"]);
+    // A level-up under way counted on this level, and may have picked the class that goes with it.
+    this.#levelUp = null;
     let gone = "";
     await this.#editProgression((progression) => {
       if (level < 1 || progression.length !== level) return false;
@@ -901,6 +908,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       return true;
     });
     if (gone) await removeClasses(this.actor as Actor.Implementation, [gone]);
+    // Without a class the maximum is 0. Taking level 1 again starts at full.
+    if ((this.actor.system as CharacterModel).progression.length) return;
+    this.#startingHp = null;
+    await this.actor.update({ "system.hp.value": 0 } as never);
   }
 
   /** Picks or unpicks an ability for a level's +1 and +1: two different abilities. */

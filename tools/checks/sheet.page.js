@@ -405,6 +405,46 @@ check("level 4: the picker takes two abilities and refuses a third; saving gives
 await act('[data-action="removeLevel"]');
 check("Remove level 4 leaves three levels, the increase with it", actor._source.system.progression.length === 3 && actor.system.scores.str.value === 10, { levels: actor._source.system.progression.length });
 
+// A level-up under way ends when its level goes; a class deleted under it takes no level.
+{
+  const select = async (name) => {
+    const box = el().querySelector("select.level-class");
+    box.value = [...box.options].find((o) => o.textContent === name).value;
+    const done = rendered();
+    box.dispatchEvent(new Event("change", { bubbles: true }));
+    await done;
+    await sheet.render();
+  };
+  const classes = () => new Set(actor.items.filter((i) => i.type === "class").map((i) => i.id));
+  const progression = () => actor._source.system.progression;
+  const nobleTwo = async () => {
+    await clickAndRender('[data-action="levelUpStart"]');
+    await select("Noble");
+    await act('[data-action="levelHp"][data-mode="average"]');
+    await clickAndRender('[data-action="levelUpStart"]');
+    await clickAndRender(`[data-action="levelClass"][data-class-id="${actor.items.getName("Noble").id}"]`);
+  };
+  await nobleTwo();
+  const asking = Boolean(el().querySelector('[data-action="levelHp"]'));
+  await act('[data-action="removeLevel"]', "deleteItem");
+  const row = Boolean(el().querySelector("[data-level-up]"));
+  el().querySelector('[data-action="levelHp"]')?.click();
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  const strays = progression().filter((e) => !classes().has(e.class)).length;
+  check("removing Noble 1 while Noble 2's hit points are asked ends the level-up, with no level left for a class that is gone", asking && !row && strays === 0 && progression().length === 3 && !actor.items.getName("Noble"), { asking, row, strays, levels: progression().length });
+  await actor.update({ "system.progression": progression().filter((e) => classes().has(e.class)) });
+  await nobleTwo();
+  await actor.deleteEmbeddedDocuments("Item", actor.items.filter((i) => ["Noble", "Linguist"].includes(i.name)).map((i) => i.id));
+  await sheet.render();
+  const told = [], real = ui.notifications.warn;
+  ui.notifications.warn = (text) => { told.push(text); };
+  el().querySelector('[data-action="levelHp"][data-mode="average"]').click();
+  for (const end = Date.now() + 3000; !told.length && Date.now() < end; await new Promise((resolve) => setTimeout(resolve, 50)));
+  ui.notifications.warn = real;
+  check("a class deleted elsewhere while its hit points are asked takes no level, and the sheet says so", progression().length === 4 && told.join() === "Noble was taken off this character. Choose the class again.", { levels: progression().length, told });
+  await act('[data-action="removeLevel"]');
+}
+
 // Level 1 on a character with none: taken at once, with the class's level-1 hit points.
 {
   const blank = await Actor.create({ name: "Sheet Probe Blank", type: "character", flags: FLAG, items: [item("species/bothan")] });
@@ -431,9 +471,9 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
   await settled(() => blank.items.getName("Linguist") && blank._source.system.hp.value === 18 && find('.class-now b')?.textContent.trim() === "Noble 1" && find('[data-action="removeLevel"][data-level="1"]'));
   const noble = { items: blank.items.map((i) => i.name).sort(), hp: blank._source.system.hp.value };
   find('.who [data-action="removeLevel"]').click();
-  await settled(() => pick("Jedi") && !blank.items.getName("Linguist"));
-  const changed = blank.items.map((i) => i.name).sort();
-  check("Noble at level 1 starts with full hit points and Linguist; Change class takes both off and offers the four again", noble.items.join() === "Bothan,Linguist,Noble" && noble.hp === 18 && changed.join() === "Bothan" && blank._source.system.progression.length === 0, { noble, changed });
+  await settled(() => pick("Jedi") && !blank.items.getName("Linguist") && blank._source.system.hp.value === 0);
+  const changed = blank.items.map((i) => i.name).sort(), left = blank._source.system.hp.value;
+  check("Noble at level 1 starts with full hit points and Linguist; Change class takes both off, leaves 0 hit points and offers the four again", left === 0 && noble.items.join() === "Bothan,Linguist,Noble" && noble.hp === 18 && changed.join() === "Bothan" && blank._source.system.progression.length === 0, { noble, changed, left });
   pick("Jedi").click();
   await settled(() => blank.items.getName("Force Sensitivity") && blank._source.system.hp.value === 30 && find('.still [data-action="toggleMode"]'));
   const cls = blank.items.find((i) => i.type === "class");
