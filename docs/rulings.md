@@ -83,8 +83,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - "Attacks against a Dying character are considered critical hits" (episode-vii): any hit on one is.
 - **An area attack is a critical only on the creature it is aimed at** (Bryan, 2026-12-29: "area attacks only crit a
   creature when they are targeted, like a grenade that hits them specifically"): the first target. The others in the area
-  take normal damage, on a natural 20 and when Dying too. Aimed at a Dying character, any hit
-  is a critical (my reading: "can only crit on Natural 20", below, could also be read to cover them).
+  take normal damage, on a natural 20 and when Dying too. Aimed at a Dying character, any hit is a critical (Bryan,
+  2026-12-30: "if they aim the flamethrower, its a crit, otherwise its just normal damage if its area").
 - **Area attacks and squares:** "Area Effects and Burst Effects can only crit on Natural 20 when targeting a character.
   When attacking a square there is a -5 penalty and must hit DC 10. Natural 20s always hit but do not provide a critical
   effect." (episode-vii, Weapons). What it leaves out is in the errata to the core rulebook, page 155: "if your modified
