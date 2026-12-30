@@ -118,15 +118,19 @@ try {
     simple.staff.word === "Critical" && plain(simple.grenade) && simple.twenty.word === "Critical", simple);
 
   // Only the creature it is aimed at, the first target, can take a critical from it.
-  const grenade = sniper.items.getName("Grenade");
-  const area = { atDown: await swing(grenade, 12, down, easy), atEasy: await swing(grenade, 12, easy, down), twenty: await swing(grenade, 20, easy, down) };
-  check("a Grenade aimed at a Dying target is a critical on it alone; aimed at another, a hit on the Dying one is only a hit; a 20 is a critical on the first target and a hit on the second",
+  const grenade = sniper.items.getName("Grenade"), [flamer] = await sniper.createEmbeddedDocuments("Item", [await fromPack("weapons", "Flamethrower")]);
+  await until(() => button("attack", flamer));
+  const area = { atDown: await swing(flamer, 12, down, easy), atEasy: await swing(flamer, 12, easy, down), twenty: await swing(flamer, 20, easy, down) };
+  check("a Flamethrower aimed at a Dying target is a critical on it alone; aimed at another, a hit on the Dying one is only a hit; a 20 is a critical on the first target and a hit on the second",
     same(area.atDown.rows, [["Critical", area.atDown.total], ["Hit", area.atDown.before]]) && area.atDown.times === 2
     && area.atEasy.button === "Roll damage" && same(area.atEasy.rows, [["Hit", area.atEasy.total], ["Hit", area.atEasy.total]])
     && same(area.twenty.rows, [["Critical", area.twenty.total], ["Hit", area.twenty.before]]), area);
+  const lone = await swing(grenade, 12, down), bursts = { twelve: await swing(grenade, 12, down, easy), twenty: await swing(grenade, 20, down, easy) };
+  check("a Grenade thrown at a Dying creature alone is a critical; its burst is aimed at nobody, and is none on a hit or on a 20",
+    lone.word === "Critical" && Object.values(bursts).every((b) => b.button === "Roll damage" && same(b.rows, [["Hit", b.total], ["Hit", b.total]])), { lone, bursts });
   target(easy, down);
   force(12);
-  const thrown = await posted("attack", () => click(button("attack", grenade), { shiftKey: true }));
+  const thrown = await posted("attack", () => click(button("attack", flamer), { shiftKey: true }));
   const verdicts = () => [...live(thrown).querySelectorAll(".target")].map((r) => [text(r.querySelector(".result")), text(r.querySelector(".why"))]);
   const first = verdicts();
   ui.chat.element.querySelector(`.message[data-message-id="${thrown.id}"]`).dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 40 }));
@@ -173,26 +177,28 @@ try {
   await until(() => button("attack", assault));
 
   const near = await asked(grenade, 8, [], easy), spread = await asked(grenade, 12, [], easy, hard);
-  check("a Grenade's popup offers Burst and At a square: both off on one target, the burst on with two, for -5",
-    same(near.opened.rows, { Burst: false, "At a square": false }) && same(spread.opened.rows, { Burst: true, "At a square": false }) && spread.opened.bonus === near.opened.bonus - 5
+  check("a Grenade's popup offers its Burst alone: off on one target and on with two, for -5",
+    same(near.opened.rows, { Burst: false }) && same(spread.opened.rows, { Burst: true }) && spread.opened.bonus === near.opened.bonus - 5
     && spread.total === 12 + spread.opened.bonus && spread.tags.includes("Burst") && !near.tags.includes("Burst"), { near, spread });
   const plus = near.opened.bonus - 5, at = (total) => total - plus;
-  const square = { under: await asked(grenade, at(9), ["At a square"], easy, hard), ten: await asked(grenade, at(10), ["At a square"], easy, hard), over: await asked(grenade, 13, ["At a square"], easy, hard), twenty: await asked(grenade, 20, ["At a square"], down, hard) };
+  const square = { under: await asked(grenade, at(9), [], easy, hard), ten: await asked(grenade, at(10), [], easy, hard), over: await asked(grenade, 13, [], easy, hard), twenty: await asked(grenade, 20, [], down, hard) };
+  const flame = { off: await asked(flamer, 12, [], easy), on: await asked(flamer, 12, ["At a square"], easy) };
   const half = (r) => Math.floor(r.rolled / 2);
-  check("at a square there is one -5, not two, and the burst's row is gone",
-    Object.values(square).every((s) => same(s.set.rows, { "At a square": true }) && s.set.bonus === plus && !s.set.range && s.tags.includes("At a square")), { plus, square });
-  check("a total of 9 misses the square and nobody takes damage; at 10 each Reflex Defense is compared, a miss for half",
+  check("a burst has one -5 and no critical range; a Flamethrower has At a square instead, for the same -5",
+    Object.values(square).every((s) => same(s.set.rows, { Burst: true }) && s.set.bonus === plus && !s.set.range && s.tags.includes("Burst"))
+    && same(flame.off.opened.rows, { "At a square": false }) && flame.on.set.bonus === flame.off.opened.bonus - 5 && flame.on.tags.includes("At a square"), { plus, square, flame });
+  check("a burst's total of 9 misses the area and nobody takes damage; at 10 each Reflex Defense is compared, a miss for half",
     square.under.total === 9 && same(square.under.targets, ["wide", "wide"]) && same(square.under.lines, [["Miss", 0], ["Miss", 0]])
     && square.ten.total === 10 && square.ten.targets[1] === "miss" && square.ten.lines[1][1] === half(square.ten)
     && same(square.over.targets, ["hit", "miss"]) && same(square.over.lines, [["Hit", square.over.rolled], ["Miss", half(square.over)]]), square);
-  check("a natural 20 at a square hits everyone, a Reflex Defense out of reach and a Dying creature included, with no critical",
+  check("a natural 20 with a burst hits everyone, a Reflex Defense out of reach and a Dying creature included, with no critical",
     same(square.twenty.targets, ["hit", "hit"]) && square.twenty.press === "Roll damage" && !square.twenty.crit && same(square.twenty.lines, [["Hit", square.twenty.rolled], ["Hit", square.twenty.rolled]]), square.twenty);
-  const empty = { hit: await asked(grenade, 13, ["At a square"]), miss: await asked(grenade, 2, ["At a square"]), twenty: await asked(grenade, 20, ["At a square"]) };
-  check("with nobody targeted the card says whether the square was hit",
-    same(Object.values(empty).map((e) => e.word), ["Hit", "Miss", "Hit"]) && /At a square, DC 10/.test(empty.hit.under) && empty.twenty.press === "Roll damage", empty);
+  const empty = { hit: await asked(grenade, 13, ["Burst"]), miss: await asked(grenade, 2, ["Burst"]), twenty: await asked(grenade, 20, ["Burst"]) };
+  check("with nobody targeted the card says whether the burst reached DC 10",
+    same(Object.values(empty).map((e) => e.word), ["Hit", "Miss", "Hit"]) && /DC 10/.test(empty.hit.under) && empty.twenty.press === "Roll damage", empty);
   const bolts = { one: await asked(cannon, 12, [], easy), burst: await asked(cannon, 20, [], easy, hard), assault: await asked(assault, 5, [], hard), chosen: await asked(assault, 5, ["Half damage on a miss"], hard) };
-  check("a Repeating Cannon's shot can be deflected and its burst cannot; a 20 with the burst is a critical on the first target alone",
-    bolts.one.reaction === "Deflect" && bolts.burst.reaction === null && bolts.burst.opened.bonus === bolts.one.opened.bonus - 5 && same(bolts.burst.targets, ["crit", "hit"]), bolts);
+  check("a Repeating Cannon's shot can be deflected and its burst cannot; a 20 with the burst hits both and is no critical",
+    bolts.one.reaction === "Deflect" && bolts.burst.reaction === null && bolts.burst.opened.bonus === bolts.one.opened.bonus - 5 && same(bolts.burst.targets, ["hit", "hit"]), bolts);
   check("an Assault Cannon deals nothing on a miss, or half with its choice, for -5",
     same(bolts.assault.opened.rows, { "Half damage on a miss": false }) && same(bolts.assault.lines, [["Miss", 0]]) && bolts.chosen.set.bonus === bolts.assault.opened.bonus - 5 && same(bolts.chosen.lines, [["Miss", half(bolts.chosen)]]), bolts);
   // Shift, with no popup: the burst counts on two targets, as in the popup.

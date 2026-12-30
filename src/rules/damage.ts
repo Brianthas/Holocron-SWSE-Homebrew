@@ -77,7 +77,7 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
   if (outcome === "deflected") return { n: 0, chips: [{ text: "Dueling Stance: negated" }] };
   // A willing creature only moved by Move Object takes none of its damage (Bryan, 2026-12-09).
   if (outcome === "willing") return { n: 0, chips: [{ text: "Willing: no damage" }] };
-  if (outcome === "wide") return { n: 0, chips: [{ text: "Missed the square: no damage" }] };
+  if (outcome === "wide") return { n: 0, chips: [{ text: "Missed the area: no damage" }] };
   if (outcome === "miss" && !roll.halfOnMiss) return { n: 0, chips: [{ text: "Miss: no damage" }] };
   if (outcome === "hit" && n !== roll.total) chips.push({ text: `No critical (${roll.total} to ${n})` });
   if (outcome === "miss" || outcome === "half") {

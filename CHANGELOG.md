@@ -33,13 +33,14 @@
   critical, Tempered Aggression's is judged by its margin, and Tae-Jitsu Training's larger die counts.
   - Both krayt dragons' Triple Crit is for Simple Weapons, which their natural weapons are.
   - What widens the range does not count for the Flamethrower, a Grenade or a beast's area attack. Those are a critical
-    only on the creature they are aimed at, which is the first one targeted. The others are marked "In the area".
-- An attack at a square: a row in the popup of the Grenade, the Flamethrower, the Repeating Cannon and area attacks. It is
+    only on the creature they are aimed at, which is the first one targeted. The others are marked "In the area". A burst
+    is aimed at nobody and is never a critical.
+- An attack at a square: a row in the popup of the Flamethrower and area attacks. It is
   at -5 and must reach 10, or nobody takes damage. From 10 up it is compared to each target's Reflex Defense. A natural 20
   hits everyone and nothing is a critical.
-- The Grenade's and the Repeating Cannon's burst is a row at -5, on by itself with more than one target. The Repeating
-  Cannon's burst cannot be deflected. The Assault Cannon has a row for half damage on a miss at -5. Weapons characters
-  already have take these on the next start.
+- The Grenade's and the Repeating Cannon's burst is an attack at a square: one row at -5, on by itself with more than one
+  target. The Repeating Cannon's burst cannot be deflected. The Assault Cannon has a row for half damage on a miss at
+  -5. Weapons characters already have take these on the next start.
 - Second Wind cannot be used while Helpless or Unconscious.
 - Noble Fencing Style: Charisma does not count for a weapon held in two hands. With a weapon in each hand it counts for both.
 - Attacks, damage, checks, Second Wind, First Aid and items sent to chat follow the privacy picked under the chat log

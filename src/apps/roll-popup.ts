@@ -6,7 +6,7 @@ import { keptInFullAttack, nextAttackBuffs, type BuffFlag } from "../dice/buffs.
 import { FLANKING, flankingSwitch, flankingUsed } from "../dice/flanking.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
 import { inFullAttack } from "../effects/full-attack.ts";
-import { areaChoice, areaRows, reachesArea, settledRows, type AreaWeapon } from "../rules/area.ts";
+import { areaChoice, areaRows, reachesArea, type AreaWeapon } from "../rules/area.ts";
 import { criticalFrom, CRITICAL_TIMES, rangeText } from "../rules/criticals.ts";
 import { total } from "../rules/modifiers.ts";
 import { beaten, damageOf, largerRows, linkOf, rowEntry, rowsOf, rowTotal, type DamageRows, type DiceRow, type RollRow } from "../rules/roll-rows.ts";
@@ -76,7 +76,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
     const put = <R extends RollRow | DiceRow>(section: string, rows: R[]): R[] => rows.map((r) => ({ ...r, on: this.#switches.get(`${section}:${r.id}`) ?? r.on }));
     const attack = this.#spec.section === "attack" ? system.attackFor(data, [], this.#opportunity) : null;
     const flanks = data.category === "melee" && flankingUsed() ? [{ ...FLANKING, id: FLANKING.label, on: flankingSwitch(this.actor) }] : [];
-    const area = attack ? settledRows(put("attack", areaRows(data, userTargets().length))) : [];
+    const area = attack ? put("attack", areaRows(data, userTargets().length)) : [];
     const damage = this.#spec.card?.rows ?? damageRowsFor(this.actor, system, data, this.weapon.name, { opportunity: this.#opportunity, next: this.#spec.section === "attack" });
     return {
       attack: attack ? put("attack", [...rowsOf(attack), ...flanks, ...area, ...this.#added.attack]) : [],

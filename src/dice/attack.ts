@@ -59,7 +59,7 @@ export interface AttackFlag {
   /** What this attack used (Battle Strike, a denied Dexterity bonus), by power, and the dice they add to its damage. */
   buffs?: string[];
   buffDice?: BuffDice[];
-  /** Made at a square, not at a creature (rules/area.ts). */
+  /** Made at a square, not at a creature: a burst too (rules/area.ts). */
   square?: true;
   /** Half damage on a miss was chosen for this attack. */
   halfOnMiss?: true;
@@ -211,7 +211,7 @@ export async function rollAttack(
   const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.map((b) => b.label), ...denials.map((d) => d.flag.name)];
   const buffDice = [...diceOf(used), ...lasting];
   const type = damageTypeOf(data);
-  const reaction = reactionFor({ category: data.category, type, area: w.area === true || area.burst || area.square, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
+  const reaction = reactionFor({ category: data.category, type, area: w.area === true || area.square, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: isCritical(natural, from, targets.map((t) => t.outcome), area.square), targets, formula, reaction,
     critical: { from, times: critical.times, ...(strike?.critical ? { margin: strike.critical } : {}), ...(critical.by ? { by: critical.by } : {}) },
@@ -226,7 +226,7 @@ export async function rollAttack(
     // #renderRollContent), so the card carries the roll's HTML itself.
     content: await cardHtml(title, [
       data.category === "melee" ? "Melee attack" : "Ranged attack", ...(type ? [type] : []), ...(redirectFrom ? ["Redirection Stance"] : []), ...(opportunity ? ["Attack of Opportunity"] : []),
-      ...(area.square ? ["At a square"] : area.burst ? ["Burst"] : []), ...(floating ? [KINETIC_COMBAT] : []), ...(flanked ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
+      ...(area.square ? [w.burst ? "Burst" : "At a square"] : []), ...(floating ? [KINETIC_COMBAT] : []), ...(flanked ? ["Flanking"] : []), ...(twice ? ["Force Point"] : []), ...(keepHigher ? ["2d20, keep the higher"] : []), ...buffs, ...(entry === "foundry" ? [] : [TABLE_TAG]),
     ], roll),
     flags: { holocron: { attack: flag, art: weapon.img } },
   } as never, chatMode());

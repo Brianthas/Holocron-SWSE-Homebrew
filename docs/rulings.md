@@ -85,9 +85,11 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   attack roll is equal to 10 or higher, compare the result to the Reflex Defense of every target in the area", and "A
   natural 20 on an area attack roll automatically hits all targets within the affected area". So at a square a total
   under 10 or a natural 1 does nothing; from 10 up each creature is hit, or missed for half; a 20 hits all of them.
-- **Bursts:** "2 square burst is at -5" (Grenade), "1 square burst is at -5" (Repeating Cannon). Targeting a second creature
-  turns it on. The -5 is taken once (Bryan, 2026-12-29: "-5 because to get the 2 square burst you have to target an
-  intersection, so you cant do both"). A burst cannot be deflected; the Repeating Cannon's
+- **Bursts:** "2 square burst is at -5" (Grenade), "1 square burst is at -5" (Repeating Cannon). A burst is an attack at a
+  square, with the one -5 (Bryan, 2026-12-29: "-5 because to get the 2 square burst you have to target an intersection, so
+  you cant do both"): it must hit DC 10, a natural 20 hits everyone, and nothing is a critical, on a Dying creature either
+  (Bryan, the same day, choosing between two columns of these: "right hand column"). Both weapons work this way. A Grenade thrown at one creature takes no -5 and
+  can be a critical. Targeting a second creature turns the burst on. A burst cannot be deflected; the Repeating Cannon's
   single shot can.
 - **Assault Cannon:** "May deal half damage on a miss at -5", chosen for each attack.
 - One attack against several targets can be a critical against some of them. Its damage is rolled once, and the others
