@@ -60,8 +60,9 @@ export function registerHpStates(): void {
   Hooks.on("deleteActiveEffect" as never, ((effect: ActiveEffect.Implementation, _options: object, userId: string) => {
     const actor = effect.actor as Actor.Implementation | null;
     if (!actor || actor.pack || !isWriter(userId)) return;
-    // Taken off by hand, from the token or the Effects tab, while still knocked out: awake at 0, which is Staggered.
-    const woken = isHpState(effect) && effect.statuses.has("unconscious") && (actor.system as CharacterModel).hpState === "unconscious";
+    // Taken off by hand, from the token or the Effects tab, while still knocked out: awake at 0, which is Staggered. The
+    // Unconscious may be the GM's own, put on before the knock-out, when sync made none.
+    const woken = effect.statuses.has("unconscious") && (actor.system as CharacterModel).hpState === "unconscious";
     void (woken ? actor.update({ system: { knockedOut: false } } as never) : syncHpState(actor));
   }) as never);
 }

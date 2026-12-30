@@ -236,6 +236,14 @@ try {
   const worse = await turns(scout, "-4/dying/dying");
   check("healing wakes them, and 0 hit points afterwards is Staggered; Unconscious taken off by hand leaves Staggered; other damage makes them Dying",
     again === "0/unconscious/unconscious" && held === again && woken === "2/healthy/" && standing === "0/staggered/staggered" && byHand === standing && worse === "-4/dying/dying", { again, held, woken, standing, byHand, worse });
+  await scout.update({ "system.hp.value": 3 });
+  await turns(scout, "3/healthy/");
+  await scout.toggleStatusEffect("unconscious", { active: true });
+  await scout.update({ "system.hp.value": 0, "system.knockedOut": true });
+  const own = await turns(scout, "0/unconscious/"), count = () => scout.effects.filter((e) => e.statuses.has("unconscious")).length, one = count();
+  await scout.toggleStatusEffect("unconscious", { active: false });
+  const cleared = await turns(scout, "0/staggered/staggered");
+  check("an Unconscious the GM put on before the knock-out is the only one, and taking it off once wakes them", own === "0/unconscious/" && one === 1 && cleared === "0/staggered/staggered" && count() === 0, { own, one, cleared, left: count() });
   await onScout("undo");
   await scout.update({ "system.hp.value": -4 });
   await scout.update({ "system.dying": { rounds: 1, healed: false, damaged: false } });

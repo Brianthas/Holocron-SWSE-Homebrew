@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- An Unconscious the GM put on before a knock-out comes off in one click.
 - Dying: a character below 0 hit points has a Dying card in Second Wind's place, and an NPC with class levels has it under
   its Second Wind. It counts the rounds without healing up to the level and rolls the d20: a natural 20 is up with 1 hit
   point. Healed gives advantage and Damaged disadvantage. Both follow the hit points and can be clicked. Treat Injury at
