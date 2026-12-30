@@ -37,6 +37,9 @@ describe("HP state (episode-vii, Healing)", () => {
   it("is staggered at exactly 0, dying down to minus the maximum, dead below it", () => {
     expect([1, 0, -1, -29, -30, -31].map((v) => hpState(v, 30))).toEqual(["healthy", "staggered", "dying", "dying", "dying", "dead"]);
   });
+  it("has no Dying with nothing below 0 to be Dying in: an NPC without a heroic class", () => {
+    expect([1, 0, -1, -30].map((v) => hpState(v, 0))).toEqual(["healthy", "staggered", "dead", "dead"]);
+  });
 });
 
 describe("healing (episode-vii, Healing)", () => {

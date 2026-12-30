@@ -175,10 +175,31 @@ try {
   await stand.actor.sheet.close({ animate: false });
   check("the token's own power bonus goes when it is Dying", raging === true && calm === false, { raging, calm });
 
+  // "Dying is not Dead (yet), at least for Characters with Heroic Classes": an NPC without one is dead below 0.
+  const status = (a) => a.effects.contents.filter((e) => e.getFlag("holocron", "hpState")).map((e) => [...e.statuses].join()).join();
+  const kinds = {};
+  for (const kind of ["nonheroic", "beast", "droid"]) {
+    const one = await Actor.create({ name: `Dying ${kind}`, type: "npc", flags: FLAG, system: { npc: { kind, level: 3 }, hp: { value: 5 } } }), seen = [];
+    for (const [value, want] of [[0, "staggered"], [-1, "dead"], [-60, "dead"], [4, ""]]) {
+      await one.update({ "system.hp.value": value });
+      await until(() => status(one) === want);
+      seen.push([one.system.hpState, status(one)].join("/"));
+    }
+    kinds[kind] = seen.join(" ");
+  }
+  check("a nonheroic NPC, a beast and a droid are Staggered at 0, Dead at -1 with Dead on the token, and healthy once healed",
+    Object.values(kinds).every((k) => k === "staggered/staggered dead/dead dead/dead healthy/"), kinds);
+  const turned = await Actor.create({ name: "Dying Turncoat", type: "npc", flags: FLAG, items: [jedi], system: { npc: { kind: "heroic" }, progression: [{ class: jediId }], hp: { value: -3 } } });
+  await until(() => status(turned) === "dying");
+  const heroic = status(turned);
+  await turned.update({ "system.npc": { kind: "nonheroic", level: 1 } });
+  await until(() => status(turned) === "dead");
+  check("with class levels the same NPC is Dying at -3, and Dead when it is built as nonheroic", heroic === "dying" && status(turned) === "dead", { heroic, now: status(turned) });
+
   const thug = await Actor.create({ name: "Dying Thug", type: "npc", flags: FLAG, system: { npc: { kind: "nonheroic", level: 3 }, hp: { value: -1 } } });
   await thug.sheet.render({ force: true });
   await until(() => thug.sheet.element?.querySelector('[data-action="rollSkill"]'));
-  check("a nonheroic NPC below 0 has no card", !thug.sheet.element.querySelector('[data-resource="dying"]'), { state: thug.system.hpState });
+  check("a nonheroic NPC below 0 reads Dead on its sheet and has no card", clean(thug.sheet.element.querySelector(".hp .state")) === "Dead" && !thug.sheet.element.querySelector('[data-resource="dying"]'), { state: thug.system.hpState, shown: clean(thug.sheet.element.querySelector(".hp .state")) });
   await thug.sheet.close({ animate: false });
 } catch (error) {
   check("the run finished", false, String(error.stack ?? error));

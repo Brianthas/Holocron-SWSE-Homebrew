@@ -227,6 +227,7 @@ const MIGRATIONS: Migration[] = [
   { version: 13, label: "bonus feats of species", run: migrateSpeciesFeats },
   { version: 14, label: "bursts of weapons", run: migrateBursts },
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
+  { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

@@ -51,13 +51,14 @@ export function hitPointMax({ firstLevel, firstLabel, laterRolls, conMod, bonuse
 export type HpState = "healthy" | "staggered" | "dying" | "dead";
 
 /**
- * Staggered "when at exactly 0 HP" (episode-vii, Healing); dying below 0, down to and including minus
- * the maximum; dead below that (rulings.md, Hit points and healing: Death).
+ * Staggered "when at exactly 0 HP" (episode-vii, Healing); dying below 0, down to and including minus `most`;
+ * dead below that (rulings.md, Hit points and healing: Death). `most` is the maximum with a heroic class, and
+ * 0 without one, which leaves no Dying.
  */
-export function hpState(value: number, max: number): HpState {
+export function hpState(value: number, most: number): HpState {
   if (value > 0) return "healthy";
   if (value === 0) return "staggered";
-  return value < -max ? "dead" : "dying";
+  return value < -most ? "dead" : "dying";
 }
 
 /**

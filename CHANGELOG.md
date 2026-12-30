@@ -7,6 +7,8 @@
   point. Healed gives advantage and Damaged disadvantage. Both follow the hit points and can be clicked. Treat Injury at
   DC 15, Mechanics on a droid, rolls at once and gives advantage until damaged. Out of rounds, the card says the
   character dies; the GM sets Dead. Dropping below 0 switches off the character's power bonuses and Lightsaber Defense.
+- An NPC without class levels (nonheroic, beast or droid) is Dead below 0 hit points and is never Dying. Those already there
+  change on the next start.
 - The Agent's, Engineer's and Operative's class abilities are in the Talents compendium as a tree for each class: Create
   Cover, Mark, Field-Created Weapon and nine more. The class's first level has a Class ability slot for the free one, and
   the others are taken as talents. What they add to an attack is a row in the popup, by the level in that class.

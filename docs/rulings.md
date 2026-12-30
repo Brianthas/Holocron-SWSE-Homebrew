@@ -195,6 +195,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Death** (Bryan, 2026-09-25): a character at exactly minus their maximum hit points is still
   dying; below that, they are dead ("You can have a maximum number of negative HP equal to your full
   normal HP before you die").
+- **An NPC without a heroic class is dead below 0** (Bryan, 2026-12-29, "yes" to that question): nonheroic, beast and droid
+  NPCs, companions among them. "Dying is not Dead (yet), at least for Characters with Heroic Classes" (episode-vii, Healing).
+  At exactly 0 they are Staggered, as a heroic character is (my reading: the page says it of "A Heroic character").
 - **Dying** (episode-vii, Healing): "Every round, a Dying Character can roll a d20 and on a Natural 20 are no longer dying
   and have 1 HP." They "must be healed within a number of rounds equal to their level or else they die". Where the page
   leaves something open (my readings):

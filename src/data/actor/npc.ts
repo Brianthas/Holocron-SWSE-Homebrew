@@ -128,6 +128,10 @@ export class NpcModel extends CharacterModel {
     });
   }
 
+  protected override mostBelowZero(): number {
+    return this.hasClassLevels ? super.mostBelowZero() : 0;
+  }
+
   protected override hitDice(): number[] {
     return this.hasClassLevels ? super.hitDice() : [npcHitDie(this.npc.kind, this.npc.size)];
   }

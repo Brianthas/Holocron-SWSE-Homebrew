@@ -548,6 +548,11 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
   }
 
+  /** How far below 0 hit points it is Dying and not dead. */
+  protected mostBelowZero(): number {
+    return this.hpMax.total;
+  }
+
   /** The dice healing may roll: one for each class taken. */
   protected hitDice(): number[] {
     return Object.keys(this.classLevels).map((id) => (this.parent.items.get(id)?.system as { hitDie?: number } | undefined)?.hitDie ?? 0);
@@ -583,7 +588,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const items = this.parent.items;
     const first = this.firstClass;
     this.hpMax = this.settled("hp", this.hitPoints());
-    this.hpState = hpState(this.hp.value, this.hpMax.total);
+    this.hpState = hpState(this.hp.value, this.mostBelowZero());
     this.hpStatus = this.hpMax.total > 0 && this.hpState !== "healthy" ? this.hpState : null;
     this.conditions = this.conditionsNow();
 

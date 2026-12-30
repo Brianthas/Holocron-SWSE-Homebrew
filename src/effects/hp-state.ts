@@ -61,7 +61,7 @@ export function registerHpStates(): void {
   }
 }
 
-/** Migration 5: characters already at 0 hit points or below get their status. */
+/** Migrations 5 and 16: those already at 0 hit points or below get the status the rules now call for. */
 export async function migrateHpStates(): Promise<void> {
   for (const actor of game.actors ?? []) await syncHpState(actor as Actor.Implementation);
 }
