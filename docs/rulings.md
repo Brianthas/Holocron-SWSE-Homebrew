@@ -77,7 +77,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - "Attacks against a Dying character are considered critical hits" (episode-vii): any hit on one is.
 - **An area attack is a critical only on the creature it is aimed at** (Bryan, 2026-12-29: "area attacks only crit a
   creature when they are targeted, like a grenade that hits them specifically"): the first target. The others in the area
-  take normal damage, on a natural 20 and when Dying too. Aimed at a Dying character, any hit is a critical.
+  take normal damage, on a natural 20 and when Dying too. Aimed at a Dying character, any hit
+  is a critical (my reading: "can only crit on Natural 20", below, could also be read to cover them).
 - **Area attacks and squares:** "Area Effects and Burst Effects can only crit on Natural 20 when targeting a character.
   When attacking a square there is a -5 penalty and must hit DC 10. Natural 20s always hit but do not provide a critical
   effect." (episode-vii, Weapons). What it leaves out is in the errata to the core rulebook, page 155: "if your modified
@@ -201,7 +202,7 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
     and dropped again would never have the advantage.
   - Treat Injury at DC 15 "is considered healed and gains no HP, but does roll an attempt to rise now and rolls with
     advantage for all future rolls (unless damaged again)": the roll made at once has the advantage and is no round, and
-    damage from before the treatment no longer counts.
+    damage from before the treatment no longer counts. Damaged clicked on the card ends it as lost hit points do.
   - They "lose concentration on any effects, cannot take any actions, and cannot activate or sustain any abilities":
     Kinetic Combat ends, and their power bonuses and Lightsaber Defense are switched off. Healing does not bring them back.
   - Out of rounds, the sheet says the character dies and the GM sets Dead.

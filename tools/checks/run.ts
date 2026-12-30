@@ -51,10 +51,12 @@ const ONCE = `(hook) => {
 page = page.replace("= __ONCE__", () => `= ${ONCE}`);
 if (page.includes("= __PACK_COUNTS__")) page = page.replace("= __PACK_COUNTS__", () => `= ${JSON.stringify(counts())}`);
 if (page.includes("= __BEASTS__")) page = page.replace("= __BEASTS__", () => `= ${JSON.stringify(beasts())}`);
-// Foundry is muted while the checks roll, and its sound put back after.
+// Foundry is muted while the checks roll, and its sound put back after. It shows five notices at a time, so
+// the ones a suite before this left waiting are cleared: a warning looked for would come after them.
 page = `(async () => {
   const muted = game.audio.globalMute;
   game.audio.globalMute = true;
+  ui.notifications.clear();
   try { return await ${page.trim().replace(/;$/, "")}
   } finally { game.audio.globalMute = muted; }
 })()`;

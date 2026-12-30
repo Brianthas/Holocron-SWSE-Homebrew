@@ -42,6 +42,9 @@ export function dyingRoll({ healed, damaged, treated }: Dying): { formula: strin
 
 /** Treat Injury at DC 15, before its roll. */
 export const treatedDying = (): Dying => ({ ...NOT_DYING, treated: true });
+/** One of the card's switches clicked. Healed is on for Treat Injury too, so off ends both; Damaged on ends the treatment, as lost hit points do. */
+export const dyingSwitched = (now: Dying, part: "healed" | "damaged"): Dying =>
+  part === "healed" ? { ...now, healed: !(now.healed || now.treated), treated: false } : { ...now, damaged: !now.damaged, treated: now.treated && now.damaged };
 /** A round's roll that was no natural 20. */
 export const roundPassed = (now: Dying): Dying => ({ ...now, rounds: now.rounds + 1, healed: false, damaged: false });
 /** Not healed within "a number of rounds equal to their level". */

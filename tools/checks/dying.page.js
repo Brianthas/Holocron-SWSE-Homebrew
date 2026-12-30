@@ -84,13 +84,25 @@ try {
   await said(press("rollDying"));
   await until(() => read().round === "Round 2 of 3");
   const kept = read();
+  const click = async (part) => { const was = JSON.stringify(read()); card().querySelector(`[data-part="${part}"]`).click(); await until(() => JSON.stringify(read()) !== was, 2000); return read(); };
+  const off = await click("healed"), on = await click("healed");
+  await click("healed");
+  faces = [6, 7];
+  await said(press("treatDying"));
+  await until(() => read().roll === "Roll 2d20");
+  const struck = await click("damaged"), unstruck = await click("damaged");
+  check("after Treat Injury, Healed clicks off and on again, and Damaged clicked on ends its advantage for good",
+    off.healed === "false" && off.roll === "Roll d20" && on.healed === "true" && on.roll === "Roll 2d20" && struck.healed === "false" && struck.damaged === "true" && struck.hint.startsWith("Rolls with disadvantage.") && unstruck.healed === "false" && unstruck.roll === "Roll d20", { off, on, struck, unstruck });
+  faces = [6, 7];
+  await said(press("treatDying"));
+  await until(() => read().roll === "Roll 2d20");
   await hp("-1", -7);
   const lost = read();
   check("Treat Injury DC 15 rolls at once with advantage and takes no round; the advantage lasts past the next roll and ends when damaged",
     treated.formula === "2d20kh" && treated.total === 11 && treated.tags && steady.round === "Round 1 of 3" && kept.roll === "Roll 2d20" && kept.healed === "true" && lost.healed === "false" && lost.damaged === "true", { treated, steady, kept, lost });
 
   // The switches correct what hit points did not show; the round's own starts again after the last.
-  for (const part of ["damaged", "healed", "round"]) { const was = JSON.stringify(read()); card().querySelector(`[data-part="${part}"]`).click(); await until(() => JSON.stringify(read()) !== was); }
+  for (const part of ["damaged", "healed", "round", "round"]) await click(part);
   const set = read();
   faces = [2, 2];
   const last = await said(press("rollDying"));

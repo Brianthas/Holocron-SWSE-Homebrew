@@ -10,6 +10,7 @@
 - The Agent's, Engineer's and Operative's class abilities are in the Talents compendium as a tree for each class: Create
   Cover, Mark, Field-Created Weapon and nine more. The class's first level has a Class ability slot for the free one, and
   the others are taken as talents. What they add to an attack is a row in the popup, by the level in that class.
+- A conditional bonus still at +0 for the character's level is left out of a number's tooltip.
 - An installed droid system uses slots: one Light, or the size set for it in Edit mode, and twice as many when it is
   Hidden. A locomotion system uses none.
 - A droid can take talents from the five Droid-Degree trees, whatever its class.

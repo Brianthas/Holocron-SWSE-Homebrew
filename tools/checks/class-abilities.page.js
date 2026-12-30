@@ -62,6 +62,21 @@ try {
   await actor.update({ "system.progression": actor._source.system.progression.slice(0, 8) });
   check("with one Operative level Unarmed Stun has no dice yet and Mark is +0", !value(actor.system.dice["damage.unarmed"], "Unarmed Stun").length && value(actor.system.modifiers["damage.all"], "Mark").join() === "0", { dice: actor.system.dice["damage.unarmed"] ?? null });
 
+  // Targeted Suspect and Field-Created Weapon count no level of theirs here. The attack's tooltip lists what a level gives.
+  const fists = async () => {
+    const tips = [...sheet.element.querySelectorAll('[data-tooltip-html*="Damage "], [data-tooltip-html*="Attack "]')].map((e) => e.dataset.tooltipHtml).filter((t) => t.includes("holocron-breakdown"));
+    return { tips: tips.length, zero: tips.filter((t) => /class="situational"[^]*?>\+0</.test(t)).length, mark: tips.filter((t) => t.includes("Mark")).length };
+  };
+  await sheet.render({ force: true });
+  sheet.changeTab("play", "primary");
+  await until(() => sheet.element?.querySelector('[data-tooltip-html*="Damage "]'));
+  const first = await fists();
+  await actor.update({ "system.progression": [...actor._source.system.progression, { class: operative, hitPoints: 5 }] });
+  await until(() => actor.system.levelIn.operative === 2 && sheet.element.querySelector('[data-tooltip-html*="Mark"]'));
+  const second = await fists();
+  await sheet.close({ animate: false });
+  check("a conditional +0 is not in a tooltip: Mark appears there at Operative 2 and not at 1", first.tips > 0 && first.zero === 0 && first.mark === 0 && second.zero === 0 && second.mark > 0, { first, second });
+
   const trees = (await game.packs.get("holocron.classes").getIndex({ fields: ["system.talentTrees"] })).filter((e) => e.system.talentTrees.some((t) => t.endsWith(" Abilities"))).map((e) => `${e.name}: ${e.system.talentTrees.filter((t) => t.endsWith(" Abilities")).join()}`).sort();
   check("the Agent, Engineer and Operative in the compendium grant their own abilities, and no other class does", trees.join("; ") === "Agent: Agent Abilities; Engineer: Engineer Abilities; Operative: Operative Abilities", { trees });
 } catch (error) {

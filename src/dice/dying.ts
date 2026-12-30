@@ -1,6 +1,6 @@
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isCombatant, isStatted } from "../data/actor/kinds.ts";
-import { dyingAfter, dyingRoll, NOT_DYING, outOfRounds, roundPassed, TREAT_DYING_DC, treatedDying, type Dying } from "../rules/dying.ts";
+import { dyingAfter, dyingRoll, dyingSwitched, NOT_DYING, outOfRounds, roundPassed, TREAT_DYING_DC, treatedDying, type Dying } from "../rules/dying.ts";
 import { healingSkill } from "../rules/resources.ts";
 import { cardHtml, chatMode } from "./attack.ts";
 import { sustained } from "./buffs.ts";
@@ -51,8 +51,7 @@ export function dyingVerdict({ rose, rounds, level }: { rose: boolean; rounds: n
 export async function setDying(actor: Actor.Implementation, part: string): Promise<void> {
   const now = { ...systemOf(actor).dying }, { level } = systemOf(actor);
   if (!isDying(actor)) return;
-  if (part === "healed") await store(actor, { ...now, healed: !now.healed });
-  else if (part === "damaged") await store(actor, { ...now, damaged: !now.damaged });
+  if (part === "healed" || part === "damaged") await store(actor, dyingSwitched(now, part));
   else if (part === "round") await store(actor, { ...now, rounds: outOfRounds(now, level) ? 0 : now.rounds + 1 });
 }
 
