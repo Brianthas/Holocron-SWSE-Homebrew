@@ -58,7 +58,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   Medium or Large, chosen on the sheet: "they can be large too" (Bryan, 2026-12-29), over the core rulebook's "You can choose to
   play a Medium or Small droid" (page 186). The core rulebook's traits stay as text, without what the house rules replace.
 - **A droid** has the five Droid-Degree trees with any class: "Droids can select from all Droid-Degree talent trees as long
-  as it makes sense for their design and character" (droids page). Whether one makes sense is the table's.
+  as it makes sense for their design and character" (droids page). Whether one makes sense is the table's. The tree of its own
+  Degree is marked, so it stands out (Bryan, 2026-12-30).
 - **Zeison Sha** (Bryan, from tovec, 2026-11-01): every talent in the tree is banned except
   Telekinetic Vigilance, which only a Force Disciple, Jedi Master or Sith Lord can take, the way
   those classes gain Many Shades of the Force independent from the banned Aing-Tii Monk tree
@@ -319,6 +320,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 
 - 25 point buy with Pathfinder costs: 8 -2, 9 -1, 10 0, 11 1, 12 2, 13 3, 14 5, 15 7, 16 10, 17 13,
   18 17. A score below 8 refunds the same as 8.
+- **Every character is level 1** (Bryan, 2026-12-30: "Everyone should be level 1 by default"), a character whose class is not
+  chosen yet too. Its hit points come with the class.
+- Level 1 is one of the four base classes. The sheet offers the prestige classes from level 2.
 
 ## Classes
 

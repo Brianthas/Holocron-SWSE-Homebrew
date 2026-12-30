@@ -28,14 +28,20 @@ export async function grantSpeciesFeat(actor: Actor.Implementation, { name, choi
  * "A base class grants its starting feat ... at its level 1" (rulings.md, Classes): added from the Feats
  * compendium unless the character has it. `mark` records the class on the feat, so it goes when the class does.
  */
-export async function grantStartingFeat(actor: Actor.Implementation, classId: string, mark = false): Promise<void> {
+export async function grantStartingFeat(actor: Actor.Implementation, classId: string): Promise<void> {
   const sys = actor.items.get(classId)?.system as { category?: string; startingFeat?: string } | undefined;
   const name = sys?.category === "base" ? sys.startingFeat ?? "" : "";
   if (!name || actor.items.some((i) => i.type === "feat" && i.name === name)) return;
   const entry = game.packs?.get("holocron.feats")?.index.getName(name);
   const feat = entry ? await fromUuid(entry.uuid) as Item.Implementation | null : null;
   if (!feat) return void ui.notifications?.warn(`Holocron: the starting feat ${name} is not in the Feats compendium.`);
-  await actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(feat.toObject(), mark ? { flags: { holocron: { fromClass: classId } } } : {}, { inplace: false }) as never]);
+  await actor.createEmbeddedDocuments("Item", [foundry.utils.mergeObject(feat.toObject(), { flags: { holocron: { fromClass: classId } } }, { inplace: false }) as never]);
+}
+
+/** Takes off classes with no levels left, each with the feat it started with. */
+export async function removeClasses(actor: Actor.Implementation, gone: string[]): Promise<void> {
+  const feats = actor.items.filter((i) => gone.includes(i.getFlag("holocron", "fromClass") ?? "")).map((i) => i.id ?? "");
+  if (gone.length) await actor.deleteEmbeddedDocuments("Item", [...gone, ...feats]);
 }
 
 /**

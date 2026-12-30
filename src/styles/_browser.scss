@@ -153,6 +153,7 @@
 
     &.taken { color: var(--hc-success); }
     &.mine { color: var(--hc-accent-text); }
+    &.own { color: var(--hc-on-accent); background: var(--hc-accent); border-color: var(--hc-accent); }
     &.unmet { color: var(--hc-failure); }
     &.warn { color: var(--hc-warn); }
   }

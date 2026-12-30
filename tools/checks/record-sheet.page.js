@@ -83,6 +83,9 @@ check("it offers to add a species or a secret to the user's character, and not a
 
 // A droid system's row on the Inventory tab.
 await actor.sheet.render({ force: true });
+// With no class it opens in Edit mode; these rows are read in Play.
+actor.sheet.element.querySelector('[data-action="toggleMode"]').click();
+await actor.sheet.render();
 actor.sheet.changeTab("inventory", "primary");
 const own = (selector) => actor.sheet.element.querySelector(selector);
 const translator = actor.items.getName("Translator Unit");

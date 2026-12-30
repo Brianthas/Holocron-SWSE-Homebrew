@@ -37,6 +37,9 @@ const until = async (test) => {
 const squash = (el) => el?.textContent.trim().replace(/\s+/g, " ") ?? null;
 
 await actor.sheet.render({ force: true });
+// With no class it opens in Edit mode; these rows are read in Play.
+actor.sheet.element.querySelector('[data-action="toggleMode"]').click();
+await actor.sheet.render();
 actor.sheet.changeTab("inventory", "primary");
 const own = (selector) => actor.sheet.element.querySelector(selector);
 const rowOf = (name) => own(`[data-list="armor"] [data-item-id="${item(name).id}"].list-row`);

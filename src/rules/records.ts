@@ -1,4 +1,4 @@
-import { DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.ts";
+import { DROID_DEGREES, DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.ts";
 import type { SizeKey } from "../config/sizes.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { ItemFact } from "./armor.ts";
@@ -25,6 +25,7 @@ const FEATURE_LABELS: Record<string, string> = {
 export const featureLabel = (category: string): string => FEATURE_LABELS[category] ?? "Feature";
 
 export const speciesFacts = (name: string, s: SpeciesFields): ItemFact[] => only([
+  name in DROID_DEGREES && { label: DROID_DEGREES[name]?.job ?? "", text: DROID_DEGREES[name]?.line ?? "" },
   { label: "Size", text: s.sizeChoices.length ? `${capital(list(s.sizeChoices, "disjunction"))}, chosen when the character is made` : capital(s.size) },
   { label: "Speaks", text: speciesLanguage({ name, language: s.language, droid: s.droid }) },
   Boolean(s.rarity) && { label: "Rarity", text: s.rarity === "denied" ? "Denied: only if the GM allows it" : capital(s.rarity) },

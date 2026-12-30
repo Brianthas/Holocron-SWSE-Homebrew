@@ -350,25 +350,23 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     await done;
     await s2.render();
   };
-  w = sheetRendered();
-  q('[data-action="toggleMode"]').click();
-  await w;
-  s2.changeTab("build", "primary");
-  // Level 1: Jedi from the compendium select; its starting feat Force Sensitivity is created after the level.
-  await settle("render", () => q('[data-action="levelUpStart"]').click());
+  const opened = { tab: s2.tabGroups.primary, lock: q('[data-action="toggleMode"]').textContent.trim(), line: q(".char-line").textContent.includes("Level 1"), state: q(".hc-sidebar .state, .state")?.textContent.trim() ?? "none", classes: [...s2.element.querySelectorAll(".first-classes b")].map((b) => b.textContent) };
+  check("a character with no class opens on Build in Edit mode at level 1, without a hit point badge, and offers the four base classes", opened.tab === "build" && opened.lock === "Edit" && opened.line && opened.state === "none"
+    && opened.classes.join() === "Jedi,Noble,Smuggler,Soldier", opened);
+  // Level 1: Jedi from its button, clicked twice; its starting feat Force Sensitivity is created after the level.
   {
     const granted = until("createItem", (item) => item.name === "Force Sensitivity" && item.parent === probe);
-    const sel = q("select.level-class");
-    sel.value = uuidOf("classes", "Jedi");
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    q(`.first-classes [data-uuid="${uuidOf("classes", "Jedi")}"]`).click();
+    q(`.first-classes [data-uuid="${uuidOf("classes", "Jedi")}"]`).click();
     await granted;
     await s2.render();
   }
   const slotsAt = (level) => [...q(`.level-row[data-level="${level}"]`).querySelectorAll(".slot")].filter((x) => !x.matches(".hp-edit") && !x.querySelector(".hp-result"))
     .map((x) => `${x.querySelector(".kind").textContent}: ${x.textContent.replace(x.querySelector(".kind").textContent, "").trim()}${x.classList.contains("granted") ? " (granted)" : ""}`);
   const level1 = slotsAt(1);
-  check("level 1 Jedi on a Human: the starting feat Force Sensitivity is granted, with empty species feat, feat and talent slots",
-    JSON.stringify(level1) === '["Starting feat: Force Sensitivity (granted)","Species feat: Choose","Feat: Choose","Talent: Choose"]' && Boolean(probe.items.getName("Force Sensitivity")), { level1 });
+  check("level 1 Jedi on a Human, its button clicked twice: one Jedi, one level, the starting feat Force Sensitivity granted, with empty species feat, feat and talent slots",
+    JSON.stringify(level1) === '["Starting feat: Force Sensitivity (granted)","Species feat: Choose","Feat: Choose","Talent: Choose"]' && probe.items.filter((i) => i.name === "Force Sensitivity").length === 1
+    && probe.items.filter((i) => i.type === "class").length === 1 && probe._source.system.progression.length === 1, { level1, items: probe.items.map((i) => i.name) });
   const levelPicture = q('.level-row[data-level="1"] .lvl .item-img')?.getAttribute("src");
   check("the level's row shows its class's picture", levelPicture === "systems/holocron/icons/classes/jedi.webp", { levelPicture });
 

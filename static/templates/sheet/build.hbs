@@ -3,6 +3,80 @@
   <ul class="hc-problems">{{#each problems}}<li>{{this}}</li>{{/each}}</ul>
   {{/if}}
   <div class="cols">
+    <div class="card" data-card="identity">
+      <div class="section-head"><h3>Species and class</h3><span class="hint">Level {{level}}</span></div>
+      <div class="who">
+        <div class="who-species">
+          <div class="label">Species</div>
+          <div class="species">
+            {{#if speciesImg}}<img class="item-img" src="{{speciesImg}}" alt="">{{else}}<img class="item-img none" src="icons/svg/mystery-man.svg" alt="">{{/if}}
+            <div>
+              {{#if hasSpecies}}
+              <div class="who-name"><b>{{#if job}}{{job}}{{else}}{{speciesName}}{{/if}}</b>{{#if editMode}}<button type="button" class="btn" data-action="browse" data-target="species">Change</button>{{/if}}</div>
+              {{#if job}}<div class="degree">{{speciesName}}</div><div class="hint">{{jobLine}}</div>{{/if}}
+              {{#unless sizeOptions}}<div class="hint">{{sizeLabel}}</div>{{/unless}}
+              {{else}}
+              <div class="who-name"><b>No species yet</b></div>
+              <div class="hint">It sets size, speed, languages and traits, and gives +2 to one ability.</div>
+              {{#if editMode}}<button type="button" class="btn primary" data-action="browse" data-target="species">Choose a species</button>{{/if}}
+              {{/if}}
+            </div>
+          </div>
+          {{#if sizeOptions}}
+          <div class="row"><span>Size</span>{{#if editMode}}
+            <span class="minseg{{#unless sizeChosen}} unset{{/unless}}" role="group" aria-label="Size">{{#each sizeOptions}}<button type="button" data-action="pickSize" data-size="{{value}}" aria-pressed="{{#if selected}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}</span>
+            {{else}}<span>{{#if sizeChosen}}{{sizeLabel}}{{else}}Not chosen: pick it in Edit mode{{/if}}</span>{{/if}}
+          </div>
+          {{/if}}
+        </div>
+        <div class="who-class">
+          <div class="label">{{#if classes.length}}Class{{else}}Level 1 class{{/if}}</div>
+          {{#each classes}}
+          <div class="class-now">{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}<div><b>{{name}} {{levels}}</b>{{#if hitPoints}}<div class="hint">{{hitPoints}} hit points at level 1</div>{{/if}}</div></div>
+          {{/each}}
+          {{#if levelUp.first}}
+            {{#if editMode}}
+            <div class="first-classes">
+              {{#each levelUp.first}}<button type="button" data-action="levelClass" data-uuid="{{uuid}}" data-name="{{name}}" data-die="{{hitDie}}">{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}<span><b>{{name}}</b><small>{{hpFirstLevel}} hit points, {{trainedSkills}} + INT skills. {{line}}</small></span></button>{{/each}}
+            </div>
+            {{else}}<div class="hint">None yet: choose it in Edit mode.</div>{{/if}}
+          {{else if levelUp.packMissing}}<div class="hint">The Classes compendium is not loaded.</div>
+          {{else if editMode}}{{#unless levelling}}
+          <div class="btns">{{#if onlyLevel}}<button type="button" class="btn" data-action="removeLevel" data-level="1">Change class</button>{{/if}}<button type="button" class="btn{{#unless making}} primary{{/unless}}" data-action="levelUpStart">Level up</button></div>
+          {{/unless}}{{/if}}
+        {{#if levelling}}
+        <div class="level-row levelup-row" data-level-up="{{levelUp.step}}">
+          <div class="lvl"><div>Level {{levelUp.level}}<small>{{#if (eq levelUp.step "hp")}}{{levelUp.name}}{{else}}Choose a class{{/if}}</small></div></div>
+          <div class="slots">
+            {{#if (eq levelUp.step "class")}}
+              {{#each levelUp.taken}}<button type="button" class="btn" data-action="levelClass" data-class-id="{{id}}">{{name}} {{nextLevel}}</button>{{/each}}
+              {{#if levelUp.packMissing}}<span class="hint">The Classes compendium is not loaded.</span>{{else}}
+              <select class="level-class" aria-label="Another class">
+                <option value="">Another class...</option>
+                <optgroup label="Base">{{#each levelUp.base}}<option value="{{uuid}}" data-die="{{die}}">{{name}}</option>{{/each}}</optgroup>
+                <optgroup label="Prestige">{{#each levelUp.prestige}}<option value="{{uuid}}" data-die="{{die}}">{{name}}</option>{{/each}}</optgroup>
+              </select>{{/if}}
+            {{else}}
+              <span class="hint">Hit points:</span>
+              <button type="button" class="btn primary" data-action="levelHp" data-mode="average">Take {{levelUp.average}}</button>
+              <button type="button" class="btn" data-action="levelHp" data-mode="roll">Roll 1d{{levelUp.die}}</button>
+              <span class="hint">CON {{levelUp.conMod}} is added per level.</span>
+            {{/if}}
+            <button type="button" class="btn" data-action="levelUpCancel">Cancel</button>
+          </div>
+        </div>
+        {{/if}}
+        </div>
+      </div>
+      <div class="still">
+        {{#if editMode}}{{#if classes.length}}<span class="label">{{#if choices.any}}Still to choose{{else}}Everything is chosen{{/if}}</span>
+        {{#each choices.open}}<button type="button" class="slot empty" data-action="fillSlot" data-level="{{level}}" data-kind="{{kind}}" data-class="{{cls}}"><span class="kind">{{label}}</span>Choose</button>{{/each}}
+        {{#each choices.left}}<span class="slot empty"><span class="kind">{{label}}</span>{{text}}</span>{{/each}}{{/if}}{{/if}}
+        {{#if classes.length}}<button type="button" class="slot{{#if editMode}}{{#if choices.skills}} empty{{/if}}{{/if}}" data-action="showSkills" aria-label="Trained skills, on the Play tab"><span class="kind">Trained skills</span><span class="total num{{#if trained.over}} over{{/if}}" data-tooltip-html="{{trained.tooltip}}">{{trained.marked}} / {{trained.allowed}}</span></button>{{/if}}
+        {{#if making}}{{#if classes.length}}<button type="button" class="btn primary" data-action="toggleMode">Start playing</button>{{/if}}{{/if}}
+      </div>
+    </div>
+
     <div class="card" data-card="abilities">
       <div class="section-head"><h3>Ability scores</h3>
         {{#if abilityBuy}}<span class="hint pb-count{{#if pointBuy.over}} over{{/if}}">Point buy {{pointBuy.spent}} / {{pointBuy.budget}}</span>{{else}}<span class="hint">Scores entered by hand</span>{{/if}}</div>
@@ -62,22 +136,6 @@
       <div class="hint">Max {{defensePoints.each}} in one Defense. At level 10: 8 points, max 4.</div>
     </div>
 
-    <div class="card" data-card="identity">
-      <div class="section-head"><h3>Identity</h3></div>
-      <div class="row"><span>Species</span><span class="species">{{#if speciesImg}}<img class="item-img" src="{{speciesImg}}" alt="">{{/if}}{{speciesName}}{{#if editMode}} <button type="button" class="btn" data-action="browse" data-target="species">Change</button>{{/if}}</span></div>
-      {{#if sizeOptions}}
-      <div class="row"><span>Size</span>{{#if editMode}}
-        <select name="system.speciesSize" aria-label="Size">
-          {{#unless sizeChosen}}<option value="" selected>Choose one</option>{{/unless}}
-          {{#each sizeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
-        </select>
-        {{else}}<span>{{#if sizeChosen}}{{sizeLabel}}{{else}}Not chosen: pick it in Edit mode{{/if}}</span>{{/if}}
-      </div>
-      {{/if}}
-      <div class="row"><span>Classes</span><span>{{#if classLine}}{{classLine}}{{else}}None{{/if}}</span></div>
-      <div class="row"><span>Trained skills</span><span class="num{{#if trained.over}} over{{/if}}"><span class="total" data-tooltip-html="{{trained.tooltip}}">{{trained.marked}} / {{trained.allowed}}</span></span></div>
-    </div>
-
     <div class="card" data-card="languages">
       <div class="section-head"><h3>Languages</h3></div>
       <div class="row" data-resource="speaks"><span>Speaks</span><span>{{#if languages.spoken}}{{languages.spoken}}{{else}}None{{/if}}{{#if languages.ask}} <button type="button" class="unset" data-action="pickLanguage" aria-label="Choose a language">Choice not set</button>{{/if}}</span></div>
@@ -119,7 +177,7 @@
     <div class="tree-groups">
       {{#each treeAccess.groups}}
       <div class="tree-group" data-group="{{label}}"><span class="label">{{label}}</span>
-        <div class="chips">{{#each trees}}<span class="chip{{#if removed}} removed{{/if}}" data-tree="{{name}}">{{name}}{{#if @root.editMode}}<button type="button" data-action="toggleTree" data-tree="{{name}}" aria-label="{{#if removed}}Restore{{else}}Remove{{/if}} {{name}}">{{#if removed}}&#8634;{{else}}&#10005;{{/if}}</button>{{/if}}</span>{{else}}<span class="hint">Pick the tradition tree above</span>{{/each}}</div>
+        <div class="chips">{{#each trees}}<span class="chip{{#if removed}} removed{{/if}}{{#if own}} own{{/if}}" data-tree="{{name}}"{{#if own}} data-tooltip="Your own Degree"{{/if}}>{{#if own}}<i class="fa-solid fa-star" inert></i>{{/if}}{{name}}{{#if @root.editMode}}<button type="button" data-action="toggleTree" data-tree="{{name}}" aria-label="{{#if removed}}Restore{{else}}Remove{{/if}} {{name}}">{{#if removed}}&#8634;{{else}}&#10005;{{/if}}</button>{{/if}}</span>{{else}}<span class="hint">Pick the tradition tree above</span>{{/each}}</div>
       </div>
       {{/each}}
       <div class="tree-group" data-group="Added by hand"><span class="label">Added by hand</span>
@@ -138,8 +196,7 @@
   </div>
 
   <div class="card" data-card="progression">
-    <div class="section-head"><h3>Progression</h3>
-      {{#if editMode}}{{#unless levelUp}}<button type="button" class="btn primary" data-action="levelUpStart">Level up</button>{{/unless}}{{/if}}</div>
+    <div class="section-head"><h3>Progression</h3></div>
     {{#each progression}}
     <div class="level-row" data-level="{{level}}">
       <div class="lvl">{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}<div>Level {{level}}<small>{{className}} {{classLevel}}</small></div></div>
@@ -173,30 +230,7 @@
       </div>
     </div>
     {{else}}
-    <div class="empty-note">No levels yet.{{#unless editMode}} Unlock the sheet to take level 1.{{/unless}}</div>
+    <div class="empty-note">Each level's picks are listed here once the class is chosen, above.</div>
     {{/each}}
-
-    {{#if levelUp}}
-    <div class="level-row levelup-row" data-level-up="{{levelUp.step}}">
-      <div class="lvl"><div>Level {{levelUp.level}}<small>{{#if (eq levelUp.step "hp")}}{{levelUp.name}}{{else}}Choose a class{{/if}}</small></div></div>
-      <div class="slots">
-        {{#if (eq levelUp.step "class")}}
-          {{#each levelUp.taken}}<button type="button" class="btn" data-action="levelClass" data-class-id="{{id}}">{{name}} {{nextLevel}}</button>{{/each}}
-          {{#if levelUp.packMissing}}<span class="hint">The Classes compendium is not loaded.</span>{{else}}
-          <select class="level-class" aria-label="Another class">
-            <option value="">Another class...</option>
-            <optgroup label="Base">{{#each levelUp.base}}<option value="{{uuid}}" data-die="{{die}}">{{name}}</option>{{/each}}</optgroup>
-            <optgroup label="Prestige">{{#each levelUp.prestige}}<option value="{{uuid}}" data-die="{{die}}">{{name}}</option>{{/each}}</optgroup>
-          </select>{{/if}}
-        {{else}}
-          <span class="hint">Hit points:</span>
-          <button type="button" class="btn primary" data-action="levelHp" data-mode="average">Take {{levelUp.average}}</button>
-          <button type="button" class="btn" data-action="levelHp" data-mode="roll">Roll 1d{{levelUp.die}}</button>
-          <span class="hint">CON {{levelUp.conMod}} is added per level.</span>
-        {{/if}}
-        <button type="button" class="btn" data-action="levelUpCancel">Cancel</button>
-      </div>
-    </div>
-    {{/if}}
   </div>
 </section>

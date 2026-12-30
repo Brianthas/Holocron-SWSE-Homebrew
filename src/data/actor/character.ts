@@ -4,7 +4,7 @@ import { REFLEX_SIZE_MODIFIER, SIZE_STEALTH, SIZES, type SizeKey } from "../../c
 import type { EffectTargets, ExtraDice, Grant } from "../../effects/changes.ts";
 import { FLAT_FOOTED } from "../../config/conditions.ts";
 import type { GrantFlag, SwapKind } from "../../effects/selectors.ts";
-import { CLASS_ABILITY_TREES, TRADITIONS } from "../../config/talents.ts";
+import { CLASS_ABILITY_TREES, DROID_DEGREE_TREES, TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type Damage, type WieldedWeapon } from "../../rules/attacks.ts";
@@ -299,6 +299,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
         .map((i) => ({ name: i?.name ?? "", trees: (i?.system as { talentTrees?: string[] } | undefined)?.talentTrees ?? [] })),
       forceSensitive: items.some((i) => i.type === "feat" && i.name === "Force Sensitivity"),
       droid: this.droid,
+      degree: this.droid ? items.find((i) => i.type === "species" && DROID_DEGREE_TREES.includes(i.name))?.name ?? "" : "",
       ...this.talentAccess,
     };
   }
@@ -520,7 +521,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       this.classLevels[cls.id ?? entry.class] = (this.classLevels[cls.id ?? entry.class] ?? 0) + 1;
       if ((cls.system as { heroic?: boolean }).heroic) heroicLevel += 1;
     });
-    this.level = this.progression.length;
+    // A character is level 1 before its class is chosen.
+    this.level = Math.max(1, this.progression.length);
     this.heroicLevel = heroicLevel;
     // "All Heroic and Prestige Classes have BAB equal to Level" (episode-vii). Nonheroic BAB is M2.
     this.bab = heroicLevel;
@@ -541,6 +543,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   /** Hit points: the starting class's level-1 hit points, later levels' die results, CON per level. */
   protected hitPoints(laterRolls: readonly number[] = this.progression.slice(1).map((entry) => entry.hitPoints)): Breakdown {
     const first = this.firstClass;
+    if (!this.progression.length) return total([untyped("No class yet", 0)]);
     return hitPointMax({
       firstLevel: (first?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0,
       firstLabel: first ? `${first.name} level 1` : "No level 1",
@@ -590,8 +593,9 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const items = this.parent.items;
     const first = this.firstClass;
     this.hpMax = this.settled("hp", this.hitPoints());
-    this.hpState = hpState(this.hp.value, this.mostBelowZero(), this.knockedOut);
-    this.hpStatus = this.hpMax.total > 0 && this.hpState !== "healthy" ? this.hpState : null;
+    // With no maximum there is nothing to be hurt: a character without a class, or an NPC without levels.
+    this.hpState = this.hpMax.total > 0 ? hpState(this.hp.value, this.mostBelowZero(), this.knockedOut) : "healthy";
+    this.hpStatus = this.hpState === "healthy" ? null : this.hpState;
     this.conditions = this.conditionsNow();
 
     // One suit of armor counts. The sheet's Worn button takes the others off; two can still arrive worn.

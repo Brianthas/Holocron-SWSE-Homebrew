@@ -9,7 +9,7 @@ const jedi = pack("classes").find((c) => c.name === "Jedi");
 const soldier = pack("classes").find((c) => c.name === "Soldier");
 const base: AccessInput = {
   classes: [{ name: "Jedi", trees: jedi.system.talentTrees }, { name: "Soldier", trees: soldier.system.talentTrees }],
-  forceSensitive: true, droid: false, tradition: "jediOrder", traditionTree: "", added: [], removed: [],
+  forceSensitive: true, droid: false, degree: "", tradition: "jediOrder", traditionTree: "", added: [], removed: [],
 };
 
 describe("traditions against episode-vii", () => {

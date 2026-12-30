@@ -1,8 +1,11 @@
 import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../config/abilities.ts";
 import { SIZE_ABILITY_ADJUSTMENTS } from "../config/sizes.ts";
+import { BASE_CLASS_LINES } from "../config/classes.ts";
+import { DROID_DEGREES } from "../config/droids.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { damageRowsFor, damageTypeOf } from "../dice/attack.ts";
+import { longRest } from "../rest.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { dyingContext, rollDying, setDying } from "../dice/dying.ts";
 import { readyAllPowers, rollPower } from "../dice/force.ts";
@@ -15,7 +18,7 @@ import { UNARMED_ID } from "../rules/unarmed.ts";
 import { cannotWind } from "../rules/conditions.ts";
 import { pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
 import { sabersMissing } from "../dice/strike.ts";
-import { addItem, grantStartingFeat, powerLevels } from "./add-item.ts";
+import { addItem, grantStartingFeat, powerLevels, removeClasses } from "./add-item.ts";
 import { fullAttackContext } from "./full-attack-row.ts";
 import { wear, worn } from "./wear.ts";
 import { armorInfo } from "./armor-info.ts";
@@ -87,6 +90,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       toggleMode: CharacterSheet.#toggleMode, abilityStep: CharacterSheet.#abilityStep, abilityEntry: CharacterSheet.#abilityEntry,
       speciesPick: CharacterSheet.#speciesPick, defenseStep: CharacterSheet.#defenseStep, toggleTrained: CharacterSheet.#toggleTrained,
       levelUpStart: CharacterSheet.#levelUpStart, levelUpCancel: CharacterSheet.#levelUpCancel, levelClass: CharacterSheet.#levelClass,
+      pickSize: CharacterSheet.#pickSize, showSkills: CharacterSheet.#showSkills,
       levelHp: CharacterSheet.#levelHp, removeLevel: CharacterSheet.#removeLevel, increasePick: CharacterSheet.#increasePick,
       increaseSave: CharacterSheet.#increaseSave, cycleCarry: CharacterSheet.#cycleCarry, toggleWorn: CharacterSheet.#toggleWorn,
       toggleInstalled: CharacterSheet.#toggleInstalled, toggleHidden: CharacterSheet.#toggleHidden, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
@@ -119,6 +123,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   /** Play or Edit (mockup 1's padlock). Edit unlocks build data; Play keeps the numbers that change in play editable. */
   #editMode = false;
+  /** The character is being made: opened with no class, until the sheet first goes to Play with one. */
+  #making = false;
+  /** The hit points it got with the class picked on this sheet. While it still has them, going to Play fills them to what the build came to. */
+  #startingHp: number | null = null;
+  /** A level is being added, so a second click adds nothing. */
+  #taking = false;
   /** A level being taken: choosing its class, then (after level 1) its hit points. */
   #levelUp: null | { step: "class" } | { step: "hp"; ref: ClassRef } = null;
   /** Abilities picked so far for a level's +1 and +1, by level. */
@@ -130,6 +140,19 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   redrawAttacks(): void {
     void this.render({ parts: ["play"] });
+  }
+
+  /** A character with no class opens on Build, unlocked. */
+  override _configureRenderOptions(options: foundry.applications.sheets.ActorSheetV2.RenderOptions & { isFirstRender: boolean }): void {
+    super._configureRenderOptions(options);
+    if (!options.isFirstRender || !this.isEditable) return;
+    if ((this.actor.system as CharacterModel).progression.length) {
+      // Someone else made it since this sheet was last open.
+      if (this.#making && this.#startingHp === null) this.#making = this.#editMode = false;
+      return;
+    }
+    this.#making = this.#editMode = true;
+    this.tabGroups["primary"] = "build";
   }
 
   override async _prepareContext(options: foundry.applications.sheets.ActorSheetV2.RenderOptions) {
@@ -294,6 +317,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
           slots: levelSlots[i] ?? [],
         };
       }),
+      ...this.#topContext(editMode, levelSlots, species as Item.Implementation | undefined),
       levelUp: await this.#levelUpContext(),
       inventory: await this.#inventoryContext(droid),
       force: await this.#forceContext(taken),
@@ -458,11 +482,50 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     };
   }
 
-  /** The level-up row: the classes to choose from, or the hit point choice for the chosen class. */
+  /** The top card: the species, a droid's job with it, the classes, and what is still to choose. */
+  #topContext(editMode: boolean, levelSlots: { level: number; kind: string; label: string; cls: string; canFill: boolean }[][], species: Item.Implementation | undefined) {
+    const s = this.actor.system as CharacterModel;
+    const degree = species ? DROID_DEGREES[species.name ?? ""] : undefined;
+    const budget = s.abilityEntry === "buy" ? POINT_BUY_BUDGET - (pointBuySpent(ABILITIES.map((a) => s.abilities[a].base)) ?? POINT_BUY_BUDGET) : 0;
+    const affordable = ABILITIES.some((a) => { const base = s.abilities[a].base; return base < POINT_BUY_MAX && (pointBuyCost(base + 1) ?? 0) - (pointBuyCost(base) ?? 0) <= budget; });
+    const points = defensePointLimits(s.level).total - DEFENSES.reduce((n, d) => n + s.defensePoints[d], 0);
+    const skills = s.trainedSkillsAllowed.total - s.trainedSkillsMarked;
+    const due = s.progression.flatMap((entry, i) => (ABILITY_INCREASE_LEVELS.includes(i + 1) && entry.increases.length < 2 ? [i + 1] : []));
+    const open = levelSlots.flat().filter((slot) => slot.canFill);
+    const unsized = Boolean((species?.system as { sizeChoices?: string[] } | undefined)?.sizeChoices?.length) && s.speciesSize === "";
+    const left = [
+      ...(species ? [] : [{ label: "Species", text: "not chosen" }]),
+      ...(unsized ? [{ label: "Size", text: "not chosen" }] : []),
+      ...(species && s.speciesChoice === "" ? [{ label: "Species", text: "+2 to one ability" }] : []),
+      ...(affordable ? [{ label: "Point buy", text: `${budget} left` }] : []),
+      ...(points > 0 ? [{ label: "Defense points", text: `${points} left` }] : []),
+      ...due.map((level) => ({ label: `Level ${level} abilities`, text: "+1 and +1" })),
+    ];
+    return {
+      hasSpecies: Boolean(species), job: degree?.job ?? "", jobLine: degree?.line ?? "",
+      classes: Object.entries(s.classLevels).map(([id, levels]) => {
+        const item = this.actor.items.get(id);
+        const hitPoints = s.progression[0]?.class === id ? (item?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0 : 0;
+        return { name: item?.name ?? "Missing class", img: ownPicture(item?.img), levels, hitPoints };
+      }),
+      choices: { open: open.map((slot) => ({ ...slot, label: `Level ${slot.level} ${slot.label.toLowerCase()}` })), left, any: open.length > 0 || left.length > 0 || skills > 0, skills: skills > 0 },
+      making: this.#making && editMode, levelling: this.#levelUp !== null && editMode && s.progression.length > 0, onlyLevel: s.progression.length === 1,
+    };
+  }
+
+  /** The class choice before level 1, the level-up row's classes, or the hit point choice for the chosen class. */
   async #levelUpContext() {
     const state = this.#levelUp;
-    if (!state || !this.isEditable) return null;
     const s = this.actor.system as CharacterModel;
+    if (!this.isEditable) return null;
+    if (!s.progression.length) {
+      const index = await game.packs?.get(CLASS_PACK)?.getIndex({ fields: ["system.category", "system.hitDie", "system.hpFirstLevel", "system.trainedSkills"] });
+      const first = [...(index ?? [])].map((e) => ({ uuid: e.uuid, name: e.name ?? "", ...(e as unknown as { img: string; system: { category: string; hitDie: number; hpFirstLevel: number; trainedSkills: number } }) }))
+        .filter((c) => c.system.category === "base").sort((a, b) => a.name.localeCompare(b.name))
+        .map((c) => ({ uuid: c.uuid, name: c.name, img: ownPicture(c.img), ...c.system, line: BASE_CLASS_LINES[c.name] ?? "" }));
+      return { step: "first", level: 1, first, packMissing: !index };
+    }
+    if (!state) return null;
     const next = s.level + 1;
     if (state.step === "hp") {
       const average = averageHitDie(state.ref.die);
@@ -576,7 +639,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       picks: tradition?.pick?.map((value) => ({ value, selected: value === input.traditionTree })) ?? null,
       pickChosen: Boolean(tradition?.pick?.includes(input.traditionTree)),
       species: tradition?.species ?? "",
-      groups: accessGroups(input).map((g) => ({ label: g.label, trees: g.trees.map((name) => ({ name, removed: input.removed.includes(name) })) })),
+      groups: accessGroups(input).map((g) => ({ label: g.label, trees: g.trees.map((name) => ({ name, removed: input.removed.includes(name), own: name === input.degree })) })),
       added: input.added,
       banned: [...BANNED_TREES].join(", "),
       addable: allTrees.filter((t) => !effective.has(t)),
@@ -704,6 +767,16 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
 
   /** Adds this level: the class item from the compendium if the character does not have it, then the progression entry. */
   async #takeLevel(ref: ClassRef, level: number, hitPoints: number): Promise<void> {
+    if (this.#taking) return;
+    this.#taking = true;
+    try {
+      await this.#addLevel(ref, level, hitPoints);
+    } finally {
+      this.#taking = false;
+    }
+  }
+
+  async #addLevel(ref: ClassRef, level: number, hitPoints: number): Promise<void> {
     let itemId = ref.itemId;
     if (!itemId && ref.uuid) {
       const source = await fromUuid(ref.uuid) as Item.Implementation | null;
@@ -721,6 +794,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       return true;
     });
     if (first) await grantStartingFeat(this.actor as Actor.Implementation, cls);
+    // A new character starts with full hit points and its Force Points.
+    if (level !== 1) return;
+    await longRest(this.actor as Actor.Implementation, { chat: false });
+    this.#startingHp = (this.actor.system as CharacterModel).hp.value;
   }
 
   static async #levelUpStart(this: CharacterSheet): Promise<void> {
@@ -734,8 +811,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     await this.render();
   }
 
-  /** A class the character already has. */
+  /** A class the character already has, or one of the classes level 1 can be. */
   static async #levelClass(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    const { uuid, name, die } = target.dataset;
+    if (uuid) return this.#chooseClass({ name: name ?? "", die: Number(die) || 0, uuid });
     const item = this.actor.items.get(target.dataset["classId"] ?? "");
     if (item?.type !== "class") return;
     await this.#chooseClass({ name: item.name ?? "", die: (item.system as { hitDie?: number }).hitDie ?? 0, itemId: item.id ?? undefined });
@@ -787,10 +866,17 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
   }
 
-  /** Removes the level on the button if it is still the last. Its class item stays on the character. */
+  /** Removes the level on the button if it is still the last, and its class when that was the class's only level. */
   static async #removeLevel(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const level = Number(target.dataset["level"]);
-    await this.#editProgression((progression) => level > 0 && progression.length === level && Boolean(progression.pop()));
+    let gone = "";
+    await this.#editProgression((progression) => {
+      if (level < 1 || progression.length !== level) return false;
+      const cls = progression.pop()?.class ?? "";
+      if (!progression.some((entry) => entry.class === cls) && this.actor.items.has(cls)) gone = cls;
+      return true;
+    });
+    if (gone) await removeClasses(this.actor as Actor.Implementation, [gone]);
   }
 
   /** Picks or unpicks an ability for a level's +1 and +1: two different abilities. */
@@ -907,7 +993,26 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #toggleMode(this: CharacterSheet): Promise<void> {
     if (!this.isEditable) return;
     this.#editMode = !this.#editMode;
+    // The first time a new character goes to Play: its Play tab, with the hit points its build came to.
+    const s = this.actor.system as CharacterModel;
+    if (this.#making && !this.#editMode && s.progression.length) {
+      const unhurt = s.hp.value === this.#startingHp;
+      this.#making = false;
+      this.#startingHp = null;
+      this.tabGroups["primary"] = "play";
+      if (unhurt) await longRest(this.actor as Actor.Implementation, { chat: false });
+    }
     await this.render();
+  }
+
+  /** The size of a species that comes in several. */
+  static async #pickSize(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    await this.actor.update({ "system.speciesSize": target.dataset["size"] ?? "" } as never);
+  }
+
+  /** Skills are trained on the Play tab. */
+  static #showSkills(this: CharacterSheet): void {
+    this.changeTab("play", "primary");
   }
 
   /** Point buy's steppers: 1 to 18 (rulings.md, Character creation); entered scores use the inputs instead. */

@@ -93,6 +93,13 @@ check("a droid without a Vocabulator speaks only Binary, is asked for nothing, a
 const trees = () => [...sheet.element.querySelectorAll('[data-card="trees"] [data-group="Droid"] .chip')].map((c) => c.dataset.tree);
 const degrees = trees();
 const kind = droid.items.getName("Astromech");
+const ownTree = () => [...sheet.element.querySelectorAll('[data-card="trees"] .chip.own')].map((c) => c.dataset.tree).join();
+const unnamed = ownTree();
+await kind.update({ name: "2nd-Degree Droid" });
+await until(() => ownTree());
+check("a droid's own Degree is the one marked among the five trees; a species that is no Degree marks none", unnamed === "" && ownTree() === "2nd-Degree Droid", { unnamed, own: ownTree() });
+await kind.update({ name: "Astromech" });
+await until(() => !ownTree());
 await kind.update({ "system.droid": false });
 await until(() => !trees().length);
 const none = trees();

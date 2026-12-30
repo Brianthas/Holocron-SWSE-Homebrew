@@ -1,4 +1,4 @@
-import { DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.ts";
+import { DROID_DEGREES, DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { classAbilityTree, FORCE_SENSITIVITY_TREES } from "../config/talents.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
@@ -215,6 +215,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     return this.#slot?.kind === "talent" ? accessibleTreesFor(system.accessInput, this.#slot.cls) : accessibleTrees(system.accessInput);
   }
 
+  /** A droid's own Degree, which is the name of its tree. */
+  get #degree(): string {
+    return (this.#character?.system as { accessInput?: AccessInput } | undefined)?.accessInput?.degree ?? "";
+  }
+
   #has(type: string, name: string): number {
     return this.#character?.items.filter((i) => i.type === type && i.name === name).length ?? 0;
   }
@@ -243,13 +248,14 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     const target = this.#target;
     const onTargetTab = target && TARGET_TAB[target] === this.#tab && (this.#tab !== "force" || this.#forceSub === target) && (this.#tab !== "equipment" || this.#equipSub === target);
     const slot = this.#slot;
-    // A slot takes one pick, so its button abandons it; the add-many modes keep what was added (mockup 3).
+    // A slot and a species take one pick, so the button abandons it; the add-many modes keep what was added (mockup 3).
     const banner = slot && this.#actor ? `Filling ${this.#actor.name}'s level ${slot.level} ${SLOT_KIND_LABELS[slot.kind].toLowerCase()}. Pick one and press Add.`
+      : onTargetTab && this.#actor && target === "species" ? `Choosing ${this.#actor.name}'s species. Pick one and press Add.`
       : onTargetTab && this.#actor ? `Adding to ${this.#actor.name}'s ${TARGET_NOUN[target]}. Add as many as you like, then press Done.` : null;
     return Object.assign(context, {
       data, tab: this.#tab, forceSub: this.#forceSub, equipSub: this.#equipSub,
       tabs: (Object.keys(TAB_LABELS) as Tab[]).map((t) => ({ id: t, label: TAB_LABELS[t], active: t === this.#tab })),
-      banner, bannerButton: slot ? "Cancel" : "Done",
+      banner, bannerButton: slot || target === "species" ? "Cancel" : "Done",
     });
   }
 
@@ -277,7 +283,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         prestige: data.classes.filter((c) => !c.base).map((c) => c.name).sort().map((c) => ({ name: c, selected: this.#classTag === c })),
         classTag: this.#classTag,
         trees: trees.filter((t) => (!treeQ || t.toLowerCase().includes(treeQ)) && (!tagged || tagged.has(t)))
-          .map((t) => ({ name: t, checked: this.#trees.has(t), mine: mine?.has(t) ?? false, count: data.talents.filter((x) => x.tree === t && this.#canTake(x)).length })),
+          .map((t) => ({ name: t, checked: this.#trees.has(t), mine: mine?.has(t) ?? false, own: t === this.#degree && (mine?.has(t) ?? false), count: data.talents.filter((x) => x.tree === t && this.#canTake(x)).length })),
         order: seg("order", this.#order, [["tree", "By tree"], ["name", "A to Z"]]),
       };
     }
@@ -339,12 +345,12 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   #resultsContext(data: Data) {
-    type Group = { label: string; count: number; collapsed: boolean; head: boolean; mine: boolean; warn: string; rows: RowView[] };
+    type Group = { label: string; count: number; collapsed: boolean; head: boolean; mine: boolean; own: boolean; warn: string; rows: RowView[] };
     const groups: Group[] = [];
-    const group = (label: string, rows: Group["rows"], head = true, mine = false, warn = "") => {
+    const group = (label: string, rows: Group["rows"], head = true, mine = false, warn = "", own = false) => {
       if (!rows.length) return;
       const collapsed = head && this.#collapsed.has(label) && !this.#q;
-      groups.push({ label, count: rows.length, collapsed, head, mine, warn, rows: collapsed ? [] : rows });
+      groups.push({ label, count: rows.length, collapsed, head, mine, own, warn, rows: collapsed ? [] : rows });
     };
     let count: string;
 
@@ -372,9 +378,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       count = `${counted(list.length, "talent")}${this.#classTag ? ` · in ${this.#classTag} trees` : ""}${onlyMine ? " · in your trees" : ""}${onlyQualified ? " · you qualify for" : ""}`;
       if (this.#order === "name") group("", list.map(row), false);
       else {
-        // Trees the character can use come first, each marked Yours (mockup 3).
-        const trees = [...new Set(list.map((t) => t.tree))].sort((a, b) => Number(mine?.has(b) ?? 0) - Number(mine?.has(a) ?? 0) || a.localeCompare(b));
-        for (const tree of trees) group(tree, list.filter((t) => t.tree === tree).map(row), true, mine?.has(tree) ?? false, outside(tree));
+        // Trees the character can use come first, each marked Yours (mockup 3), and a droid's own Degree before them.
+        const degree = this.#degree;
+        const rank = (tree: string) => (!mine?.has(tree) ? 0 : tree === degree ? 2 : 1);
+        const trees = [...new Set(list.map((t) => t.tree))].sort((a, b) => rank(b) - rank(a) || a.localeCompare(b));
+        for (const tree of trees) group(tree, list.filter((t) => t.tree === tree).map(row), true, rank(tree) > 0, outside(tree), rank(tree) === 2);
       }
     } else if (this.#tab === "feats") {
       // A taken feat is hidden unless it can be taken again (mockup 3, Feats).
@@ -411,13 +419,14 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       group("", list.map((r) => this.#row(r, { tags: [r.group, r.size].filter((t): t is string => Boolean(t)), kind: sub })), false);
     } else {
       const current = this.#character?.items.find((i) => i.type === "species")?.name;
-      const list = this.#speciesPool(data).filter((s) => this.#match(s.name, ...s.traits) && (!this.#sizes.size || s.sizes.some((z) => this.#sizes.has(z)))
+      const list = this.#speciesPool(data).filter((s) => this.#match(s.name, ...s.traits, ...Object.values(DROID_DEGREES[s.name] ?? {})) && (!this.#sizes.size || s.sizes.some((z) => this.#sizes.has(z)))
         && (!this.#kind || s.droid === (this.#kind === "Droid")) && [...this.#traits].every((t) => s.traits.includes(t)));
       const rarityLabel = (s: Data["species"][number]) => (s.droid ? "Droids" : RARITY_GROUPS.find(([k]) => k === s.rarity)?.[1] ?? "");
-      const row = (s: Data["species"][number]) => this.#row(s, {
-        tags: [...s.sizes, ...(this.#speciesGroup === "size" && !s.droid ? [rarityLabel(s)] : [])],
+      // A droid leads with what it is built for: the five Degrees' traits are the same.
+      const row = (s: Data["species"][number]) => this.#row({ ...s, name: DROID_DEGREES[s.name]?.job ?? s.name }, {
+        tags: [...(DROID_DEGREES[s.name] ? [s.name] : []), ...s.sizes, ...(this.#speciesGroup === "size" && !s.droid ? [rarityLabel(s)] : [])],
         badges: s.name === current ? [{ cls: "taken", text: `${this.#character?.name}'s species` }] : [],
-        line: escape(s.traits.join(" · ")), kind: "species", addable: s.name !== current,
+        line: escape(DROID_DEGREES[s.name]?.line ?? s.traits.join(" · ")), kind: "species", addable: s.name !== current,
       });
       count = `${list.length} species`;
       if (this.#speciesGroup === "size") {

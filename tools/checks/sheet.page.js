@@ -231,7 +231,7 @@ await write({ system: { abilityEntry: "buy", abilities: { wis: { base: 10 } } } 
 {
   const picture = () => el().querySelector('[data-card="identity"] .species .item-img');
   for (const end = Date.now() + 3000; Date.now() < end && !picture()?.naturalWidth; await tick());
-  check("the Identity card shows the species' own picture, loaded, beside its name", picture()?.getAttribute("src") === "systems/holocron/icons/species/bothan.webp" && picture().naturalWidth === 256 && text('[data-card="identity"] .species').startsWith("Bothan"),
+  check("the Identity card shows the species' own picture, loaded, beside its name", picture()?.getAttribute("src") === "systems/holocron/icons/species/bothan.webp" && picture().naturalWidth === 256 && text('[data-card="identity"] .who-name b') === "Bothan",
     { src: picture()?.getAttribute("src"), species: text('[data-card="identity"] .species') });
 }
 await act('[data-action="speciesPick"][data-ability="dex"]');
@@ -422,21 +422,51 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
     return back;
   });
   check("a white portrait shows in both themes: the circle behind it stays dark", backs.join(" ") === "rgb(30, 35, 50) rgb(30, 35, 50)", backs);
-  w = once("renderCharacterSheet");
-  sheet2.element.querySelector('[data-action="toggleMode"]').click();
-  await w;
-  sheet2.changeTab("build", "primary");
-  w = once("renderCharacterSheet");
-  sheet2.element.querySelector('[data-action="levelUpStart"]').click();
-  await w;
-  const updated = once("updateActor");
-  const select = sheet2.element.querySelector("select.level-class");
-  select.value = [...select.options].find((o) => o.textContent === "Jedi").value;
-  select.dispatchEvent(new Event("change", { bubbles: true }));
-  await updated;
+  const settled = async (test) => { for (const end = Date.now() + 8000; !test() && Date.now() < end; await tick()); return test(); };
+  const find = (selector) => sheet2.element.querySelector(selector);
+  const pick = (name) => find(`.first-classes [data-name="${name}"]`);
+  await settled(() => pick("Noble"));
+  // Noble first, then changed: the class and the feat it started with come off.
+  pick("Noble").click();
+  await settled(() => blank.items.getName("Linguist") && blank._source.system.hp.value === 18 && find('.class-now b')?.textContent.trim() === "Noble 1" && find('[data-action="removeLevel"][data-level="1"]'));
+  const noble = { items: blank.items.map((i) => i.name).sort(), hp: blank._source.system.hp.value };
+  find('.who [data-action="removeLevel"]').click();
+  await settled(() => pick("Jedi") && !blank.items.getName("Linguist"));
+  const changed = blank.items.map((i) => i.name).sort();
+  check("Noble at level 1 starts with full hit points and Linguist; Change class takes both off and offers the four again", noble.items.join() === "Bothan,Linguist,Noble" && noble.hp === 18 && changed.join() === "Bothan" && blank._source.system.progression.length === 0, { noble, changed });
+  pick("Jedi").click();
+  await settled(() => blank.items.getName("Force Sensitivity") && blank._source.system.hp.value === 30 && find('.still [data-action="toggleMode"]'));
   const cls = blank.items.find((i) => i.type === "class");
   check("level 1 on a blank character: Jedi is added and taken at once, maximum hit points 30", cls?.name === "Jedi" && blank._source.system.progression.length === 1
     && blank._source.system.progression[0].class === cls.id && blank.system.hpMax.total === 30, { cls: cls?.name, levels: blank._source.system.progression.length, max: blank.system.hpMax.total });
+  // CON raised while the character is made: Start playing opens Play, locked, with the hit points it came to.
+  const still = [...sheet2.element.querySelectorAll(".still .slot .kind")].map((k) => k.textContent.trim());
+  await blank.update({ "system.abilities.con.base": 14 });
+  await settled(() => find('.still [data-action="toggleMode"]'));
+  find('.still [data-action="toggleMode"]').click();
+  await settled(() => sheet2.tabGroups.primary === "play" && blank._source.system.hp.value === 32 && find('[data-action="toggleMode"]')?.textContent.trim() === "Play");
+  const playing = { tab: sheet2.tabGroups.primary, lock: find('[data-action="toggleMode"]').textContent.trim(), hp: blank._source.system.hp.value, max: blank.system.hpMax.total, start: Boolean(find('.still [data-action="toggleMode"]')) };
+  check("what is still to choose is listed under the class, and Start playing goes to Play with full hit points", still.join() === "Level 1 feat,Level 1 talent,Species,Point buy,Defense points,Trained skills" && playing.tab === "play" && playing.lock === "Play" && playing.hp === 32 && playing.max === 32 && !playing.start, { still, playing });
+  await sheet2.close();
+  await sheet2.render({ force: true });
+  // Opened here with no class, then made and hurt by someone else while this sheet was closed.
+  const other = await Actor.create({ name: "Sheet Probe Other", type: "character", flags: FLAG });
+  await other.sheet.render({ force: true });
+  const opened = other.sheet.element.querySelector(".lock").textContent.trim();
+  await other.sheet.close();
+  await other.createEmbeddedDocuments("Item", [item("classes/jedi")], { keepId: true });
+  await other.update({ system: { progression: [{ class: jedi }], hp: { value: 10 } } });
+  const press = async (label) => { other.sheet.element.querySelector('.hc-band [data-action="toggleMode"]').click(); await settled(() => other.sheet.element.querySelector(".lock").textContent.trim() === label); };
+  await other.sheet.render({ force: true });
+  const again = { lock: other.sheet.element.querySelector(".lock").textContent.trim(), still: null };
+  await press("Edit");
+  other.sheet.changeTab("build", "primary");
+  again.still = other.sheet.element.querySelector(".still").textContent.replaceAll(String.fromCharCode(10), " ").replace(/ +/g, " ").trim();
+  await press("Play");
+  await other.sheet.close();
+  check("a character someone else made opens locked and going to Play does not heal it; with no species the card says so", opened === "Edit" && again.lock === "Play" && again.still.includes("Speciesnot chosen") && !again.still.includes("Start playing")
+    && other._source.system.hp.value === 10 && other.system.hpMax.total === 30, { opened, again, hp: other._source.system.hp.value });
+  check("with a class it opens where it was left, in Play mode", sheet2.tabGroups.primary === "play" && find('[data-action="toggleMode"]').textContent.trim() === "Play");
   await sheet2.close();
 }
 

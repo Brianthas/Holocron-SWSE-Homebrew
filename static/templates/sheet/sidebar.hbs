@@ -2,7 +2,7 @@
   <div class="portrait-wrap"><img class="portrait" data-shape="{{portraitShape}}" src="{{img}}" alt="{{name}}" data-edit="img" data-action="editImage"></div>
 
   <div class="block" data-resource="hp">
-    <div class="row"><span class="label">Hit points</span><span class="state {{hp.state}}">{{hp.stateLabel}}</span></div>
+    <div class="row"><span class="label">Hit points</span>{{#if hp.max}}<span class="state {{hp.state}}">{{hp.stateLabel}}</span>{{/if}}</div>
     <div class="hp-row">
       <span class="hp-value"><input class="hp-input num" type="text" value="{{hp.value}}" inputmode="numeric"
         aria-label="Current hit points: type a total, or -5 / +3" {{#unless editable}}disabled{{/unless}}>

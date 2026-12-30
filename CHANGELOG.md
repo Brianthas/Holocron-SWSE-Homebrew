@@ -4,6 +4,15 @@
 
 - Characters made in v0.0.1 keep their feats and talents as they were then, without the new effects and choices below. Make
   them again.
+- Making a character: Build starts with a Species and class card, above the ability scores. Level 1 is a click on Jedi, Noble,
+  Smuggler or Soldier, and starts with full hit points. Under it the card lists what is still to choose. Change class takes
+  the class off again with the feat it started with. Level up is on this card too.
+- A new character opens on Build in Edit mode. Start playing locks it, fills its hit points and opens Play.
+- A character without a class is level 1 and no longer reads Staggered.
+- Removing a class's only level takes the class off. It stayed, and taking the class again added a second one.
+- The Species compendium in the browser says what each droid Degree is built for: Medical and science, Repair and technical,
+  Protocol and service, Combat, Labor. Each has a new picture. A droid's own Degree is marked in the talent browser, where it
+  comes first, and in Build's tree list.
 - Droid characters: the Species compendium has the five Degrees, 1st to 5th. Each is Small, Medium or Large, chosen on the sheet,
   with +2 to one ability as every species has, Dexterity included for a Small droid.
 - A Killik's size can be picked, on Build in Edit mode. The sheet asked for it and had no control for it.

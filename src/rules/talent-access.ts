@@ -12,6 +12,8 @@ export interface AccessInput {
   classes: readonly { name: string; trees: readonly string[] }[];
   forceSensitive: boolean;
   droid: boolean;
+  /** A droid's own Degree, whose tree is marked among the five; "" for anyone else. */
+  degree: string;
   tradition: string;
   traditionTree: string;
   added: readonly string[];

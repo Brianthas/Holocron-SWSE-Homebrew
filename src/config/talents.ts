@@ -1,3 +1,5 @@
+import { DROID_DEGREES } from "./droids.ts";
+
 /** The trees Force Sensitivity grants: the general Force talent trees (rulings.md, Talent trees). */
 export const FORCE_SENSITIVITY_TREES = ["Alter", "Control", "Dark Side", "Guardian Spirit", "Light Side", "Sense"] as const;
 
@@ -17,7 +19,7 @@ export const CLASS_ABILITY_TREES = { Agent: "Agent Abilities", Engineer: "Engine
 export const classAbilityTree = (cls: string): string | null => (Object.hasOwn(CLASS_ABILITY_TREES, cls) ? CLASS_ABILITY_TREES[cls as keyof typeof CLASS_ABILITY_TREES] : null);
 
 /** "Droids can select from all Droid-Degree talent trees as long as it makes sense for their design and character" (droids page, Talent Trees). */
-export const DROID_DEGREE_TREES = ["1st-Degree Droid", "2nd-Degree Droid", "3rd-Degree Droid", "4th-Degree Droid", "5th-Degree Droid"] as const;
+export const DROID_DEGREE_TREES: readonly string[] = Object.keys(DROID_DEGREES);
 
 /** The Jedi trees another tradition replaces; Lightsaber Combat stays with every Jedi (rulings.md, Talent trees). */
 export const JEDI_ORDER_TREES = ["Jedi Consular", "Jedi Guardian", "Jedi Sentinel"] as const;

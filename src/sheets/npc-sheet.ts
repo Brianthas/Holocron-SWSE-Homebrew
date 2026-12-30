@@ -25,7 +25,7 @@ import { pointBuySpent } from "../rules/build.ts";
 import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, npcPointBuy, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
 import { cannotWind } from "../rules/conditions.ts";
-import { addItem, grantStartingFeat } from "./add-item.ts";
+import { addItem, grantStartingFeat, removeClasses } from "./add-item.ts";
 import { armorInfo } from "./armor-info.ts";
 import { attackButton, damageButton, redrawAttacks } from "./attack-buttons.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
@@ -425,15 +425,14 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
   async #setLevels(levels: { class: string }[]): Promise<void> {
     await this.#actor.update({ "system.progression": levels } as never);
     const gone = this.actor.items.filter((i) => i.type === "class" && !levels.some((l) => l.class === i.id)).map((i) => i.id ?? "");
-    const feats = this.actor.items.filter((i) => gone.includes(i.getFlag("holocron", "fromClass") ?? "")).map((i) => i.id ?? "");
-    if (gone.length) await this.actor.deleteEmbeddedDocuments("Item", [...gone, ...feats]);
+    await removeClasses(this.#actor, gone);
   }
 
   /** Puts a class on, and the feat a base class starts with. Its id. */
   async #createClass(source: Item_): Promise<string> {
     const [created] = await this.actor.createEmbeddedDocuments("Item", [source.toObject() as never]);
     const id = created?.id ?? "";
-    await grantStartingFeat(this.#actor, id, true);
+    await grantStartingFeat(this.#actor, id);
     return id;
   }
 

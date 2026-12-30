@@ -92,7 +92,6 @@
   .hc-sidebar .block { display: grid; gap: 6px; }
   .hc-sidebar .block + .block { border-top: 1px solid var(--hc-border); padding-top: 10px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .row .species { display: flex; align-items: center; gap: 8px; }
   .hp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .hp-value { font: 700 26px/1 var(--hc-font-num); }
   .hp-value small { font-size: 14px; color: var(--hc-muted); font-weight: 500; }
@@ -346,7 +345,55 @@
   .empty-note { font-size: 13px; color: var(--hc-muted); padding: 8px 6px; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; align-items: start; }
   // The ability table with its steppers needs more than half the panel; mockup 1's half-width card overflowed.
-  .card[data-card="abilities"] { grid-column: 1 / -1; }
+  .card:is([data-card="abilities"], [data-card="identity"]) { grid-column: 1 / -1; }
+  // Build's top card: the species on the left, the class on the right, what is still to choose under both.
+  .who {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px 18px;
+
+    > div { min-width: 0; display: grid; gap: 6px; align-content: start; }
+    b { font: 700 16px var(--hc-font-display); }
+    .species { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .species .item-img { width: 92px; height: 92px; border-radius: 8px; &.none { opacity: 0.35; background: var(--hc-raised); } }
+    .species .hint { margin: 3px 0; }
+    .who-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .degree { font-weight: 600; font-size: 13px; }
+    .class-now { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: center; }
+    .class-now .item-img { width: 52px; height: 52px; border-radius: 6px; }
+    .btns { justify-content: flex-start; }
+    .minseg.unset { border-color: var(--hc-accent); }
+  }
+  .first-classes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    button {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 9px;
+      align-items: center;
+      width: auto;
+      height: auto;
+      padding: 6px 8px;
+      text-align: left;
+      white-space: normal;
+      color: var(--hc-text);
+      background: var(--hc-raised);
+      border: 1px solid var(--hc-border);
+      border-radius: 6px;
+      cursor: pointer;
+
+      &:hover { border-color: var(--hc-accent); background: var(--hc-accent-soft); }
+    }
+    .item-img { width: 40px; height: 40px; }
+    b { display: block; font-size: 14px; }
+    small { display: block; font: 400 11.5px / 1.25 var(--hc-font-body); color: var(--hc-muted); }
+  }
+  .still { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; &:empty { display: none; } .btn.primary { margin-left: auto; } }
+  button.slot:not(.empty) { flex: none; width: auto; min-height: 0; line-height: inherit; color: var(--hc-text); cursor: pointer; }
+  .slot .over { color: var(--hc-failure); }
   .card {
     background: var(--hc-surface);
     border: 1px solid var(--hc-border);
@@ -546,9 +593,10 @@
     cursor: pointer;
     font-weight: 600;
   }
-  .levelup-row { background: var(--hc-accent-soft); border-radius: 6px; padding: 8px; }
+  .levelup-row { grid-template-columns: minmax(0, 1fr); gap: 6px; background: var(--hc-accent-soft); border: 0; border-radius: 6px; padding: 8px; }
   select.level-class {
     width: auto;
+    max-width: 100%;
     background: var(--hc-raised);
     color: var(--hc-text);
     border: 1px solid var(--hc-border);
@@ -658,6 +706,7 @@
     border: 1px solid var(--hc-border);
 
     &.hand { border-color: var(--hc-warn); }
+    &.own { background: var(--hc-accent); border-color: var(--hc-accent); color: var(--hc-on-accent); font-weight: 600; button, button:hover { color: inherit; } i { font-size: 10px; } }
     &.removed { text-decoration: line-through; opacity: 0.6; }
     button { flex: none; width: auto; min-height: 0; border: 0; background: none; color: var(--hc-muted); cursor: pointer; padding: 0 2px; font-size: 12px; line-height: 1; }
     button:hover { color: var(--hc-text); }

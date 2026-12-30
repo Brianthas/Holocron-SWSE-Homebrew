@@ -1,4 +1,4 @@
-/* global game, foundry, Actor, Event, MessageChannel, __PACK_DOCS__ */
+/* global game, foundry, Actor, MessageChannel, __PACK_DOCS__ */
 // Converted species on characters, read off the rendered sheet. The species are the converter's own
 // files in packs/_source.
 // pack-docs: species/human, species/jawa, species/hutt, species/killik, species/bothan, species/balosar, species/amani, species/taung, species/2nd-degree-droid
@@ -121,10 +121,10 @@ check("it counts as a droid, for damage and for the talent trees; a Jawa does no
   const sheet = actor.sheet, q = (s) => sheet.element?.querySelector(s);
   await sheet.render({ force: true });
   sheet.changeTab("build", "primary");
-  const noSize = !q('select[name="system.speciesSize"]');
+  const noSize = !q('[data-action="pickSize"]');
   q('[data-action="toggleMode"]').click();
   await until(() => q('[data-action="browse"][data-target="species"]'));
-  const humanSize = !q('select[name="system.speciesSize"]');
+  const humanSize = !q('[data-action="pickSize"]');
   q('[data-action="browse"][data-target="species"]').click();
   const app = () => [...foundry.applications.instances.values()].find((a) => a.constructor.name === "CompendiumBrowser" || a.element?.querySelector?.(".cb-count"));
   await until(() => app()?.element?.querySelector(".result-row"));
@@ -133,19 +133,20 @@ check("it counts as a droid, for damage and for the talent trees; a Jawa does no
   await until(() => app().element.querySelectorAll(".result-row").length === 5);
   const listed = app().element.querySelectorAll(".result-row").length;
   app().element.querySelector(`[data-action="add"][data-uuid="${pack.index.getName("3rd-Degree Droid").uuid}"]`).click();
-  await until(() => q('select[name="system.speciesSize"]'));
-  const select = q('select[name="system.speciesSize"]'), offered = [...select.options].map((o) => o.textContent.trim());
-  select.value = "small";
-  select.dispatchEvent(new Event("change", { bubbles: true }));
-  await until(() => actor.system.size === "small" && q('select[name="system.speciesSize"]')?.value === "small" && !q('[data-action="speciesPick"][data-ability="dex"]')?.disabled);
+  await until(() => q('[data-action="pickSize"]'));
+  const buttons = [...sheet.element.querySelectorAll('[data-action="pickSize"]')], offered = buttons.map((b) => b.textContent.trim()), unpicked = buttons.every((b) => b.getAttribute("aria-pressed") === "false");
+  const card = q('[data-card="identity"]').textContent;
+  check("the species card names a droid's job, its Degree and what it suits", card.includes("Protocol and service droid") && card.includes("3rd-Degree Droid") && card.includes("Suits CHA"), { card: card.replace(/ +/g, " ").slice(0, 300) });
+  q('[data-action="pickSize"][data-size="small"]').click();
+  await until(() => actor.system.size === "small" && q('[data-action="pickSize"][data-size="small"]')?.getAttribute("aria-pressed") === "true" && !q('[data-action="speciesPick"][data-ability="dex"]')?.disabled);
   q('[data-action="speciesPick"][data-ability="dex"]').click();
   await until(() => actor.system.scores.dex.value === 14);
   const made = { species: actor.items.find((i) => i.type === "species").name, size: actor.system.size, dex: actor.system.scores.dex.value, str: actor.system.scores.str.value, problems: [...actor.system.problems] };
   q('[data-action="toggleMode"]').click();
-  await until(() => !q('select[name="system.speciesSize"]'));
+  await until(() => !q('[data-action="pickSize"]'));
   const line = [...sheet.element.querySelectorAll('[data-card="identity"] .row')].map((r) => r.textContent.trim().replace(/ +/g, " ")).find((r) => r.startsWith("Size"))?.split(" ").filter(Boolean).join(" ");
   check("on the sheet: the Droid filter lists five, Add takes the 3rd-Degree Droid, Size offers Small, Medium and Large and asks until one is picked, +2 goes on DEX, and Play shows the size; a Human has no Size row",
-    noSize && humanSize && listed === 5 && offered.join() === "Choose one,Small,Medium,Large" && made.species === "3rd-Degree Droid" && made.size === "small" && made.dex === 14 && made.str === 8 && !made.problems.some((p) => /size/.test(p)) && /Size\s*Small/.test(line ?? ""), { noSize, humanSize, listed, offered, made, line });
+    noSize && humanSize && listed === 5 && unpicked && offered.join() === "Small,Medium,Large" && made.species === "3rd-Degree Droid" && made.size === "small" && made.dex === 14 && made.str === 8 && !made.problems.some((p) => /size/.test(p)) && /Size\s*Small/.test(line ?? ""), { noSize, humanSize, listed, offered, unpicked, made, line });
   await sheet.close();
 }
 

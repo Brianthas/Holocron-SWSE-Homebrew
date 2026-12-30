@@ -1,5 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { BASE_CLASS_LINES } from "../src/config/classes.ts";
+import { DROID_DEGREES } from "../src/config/droids.ts";
 import { classFacts, droidSystemFacts, featureFacts, speciesFacts, type ClassFields, type DroidSystemFields, type FeatureFields, type SpeciesFields } from "../src/rules/records.ts";
 import type { ItemFact } from "../src/rules/armor.ts";
 
@@ -43,7 +45,12 @@ it("a droid system's price is credits, a printed formula, or left out", () => {
 it("the five droid Degrees are Small, Medium or Large by choice, speak Binary, and have no rarity", () => {
   const droids = Object.entries(species).filter(([, s]) => s.droid);
   expect(droids.map(([name]) => name)).toEqual(["1st", "2nd", "3rd", "4th", "5th"].map((n) => `${n}-Degree Droid`));
-  for (const [name, s] of droids) expect(lines(speciesFacts(name, s)).slice(0, 2)).toEqual(["Size: Small, medium or large, chosen when the character is made", "Speaks: Binary"]);
+  for (const [name, s] of droids) expect(lines(speciesFacts(name, s)).slice(1, 3)).toEqual(["Size: Small, medium or large, chosen when the character is made", "Speaks: Binary"]);
+});
+
+it("every droid species has its job, and every base class its line", () => {
+  expect(Object.keys(DROID_DEGREES)).toEqual(Object.entries(species).filter(([, s]) => s.droid).map(([name]) => name).sort());
+  expect(Object.keys(BASE_CLASS_LINES)).toEqual(Object.entries(classes).filter(([, c]) => c.category === "base").map(([name]) => name).sort());
 });
 
 it("every species, class, droid system and Force feature reads without a gap", () => {
