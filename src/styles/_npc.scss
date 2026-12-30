@@ -164,7 +164,7 @@
   }
   .meter { height: 7px; border-radius: 4px; background: var(--hc-raised); overflow: hidden; }
   .meter i { display: block; height: 100%; background: var(--hc-success); }
-  .state { margin-left: auto; font: 600 12px var(--hc-font-display); color: var(--hc-success); &.staggered { color: var(--hc-warn); } &.dying, &.dead { color: var(--hc-failure); } }
+  .state { margin-left: auto; font: 600 12px var(--hc-font-display); color: var(--hc-success); &.staggered, &.unconscious { color: var(--hc-warn); } &.dying, &.dead { color: var(--hc-failure); } }
   .defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 8px; }
   .def {
     text-align: center;

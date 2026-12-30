@@ -3,7 +3,7 @@ import type { CharacterModel } from "../data/actor/character.ts";
 import { isStatted } from "../data/actor/kinds.ts";
 import type { NpcModel } from "../data/actor/npc.ts";
 import { hitsSquare, SQUARE_DC } from "../rules/area.ts";
-import { damageFor, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
+import { damageFor, knocksOut, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
 import { denialExtends, denialOffer, denyDexterity, extendDenial } from "./against.ts";
 import { groupLabel, rollDamage, totalAgainst, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
 import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
@@ -68,7 +68,7 @@ function targetInfo(actor: Actor.Implementation | null): TargetInfo {
 
 const chipsHtml = (chips: Chip[]) => chips.map((c) => `<span class="dchip${c.immune ? " immune" : ""}">${escape(c.text)}</span>`).join("");
 const chipsLine = (chips: string) => (chips ? `<div class="chips-line">${chips}</div>` : "");
-const tookHtml = (a: Applied) => `<span class="dchip took">Took ${a.n}${game.user.isGM ? `<span class="gm-only"> (HP ${a.hpBefore} to ${a.hpAfter})</span>` : ""}</span>`;
+const tookHtml = (a: Applied) => `<span class="dchip took">Took ${a.fromHp + a.fromTemp}${game.user.isGM ? `<span class="gm-only"> (HP ${a.hpBefore} to ${a.hpAfter})</span>` : ""}</span>${a.out ? '<span class="dchip">Knocked out</span>' : ""}`;
 const rollOf = (flag: DamageFlag) => ({ total: flag.total, before: flag.before, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss });
 
 const targetHtml = (t: Judged, button = "") =>
@@ -144,19 +144,19 @@ function damageFace(message: ChatMessage.Implementation, flag: DamageFlag): Face
 }
 
 /** Damage off temporary hit points first, then hit points (rules/damage.ts takeDamage). */
-async function take(actor: Actor.Implementation, n: number, uuid: string, name: string, how: Outcome): Promise<Applied> {
-  const { hp, dying } = actor.system as CharacterModel, before = { ...dying };
-  const t = takeDamage(hp.value, hp.temp, n);
-  await actor.update({ system: { hp: { value: t.hp, temp: t.temp } } } as never);
-  return { uuid, name, n, fromHp: t.fromHp, fromTemp: t.fromTemp, hpBefore: hp.value, hpAfter: t.hp, how, dying: before };
+async function take(actor: Actor.Implementation, n: number, type: string, uuid: string, name: string, how: Outcome): Promise<Applied> {
+  const { hp, dying, knockedOut } = actor.system as CharacterModel, before = { ...dying };
+  const t = takeDamage(hp.value, hp.temp, n, knocksOut(type));
+  await actor.update({ system: { hp: { value: t.hp, temp: t.temp }, ...(t.out ? { knockedOut: true } : {}) } } as never);
+  return { uuid, name, n, fromHp: t.fromHp, fromTemp: t.fromTemp, hpBefore: hp.value, hpAfter: t.hp, how, dying: before, wasOut: knockedOut, out: t.out };
 }
 
-/** Not healing: Dying goes back to what it was, with the hit points. */
+/** Not healing: Dying and being knocked out go back to what they were, with the hit points. */
 async function giveBack(a: Applied): Promise<void> {
   const actor = actorOf(a.uuid);
   if (!isStatted(actor)) return;
   const { hp, dying } = actor.system as CharacterModel;
-  await actor.update({ system: { hp: { value: hp.value + a.fromHp, temp: hp.temp + a.fromTemp }, dying: { ...a.dying ?? dying } } } as never);
+  await actor.update({ system: { hp: { value: hp.value + a.fromHp, temp: hp.temp + a.fromTemp }, dying: { ...a.dying ?? dying }, knockedOut: a.wasOut ?? false } } as never);
 }
 
 async function onDamageAction(message: ChatMessage.Implementation, flag: DamageFlag, action: string, button: HTMLElement): Promise<void> {
@@ -168,7 +168,7 @@ async function onDamageAction(message: ChatMessage.Implementation, flag: DamageF
     if (!t || !isStatted(actor) || applied.some((a) => a.uuid === uuid)) return;
     const outcome = rowOutcome(flag, t);
     const n = damageFor(targetInfo(actor), outcome, roll).n;
-    if (n > 0) applied.push(await take(actor, n, uuid, t.name, outcome));
+    if (n > 0) applied.push(await take(actor, n, roll.type, uuid, t.name, outcome));
   };
   if (action === "apply") await applyRow(button.dataset["uuid"] ?? "");
   else if (action === "apply-all") for (const t of flag.targets) await applyRow(t.uuid);
@@ -184,7 +184,7 @@ async function onDamageAction(message: ChatMessage.Implementation, flag: DamageF
     if (!token || !isStatted(actor) || flag.selected) return;
     const how = button.dataset["how"] === "half" ? "half" : "selected";
     const n = damageFor(targetInfo(actor), how, roll).n;
-    const selected = await take(actor, n, token.document.uuid ?? "", token.name ?? actor.name, how);
+    const selected = await take(actor, n, roll.type, token.document.uuid ?? "", token.name ?? actor.name, how);
     await message.update({ "flags.holocron.damage.selected": selected } as never);
     return;
   } else if (action === "undo-selected") {

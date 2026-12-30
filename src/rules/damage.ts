@@ -100,10 +100,14 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
 
 /**
  * Damage taken: temporary hit points absorb it first (rulings.md, Hit points and healing), the rest
- * comes off hit points, which may go below 0 (Dying, then Dead below minus the maximum; Death).
+ * comes off hit points, which may go below 0 (Dying, then Dead below minus the maximum; Death). With
+ * `knocks` it stops at 0, where it knocks the target out, and takes nothing from one already below.
  */
-export function takeDamage(hp: number, temp: number, n: number): { hp: number; temp: number; fromTemp: number; fromHp: number } {
-  const fromTemp = Math.min(Math.max(temp, 0), n);
-  const fromHp = n - fromTemp;
-  return { hp: hp - fromHp, temp: temp - fromTemp, fromTemp, fromHp };
+export function takeDamage(hp: number, temp: number, n: number, knocks = false): { hp: number; temp: number; fromTemp: number; fromHp: number; out: boolean } {
+  const fromTemp = Math.min(Math.max(temp, 0), n), rest = n - fromTemp;
+  const fromHp = knocks ? Math.min(rest, Math.max(hp, 0)) : rest;
+  return { hp: hp - fromHp, temp: temp - fromTemp, fromTemp, fromHp, out: knocks && rest > 0 && hp >= 0 && hp === fromHp };
 }
+
+/** Whether damage of this type knocks out in place of killing: Stun a person, Ion a droid (rulings.md, Combat). Each does nothing to the other. */
+export const knocksOut = (type: string): boolean => type === "Stun" || type === "Ion";

@@ -222,8 +222,9 @@ export function registerKinetic(): void {
   on("updateActor", (actor: Owner, _changed: unknown, options: HpOptions) => {
     if (!kineticOf(actor)) return;
     const { hpState } = statsOf(actor);
-    if (hpState === "dying" || hpState === "dead") {
-      if (clears(actor)) void endKinetic(actor, `${actor.name} is ${hpState === "dying" ? "Dying" : "Dead"}.`);
+    const down = { unconscious: "Unconscious", dying: "Dying", dead: "Dead" }[hpState as string];
+    if (down) {
+      if (clears(actor)) void endKinetic(actor, `${actor.name} is ${down}.`);
     } else if (options.holocron?.hpLost && answers(actor)) void ask(actor, `Took ${options.holocron.hpLost} damage: keep Kinetic Combat up?`, { damage: options.holocron.hpLost });
   });
   on("combatTurnChange", (combat: Combat.Implementation, previous: { round: number | null; turn: number | null }, current: { round: number | null; turn: number | null; combatantId?: string | null }) => {

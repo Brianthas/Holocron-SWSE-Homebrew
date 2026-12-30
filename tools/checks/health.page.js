@@ -45,8 +45,8 @@ const before = game.scenes.viewed?.id;
 const module = game.modules.get("healthEstimate");
 const shown = module?.active ? game.settings.get("healthEstimate", "display") : null;
 try {
-  check("the Health Estimate module is switched on, and its list ends with one label each for Staggered, Dying and Dead",
-    module?.active && JSON.stringify(game.settings.get("healthEstimate", "core.estimations").slice(-3).map((t) => [[...t.statusEffects].join(), t.estimates.map((e) => e.label).join()])) === '[["staggered","Staggered"],["dying","Dying"],["dead","Dead"]]',
+  check("the Health Estimate module is switched on, and its list ends with one label each for Staggered, Unconscious, Dying and Dead",
+    module?.active && JSON.stringify(game.settings.get("healthEstimate", "core.estimations").slice(-4).map((t) => [[...t.statusEffects].join(), t.estimates.map((e) => e.label).join()])) === '[["staggered","Staggered"],["unconscious","Unconscious"],["dying","Dying"],["dead","Dead"]]',
     { active: module?.active, version: module?.version });
   if (!module?.active) return JSON.stringify({ world: game.world.id, build: globalThis.CONFIG.HOLOCRON.buildId, results });
   if (shown !== "always") await game.settings.set("healthEstimate", "display", "always");

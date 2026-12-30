@@ -209,6 +209,57 @@ try {
     && el.querySelector('button[data-hc="apply-all"]'),
     { total: g, rows: r });
 
+  // Stun knocks people out at 0 hit points and Ion droids, where other damage goes below 0 (rulings.md, Combat).
+  {
+  const state = (a) => [a.system.hp.value, a.system.hpState, a.effects.filter((e) => e.getFlag("holocron", "hpState")).map((e) => [...e.statuses].join()).join()].join("/");
+  const turns = (a, want) => { const end = Date.now() + 5000; return (async () => { while (state(a) !== want && Date.now() < end) await tick(); return state(a); })(); };
+  const rowButton = (a, act) => `button[data-hc="${act}"][data-uuid="${tokenOf(a).document.uuid}"]`;
+  const onScout = async (act) => { el = await shown(d2); await press(el, rowButton(scout, act)); el = await shown(d2); return rows(el)[1]; };
+  await scout.update({ "system.hp.value": 3 });
+  const outRow = await onScout("apply"), out = await turns(scout, "0/unconscious/unconscious");
+  const lying = ["prone", "helpless"].every((id) => scout.system.conditions.has(id)), drawn = tokenOf(scout).document.actor.statuses.has("unconscious");
+  const backRow = await onScout("undo"), back = await turns(scout, "3/healthy/");
+  check(`${g} Stun on 3 hit points stops at 0 and knocks out: Unconscious, prone and helpless, on the token too; the row says so, and Undo wakes them at 3`,
+    out === "0/unconscious/unconscious" && lying && drawn && outRow.chips.includes("Knocked out") && outRow.chips.some((c) => c.startsWith("Took 3")) && back === "3/healthy/" && backRow.button === "Apply", { out, outRow, back, backRow });
+  await onScout("apply");
+  const again = await turns(scout, "0/unconscious/unconscious");
+  await scout.update({ "system.hp.value": 2 });
+  const woken = await turns(scout, "2/healthy/");
+  await scout.update({ "system.hp.value": 0 });
+  const standing = await turns(scout, "0/staggered/staggered");
+  await scout.update({ "system.knockedOut": true });
+  const held = await turns(scout, "0/unconscious/unconscious");
+  await scout.toggleStatusEffect("unconscious", { active: false });
+  const byHand = await turns(scout, "0/staggered/staggered");
+  await scout.update({ "system.knockedOut": true });
+  await scout.update({ "system.hp.value": -4 });
+  const worse = await turns(scout, "-4/dying/dying");
+  check("healing wakes them, and 0 hit points afterwards is Staggered; Unconscious taken off by hand leaves Staggered; other damage makes them Dying",
+    again === "0/unconscious/unconscious" && held === again && woken === "2/healthy/" && standing === "0/staggered/staggered" && byHand === standing && worse === "-4/dying/dying", { again, held, woken, standing, byHand, worse });
+  await onScout("undo");
+  await scout.update({ "system.hp.value": -4 });
+  await scout.update({ "system.dying": { rounds: 1, healed: false, damaged: false } });
+  await onScout("apply");
+  const still = [state(scout), scout.system.dying.rounds, scout.system.dying.damaged].join();
+  check("Stun does nothing more to one who is Dying: no hit points, and not damaged for the next roll", still === "-4/dying/dying,1,false", { still });
+  await onScout("undo");
+  await scout.update({ "system.hp.value": 25 });
+
+  const [ion] = await attacker.createEmbeddedDocuments("Item", [{ name: "Ion Pistol", type: "weapon", system: { category: "ranged", group: "pistols", damage: "9d6", damageTypes: ["Ion"] } }]);
+  target(droid, scout);
+  for (const end = Date.now() + 5000; !weaponRow("Ion Pistol") && Date.now() < end;) await tick();
+  const a3 = await attack("Ion Pistol", 19);
+  const d3 = await press(a3.el, 'button[data-hc="damage"]', "createChatMessage");
+  el = await shown(d3);
+  const ionRows = rows(el), model = tokenOf(droid).document.actor;
+  await model.update({ "system.hp.value": 4 });
+  await press(el, rowButton(droid, "apply"));
+  const shut = await turns(model, "0/unconscious/unconscious");
+  check("Ion knocks a droid out at 0 the same way, on its own token, and does nothing to a person", shut === "0/unconscious/unconscious" && droid.system.hp.value === 20 && ionRows[1].n === "0" && ionRows[1].chips.includes("Organic: immune to Ion"), { shut, base: droid.system.hp.value, ionRows });
+  await model.update({ "system.hp.value": 20 });
+  await ion.delete();
+  }
+
   // The card's look: its head, and the list a click opens.
   target(trooper);
   const look = await attack("Lightsaber", reflex(trooper) - saberBonus);

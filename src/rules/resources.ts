@@ -48,16 +48,16 @@ export function hitPointMax({ firstLevel, firstLabel, laterRolls, conMod, bonuse
   ]);
 }
 
-export type HpState = "healthy" | "staggered" | "dying" | "dead";
+export type HpState = "healthy" | "staggered" | "unconscious" | "dying" | "dead";
 
 /**
  * Staggered "when at exactly 0 HP" (episode-vii, Healing); dying below 0, down to and including minus `most`;
  * dead below that (rulings.md, Hit points and healing: Death). `most` is the maximum with a heroic class, and
- * 0 without one, which leaves no Dying.
+ * 0 without one, which leaves no Dying. `knockedOut`: Unconscious at 0, from Stun or Ion damage.
  */
-export function hpState(value: number, most: number): HpState {
+export function hpState(value: number, most: number, knockedOut = false): HpState {
   if (value > 0) return "healthy";
-  if (value === 0) return "staggered";
+  if (value === 0) return knockedOut ? "unconscious" : "staggered";
   return value < -most ? "dead" : "dying";
 }
 

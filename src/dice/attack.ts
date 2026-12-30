@@ -83,8 +83,8 @@ export interface StrikeFlag {
 /** One row of a damage card: a target and how the card treats it. */
 export interface DamageTarget { name: string; uuid: string; outcome: Outcome }
 
-/** Damage taken through a card, so Undo can give back exactly that. `dying`: what Dying was before it (rules/dying.ts). */
-export interface Applied { uuid: string; name: string; n: number; fromHp: number; fromTemp: number; hpBefore: number; hpAfter: number; how: Outcome; dying?: Dying }
+/** Damage taken through a card, so Undo can give back exactly that. `dying` and `wasOut`: what Dying (rules/dying.ts) and being knocked out were before it. `out`: it knocked them out. */
+export interface Applied { uuid: string; name: string; n: number; fromHp: number; fromTemp: number; hpBefore: number; hpAfter: number; how: Outcome; dying?: Dying; wasOut?: boolean; out?: boolean }
 
 /** What a damage card records. `applied` holds the target rows applied; `selected` the one applied to a selected token. */
 export interface DamageFlag {

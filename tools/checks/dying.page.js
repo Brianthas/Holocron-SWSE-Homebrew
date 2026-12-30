@@ -174,6 +174,13 @@ try {
     npc.round === "Round 1 of 2" && npc.damaged === "true" && npc.base.damaged === false && stand.actor.system.hp.value === 1 && boss.system.hp.value === 10, { npc, hp: stand.actor.system.hp.value, base: boss.system.hp.value });
   await stand.actor.sheet.close({ animate: false });
   check("the token's own power bonus goes when it is Dying", raging === true && calm === false, { raging, calm });
+  await stand.actor.update({ "system.hp.value": 5 });
+  await stand.actor.effects.getName("Dark Rage +4").update({ disabled: false });
+  await stand.actor.update({ "system.hp.value": 0 });
+  const staggered = rage();
+  await stand.actor.update({ "system.knockedOut": true });
+  await until(() => rage() === false);
+  check("it stays at 0 hit points and goes when knocked out", staggered === true && rage() === false, { staggered, out: rage() });
 
   // "Dying is not Dead (yet), at least for Characters with Heroic Classes": an NPC without one is dead below 0.
   const status = (a) => a.effects.contents.filter((e) => e.getFlag("holocron", "hpState")).map((e) => [...e.statuses].join()).join();

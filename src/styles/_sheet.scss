@@ -135,7 +135,7 @@
     border: 1px solid currentColor;
 
     &.healthy { color: var(--hc-success); }
-    &.staggered { color: var(--hc-warn); }
+    &.staggered, &.unconscious { color: var(--hc-warn); }
     &.dying, &.dead { color: var(--hc-failure); }
   }
   .resource-card {

@@ -98,6 +98,17 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - Half level is added to damage on attacks.
 - **Damage order** (Bryan, 2026-09-24): damage is halved first (a miss that deals half, a partial
   Dueling Stance), then DR comes off.
+- **Stun knocks people out and Ion knocks droids out** (Bryan, 2026-12-29: "stun should knock people out, ion should knock
+  droids out"). Stun or Ion damage stops at 0 hit points and leaves the target Unconscious, a hero and an NPC alike, in
+  place of Dying or Dead. "Droids and all other non-organic targets are immune to Stun Damage. Organic targets are immune to
+  Ion Damage." (episode-vii, Weapons). My readings: one already below 0 takes nothing more from it; one at exactly 0 is
+  knocked out by any of it that reaches hit points; being knocked out ends power bonuses, Lightsaber Defense and Kinetic
+  Combat, as Dying does; any hit points above 0 wake them. Stun and Ion damage is not halved, where the core rulebook halves
+  stun damage (page 162): "improved ionize does nothing because dt and ct dont exist, there is no halved damage anymore"
+  (Bryan, 2026-12-29). My reading: that is about Stun and Ion, and a miss that deals half (see Damage order) still does.
+  The core rulebook's way to wake by oneself, "After 1 minute (10 rounds), you make a DC 10 Constitution check"
+  and "recover hit points equal to your level" (page 147), is by hand; one knocked out by stunning does not die on a failed
+  check (page 163).
 - **DR applies to every damage type, Stun included**, except what the armor names (Bryan,
   2026-09-24). Battle Armor's DR 2/Lightsabers stops everything but lightsabers. A DR written /-
   (every Beskar upgrade in the armor table) stops everything, lightsabers included.

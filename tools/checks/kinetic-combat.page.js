@@ -295,6 +295,8 @@ try {
   const ends_ = async (name, go) => { await raise(["Blue"], false); await go(); await until(() => !sabers().length && !adept.getFlag("holocron", "kinetic")); ends[name] = [sabers().length, Boolean(adept.getFlag("holocron", "kinetic"))]; };
   await ends_("0 hit points keeps it", async () => { await adept.update({ "system.hp.value": 0 }); ends.zero = sabers().length; await adept.update({ "system.hp.value": -1 }); });
   await adept.update({ "system.hp.value": 40 });
+  await ends_("knocked out", () => adept.update({ "system.hp.value": 0, "system.knockedOut": true }));
+  await adept.update({ "system.hp.value": 40 });
   await ends_("combat", () => combat.delete());
   await ends_("dismissed", async () => press(win(), "dismiss"));
   await ends_("token", () => me.delete());
@@ -304,7 +306,7 @@ try {
   await item("Spare").delete();
   await until(() => !sabers().length && !adept.getFlag("holocron", "kinetic"));
   ends.item = [sabers().length, Boolean(adept.getFlag("holocron", "kinetic"))];
-  check("it ends when the character is Dying, not at 0 hit points, and with the combat, Dismiss, the character's token and the Lightsaber", ends.zero === 1 && Object.entries(ends).every(([k, v]) => k === "zero" || same(v, [0, false])), ends);
+  check("it ends when the character is Dying or knocked out, not at 0 hit points, and with the combat, Dismiss, the character's token and the Lightsaber", ends.zero === 1 && Object.entries(ends).every(([k, v]) => k === "zero" || same(v, [0, false])), ends);
 
   // The general switch: melee attacks only, and gone with the setting.
   await sheet.render({ force: true });

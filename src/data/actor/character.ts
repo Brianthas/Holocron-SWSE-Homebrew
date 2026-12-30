@@ -68,6 +68,8 @@ export function characterSchema() {
       Object.fromEntries(SKILL_KEYS.map((key) => [key, trained()])) as Record<SkillKey, ReturnType<typeof trained>>,
     ),
     hp: new fields.SchemaField({ value: int(0), temp: int(0, 0) }),
+    /** Knocked out by Stun or Ion damage: Unconscious while at 0 hit points. */
+    knockedOut: new fields.BooleanField({ initial: false }),
     /** The rolls of a Dying character (rules/dying.ts). */
     dying: new fields.SchemaField({
       rounds: int(0, 0),
@@ -588,7 +590,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const items = this.parent.items;
     const first = this.firstClass;
     this.hpMax = this.settled("hp", this.hitPoints());
-    this.hpState = hpState(this.hp.value, this.mostBelowZero());
+    this.hpState = hpState(this.hp.value, this.mostBelowZero(), this.knockedOut);
     this.hpStatus = this.hpMax.total > 0 && this.hpState !== "healthy" ? this.hpState : null;
     this.conditions = this.conditionsNow();
 

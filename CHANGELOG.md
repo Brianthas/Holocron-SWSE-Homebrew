@@ -7,6 +7,9 @@
   point. Healed gives advantage and Damaged disadvantage. Both follow the hit points and can be clicked. Treat Injury at
   DC 15, Mechanics on a droid, rolls at once and gives advantage until damaged. Out of rounds, the card says the
   character dies; the GM sets Dead. Dropping below 0 switches off the character's power bonuses and Lightsaber Defense.
+- Stun damage knocks people out, and Ion damage droids. It stops at 0 hit points and leaves them Unconscious, in place of
+  Dying or Dead. Any healing wakes them, and so does taking Unconscious off the token. The damage card says Knocked out,
+  and its Undo takes that back too. With the Health Estimate module, the token's label is Unconscious.
 - An NPC without class levels (nonheroic, beast or droid) is Dead below 0 hit points and is never Dying. Those already there
   change on the next start.
 - The Agent's, Engineer's and Operative's class abilities are in the Talents compendium as a tree for each class: Create

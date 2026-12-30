@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attackOutcome, damageFor, isCritical, marginText, takeDamage, type DamageRoll, type DamageTarget } from "../src/rules/damage.ts";
+import { attackOutcome, damageFor, isCritical, knocksOut, marginText, takeDamage, type DamageRoll, type DamageTarget } from "../src/rules/damage.ts";
 
 // Mockup 2's sample cards: Battle Armor DR 2/Lightsabers (episode-vii armor table).
 const trooper: DamageTarget = { organic: true, armor: { name: "Battle Armor", dr: 2, bypass: "lightsabers" } };
@@ -98,8 +98,19 @@ describe("damage per target (mockup 2; rulings.md, Combat)", () => {
 
 describe("taking damage", () => {
   it("temporary hit points go first, and hit points may go below 0", () => {
-    expect(takeDamage(12, 5, 8)).toEqual({ hp: 9, temp: 0, fromTemp: 5, fromHp: 3 });
-    expect(takeDamage(12, 5, 3)).toEqual({ hp: 12, temp: 2, fromTemp: 3, fromHp: 0 });
-    expect(takeDamage(2, 0, 10)).toEqual({ hp: -8, temp: 0, fromTemp: 0, fromHp: 10 });
+    expect(takeDamage(12, 5, 8)).toEqual({ hp: 9, temp: 0, fromTemp: 5, fromHp: 3, out: false });
+    expect(takeDamage(12, 5, 3)).toEqual({ hp: 12, temp: 2, fromTemp: 3, fromHp: 0, out: false });
+    expect(takeDamage(2, 0, 10)).toEqual({ hp: -8, temp: 0, fromTemp: 0, fromHp: 10, out: false });
+  });
+  it("Stun and Ion stop at 0 hit points and knock out there; other damage does not", () => {
+    expect(["Stun", "Ion", "Energy", "Physical", "Force"].map(knocksOut)).toEqual([true, true, false, false, false]);
+    expect(takeDamage(5, 2, 20, true)).toEqual({ hp: 0, temp: 0, fromTemp: 2, fromHp: 5, out: true });
+    expect(takeDamage(5, 0, 5, true)).toEqual({ hp: 0, temp: 0, fromTemp: 0, fromHp: 5, out: true });
+    expect(takeDamage(5, 0, 4, true)).toEqual({ hp: 1, temp: 0, fromTemp: 0, fromHp: 4, out: false });
+  });
+  it("Stun knocks out one Staggered at 0, not while temporary hit points take it all, and does nothing below 0", () => {
+    expect(takeDamage(0, 0, 3, true)).toEqual({ hp: 0, temp: 0, fromTemp: 0, fromHp: 0, out: true });
+    expect(takeDamage(0, 5, 5, true)).toEqual({ hp: 0, temp: 0, fromTemp: 5, fromHp: 0, out: false });
+    expect(takeDamage(-3, 0, 8, true)).toEqual({ hp: -3, temp: 0, fromTemp: 0, fromHp: 0, out: false });
   });
 });

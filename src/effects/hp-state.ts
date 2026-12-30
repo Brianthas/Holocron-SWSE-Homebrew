@@ -3,10 +3,10 @@ import { isStatted } from "../data/actor/kinds.ts";
 import { isWriter } from "../tokens.ts";
 
 /**
- * Staggered, Dying and Dead as statuses, kept in step with hit points (rules/resources.ts, hpState).
+ * Staggered, Unconscious, Dying and Dead as statuses, kept in step with hit points (rules/resources.ts, hpState).
  * Stored as an effect on the character, which is what core draws on the token and reads to mark a
- * combatant defeated. Dead is core's own status. The other two are not in the token's status menu,
- * since hit points set them.
+ * combatant defeated. Dead is core's own status and Unconscious a condition (config/conditions.ts). The
+ * other two are not in the token's status menu, since hit points set them.
  */
 const STATUSES = [
   { id: "staggered", name: "Staggered", img: "systems/holocron/icons/staggered.svg", hud: false },
@@ -55,10 +55,15 @@ export function registerHpStates(): void {
       if (actor && !actor.pack && isWriter(rest.at(-1) as string)) void syncHpState(actor);
     }) as never);
   for (const event of ["create", "update"]) on(`${event}Actor`, (actor: Actor.Implementation) => actor);
-  for (const event of ["create", "update", "delete"]) {
-    on(`${event}Item`, (item: Item.Implementation) => item.actor as Actor.Implementation | null);
-    on(`${event}ActiveEffect`, (effect: ActiveEffect.Implementation) => effect.actor as Actor.Implementation | null);
-  }
+  for (const event of ["create", "update", "delete"]) on(`${event}Item`, (item: Item.Implementation) => item.actor as Actor.Implementation | null);
+  for (const event of ["create", "update"]) on(`${event}ActiveEffect`, (effect: ActiveEffect.Implementation) => effect.actor as Actor.Implementation | null);
+  Hooks.on("deleteActiveEffect" as never, ((effect: ActiveEffect.Implementation, _options: object, userId: string) => {
+    const actor = effect.actor as Actor.Implementation | null;
+    if (!actor || actor.pack || !isWriter(userId)) return;
+    // Taken off by hand, from the token or the Effects tab, while still knocked out: awake at 0, which is Staggered.
+    const woken = isHpState(effect) && effect.statuses.has("unconscious") && (actor.system as CharacterModel).hpState === "unconscious";
+    void (woken ? actor.update({ system: { knockedOut: false } } as never) : syncHpState(actor));
+  }) as never);
 }
 
 /** Migrations 5 and 16: those already at 0 hit points or below get the status the rules now call for. */

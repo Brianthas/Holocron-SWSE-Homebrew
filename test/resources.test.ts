@@ -40,6 +40,10 @@ describe("HP state (episode-vii, Healing)", () => {
   it("has no Dying with nothing below 0 to be Dying in: an NPC without a heroic class", () => {
     expect([1, 0, -1, -30].map((v) => hpState(v, 0))).toEqual(["healthy", "staggered", "dead", "dead"]);
   });
+  it("is Unconscious at 0 when knocked out, and by its hit points above or below that", () => {
+    expect([1, 0, -1].map((v) => hpState(v, 30, true))).toEqual(["healthy", "unconscious", "dying"]);
+    expect(hpState(0, 0, true)).toBe("unconscious");
+  });
 });
 
 describe("healing (episode-vii, Healing)", () => {

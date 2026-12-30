@@ -67,10 +67,11 @@ export function dyingContext(actor: Actor.Implementation): object | null {
   };
 }
 
-/** Hooked to preUpdateActor: a change of hit points, made anywhere, carries what it does to Dying. */
-export function onHitPoints(actor: Actor.Implementation, changed: { system?: { hp?: { value?: unknown }; dying?: object } }): void {
+/** Hooked to preUpdateActor: a change of hit points, made anywhere, carries what it does to Dying, and ends being knocked out when it leaves 0. */
+export function onHitPoints(actor: Actor.Implementation, changed: { system?: { hp?: { value?: unknown }; dying?: object; knockedOut?: boolean } }): void {
   const hp = changed.system?.hp?.value;
   if (typeof hp !== "number" || !changed.system || changed.system.dying || !isStatted(actor)) return;
+  if (hp !== 0) changed.system.knockedOut = false;
   const { dying, hp: { value } } = systemOf(actor);
   const combat = [...game.combats ?? []].find((c) => c.started && c.combatants.some((each) => isCombatant(each, actor)));
   const next = dyingAfter(dying, value, hp, combat?.id ?? "");
@@ -79,11 +80,11 @@ export function onHitPoints(actor: Actor.Implementation, changed: { system?: { h
 
 /**
  * Hooked to updateActor, for the user who made the change: a Dying character "cannot activate or sustain any
- * abilities" (episode-vii, Healing), and neither can a dead one. Their power buffs and Lightsaber Defense are
+ * abilities" (episode-vii, Healing), and neither can one knocked out or dead. Their power buffs and Lightsaber Defense are
  * switched off, not deleted: the Effects tab turns one back on. Kinetic Combat ends itself (kinetic/power.ts).
  */
 export async function endSustained(actor: Actor.Implementation, userId: string): Promise<void> {
-  if (userId !== game.user.id || !isStatted(actor) || !["dying", "dead"].includes(systemOf(actor).hpState)) return;
+  if (userId !== game.user.id || !isStatted(actor) || !["unconscious", "dying", "dead"].includes(systemOf(actor).hpState)) return;
   const updates = sustained(actor);
   if (updates.length) await actor.updateEmbeddedDocuments("ActiveEffect", updates as never);
 }
