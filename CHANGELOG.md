@@ -7,6 +7,7 @@
 - Droid characters: the Species compendium has the five Degrees, 1st to 5th. Each is Small, Medium or Large, chosen on the sheet,
   with +2 to one ability as every species has, Dexterity included for a Small droid.
 - A Killik's size can be picked, on Build in Edit mode. The sheet asked for it and had no control for it.
+- The compendium browser shows every size a droid or a Killik can be, and lists them under each size's filter.
 - Build's +2 buttons sit beside the number they add to.
 - An Unconscious the GM put on before a knock-out comes off in one click.
 - Dying: a character below 0 hit points has a Dying card in Second Wind's place, and an NPC with class levels has it under

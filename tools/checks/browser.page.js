@@ -233,6 +233,16 @@ check("species: Denied show only with the switch (by the pack's Denied count); '
   withDenied - visible === deniedCount && visible + deniedCount === species.length && suggestion && traitRows.length > 0 && traitRows.every((t) => t.split(" · ").includes(suggestion)),
   { visible, withDenied, deniedCount, total: species.length, suggestion, rows: traitRows.length });
 await click('[data-action="clear"]');
+// A species of several sizes shows them all and is under each one's filter: the five droids and the Killik, whose own size field says Medium.
+const rowText = (name) => [...el().querySelectorAll(".result-row")].find((r) => r.textContent.includes(name))?.textContent.replace(/\s+/g, " ") ?? "";
+await tick("showDenied", null);
+await click('[data-action="tag"][data-key="size"][data-value="Large"]');
+const bySize = { droid: rowText("2nd-Degree Droid"), killik: rowText("Killik"), human: rowText("Human") };
+await click('[data-action="tag"][data-key="size"][data-value="Large"]');
+await tick("showDenied", null, false);
+check("the Large filter lists a droid and the Killik, each tagged Small, Medium and Large, and no Human",
+  [bySize.droid, bySize.killik].every((t) => /Small.*Medium.*Large/.test(t)) && bySize.human === "", bySize);
+await click('[data-action="clear"]');
 const jawaUuid = uuidOf("species", "Jawa");
 const replaced = once("deleteItem");
 const closed = once("closeCompendiumBrowser");

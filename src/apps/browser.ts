@@ -46,7 +46,8 @@ interface Data {
   armor: Row[];
   equipment: (Row & { size: string })[];
   droid: (Row & { group: string })[];
-  species: (Row & { size: string; rarity: string; droid: boolean; traits: string[] })[];
+  /** `sizes`: every size it can be; `size` is the one it is grouped under. */
+  species: (Row & { size: string; sizes: string[]; rarity: string; droid: boolean; traits: string[] })[];
   classes: { name: string; base: boolean; trees: string[] }[];
 }
 
@@ -102,7 +103,7 @@ async function loadData(): Promise<Data> {
     index("armor", []),
     index("equipment", ["system.slot"]),
     index("droid-systems", ["system.group"]),
-    index("species", ["system.size", "system.rarity", "system.droid", "system.traits"]),
+    index("species", ["system.size", "system.sizeChoices", "system.rarity", "system.droid", "system.traits"]),
     index("classes", ["system.category", "system.talentTrees"]),
   ]);
   const byName = <T extends { name: string }>(rows: T[]) => rows.sort((a, b) => a.name.localeCompare(b.name));
@@ -122,7 +123,7 @@ async function loadData(): Promise<Data> {
     equipment: byName(equipment.map((e) => ({ ...base(e), size: SLOT_LABELS[sys<SlotSize>(e, "slot", "none")] ?? "" }))),
     droid: byName(droid.map((e) => ({ ...base(e), group: DROID_SYSTEM_GROUPS[sys<DroidSystemGroupKey>(e, "group", "" as DroidSystemGroupKey)] ?? "" }))),
     species: byName(species.map((e) => ({
-      ...base(e), size: capitalise(sys(e, "size", "medium")), rarity: sys(e, "rarity", ""), droid: sys(e, "droid", false),
+      ...base(e), size: capitalise(sys(e, "size", "medium")), sizes: (sys<string[]>(e, "sizeChoices", []).length ? sys<string[]>(e, "sizeChoices", []) : [sys(e, "size", "medium")]).map(capitalise), rarity: sys(e, "rarity", ""), droid: sys(e, "droid", false),
       traits: sys<{ name: string }[]>(e, "traits", []).map((t) => t.name).filter(Boolean),
     }))),
     classes: classes.map((e) => ({ name: e.name, base: sys<string>(e, "category", "") === "base", trees: sys<string[]>(e, "talentTrees", []) })),
@@ -306,7 +307,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         .sort((a, b) => Number(b.toLowerCase().startsWith(q)) - Number(a.toLowerCase().startsWith(q)) || a.localeCompare(b)).slice(0, 8) : [];
       return {
         ...common,
-        sizes: SIZE_GROUPS.map((z) => ({ name: z, on: this.#sizes.has(z), count: pool.filter((s) => s.size === z).length })),
+        sizes: SIZE_GROUPS.map((z) => ({ name: z, on: this.#sizes.has(z), count: pool.filter((s) => s.sizes.includes(z)).length })),
         kinds: (["Living", "Droid"] as const).map((k) => ({ name: k, on: this.#kind === k, count: pool.filter((s) => s.droid === (k === "Droid")).length })),
         group: seg("speciesGroup", this.#speciesGroup, [["rarity", "Rarity"], ["size", "Size"]]),
         traitsPicked: [...this.#traits], traitQ: this.#traitQ, traitQuery: Boolean(q),
@@ -410,11 +411,11 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       group("", list.map((r) => this.#row(r, { tags: [r.group, r.size].filter((t): t is string => Boolean(t)), kind: sub })), false);
     } else {
       const current = this.#character?.items.find((i) => i.type === "species")?.name;
-      const list = this.#speciesPool(data).filter((s) => this.#match(s.name, ...s.traits) && (!this.#sizes.size || this.#sizes.has(s.size))
+      const list = this.#speciesPool(data).filter((s) => this.#match(s.name, ...s.traits) && (!this.#sizes.size || s.sizes.some((z) => this.#sizes.has(z)))
         && (!this.#kind || s.droid === (this.#kind === "Droid")) && [...this.#traits].every((t) => s.traits.includes(t)));
       const rarityLabel = (s: Data["species"][number]) => (s.droid ? "Droids" : RARITY_GROUPS.find(([k]) => k === s.rarity)?.[1] ?? "");
       const row = (s: Data["species"][number]) => this.#row(s, {
-        tags: [s.size, ...(this.#speciesGroup === "size" && !s.droid ? [rarityLabel(s)] : [])],
+        tags: [...s.sizes, ...(this.#speciesGroup === "size" && !s.droid ? [rarityLabel(s)] : [])],
         badges: s.name === current ? [{ cls: "taken", text: `${this.#character?.name}'s species` }] : [],
         line: escape(s.traits.join(" · ")), kind: "species", addable: s.name !== current,
       });
