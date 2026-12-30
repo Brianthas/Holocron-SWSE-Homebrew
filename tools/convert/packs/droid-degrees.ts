@@ -14,8 +14,8 @@ export const DROID_DEGREES: Record<string, { name: string; cls: string }> = {
   "5th-Degree Droid Model": { name: "5th-Degree Droid", cls: "Five" },
 };
 
-/** "You can choose to play a Medium or Small droid. Droids of other sizes exist, but they are controlled by the GM." (core rulebook, page 186) */
-export const DROID_SIZES = ["small", "medium"];
+/** The house size table's three: "they can be large too" (Bryan, 2026-12-29), over the core rulebook's Small or Medium (page 186). */
+export const DROID_SIZES = ["small", "medium", "large"];
 
 export interface DegreePage { role: string; text: string; examples: string; abilities: string }
 

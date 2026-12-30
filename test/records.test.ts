@@ -40,10 +40,10 @@ it("a droid system's price is credits, a printed formula, or left out", () => {
   expect(Object.values(systems).every((s) => !lines(droidSystemFacts(s)).some((l) => l.includes("undefined")))).toBe(true);
 });
 
-it("the five droid Degrees are Small or Medium by choice, speak Binary, and have no rarity", () => {
+it("the five droid Degrees are Small, Medium or Large by choice, speak Binary, and have no rarity", () => {
   const droids = Object.entries(species).filter(([, s]) => s.droid);
   expect(droids.map(([name]) => name)).toEqual(["1st", "2nd", "3rd", "4th", "5th"].map((n) => `${n}-Degree Droid`));
-  for (const [name, s] of droids) expect(lines(speciesFacts(name, s)).slice(0, 2)).toEqual(["Size: Small or medium, chosen when the character is made", "Speaks: Binary"]);
+  for (const [name, s] of droids) expect(lines(speciesFacts(name, s)).slice(0, 2)).toEqual(["Size: Small, medium or large, chosen when the character is made", "Speaks: Binary"]);
 });
 
 it("every species, class, droid system and Force feature reads without a gap", () => {

@@ -9,7 +9,8 @@
     "size": "medium",
     "sizeChoices": [
       "small",
-      "medium"
+      "medium",
+      "large"
     ],
     "rarity": "",
     "droid": true,

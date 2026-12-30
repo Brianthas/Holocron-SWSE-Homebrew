@@ -4,8 +4,8 @@
 
 - Characters made in v0.0.1 keep their feats and talents as they were then, without the new effects and choices below. Make
   them again.
-- Droid characters: the Species compendium has the five Degrees, 1st to 5th. Each is Small or Medium, chosen on the sheet, with
-  +2 to one ability as every species has, Dexterity included for a Small droid.
+- Droid characters: the Species compendium has the five Degrees, 1st to 5th. Each is Small, Medium or Large, chosen on the sheet,
+  with +2 to one ability as every species has, Dexterity included for a Small droid.
 - A Killik's size can be picked, on Build in Edit mode. The sheet asked for it and had no control for it.
 - Build's +2 buttons sit beside the number they add to.
 - An Unconscious the GM put on before a knock-out comes off in one click.
