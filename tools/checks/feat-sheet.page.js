@@ -204,8 +204,8 @@ for (const name of ["Probe Sabotage 1", "Probe Sabotage 2"]) {
 check("Malicious Glitches, any two Sabotage talents, does not count itself: unmet with one other, met with two", states.join() === "unmet,met", states);
 await glitches.close();
 const agent = await open("SpyNet Agent");
-check("SpyNet Agent, \"Bothan, or two talents\", is left for the player to check: no tick, no cross, no warning",
-  lines(agent, "prerequisites")[0]?.state === "unread" && !agent.element.querySelector(".warn") && squash(block(agent, "prerequisites")).includes("for you to check"), lines(agent, "prerequisites"));
+check("SpyNet Agent, \"Bothan, or two talents\", is not met by a character that is neither",
+  lines(agent, "prerequisites")[0]?.state === "unmet", lines(agent, "prerequisites"));
 await agent.close();
 const stance = await open("Dueling Stance");
 check("Dueling Stance says what the system does for it, in place of the no-bonus line", squash(block(stance, "automated"))?.includes("asks whether to Block or Deflect") && !block(stance, "adds"), squash(block(stance, "automated")));

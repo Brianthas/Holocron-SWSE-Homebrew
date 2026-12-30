@@ -185,6 +185,39 @@ check("feats: Quick Draw and Force Sensitivity (taken) are hidden, Force Trainin
   && !featNames.includes("Force Sensitivity") && text(`.result-row[data-uuid="${uuidOf("feats", "Force Training")}"] .badge`) === "Taken, can repeat"
   && featNames.length === index("feats").length - 2, { count: featNames.length, total: index("feats").length });
 
+// Feats: the switch, the skill filter, and what clears them. The probe is a Bothan with no trained skill.
+{
+  const KEY = "browserOnlyQualifiedFeats", before = game.settings.get("holocron", KEY);
+  await game.settings.set("holocron", KEY, false);
+  await type("q", "");
+  const all = names();
+  await tick("onlyQualified", null);
+  const on = { names: names(), count: text(".cb-count"), stored: game.settings.get("holocron", KEY), talents: game.settings.get("holocron", "browserOnlyQualified") };
+  const got = Object.fromEntries(["Bothan Will", "Far Shot", "Distracting Droid", "Ample Foraging"].map((n) => [n, [all.includes(n), on.names.includes(n)]]));
+  check("Only feats I qualify for: a Bothan keeps Bothan Will and Far Shot and hides a droid's and an Ewok's feat; talents' own switch is left alone", on.names.length < all.length && on.count.endsWith("you qualify for") && on.stored === true && on.talents === false
+    && got["Bothan Will"].join() === "true,true" && got["Far Shot"].join() === "true,true" && got["Distracting Droid"].join() === "true,false" && got["Ample Foraging"].join() === "true,false", { got, all: all.length, on: on.names.length, count: on.count });
+  await click('[data-action="clear"]');
+  const cleared = { names: names().length, stored: game.settings.get("holocron", KEY) };
+  await tick("source", "Pilot");
+  const pilot = { names: names(), lines: [...el().querySelectorAll(".result-row .prq")].map((p) => p.textContent), said: [...el().querySelectorAll('.cb-filters .check')].find((l) => l.textContent.includes("Pilot"))?.querySelector(".count").textContent };
+  await tick("source", "Ride");
+  const both = names().length;
+  await click('[data-action="clear"]');
+  check("the skill filter: Pilot lists the feats that need it trained, as many as its count says; Ride adds its own; Clear all filters empties both and turns the switch off", cleared.names === all.length && cleared.stored === false
+    && pilot.names.length === Number(pilot.said) && pilot.names.length > 0 && pilot.lines.length === pilot.names.length && pilot.lines.every((l) => l.includes("Pilot")) && both > pilot.names.length && names().length === all.length, { cleared, pilot, both, all: all.length });
+  await game.settings.set("holocron", KEY, before);
+  // Clear all filters is there only where there is more than the search to clear.
+  const has = {};
+  const see = (k) => { has[k] = Boolean(el().querySelector('[data-action="clear"]')); };
+  see("feats");
+  await click('[data-action="showTab"][data-tab="equipment"]');
+  for (const sub of ["weapons", "armor", "equipment"]) { await click(`[data-action="seg"][data-key="equipSub"][data-value="${sub}"]`); see(sub); }
+  await click('[data-action="showTab"][data-tab="force"]');
+  for (const sub of ["techniques", "secrets", "powers"]) { await click(`[data-action="seg"][data-key="forceSub"][data-value="${sub}"]`); see(sub); }
+  check("Clear all filters shows on Feats, Weapons and Force powers, and not where there is only a search", JSON.stringify(has) === JSON.stringify({ feats: true, weapons: true, armor: false, equipment: false, techniques: false, secrets: false, powers: true }), has);
+  await click('[data-action="showTab"][data-tab="feats"]');
+}
+
 // A row dragged onto the sheet adds the item.
 {
   const data = new DataTransfer();
@@ -242,7 +275,9 @@ await click('[data-action="tag"][data-key="size"][data-value="Large"]');
 await tick("showDenied", null, false);
 check("the Large filter lists a droid and the Killik, each tagged Small, Medium and Large, and no Human",
   [bySize.droid, bySize.killik].every((t) => /Small.*Medium.*Large/.test(t)) && bySize.human === "", bySize);
+await tick("showDenied", null);
 await click('[data-action="clear"]');
+check("Clear all filters turns Show Denied off", el().querySelector('[name="showDenied"]').checked === false && countOf() === visible, { shown: countOf(), visible });
 const jawaUuid = uuidOf("species", "Jawa");
 const replaced = once("deleteItem");
 const closed = once("closeCompendiumBrowser");
@@ -326,6 +361,11 @@ const qualified = { count: text(".cb-count"), names: names(), stored: game.setti
 check("Only talents I qualify for hides Illusion and Move Massive Object, keeps Krath Surge, and no row left is marked", qualified.count.endsWith("you qualify for")
   && !qualified.names.includes("Illusion") && !qualified.names.includes("Move Massive Object") && qualified.names.includes("Krath Surge")
   && !el().querySelector(".badge.unmet") && qualified.stored === true, { count: qualified.count, stored: qualified.stored });
+await tick("onlyMine", null);
+const bothOn = ["browserOnlyMine", "browserOnlyQualified"].map((k) => game.settings.get("holocron", k));
+await click('[data-action="clear"]');
+const bothOff = ["browserOnlyMine", "browserOnlyQualified"].map((k) => game.settings.get("holocron", k));
+check("Clear all filters turns both talent switches off", bothOn.join() === "true,true" && bothOff.join() === "false,false" && !el().querySelector('[name="onlyMine"]:checked, [name="onlyQualified"]:checked'), { bothOn, bothOff });
 await app().close();
 await game.settings.set("holocron", "browserOnlyMine", switchBefore);
 await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);

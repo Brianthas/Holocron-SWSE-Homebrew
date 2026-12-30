@@ -13,6 +13,8 @@ export function prereqCharacter(actor: Actor.Implementation, traditionTrees: Map
     feats: items.filter((i) => i.type === "feat").map((i) => ({ name: i.name ?? "", choice: (i.system as { choice?: string }).choice ?? "" })),
     bab: s.bab,
     level: s.level,
+    species: items.find((i) => i.type === "species")?.name ?? "",
+    droid: s.droid,
     trained: new Set(SKILL_KEYS.filter((k) => s.isTrained(k)).map((k) => SKILLS[k].label)),
     scores: Object.fromEntries(ABILITIES.map((a) => [ABILITY_NAMES[a], s.scores[a].value])),
     powers: new Set(items.filter((i) => i.type === "forcePower").map((i) => i.name ?? "")),

@@ -17,7 +17,9 @@
     <div class="tree-list">{{#each trees}}<label class="check"><input type="checkbox" name="tree" value="{{name}}" {{#if checked}}checked{{/if}}><span>{{name}}{{#if own}} <span class="badge own">Your Degree</span>{{else if mine}} <span class="badge mine">Yours</span>{{/if}}</span><span class="count">{{count}}</span></label>{{/each}}</div></div>
   <div class="fgroup"><span class="label">Order</span><div class="minseg">{{#each order.options}}<button type="button" data-action="seg" data-key="order" data-value="{{value}}" aria-pressed="{{on}}">{{label}}</button>{{/each}}</div></div>
   {{else if (eq tab "feats")}}
-  <div class="hint">Feat prerequisites are negotiable at this table: every feat is shown and none is greyed out.</div>
+  {{#if hasCharacter}}<label class="switch"><input type="checkbox" name="onlyQualified" {{#if onlyQualified}}checked{{/if}}> Only feats I qualify for</label>{{/if}}
+  <div class="hint">Feat prerequisites are negotiable at this table, so none is greyed out.{{#if onlyQualified}} A requirement the switch cannot read, such as a trait or gear, is for you to check.{{/if}}</div>
+  <div class="fgroup"><span class="label">Needs a trained skill</span>{{#each skills}}<label class="check"><input type="checkbox" name="source" value="{{name}}" {{#if checked}}checked{{/if}}><span>{{name}}</span><span class="count">{{count}}</span></label>{{/each}}</div>
   {{else if (eq tab "force")}}
   {{#if descriptors.length}}<div class="fgroup"><span class="label">Descriptor</span>{{#each descriptors}}<label class="check"><input type="checkbox" name="source" value="{{name}}" {{#if checked}}checked{{/if}}><span>{{name}}</span><span class="count">{{count}}</span></label>{{/each}}</div>{{/if}}
   {{else if (eq tab "equipment")}}
@@ -32,5 +34,5 @@
     {{#if traitQuery}}<div class="tag-list">{{#each suggestions}}<button type="button" data-action="traitAdd" data-value="{{name}}" aria-pressed="false">{{name}} <span class="count">{{count}}</span></button>{{else}}<span class="hint">No trait matches.</span>{{/each}}</div>{{/if}}</div>
   {{#if isGM}}<label class="switch"><input type="checkbox" name="showDenied" {{#if showDenied}}checked{{/if}}> Show Denied species (GM)</label>{{/if}}
   {{/if}}
-  <button type="button" class="btn" data-action="clear">Clear all filters</button>
+  {{#if clear}}<button type="button" class="btn" data-action="clear">Clear all filters</button>{{/if}}
 </aside>

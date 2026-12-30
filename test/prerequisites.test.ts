@@ -1,9 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { DEFUNCT_FEATS, FEAT_OR_TALENT } from "../src/config/prerequisites.ts";
-import { prereqDisplay, prereqHtml, traditionTreeMap, unmet, type PrereqCharacter, type PrereqNode } from "../src/rules/prerequisites.ts";
+import { DEFUNCT_FEATS, FEAT_OR_TALENT, NO_SUCH_SPECIES } from "../src/config/prerequisites.ts";
+import { SKILLS } from "../src/config/skills.ts";
+import { prereqDisplay, prereqHtml, skillsAsked, traditionTreeMap, unmet, type PrereqCharacter, type PrereqNode } from "../src/rules/prerequisites.ts";
 
-const talents = readdirSync("packs/_source/talents").map((f) => JSON.parse(readFileSync(`packs/_source/talents/${f}`, "utf8")));
+const pack = (name: string) => readdirSync(`packs/_source/${name}`).map((f) => JSON.parse(readFileSync(`packs/_source/${name}/${f}`, "utf8")));
+const talents = pack("talents");
 const talent = (name: string, tree?: string) => {
   const t = talents.find((x) => x.name === name && (!tree || x.system.tree === tree));
   if (!t) throw new Error(`no talent ${name}`);
@@ -12,7 +14,7 @@ const talent = (name: string, tree?: string) => {
 const ep7 = readFileSync("docs/rules/episode-vii.html", "utf8").replace(/<[^>]*>/g, "");
 
 const none: PrereqCharacter = {
-  talents: [], feats: [], bab: 0, level: 1, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
+  talents: [], feats: [], bab: 0, level: 1, species: "", droid: false, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
   scores: { Strength: 10, Dexterity: 10, Constitution: 10, Intelligence: 10, Wisdom: 10, Charisma: 10 },
   unlockedTrees: new Set(), weaponGroups: new Set(), traditionTrees: traditionTreeMap(talents.map((t) => ({ tree: t.system.tree, nodes: t.system.prerequisite.nodes }))),
 };
@@ -25,6 +27,46 @@ describe("house lists against episode-vii", () => {
   it("the feat-or-talent feats are the ones the page calls a Feat or Talent", () => {
     const named = [...ep7.matchAll(/([A-Z][A-Za-z ]+?) is (?:considered|also) a Feat or Talent/g)].map((m) => m[1]);
     expect(named.sort()).toEqual([...FEAT_OR_TALENT].sort());
+  });
+});
+
+describe("every prerequisite in the packs", () => {
+  const all = [...pack("feats"), ...pack("talents")] as { name: string; system: { prerequisite: { nodes: PrereqNode | null } } }[];
+  const leaves = (n: PrereqNode | null): PrereqNode[] => (!n ? [] : n.children?.length ? n.children.flatMap(leaves) : [n]);
+  it("names a feat and a talent someone can have", () => {
+    const feats = pack("feats").map((f) => f.name as string), talentRows = pack("talents").map((t) => ({ name: t.name as string, tree: t.system.tree as string }));
+    const bad = all.flatMap((d) => leaves(d.system.prerequisite.nodes).filter((n) => n.type === "FEAT" || n.type === "TALENT").filter((n) => {
+      const choice = / [(](.+)[)]$/.exec(n.requirement ?? "")?.[1] ?? "";
+      return unmet(n, { ...none, weaponGroups: new Set(["any"]), talents: talentRows, feats: feats.map((name) => ({ name, choice })) }).length > 0;
+    }).map((n) => `${d.name}: ${n.text}`));
+    expect(bad).toEqual([]);
+  });
+  it("a removed feat is met with or without its hyphen", () => {
+    const far = pack("feats").find((f) => f.name === "Far Shot")?.system.prerequisite.nodes as PrereqNode;
+    expect(far.text).toContain("Point-Blank Shot");
+    expect(unmet(far, none)).toEqual([]);
+    expect(prereqHtml(far.text, [], (s) => s)).toMatch(/<s [^>]*>Point-Blank Shot feat<[/]s>/);
+  });
+  it("names a species in the packs, or one listed as none", () => {
+    const species = new Set(pack("species").map((s) => s.name as string));
+    expect([...new Set(all.flatMap((d) => leaves(d.system.prerequisite.nodes)).filter((n) => n.type === "SPECIES").map((n) => n.requirement ?? ""))].filter((s) => !species.has(s))).toEqual([...NO_SUCH_SPECIES]);
+  });
+  it("names skills of the house list; one that leaves the skill open names none", () => {
+    const labels = Object.values(SKILLS).map((s) => s.label as string);
+    expect(all.flatMap((d) => skillsAsked(d.system.prerequisite.nodes)).filter((s) => !labels.includes(s))).toEqual([]);
+    expect(skillsAsked({ type: "TRAINED SKILL", requirement: "#payload#", text: "" })).toEqual([]);
+    const asked = (name: string) => skillsAsked(all.find((d) => d.name === name)?.system.prerequisite.nodes);
+    expect(asked("Shield Surge")).toEqual(["Mechanics"]);
+    expect(asked("Acrobatic Dodge")).toEqual(["Acrobatics"]);
+    expect(asked("Elder's Knowledge")).toEqual(["Knowledge (Galactic Lore)", "Knowledge (Sciences)"]);
+    expect(asked("Improved Sleight of Hand").sort()).toEqual(["Deception", "Stealth"]);
+  });
+  it("a droid's feat and another species' feat are not met by a Human", () => {
+    const feat = (name: string) => all.find((d) => d.name === name)?.system.prerequisite.nodes;
+    const human = { ...none, species: "Human" };
+    expect([unmet(feat("Distracting Droid"), human).length, unmet(feat("Distracting Droid"), { ...none, droid: true }).length]).toEqual([1, 0]);
+    expect([unmet(feat("Instinctive Attack"), human).length, unmet(feat("Instinctive Attack"), { ...none, droid: true }).length]).toEqual([0, 1]);
+    expect([unmet(feat("Ample Foraging"), human).length, unmet(feat("Ample Foraging"), { ...none, species: "Ewok" }).length]).toEqual([1, 0]);
   });
 });
 

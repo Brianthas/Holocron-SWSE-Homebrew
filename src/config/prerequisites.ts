@@ -6,6 +6,15 @@
 export const DEFUNCT_FEATS = new Set(["Dodge", "Melee Defense", "Point Blank Shot", "Power Attack", "Power Blast",
   "Precise Shot", "Unstoppable Combatant", "Vitality Surge", "Weapon Finesse"]);
 
+/** The same with the packs' spelling, "Point-Blank Shot". */
+export const REMOVED_FEATS = new Set([...DEFUNCT_FEATS, "Point-Blank Shot"]);
+
+/** Talents a prerequisite in the packs calls a feat (Distracting Attack's). */
+export const TALENTS_CALLED_FEATS = new Set(["Brutal Attack"]);
+
+/** A species a prerequisite names that is no species in the packs: left to the reader. */
+export const NO_SUCH_SPECIES = new Set(["Medical Droid"]);
+
 /** "... is considered a Feat or Talent" / "is also a Feat or Talent" (episode-vii, Feats): either meets a prerequisite naming it. */
 export const FEAT_OR_TALENT = new Set(["Weapon Specialization", "Greater Weapon Focus", "Greater Weapon Specialization"]);
 

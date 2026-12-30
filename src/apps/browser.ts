@@ -9,7 +9,7 @@ import { infoHtml } from "../sheets/item-info.ts";
 import { HolocronItemSheet, ownPicture } from "../sheets/item-sheet.ts";
 import { accessibleTrees, accessibleTreesFor, type AccessInput } from "../rules/talent-access.ts";
 import { SLOT_KIND_LABELS, type SlotKind } from "../rules/slots.ts";
-import { prereqHtml, traditionTreeMap, unmet, type PrereqNode } from "../rules/prerequisites.ts";
+import { prereqHtml, skillsAsked, traditionTreeMap, unmet, type PrereqNode } from "../rules/prerequisites.ts";
 import { prereqCharacter } from "../sheets/prereq-character.ts";
 
 /**
@@ -38,7 +38,8 @@ interface RowView {
 interface Data {
   talents: (Row & { tree: string; prereq: string; nodes: PrereqNode | null; repeatable: boolean; maxTimes: number })[];
   traditionTrees: Map<string, string>;
-  feats: (Row & { prereq: string; repeatable: boolean })[];
+  /** `skills`: those its prerequisite needs trained. */
+  feats: (Row & { prereq: string; nodes: PrereqNode | null; skills: string[]; repeatable: boolean })[];
   powers: (Row & { tags: string[]; action: string; actionTitle: string })[];
   techniques: (Row & { power: string; repeatable: boolean })[];
   secrets: (Row & { power: string; repeatable: boolean })[];
@@ -79,9 +80,12 @@ let loading: Promise<Data> | null = null;
 const ONLY_MINE = "browserOnlyMine";
 /** "Only talents I qualify for": off at first, remembered per player (mockup 3, item 3). */
 const ONLY_QUALIFIED = "browserOnlyQualified";
+/** "Only feats I qualify for", with a setting of its own: feat prerequisites are negotiable, so talents' switch leaves feats alone. */
+const ONLY_QUALIFIED_FEATS = "browserOnlyQualifiedFeats";
 export function registerBrowserSettings(): void {
   game.settings.register("holocron", ONLY_MINE, { scope: "client", config: false, type: Boolean, default: false });
   game.settings.register("holocron", ONLY_QUALIFIED, { scope: "client", config: false, type: Boolean, default: false });
+  game.settings.register("holocron", ONLY_QUALIFIED_FEATS, { scope: "client", config: false, type: Boolean, default: false });
 }
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 
@@ -95,7 +99,7 @@ async function loadData(): Promise<Data> {
   const base = (e: { uuid: string; name: string; img: string }) => ({ uuid: e.uuid, name: e.name, img: ownPicture(e.img) });
   const [talents, feats, powers, techniques, secrets, weapons, armor, equipment, droid, species, classes] = await Promise.all([
     index("talents", ["system.tree", "system.prerequisite.text", "system.prerequisite.nodes", "system.repeatable", "system.maxTimes"]),
-    index("feats", ["system.prerequisite.text", "system.repeatable"]),
+    index("feats", ["system.prerequisite.text", "system.prerequisite.nodes", "system.repeatable"]),
     index("force-powers", ["system.descriptors", "system.action"]),
     index("force-techniques", ["system.power", "system.repeatable"]),
     index("force-secrets", ["system.power", "system.repeatable"]),
@@ -111,7 +115,10 @@ async function loadData(): Promise<Data> {
   return {
     talents: talentRows,
     traditionTrees: traditionTreeMap(talentRows),
-    feats: byName(feats.map((e) => ({ ...base(e), prereq: sys(e, "prerequisite.text", ""), repeatable: sys(e, "repeatable", false) }))),
+    feats: byName(feats.map((e) => {
+      const nodes = sys<PrereqNode | null>(e, "prerequisite.nodes", null);
+      return { ...base(e), prereq: sys(e, "prerequisite.text", ""), nodes, skills: skillsAsked(nodes), repeatable: sys(e, "repeatable", false) };
+    })),
     powers: byName(powers.map((e) => ({
       ...base(e), tags: sys<ForceDescriptorKey[]>(e, "descriptors", []).map((k) => FORCE_DESCRIPTORS[k] ?? k),
       action: actionTag(sys(e, "action", "")), actionTitle: sys(e, "action", ""),
@@ -269,7 +276,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
 
   #filtersContext(data: Data) {
     const seg = (key: string, current: string, options: [string, string][]) => ({ key, options: options.map(([value, label]) => ({ value, label, on: value === current })) });
-    const common = { q: this.#q };
+    // clear: whether there is anything but the search to clear.
+    const common = { q: this.#q, clear: true };
     if (this.#tab === "talents") {
       const tagged = this.#tagTrees(data);
       const trees = [...new Set(data.talents.map((t) => t.tree))].sort();
@@ -287,10 +295,18 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         order: seg("order", this.#order, [["tree", "By tree"], ["name", "A to Z"]]),
       };
     }
+    if (this.#tab === "feats") {
+      const pool = this.#feats(data);
+      const skills = [...new Set(data.feats.flatMap((f) => f.skills))].sort();
+      return {
+        ...common, hasCharacter: Boolean(this.#character), onlyQualified: this.#onlyQualifiedFeats,
+        skills: skills.map((name) => ({ name, checked: this.#sources.has(name), count: pool.filter((f) => f.skills.includes(name)).length })),
+      };
+    }
     if (this.#tab === "force") {
       const tags = [...new Set(data.powers.flatMap((p) => p.tags))].sort();
       return {
-        ...common, sub: seg("forceSub", this.#forceSub, [["powers", "Powers"], ["techniques", "Techniques"], ["secrets", "Secrets"]]),
+        ...common, clear: this.#forceSub === "powers", sub: seg("forceSub", this.#forceSub, [["powers", "Powers"], ["techniques", "Techniques"], ["secrets", "Secrets"]]),
         descriptors: this.#forceSub === "powers" ? tags.map((t) => ({ name: t, checked: this.#sources.has(t), count: data.powers.filter((p) => p.tags.includes(t)).length })) : [],
       };
     }
@@ -300,7 +316,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       const grouped = this.#equipSub === "weapons" ? data.weapons : this.#equipSub === "droid" ? data.droid : null;
       const groups = grouped ? [...new Set(grouped.map((r) => r.group).filter(Boolean))].sort() : [];
       return {
-        ...common, sub: seg("equipSub", this.#equipSub, options), groupLabel: this.#equipSub === "droid" ? "System type" : "Weapon group",
+        ...common, clear: groups.length > 0, sub: seg("equipSub", this.#equipSub, options), groupLabel: this.#equipSub === "droid" ? "System type" : "Weapon group",
         groups: groups.map((g) => ({ name: g, checked: this.#sources.has(g), count: grouped?.filter((r) => r.group === g).length ?? 0 })),
       };
     }
@@ -344,6 +360,16 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     return !times || (t.repeatable && (!t.maxTimes || times < t.maxTimes));
   }
 
+  get #onlyQualifiedFeats(): boolean {
+    return Boolean(this.#character) && game.settings.get("holocron", ONLY_QUALIFIED_FEATS);
+  }
+
+  /** The feats that can be taken: a taken one is hidden unless it can be taken again (mockup 3, Feats). With the switch on, those the character qualifies for. */
+  #feats(data: Data): Data["feats"] {
+    const pc = this.#onlyQualifiedFeats && this.#character ? prereqCharacter(this.#character, data.traditionTrees) : null;
+    return data.feats.filter((f) => (f.repeatable || !this.#has("feat", f.name)) && (!pc || !unmet(f.nodes, pc).length));
+  }
+
   #resultsContext(data: Data) {
     type Group = { label: string; count: number; collapsed: boolean; head: boolean; mine: boolean; own: boolean; warn: string; rows: RowView[] };
     const groups: Group[] = [];
@@ -385,9 +411,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         for (const tree of trees) group(tree, list.filter((t) => t.tree === tree).map(row), true, rank(tree) > 0, outside(tree), rank(tree) === 2);
       }
     } else if (this.#tab === "feats") {
-      // A taken feat is hidden unless it can be taken again (mockup 3, Feats).
-      const list = data.feats.filter((f) => this.#match(f.name) && (f.repeatable || !this.#has("feat", f.name)));
-      count = counted(list.length, "feat");
+      const list = this.#feats(data).filter((f) => this.#match(f.name) && (!this.#sources.size || f.skills.some((s) => this.#sources.has(s))));
+      count = `${counted(list.length, "feat")}${this.#onlyQualifiedFeats ? " · you qualify for" : ""}`;
       group("", list.map((f) => this.#row(f, { badges: this.#has("feat", f.name) ? [{ cls: "taken", text: "Taken, can repeat" }] : [], line: f.prereq ? `Needs: ${prereqHtml(f.prereq, [], escape)}` : "", kind: "feats" })), false);
     } else if (this.#tab === "force" && this.#forceSub === "powers") {
       const list = data.powers.filter((p) => this.#match(p.name) && (!this.#sources.size || p.tags.some((t) => this.#sources.has(t))));
@@ -464,7 +489,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
       } else if (input.name === "prestige") await this.#setClassTag(input.value || null, true);
       else if (input.name === "showDenied") this.#showDenied = input.checked;
       else if (input.name === "onlyMine") await game.settings.set("holocron", ONLY_MINE, input.checked);
-      else if (input.name === "onlyQualified") await game.settings.set("holocron", ONLY_QUALIFIED, input.checked);
+      else if (input.name === "onlyQualified") await game.settings.set("holocron", this.#tab === "feats" ? ONLY_QUALIFIED_FEATS : ONLY_QUALIFIED, input.checked);
       else return;
       await this.render({ parts: ["filters", "results"] });
     });
@@ -553,7 +578,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
 
   static async #clear(this: CompendiumBrowser): Promise<void> {
     this.#q = ""; this.#treeQ = ""; this.#trees.clear(); this.#classTag = null; this.#sources.clear();
-    this.#sizes.clear(); this.#kind = null; this.#traits.clear(); this.#traitQ = "";
+    this.#sizes.clear(); this.#kind = null; this.#traits.clear(); this.#traitQ = ""; this.#showDenied = false;
+    // The remembered switches of the tab being cleared.
+    const switches = this.#tab === "talents" ? [ONLY_MINE, ONLY_QUALIFIED] as const : this.#tab === "feats" ? [ONLY_QUALIFIED_FEATS] as const : [];
+    for (const key of switches) await game.settings.set("holocron", key, false);
     await this.render();
   }
 

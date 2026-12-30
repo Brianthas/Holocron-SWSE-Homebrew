@@ -48,6 +48,7 @@ declare module "fvtt-types/configuration" {
     "holocron.migrationVersion": number;
     "holocron.browserOnlyMine": boolean;
     "holocron.browserOnlyQualified": boolean;
+    "holocron.browserOnlyQualifiedFeats": boolean;
     "holocron.accent": string;
     "holocron.smallTokenArt": number;
     "holocron.flanking": boolean;

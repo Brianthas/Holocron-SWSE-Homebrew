@@ -4,6 +4,19 @@
 
 - Characters made in v0.0.1 keep their feats and talents as they were then, without the new effects and choices below. Make
   them again.
+- A switch, "Only feats I qualify for", off by default and remembered per player. It reads species and
+  whether the character is a droid as well as feats, talents, skills, scores and attack bonus. A
+  requirement it cannot read, such as a trait or worn gear, does not hide the feat.
+- "Needs a trained skill" filters feats by the skill their prerequisite asks for, with a count beside each.
+  A feat that needs Skill Focus in a skill is listed under that skill.
+- "Clear all filters" also turns off the "Only..." switches of the tab and Show Denied, and is hidden where
+  the search is the only filter.
+- A talent's species or droid requirement is now checked, so SpyNet Agent reads as not met for a character
+  that is neither a Bothan nor has the talents it asks for.
+- Fixed: a prerequisite of Point-Blank Shot was never met, because the list of removed feats has no hyphen.
+  It affected Improved Sneak Attack and 11 feats. It is now struck through like the other removed feats.
+- Fixed: Distracting Attack was never met. Its prerequisite calls the talent Brutal Attack a feat.
+- Fixed: Attack Combo (Fire and Strike) never recognised the Attack Combo (Melee) and (Ranged) feats.
 - Making a character: Build starts with a Species and class card, above the ability scores. Level 1 is a click on Jedi, Noble,
   Smuggler or Soldier, and starts with full hit points. Under it the card lists what is still to choose. Change class takes
   the class off again with the feat it started with. Level up is on this card too.

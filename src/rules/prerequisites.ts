@@ -1,11 +1,12 @@
-import { DEFUNCT_FEATS, FEAT_OR_TALENT, SKILL_RENAMES } from "../config/prerequisites.ts";
+import { FEAT_OR_TALENT, NO_SUCH_SPECIES, REMOVED_FEATS, SKILL_RENAMES, TALENTS_CALLED_FEATS } from "../config/prerequisites.ts";
 
 /**
  * Talent prerequisites (mockup 3, item 3). The converted prerequisite is a tree of nodes; this says
  * which requirements a character does not meet. It checks talents, feats, base attack bonus, trained
- * skills, ability scores, character level, Force powers, traditions and technique or secret counts.
- * Anything else (species, equipment, dark side score) is shown as text and never marked. Feat
- * prerequisites are negotiable at this table and are never marked (Bryan, 2026-09-23).
+ * skills, ability scores, character level, species, being a droid, Force powers, traditions and technique
+ * or secret counts. Anything else (a trait, equipment, dark side score) is shown as text and never marked.
+ * Feat prerequisites are negotiable at this table and are never marked (Bryan, 2026-09-23); the browser's
+ * switch for feats reads them.
  */
 export interface PrereqNode {
   text: string;
@@ -21,6 +22,9 @@ export interface PrereqCharacter {
   feats: readonly { name: string; choice: string }[];
   bab: number;
   level: number;
+  /** The species' name; "" with none. */
+  species: string;
+  droid: boolean;
   /** Trained skills by their labels ("Use the Force"). */
   trained: ReadonlySet<string>;
   /** Ability scores by name ("Strength"). */
@@ -49,7 +53,10 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "").replace(/weap
 
 function hasFeat(c: PrereqCharacter, req: string): boolean {
   const [name, choice] = split(req);
-  if (DEFUNCT_FEATS.has(name)) return true;
+  if (REMOVED_FEATS.has(name)) return true;
+  if (TALENTS_CALLED_FEATS.has(name)) return hasTalent(c, req);
+  // "Attack Combo (Melee)" is a feat's whole name, not a feat and its choice.
+  if (c.feats.some((f) => f.name === req)) return true;
   // Weapon proficiencies come from the house class table for every class taken, or the feat.
   if (name === "Weapon Proficiency") {
     const feats = c.feats.filter((f) => f.name === name).map((f) => norm(f.choice));
@@ -95,6 +102,8 @@ export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): 
     case "FEAT": return fail(hasFeat(c, req));
     case "BASE ATTACK BONUS": return fail(c.bab >= Number(req));
     case "CHARACTER LEVEL": return fail(c.level >= Number(req));
+    case "SPECIES": return fail(NO_SUCH_SPECIES.has(req) || c.species === req);
+    case "SPECIAL": return fail(req === "Is a droid" ? c.droid : req === "Not a Droid" ? !c.droid : true);
     // "Chosen Skill" and "#payload#" leave the skill open: any trained skill meets them.
     case "TRAINED SKILL": return fail(req === "#payload#" || req === "Chosen Skill" ? c.trained.size > 0 : c.trained.has(SKILL_RENAMES[req] ?? req));
     case "ATTRIBUTE": {
@@ -114,7 +123,16 @@ export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): 
   }
 }
 
-/** A requirement met, not met, or one no rule here reads (a species, an implant, the GM's approval). */
+/** The skills a prerequisite needs trained, by label. Skill Focus in a skill needs it trained too. One that leaves the skill open names none. */
+export function skillsAsked(node: PrereqNode | null | undefined): string[] {
+  if (!node) return [];
+  const [name, choice] = split(node.requirement ?? "");
+  const skill = node.type === "TRAINED SKILL" ? node.requirement ?? "" : node.type === "FEAT" && name === "Skill Focus" ? choice ?? "" : "";
+  const own = skill && skill !== "#payload#" && skill !== "Chosen Skill" ? [SKILL_RENAMES[skill] ?? skill] : [];
+  return [...new Set([...own, ...(node.children ?? []).flatMap(skillsAsked)])];
+}
+
+/** A requirement met, not met, or one no rule here reads (a trait, an implant, the GM's approval). */
 export type RequirementState = "met" | "unmet" | "unread";
 const READ_TYPES = new Set(["TALENT", "FEAT", "BASE ATTACK BONUS", "CHARACTER LEVEL", "TRAINED SKILL", "ATTRIBUTE", "FORCE POWER", "TRADITION", "FORCE TECHNIQUE", "FORCE SECRET"]);
 
@@ -126,7 +144,9 @@ export function requirementState(node: PrereqNode, c: PrereqCharacter): Requirem
     if (states.includes("unread")) return states.includes("met") && (node.count ?? 1) <= 1 ? "met" : "unread";
     return orMet(node, c) ? "met" : "unmet";
   }
-  if (!READ_TYPES.has(node.type)) return "unread";
+  const req = node.requirement ?? "";
+  const read = READ_TYPES.has(node.type) || (node.type === "SPECIES" && !NO_SUCH_SPECIES.has(req)) || (node.type === "SPECIAL" && ["Is a droid", "Not a Droid"].includes(req));
+  if (!read) return "unread";
   return unmet(node, c).length ? "unmet" : "met";
 }
 
@@ -163,7 +183,7 @@ export function prereqHtml(text: string, missing: readonly string[], escape: (s:
     const shown = escape(prereqDisplay(m));
     if (shown) html = html.split(shown).join(`<span class="miss">${shown}</span>`);
   }
-  return [...DEFUNCT_FEATS].reduce((h, name) => h.split(`${name} feat`).join(`<s data-tooltip="No longer exists: counts as met">${name} feat</s>`), html);
+  return [...REMOVED_FEATS].reduce((h, name) => h.split(`${name} feat`).join(`<s data-tooltip="No longer exists: counts as met">${name} feat</s>`), html);
 }
 
 /** Each tradition prerequisite's tree, from the talents that carry it. */

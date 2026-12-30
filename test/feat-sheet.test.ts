@@ -15,7 +15,7 @@ const nodes = (type: "feat" | "talent", name: string): PrereqNode => {
   return found;
 };
 const none: PrereqCharacter = {
-  talents: [], feats: [], bab: 0, level: 1, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
+  talents: [], feats: [], bab: 0, level: 1, species: "", droid: false, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
   scores: { Strength: 10, Dexterity: 10, Constitution: 10, Intelligence: 10, Wisdom: 10, Charisma: 10 },
   unlockedTrees: new Set(), weaponGroups: new Set(), traditionTrees: new Map(),
 };
@@ -34,9 +34,9 @@ describe("prerequisites that ask for two", () => {
     expect(unmet(two, talents(["Burst Transfer", "Slicer"])).length).toBe(1);
     expect(unmet(two, talents(["Burst Transfer", "Slicer"], ["Gimmick", "Slicer"]))).toEqual([]);
   });
-  it("SpyNet Agent keeps its Bothan: with no talents it is left to the reader, not marked unmet", () => {
+  it("SpyNet Agent is met by a Bothan, or by two Infiltration talents", () => {
     const agent = nodes("talent", "SpyNet Agent");
-    expect([unmet(agent, none), requirementState(agent, none)]).toEqual([[], "unread"]);
+    expect([requirementState(agent, none), requirementState(agent, { ...none, species: "Bothan" }), requirementState(agent, { ...none, species: "Human" })]).toEqual(["unmet", "met", "unmet"]);
     expect(requirementState(agent, talents(["A", "Infiltration"], ["B", "Infiltration"]))).toBe("met");
   });
 });
@@ -46,10 +46,10 @@ describe("a requirement's state", () => {
   it("is met, unmet, or unread for what no rule here reads", () => {
     expect(requirementState(node("BASE ATTACK BONUS", "5"), { ...none, bab: 5 })).toBe("met");
     expect(requirementState(node("BASE ATTACK BONUS", "5"), { ...none, bab: 4 })).toBe("unmet");
-    for (const type of ["SPECIES", "SPECIAL", "TRAIT", "EQUIPPED", "PROFICIENCY", "LANGUAGE", "DARK SIDE SCORE", "TEXT"]) expect(requirementState(node(type, "x"), none)).toBe("unread");
+    for (const type of ["SPECIAL", "TRAIT", "EQUIPPED", "PROFICIENCY", "LANGUAGE", "DARK SIDE SCORE", "TEXT"]) expect(requirementState(node(type, "x"), none)).toBe("unread");
   });
   it("in a group: one unmet part settles an AND, one met part settles an OR", () => {
-    const bab = node("BASE ATTACK BONUS", "5"), species = node("SPECIES", "Bothan");
+    const bab = node("BASE ATTACK BONUS", "5"), species = node("TRAIT", "Rage");
     const state = (type: string, children: PrereqNode[], c = none) => requirementState({ type, text: "", children }, c);
     expect([state("AND", [bab, species]), state("AND", [bab, species], { ...none, bab: 5 })]).toEqual(["unmet", "unread"]);
     expect([state("OR", [bab, species]), state("OR", [bab, species], { ...none, bab: 5 }), state("OR", [bab, bab])]).toEqual(["unread", "met", "unmet"]);
@@ -61,7 +61,7 @@ describe("a requirement's state", () => {
     const walk = (n: PrereqNode) => { if (n.children?.length) n.children.forEach(walk); else types.add(n.type); };
     for (const d of [...packs.feat, ...packs.talent]) if (d.system.prerequisite.nodes) walk(d.system.prerequisite.nodes);
     const unread = [...types].filter((type) => requirementState(node(type, type === "ATTRIBUTE" ? "Wisdom 13" : "1"), none) === "unread");
-    expect(unread.sort()).toEqual(["DARK SIDE SCORE", "EQUIPPED", "LANGUAGE", "PROFICIENCY", "SPECIAL", "SPECIES", "TRAIT"]);
+    expect(unread.sort()).toEqual(["DARK SIDE SCORE", "EQUIPPED", "LANGUAGE", "PROFICIENCY", "SPECIAL", "TRAIT"]);
   });
   it("lists an AND inside an AND line by line, and an OR as one line", () => {
     expect(requirements(nodes("talent", "Single Weapon Flourish II")).map((n) => n.type)).not.toContain("AND");
