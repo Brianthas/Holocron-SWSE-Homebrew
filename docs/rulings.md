@@ -292,7 +292,7 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   a weapon with which you are proficient", core rulebook, page 84; Bryan, 2026-12-26: "yes").
 - **A weapon and a fist are two weapons only in gloves**, and two fists never are (Bryan, 2026-12-26: "you could
   theoretically attack with a weapon and a fist (if wearing power gloves)"). Combat and Shock Gloves count as Power
-  Gloves do (my reading, not yet confirmed).
+  Gloves do (Bryan, 2026-12-30: "yeah"), switched off too.
 - **Every copy of a talent's extra dice is one row on the roll popup** (Bryan, 2026-12-28: "they should share one
   checkbox, when you take it, it increases no matter from what source, also it is based off of damage die for the
   weapon too"). Sneak Attack taken three times is "Sneak Attack x3", three of the weapon's dice ("Sneak Attack is
