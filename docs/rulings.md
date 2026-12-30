@@ -86,7 +86,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   natural 20 on an area attack roll automatically hits all targets within the affected area". So at a square a total
   under 10 or a natural 1 does nothing; from 10 up each creature is hit, or missed for half; a 20 hits all of them.
 - **Bursts:** "2 square burst is at -5" (Grenade), "1 square burst is at -5" (Repeating Cannon). Targeting a second creature
-  turns it on. At a square the -5 is taken once (reading, not yet his). A burst cannot be deflected; the Repeating Cannon's
+  turns it on. The -5 is taken once (Bryan, 2026-12-29: "-5 because to get the 2 square burst you have to target an
+  intersection, so you cant do both"). A burst cannot be deflected; the Repeating Cannon's
   single shot can.
 - **Assault Cannon:** "May deal half damage on a miss at -5", chosen for each attack.
 - One attack against several targets can be a critical against some of them. Its damage is rolled once, and the others
