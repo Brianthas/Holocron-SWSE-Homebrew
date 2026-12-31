@@ -107,6 +107,8 @@ before using them anywhere else.
   Repulsorcam, Rocket Arm, Space-Beacon Launcher, Specialized Subprocessor, Tool, Underwater Drive, Voice-Print
   Command Lock, Walking
 
+The tab icons (`static/icons/tabs`) are from the same ArtifyrShop set, unchanged and on the same terms.
+
 ## Code
 
 Holocron's code is original and released under the MIT licence in `LICENSE`.

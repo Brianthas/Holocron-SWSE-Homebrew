@@ -1,4 +1,4 @@
-/* global game, Actor, KeyboardEvent, MouseEvent, CONFIG, fromUuid, setTimeout */
+/* global game, Actor, KeyboardEvent, MouseEvent, CONFIG, fetch, fromUuid, setTimeout */
 // Editing a sheet by hand: text half typed when the sheet redraws, on all three sheets; the tabs from the keyboard;
 // a click on the biography; "Still to choose" past a budget; an NPC with class levels made a droid.
 //
@@ -70,6 +70,11 @@ try {
   for (const k of ["ArrowRight", "End", "ArrowRight", "ArrowLeft", "Home"]) { await key(k); walked.push(open()); }
   check("the arrow keys, Home and End move through the tabs, wrapping, and each says it is the one selected", order.length > 3 && walked.map((w) => w.active).join() === [order[1], order.at(-1), order[0], order.at(-1), order[0]].join()
     && walked.every((w) => w.active === w.selected && w.active === w.shown && w.active === w.focus), { order, walked });
+
+  const iconOf = (t) => /url\("(.+?)"\)/.exec(sheet.element.ownerDocument.defaultView.getComputedStyle(t, "::before").maskImage)?.[1] ?? "";
+  const icons = await Promise.all(tabs().map(async (t) => { const src = iconOf(t); return { tab: t.dataset.tab, src, ok: src !== "" && (await fetch(src)).ok }; }));
+  const nav = sheet.element.querySelector("nav.sheet-tabs");
+  check("each tab has an icon of its own that loads, and the row fits the sheet", icons.length > 3 && icons.every((i) => i.ok) && new Set(icons.map((i) => i.src)).size === icons.length && nav.scrollWidth <= nav.clientWidth, { icons, row: [nav.scrollWidth, nav.clientWidth] });
 
   // Past a budget.
   sheet.changeTab("build", "primary");

@@ -202,9 +202,10 @@
   nav.sheet-tabs {
     display: flex;
     justify-content: flex-start;
-    gap: 2px;
+    // Foundry's own gap is wider, and seven tabs with icons would not fit.
+    gap: 0;
     margin: 0;
-    padding: 0 10px;
+    padding: 0 6px;
     background: var(--hc-surface);
     border: 0;
     border-bottom: 1px solid var(--hc-border);
@@ -213,10 +214,10 @@
     [data-tab] {
       flex: none;
       color: var(--hc-muted);
-      padding: 10px 12px 9px;
+      padding: 10px 8px 9px;
       font: 600 12px var(--hc-font-display);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       border-bottom: 2px solid transparent;
       white-space: nowrap;
 

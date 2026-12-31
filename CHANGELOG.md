@@ -11,6 +11,7 @@
   points past the new maximum.
 - 211 new pictures of blasters, helmets, droids, ships and gear, in place of real-world and medieval ones: 8 classes, 43 talent
   trees, 41 feats, 77 pieces of equipment and 42 droid systems. An item already on a sheet shows its new one.
+- The character sheet's and Compendium Browser's tabs have icons.
 - The Armor Specialist tree follows the armor rules. Juggernaut takes away armor's check penalty as well as its speed penalty, and
   needs Armor Proficiency. Second Skin adds 1 to Reflex and Fortitude in armor, and Armor Mastery 1 to Reflex. Armored
   Defense and Improved Armored Defense are gone, and the other talents no longer need them. So is the Knight's Armor tree's Armor

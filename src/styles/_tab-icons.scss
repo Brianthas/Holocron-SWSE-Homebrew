@@ -1,0 +1,22 @@
+// The icon before each tab of the character sheet and the Compendium Browser. The file is a mask, so the icon
+// takes the tab's text colour, and the accent on the open tab.
+$icons: (play: play, force: force, talents: talents, build: build, inventory: inventory, equipment: inventory, effects: effects, notes: notes, feats: feats, species: species);
+
+.holocron.hc-sheet nav.sheet-tabs [data-tab],
+.holocron.hc-browser .cb-tab {
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    vertical-align: -3px;
+    background: currentColor;
+    mask: center / contain no-repeat;
+  }
+  &.active::before { background: var(--hc-accent-text); }
+
+  @each $tab, $file in $icons {
+    &[data-tab="#{$tab}"]::before { mask-image: url("icons/tabs/#{$file}.svg"); }
+  }
+}
