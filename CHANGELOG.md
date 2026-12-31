@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-12-30
 
 - Characters made in v0.0.1 keep their feats and talents as they were then, without the new effects and choices below. Make
   them again.

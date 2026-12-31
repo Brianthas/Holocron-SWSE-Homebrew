@@ -1,7 +1,18 @@
 # Holocron: Saga Edition
 
-A Star Wars Saga Edition system for Foundry VTT v14, built on the Episode VII house rules. Early
-development: not yet playable.
+A Star Wars Saga Edition system for Foundry VTT v14, built on the Episode VII house rules. It has character and NPC
+sheets, attack and damage rolls, Force powers, and 13 compendiums. Vehicles and starships are not in it.
+
+## Install
+
+In Foundry (14.368 or later), Game Systems, Install System, paste this into Manifest URL:
+
+```
+https://github.com/Brianthas/Holocron-SWSE-Homebrew/releases/latest/download/system.json
+```
+
+`CHANGELOG.md` lists what each version changed. Characters made in 0.0.1 have to be made again. `docs/rulings.md` says how
+each house rule is read.
 
 ## Development
 
