@@ -11,6 +11,7 @@
 // prerequisites ("The only prerequisites for ANY Prestige Class are having Heroic Levels and
 // roleplay justification"), all episode-vii, Classes and Prestige Classes. The printed text on them is cut.
 
+import { withoutAttackColumn } from "../../../src/config/classes.ts";
 import { classAbilityTree } from "../../../src/config/talents.ts";
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { isFanContent } from "../lib/changes.ts";
@@ -44,13 +45,13 @@ const FORK_WEAPON = new Map([["Advanced Melee", "Advanced Melee Weapons"], ["Sim
  * Printed passages the house rules replace (Bryan, 2026-12-30: cut them). For every class: "The only prerequisites for
  * ANY Prestige Class are having Heroic Levels and roleplay justification", Force Points are a number per day by level,
  * and "There is no longer default class bonus to Defenses per class". For a base class its Class Skills (Bryan, 2026-12-31):
- * any class trains any skill, and the number printed there is the book's. The rest by class: features it does "not gain",
- * which its opening line says (all episode-vii, Classes, Force Points and Prestige Classes).
+ * any class trains any skill, and the number printed there is the book's. The level table's attack column (Bryan,
+ * 2026-12-31): "BAB equal to Level". The rest by class: features it does "not gain", which its opening line says (all episode-vii, Classes, Force Points and Prestige Classes).
  */
 const REPLACED = ["Prerequisites", "Force Points", "Defense Bonuses"];
 const REPLACED_IN: Record<string, string[]> = { "Force Disciple": ["Indomitable", "Prophet"], "Jedi Master": ["Fearless", "Serenity"], "Sith Lord": ["Fearless", "Temptation"] };
 
-/** Cuts those sections and their names in the level table. Says what it did not find; a text with no sections has none to cut. */
+/** Cuts those sections, their names in the level table and its attack column. Says what it did not find; a text with no sections has none to cut. */
 function cutReplaced(html: string, name: string, base: boolean): { html: string; missing: string[] } {
   if (!html.includes("<h4>")) return { html, missing: [] };
   const names = [...REPLACED.map((n) => (base && n === "Prerequisites" ? "Class Skills" : n)), ...(REPLACED_IN[name] ?? [])], missing: string[] = [];
@@ -64,7 +65,9 @@ function cutReplaced(html: string, name: string, base: boolean): { html: string;
     const said = text.trim().split(", "), kept = said.filter((s) => !names.includes(s));
     return kept.length === said.length ? cell : `<td>${kept.join(", ")} </td>`;
   });
-  return { html, missing };
+  const cut = withoutAttackColumn(html);
+  if (html.includes("<table") && cut === html) missing.push("BASE ATTACK BONUS");
+  return { html: cut, missing };
 }
 
 /** Class text a ruling changes: [printed, ruled]. */

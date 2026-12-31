@@ -6,6 +6,7 @@
   (official errata, core rulebook p. 36). Sniping Assassin, Psychic Citadel and Strong-Willed add their bonus. Characters made
   before this get them.
 - The Jedi's, Noble's and Soldier's descriptions no longer print the book's Class Skills. Any class can train any skill.
+- No class's level table prints the book's base attack column. Base attack equals level, and five classes printed less.
 - Fixed: Force Grip reads 12 squares, not 6.
 
 ## 0.1.1 - 2026-12-31

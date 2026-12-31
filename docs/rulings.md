@@ -377,7 +377,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Trusty Sidearm** is for any ranged weapon (Bryan, 2026-12-30), where the book says a pistol.
 - **Class descriptions leave out the printed passages the house rules replace** (Bryan, 2026-12-30): prestige class
   prerequisites, class Force Points, class Defense bonuses, and what a class does "not gain" (Force Disciple, Jedi Master,
-  Sith Lord). The base classes' Class Skills lists too (Bryan, 2026-12-31: "cut the class skills list, yes").
+  Sith Lord). The base classes' Class Skills lists too (Bryan, 2026-12-31: "cut the class skills list, yes"),
+  and the base attack column of every level table (Bryan, 2026-12-31, "yes" to cutting it from all 19): base attack is level.
 - **"Your Class Level" with no class named** is "the combined number of levels in all classes that grant access to that
   talent" (Core errata, p. 36; Bryan, 2026-12-31: "use whatever isnt overriden by tovec houserules"). Sniping Assassin counts
   Agent and Operative levels together, Hunter's Target Bounty Hunter levels. A talent that names a class counts that class,

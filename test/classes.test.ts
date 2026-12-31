@@ -2,7 +2,7 @@
 // features that add numbers carry them.
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LEVEL_CLASSES } from "../src/config/classes.ts";
+import { LEVEL_CLASSES, withoutAttackColumn } from "../src/config/classes.ts";
 
 interface ClassDoc { name: string; system: { description: string }; effects: { name: string; system: { changes: { key: string; value: unknown; condition: string }[] } }[] }
 const classes = readdirSync("packs/_source/classes").map((f) => JSON.parse(readFileSync(`packs/_source/classes/${f}`, "utf8")) as ClassDoc);
@@ -19,6 +19,21 @@ describe("class text", () => {
       expect(headings(c).filter((h) => ["Prerequisites", "Force Points", "Defense Bonuses", "Class Skills"].includes(h.trim())), c.name).toEqual([]);
       expect(c.system.description, c.name).not.toMatch(/Defense Bonuses|Class Skill|Intelligence modifier: |To qualify to become|gains? a number of Force Points/);
     }
+  });
+  it("has no attack column in a level table, and keeps the levels and features", () => {
+    const tables = classes.flatMap((c) => c.system.description.match(/<table[^]*?<[/]table>/g) ?? []);
+    expect(tables.length).toBe(19);
+    for (const table of tables) {
+      expect(table).not.toMatch(/ATTACK|<t[hd]>\s*[+]\d+\s*</);
+      for (const row of table.match(/<tr[^]*?<[/]tr>/g) ?? []) expect(row.match(/<t[hd]/g)?.length, row).toBe(2);
+    }
+    expect(one("Noble").system.description).toMatch(/<td>10 <[/]td>\s*<td>Bonus Feat \(Noble\) <[/]td>/);
+    expect(one("Bounty Hunter").system.description).toContain("<td>Familiar Foe +1 </td>");
+  });
+  it("loses the column after an edit in Foundry's editor too, and no other table's bonuses", () => {
+    const own = "<table><tr><td>+2</td></tr></table>";
+    expect(withoutAttackColumn(`<table><tr><td><p>LEVEL</p></td><td><p>BASE ATTACK BONUS</p></td></tr><tr><td><p>1</p></td><td colspan="1"><p>+0</p></td></tr></table>${own}`))
+      .toBe(`<table><tr><td><p>LEVEL</p></td></tr><tr><td><p>1</p></td></tr></table>${own}`);
   });
   it("has none of the features three classes do not gain, and still says they do not", () => {
     for (const [name, gone, line] of [["Force Disciple", ["Indomitable", "Prophet"], /not gain[^.]*Prophet/], ["Jedi Master", ["Fearless", "Serenity"], /not gain[^.]*Serenity/], ["Sith Lord", ["Fearless", "Temptation"], /not gain[^.]*Temptation/]] as const) {
