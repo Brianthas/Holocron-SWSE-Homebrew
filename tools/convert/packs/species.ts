@@ -115,7 +115,7 @@ export function convertSpecies(report: Report): OutputDoc[] {
       const focus = conditionalFocus(link.name);
       const free = bonusFeat(link.name);
       if (free?.feat) feats.push(free.feat);
-      const description = free?.text || (traitDoc ? traitText(link.name, cleanDescription(String(traitDoc.system["description"] ?? "")).html) : "") || focus?.text || (PRINTED_TEXT[`${doc.name}: ${link.name}`] ?? PRINTED_TEXT[link.name])?.text || "";
+      const description = PRINTED_TEXT[`${doc.name}: ${link.name}`]?.text || free?.text || (traitDoc ? traitText(link.name, cleanDescription(String(traitDoc.system["description"] ?? "")).html) : "") || focus?.text || PRINTED_TEXT[link.name]?.text || "";
       if (description.includes("#payload#")) report.problem(PACK, doc, `trait "${link.name}" has no value for its text`);
       if (!traitDoc) report.note("traits with no trait document (name only)", `${doc.name}: ${link.name}`);
       // A trait named for the species holds its flavour text; kept only if the description lacks it.

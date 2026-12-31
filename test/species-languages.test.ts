@@ -29,3 +29,11 @@ describe("species languages", () => {
     expect(["Human", "Bothan", "Umbaran (Alternate Species Traits)", "Talz"].map(language)).toEqual(["Galactic Basic", "Bothese", "Umbarese", ""]);
   });
 });
+
+describe("species traits", () => {
+  it("an Arkanian Offshoot rerolls any failed check with a trained skill, not only a natural 1", () => {
+    const { traits } = species.find((s) => s.name === "Arkanian Offshoot")!.system as unknown as { traits: { name: string; description: string }[] };
+    expect(traits.find((x) => x.name === "Determination")?.description).toMatch(/reroll one failed Skill Check with a Trained Skill/);
+    expect(species.filter((s) => /after rolling a natural 1\b/i.test(JSON.stringify(s.system))).map((s) => s.name)).toEqual([]);
+  });
+});

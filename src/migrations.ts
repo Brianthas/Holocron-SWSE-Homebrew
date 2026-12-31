@@ -240,8 +240,9 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
 }
 
 /**
- * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus, and
- * copies of the classes lose their Class Skills section and attack column. The rest of a class's text stays, notes included.
+ * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus,
+ * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
+ * and copies of the Arkanian Offshoot take the compendium's text for Determination.
  */
 async function migrateErrata(): Promise<void> {
   const [was, now] = ["One target within 6 squares and within Line of Sight.", "One target within 12 squares and within Line of Sight."];
@@ -255,6 +256,14 @@ async function migrateErrata(): Promise<void> {
     const { description } = item.system as unknown as { description: string };
     const cut = withoutAttackColumn(description.replace(/<h4><b>Class Skills ?<[/]b><[/]h4>[\s\S]*?(?=<h[34]>)/, ""));
     return cut === description ? [] : [{ _id: item.id, system: { description: cut } }];
+  }));
+  type Trait = { name: string; description: string };
+  const traitsOf = (item: unknown) => (item as { _source: { system: { traits: Trait[] } } })._source.system.traits;
+  const [offshoot] = await game.packs?.get("holocron.species")?.getDocuments({ name: "Arkanian Offshoot" } as never) ?? [];
+  const text = offshoot && traitsOf(offshoot).find((t) => t.name === "Determination")?.description;
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const old = (t: Trait) => t.name === "Determination" && t.description.includes("after rolling a Natural 1");
+    return text && item.type === "species" && traitsOf(item).some(old) ? [{ _id: item.id, system: { traits: traitsOf(item).map((t) => (old(t) ? { ...t, description: text } : t)) } }] : [];
   }));
   const talents = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Sniping Assassin", "Psychic Citadel", "Strong-Willed"] } as never) ?? [];
   await addEffects(new Map(talents.map((d) => [key(d as never), d as unknown as Item.Implementation] as const)));
@@ -279,7 +288,7 @@ const MIGRATIONS: Migration[] = [
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
-  { version: 18, label: "Force Grip's range, three talents' Class Level and printed class text", run: migrateErrata },
+  { version: 18, label: "Force Grip's range, three talents' Class Level, printed class text and Determination", run: migrateErrata },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

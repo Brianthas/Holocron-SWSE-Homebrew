@@ -115,8 +115,9 @@ export const PRINTED_NAMES: Record<string, Record<string, string>> = {
   Squib: { "Weapon Familiarity (Squib Tensor Rifle:Rifless)": "Weapon Familiarity (Squib Tensor Rifle:Rifles)" },
 };
 
-/** Printed text for traits the fork stores with none, each with its page. "Gand: Special Equipment" is that species' own. */
+/** Printed text for traits the fork stores with none, each with its page. "Gand: Special Equipment" is that species' own, and stands over the fork's text. */
 export const PRINTED_TEXT: Record<string, { text: string; source: string }> = {
+  "Arkanian Offshoot: Determination": { text: "<p>Arkanian Offshoots are particularly determined and driven. Once per encounter, an Arkanian Offshoot can reroll one failed Skill Check with a Trained Skill. This reroll can be declared after the success or failure of the roll is known. The Arkanian Offshoot must take the result of the reroll, even if it is worse.</p>", source: "Knights of the Old Republic, page 11, in Bryan's wording (2026-12-31); the fork had it only after a natural 1" },
   "Celegian: Special Equipment": { text: "<p>A being breathes cyanogen. Unless it is inside a special environment chamber, it suffocates.</p>", source: "Jedi Academy Training Manual, page 106" },
   "Defel: Special Equipment": { text: "<p>A being sees only ultraviolet light. Without an ultraviolet visor it is blind in normal light. A visor costs 2,000 credits. A being begins play with one at no cost.</p>", source: "Galaxy of Intrigue, page 12" },
   "Gand: Special Equipment": { text: "<p>Away from Gand, a being without a breathing apparatus suffocates. Without a transliterator it can communicate only in Gand. A breathing apparatus costs 2,000 credits, a year of filters 200 credits (50 on Gand), and a transliterator 100 credits. A being begins play with these items at no cost.</p>", source: "Scum and Villainy, page 9" },

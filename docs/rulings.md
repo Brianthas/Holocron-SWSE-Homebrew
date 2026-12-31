@@ -345,6 +345,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 
 ## Character creation
 
+- **An Arkanian Offshoot's Determination** (Bryan, 2026-12-31, his wording): "Once per encounter, an Arkanian Offshoot can reroll one
+  failed Skill Check with a Trained Skill. This reroll can be declared after the success or failure of the roll is known. The
+  Arkanian Offshoot must take the result of the reroll, even if it is worse." It is Knights of the Old Republic, page 11. The
+  fork's text allowed it only after a natural 1. The reroll is by hand.
 - 25 point buy with Pathfinder costs: 8 -2, 9 -1, 10 0, 11 1, 12 2, 13 3, 14 5, 15 7, 16 10, 17 13,
   18 17. A score below 8 refunds the same as 8.
 - **Every character is level 1** (Bryan, 2026-12-30: "Everyone should be level 1 by default"), a character whose class is not

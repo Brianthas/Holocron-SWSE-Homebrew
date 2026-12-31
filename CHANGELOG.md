@@ -11,6 +11,8 @@
   Gelagrub, Kaadu, Kalak, Kybuck, Maru, Narglatch, Orray, Rakazzak Beast, Rockhopper, Ronto, Tauntaun, Ukian Torbull, Varactyl
   and Ycaqt.
 - Fixed: Force Grip reads 12 squares, not 6.
+- Fixed: the Arkanian Offshoot's Determination rerolls any failed check with a trained skill, once per encounter, not only a
+  natural 1.
 
 ## 0.1.1 - 2026-12-31
 

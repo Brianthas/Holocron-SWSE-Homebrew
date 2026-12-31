@@ -16,7 +16,7 @@
     "traits": [
       {
         "name": "Determination",
-        "description": "<p>Once per encounter, a being can reroll one Skill Check after rolling a Natural 1. The being must take the result of the reroll, even if it is worse.</p>"
+        "description": "<p>Arkanian Offshoots are particularly determined and driven. Once per encounter, an Arkanian Offshoot can reroll one failed Skill Check with a Trained Skill. This reroll can be declared after the success or failure of the roll is known. The Arkanian Offshoot must take the result of the reroll, even if it is worse.</p>"
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus)",
