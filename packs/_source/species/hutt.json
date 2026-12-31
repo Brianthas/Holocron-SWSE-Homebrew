@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Huttese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Silver Tongued",

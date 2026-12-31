@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Kerkoidese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Social Cunning",

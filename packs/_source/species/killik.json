@@ -16,6 +16,7 @@
     "droid": false,
     "language": "Sy Bisti",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Natural Armor (+1)",

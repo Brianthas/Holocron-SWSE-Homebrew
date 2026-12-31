@@ -17,6 +17,7 @@
         "choice": ""
       }
     ],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Bonus Feat (Improved Damage Threshold)",

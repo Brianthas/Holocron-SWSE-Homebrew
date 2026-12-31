@@ -150,7 +150,7 @@ export function convertGloves(report: Report): OutputDoc[] {
  * droid systems.
  */
 const EQUIPMENT_KEYS_DROPPED: Record<string, string> = {
-  equipmentFortitudeDefenseBonus: "a suit's Fortitude bonus applies while worn; equipment has no worn state yet",
+  equipmentFortitudeDefenseBonus: "the suit's Fortitude bonus is in GEAR_BONUSES",
   int: "a datapad's processing value, not used",
   bacta: "bacta volume, text",
   credit: "a credit chip's balance, kept by the player",
@@ -158,6 +158,22 @@ const EQUIPMENT_KEYS_DROPPED: Record<string, string> = {
   creditEntityType: "a credit chip's balance, kept by the player",
   cargoCapacity: "a lifting aid's multiplier, text",
   ammo: "power packs are not tracked (rulings.md, Equipment)",
+};
+const SUIT = "The suit also grants a +";
+/**
+ * The gear with a bonus that always counts while it is on the character (rulings.md, Equipment), each with
+ * the words its description must hold. A bonus for one situation stays text. Core rulebook p. 137 (the
+ * suits); Knights of the Old Republic p. 73 (the visors) and p. 74 (Neural Band).
+ */
+const GEAR_BONUSES: Record<string, { text: string; changes: ChangeOut[] }> = {
+  "Flight Suit": { text: `${SUIT}1 Equipment bonus to your Fortitude Defense`, changes: [bonus("defense.fortitude", 1, "equipment")] },
+  "Space Suit": { text: `${SUIT}2 Equipment bonus to your Fortitude Defense`, changes: [bonus("defense.fortitude", 2, "equipment")] },
+  "Neural Band": { text: "+2 Equipment bonus to their Will Defense, but lowers the wearer's Damage Threshold by 2 points", changes: [bonus("defense.will", 2, "equipment"), bonus("dt", -2)] },
+  "Computer Interface Visor": { text: "+2 Equipment bonus on Use Computer checks", changes: [bonus("skill.useComputer", 2, "equipment")] },
+  "Mechanical Interface Visor": { text: "+2 Equipment bonus on all Mechanics checks", changes: [bonus("skill.mechanics", 2, "equipment")] },
+  "Medical Interface Visor": { text: "+2 Equipment bonus on all Treat Injury checks", changes: [bonus("skill.treatInjury", 2, "equipment")] },
+  "Camouflage Poncho": { text: "grants a +5 Equipment bonus to Stealth checks", changes: [bonus("skill.stealth", 5, "equipment")] },
+  "Celegian Life-Support Chamber": { text: "+5 Equipment bonus to their Fortitude Defense", changes: [bonus("defense.fortitude", 5, "equipment")] },
 };
 /** Of the "Equipment"-subtype wiki pages, the two kept as equipment (rulings.md, Content). */
 const KEPT_PAGES = new Set(["Holocrons", "Sith Artifacts"]);
@@ -209,10 +225,14 @@ export function convertEquipment(report: Report): OutputDoc[] {
     const slot = kit ? "kit" : light || doc.name === HEALING_STIM ? "light" : "none";
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
-    out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "equipment", {
+    const seed = `${PACK}:${slugify(doc.name)}`, gives = GEAR_BONUSES[doc.name];
+    if (gives && !cleaned.html.replaceAll("&nbsp;", " ").includes(gives.text)) fail(`its description lacks "${gives.text}"`);
+    out.push(itemDoc(seed, doc.name, "equipment", {
       description: cleaned.html, quantity: 1, cost, slot, carry: "carried", integrated: false, unarmed: "", worn: false, switchedOff: false,
     }, doc, { sourceBook: SOURCE_BOOKS[doc.name] ?? (String(doc.system["source"] ?? "") || cleaned.sourceBook), category: subtype }));
+    if (gives) attachEffect(out[out.length - 1] as OutputDoc, seed, gives.changes);
   }
+  for (const name of Object.keys(GEAR_BONUSES)) if (!out.some((d) => d.name === name)) report.problems.push({ pack: PACK, name, message: "in GEAR_BONUSES and not in the pack" });
   if (!out.some((d) => d.name === HEALING_STIM)) report.problems.push({ pack: PACK, name: HEALING_STIM, message: "not in the pack: the house rules make it a Light item" });
   out.push(vocalModulator(report));
   return out;

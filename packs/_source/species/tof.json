@@ -21,6 +21,7 @@
         "choice": ""
       }
     ],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Bonus Feat (Rapid Shot)",

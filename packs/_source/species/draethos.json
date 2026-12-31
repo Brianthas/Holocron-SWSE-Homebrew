@@ -17,6 +17,7 @@
         "choice": "advancedMelee"
       }
     ],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Natural Armor (+1)",

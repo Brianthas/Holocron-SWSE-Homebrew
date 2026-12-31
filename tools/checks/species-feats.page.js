@@ -11,6 +11,8 @@
 //   Trandoshan on a character that picked Toughness: 30 + 5 + level 1 = 36, and 37 with the species' second
 //   one, since the 5 counts once. Human in its place: the pick stays, 36.
 //   Draethos: Weapon Proficiency (Advanced Melee). Tof: Rapid Shot or Rapid Strike, asked; Cancel adds nothing.
+//   Arkanian Offshoot: Skill Focus in one of five skills, asked; 5 + 5 trained in it, 0 in it untrained.
+//   Sorcerer of Rhand: Force Sensitivity and Force Training, both; Human takes the second away again.
 //   Skakoan on a character whose level 1 pick was Armor Proficiency: one Armor Proficiency, its pick free.
 //   Felucian then Human on a Jedi: Force Sensitivity stays, since it is the Jedi's starting feat.
 
@@ -104,9 +106,38 @@ drop(tof, "Tof");
 const again = await until(dialog, "Tof's dialog again");
 again.querySelector("select").value = "Rapid Strike";
 again.querySelector('button[data-action="ok"]').click();
-await until(() => featsOf(tof).length > 0, "Tof's feat");
+await until(() => featsOf(tof).length > 0 && !dialog(), "Tof's feat");
 check("Tof: asks for Rapid Shot or Rapid Strike; Cancel adds nothing, and the one chosen is added alone", offered.join() === "Rapid Shot,Rapid Strike" && !cancelled.species && !cancelled.feats.length
   && speciesOf(tof) === "Tof" && featsOf(tof).join() === "Rapid Strike", { offered, cancelled, feats: featsOf(tof) });
+
+const offshoot = await character("Species Feat Offshoot", { skills: { pilot: true } });
+drop(offshoot, "Arkanian Offshoot");
+const first = await until(dialog, "the Offshoot's dialog");
+const five = [...first.querySelectorAll("option")].map((o) => o.textContent.trim());
+first.querySelector('button[data-action="cancel"]').click();
+await until(() => !dialog(), "the dialog to close");
+const none = speciesOf(offshoot);
+const pick = async (actor, name) => {
+  drop(actor, "Arkanian Offshoot");
+  const box = await until(dialog, "the Offshoot's dialog again");
+  box.querySelector("select").value = name;
+  box.querySelector('button[data-action="ok"]').click();
+  await until(() => speciesOf(actor) === "Arkanian Offshoot" && !dialog(), "the Offshoot");
+  await actor.sheet.render();
+};
+await pick(offshoot, "Skill Focus (Pilot)");
+const untrained = await character("Species Feat Offshoot Untrained");
+await pick(untrained, "Skill Focus (Pilot)");
+const ofFocus = (a) => a.items.find((i) => i.type === "species").effects.map((e) => e.name).filter((n) => n.startsWith("Skill Focus")).join();
+check("Arkanian Offshoot asks for one of five skills; Cancel adds nothing; Pilot is 10 trained, 0 untrained, and Mechanics gets nothing",
+  five.join() === "Endurance,Mechanics,Pilot,Survival,Treat Injury".split(",").map((s) => `Skill Focus (${s})`).join() && !none && ofFocus(offshoot) === "Skill Focus (Pilot)"
+  && skill(offshoot, "pilot") === 10 && skill(untrained, "pilot") === 0 && skill(offshoot, "mechanics") === 0, { five, none, focus: ofFocus(offshoot), pilot: shown(offshoot, "pilot"), untrained: shown(untrained, "pilot"), mechanics: shown(offshoot, "mechanics") });
+
+const rhand = await character("Species Feat Rhand");
+await take(rhand, "Sorcerer of Rhand", () => featsOf(rhand).length === 2);
+const gifts = featsOf(rhand);
+await take(rhand, "Human", () => featsOf(rhand).length === 1);
+check("Sorcerer of Rhand adds Force Sensitivity and Force Training, unasked; Human in its place leaves the Jedi's Force Sensitivity", gifts.join() === "Force Sensitivity,Force Training" && featsOf(rhand).join() === "Force Sensitivity", { gifts, after: featsOf(rhand) });
 
 const armor = { ...(await copy("feats", "Armor Proficiency")), flags: { holocron: { slot: { level: 1, kind: "feat" } } } };
 const skakoan = await character("Species Feat Skakoan", { feats: [armor] });

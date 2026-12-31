@@ -196,6 +196,10 @@ function houseTalent(entry: (typeof HOUSE_TALENTS)[number], report: Report): Out
 
 /** Prerequisites whose tree in the fork leaves out part of the printed text, or whose text says less than its tree. */
 const PREREQUISITE_TREES: Record<string, { apply: (p: Prerequisite) => Prerequisite; reason: string }> = {
+  "Dull the Pain": {
+    apply: () => ({ text: "Medical Droid", requirement: "Medical Droid", type: "TALENT" }),
+    reason: 'The Force Unleashed, page 102: "Prerequisite: Medical Droid.", the talent in the same tree; the fork had a species. Medical Analyzer and Triage Scan keep theirs: "medical droid" there is the kind of droid (Scavenger\'s Guide to Droids)',
+  },
   "SpyNet Agent": {
     apply: (p) => ({
       ...p, count: 1,

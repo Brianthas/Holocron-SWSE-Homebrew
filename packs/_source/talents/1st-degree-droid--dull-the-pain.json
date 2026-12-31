@@ -8,11 +8,11 @@
     "description": "As a Full-Round Action, you can make a DC 15 Treat Injury check on an adjacent living creature to move it +1 step along the Condition Track.",
     "tree": "1st-Degree Droid",
     "prerequisite": {
-      "text": "Medical Droid species",
+      "text": "Medical Droid",
       "nodes": {
-        "text": "Medical Droid species",
+        "text": "Medical Droid",
         "requirement": "Medical Droid",
-        "type": "SPECIES"
+        "type": "TALENT"
       }
     },
     "repeatable": false,

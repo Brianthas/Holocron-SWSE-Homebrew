@@ -15,7 +15,31 @@
     "worn": false,
     "switchedOff": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "kPnlF4eUVyjpQayr",
+      "_key": "!items.effects!iUGpVFRiFF3csam1.kPnlF4eUVyjpQayr",
+      "name": "Computer Interface Visor",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.useComputer",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "equipment",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

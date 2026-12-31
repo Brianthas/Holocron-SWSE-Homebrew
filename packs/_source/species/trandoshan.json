@@ -17,6 +17,7 @@
         "choice": ""
       }
     ],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Natural Armor (+1)",

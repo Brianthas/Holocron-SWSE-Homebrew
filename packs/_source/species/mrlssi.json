@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Mrlsstese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Conditional Bonus Feat (Skill Focus (Persuasion))",

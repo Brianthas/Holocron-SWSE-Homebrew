@@ -12,10 +12,11 @@
     "droid": false,
     "language": "",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Climbing",
-        "description": ""
+        "description": "<p>A being has a climb speed of 3.</p>"
       },
       {
         "name": "Flight",

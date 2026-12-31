@@ -1,6 +1,7 @@
 /* global game, ui, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // Equipment: the row a name opens on the Inventory tab, its quantity, Send to chat, the window (mockup 4) its pencil opens in Edit mode, and when its bonuses count, driven through their own controls.
 // pack-docs: equipment/all-temperature-cloak, equipment/computer-spike, equipment/glow-rod, equipment/power-gloves, equipment/security-kit
+// The gear with a bonus of its own is read from the Equipment compendium, one at a time on Gear Bonus Probe, every ability 10.
 //
 //   Equipment Sheet Probe: every ability 10, no class. Glow Rod is Light, Security Kit a Kit, the cloak and the spike have no size.
 
@@ -225,6 +226,27 @@ await until(() => packed.sheet.element?.querySelector(".feat-info"));
 const inPack = { facts: facts(packed.sheet.element), step: Boolean(packed.sheet.element.querySelector('[data-action="stepQuantity"]')), lock: Boolean(packed.sheet.element.querySelector(".lock")), tags: squash(packed.sheet.element.querySelector(".tags")) };
 check("in the compendium it has no quantity, no slots in use and no padlock", JSON.stringify(inPack.facts) === '{"Unarmed attacks":"+1 die, Energy damage","Size":"Light"}' && !inPack.step && !inPack.lock && inPack.tags === "EquipmentLightGloves", inPack);
 await packed.sheet.close();
+
+// The gear that comes with a bonus: counts once added, and not while stowed.
+const wearer = await Actor.create({ name: "Gear Bonus Probe", type: "character", flags: { holocron: { equipmentSheetFixture: true } }, system: { abilities: { str: ten, dex: ten, con: ten, int: ten, wis: ten, cha: ten } } });
+const read = () => ({
+  fortitude: wearer.system.defenses.fortitude.total, will: wearer.system.defenses.will.total, dt: wearer.system.maneuver.total,
+  ...Object.fromEntries(["useComputer", "mechanics", "treatInjury", "stealth"].map((k) => [k, wearer.system.skillTotals[k].total])),
+});
+const bare = read(), gives = {}, stowed = {};
+const change = () => Object.entries(read()).filter(([k, v]) => v !== bare[k]).map(([k, v]) => `${k} ${v - bare[k]}`).join(", ");
+for (const name of ["Flight Suit", "Space Suit", "Neural Band", "Computer Interface Visor", "Mechanical Interface Visor", "Medical Interface Visor", "Camouflage Poncho", "Celegian Life-Support Chamber"]) {
+  const source = await pack.getDocument(pack.index.getName(name)._id);
+  const [on] = await wearer.createEmbeddedDocuments("Item", [source.toObject()]);
+  gives[name] = change();
+  await on.update({ "system.carry": "stowed" });
+  stowed[name] = change();
+  await on.delete();
+}
+check("each of the eight items with a bonus gives it while carried, and nothing while stowed", JSON.stringify(gives) === JSON.stringify({
+  "Flight Suit": "fortitude 1, dt 1", "Space Suit": "fortitude 2, dt 2", "Neural Band": "will 2, dt -2", "Computer Interface Visor": "useComputer 2",
+  "Mechanical Interface Visor": "mechanics 2", "Medical Interface Visor": "treatInjury 2", "Camouflage Poncho": "stealth 5", "Celegian Life-Support Chamber": "fortitude 5, dt 5",
+}) && Object.values(stowed).every((v) => v === ""), { gives, stowed });
 
 // Someone who may only look: this client is the GM's, so the sheet is told so.
 Object.defineProperty(actor.sheet, "isEditable", { get: () => false, configurable: true });

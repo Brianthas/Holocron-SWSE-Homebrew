@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Galactic Basic",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Bonus Trained Skill",

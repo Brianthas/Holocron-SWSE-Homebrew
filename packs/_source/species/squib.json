@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Squibbian",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Bonus Class Skill (Persuasion)",

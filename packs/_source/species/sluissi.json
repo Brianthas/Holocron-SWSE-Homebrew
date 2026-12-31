@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Sluissese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Serpentine",

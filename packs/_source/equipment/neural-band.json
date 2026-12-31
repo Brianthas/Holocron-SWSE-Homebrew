@@ -15,7 +15,39 @@
     "worn": false,
     "switchedOff": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "xthuWjuzVo6fBXar",
+      "_key": "!items.effects!ogz4Qoh5KUN1Dy6M.xthuWjuzVo6fBXar",
+      "name": "Neural Band",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "defense.will",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "equipment",
+            "condition": ""
+          },
+          {
+            "key": "dt",
+            "type": "bonus",
+            "value": -2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

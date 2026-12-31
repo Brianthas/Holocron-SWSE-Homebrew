@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Ssi-Ruuvi",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Silver Tongued",

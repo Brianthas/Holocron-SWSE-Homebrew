@@ -5,7 +5,7 @@
   "type": "droidSystem",
   "img": "systems/holocron/icons/droid-systems/repulsor-assisted-lifting-system.webp",
   "system": {
-    "description": "",
+    "description": "<p>A Droid with this system can lift three times as much.</p>",
     "group": "hardened",
     "cost": "200 x Cost Factor",
     "requires": "",

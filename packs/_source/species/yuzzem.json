@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Yuzz",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Expert Climber",

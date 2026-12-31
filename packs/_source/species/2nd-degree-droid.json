@@ -16,6 +16,7 @@
     "droid": true,
     "language": "",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Behavioral Inhibitors",

@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Ewokese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Primitive",

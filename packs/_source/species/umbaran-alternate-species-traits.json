@@ -12,10 +12,11 @@
     "droid": false,
     "language": "Umbarese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Light Sensitivity",
-        "description": ""
+        "description": "<p>A being exposed to bright light, such as sunlight, is blinded for 1 round.</p>"
       },
       {
         "name": "Umbarans",

@@ -15,7 +15,31 @@
     "worn": false,
     "switchedOff": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "hNCzPUOOUwcHX5IP",
+      "_key": "!items.effects!DTRRrMgLjxk0eb8I.hNCzPUOOUwcHX5IP",
+      "name": "Camouflage Poncho",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.stealth",
+            "type": "bonus",
+            "value": 5,
+            "phase": "derived",
+            "bonusType": "equipment",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

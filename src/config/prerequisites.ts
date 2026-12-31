@@ -12,7 +12,7 @@ export const REMOVED_FEATS = new Set([...DEFUNCT_FEATS, "Point-Blank Shot"]);
 /** Talents a prerequisite in the packs calls a feat (Distracting Attack's). */
 export const TALENTS_CALLED_FEATS = new Set(["Brutal Attack"]);
 
-/** A species a prerequisite names that is no species in the packs: left to the reader. */
+/** A species a prerequisite names that is no species in the packs: left to the reader. A medical droid is a 1st-Degree Droid built as one. */
 export const NO_SUCH_SPECIES = new Set(["Medical Droid"]);
 
 /** "... is considered a Feat or Talent" / "is also a Feat or Talent" (episode-vii, Feats): either meets a prerequisite naming it. */

@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Utapese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Authority",

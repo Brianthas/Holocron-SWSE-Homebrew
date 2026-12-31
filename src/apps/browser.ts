@@ -5,7 +5,7 @@ import { classAbilityTree, FORCE_SENSITIVITY_TREES } from "../config/talents.ts"
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import { actionTag } from "../config/actions.ts";
 import { SLOT_LABELS, type SlotSize } from "../rules/inventory.ts";
-import { addItem } from "../sheets/add-item.ts";
+import { addItem, unplaced } from "../sheets/add-item.ts";
 import { infoHtml } from "../sheets/item-info.ts";
 import { HolocronItemSheet, ownPicture } from "../sheets/item-sheet.ts";
 import { accessibleTrees, accessibleTreesFor, type AccessInput } from "../rules/talent-access.ts";
@@ -239,6 +239,16 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     return this.#character?.items.filter((i) => i.type === type && i.name === name).length ?? 0;
   }
 
+  /** From a level slot: whether the character has this with no level, so that Add puts that copy in the slot. */
+  #unplaced(type: string, name: string, tree = ""): boolean {
+    return Boolean(this.#slot && this.#actor && unplaced(this.#actor, { type, name, tree }));
+  }
+
+  #takenBadge(type: string, name: string, tree = ""): { cls: string; text: string }[] {
+    if (this.#unplaced(type, name, tree)) return [{ cls: "taken", text: "On your sheet, no level" }];
+    return this.#has(type, name) ? [{ cls: "taken", text: "Taken, can repeat" }] : [];
+  }
+
   #match(...texts: string[]): boolean {
     const q = this.#q.trim().toLowerCase();
     return !q || texts.some((t) => t.toLowerCase().includes(q));
@@ -365,7 +375,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   /** A taken talent is hidden unless it can be taken again, as a feat is; one with a limit, until it is reached. */
   #canTake(t: Data["talents"][number]): boolean {
     const times = this.#has("talent", t.name);
-    return !times || (t.repeatable && (!t.maxTimes || times < t.maxTimes));
+    return !times || (t.repeatable && (!t.maxTimes || times < t.maxTimes)) || this.#unplaced("talent", t.name, t.tree);
   }
 
   get #onlyQualifiedFeats(): boolean {
@@ -375,7 +385,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   /** The feats that can be taken: a taken one is hidden unless it can be taken again (mockup 3, Feats). With the switch on, those the character qualifies for. */
   #feats(data: Data): Data["feats"] {
     const pc = this.#onlyQualifiedFeats && this.#character ? prereqCharacter(this.#character, data.traditionTrees) : null;
-    return data.feats.filter((f) => (f.repeatable || !this.#has("feat", f.name)) && (!pc || !unmet(f.nodes, pc).length));
+    return data.feats.filter((f) => (f.repeatable || !this.#has("feat", f.name) || this.#unplaced("feat", f.name)) && (!pc || !unmet(f.nodes, pc).length));
   }
 
   #resultsContext(data: Data) {
@@ -405,7 +415,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
         const warn = this.#order === "name" ? outside(t.tree) : "";
         return this.#row(t, {
           tags: this.#order === "name" ? [t.tree] : [],
-          badges: [...(this.#has("talent", t.name) ? [{ cls: "taken", text: "Taken, can repeat" }] : []), ...(miss.length ? [{ cls: "unmet", text: "Prereq not met" }] : []), ...(warn ? [{ cls: "warn", text: warn }] : [])],
+          badges: [...this.#takenBadge("talent", t.name, t.tree), ...(miss.length ? [{ cls: "unmet", text: "Prereq not met" }] : []), ...(warn ? [{ cls: "warn", text: warn }] : [])],
           line: t.prereq ? `Needs: ${prereqHtml(t.prereq, miss, escape)}` : "", kind: "talents",
         });
       };
@@ -421,7 +431,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     } else if (this.#tab === "feats") {
       const list = this.#feats(data).filter((f) => this.#match(f.name) && (!this.#sources.size || f.skills.some((s) => this.#sources.has(s))));
       count = `${counted(list.length, "feat")}${this.#onlyQualifiedFeats ? " · you qualify for" : ""}`;
-      group("", list.map((f) => this.#row(f, { badges: this.#has("feat", f.name) ? [{ cls: "taken", text: "Taken, can repeat" }] : [], line: f.prereq ? `Needs: ${prereqHtml(f.prereq, [], escape)}` : "", kind: "feats" })), false);
+      group("", list.map((f) => this.#row(f, { badges: this.#takenBadge("feat", f.name), line: f.prereq ? `Needs: ${prereqHtml(f.prereq, [], escape)}` : "", kind: "feats" })), false);
     } else if (this.#tab === "force" && this.#forceSub === "powers") {
       const list = data.powers.filter((p) => this.#match(p.name) && (!this.#sources.size || p.tags.some((t) => this.#sources.has(t))));
       count = counted(list.length, "Force power");
@@ -433,10 +443,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     } else if (this.#tab === "force") {
       const kind = this.#forceSub;
       const source = kind === "techniques" ? data.techniques : data.secrets;
-      const takenCount = (name: string) => this.#character?.items.filter((i) => i.type === "feature" && i.name === name).length ?? 0;
       // A taken technique or secret is hidden unless it can be taken again (Force Power Mastery).
-      const list = source.filter((t) => this.#match(t.name) && (t.repeatable || !takenCount(t.name)));
-      const row = (t: (typeof list)[number]) => this.#row(t, { tags: t.power ? [t.power] : [], badges: takenCount(t.name) ? [{ cls: "taken", text: "Taken, can repeat" }] : [], kind });
+      const list = source.filter((t) => this.#match(t.name) && (t.repeatable || !this.#has("feature", t.name) || this.#unplaced("feature", t.name)));
+      const row = (t: (typeof list)[number]) => this.#row(t, { tags: t.power ? [t.power] : [], badges: this.#takenBadge("feature", t.name), kind });
       count = counted(list.length, `Force ${kind.slice(0, -1)}`);
       if (kind === "techniques") {
         // Grouped by the power a technique improves: powers the character knows first (mockup 3, v45).

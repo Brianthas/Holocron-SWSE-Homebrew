@@ -75,6 +75,11 @@ describe("every prerequisite in the packs", () => {
     const species = new Set(pack("species").map((s) => s.name as string));
     expect([...new Set(all.flatMap((d) => leaves(d.system.prerequisite.nodes)).filter((n) => n.type === "SPECIES").map((n) => n.requirement ?? ""))].filter((s) => !species.has(s))).toEqual([...NO_SUCH_SPECIES]);
   });
+  it("Dull the Pain needs the Medical Droid talent, not a species", () => {
+    const pain = talents.find((t) => t.name === "Dull the Pain")?.system.prerequisite.nodes as PrereqNode;
+    expect(unmet(pain, none)).toEqual(["Medical Droid"]);
+    expect(unmet(pain, { ...none, talents: [{ name: "Medical Droid", tree: "1st-Degree Droid" }] as typeof none.talents })).toEqual([]);
+  });
   it("names skills of the house list; one that leaves the skill open names none", () => {
     const labels = Object.values(SKILLS).map((s) => s.label as string);
     expect(all.flatMap((d) => skillsAsked(d.system.prerequisite.nodes)).filter((s) => !labels.includes(s))).toEqual([]);

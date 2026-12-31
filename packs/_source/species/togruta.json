@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Togruti",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Spatial Awareness",

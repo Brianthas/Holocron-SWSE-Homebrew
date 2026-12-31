@@ -42,8 +42,9 @@ function speciesSchema() {
     droid: new fields.BooleanField({ initial: false }),
     /** The language its people always speak; blank when it is named after the species. */
     language: new fields.StringField({ required: true, blank: true, initial: "" }),
-    /** The bonus feat added with the species, by name and choice. More than one: the player picks one (Tof). */
+    /** The bonus feat added with the species, by name and choice. More than one: the player picks one (Tof), or gets them all (Sorcerer of Rhand). */
     bonusFeat: new fields.ArrayField(new fields.SchemaField({ name: text(), choice: text() })),
+    bonusFeatAll: new fields.BooleanField({ initial: false }),
     /** The species' traits as text; their mechanics are effects on the species item. */
     traits: new fields.ArrayField(new fields.SchemaField({ name: text(), description: text() })),
   };

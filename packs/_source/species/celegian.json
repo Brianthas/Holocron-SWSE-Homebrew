@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Telepathy",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Broadcast Telepath",
@@ -31,7 +32,7 @@
       },
       {
         "name": "Special Equipment",
-        "description": ""
+        "description": "<p>A being breathes cyanogen. Unless it is inside a special environment chamber, it suffocates.</p>"
       },
       {
         "name": "Hovering",

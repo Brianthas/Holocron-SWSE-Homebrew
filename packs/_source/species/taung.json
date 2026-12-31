@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Mando'a",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Superior Defenses",

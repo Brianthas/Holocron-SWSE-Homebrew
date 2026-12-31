@@ -551,6 +551,20 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     check("feats are in the order they were taken; one dragged from another character, taken there at level 1, reads Granted and comes last",
       feats.join() === "Level 1: Force Sensitivity,Level 1: Force Training,Level 3: Force Training,Level 3: Quick Draw,Granted: Combat Reflexes" && !probe.items.getName("Combat Reflexes").getFlag("holocron", "slot"), { feats });
     await other.delete();
+
+    // It can take an empty slot: the browser offers it from there, and Add moves it in. Force Sensitivity and
+    // Quick Draw have no level either, but the classes gave them.
+    const offered = (name) => el().querySelector(`[data-action="add"][data-uuid="${uuidOf("feats", name)}"]`)?.closest(".result-row");
+    shown = rendered();
+    q('.level-row[data-level="1"] [data-action="fillSlot"][data-kind="speciesFeat"]').click();
+    await shown;
+    const rows = { dropped: offered("Combat Reflexes")?.textContent.includes("On your sheet, no level"), starting: Boolean(offered("Force Sensitivity") || offered("Quick Draw")) };
+    const closed = once("closeCompendiumBrowser");
+    await settle("updateItem", () => offered("Combat Reflexes").querySelector('[data-action="add"]').click());
+    await closed;
+    const placed = { feats: listed("feats"), slot: slotsAt(1).find((x) => x.startsWith("Species feat")), copies: probe.items.filter((i) => i.name === "Combat Reflexes").length };
+    check("an empty slot offers the dropped feat, marked, and not what a class gave; Add moves it in and adds no second one",
+      rows.dropped && !rows.starting && placed.slot === "Species feat: Combat Reflexes" && placed.copies === 1 && placed.feats.includes("Level 1: Combat Reflexes"), { rows, placed });
   }
 
   // Languages: one line, the species language, the trade language and the GM's, once each.

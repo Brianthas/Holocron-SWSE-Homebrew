@@ -17,6 +17,7 @@
         "choice": ""
       }
     ],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Mechanical Savant",
@@ -28,7 +29,7 @@
       },
       {
         "name": "Special Equipment",
-        "description": ""
+        "description": "<p>Away from Skako, a being needs a pressure suit to survive standard pressures and atmospheres.</p>"
       },
       {
         "name": "Bonus Feat (Armor Proficiency (Light))",

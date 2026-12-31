@@ -29,6 +29,10 @@ const HOUSE_TEXT: Record<string, { replace: [string, string][]; source: string }
     source: "a Droid always speaks Binary (Bryan, 2026-12-30; rulings.md)",
   },
 };
+/** Text for a system the fork stores with none, from its own data. */
+const BLANK_TEXT: Record<string, { text: string; source: string }> = {
+  "Repulsor-Assisted Lifting System": { text: "<p>A Droid with this system can lift three times as much.</p>", source: "the fork's cargoCapacity x3; not in the OmegaDex, so no page" },
+};
 /** The book's four Translator Units, replaced by the house unit (Bryan, 2026-11-01). */
 const BOOK_TRANSLATORS = /^Translator Unit \(DC \d+\)$/;
 /**
@@ -125,6 +129,12 @@ function convertOne(doc: SourceDoc, sourcePack: string, report: Report): OutputD
     for (const prefix of rewritten.missing) report.problem(sourcePack, doc, `house text: no paragraph starts ${JSON.stringify(prefix.slice(0, 60))}`);
     description = rewritten.html;
     report.note("house text", `${doc.name}: ${house.source}`);
+  }
+  const blank = BLANK_TEXT[doc.name];
+  if (blank) {
+    if (description) report.problem(sourcePack, doc, "blank text: the fork has a description now");
+    description = blank.text;
+    report.note("text for a blank description", `${doc.name}: ${blank.source}`);
   }
   let requires = String(doc.system["requires"] ?? "");
   if (prerequisite) {

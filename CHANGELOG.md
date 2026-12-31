@@ -42,6 +42,15 @@
 - A talent or feat whose button only posts its text reads "Send to chat". Lightsaber Defense keeps "Use".
 - Skill Focus says what Use the Force needs: level 10 and a justification.
 - Renaming a character or NPC renames its token, and a character's tokens on the map, unless they had another name.
+- Arkanian Offshoot asks for its Skill Focus: Endurance, Mechanics, Pilot, Survival or Treat Injury. It counts while trained in that skill.
+- Sorcerer of Rhand gives Force Training as well as Force Sensitivity. Half its powers must be dark side and none light side: that is by hand.
+- Eight species traits that were blank have their text: Special Equipment for six species, the Geonosian's Climbing, and the
+  alternate Umbaran's Light Sensitivity. So does the Repulsor-Assisted Lifting System.
+- Eight pieces of gear give their bonus while carried or in hands: Flight Suit and Space Suit (Fortitude +1 and +2), Celegian Life-Support Chamber
+  (Fortitude +5), Neural Band (Will +2, Damage Threshold -2), the three Interface Visors (+2 on their skill) and Camouflage Poncho (Stealth +5).
+- Fixed: a feat, talent, technique or secret dropped on the sheet could not be put in a level slot later. An empty slot's
+  browser lists it as "On your sheet, no level", and Add moves it in.
+- Fixed: Dull the Pain asked for a species that does not exist. It needs the talent Medical Droid.
 - Fixed: Kinetic Combat's Use did not reopen the sabers' window once its copy was used.
 - Fixed: a number half typed was lost when the sheet redrew.
 - Fixed: Apply or Undo pressed on two rows of a card at once kept only one of them.

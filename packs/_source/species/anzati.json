@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Anzat",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Bonus Class Skill (Survival)",

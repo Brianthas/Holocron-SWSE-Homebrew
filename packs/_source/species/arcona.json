@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Arconese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Great Fortitude",

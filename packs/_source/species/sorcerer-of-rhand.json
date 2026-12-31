@@ -15,8 +15,13 @@
       {
         "name": "Force Sensitivity",
         "choice": ""
+      },
+      {
+        "name": "Force Training",
+        "choice": ""
       }
     ],
+    "bonusFeatAll": true,
     "traits": [
       {
         "name": "Bonus Feat (Force Sensitivity)",

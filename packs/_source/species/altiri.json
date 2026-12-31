@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Altirish",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Visually Striking",

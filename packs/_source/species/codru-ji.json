@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Codruese",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Extra Arms 2",

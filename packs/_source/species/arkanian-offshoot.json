@@ -12,14 +12,135 @@
     "droid": false,
     "language": "Arkanian",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Determination",
         "description": "<p>Once per encounter, a being can reroll one Skill Check after rolling a Natural 1. The being must take the result of the reroll, even if it is worse.</p>"
+      },
+      {
+        "name": "Conditional Bonus Feat (Skill Focus)",
+        "description": "<p>A being gains Skill Focus as a bonus feat for one of these skills, while trained in it: Endurance, Mechanics, Pilot, Survival or Treat Injury.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "5f9aZoxERem8bxsU",
+      "_key": "!items.effects!9qAhLmb03TV3QQsl.5f9aZoxERem8bxsU",
+      "name": "Skill Focus (Endurance)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "endurance",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "IT391mf2wqXQgGrq",
+      "_key": "!items.effects!9qAhLmb03TV3QQsl.IT391mf2wqXQgGrq",
+      "name": "Skill Focus (Mechanics)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "mechanics",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "gUcG0vtuhX11Nhgb",
+      "_key": "!items.effects!9qAhLmb03TV3QQsl.gUcG0vtuhX11Nhgb",
+      "name": "Skill Focus (Pilot)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "pilot",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "6I23hSTaY7eLLCwF",
+      "_key": "!items.effects!9qAhLmb03TV3QQsl.6I23hSTaY7eLLCwF",
+      "name": "Skill Focus (Survival)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "survival",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "q7ogIhnRsffGx6II",
+      "_key": "!items.effects!9qAhLmb03TV3QQsl.q7ogIhnRsffGx6II",
+      "name": "Skill Focus (Treat Injury)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "treatInjury",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

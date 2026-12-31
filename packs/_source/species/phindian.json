@@ -12,6 +12,7 @@
     "droid": false,
     "language": "",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Bonus Feat (Skill Training (Knowledge (Technology)))",

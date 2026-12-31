@@ -92,14 +92,39 @@ export function bonusFeat(name: string): { feat?: { name: string; choice: string
   return { feat: { name: base ?? printed, choice: "" }, text: text(base ?? printed) };
 }
 
+/**
+ * Arkanian Offshoot's Skill Focus, "for one of the following skills in which they are trained" (Knights of the Old
+ * Republic, page 11). The fork has it as a dialog that leaves out Treat Injury. The species carries an effect for
+ * each, and the one the player picks stays (sheets/add-item.ts).
+ */
+export const FOCUS_PICKS: Record<string, { trait: string; skills: string[]; text: string }> = {
+  "Arkanian Offshoot": {
+    trait: "Conditional Bonus Feat (Skill Focus)", skills: ["Endurance", "Mechanics", "Pilot", "Survival", "Treat Injury"],
+    text: "<p>A being gains Skill Focus as a bonus feat for one of these skills, while trained in it: Endurance, Mechanics, Pilot, Survival or Treat Injury.</p>",
+  },
+};
+
+/** A feat a species gives beside its "Bonus Feat (...)" trait, under another trait's name: Dark-Infused (The Unknown Regions, page 143). */
+export const FEATS_BESIDE: Record<string, { trait: string; feat: string }> = {
+  "Sorcerer of Rhand": { trait: "Dark-Infused", feat: "Force Training" },
+};
+
 /** Traits the fork names without the condition the book prints, or misspells. */
 export const PRINTED_NAMES: Record<string, Record<string, string>> = {
   Ebruchi: { "Bonus Feat (Improved Damage Threshold)": "Conditional Bonus Feat (Improved Damage Threshold)" },
   Squib: { "Weapon Familiarity (Squib Tensor Rifle:Rifless)": "Weapon Familiarity (Squib Tensor Rifle:Rifles)" },
 };
 
-/** Printed text for traits the fork stores with none, each with its page. */
+/** Printed text for traits the fork stores with none, each with its page. "Gand: Special Equipment" is that species' own. */
 export const PRINTED_TEXT: Record<string, { text: string; source: string }> = {
+  "Celegian: Special Equipment": { text: "<p>A being breathes cyanogen. Unless it is inside a special environment chamber, it suffocates.</p>", source: "Jedi Academy Training Manual, page 106" },
+  "Defel: Special Equipment": { text: "<p>A being sees only ultraviolet light. Without an ultraviolet visor it is blind in normal light. A visor costs 2,000 credits. A being begins play with one at no cost.</p>", source: "Galaxy of Intrigue, page 12" },
+  "Gand: Special Equipment": { text: "<p>Away from Gand, a being without a breathing apparatus suffocates. Without a transliterator it can communicate only in Gand. A breathing apparatus costs 2,000 credits, a year of filters 200 credits (50 on Gand), and a transliterator 100 credits. A being begins play with these items at no cost.</p>", source: "Scum and Villainy, page 9" },
+  "Geonosian: Climbing": { text: "<p>A being has a climb speed of 3.</p>", source: "Clone Wars, page 181, the Geonosian Warrior's speed line; the species traits box leaves it out" },
+  "Kel Dor: Special Equipment": { text: "<p>Away from Dorin, a being without protective goggles is blind, and one without an antiox breath mask begins to suffocate. A replacement mask costs 2,000 credits (500 on Dorin), and a year of filters 200 credits (50 on Dorin). A being begins play with these items at no cost. An antiox breath mask is poisonous to other species.</p>", source: "Core Rulebook, page 28" },
+  "Skakoan: Special Equipment": { text: "<p>Away from Skako, a being needs a pressure suit to survive standard pressures and atmospheres.</p>", source: "Clone Wars, page 113, Skako; no book prints Skakoan species traits" },
+  "Ubese: Special Equipment": { text: "<p>Away from its homeworld, a being without a breath mask begins to suffocate, and wears an environmental suit. The suit, with breath mask and voice modulator, costs 2,000 credits, and a year of filters 200 credits (50 from Ubese). A being begins play with these items at no cost.</p>", source: "Scum and Villainy, page 13; its combat jumpsuit is left out, since the house rules' four armors replace it" },
+  "Umbaran (Alternate Species Traits): Light Sensitivity": { text: "<p>A being exposed to bright light, such as sunlight, is blinded for 1 round.</p>", source: "Clone Wars, page 160" },
   "Conditional Bonus Feat (Dual Weapon Mastery I)": { text: "<p>A being gains Dual Weapon Mastery I as a bonus feat provided they meet the prerequisites of the feat (minimum Dexterity of 13 and a base attack bonus of +1).</p>", source: "Legacy Era, page 13, Codru-Ji" },
   "Conditional Bonus Feat (Force Training)": { text: "<p>A being who has Use the Force as a trained skill gains Force Training as a bonus feat.</p>", source: "Knights of the Old Republic, page 17, Miraluka" },
   "Conditional Bonus Feat (Improved Damage Threshold)": { text: "<p>A being that has a Constitution of 13 or higher gains Improved Damage Threshold as a bonus feat.</p>", source: "The Unknown Regions, page 127, Ebruchi" },

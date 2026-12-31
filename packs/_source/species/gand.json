@@ -12,6 +12,7 @@
     "droid": false,
     "language": "",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Darkvision",
@@ -27,7 +28,7 @@
       },
       {
         "name": "Special Equipment",
-        "description": ""
+        "description": "<p>Away from Gand, a being without a breathing apparatus suffocates. Without a transliterator it can communicate only in Gand. A breathing apparatus costs 2,000 credits, a year of filters 200 credits (50 on Gand), and a transliterator 100 credits. A being begins play with these items at no cost.</p>"
       },
       {
         "name": "Weapon Familiarity (Gand Weapon Template:Analogous Simple Weapons)",

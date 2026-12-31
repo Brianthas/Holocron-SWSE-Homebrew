@@ -12,6 +12,7 @@
     "droid": false,
     "language": "Semblan",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Breathe Underwater",

@@ -613,5 +613,7 @@ to 3/4 your level minus 1 (minimum difference of your level - 2)." The readings 
   upgrade "from the Tech Specialist or Superior Tech abilities" takes no slot: it is written on the system it upgrades.
   A Translation Pack takes none, as it is a language in the Translator Unit (my reading).
 - **A bonus on equipment counts while it is carried or in hands**, not while it is stowed or used up;
-  on gloves, while they are worn (Bryan, 2026-12-26: "yep"). No item in the
-  compendium stores a bonus; this is for ones added by hand.
+  on gloves, while they are worn (Bryan, 2026-12-26: "yep"). Eight items in the compendium have one:
+  Flight Suit, Space Suit, Neural Band, the three Interface Visors, Camouflage Poncho and Celegian
+  Life-Support Chamber. A bonus the text limits to one situation stays text. One device on the head
+  at a time, and no visor or band under a helmet, is by hand.

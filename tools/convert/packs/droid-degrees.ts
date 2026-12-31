@@ -53,7 +53,7 @@ export function convertDegree(name: string): { name: string; system: Record<stri
     name: degree.name,
     system: {
       description: p(`<strong>Class ${degree.cls} - ${page.role}.</strong> ${page.text}`) + p(`<strong>Examples:</strong> ${page.examples}.`) + p(`<strong>Recommended abilities:</strong> ${page.abilities}.`),
-      size: "medium", sizeChoices: DROID_SIZES, rarity: "", droid: true, language: "", bonusFeat: [], traits: droidTraits(degree.cls),
+      size: "medium", sizeChoices: DROID_SIZES, rarity: "", droid: true, language: "", bonusFeat: [], bonusFeatAll: false, traits: droidTraits(degree.cls),
     },
   };
 }

@@ -12,6 +12,7 @@
     "droid": false,
     "language": "",
     "bonusFeat": [],
+    "bonusFeatAll": false,
     "traits": [
       {
         "name": "Partial Invisibility",
@@ -19,7 +20,7 @@
       },
       {
         "name": "Special Equipment",
-        "description": ""
+        "description": "<p>A being sees only ultraviolet light. Without an ultraviolet visor it is blind in normal light. A visor costs 2,000 credits. A being begins play with one at no cost.</p>"
       }
     ]
   },

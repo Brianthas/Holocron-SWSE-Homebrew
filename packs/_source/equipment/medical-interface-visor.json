@@ -15,7 +15,31 @@
     "worn": false,
     "switchedOff": false
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "CIZmgTMhskf442oS",
+      "_key": "!items.effects!qj0uzbOnRECZqY4S.CIZmgTMhskf442oS",
+      "name": "Medical Interface Visor",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.treatInjury",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "equipment",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {
