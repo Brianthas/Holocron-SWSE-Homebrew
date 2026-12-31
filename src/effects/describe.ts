@@ -60,6 +60,8 @@ function amount(value: unknown): string {
   if (half) return `+half level${half[1] ?? ""}`;
   const inClass = /^floor\(@levelIn\.(\w+) \/ 2\)$/.exec(text);
   if (inClass) return `+half ${className(inClass[1])} level`;
+  const both = /^floor\(\(@levelIn\.(\w+) \+ @levelIn\.(\w+)\) \/ 2\)$/.exec(text);
+  if (both) return `+half ${className(both[1])} and ${className(both[2])} levels`;
   const whole = /^@levelIn\.(\w+)$/.exec(text);
   if (whole) return `+${className(whole[1])} level`;
   const least = /^max\(1, @scores\.(\w+)\.mod\)$/.exec(text);

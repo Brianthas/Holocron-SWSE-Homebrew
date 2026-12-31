@@ -26,6 +26,7 @@ describe("change descriptions", () => {
   it("name the class whose level counts, and Damage Reduction", () => {
     expect(describeChange({ key: "damage.ranged", type: "bonus", value: "floor(@levelIn.gunslinger / 2)" })).toBe("+half Gunslinger level ranged damage");
     expect(describeChange({ key: "damage.all", type: "bonus", value: "@levelIn.bountyHunter", condition: "against your Hunter's Target" })).toBe("+Bounty Hunter level damage against your Hunter's Target");
+    expect(describeChange({ key: "damage.ranged", type: "bonus", value: "floor((@levelIn.agent + @levelIn.operative) / 2)" })).toBe("+half Agent and Operative levels ranged damage");
     expect(describeChange({ key: "dr", type: "bonus", value: "floor(@levelIn.eliteTrooper / 2)" })).toBe("+half Elite Trooper level Damage Reduction");
   });
   it("name a critical's range and multiplier", () => {

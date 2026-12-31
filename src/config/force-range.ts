@@ -7,8 +7,7 @@ export const TECHNIQUE_RANGE: Record<string, { power: string; find: string; repl
   // "The base range of your X Force Power increases to 18 squares (instead of 12 squares)."
   "Extended Blind": { power: "Blind", find: "within 12 squares", replace: "within 18 squares" },
   "Extended Force Disarm": { power: "Force Disarm", find: "within 12 squares", replace: "within 18 squares" },
-  // The errata cuts Force Grip to 6 squares; the technique's 18 stands (Bryan, 2026-12-09).
-  "Extended Force Grip": { power: "Force Grip", find: "within 6 squares", replace: "within 18 squares" },
+  "Extended Force Grip": { power: "Force Grip", find: "within 12 squares", replace: "within 18 squares" },
   "Extended Force Thrust": { power: "Force Thrust", find: "within 12 squares", replace: "within 18 squares" },
   "Extended Move Object": { power: "Move Object", find: "within 12 squares", replace: "within 18 squares" },
   // "The range of your Rend Force Power increases to 12 squares."

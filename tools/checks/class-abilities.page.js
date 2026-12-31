@@ -77,6 +77,15 @@ try {
   await sheet.close({ animate: false });
   check("a conditional +0 is not in a tooltip: Mark appears there at Operative 2 and not at 1", first.tips > 0 && first.zero === 0 && first.mark === 0 && second.zero === 0 && second.mark > 0, { first, second });
 
+  // "Your Class Level" with no class named: the levels in every class with the talent's tree (rulings.md, Classes).
+  const [agent, hunter, adept] = [foundry.utils.randomID(), foundry.utils.randomID(), foundry.utils.randomID()];
+  await actor.createEmbeddedDocuments("Item", [{ ...await pack("classes", "Agent"), _id: agent }, { ...await pack("classes", "Bounty Hunter"), _id: hunter }, { ...await pack("classes", "Force Adept"), _id: adept }], { keepId: true });
+  await actor.update({ "system.progression": [soldier, ...Array(3).fill(agent), ...Array(4).fill(operative), ...Array(2).fill(hunter), ...Array(3).fill(adept)].map((id) => ({ class: id, hitPoints: 5 })) });
+  const will = actor.system.defenses.will.total;
+  await actor.createEmbeddedDocuments("Item", [await pack("talents", "Assassin/Sniping Assassin"), await pack("talents", "Telepath/Psychic Citadel"), await pack("talents", "Force Hunter/Strong-Willed")]);
+  const counted = { level: actor.system.level, sniping: value(actor.system.modifiers["damage.ranged"], "Sniping Assassin"), citadel: value(actor.system.modifiers["defense.will"], "Psychic Citadel"), strong: value(actor.system.modifiers["defense.will"], "Strong-Willed"), will: actor.system.defenses.will.total - will };
+  check("at level 13 with Agent 3 and Operative 4 Sniping Assassin is +3; Force Adept 3 gives Psychic Citadel +3 Will, and Strong-Willed's +2 for Bounty Hunter 2 is not in the total", JSON.stringify(counted) === '{"level":13,"sniping":[3],"citadel":[3],"strong":[2],"will":3}', counted);
+
   const trees = (await game.packs.get("holocron.classes").getIndex({ fields: ["system.talentTrees"] })).filter((e) => e.system.talentTrees.some((t) => t.endsWith(" Abilities"))).map((e) => `${e.name}: ${e.system.talentTrees.filter((t) => t.endsWith(" Abilities")).join()}`).sort();
   check("the Agent, Engineer and Operative in the compendium grant their own abilities, and no other class does", trees.join("; ") === "Agent: Agent Abilities; Engineer: Engineer Abilities; Operative: Operative Abilities", { trees });
 } catch (error) {

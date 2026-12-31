@@ -378,6 +378,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Class descriptions leave out the printed passages the house rules replace** (Bryan, 2026-12-30): prestige class
   prerequisites, class Force Points, class Defense bonuses, and what a class does "not gain" (Force Disciple, Jedi Master,
   Sith Lord).
+- **"Your Class Level" with no class named** is "the combined number of levels in all classes that grant access to that
+  talent" (Core errata, p. 36; Bryan, 2026-12-31: "use whatever isnt overriden by tovec houserules"). Sniping Assassin counts
+  Agent and Operative levels together, Hunter's Target Bounty Hunter levels. A talent that names a class counts that class,
+  and a class feature its own.
 - **Class abilities** (episode-vii, New Prestige Classes): the Agent, the Engineer and the Operative each "may select one
   of the following class abilities for free. The others may be taken as talents". Each class has its four as a talent
   tree. "Your class level" in their text is the level in that class (my reading): in the books each belongs to one class
@@ -484,8 +488,7 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   character with both picks on its card, until an attack uses it; it starts on Combat Trance. Out of combat Combat
   Trance does nothing, so Improved Battle Strike applies.
 - **Extended Force Grip: 18 squares** (Bryan, 2026-12-09: "force grip is 18 squares with the
-  technique"). The errata cuts Force Grip's base range to 6 squares; the technique's printed 18
-  stands.
+  technique"), in place of the power's 12 (Core errata, p. 97).
 - **Kinetic Combat floats one-handed Lightsabers: one, or up to three with Improved Kinetic Combat** (Bryan,
   2026-12-26). DC 20 and a Standard Action raise them, move each up to 12 squares and attack once with each.
   Later, one Swift Action maintains them all and one Standard Action moves each up to 6 squares and attacks once

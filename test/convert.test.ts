@@ -213,17 +213,17 @@ describe("converter errata", () => {
   const doc = (name: string, description: string) => ({ _id: "x", _key: "!items!x", name, type: "forcePower", img: "", system: { description }, effects: [], folder: null, sort: 0, flags: { holocron: {} } });
   const run = (description: string) => {
     const report = new Report();
-    const packs = new Map([["force-powers", [doc("Force Grip", description)]]]);
-    const grip = ERRATA.filter((e) => e.name === "Force Grip" && !e.field);
-    applyErrata(packs, report, grip);
+    const packs = new Map([["force-powers", [doc("Rebuke", description)]]]);
+    applyErrata(packs, report, ERRATA.filter((e) => e.name === "Rebuke"));
     return { text: packs.get("force-powers")?.[0]?.system.description, problems: report.problems.map((p) => p.message) };
   };
+  const phrase = "expending a use of the <i>Rebuke</i> Force Power and using your Use the Force check as its target DC";
   it("applies an erratum whose phrase appears once", () => {
-    expect(run("<b>Targets:</b> One target within 12 squares and within Line of Sight. More.").text).toBe("<b>Targets:</b> One target within 6 squares and within Line of Sight. More.");
+    expect(run(`First, ${phrase}. More.`).text).toBe("First, expending a use of the <i>Rebuke</i> Force Power and using your <i>Rebuke</i> Use the Force check result as its target DC. More.");
   });
   it("fails when the phrase is gone or appears twice, and changes nothing", () => {
-    expect(run("<b>Targets:</b> One target within 6 squares.").problems).toEqual([expect.stringMatching(/matches 0 times, expected 1$/)]);
-    const twice = "One target within 12 squares and within Line of Sight. One target within 12 squares and within Line of Sight.";
+    expect(run("expending a use of Rebuke.").problems).toEqual([expect.stringMatching(/matches 0 times, expected 1$/)]);
+    const twice = `${phrase}. ${phrase}.`;
     expect(run(twice)).toEqual({ text: twice, problems: [expect.stringMatching(/matches 2 times, expected 1$/)] });
   });
 });

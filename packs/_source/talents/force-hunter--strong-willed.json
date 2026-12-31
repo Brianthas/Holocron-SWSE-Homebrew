@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "KQWiO9Ec45w7DAul",
+      "_key": "!items.effects!rjjagWFNdQ00Q4Ks.KQWiO9Ec45w7DAul",
+      "name": "Strong-Willed",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "defense.will",
+            "type": "bonus",
+            "value": "@levelIn.bountyHunter",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against Use the Force"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

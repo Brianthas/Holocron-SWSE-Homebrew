@@ -215,8 +215,6 @@ async function migrateAbilitiesAndSlots(): Promise<void> {
  * house rules replace; and copies of the classes and of Hunter's Target gain the bonuses they lacked.
  */
 async function migrateClassFeatures(): Promise<void> {
-  type Effect = { name: string; toObject(): object };
-  const effectsOf = (item: unknown) => [...(item as { effects: Iterable<Effect> }).effects];
   const targets = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Hunter's Target"] } as never) ?? [];
   const now = new Map([...await game.packs?.get("holocron.classes")?.getDocuments() ?? [], ...targets].map((d) => [key(d as never), d as unknown as Item.Implementation] as const));
   const description = (item: Item.Implementation) => (item.system as unknown as { description: string }).description;
@@ -224,6 +222,13 @@ async function migrateClassFeatures(): Promise<void> {
     const from = item.type === "class" ? now.get(key(item)) : undefined;
     return from && description(item).includes("<b>Defense Bonuses</b>") ? [{ _id: item.id, system: { description: description(from) } }] : [];
   }));
+  await addEffects(now);
+}
+
+/** Copies of these items gain the effects they lack, by name. */
+async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promise<void> {
+  type Effect = { name: string; toObject(): object };
+  const effectsOf = (item: unknown) => [...(item as { effects: Iterable<Effect> }).effects];
   for (const items of itemCollections()) {
     for (const item of items) {
       const from = now.get(key(item)), has = new Set(effectsOf(item).map((e) => e.name));
@@ -231,6 +236,18 @@ async function migrateClassFeatures(): Promise<void> {
       if (missing.length) await item.createEmbeddedDocuments("ActiveEffect", missing.map((e) => e.toObject()) as never);
     }
   }
+}
+
+/** Migration 18: copies of Force Grip read 12 squares again, and copies of three talents gain their Class Level bonus. */
+async function migrateErrata(): Promise<void> {
+  const [was, now] = ["One target within 6 squares and within Line of Sight.", "One target within 12 squares and within Line of Sight."];
+  await updateCopies((items) => [...items].flatMap((item) => {
+    if (item.type !== "forcePower" || item.name !== "Force Grip") return [];
+    const { target, description } = item.system as unknown as { target: string; description: string };
+    return [{ _id: item.id, system: { target: target.replace(was, now), description: description.replace(was, now) } }];
+  }));
+  const talents = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Sniping Assassin", "Psychic Citadel", "Strong-Willed"] } as never) ?? [];
+  await addEffects(new Map(talents.map((d) => [key(d as never), d as unknown as Item.Implementation] as const)));
 }
 
 /** Append only. Never renumber or remove an entry that has shipped. */
@@ -252,6 +269,7 @@ const MIGRATIONS: Migration[] = [
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
+  { version: 18, label: "Force Grip's range and three talents' Class Level", run: migrateErrata },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

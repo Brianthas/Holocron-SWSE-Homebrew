@@ -17,7 +17,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "lZ5sdlJgR5FuWqga",
+      "_key": "!items.effects!8I3fDgcOAgG4etYC.lZ5sdlJgR5FuWqga",
+      "name": "Sniping Assassin",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.ranged",
+            "type": "bonus",
+            "value": "floor((@levelIn.agent + @levelIn.operative) / 2)",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "at a target beyond Point-Blank Range"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -56,18 +56,6 @@ export const ERRATA: Erratum[] = [
     source: 'Core errata p82: Change the Prerequisites for the feat to "Proficient with heavy weapons, proficient with weapon"',
   },
   {
-    pack: "force-powers", name: "Force Grip",
-    find: "One target within 12 squares and within Line of Sight.",
-    replace: "One target within 6 squares and within Line of Sight.",
-    source: 'Core errata p97: Change the Target text to "One target within 6 squares and within line of sight."',
-  },
-  {
-    pack: "force-powers", name: "Force Grip", field: "target",
-    find: "One target within 12 squares and within Line of Sight.",
-    replace: "One target within 6 squares and within Line of Sight.",
-    source: 'Core errata p97: Change the Target text to "One target within 6 squares and within line of sight."',
-  },
-  {
     pack: "force-powers", name: "Rebuke",
     find: "expending a use of the <i>Rebuke</i> Force Power and using your Use the Force check as its target DC",
     replace: "expending a use of the <i>Rebuke</i> Force Power and using your <i>Rebuke</i> Use the Force check result as its target DC",

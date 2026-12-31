@@ -408,8 +408,8 @@ try {
   const waitWarned = async (text) => { for (const end = Date.now() + 3000; !warned(text) && Date.now() < end;) await tick(); return warned(text); };
 
   const plainGrip = await cast("Force Grip", 10);
-  check("without the technique Force Grip reads the errata's 6 squares, and no secret is offered",
-    line(plainGrip.el) === "One target within 6 squares and within Line of Sight." && offered(plainGrip.el).length === 0,
+  check("without the technique Force Grip reads the errata's 12 squares, and no secret is offered",
+    line(plainGrip.el) === "One target within 12 squares and within Line of Sight." && offered(plainGrip.el).length === 0,
     { line: line(plainGrip.el), offered: offered(plainGrip.el) });
   const grip = await cast("Force Grip", 10, adept);
   check("with Extended Force Grip it reads 18 squares and names the technique; only Distant Power is offered, for each point",

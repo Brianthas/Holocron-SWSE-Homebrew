@@ -179,6 +179,13 @@ export const TALENT_BONUSES: AttackBonuses = {
     changes: [bonus("attack.melee", 2, "equipment", "with the altered weapon"), bonus("damage.melee", 5, "equipment", "on one damage roll, ending its attack bonus")],
   },
   "Reap Retribution": { text: "you deal an extra 2 points of damage against the creature that used the Force Power against you", changes: [bonus("damage.all", 2, "", "against one whose Force power damaged you")] },
+  // Class Level with no class named: "the combined number of levels in all classes that grant access to that talent" (Core errata, p. 36).
+  "Sniping Assassin": {
+    text: "you add half your Class Level to your damage roll",
+    changes: [bonus("damage.ranged", "floor((@levelIn.agent + @levelIn.operative) / 2)", "", "at a target beyond Point-Blank Range")],
+  },
+  "Psychic Citadel": { text: "You gain a Force bonus to your Will Defense equal to your Class Level.", changes: [bonus("defense.will", "@levelIn.forceAdept", "force")] },
+  "Strong-Willed": { text: "You add your Class Level to your Will Defense against Use the Force checks.", changes: [bonus("defense.will", "@levelIn.bountyHunter", "", "against Use the Force")] },
   "Hunter's Target": { text: "you gain a bonus on damage equal to your Class Level", changes: [bonus("damage.all", "@levelIn.bountyHunter", "", "against your Hunter's Target")] },
   "Reckless": { text: "You can add your Wisdom bonus (minimum +1) to the damage roll when you make a successful Charge attack.", changes: [bonus("damage.all", "max(1, @scores.wis.mod)", "", CHARGE)] },
   "Revenge": { text: "you gain a +2 Force bonus on attack rolls and damage rolls until the end of the encounter", changes: both("all", 2, "force", "after an ally of your level or higher falls") },

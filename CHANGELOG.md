@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- "Your Class Level" in a talent that names no class means the levels in every class with that talent's tree, added together
+  (official errata, core rulebook p. 36). Sniping Assassin, Psychic Citadel and Strong-Willed add their bonus. Characters made
+  before this get them.
+- Fixed: Force Grip reads 12 squares, not 6.
+
 ## 0.1.1 - 2026-12-31
 
 - Rest is a button under a character's hit points. New Day, a long rest for every living player character and companion,
