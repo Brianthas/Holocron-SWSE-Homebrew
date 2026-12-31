@@ -10,12 +10,13 @@ import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
 import { actionCost } from "../action-cost.ts";
 import {
   attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges, shortDescriptionCarry, skillSwap, swap,
-  SAYS_REPEATABLE, type ChangeOut, type Context, type Mapper, type Prerequisite,
+  SAYS_REPEATABLE, withoutRemoved, type ChangeOut, type Context, type Mapper, type Prerequisite,
 } from "../lib/changes.ts";
 import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { pictureFor } from "../lib/pictures.ts";
+import { REMOVED_ITEMS } from "../rules.ts";
 import { CLASS_ABILITIES } from "./class-abilities.ts";
 
 const PACK = "talents";
@@ -234,6 +235,7 @@ export function talentTreeGroups(): Map<string, Set<string>> {
 
 /** Text of the fork's put in the words of rulings.md (Attacks). */
 const REWORDED: Record<string, [string, string]> = {
+  "Juggernaut": ["the distance you can move while Running.", "the distance you can move while Running, and you ignore its Armor Check Penalty."],
   "Noble Fencing Style": [
     "<p>This talent now applies to both attack AND damage rolls (not attack-only), and is selected as a per-attack toggle rather than automatic. It works only on a weapon wielded single-handed.</p>",
     "<p>Charisma counts for damage as well as attack. Choose it as the weapon's attack ability. It works only on a weapon held in one hand; with a weapon in each hand it works on both.</p>",
@@ -252,6 +254,11 @@ export function convertTalents(report: Report): OutputDoc[] {
     }
     if (isFanContent(doc)) {
       report.exclude(PACK, doc, `Homebrew Content or a fan creator's tag (rulings.md, Content); tree ${folder}`);
+      continue;
+    }
+    const removed = REMOVED_ITEMS.get(plainName(doc.name, folder));
+    if (removed) {
+      report.exclude(PACK, doc, `removed (${removed})`);
       continue;
     }
     const embedded = EMBEDDED_EFFECTS[doc.name];
@@ -292,6 +299,9 @@ export function convertTalents(report: Report): OutputDoc[] {
       prerequisite = whole.apply(prerequisite);
       report.note("prerequisite trees", `${doc.name}: ${whole.reason}`);
     }
+    const kept = withoutRemoved(prerequisite, REMOVED_ITEMS);
+    if (kept !== prerequisite) report.note("prerequisites without a removed item", `${doc.name}: ${prerequisite?.text} -> ${kept?.text ?? "none"}`);
+    prerequisite = kept;
     const seed = `${PACK}:${slugify(tree)}:${slugify(name)}`;
     const item = itemDoc(seed, name, "talent", {
       description: shortDescriptionCarry(doc, report, PACK) + cleaned.html,

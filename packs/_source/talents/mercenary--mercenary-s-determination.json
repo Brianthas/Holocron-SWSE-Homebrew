@@ -8,12 +8,8 @@
     "description": "As a Free Action, on your turn, you can spend a Force Point to double your speed for 1 round. You must wait 5 rounds between each use of this ability.",
     "tree": "Mercenary",
     "prerequisite": {
-      "text": "Mercenary's Grit talent",
-      "nodes": {
-        "text": "Mercenary's Grit talent",
-        "requirement": "Mercenary's Grit",
-        "type": "TALENT"
-      }
+      "text": "",
+      "nodes": null
     },
     "repeatable": false,
     "maxTimes": 0,

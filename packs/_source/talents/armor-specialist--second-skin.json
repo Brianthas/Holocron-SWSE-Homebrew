@@ -8,12 +8,8 @@
     "description": "When wearing Armor with which you are proficient, your Armor bonus to your Reflex Defense and Equipment bonus to your Fortitude Defense each increases by +1.",
     "tree": "Armor Specialist",
     "prerequisite": {
-      "text": "Armored Defense talent",
-      "nodes": {
-        "text": "Armored Defense talent",
-        "requirement": "Armored Defense",
-        "type": "TALENT"
-      }
+      "text": "",
+      "nodes": null
     },
     "repeatable": false,
     "maxTimes": 0,

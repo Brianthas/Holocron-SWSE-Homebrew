@@ -12,6 +12,7 @@ import { cleanDescription, rewriteParagraphs } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report } from "../lib/pack.ts";
 import { pictureFor } from "../lib/pictures.ts";
+import { REMOVED_ITEMS } from "../rules.ts";
 
 const PACK = "feats";
 
@@ -208,6 +209,11 @@ export function convertFeats(report: Report): OutputDoc[] {
   for (const doc of readPack(PACK)) {
     if (isFanContent(doc)) {
       report.exclude(PACK, doc, "Homebrew Content or a fan creator's tag (rulings.md, Content)");
+      continue;
+    }
+    const removed = REMOVED_ITEMS.get(doc.name);
+    if (removed) {
+      report.exclude(PACK, doc, `removed (${removed})`);
       continue;
     }
     const notFeat = NOT_FEATS[doc.name];

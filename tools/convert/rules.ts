@@ -8,5 +8,14 @@ export const REMOVED_POWERS = new Map([
   ["Shatterpoint", "rulings.md, The Force: it lowers Damage Threshold, which does nothing here"],
 ]);
 
+const NO_ARMOR_BONUS = "rulings.md, Talent trees: the Armor Specialist tree has no Armored Defense";
+const TRACK_WAS_THE_COST = "rulings.md, Combat: its cost was a move on the Condition Track, which there is none of";
+/** Feats and talents the rules remove, by name. A prerequisite that names one loses that part. */
+export const REMOVED_ITEMS = new Map([
+  ["Armored Defense", NO_ARMOR_BONUS], ["Improved Armored Defense", NO_ARMOR_BONUS],
+  ...["Adrenaline Surge", "Burst of Speed", "Channel Anger", "Channel Vitality", "Force Exertion", "Hotwired Processor", "Mercenary's Grit",
+    "Power Boost", "Power Surge", "Stay Up", "Weapons Power Surge"].map((name): [string, string] => [name, TRACK_WAS_THE_COST]),
+]);
+
 /** The banned talent trees; src/config/talents.ts holds the list, which the sheet also reads. */
 export { BANNED_TREES } from "../../src/config/talents.ts";

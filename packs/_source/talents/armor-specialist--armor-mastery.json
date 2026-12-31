@@ -8,12 +8,8 @@
     "description": "The maximum Dexterity bonus of your Armor improves by +1. You must be proficient with the Armor you are wearing to gain this benefit.",
     "tree": "Armor Specialist",
     "prerequisite": {
-      "text": "Armored Defense talent",
-      "nodes": {
-        "text": "Armored Defense talent",
-        "requirement": "Armored Defense",
-        "type": "TALENT"
-      }
+      "text": "",
+      "nodes": null
     },
     "repeatable": false,
     "maxTimes": 0,

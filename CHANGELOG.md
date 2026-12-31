@@ -11,6 +11,12 @@
   points past the new maximum.
 - 82 new pictures of blasters, helmets, droids, ships and gear, in place of real-world and medieval ones: 6 classes, 21 talent
   trees, 23 feats, 18 pieces of equipment and 14 droid systems. An item already on a sheet shows its new one.
+- The Armor Specialist tree follows the armor rules. Juggernaut takes away armor's check penalty as well as its speed penalty, and
+  needs Armor Proficiency. Second Skin adds 1 to Reflex and Fortitude in armor. Armored Defense and Improved Armored Defense are
+  gone, and the other talents no longer need them.
+- 11 feats and talents whose cost was a move on the Condition Track are gone: Adrenaline Surge, Burst of Speed, Channel Anger, Channel
+  Vitality, Force Exertion, Hotwired Processor, Mercenary's Grit, Power Boost, Power Surge, Stay Up and Weapons Power Surge.
+  A character who has one keeps it.
 - A new level gives a Destiny Point, up to the maximum. Characters made before this keep the number they have.
 - A button under Destiny Points turns one into 3 pooled Force Points.
 - Feats, talents, Force powers, techniques and secrets that do nothing without a Condition Track are marked "Does nothing" in the

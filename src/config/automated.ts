@@ -71,7 +71,9 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature", Rec
     "Shoto Focus": "Adds 2 to attacks with a Shotosaber while a one-handed Lightsaber is in your other hand, in a full attack or not.",
     "Shoto Master": "A full attack with a one-handed Lightsaber and a Shotosaber takes 2 less off every attack, besides the Shotosaber's own 2. That Lightsaber Defense costs a Free Action is not tracked.",
     // rules/speed.ts
-    "Juggernaut": "Armor you wear takes nothing off your speed. Running is played from the text.",
+    "Juggernaut": "With Armor Proficiency, armor you wear takes nothing off your speed or your skills. Running is played from the text.",
+    // data/actor/character.ts
+    "Second Skin": "With Armor Proficiency, wearing armor adds 1 to your Reflex Defense and 1 to your Fortitude Defense.",
     "Long Stride": "Your speed is 10 feet higher in Mesh Armor or no armor.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts

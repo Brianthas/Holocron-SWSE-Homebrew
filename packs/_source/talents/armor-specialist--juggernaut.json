@@ -5,15 +5,11 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/armor-specialist.webp",
   "system": {
-    "description": "Your Armor does not reduce your Speed or the distance you can move while Running. You must be proficient with the Armor you are wearing to gain this benefit.",
+    "description": "Your Armor does not reduce your Speed or the distance you can move while Running, and you ignore its Armor Check Penalty. You must be proficient with the Armor you are wearing to gain this benefit.",
     "tree": "Armor Specialist",
     "prerequisite": {
-      "text": "Armored Defense talent",
-      "nodes": {
-        "text": "Armored Defense talent",
-        "requirement": "Armored Defense",
-        "type": "TALENT"
-      }
+      "text": "",
+      "nodes": null
     },
     "repeatable": false,
     "maxTimes": 0,

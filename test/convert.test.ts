@@ -3,7 +3,7 @@ import { cleanDescription, rewriteParagraphs, textNotIn } from "../tools/convert
 import { plainName, treeName } from "../tools/convert/packs/talents.ts";
 import { idFor, slugify } from "../tools/convert/lib/ids.ts";
 import { checkKeys, Report, type SourceDoc } from "../tools/convert/lib/pack.ts";
-import { SAYS_REPEATABLE, type ChangeOut } from "../tools/convert/lib/changes.ts";
+import { SAYS_REPEATABLE, withoutRemoved, type ChangeOut, type Prerequisite } from "../tools/convert/lib/changes.ts";
 import { FEAT_KEYS } from "../tools/convert/packs/feats.ts";
 import { techniquePower } from "../tools/convert/packs/force-features.ts";
 import { parseBand } from "../tools/convert/packs/force-powers.ts";
@@ -144,6 +144,24 @@ describe("feat change keys", () => {
 
   it("read takeMultipleTimes as repeatable", () => {
     expect(run("takeMultipleTimes", "true").repeatable).toBe(true);
+  });
+});
+
+describe("a prerequisite that names a removed item", () => {
+  const removed = new Map([["Channel Anger", "why"]]);
+  const need = (requirement: string): Prerequisite => ({ text: `${requirement} talent`, requirement, type: "TALENT" });
+  const both = (...children: Prerequisite[]): Prerequisite => ({ text: children.map((c) => c.text).join(", and "), type: "AND", children });
+  it("goes with it, or keeps its other part", () => {
+    expect(withoutRemoved(need("Channel Anger"), removed)).toBeNull();
+    expect(withoutRemoved(both(need("Channel Aggression"), need("Channel Anger")), removed)).toEqual(need("Channel Aggression"));
+  });
+  it("stays as it is when it names none", () => {
+    const p = both(need("Channel Aggression"), need("Indomitable"));
+    expect(withoutRemoved(p, removed)).toBe(p);
+    expect(withoutRemoved(null, removed)).toBeNull();
+  });
+  it("fails with two others left, whose text would still name it", () => {
+    expect(() => withoutRemoved(both(need("A"), need("B"), need("Channel Anger")), removed)).toThrow("by hand");
   });
 });
 

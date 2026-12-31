@@ -654,7 +654,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
         ability: d === "reflex" ? reflex : term,
         points: assigned[d],
         size: d === "reflex" ? REFLEX_SIZE_MODIFIER[this.size] : 0,
-        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(d === "reflex" ? [...this.deflection(), ...(denied && lost ? [untyped(denied, -lost)] : [])] : [])],
+        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(armor && d !== "will" && talent("Second Skin") ? [untyped("Second Skin", 1)] : []), ...(d === "reflex" ? [...this.deflection(), ...(denied && lost ? [untyped(denied, -lost)] : [])] : [])],
       }))];
     })) as Record<DefenseKey, Breakdown>;
     this.reflexDexterity = atRisk;
@@ -662,14 +662,16 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       bestTerm({ label: DEFENSE_LABELS.fortitude, mod: this.defenses.fortitude.total }, this.swaps("swap.dt").map((g) => ({ label: `${DEFENSE_LABELS.will} (${g.label})`, mod: this.defenses.will.total }))),
       this.modifiers["dt"] ?? []));
 
-    const checkPenalty = (worn?.system as { armorCheckPenalty?: number } | undefined)?.armorCheckPenalty ?? 0;
+    // Juggernaut: neither penalty of armor the character is proficient with (rulings.md, Talent trees).
+    const juggernaut = this.armorProficient && talent("Juggernaut");
+    const checkPenalty = juggernaut ? 0 : (worn?.system as { armorCheckPenalty?: number } | undefined)?.armorCheckPenalty ?? 0;
     this.prepareSkills(checkPenalty ? [untyped(`${worn?.name} check penalty`, -checkPenalty)] : []);
 
     this.speeds = speeds({
       size: this.size,
       armor: worn ? { name: worn.name, penalty: (worn.system as { speedPenalty?: number }).speedPenalty ?? 0 } : null,
       systems: items.filter((i) => this.droid && i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true).map((i) => i.name),
-      juggernaut: talent("Juggernaut"), longStride: talent("Long Stride"),
+      juggernaut, longStride: talent("Long Stride"),
       bonuses: this.modifiers["speed"] ?? [],
       stopped: stopped(this.conditions),
     });

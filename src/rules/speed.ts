@@ -19,7 +19,7 @@ export interface SpeedInput {
   armor: { name: string; penalty: number } | null;
   /** A droid's installed systems; it "can have more than one locomotion system" (core rulebook, page 188). */
   systems: readonly string[];
-  /** Juggernaut: "Your Armor does not reduce your Speed". */
+  /** Juggernaut, in armor the character is proficient with (rulings.md, Talent trees). */
   juggernaut: boolean;
   /** Long Stride: "+2 squares if you are wearing Light Armor or no Armor". Light is Mesh Armor, the one that does not slow (rulings.md). */
   longStride: boolean;

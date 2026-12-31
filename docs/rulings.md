@@ -41,6 +41,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 
 - **Greater Penetrating Attack** is taken for a weapon group the character has Penetrating Attack
   in, as the other Greater talents build on their base (Bryan, 2026-11-03).
+- **Armor Specialist** (Bryan, 2026-12-30, on episode-vii's "has been retooled in accordance with the current Armor rules"):
+  "armored defense and improved armored defense are gone", so the talents that needed Armored Defense need no other talent (my
+  reading). "Juggernaut lets you negate speed and armor check penalties for all armor you are proficient in." "Second Skin: +1 to
+  reflex and fortitude defense, so no changes." Armor Mastery is open: no armor here has a maximum Dexterity bonus.
 - **Force Sensitivity** grants the general Force talent trees: Alter, Control, Dark Side, Guardian
   Spirit, Light Side, Sense. (The packs' "Force Talent Trees" minus "Force Tradition Talent Trees",
   minus Homebrew Content.) Anyone may take Force Sensitivity.
@@ -75,6 +79,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   it impacted condition track, its a useless ability"). The compendium browser marks these and their windows say so
   (src/config/automated.ts). My reading: an item with another effect keeps that effect, such as Force Lightning's damage, and
   the Recover action goes with the track, since moving on it is all it does.
+- **What used the Condition Track only as its cost is cut** (Bryan, 2026-12-30: "all cut, including channel vitality"): Adrenaline
+  Surge, Burst of Speed, Channel Anger, Channel Vitality, Force Exertion, Hotwired Processor, Mercenary's Grit, Power Boost, Power
+  Surge, Stay Up and Weapons Power Surge are not in the packs (tools/convert/rules.ts). A prerequisite that named one loses that
+  part: Embrace the Dark Side needs Channel Aggression, Mercenary's Determination nothing (my reading).
 - **DT+5** is Fortitude Defense + 5, and is the defense against forced movement, grapple and disarm.
 - Bonuses of the same type do not stack; the highest applies. Untyped bonuses stack.
 - Critical hits multiply by 2 unless a weapon or feat says otherwise. A natural 1 always misses and

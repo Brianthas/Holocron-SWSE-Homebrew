@@ -32,6 +32,17 @@ export interface Context {
 }
 export type Mapper = (value: unknown, ctx: Context) => void;
 
+/** A prerequisite without the parts that name a removed item, or null with none left. Two parts are the most that can be reworded. */
+export function withoutRemoved(p: Prerequisite | null, removed: ReadonlyMap<string, string>): Prerequisite | null {
+  if (!p) return null;
+  if (removed.has(String(p.requirement))) return null;
+  if (!p.children) return p;
+  const left = p.children.filter((c) => withoutRemoved(c, removed) !== null);
+  if (left.length === p.children.length) return p;
+  if (left.length > 1) throw new Error(`"${p.text}" names a removed item and more than one other: reword it by hand`);
+  return left[0] ?? null;
+}
+
 /** A prerequisite as the fork stores it: printed text and a tree the checker walks. */
 export interface Prerequisite { text?: string; type?: string; requirement?: unknown; count?: unknown; children?: Prerequisite[] }
 
