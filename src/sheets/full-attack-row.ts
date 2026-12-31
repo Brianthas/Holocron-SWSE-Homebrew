@@ -9,7 +9,7 @@ export function fullAttackContext(actor: Actor.Implementation) {
   const option = (value: string, label: string, selected: boolean) => ({ value, label, selected });
   return {
     on: Boolean(fullAttackEffect(actor)), possible: attacks > 1,
-    text: attacks > 1 ? `${attacks} attacks${penalty.total ? ` at ${penalty.total}` : ", no penalty"}` : "One attack: it needs a second weapon or Double Attack",
+    text: attacks > 1 ? `${attacks} attacks${penalty.total ? ` at ${penalty.total}` : ", no penalty"}` : "One attack: it needs a second weapon in hands or Double Attack",
     tooltip: attacks > 1 ? breakdownHtml("Every attack until your next turn", penalty) : "",
     first: usable.map((w) => option(w.id, w.name, w === first)),
     second: first && bothEnds(first) ? null : [...(first ? secondWeapons(usable, first) : []).map((w) => option(w.id, w.name, w === second)), option(NONE, "None", !second)],

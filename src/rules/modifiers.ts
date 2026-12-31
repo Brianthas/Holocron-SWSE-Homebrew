@@ -22,6 +22,8 @@ export interface Breakdown {
   suppressed: Modifier[];
   /** Conditional bonuses: listed with the total, applied at the table. */
   situational: Modifier[];
+  /** On a skill's modifier, the other skill whose modifier it is (swaps.ts). */
+  standsIn?: string;
 }
 
 /**

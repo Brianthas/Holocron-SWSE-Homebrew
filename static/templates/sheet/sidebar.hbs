@@ -4,13 +4,14 @@
   <div class="block" data-resource="hp">
     <div class="row"><span class="label">Hit points</span>{{#if hp.max}}<span class="state {{hp.state}}">{{hp.stateLabel}}</span>{{/if}}</div>
     <div class="hp-row">
-      <span class="hp-value"><input class="hp-input num" type="text" value="{{hp.value}}" inputmode="numeric"
+      <span class="hp-value"><input class="hp-input num" id="{{rootId}}-hp" type="text" value="{{hp.value}}" inputmode="numeric"
         aria-label="Current hit points: type a total, or -5 / +3" {{#unless editable}}disabled{{/unless}}>
         <small class="total" data-tooltip-html="{{hp.tooltip}}">/ {{hp.max}}</small></span>
       <span class="hint">Temp <input class="hp-temp num" type="number" name="system.hp.temp" value="{{hp.temp}}" min="0"
         aria-label="Temporary hit points" {{#unless editable}}disabled{{/unless}}></span>
     </div>
     <div class="hp-bar" aria-hidden="true"><i style="width: {{hp.percent}}%"></i></div>
+    {{#if hp.rests}}<button type="button" class="btn rest" data-action="rest" data-tooltip="A long rest: hit points, Force Points, Second Wind and Force powers" {{#unless editable}}disabled{{/unless}}>Rest</button>{{/if}}
   </div>
 
   {{#with secondWind.dying}}
@@ -44,6 +45,7 @@
     {{#each defenses}}
     <div class="stat-row" data-defense="{{key}}"><span class="name">{{label}}</span><span class="stat-value total" data-tooltip-html="{{tooltip}}">{{total}}</span></div>
     {{/each}}
+    {{#with damageReduction}}<div class="stat-row" data-defense="dr"><span class="name">Damage Reduction</span><span class="stat-value total" data-tooltip="{{tooltip}}">{{total}}</span></div>{{/with}}
   </div>
 
   <div class="block">

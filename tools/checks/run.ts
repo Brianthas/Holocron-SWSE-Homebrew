@@ -62,7 +62,13 @@ page = `(async () => {
 })()`;
 // The pack probe embeds every compendium item and the sheet check drives every control; the
 // others answer well inside a minute.
-const report = JSON.parse((await evaluate(page, ["packs", "popup-buffs", "popup-options", "beasts", "sheet", "browser", "cards", "powers", "items", "feat-sheet", "power-sheet"].includes(name) ? 300000 : 60000)) as string) as Report;
+page = page.replace("const results = [];", () => "const results = globalThis.holocronChecks = [];");
+const answer = await evaluate(page, ["packs", "popup-buffs", "popup-options", "beasts", "sheet", "browser", "cards", "powers", "items", "feat-sheet", "power-sheet", "session"].includes(name) ? 300000 : 60000).catch(async (error: unknown) => {
+  // Stopped partway: name the last check it reached, so the line after it is the one to read.
+  console.log(`${name}: stopped after "${String(await evaluate("(() => { const r = globalThis.holocronChecks ?? []; return `${r.length} checks, ${r.filter((c) => !c.pass).map((c) => c.name).join(' | ') || 'none'} failed, last: ${r.at(-1)?.name}`; })()"))}"`);
+  throw error;
+});
+const report = JSON.parse(answer as string) as Report;
 
 if (report.refused) {
   console.error(`${name}: refused: ${report.refused}; open the holocron-testing world first`);

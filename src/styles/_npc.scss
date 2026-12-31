@@ -312,7 +312,7 @@
   .dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--hc-muted); background: none; padding: 0; justify-self: center; &[aria-pressed="true"] { background: var(--hc-accent); border-color: var(--hc-accent-text); opacity: 1; } }
   .roll { width: 28px; height: 26px; border-radius: 5px; border: 1px solid var(--hc-border); background: var(--hc-surface); color: var(--hc-accent-text); display: grid; place-items: center; padding: 0; &:hover:not(:disabled) { background: var(--hc-accent); color: var(--hc-on-accent); } }
 
-  .notes prose-mirror { min-height: 74px; }
+  .notes prose-mirror { min-height: 74px; &.inactive { cursor: text; } }
   .npc-notice {
     position: absolute;
     left: 50%;

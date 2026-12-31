@@ -5,6 +5,7 @@ import { damageRowsFor, userTargets, type AttackChoices, type AttackFlag } from 
 import { keptInFullAttack, nextAttackBuffs, type BuffFlag } from "../dice/buffs.ts";
 import { FLANKING, flankingSwitch, flankingUsed } from "../dice/flanking.ts";
 import { opportunitySwitch } from "../dice/opportunity.ts";
+import { forceLeft } from "../dice/points.ts";
 import { inFullAttack } from "../effects/full-attack.ts";
 import { areaChoice, areaRows, reachesArea, type AreaWeapon } from "../rules/area.ts";
 import { criticalFrom, CRITICAL_TIMES, rangeText } from "../rules/criticals.ts";
@@ -138,7 +139,7 @@ class RollPopup extends HandlebarsApplicationMixin(ApplicationV2) {
       section, name: this.#draft[`${section}-name`] ?? "", value: this.#draft[`${section}-value`] ?? "", example: section === "damage" ? "+2, 1d6" : "+2",
       types: TYPES.map((value) => ({ value, label: value || "untyped", selected: value === (this.#draft[`${section}-type`] ?? "") })),
     });
-    const points = system.forcePoints.value;
+    const points = forceLeft(this.actor);
     const { formula } = damageOf(damage);
     const from = this.#from(range);
     const widens = range.map((r) => ({

@@ -12,6 +12,7 @@ import { kineticOf } from "../kinetic/sabers.ts";
 import { KINETIC_COMBAT, kineticPoint } from "../rules/kinetic-combat.ts";
 import { flankingTerms, saberFlanking } from "./flanking.ts";
 import { spendOpportunity } from "./opportunity.ts";
+import { forceLeft, spendForce } from "./points.ts";
 import { areaChoice, areaRows, reachesArea, type AreaChoice, type AreaWeapon } from "../rules/area.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { withDice } from "../rules/attacks.ts";
@@ -174,7 +175,7 @@ export async function rollAttack(
   const flanked = choices ? choices.flanking : flanking.length > 0;
   const parts = choices ? choices.parts : floating ? system.floatingAttackFor(data, [...flanking, ...kineticPoint(kineticOf(actor)?.point === true)]) : redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
   const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
-  const twice = (floating ?? choices)?.twice === true && system.forcePoints.value > 0;
+  const twice = (floating ?? choices)?.twice === true && forceLeft(actor) > 0;
   const keepHigher = strike?.keepHigher === true || twice;
   const formula = labelledFormula(keepHigher ? "2d20kh" : "1d20", parts);
   const entry = rollsAtTable(actor) ? await askCheckEntry(`${title}: attack`, keepHigher, parts.total) : "foundry";
@@ -235,7 +236,7 @@ export async function rollAttack(
     await spendNextAttack(actor, used, !opportunity && !strike && !redirectFrom && inFullAttack(actor));
     await spendDenials(denials);
     if (opportunity) await spendOpportunity(actor);
-    if (twice) await actor.update({ system: { forcePoints: { value: system.forcePoints.value - 1 } } } as never);
+    if (twice) await spendForce(actor);
   }
   return (message as ChatMessage.Implementation | undefined) ?? null;
 }

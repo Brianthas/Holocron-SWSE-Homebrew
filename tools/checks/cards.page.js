@@ -209,6 +209,30 @@ try {
     && el.querySelector('button[data-hc="apply-all"]'),
     { total: g, rows: r });
 
+  // Two rows pressed together: each keeps its own result on the card.
+  {
+    const button = (a, act) => el.querySelector(`button[data-hc="${act}"][data-uuid="${tokenOf(a).document.uuid}"]`), was = [hp(trooper), hp(scout)];
+    const both = async (act, chips) => {
+      button(trooper, act).click();
+      button(scout, act).click();
+      const took = () => rows(ui.chat.element.querySelector(`.message[data-message-id="${d2.id}"]`)).slice(0, 2).filter((x) => x.chips.some((c) => c.startsWith("Took"))).length;
+      for (const end = Date.now() + 5000; took() !== chips && Date.now() < end;) await tick();
+      el = await shown(d2);
+      return rows(el).slice(0, 2).map((x) => x.button);
+    };
+    const applied = await both("apply", 2), after = [hp(trooper), hp(scout)], undone = await both("undo", 0), back = [hp(trooper), hp(scout)];
+    check("Apply pressed on two rows at once takes from both and both rows say so; Undo on both gives it all back", applied.join() === "Undo,Undo" && after[1].hp === was[1].hp - g && after[0].hp + after[0].temp === was[0].hp + was[0].temp - (g - 2)
+      && undone.join() === "Apply,Apply" && JSON.stringify(back) === JSON.stringify(was), { applied, after, undone, was, back });
+
+    // A second Damage Reduction, a class's: the higher counts and they do not add.
+    const [own] = await trooper.createEmbeddedDocuments("ActiveEffect", [{ name: "Trained Reduction", system: { changes: [{ key: "dr", type: "bonus", value: 6, phase: "derived", bonusType: "", condition: "" }] } }]);
+    el = await shown(d2);
+    const better = rows(el)[0];
+    await own.delete();
+    el = await shown(d2);
+    check("DR 6 beside Battle Armor's 2 takes 6 off, not 8", better.n === String(g - 6) && better.chips.includes(`Trained Reduction DR 6 (${g} to ${g - 6})`) && !better.chips.some((c) => c.startsWith("Battle Armor")) && rows(el)[0].n === String(g - 2), { better, after: rows(el)[0] });
+  }
+
   // Stun knocks people out at 0 hit points and Ion droids, where other damage goes below 0 (rulings.md, Combat).
   {
   const state = (a) => [a.system.hp.value, a.system.hpState, a.effects.filter((e) => e.getFlag("holocron", "hpState")).map((e) => [...e.statuses].join()).join()].join("/");
@@ -821,6 +845,15 @@ try {
   check("a successful Block offers Riposte: the Jedi's lightsaber attack against the attacker",
     offered8 === "Redirection Stance: Riposte" && rp?.speaker.actor === jedi.id && rpFlag?.weapon === "Lightsaber" && rpFlag.targets[0]?.name === "Cards Attacker" && !rpFlag.redirectFrom,
     { offered: offered8, flag: rpFlag && { weapon: rpFlag.weapon, target: rpFlag.targets[0]?.name } });
+
+  // A Riposte is an attack with a Lightsaber in hands: one that floats Blocks, and has no Riposte.
+  await jedi.unsetFlag("holocron", "dueling");
+  const jediSaber = jedi.items.find((i) => i.type === "weapon");
+  await jediSaber.update({ "system.carry": "floating" });
+  const afloat = await duelAttack("Lightsaber", 1);
+  const ref = await answer(afloat.prompt, "react", 20);
+  check("a Block with only a floating Lightsaber offers no Riposte", ref?.getFlag("holocron", "reaction")?.success && counterButton(await shown(ref)) === null, { success: ref?.getFlag("holocron", "reaction")?.success, button: counterButton(await shown(ref)) });
+  await jediSaber.update({ "system.carry": "hands" });
 
   // An arrow is not a blaster bolt: deflected, but nothing to send back.
   await jedi.unsetFlag("holocron", "dueling");

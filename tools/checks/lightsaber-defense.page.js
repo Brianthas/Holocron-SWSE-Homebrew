@@ -154,6 +154,8 @@ try {
       ?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
     const message = await made;
     CONFIG.Dice.randomUniform = realUniform;
+    // Its copy is marked used after the card is made, and a click before that is dropped as a double click.
+    await until(() => guard.items.getName("Twin Strike").system.ready === 0);
     return message.rolls[0]?.total;
   };
   const tripled = () => guard.effects.some((e) => e.getFlag("holocron", "powerBuff")?.name === "Twin Strike" && e.active);

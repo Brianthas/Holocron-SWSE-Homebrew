@@ -92,9 +92,10 @@ export function bonusFeat(name: string): { feat?: { name: string; choice: string
   return { feat: { name: base ?? printed, choice: "" }, text: text(base ?? printed) };
 }
 
-/** Traits the fork names without the condition the book prints. */
+/** Traits the fork names without the condition the book prints, or misspells. */
 export const PRINTED_NAMES: Record<string, Record<string, string>> = {
   Ebruchi: { "Bonus Feat (Improved Damage Threshold)": "Conditional Bonus Feat (Improved Damage Threshold)" },
+  Squib: { "Weapon Familiarity (Squib Tensor Rifle:Rifless)": "Weapon Familiarity (Squib Tensor Rifle:Rifles)" },
 };
 
 /** Printed text for traits the fork stores with none, each with its page. */

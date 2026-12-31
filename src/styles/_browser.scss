@@ -150,6 +150,7 @@
     padding: 1px 5px;
     border-radius: 3px;
     border: 1px solid currentColor;
+    white-space: nowrap;
 
     &.taken { color: var(--hc-success); }
     &.mine { color: var(--hc-accent-text); }

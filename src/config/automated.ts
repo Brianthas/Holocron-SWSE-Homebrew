@@ -45,6 +45,8 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Unarmed Counterstrike": "Does nothing: it follows Unarmed Parry, which does nothing.",
     // data/actor/character.ts
     "Uncanny Dodge I": "Being flat-footed does not take your Dexterity bonus off your Reflex Defense.",
+    // rules/skills.ts
+    "Exceptional Skill": "A 2 to 7 on the die of a check with the skill it was taken for counts as 8, a reroll and Initiative in the combat tracker included. A 1 stays 1.",
     // rules/full-attack.ts
     ...Object.fromEntries(Object.keys(MULTIATTACK).map((name) => [name, "A full attack made only with these weapons takes 2 less off every attack, for each time you have taken this, to no penalty at best."])),
     "Shoto Focus": "Adds 2 to attacks with a Shotosaber while a one-handed Lightsaber is in your other hand, in a full attack or not.",

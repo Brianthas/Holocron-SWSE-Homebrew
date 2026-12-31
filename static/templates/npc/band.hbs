@@ -16,6 +16,7 @@
       {{/if}}
       <label>Size <select id="{{rootId}}-size" data-size="true">{{#each sizes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       <label>Built as <select id="{{rootId}}-kind" data-kind="true">{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      {{#if droid}}<label data-tooltip="Immune to Stun damage and repaired with Mechanics"><input type="checkbox" name="system.npc.droid" {{#if droid.on}}checked{{/if}}> Droid</label>{{/if}}
       <label>CL <input type="text" class="cl" id="{{rootId}}-cl" name="system.npc.cl" value="{{cl}}" autocomplete="off"></label>
       <label>Speed <input type="text" class="speed" id="{{rootId}}-speed" name="system.npc.speed" value="{{speed}}" placeholder="not set" autocomplete="off"></label>
       <span>Base attack <b class="num">{{bab}}</b></span>

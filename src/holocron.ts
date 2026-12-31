@@ -21,9 +21,10 @@ import { registerSabersWindow } from "./kinetic/sabers-window.ts";
 import { registerRollPopup } from "./apps/roll-popup.ts";
 import { registerKinetic } from "./kinetic/power.ts";
 import { registerCompanions } from "./companions.ts";
+import { registerExceptionalDie } from "./dice/exceptional.ts";
 import { registerSabers } from "./kinetic/sabers.ts";
 import { registerMigrations } from "./migrations.ts";
-import { longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
+import { askNewDay, longRest, newDay, onRestMessage, registerRestExpiry } from "./rest.ts";
 import { ArmorSheet } from "./sheets/armor-sheet.ts";
 import { EquipmentSheet } from "./sheets/equipment-sheet.ts";
 import { RecordSheet } from "./sheets/record-sheet.ts";
@@ -53,6 +54,17 @@ function register(label: string, step: () => void): void {
   }
 }
 
+/** Adds a button to a sidebar's header. ApplicationV2 re-renders in place, so the previous one is removed first. */
+function sidebarButton(html: HTMLElement, name: string, icon: string, label: string, onClick: () => Promise<unknown>): void {
+  html.querySelector(`.${name}`)?.remove();
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = name;
+  button.innerHTML = `<i class="fa-solid ${icon}" inert></i> <span>${label}</span>`;
+  button.addEventListener("click", () => void onClick());
+  html.querySelector(".header-actions")?.append(button);
+}
+
 Hooks.once("init", () => {
   (CONFIG as unknown as Record<string, unknown>)["HOLOCRON"] = HOLOCRON;
   register("data models", () => {
@@ -78,8 +90,10 @@ Hooks.once("init", () => {
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Actor, "holocron", DebugSheet as never, {
       types: ["character"],
       makeDefault: false,
+      // Opened by the live checks through its flag, and not offered in Sheet Configuration.
+      canConfigure: false,
       label: "Holocron debug sheet (development)",
-    });
+    } as never);
     foundry.applications.apps.DocumentSheetConfig.registerSheet(Item, "holocron", WeaponSheet as never, {
       types: ["weapon"],
       makeDefault: true,
@@ -113,8 +127,9 @@ Hooks.once("init", () => {
   });
   // The combat tracker rolls initiative with this; without it Foundry's formula is unset.
   register("initiative", () => {
-    CONFIG.Combat.initiative.formula = "1d20 + @skillTotals.initiative.total";
+    CONFIG.Combat.initiative.formula = "@initiativeDie + @skillTotals.initiative.total";
   });
+  register("Exceptional Skill's die", registerExceptionalDie);
   register("tokens", registerTokens);
   register("companions", registerCompanions);
   register("floating sabers", registerSabers);
@@ -173,18 +188,13 @@ Hooks.once("init", () => {
   register("combat end", () => {
     Hooks.on("deleteCombat", (combat: Combat.Implementation) => void onCombatEnd(combat));
   });
-  // A button in the Compendium sidebar opens the browser to drag from. ApplicationV2 re-renders in
-  // place, so the previous button is removed before one is added.
-  register("browser button", () => {
+  // A button in the Compendium sidebar opens the browser to drag from, and one in the Actors sidebar is the
+  // GM's New Day.
+  register("sidebar buttons", () => {
     registerBrowserSettings();
-    Hooks.on("renderCompendiumDirectory", (_app: unknown, html: HTMLElement) => {
-      html.querySelector(".holocron-browser-button")?.remove();
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "holocron-browser-button";
-      button.innerHTML = '<i class="fa-solid fa-book-open" inert></i> <span>Compendium Browser</span>';
-      button.addEventListener("click", () => void CompendiumBrowser.open());
-      html.querySelector(".header-actions")?.append(button);
+    Hooks.on("renderCompendiumDirectory", (_app: unknown, html: HTMLElement) => sidebarButton(html, "holocron-browser-button", "fa-book-open", "Compendium Browser", () => CompendiumBrowser.open()));
+    Hooks.on("renderActorDirectory", (_app: unknown, html: HTMLElement) => {
+      if (game.user.isGM) sidebarButton(html, "holocron-new-day", "fa-sun", "New Day", askNewDay);
     });
   });
   // Only the Dice Tray module calls this hook, on i18nInit.
@@ -192,7 +202,7 @@ Hooks.once("init", () => {
     Hooks.on("dice-calculator.keymaps" as never, registerTray as never);
   });
   register("migrations", registerMigrations);
-  // The system's API: New Day (GM) until it has a button; the sheet's Rest calls longRest.
+  // The system's API, for macros.
   register("api", () => {
     (game as unknown as Record<string, unknown>)["holocron"] = { longRest, newDay };
     Hooks.on("createChatMessage", onRestMessage);

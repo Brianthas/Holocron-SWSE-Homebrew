@@ -1,9 +1,9 @@
 import { buffDice, buffValue, POWER_BUFFS } from "../config/power-buffs.ts";
-import type { CharacterModel } from "../data/actor/character.ts";
 import { isCombatant } from "../data/actor/kinds.ts";
 import { withDice } from "../rules/attacks.ts";
 import { landed } from "./dice3d.ts";
 import type { PowerFlag } from "./force.ts";
+import { payPoint } from "./points.ts";
 
 /**
  * The flag on a buff effect: the power card that made it, and the power's name. A next-attack buff
@@ -241,14 +241,9 @@ async function aimBuff(message: ChatMessage.Implementation, flag: PowerFlag, act
     ui.notifications?.warn(`Target the creature to use ${flag.name} on, then press again.`);
     return false;
   }
-  const left = (actor.system as CharacterModel).forcePoints.value;
-  if (listed.length && left < 1) {
-    ui.notifications?.warn(`${actor.name} has no Force Points left.`);
-    return false;
-  }
+  if (listed.length && !(await payPoint(actor))) return false;
   await message.update({ "flags.holocron.power.against": [...listed, next] } as never);
   await syncBuff(actor, message);
-  if (listed.length) await actor.update({ system: { forcePoints: { value: left - 1 } } } as never);
   return true;
 }
 
@@ -274,7 +269,7 @@ export function buffOption(flag: PowerFlag): string | null {
  * Spends a Force Point on the buff's option: "You can spend a Force Point to extend the duration of
  * your Dark Rage until the end of the encounter" (the expiry becomes the end of the combat); "You can
  * spend a Force Point to deal an additional 2d6 points of damage on your next attack" (the dice join
- * the effect's). The card is marked, the effect changed, then the point spent. Warns and changes
+ * the effect's). The point is spent, the card marked, then the effect changed. Warns and changes
  * nothing with no point left, or when the effect is another card's or already used.
  */
 export async function extendBuff(message: ChatMessage.Implementation): Promise<boolean> {
@@ -287,14 +282,9 @@ export async function extendBuff(message: ChatMessage.Implementation): Promise<b
     ui.notifications?.warn(mine ? `${flag.name} is already used.` : `A later ${flag.name} has replaced this one.`);
     return false;
   }
-  const left = (actor.system as CharacterModel).forcePoints.value;
-  if (left < 1) {
-    ui.notifications?.warn(`${actor.name} has no Force Points left.`);
-    return false;
-  }
+  if (!(await payPoint(actor))) return false;
   await message.update({ [POWER_BUFFS[flag.name]?.next ? "flags.holocron.power.boosted" : "flags.holocron.power.extended"]: true } as never);
   await syncBuff(actor, message);
-  await actor.update({ system: { forcePoints: { value: left - 1 } } } as never);
   return true;
 }
 

@@ -119,6 +119,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **DR applies to every damage type, Stun included**, except what the armor names (Bryan,
   2026-09-24). Battle Armor's DR 2/Lightsabers stops everything but lightsabers. A DR written /-
   (every Beskar upgrade in the armor table) stops everything, lightsabers included.
+- **Two kinds of DR do not add.** "When a character with multiple types of damage reduction takes damage, use whichever
+  damage reduction value most benefits the character, based on the type of damage" (core rulebook, page 158). An Elite
+  Trooper's own, and any other a feature gives, is ignored by lightsabers: "Lightsaber ignore damage reduction unless
+  specifically noted otherwise" (the same page).
 - **Autofire** follows the core rulebook, page 156 (Bryan, 2026-09-24; the house rules do not
   mention it): an area attack against a 2x2-square area, one attack roll at -5 compared to each
   creature's Reflex Defense; a hit deals full damage and a miss half. Bracing an autofire-only
@@ -165,6 +169,11 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 ## Skills
 
 - Skill total: half level (rounded down) + 5 if trained + 5 for Skill Focus + ability modifier.
+- Skill Focus in Use the Force "requires level 10 and a justification" (episode-vii, Jedi). The choice says so and is not
+  blocked.
+- **Exceptional Skill** changes the die, not the roll it replaces: a 2 to 7 counts as 8, and a 1 stays a 1. With a Force
+  Point the higher die is kept and then counted. It counts for a check another skill stands in for, whichever of the two
+  it was taken for (my reading).
 - Trained skills available: the class taken at level 1 + Intelligence modifier + species features
   (bonus trained skills, Primitive +1) + feats (Skill Training).
 
@@ -209,7 +218,7 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Temporary hit points absorb damage first** (Bryan, 2026-11-03); the rest comes off hit points.
 - **Rest is a long rest** (Bryan, 2026-09-25): hit points to full, Force Points to their per-day
   number, every Force power ready, Second Wind and per-day uses restored. The sheet's Rest does this
-  for one character; the GM's New Day does it for every player character.
+  for one character; the GM's New Day does it for every player character that is not dead.
 - **Death** (Bryan, 2026-09-25): a character at exactly minus their maximum hit points is still
   dying; below that, they are dead ("You can have a maximum number of negative HP equal to your full
   normal HP before you die").
@@ -349,6 +358,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   (Bryan, 2026-09-25): they get their stated trees automatically, and may also take a talent from
   any Force Tradition tree they have no access to, one talent at a time, with GM approval.
 
+- **Trusty Sidearm** is for any ranged weapon (Bryan, 2026-12-30), where the book says a pistol.
+- **Class descriptions leave out the printed passages the house rules replace** (Bryan, 2026-12-30): prestige class
+  prerequisites, class Force Points, class Defense bonuses, and what a class does "not gain" (Force Disciple, Jedi Master,
+  Sith Lord).
 - **Class abilities** (episode-vii, New Prestige Classes): the Agent, the Engineer and the Operative each "may select one
   of the following class abilities for free. The others may be taken as talents". Each class has its four as a talent
   tree. "Your class level" in their text is the level in that class (my reading): in the books each belongs to one class
@@ -391,6 +404,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Force techniques are always on; Force secrets are a cost spent when the power is used**
   (Bryan, 2026-12-09: "techniques should be always on, secrets are a cost that you can spend when
   you use the ability").
+- **A Force power's roll uses a ready copy**, for characters as for NPCs ("so a little dot counter for it that diminishes when
+  used would be good", Bryan, 2026-12-27, of NPCs).
+- **A level gives a Destiny Point as it is taken** ("You also gain 1 Destiny Point per level", episode-vii, The Force), level 1
+  included, up to the maximum. A level removed takes one back.
 - **No limit on Force Points or Destiny Points spent per round** (Bryan, 2026-12-09: "no limit on
   force and destiny points per round"). The Force Unleashed Campaign Guide's "the normal limits on
   spending Force Points and Destiny Points during a round apply" (Force Secrets) does not apply.

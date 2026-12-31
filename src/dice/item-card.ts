@@ -11,9 +11,12 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 /** The types whose post is more than their text. */
 const POSTS: Record<string, (item: Item.Implementation, actor: Actor.Implementation) => string> = { forcePower: powerPost, armor: armorPost, equipment: equipmentPost, droidSystem: droidSystemPost };
 
+/** Whether using it does more than send its text to chat. */
+export const hasUse = (item: { type: string; name: string | null }): boolean => item.type === "talent" && item.name === LIGHTSABER_DEFENSE;
+
 /** A talent or feat's Use: what the system does for it, then its card. One that cannot be used posts nothing. */
 export async function useAbility(actor: Actor.Implementation, item: Item.Implementation): Promise<void> {
-  if (item.type === "talent" && item.name === LIGHTSABER_DEFENSE && !(await useLightsaberDefense(actor, item))) return;
+  if (hasUse(item) && !(await useLightsaberDefense(actor, item))) return;
   await postItem(actor, item);
 }
 

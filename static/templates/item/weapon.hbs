@@ -49,7 +49,7 @@
     {{#with play.crystal}}
     <div class="field"><label for="{{@root.rootId}}-crystal">Crystal</label><input id="{{@root.rootId}}-crystal" type="text" data-field="system.crystal.name" value="{{name}}" placeholder="None"></div>
     <div class="field"><span class="l">Its bonus</span>
-      <span class="crystal"><label>Attack <input type="number" step="1" data-field="system.crystal.attack" value="{{attack}}"></label><label>Damage <input type="number" step="1" data-field="system.crystal.damage" value="{{damage}}"></label></span>
+      <span class="crystal"><label>Attack <input type="number" step="1" id="{{@root.rootId}}-crystal-attack" data-field="system.crystal.attack" value="{{attack}}"></label><label>Damage <input type="number" step="1" id="{{@root.rootId}}-crystal-damage" data-field="system.crystal.damage" value="{{damage}}"></label></span>
       <span class="hint">Any crystal goes with any blade colour.</span></div>
     {{/with}}
     <div class="field"><span class="l">Carried</span>{{#if play.floating}}<span>Floating, with Kinetic Combat</span>{{else}}{{> segment label="Carried" key="carry" action="setCarry" options=play.carry}}{{/if}}</div>

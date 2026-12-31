@@ -2,6 +2,7 @@ import { ABILITIES, type AbilityKey } from "../config/abilities.ts";
 import { SIZES, type SizeKey } from "../config/sizes.ts";
 import { addDice, type Damage } from "./attacks.ts";
 import { pointBuySpent } from "./build.ts";
+import type { Reduction } from "./damage.ts";
 import { total, untyped, type Breakdown } from "./modifiers.ts";
 import { averageHitDie } from "./resources.ts";
 
@@ -141,12 +142,10 @@ export function typedDamage(now: Omit<Damage, "formula">, standing: Omit<Damage,
 
 /**
  * Damage Reduction, and the weapon group that ignores it (blank for none). A typed number is the creature's
- * own: it stands instead of worn armor's, and so does its answer to Lightsabers.
+ * own: it stands instead of its armor's or class's (`given`), and so does its answer to Lightsabers.
  */
-export function npcDamageReduction(
-  own: { name: string; typed: number | null; all: boolean }, armor: { name: string; dr: number; bypass: string } | null,
-): { name: string; dr: number; bypass: string; own: boolean } {
-  if (armor && own.typed === null) return { ...armor, own: false };
+export function npcDamageReduction(own: { name: string; typed: number | null; all: boolean }, given: Reduction | null): Reduction & { own: boolean } {
+  if (given && own.typed === null) return { ...given, own: false };
   return { name: own.name, dr: own.typed ?? 0, bypass: own.all ? "" : "lightsabers", own: true };
 }
 

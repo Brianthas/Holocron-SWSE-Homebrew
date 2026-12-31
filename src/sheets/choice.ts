@@ -46,6 +46,7 @@ async function choiceState(actor: Actor.Implementation): Promise<ChoiceState> {
     natural: actor.items.some((i) => i.type === "weapon" && Boolean((i.system as { natural?: string }).natural)),
     taken,
     trainedSkills: SKILL_KEYS.filter((k) => s.isTrained(k)).map((k) => ({ key: k, label: SKILLS[k].label })),
+    level: s.level,
     forms,
     formsHeld: new Set(actor.items.filter((i) => i.type === "talent").map((i) => i.name ?? "")),
   };

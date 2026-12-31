@@ -11,7 +11,7 @@
 // the compendiums do not have.
 
 import type { ChoiceListKey } from "../../../src/config/choices.ts";
-import { attachEffect, bonus, dice, grant, type ChangeOut } from "../lib/changes.ts";
+import { addEffect, attachEffect, bonus, dice, grant, type ChangeOut } from "../lib/changes.ts";
 import { slugify } from "../lib/ids.ts";
 import type { OutputDoc, Report } from "../lib/pack.ts";
 
@@ -183,6 +183,7 @@ export const TALENT_BONUSES: AttackBonuses = {
     changes: [bonus("attack.melee", 2, "equipment", "with the altered weapon"), bonus("damage.melee", 5, "equipment", "on one damage roll, ending its attack bonus")],
   },
   "Reap Retribution": { text: "you deal an extra 2 points of damage against the creature that used the Force Power against you", changes: [bonus("damage.all", 2, "", "against one whose Force power damaged you")] },
+  "Hunter's Target": { text: "you gain a bonus on damage equal to your Class Level", changes: [bonus("damage.all", "@levelIn.bountyHunter", "", "against your Hunter's Target")] },
   "Reckless": { text: "You can add your Wisdom bonus (minimum +1) to the damage roll when you make a successful Charge attack.", changes: [bonus("damage.all", "max(1, @scores.wis.mod)", "", CHARGE)] },
   "Revenge": { text: "you gain a +2 Force bonus on attack rolls and damage rolls until the end of the encounter", changes: both("all", 2, "force", "after an ally of your level or higher falls") },
   "Ruthless (Mercenary)": { text: "you gain a +2 bonus on damage rolls against that target for the remainder of the encounter", changes: [bonus("damage.all", 2, "", "against one whose Damage Threshold you have beaten")] },
@@ -206,10 +207,20 @@ export const TALENT_BONUSES: AttackBonuses = {
   "Weapon Shift": { text: "you gain a +2 bonus to melee attack rolls with that Weapon", changes: [bonus("attack.ranged", 2, "", "when you strike with it as a melee weapon")] },
 };
 
+/** What a class's features add as its level goes up, each an effect of its own on the class. */
+export const CLASS_FEATURES: Record<string, { feature: string; text: string; changes: ChangeOut[] }[]> = {
+  "Bounty Hunter": [{
+    feature: "Familiar Foe", text: "you gain a bonus on attack rolls against that opponent, and a bonus to your Reflex Defense against attacks made by that opponent equal to one-half your Class Level",
+    changes: [bonus("attack.all", "floor(@levelIn.bountyHunter / 2)", "", "against a foe you observed"), bonus("defense.reflex", "floor(@levelIn.bountyHunter / 2)", "", "against a foe you observed")],
+  }],
+  "Elite Trooper": [{ feature: "Elite Trooper Damage Reduction", text: "At every even-numbered level after 2nd, your Damage Reduction improves by 1", changes: [bonus("dr", "floor(@levelIn.eliteTrooper / 2)")] }],
+  "Gunslinger": [{ feature: "Trusty Sidearm", text: "a bonus on Damage rolls equal to one-half their Class Level (rounded down) when using a ranged weapon", changes: [bonus("damage.ranged", "floor(@levelIn.gunslinger / 2)")] }],
+};
+
 /** An item's text as a line of it reads: no tags, one space between words. */
 const plain = (html: string): string => html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").replace(/ ([.,;:)])/g, "$1");
 
-/** Adds the bonuses to the converted feats and talents, once each one's finished text is seen to say so. Runs after the errata, which change that text. */
+/** Adds the bonuses to the converted feats, talents and classes, once each one's finished text is seen to say so. Runs after the errata, which change that text. */
 export function applyAttackBonuses(packs: Map<string, OutputDoc[]>, report: Report): void {
   for (const [pack, table] of [["feats", FEAT_BONUSES], ["talents", TALENT_BONUSES]] as const) {
     for (const [name, entry] of Object.entries(table)) {
@@ -222,6 +233,13 @@ export function applyAttackBonuses(packs: Map<string, OutputDoc[]>, report: Repo
       const [effect] = item.effects as { system: { changes: ChangeOut[] } }[];
       if (effect) effect.system.changes.push(...entry.changes);
       else attachEffect(item, [pack, ...(pack === "talents" ? [slugify(String(item.system["tree"]))] : []), slugify(item.name)].join(":"), entry.changes);
+    }
+  }
+  for (const [name, features] of Object.entries(CLASS_FEATURES)) {
+    const item = (packs.get("classes") ?? []).find((d) => d.name === name);
+    for (const { feature, text, changes } of features) {
+      if (!item || !plain(String(item.system["description"])).includes(text)) report.problems.push({ pack: "classes", name, message: `attack-bonuses.ts: ${item ? `its text does not say "${text}"` : "no class of that name"}` });
+      else addEffect(item, `classes:${slugify(name)}:${slugify(feature)}`, feature, changes);
     }
   }
 }

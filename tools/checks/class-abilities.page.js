@@ -57,8 +57,8 @@ try {
   await actor.createEmbeddedDocuments("Item", [await pack("talents", "Operative Abilities/Unarmed Stun"), await pack("talents", "Agent Abilities/Targeted Suspect"), await pack("talents", "Engineer Abilities/Field-Created Weapon")]);
   const s = actor.system;
   const value = (list, label) => (list ?? []).filter((m) => m.label === label).map((m) => m.value);
-  const got = { mark: value(s.modifiers["damage.all"], "Mark"), stun: value(s.dice["damage.unarmed"], "Unarmed Stun"), agent: value(s.modifiers["attack.all"], "Targeted Suspect"), engineer: value(s.modifiers["attack.all"], "Field-Created Weapon"), levels: s.levelIn };
-  check("at character level 13 with Operative 6: Mark is +3, Unarmed Stun 2 dice, and the Agent's and Engineer's count their own levels, 0", JSON.stringify(got) === '{"mark":[3],"stun":[2],"agent":[0],"engineer":[0],"levels":{"agent":0,"engineer":0,"operative":6}}', got);
+  const got = { mark: value(s.modifiers["damage.all"], "Mark"), stun: value(s.dice["damage.unarmed"], "Unarmed Stun"), agent: value(s.modifiers["attack.all"], "Targeted Suspect"), engineer: value(s.modifiers["attack.all"], "Field-Created Weapon"), levels: Object.fromEntries(Object.entries(s.levelIn).filter(([, n]) => n)) };
+  check("at character level 13 with Operative 6: Mark is +3, Unarmed Stun 2 dice, and the Agent's and Engineer's count their own levels, 0", JSON.stringify(got) === '{"mark":[3],"stun":[2],"agent":[0],"engineer":[0],"levels":{"operative":6}}', got);
   await actor.update({ "system.progression": actor._source.system.progression.slice(0, 8) });
   check("with one Operative level Unarmed Stun has no dice yet and Mark is +0", !value(actor.system.dice["damage.unarmed"], "Unarmed Stun").length && value(actor.system.modifiers["damage.all"], "Mark").join() === "0", { dice: actor.system.dice["damage.unarmed"] ?? null });
 

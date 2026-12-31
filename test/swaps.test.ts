@@ -38,16 +38,19 @@ describe("Reflex's term and a denied Dexterity bonus (core rulebook, page 145)",
 });
 
 describe("a skill used for another", () => {
+  it("says which skill it is, which Exceptional Skill asks", () => {
+    expect(standIn("useTheForce", "Use the Force", "Force Stealth", total([]), { skill: total([]), ability: "DEX" }).standsIn).toBe("useTheForce");
+  });
   it("gives its whole total as one term, and keeps its conditional bonuses listed", () => {
     const force = total([untyped("Half level", 1), untyped("Trained", 5), untyped("WIS", 3), { label: "Omen", value: 2, type: null, condition: "at night" }]);
-    const b = standIn("Use the Force", "Force Stealth", force, { skill: total([untyped("DEX", 2), untyped("Omen", 3)]), ability: "DEX" });
+    const b = standIn("useTheForce", "Use the Force", "Force Stealth", force, { skill: total([untyped("DEX", 2), untyped("Omen", 3)]), ability: "DEX" });
     expect([b.total, b.applied.map((m) => m.label), b.situational.map((m) => m.label)]).toEqual([9, ["Use the Force (Force Stealth)"], ["Omen"]]);
   });
   it("takes the replaced skill's penalties, but not its ability's or one both skills have", () => {
     const sick = untyped("Sick", -1), rain = { label: "Rain", value: -2, type: null, condition: "in the open" };
     const force = total([untyped("Trained", 5), untyped("WIS", 3), sick]);
     const stealth = total([untyped("DEX", -1), untyped("Cloak", 2), untyped("Battle Armor check penalty", -2), untyped("Size (large)", -5), sick, rain]);
-    const b = standIn("Use the Force", "Force Stealth", force, { skill: stealth, ability: "DEX" });
+    const b = standIn("useTheForce", "Use the Force", "Force Stealth", force, { skill: stealth, ability: "DEX" });
     expect([b.total, b.applied.map((m) => m.label), b.situational]).toEqual([0, ["Use the Force (Force Stealth)", "Battle Armor check penalty", "Size (large)"], [rain]]);
   });
 });

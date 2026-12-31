@@ -98,7 +98,11 @@ try {
 
   const sheet = adept.sheet;
   await sheet.render({ force: true });
-  const use = () => click(sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${item("Kinetic Combat").id}"]`));
+  const pressUse = () => click(sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${item("Kinetic Combat").id}"]`));
+  // Each use takes the one copy: it is ready again for the next.
+  const use = async () => { await item("Kinetic Combat").update({ "system.ready": 1 }); pressUse(); };
+  /** A use marks its copy after its card is made, and a click before that is dropped as a double click. */
+  const copyTaken = () => until(() => item("Kinetic Combat").system.ready === 0);
   const win = () => foundry.applications.instances.get(`holocron-sabers-Actor-${adept.id}`)?.element;
   const part = (name, what) => win()?.querySelector(`.saber[data-saber="${token(name)?.id}"] ${what}`);
 
@@ -122,6 +126,7 @@ try {
   face(1);
   const failed = await card(() => press(ask, "roll"), (m) => m.flags.holocron?.power?.kinetic);
   await until(() => live(failed)?.textContent.includes("Failed"));
+  await copyTaken();
   check("a check under 20 raises nothing and spends no Force Point", failed.rolls[0].total === 1 + utf() && !sabers().length && points() === 6 && carry("Blue") === "hands" && live(failed)?.textContent.includes("no saber leaves"), { total: failed.rolls[0].total, points: points(), text: live(failed)?.textContent });
 
   const slots = () => adept.system.slotsUsed.light;
@@ -133,6 +138,7 @@ try {
     face(19);
     const made = await card(() => press(ask, "roll"), (m) => m.flags.holocron?.power?.kinetic);
     await until(() => names.every((n) => carry(n) === "floating" && part(n, ".top")));
+    await copyTaken();
     return made;
   };
   await raise(["Blue", "Green", "Short"], true);
@@ -287,10 +293,26 @@ try {
   await answer(() => move(token("Blue"), 23, row0), "no");
   const saberStayed = same(at(token("Blue")), edge);
   await answer(() => move(me, 9, row0), "yes");
-  await until(() => !sabers().length && at(me)[0] === 9);
+  await until(() => !sabers().length && at(me)[0] === 9 && carry("Blue") === "hands");
   check("12 squares holds; a move to 13, by either, stops and asks; Move and end it does both", same(edge, [22, row0]) && same(stayed, [true, 1]) && saberStayed && !sabers().length && at(me)[0] === 9 && carry("Blue") === "hands", { edge, stayed, saberStayed, me: at(me) });
 
   // The other ends: an item gone, Dying, the combat, the token.
+  // Its window closed by hand: Use opens it again, with no copy ready, and takes none.
+  {
+    await raise(["Blue"], false);
+    await until(() => win());
+    await item("Kinetic Combat").update({ "system.ready": 0 });
+    await foundry.applications.instances.get(`holocron-sabers-Actor-${adept.id}`).close({ animate: false });
+    await sheet.render({ force: true });
+    const button = sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${item("Kinetic Combat").id}"]`), closedWindow = !win(), cards = game.messages.size;
+    pressUse();
+    await until(() => win());
+    check("with sabers up, its window closed and no copy ready, Use opens the window again, rolls nothing and takes no copy", closedWindow && !button.disabled && Boolean(win()) && game.messages.size === cards && item("Kinetic Combat").system.ready === 0 && sabers().length === 1,
+      { closedWindow, disabled: button.disabled, open: Boolean(win()), cards: game.messages.size - cards, ready: item("Kinetic Combat").system.ready });
+    press(win(), "dismiss");
+    await until(() => !sabers().length && !win());
+  }
+
   const ends = {};
   const ends_ = async (name, go) => { await raise(["Blue"], false); await go(); await until(() => !sabers().length && !adept.getFlag("holocron", "kinetic")); ends[name] = [sabers().length, Boolean(adept.getFlag("holocron", "kinetic"))]; };
   await ends_("0 hit points keeps it", async () => { await adept.update({ "system.hp.value": 0 }); ends.zero = sabers().length; await adept.update({ "system.hp.value": -1 }); });

@@ -1,5 +1,46 @@
 # Changelog
 
+## Unreleased
+
+- Rest is a button under a character's hit points. New Day, a long rest for every living player character and companion,
+  is a button on the GM's Actors sidebar. Both ask first.
+- A character's Force power uses a ready copy when it is rolled, as an NPC's does. With none ready it says so and does not
+  roll. The dots on the Force tab still set it by hand.
+- A new level gives a Destiny Point, up to the maximum. Characters made before this keep the number they have.
+- Removing a level lists the feats, talents and powers taken at it, and removes or keeps them. Kept, they fill the same
+  slots when the level is taken again.
+- Class features that add numbers do so: the Gunslinger's Trusty Sidearm, with any ranged weapon; the Bounty Hunter's Familiar
+  Foe; and the Elite Trooper's Damage Reduction. So does the talent Hunter's Target. Characters made before this get them.
+- Exceptional Skill works: a 2 to 7 on that skill's die counts as 8, on checks, rerolls, Initiative and dice rolled at the
+  table.
+- With two kinds of Damage Reduction the one that helps most counts. A character's is listed under the Defenses.
+- Class descriptions no longer print what the house rules replace: prerequisites, class Force Points and Defense bonuses, and
+  Prophet, Indomitable, Fearless, Serenity and Temptation.
+- Force Points pooled from a Destiny Point can be spent on a roll, after the day's.
+- An NPC with class levels can be a droid.
+- "Only feats I qualify for" reads size: Powerful Charge needs Medium or larger.
+- "Still to choose" says when point buy or Defense points are overspent.
+- The sheets' tabs work from the keyboard. A click on the biography or an NPC's notes opens the editor.
+- A skill on Play can be pinned with its button or a right-click. Its chip rolls it. A skill trained by something other than
+  the character's own choice says what trains it.
+- A talent or feat whose button only posts its text reads "Send to chat". Lightsaber Defense keeps "Use".
+- Skill Focus says what Use the Force needs: level 10 and a justification.
+- Renaming a character or NPC renames its token, and a character's tokens on the map, unless they had another name.
+- Fixed: Kinetic Combat's Use did not reopen the sabers' window once its copy was used.
+- Fixed: a number half typed was lost when the sheet redrew.
+- Fixed: Apply or Undo pressed on two rows of a card at once kept only one of them.
+- Fixed: removing a level took a Destiny Point the level had not given.
+- Fixed: a Redirection Stance Riposte was offered with only a floating Lightsaber.
+- Fixed: a prerequisite that names a talent taken for one weapon group, such as Weapon Specialization (Lightsabers), was never
+  met.
+- Fixed: New Day's message listed one of two characters with the same name.
+- Fixed: Second Wind clicked twice quickly healed twice for one use, and a Dying roll clicked twice posted two rolls.
+- Fixed: in the compendium browser, changing the type of equipment or Force ability took Add away.
+- Fixed: cancelling a feat's choice closed the compendium browser, and Add clicked twice quickly added two.
+- Fixed: a dead character's hit points, such as -206, were cut off.
+- The Full Attack row says the second weapon has to be in hands.
+- The development sheet is no longer offered in Sheet Configuration.
+
 ## 0.1.0 - 2026-12-30
 
 - Characters made in v0.0.1 keep their feats and talents as they were then, without the new effects and choices below. Make

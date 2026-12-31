@@ -1,3 +1,4 @@
+import { unlessBusy } from "../sheets/in-turn.ts";
 import { dialogWindow } from "../apps/window.ts";
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
@@ -7,6 +8,7 @@ import { cannotWind } from "../rules/conditions.ts";
 import { firstAidDc, firstAidTo, healingSkill, healTo } from "../rules/resources.ts";
 import { highest } from "../rules/swaps.ts";
 import { cardHtml, chatMode, labelledFormula } from "./attack.ts";
+import { forceLeft, spendForce } from "./points.ts";
 import { askCheckEntry, enteredD20, enteredDice, rollsAtTable, TABLE_TAG } from "./table.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
@@ -42,15 +44,16 @@ export async function rollCheck(
 ): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   const skill = using ?? system.skillTotals[key];
-  const spend = advantage && system.forcePoints.value > 0;
+  const spend = advantage && forceLeft(actor) > 0;
   const term = (value: number, label: string) => (value ? ` ${value < 0 ? "-" : "+"} ${Math.abs(value)}[${label}]` : "");
-  const formula = labelledFormula(spend ? "2d20kh" : "1d20", skill) + term(other, "Other modifier") + terms.map((t) => term(t.value, t.label)).join("");
+  const die = system.checkDie(key, skill);
+  const formula = labelledFormula(spend ? die.replace("1d20", "2d20kh") : die, skill) + term(other, "Other modifier") + terms.map((t) => term(t.value, t.label)).join("");
   const modifier = skill.total + other + terms.reduce((n, t) => n + t.value, 0);
   // Initiative always rolls in Foundry (table.ts). Closing the entry rolls nothing and spends nothing.
   const entry = key !== "initiative" && rollsAtTable(actor) ? await askCheckEntry(`${SKILLS[key].label} check`, spend, modifier) : "foundry";
   if (!entry) return null;
   const roll = entry === "foundry" ? await new Roll(formula).evaluate() : await enteredD20(formula, entry);
-  if (spend) await actor.update({ system: { forcePoints: { value: system.forcePoints.value - 1 } } } as never);
+  if (spend) await spendForce(actor);
   const flag: CheckFlag = { skill: key, advantage: spend, other, total: roll.total ?? 0, formula, modifier };
   const custom = card?.(roll.total ?? 0);
   const tags = [...(spend ? ["Force Point"] : []), ...(custom?.tags ?? ["Skill check"]), ...(entry === "foundry" ? [] : [TABLE_TAG])];
@@ -77,7 +80,7 @@ export async function checkDialog(actor: Actor.Implementation, key: SkillKey): P
   const best = highest(system.skillTotals[key], swaps.map((s) => s.skill), (b) => b.total);
   const signed = ({ total }: Breakdown) => (total < 0 ? total : `+${total}`);
   const pick = (value: number, skill: Breakdown, text: string) => `<label><input type="radio" name="using" value="${value}" ${skill === best ? "checked" : ""}> ${text}</label>`;
-  const left = system.forcePoints.value;
+  const left = forceLeft(actor);
   const content = `
     <div class="holocron-check-dialog">
       ${swaps.length ? `<fieldset><legend>Roll with</legend>
@@ -115,7 +118,11 @@ export async function checkDialog(actor: Actor.Implementation, key: SkillKey): P
  * conscious and not helpless): uses one, rolls the healing (the highest Hit Die + CON + level + healing received) and
  * heals up to the maximum.
  */
-export async function useSecondWind(actor: Actor.Implementation): Promise<ChatMessage.Implementation | null> {
+export function useSecondWind(actor: Actor.Implementation): Promise<ChatMessage.Implementation | null> {
+  return unlessBusy(actor, () => secondWind(actor));
+}
+
+async function secondWind(actor: Actor.Implementation): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel;
   if (system.secondWind.value < 1 || system.hpState === "dying" || system.hpState === "dead" || cannotWind(system.conditions) || !system.healing.die) return null;
   const roll = await new Roll(labelledFormula(`1d${system.healing.die}`, system.healing.flat)).evaluate();

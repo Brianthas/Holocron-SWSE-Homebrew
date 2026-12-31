@@ -2,6 +2,7 @@ import type { AbilityKey } from "../../config/abilities.ts";
 import { SIZES, type SizeKey } from "../../config/sizes.ts";
 import type { DefenseKey } from "../../rules/defenses.ts";
 import { conditionsOf } from "../../rules/conditions.ts";
+import { reductionsOf } from "../../rules/damage.ts";
 import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import type { Damage } from "../../rules/attacks.ts";
 import {
@@ -25,6 +26,8 @@ function npcSchema() {
       /** Its level while it has neither class levels nor an owner; with class levels, level is the length of the progression. */
       level: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 1, min: 1, max: maxLevel("beast") }),
       size: new fields.StringField({ required: true, blank: false, initial: "medium", choices: [...SIZES] }),
+      /** With class levels, which "Droid" of the kinds has not, whether it is a droid. */
+      droid: new fields.BooleanField({ initial: false }),
       cl: text(),
       speed: text(),
       /** Lightsabers do not ignore its own Damage Reduction, "/-". Worn armor's says so itself. */
@@ -41,7 +44,7 @@ function npcSchema() {
 
 /** What the `npc` field holds, prepared. */
 interface NpcFields {
-  kind: NpcKind; level: number; size: SizeKey; cl: string; speed: string; drAll: boolean; companionOf: string;
+  kind: NpcKind; level: number; size: SizeKey; droid: boolean; cl: string; speed: string; drAll: boolean; companionOf: string;
   typed: Record<string, number | null>; typedDamage: Record<string, string | null>;
 }
 
@@ -101,7 +104,7 @@ export class NpcModel extends CharacterModel {
 
   protected override prepareBuild(): void {
     this.size = this.npc.size;
-    this.droid = this.npc.kind === "droid" || this.parent.items.some((i) => i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true);
+    this.droid = this.npc.kind === "droid" || (this.npc.kind === "heroic" && this.npc.droid) || this.parent.items.some((i) => i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true);
     this.prepareLevels();
     this.prepareScores((a) => this.abilities[a].base);
   }
@@ -214,18 +217,12 @@ export class NpcModel extends CharacterModel {
     Object.assign(this.forcePoints, { max: 0 });
   }
 
-  /** Worn armor's Damage Reduction, which needs Armor Proficiency, or the number typed. */
+  /** The highest Damage Reduction from its armor and class, or the number typed, which stands instead of them all. */
   private prepareDamageReduction(): void {
-    const armor = !this.armorProficient ? undefined : this.parent.items.find((i) => {
-      const s = i.system as { worn?: boolean; damageReduction?: number };
-      return i.type === "armor" && s.worn === true && (s.damageReduction ?? 0) > 0;
-    });
-    const worn = armor?.system as { damageReduction: number; drBypass: string } | undefined;
-    this.standing["dr"] = total([untyped(armor?.name ?? "None", worn?.damageReduction ?? 0)]);
-    this.damageReduction = npcDamageReduction(
-      { name: this.parent.name ?? "", typed: this.typedNumber("dr"), all: this.npc.drAll },
-      armor && worn ? { name: armor.name, dr: worn.damageReduction, bypass: worn.drBypass } : null,
-    );
+    const [best = null] = this.damageReductions, typed = this.typedNumber("dr");
+    this.standing["dr"] = total([untyped(best?.name ?? "None", best?.dr ?? 0)]);
+    this.damageReduction = npcDamageReduction({ name: this.parent.name ?? "", typed, all: this.npc.drAll }, best);
+    if (typed !== null) this.damageReductions = reductionsOf([this.damageReduction]);
   }
 
   /** Whether a worked-out number is typed over. A creature's own Damage Reduction is not: nothing works it out. */

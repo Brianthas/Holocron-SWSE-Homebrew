@@ -1,4 +1,3 @@
-import type { CharacterModel } from "../data/actor/character.ts";
 import { attackOutcome, isCritical, type Outcome } from "../rules/damage.ts";
 import { negates } from "../rules/dueling.ts";
 import { tagHtml, type AttackFlag, type DamageFlag } from "./attack.ts";
@@ -7,6 +6,7 @@ import { settleConcentration, settleKinetic } from "../kinetic/power.ts";
 import { syncDenial } from "./against.ts";
 import { syncBuff } from "./buffs.ts";
 import { throwDice } from "./dice3d.ts";
+import { forceLeft, spendForce } from "./points.ts";
 import { powerBands, rejudge, type PowerFlag } from "./force.ts";
 import type { ReactionFlag } from "./reaction.ts";
 import { askCheckEntry, enteredD20, rollsAtTable, TABLE_TAG } from "./table.ts";
@@ -182,12 +182,10 @@ export async function soresuReroll(message: ChatMessage.Implementation): Promise
 export async function forcePointReroll(message: ChatMessage.Implementation): Promise<void> {
   const actor = message.speakerActor as Actor.Implementation | null;
   if (!actor || !canReroll(message)) return;
-  const left = (actor.system as CharacterModel).forcePoints.value;
-  if (left < 1) {
+  if (forceLeft(actor) < 1) {
     ui.notifications?.warn(`${actor.name} has no Force Points left.`);
     return;
   }
-  const spend = () => actor.update({ system: { forcePoints: { value: (actor.system as CharacterModel).forcePoints.value - 1 } } } as never);
-  if (!(await rerollCard(message, actor, "Force Point reroll", (was) => `Rerolled, was ${was}`, spend))) return;
+  if (!(await rerollCard(message, actor, "Force Point reroll", (was) => `Rerolled, was ${was}`, () => spendForce(actor)))) return;
   await soresuReroll(message);
 }

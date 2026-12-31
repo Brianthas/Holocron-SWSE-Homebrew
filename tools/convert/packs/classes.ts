@@ -9,7 +9,7 @@
 // and Prestige Classes have BAB equal to Level"), class Defense bonuses ("There is no longer default
 // class bonus to Defenses per class"), class skills and feat lists, class Force Points, and
 // prerequisites ("The only prerequisites for ANY Prestige Class are having Heroic Levels and
-// roleplay justification"), all episode-vii, Classes and Prestige Classes.
+// roleplay justification"), all episode-vii, Classes and Prestige Classes. The printed text on them is cut.
 
 import { classAbilityTree } from "../../../src/config/talents.ts";
 import { WEAPON_GROUPS } from "../../../src/config/weapons.ts";
@@ -39,6 +39,38 @@ const ANY_TRADITION: Record<string, { trees: string[]; talents: string[] }> = {
 
 /** The fork's proficiency names: "Simple Weapons" and "Advanced Melee" for the house table's groups. */
 const FORK_WEAPON = new Map([["Advanced Melee", "Advanced Melee Weapons"], ["Simple Weapons", "Simple Weapons"], ["Lightsabers", "Lightsabers"], ["Pistols", "Pistols"], ["Rifles", "Rifles"]]);
+
+/**
+ * Printed passages the house rules replace (Bryan, 2026-12-30: cut them). For every class: "The only prerequisites for
+ * ANY Prestige Class are having Heroic Levels and roleplay justification", Force Points are a number per day by level,
+ * and "There is no longer default class bonus to Defenses per class". The rest by class: features it does "not gain",
+ * which its opening line says (all episode-vii, Classes, Force Points and Prestige Classes).
+ */
+const REPLACED = ["Prerequisites", "Force Points", "Defense Bonuses"];
+const REPLACED_IN: Record<string, string[]> = { "Force Disciple": ["Indomitable", "Prophet"], "Jedi Master": ["Fearless", "Serenity"], "Sith Lord": ["Fearless", "Temptation"] };
+
+/** Cuts those sections and their names in the level table. Says what it did not find; a text with no sections has none to cut. */
+function cutReplaced(html: string, name: string, base: boolean): { html: string; missing: string[] } {
+  if (!html.includes("<h4>")) return { html, missing: [] };
+  const names = [...REPLACED.filter((n) => !base || n !== "Prerequisites"), ...(REPLACED_IN[name] ?? [])], missing: string[] = [];
+  for (const section of names) {
+    const start = html.indexOf(`<h4><b>${section}</b></h4>`);
+    if (start < 0) { missing.push(section); continue; }
+    const next = html.slice(start + 4).search(/<h[34]>/);
+    html = html.slice(0, start) + (next < 0 ? "" : html.slice(start + 4 + next));
+  }
+  html = html.replace(/<td>([^<]*)<[/]td>/g, (cell, text: string) => {
+    const said = text.trim().split(", "), kept = said.filter((s) => !names.includes(s));
+    return kept.length === said.length ? cell : `<td>${kept.join(", ")} </td>`;
+  });
+  return { html, missing };
+}
+
+/** Class text a ruling changes: [printed, ruled]. */
+const RULED_TEXT: Record<string, [string, string]> = {
+  // Bryan, 2026-12-30: Trusty Sidearm is for any ranged weapon (rulings.md, Classes).
+  Gunslinger: ["when wielding a Pistol.", "when using a ranged weapon."],
+};
 
 const changesOf = (x: unknown) => (Array.isArray(x) ? x : Object.values((x ?? {}) as object)) as { key: string; value: unknown }[];
 
@@ -144,8 +176,11 @@ export function convertClasses(report: Report): OutputDoc[] {
     if (abilities) trees.push(abilities);
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
+    const cut = cutReplaced(cleaned.html, doc.name, base), ruled = RULED_TEXT[doc.name];
+    if (cut.missing.length) fail(`no section ${cut.missing.join(", ")} to cut`);
+    if (ruled && !cut.html.includes(ruled[0])) fail(`its text does not say "${ruled[0]}"`);
     out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "class", {
-      description: cleaned.html,
+      description: ruled ? cut.html.replace(ruled[0], ruled[1]) : cut.html,
       category: base ? "base" : "prestige",
       heroic,
       hitDie: die,

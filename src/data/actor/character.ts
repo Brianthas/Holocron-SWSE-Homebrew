@@ -4,7 +4,8 @@ import { REFLEX_SIZE_MODIFIER, SIZE_STEALTH, SIZES, type SizeKey } from "../../c
 import type { EffectTargets, ExtraDice, Grant } from "../../effects/changes.ts";
 import { FLAT_FOOTED } from "../../config/conditions.ts";
 import type { GrantFlag, SwapKind } from "../../effects/selectors.ts";
-import { CLASS_ABILITY_TREES, DROID_DEGREE_TREES, TRADITIONS } from "../../config/talents.ts";
+import { LEVEL_CLASSES } from "../../config/classes.ts";
+import { DROID_DEGREE_TREES, TRADITIONS } from "../../config/talents.ts";
 import type { AccessInput } from "../../rules/talent-access.ts";
 import { abilityMod, abilityScore } from "../../rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage, type Damage, type WieldedWeapon } from "../../rules/attacks.ts";
@@ -20,7 +21,8 @@ import { total, untyped, type Breakdown, type Modifier } from "../../rules/modif
 import {
   POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
-import { skill } from "../../rules/skills.ts";
+import { reductionsOf, type Reduction } from "../../rules/damage.ts";
+import { EXCEPTIONAL, skill } from "../../rules/skills.ts";
 import { CRITICAL_TIMES, criticalTimes, type Critical } from "../../rules/criticals.ts";
 import { attackPenalties, cannotReact, conditionsOf, dexterityDenied, SCORE_ZERO, stopped } from "../../rules/conditions.ts";
 import { speeds, type Speed } from "../../rules/speed.ts";
@@ -61,6 +63,8 @@ export function characterSchema() {
       class: new fields.StringField({ required: true, blank: false }),
       hitPoints: int(0, 0),
       increases: new fields.ArrayField(new fields.StringField({ required: true, blank: false, choices: [...ABILITIES] })),
+      /** Whether its Destiny Point was gained: false for a level taken at the maximum. */
+      destiny: new fields.BooleanField({ initial: true }),
     })),
     /** Defense points (episode-vii: 4 to assign, at most 2 to one Defense; 8 and 4 at level 10). */
     defensePoints: new fields.SchemaField({ reflex: int(0, 0), fortitude: int(0, 0), will: int(0, 0) }),
@@ -118,7 +122,7 @@ export function characterSchema() {
       second: new fields.StringField({ required: true, blank: true, initial: "" }),
       extra: new fields.NumberField({ required: true, nullable: false, integer: true, initial: 0, min: 0, max: 2 }),
     }),
-    /** Pinned to the top of Play, in order: item ids, "stance" for Defensive Stance (mockup 1), or "fullAttack". */
+    /** Pinned to the top of Play, in order: item ids, "skill.<key>", "stance" for Defensive Stance (mockup 1), or "fullAttack". */
     pins: new fields.ArrayField(new fields.StringField({ required: true, blank: false })),
     /** The sheet's own settings (mockup 1, the gear in its title bar). An unset accent uses the world's. */
     appearance: new fields.SchemaField({
@@ -184,6 +188,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare healing: ReturnType<typeof healing>;
   declare forcePointsPerDay: Breakdown;
   declare destinyMax: number;
+  /** Worn armor's Damage Reduction, which needs Armor Proficiency, and what effects give, the highest first (rules/damage.ts). */
+  declare damageReductions: Reduction[];
   declare pooledForceMax: number;
   declare darkSideMax: number;
   declare languageTier: ReturnType<typeof languages>;
@@ -273,7 +279,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
     this.skillAbilities = perSkill((key) => abilities[key].key);
     const own = perSkill((key) => withAbility(key, abilities[key]));
-    const other = (key: SkillKey, g: Grant) => standIn(SKILLS[g.value as SkillKey].label, g.label, own[g.value as SkillKey], { skill: own[key], ability: abilities[key].label });
+    const other = (key: SkillKey, g: Grant) => standIn(g.value, SKILLS[g.value as SkillKey].label, g.label, own[g.value as SkillKey], { skill: own[key], ability: abilities[key].label });
     this.skillTotals = perSkill((key) => this.settled(`skill_${key}`, highest(own[key], this.swaps(`swap.skill.${key}`).filter((g) => !isAbility(g.value)).map((g) => other(key, g)), (b) => b.total)));
     this.skillSwaps = perSkill((key) => this.swaps(`swap.skill.${key}`, true)
       // "any Knowledge skill you are not Trained in".
@@ -286,14 +292,24 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       })));
   }
 
-  /** Levels in each class that has class abilities, which count "your Agent level" ("@levelIn.agent" in an effect). */
+  /** Levels in each class an effect counts ("your Agent level" is "@levelIn.agent"). */
   get levelIn(): Record<string, number> {
-    const levels = Object.fromEntries(Object.keys(CLASS_ABILITY_TREES).map((name) => [name.toLowerCase(), 0]));
-    for (const [id, n] of Object.entries(this.classLevels ?? {})) {
-      const name = (this.parent.items.get(id)?.name ?? "").toLowerCase();
-      if (name in levels) levels[name] = (levels[name] ?? 0) + n;
-    }
-    return levels;
+    const taken = Object.entries(this.classLevels ?? {}).map(([id, n]) => ({ name: this.parent.items.get(id)?.name, n }));
+    return Object.fromEntries(Object.entries(LEVEL_CLASSES).map(([key, name]) => [key, taken.reduce((sum, c) => sum + (c.name === name ? c.n : 0), 0)]));
+  }
+
+  /** The d20 a skill is checked with: Exceptional Skill's where it was taken for that skill or for the one standing in for it (rules/skills.ts). */
+  checkDie(key: SkillKey, skill: Breakdown = this.skillTotals[key]): string {
+    const exceptional = this.parent.items.some((i) => {
+      const { choice } = i.system as { choice?: string };
+      return i.type === "talent" && i.name === "Exceptional Skill" && Boolean(choice) && (choice === key || choice === skill.standsIn);
+    });
+    return exceptional ? `1d20${EXCEPTIONAL}` : "1d20";
+  }
+
+  /** The combat tracker's formula reads it (holocron.ts). */
+  get initiativeDie(): string {
+    return this.checkDie("initiative");
   }
 
   /** What tree access is computed from: the classes taken with their trees, Force Sensitivity, and the stored choices. */
@@ -613,6 +629,12 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
       return { name: worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod } : null, flat: r.flat };
     })() : null;
+    const suit = worn?.system as { damageReduction?: number; drBypass?: string } | undefined;
+    this.damageReductions = reductionsOf([
+      ...(worn && this.armorProficient ? [{ name: worn.name ?? "Armor", dr: suit?.damageReduction ?? 0, bypass: suit?.drBypass ?? "" }] : []),
+      // "Lightsaber ignore damage reduction unless specifically noted otherwise" (core rulebook, page 158).
+      ...(this.modifiers["dr"] ?? []).filter((m) => !m.condition).map((m) => ({ name: m.label, dr: m.value, bypass: "lightsabers" })),
+    ]);
     // Conditions: Helpless and Unconscious replace the ability term, whatever stands in for it; the others take off
     // a bonus and leave a penalty.
     const talent = (name: string) => items.some((i) => i.type === "talent" && i.name === name);

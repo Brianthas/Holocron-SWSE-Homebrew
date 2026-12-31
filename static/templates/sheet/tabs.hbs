@@ -1,0 +1,5 @@
+<nav class="sheet-tabs tabs" role="tablist" aria-label="Sheet">
+  {{#each tabs}}
+  <a class="{{cssClass}}" id="{{@root.rootId}}-tab-{{id}}" data-action="tab" data-group="{{group}}" data-tab="{{id}}" role="tab" tabindex="0" data-keyboard-focus="true" aria-selected="{{#if active}}true{{else}}false{{/if}}">{{localize label}}{{#if (eq id "talents")}}{{#if @root.count includeZero=true}} ({{@root.count}}){{/if}}{{/if}}</a>
+  {{/each}}
+</nav>

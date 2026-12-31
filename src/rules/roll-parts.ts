@@ -8,7 +8,7 @@ export interface RollTermLike {
   faces?: number;
   number?: number | null;
   modifiers?: readonly string[];
-  results?: readonly { result: number; active?: boolean }[];
+  results?: readonly { result: number; active?: boolean; count?: number }[];
   /** A parenthetical's own roll. On a die, Foundry's method of that name. */
   roll?: unknown;
   flavor?: string;
@@ -38,8 +38,10 @@ function partsOf(terms: readonly RollTermLike[], from = ""): RollPart[] {
     if (terms) return partsOf(terms, label).map((p) => ({ ...p, value: s * p.value }));
     if (!t.faces) return value ? [{ label: label || "Modifier", value }] : [];
     const name = `${t.number ?? t.results?.length ?? 1}d${t.faces}`, kept = t.modifiers?.some((m) => m.startsWith("kh")) ? ", the higher" : t.modifiers?.some((m) => m.startsWith("kl")) ? ", the lower" : "";
+    // Exceptional Skill (rules/skills.ts): the die shows what was rolled, and its value is what it counts as.
+    const counted = t.results?.find((r) => r.active !== false && r.count !== undefined && r.count !== r.result)?.count;
     return [{
-      label: label ? `${label} ${name}` : `${name}${kept}`, value,
+      label: `${label ? `${label} ${name}` : `${name}${kept}`}${counted === undefined ? "" : `, counts as ${counted}`}`, value,
       dice: { faces: t.faces, rolled: (t.results ?? []).map((r) => ({ n: r.result, dropped: r.active === false })) },
     }];
   });

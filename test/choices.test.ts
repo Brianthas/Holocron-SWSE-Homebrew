@@ -6,7 +6,7 @@ import { choiceOptions, type ChoiceState } from "../src/rules/choices.ts";
 
 const state = (over: Partial<ChoiceState> = {}): ChoiceState => ({
   proficient: new Set(["advancedMelee", "pistols", "rifles", "simple"]), natural: false, taken: new Map(), trainedSkills: [{ key: "stealth", label: "Stealth" }, { key: "perception", label: "Perception" }],
-  forms: ["Ataru", "Soresu"], formsHeld: new Set(), ...over,
+  level: 1, forms: ["Ataru", "Soresu"], formsHeld: new Set(), ...over,
 });
 const values = (list: Parameters<typeof choiceOptions>[0], s: ChoiceState) => choiceOptions(list, s).map((o) => o.value);
 
@@ -56,6 +56,8 @@ describe("choice options", () => {
   });
   it("skills come from trained skills, forms from the forms not held, exotic weapons from nothing", () => {
     expect(choiceOptions("skillFocus", state({ taken: new Map([["skillFocus", ["stealth"]]]) }))).toEqual([{ value: "perception", label: "Perception" }]);
+    const force = (level: number) => choiceOptions("skillFocus", state({ level, trainedSkills: [{ key: "useTheForce", label: "Use the Force" }] }))[0]?.label;
+    expect([force(9), force(10)]).toEqual(["Use the Force (needs level 10 and a justification)", "Use the Force (needs a justification)"]);
     expect(values("lightsaberForms", state({ formsHeld: new Set(["Ataru"]) }))).toEqual(["Soresu"]);
     expect(values("exoticWeaponProficiency", state())).toEqual([]);
   });

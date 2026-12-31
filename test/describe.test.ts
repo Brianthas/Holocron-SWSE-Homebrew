@@ -23,6 +23,11 @@ describe("change descriptions", () => {
     expect(describeChange({ key: "damage.ranged", type: "dice", value: 1, condition: "when you use it" })).toBe("+1 die of ranged damage when you use it");
     expect(describeChange({ key: "damage.group.lightsabers", type: "dice", value: "1d6" })).toBe("+1d6 damage with Lightsabers");
   });
+  it("name the class whose level counts, and Damage Reduction", () => {
+    expect(describeChange({ key: "damage.ranged", type: "bonus", value: "floor(@levelIn.gunslinger / 2)" })).toBe("+half Gunslinger level ranged damage");
+    expect(describeChange({ key: "damage.all", type: "bonus", value: "@levelIn.bountyHunter", condition: "against your Hunter's Target" })).toBe("+Bounty Hunter level damage against your Hunter's Target");
+    expect(describeChange({ key: "dr", type: "bonus", value: "floor(@levelIn.eliteTrooper / 2)" })).toBe("+half Elite Trooper level Damage Reduction");
+  });
   it("name a critical's range and multiplier", () => {
     expect(describeChange({ key: "critical.range.group.rifles", type: "bonus", value: 1 })).toBe("+1 critical range with Rifles");
     expect(describeChange({ key: "critical.multiplier.group.{choice}", type: "bonus", value: 1 })).toBe("+1 critical multiplier with the chosen group");

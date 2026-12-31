@@ -15,14 +15,17 @@
       <div class="section-head"><h3>Skills</h3><span class="trained-count{{#if trained.over}} over{{/if}}">Trained <b class="total" data-tooltip-html="{{trained.tooltip}}">{{trained.marked}} / {{trained.allowed}}</b></span></div>
       <div class="skill-list">
         {{#each skills}}
-        <div class="skill" data-skill="{{key}}">
-          {{#if @root.editMode}}
+        <div class="skill" data-skill="{{key}}" data-pin-id="skill.{{key}}">
+          {{#if free}}
+          <span class="dot on" data-tooltip="Trained by {{free}}" aria-label="Trained by {{free}}"></span>
+          {{else if @root.editMode}}
           <button type="button" class="dot{{#if marked}} on{{/if}}" data-action="toggleTrained" data-skill="{{key}}" aria-pressed="{{#if marked}}true{{else}}false{{/if}}" aria-label="Trained: {{label}}"></button>
           {{else}}
           <span class="dot{{#if trained}} on{{/if}}" {{#if trained}}aria-label="Trained"{{/if}}></span>
           {{/if}}
           <span>{{label}}</span><span class="num total" data-tooltip-html="{{tooltip}}">{{total}}</span>
           <button type="button" class="roll-btn" data-action="rollSkill" data-skill="{{key}}" aria-label="Roll {{label}}"><i class="fa-solid fa-dice-d20" inert></i></button>
+          <button type="button" class="pin-toggle" data-action="togglePin" data-pin-id="skill.{{key}}" aria-pressed="{{pinned}}" aria-label="Pin {{label}}"><i class="fa-solid fa-thumbtack" inert></i></button>
         </div>
         {{/each}}
       </div>
@@ -49,7 +52,7 @@
         {{#each usable}}
         <div class="list-row" data-item-id="{{id}}" data-pin-id="{{id}}">
           <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}<button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button><span class="cost-tag">{{action}}</span></div>
-          <div class="end"><button type="button" class="btn" data-action="useItem" data-item-id="{{id}}">Use</button>
+          <div class="end"><button type="button" class="btn" data-action="useItem" data-item-id="{{id}}">{{#if does}}Use{{else}}Send to chat{{/if}}</button>
             <button type="button" class="pin-toggle" data-action="togglePin" data-pin-id="{{id}}" aria-pressed="{{pinned}}" aria-label="Pin {{name}}"><i class="fa-solid fa-thumbtack" inert></i></button></div>
           {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/feat-info.hbs" info}}</div>{{/if}}
         </div>

@@ -59,7 +59,7 @@ export function targetGroups(kind: ChangeKind, choice: "group" | "skill" | null)
   return [
     byKey("Attack", weaponKeys("attack", chosen)), ...damage, byKey("Attack of Opportunity", weaponKeys("attack.opportunity", chosen)),
     byKey("Critical range, 1 lower for each +1", weaponKeys("critical.range", chosen)), byKey("Critical multiplier", weaponKeys("critical.multiplier", chosen)),
-    byKey("Defenses", ["defense.reflex", "defense.fortitude", "defense.will", "dt"]),
+    byKey("Defenses", ["defense.reflex", "defense.fortitude", "defense.will", "dt", "dr"]),
     byKey("Skills", ["skill.all", ...(choice === "skill" ? [`skill.${CHOICE_TOKEN}`] : []), ...SKILL_KEYS.map((k) => `skill.${k}`)]),
     byKey("Hit points", ["hp.max", "healing.received", "secondWind"]),
     byKey("Abilities", ABILITIES.map((a) => `ability.${a}`)),

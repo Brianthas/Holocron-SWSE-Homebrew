@@ -1,7 +1,6 @@
 import { askDamage } from "../apps/roll-popup.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isStatted } from "../data/actor/kinds.ts";
-import type { NpcModel } from "../data/actor/npc.ts";
 import { hitsSquare, SQUARE_DC } from "../rules/area.ts";
 import { damageFor, knocksOut, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
 import { denialExtends, denialOffer, denyDexterity, extendDenial } from "./against.ts";
@@ -13,13 +12,13 @@ import { POWER_BUFFS } from "../config/power-buffs.ts";
 import { POWER_CHECKS } from "../config/power-checks.ts";
 import { POWER_DAMAGE } from "../config/power-damage.ts";
 import { RANGE_SECRETS } from "../rules/force-range.ts";
-import { armorProficient } from "../rules/proficiency.ts";
 import { buffChoice, buffOption, extendBuff, switchBuff } from "./buffs.ts";
 import { drawHead, ladderHtml, resultHtml, toggleOpen, type Tone, type Verdict } from "./card-face.ts";
 import { landed } from "./dice3d.ts";
 import { strikeFromPower, strikeOffer } from "./strike.ts";
 import { concentrationFace, kineticVerdict, onKineticAction, promptLive, type Concentration, type KineticPrompt } from "../kinetic/power.ts";
 import { weaponOf } from "./unarmed.ts";
+import { inTurn } from "../sheets/in-turn.ts";
 import { powerDamageDice, rollPowerDamage, secretsOffered, spendSecret, type PowerFlag } from "./force.ts";
 
 /**
@@ -53,17 +52,11 @@ function actorOf(uuid: string): Actor.Implementation | null {
   return doc instanceof foundry.documents.Actor ? (doc as Actor.Implementation) : null;
 }
 
-/** What the card can know about a target: organic or not, and its worn armor's DR, which needs Armor Proficiency. An NPC has a DR of its own. */
+/** What the card can know about a target: organic or not, and its Damage Reduction. */
 function targetInfo(actor: Actor.Implementation | null): TargetInfo {
-  if (!isStatted(actor)) return { organic: null, armor: null };
-  const { droid, damageReduction } = actor.system as CharacterModel & Partial<Pick<NpcModel, "damageReduction">>;
-  if (damageReduction) return { organic: !droid, armor: damageReduction };
-  const armor = !armorProficient(actor.items) ? undefined : actor.items.find((i) => {
-    const s = i.system as { worn?: boolean; damageReduction?: number };
-    return i.type === "armor" && s.worn === true && (s.damageReduction ?? 0) > 0;
-  });
-  const a = armor?.system as { damageReduction: number; drBypass: string } | undefined;
-  return { organic: !droid, armor: armor && a ? { name: armor.name, dr: a.damageReduction, bypass: a.drBypass } : null };
+  if (!isStatted(actor)) return { organic: null, reductions: [] };
+  const { droid, damageReductions } = actor.system as CharacterModel;
+  return { organic: !droid, reductions: damageReductions };
 }
 
 const chipsHtml = (chips: Chip[]) => chips.map((c) => `<span class="dchip${c.immune ? " immune" : ""}">${escape(c.text)}</span>`).join("");
@@ -145,18 +138,24 @@ function damageFace(message: ChatMessage.Implementation, flag: DamageFlag): Face
 
 /** Damage off temporary hit points first, then hit points (rules/damage.ts takeDamage). */
 async function take(actor: Actor.Implementation, n: number, type: string, uuid: string, name: string, how: Outcome): Promise<Applied> {
-  const { hp, dying, knockedOut } = actor.system as CharacterModel, before = { ...dying };
-  const t = takeDamage(hp.value, hp.temp, n, knocksOut(type));
-  await actor.update({ system: { hp: { value: t.hp, temp: t.temp }, ...(t.out ? { knockedOut: true } : {}) } } as never);
-  return { uuid, name, n, fromHp: t.fromHp, fromTemp: t.fromTemp, hpBefore: hp.value, hpAfter: t.hp, how, dying: before, wasOut: knockedOut, out: t.out };
+  let took!: Applied;
+  await inTurn(actor, async () => {
+    const { hp, dying, knockedOut } = actor.system as CharacterModel, before = { ...dying }, hpBefore = hp.value;
+    const t = takeDamage(hp.value, hp.temp, n, knocksOut(type));
+    await actor.update({ system: { hp: { value: t.hp, temp: t.temp }, ...(t.out ? { knockedOut: true } : {}) } } as never);
+    took = { uuid, name, n, fromHp: t.fromHp, fromTemp: t.fromTemp, hpBefore, hpAfter: t.hp, how, dying: before, wasOut: knockedOut, out: t.out };
+  });
+  return took;
 }
 
 /** Not healing: Dying and being knocked out go back to what they were, with the hit points. */
 async function giveBack(a: Applied): Promise<void> {
   const actor = actorOf(a.uuid);
   if (!isStatted(actor)) return;
-  const { hp, dying } = actor.system as CharacterModel;
-  await actor.update({ system: { hp: { value: hp.value + a.fromHp, temp: hp.temp + a.fromTemp }, dying: { ...a.dying ?? dying }, knockedOut: a.wasOut ?? false } } as never);
+  await inTurn(actor, () => {
+    const { hp, dying } = actor.system as CharacterModel;
+    return actor.update({ system: { hp: { value: hp.value + a.fromHp, temp: hp.temp + a.fromTemp }, dying: { ...a.dying ?? dying }, knockedOut: a.wasOut ?? false } } as never);
+  });
 }
 
 async function onDamageAction(message: ChatMessage.Implementation, flag: DamageFlag, action: string, button: HTMLElement): Promise<void> {
@@ -194,6 +193,12 @@ async function onDamageAction(message: ChatMessage.Implementation, flag: DamageF
   } else return;
   await message.update({ "flags.holocron.damage.applied": applied } as never);
 }
+
+/**
+ * The buttons that change what their card holds. They run one after another, each from what the card holds by
+ * then: Apply on two rows pressed together would otherwise each save a list with only its own row. The others ask or roll.
+ */
+const CHANGES_CARD = new Set(["apply", "apply-all", "undo", "apply-selected", "undo-selected", "willing", "extend", "switch-buff", "deny", "extend-denial", "secret"]);
 
 async function onAction(message: ChatMessage.Implementation, button: HTMLButtonElement, shift: boolean): Promise<void> {
   const action = button.dataset["hc"] ?? "";
@@ -430,7 +435,8 @@ export function renderCard(message: ChatMessage.Implementation, html: HTMLElemen
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-hc]");
     if (!button || button.disabled) return;
     button.disabled = true;
-    void onAction(message, button, event.shiftKey).finally(() => { button.disabled = false; });
+    const act = () => onAction(message, button, event.shiftKey);
+    void (CHANGES_CARD.has(button.dataset["hc"] ?? "") ? inTurn(message, act) : act()).finally(() => { button.disabled = false; });
   });
 }
 

@@ -59,7 +59,7 @@
   }
   // A value with a breakdown is underlined, as mockup 1 marks its tooltip anchors. A text decoration
   // rather than a border, which a collapsed table's next row would overwrite.
-  [data-tooltip-html] {
+  [data-tooltip-html], [data-defense="dr"] .total {
     cursor: help;
     text-decoration: underline dotted var(--hc-muted);
     text-underline-offset: 3px;
@@ -95,8 +95,9 @@
   .hp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .hp-value { font: 700 26px/1 var(--hc-font-num); }
   .hp-value small { font-size: 14px; color: var(--hc-muted); font-weight: 500; }
+  // Room for "-206" and the box's own padding.
   input.hp-input {
-    width: 4ch;
+    width: 5ch;
     height: auto;
     font: 700 26px/1 var(--hc-font-num);
     color: var(--hc-text);
@@ -197,7 +198,7 @@
     .char-line { margin-top: 4px; font-size: 13px; opacity: 0.92; display: flex; flex-wrap: wrap; gap: 4px 14px; }
   }
 
-  // Tabs: Foundry's tab-navigation template, restyled.
+  // Tabs
   nav.sheet-tabs {
     display: flex;
     justify-content: flex-start;
@@ -265,7 +266,7 @@
   .skill button.roll-btn { width: 22px; height: 22px; font-size: 11px; }
   .skill {
     display: grid;
-    grid-template-columns: 10px 1fr auto 22px;
+    grid-template-columns: 10px 1fr auto 22px auto;
     gap: 6px;
     align-items: center;
     padding: 3px 4px;
@@ -433,7 +434,7 @@
     color: var(--hc-failure);
     font-size: 12px;
   }
-  prose-mirror { min-height: 240px; }
+  prose-mirror { min-height: 240px; &.inactive { cursor: text; } }
 
   // Edit mode (mockup 1's padlock) and the Build controls.
   .hc-band button.lock {
@@ -475,6 +476,7 @@
   }
   .meter { height: 6px; border-radius: 3px; background: var(--hc-raised); overflow: hidden; }
   .meter > i { display: block; height: 100%; background: var(--hc-accent); }
+  .meter.over > i { background: var(--hc-failure); }
   .minseg {
     justify-self: start;
     display: inline-flex;
@@ -728,7 +730,7 @@
 
     &[aria-pressed="true"] { color: var(--hc-accent-text); opacity: 1; }
   }
-  .list-row:hover button.pin-toggle { opacity: 1; }
+  :is(.list-row, .skill):hover button.pin-toggle { opacity: 1; }
   .pinned { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; align-items: center; padding-top: 6px; }
   button.pin-chip {
     flex: none;

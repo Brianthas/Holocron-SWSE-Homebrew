@@ -94,7 +94,7 @@
             <button type="button" class="open" id="{{@root.rootId}}-w-{{id}}" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}"><i class="fa-solid {{#if info}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i> <b>{{name}}</b></button>
             <span class="pips">{{#each pips}}<button type="button" class="pip{{#if on}} on{{/if}}" data-action="powerPip" data-item-id="{{../id}}" data-index="{{index}}" aria-pressed="{{on}}" aria-label="{{../name}}, copy {{number}}, {{#if on}}ready{{else}}used{{/if}}"></button>{{/each}}</span>
             {{#if action}}<span class="act" data-tooltip="{{actionTitle}}">{{action}}</span>{{/if}}
-            <button type="button" class="btn go" data-action="power" data-item-id="{{id}}" aria-label="Use {{name}}" data-tooltip="Rolls Use the Force and spends a copy (Shift: with the dialog)" {{#unless ready}}disabled{{/unless}}>Use</button>
+            <button type="button" class="btn go" data-action="power" data-item-id="{{id}}" aria-label="Use {{name}}" data-tooltip="Rolls Use the Force and spends a copy (Shift: with the dialog)" {{#unless usable}}disabled{{/unless}}>Use</button>
             <span class="pm"><button type="button" data-action="fewerCopies" data-item-id="{{id}}" aria-label="{{#if last}}Remove {{name}}{{else}}One {{name}} fewer{{/if}}" data-tooltip="{{#if last}}Remove this power{{else}}One copy fewer{{/if}}">&minus;</button><button type="button" data-action="moreCopies" data-item-id="{{id}}" aria-label="One more {{name}}" data-tooltip="One more copy">+</button></span>
           </div>
           {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/power-info.hbs" info}}</div>{{/if}}

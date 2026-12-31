@@ -112,7 +112,7 @@ const loner = await character("Loner Probe", { hp: { value: 1 } });
 check("ownership as set up", party.hasPlayerOwner && !loner.hasPlayerOwner, { party: party.hasPlayerOwner, loner: loner.hasPlayerOwner });
 const summary = await game.holocron.newDay();
 check("New Day rests the player's character and not the unowned one", party.system.hp.value === 31 && loner.system.hp.value === 1
-  && Object.keys(summary).includes("Party Probe") && !Object.keys(summary).includes("Loner Probe"), {
+  && summary.some((r) => r.id === party.id) && !summary.some((r) => r.id === loner.id), {
   party: party.system.hp.value, loner: loner.system.hp.value, summary,
 });
 

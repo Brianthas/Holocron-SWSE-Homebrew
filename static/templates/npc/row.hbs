@@ -6,7 +6,7 @@
     {{#if action}}<span class="act">{{action}}</span>{{/if}}
     {{#if kind}}<span class="kind">{{kind}}</span>{{/if}}
     {{#if use}}<button type="button" class="btn" data-action="inUse" data-item-id="{{id}}" aria-pressed="{{use.on}}">{{use.label}}</button>{{/if}}
-    {{#if (and feat action)}}<button type="button" class="btn go" data-action="useItem" data-item-id="{{id}}" aria-label="Use {{name}}">Use</button>{{/if}}
+    {{#if (and feat action)}}<button type="button" class="btn go" data-action="useItem" data-item-id="{{id}}" aria-label="{{#if does}}Use {{name}}{{else}}Send {{name}} to chat{{/if}}">{{#if does}}Use{{else}}Send to chat{{/if}}</button>{{/if}}
     <button type="button" class="x" data-action="openItem" data-item-id="{{id}}" aria-label="Open {{name}}" data-tooltip="Open its window"><i class="fa-solid fa-pen" inert></i></button>
     <button type="button" class="x" data-action="remove" data-item-id="{{id}}" aria-label="Remove {{name}}" data-tooltip="Remove"><i class="fa-solid fa-xmark" inert></i></button>
   </div>

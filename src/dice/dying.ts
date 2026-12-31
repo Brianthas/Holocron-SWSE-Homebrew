@@ -1,3 +1,4 @@
+import { unlessBusy } from "../sheets/in-turn.ts";
 import type { CharacterModel } from "../data/actor/character.ts";
 import { isCombatant, isStatted } from "../data/actor/kinds.ts";
 import { dyingAfter, dyingRoll, dyingSwitched, NOT_DYING, outOfRounds, roundPassed, TREAT_DYING_DC, treatedDying, type Dying } from "../rules/dying.ts";
@@ -16,7 +17,11 @@ const store = (actor: Actor.Implementation, dying: Dying, hp?: number) =>
  * A Dying character's roll to rise (rules/dying.ts). `treated`: someone made Treat Injury DC 15 on them, a
  * roll at once that is not the round's own. At the table the kept face is asked for.
  */
-export async function rollDying(actor: Actor.Implementation, treated = false): Promise<ChatMessage.Implementation | null> {
+export function rollDying(actor: Actor.Implementation, treated = false): Promise<ChatMessage.Implementation | null> {
+  return unlessBusy(actor, () => dyingRound(actor, treated));
+}
+
+async function dyingRound(actor: Actor.Implementation, treated: boolean): Promise<ChatMessage.Implementation | null> {
   if (!isDying(actor)) return null;
   const { level, droid } = systemOf(actor);
   const now = treated ? treatedDying() : { ...systemOf(actor).dying };

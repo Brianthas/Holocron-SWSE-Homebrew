@@ -35,11 +35,13 @@ const stateOf = (actor: Actor.Implementation): DuelingState | undefined => actor
 
 const hasTalent = (actor: Actor.Implementation, name: string) => actor.items.some((i) => i.type === "talent" && i.name === name);
 
-/** A Lightsaber to Block or Deflect with: in hands, or floating with Kinetic Combat (rulings.md, The Force). */
-export const wieldsLightsaber = (actor: Actor.Implementation): boolean => actor.items.some((i) => {
+const lightsaber = (actor: Actor.Implementation, ...carried: string[]) => actor.items.find((i) => {
   const s = i.system as { group?: string; carry?: string };
-  return i.type === "weapon" && s.group === "lightsabers" && (s.carry === "hands" || s.carry === "floating");
+  return i.type === "weapon" && s.group === "lightsabers" && carried.includes(s.carry ?? "");
 });
+
+/** A Lightsaber to Block or Deflect with: in hands, or floating with Kinetic Combat (rulings.md, The Force). */
+export const wieldsLightsaber = (actor: Actor.Implementation): boolean => lightsaber(actor, "hands", "floating") !== undefined;
 
 export const usesOf = (actor: Actor.Implementation): number => stateOf(actor)?.uses ?? 0;
 
@@ -175,7 +177,7 @@ export type Counter = "redirect" | "riposte";
 /**
  * The counter-attack a successful reaction allows (Redirection Stance: "one free counter-attack per
  * turn, assuming you manage to negate the attack"): Redirect Shot after deflecting a single blaster
- * bolt, Riposte after blocking a non-area melee attack. Null once this turn's is used.
+ * bolt, Riposte after blocking a non-area melee attack, with a Lightsaber in hands. Null once this turn's is used.
  */
 export function counterFor(reaction: ReactionFlag): Counter | null {
   if (!reaction.success) return null;
@@ -184,7 +186,7 @@ export function counterFor(reaction: ReactionFlag): Counter | null {
   const attack = game.messages?.get(reaction.attackId)?.getFlag("holocron", "attack") as AttackFlag | undefined;
   if (!attack) return null;
   if (reaction.kind === "Deflect") return attack.category === "ranged" && BOLT_TYPES.includes(attack.type) ? "redirect" : null;
-  return "riposte";
+  return lightsaber(actor, "hands") ? "riposte" : null;
 }
 
 /** The defender, when this user may make its counter-attack. */
@@ -219,7 +221,7 @@ export async function counterAttack(reactionMessage: ChatMessage.Implementation,
     }
     card = await rollAttack(actor, weapon as Item.Implementation, { targets, redirectFrom: shooter });
   } else {
-    const saber = actor.items.find((i) => i.type === "weapon" && (i.system as { group?: string; carry?: string }).group === "lightsabers" && (i.system as { carry?: string }).carry === "hands");
+    const saber = lightsaber(actor, "hands");
     const { scene, token } = attackMessage.speaker;
     const attacker = scene && token ? (game.scenes?.get(scene)?.tokens.get(token) as TokenDocument.Implementation | undefined) : undefined;
     if (!saber || !attacker) {

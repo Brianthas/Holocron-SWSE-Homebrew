@@ -1,11 +1,12 @@
 import { FEAT_OR_TALENT, NO_SUCH_SPECIES, REMOVED_FEATS, SKILL_RENAMES, TALENTS_CALLED_FEATS } from "../config/prerequisites.ts";
+import { SIZES, type SizeKey } from "../config/sizes.ts";
 import { THE_SITH } from "../config/talents.ts";
 
 /**
  * Talent prerequisites (mockup 3, item 3). The converted prerequisite is a tree of nodes; this says
  * which requirements a character does not meet. It checks talents, feats, base attack bonus, trained
- * skills, ability scores, character level, species, being a droid, Force powers, traditions and technique
- * or secret counts. Anything else (a trait, equipment, dark side score) is shown as text and never marked.
+ * skills, ability scores, character level, species, size, being a droid, Force powers, traditions and technique
+ * or secret counts. Anything else (another trait, equipment, dark side score) is shown as text and never marked.
  * Feat prerequisites are negotiable at this table and are never marked (Bryan, 2026-09-23); the browser's
  * switch for feats reads them.
  */
@@ -25,6 +26,7 @@ export interface PrereqCharacter {
   level: number;
   /** The species' name; "" with none. */
   species: string;
+  size: SizeKey;
   droid: boolean;
   /** Trained skills by their labels ("Use the Force"). */
   trained: ReadonlySet<string>;
@@ -54,6 +56,9 @@ const anyChoice = (choice: string | null) => choice === "#payload#" || /^any$/i.
 /** "Advanced Melee Weapon", "Advanced Melee Weapons" and "advancedMelee" are one group; "Knowledge (Galactic Lore)" is "knowledgeGalacticLore". */
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "").replace(/weapons?$/, "");
 
+/** The size a trait requirement names: "Large", or "Colossal (Frigate)", which is Colossal here. */
+const sizeAsked = (req: string): SizeKey | undefined => SIZES.find((s) => s === req.replace(/ [(].*[)]$/, "").toLowerCase());
+
 function hasFeat(c: PrereqCharacter, req: string): boolean {
   const [name, choice] = split(req);
   if (REMOVED_FEATS.has(name)) return true;
@@ -82,7 +87,9 @@ function hasTalent(c: PrereqCharacter, req: string): boolean {
   const [name, choice] = split(req);
   if (c.talents.some((t) => t.name === req)) return true;
   if (FEAT_OR_TALENT.has(name) && hasFeat(c, req)) return true;
-  return anyChoice(choice) && c.talents.some((t) => t.name === name || t.name.startsWith(`${name} (`));
+  if (anyChoice(choice)) return c.talents.some((t) => t.name === name || t.name.startsWith(`${name} (`));
+  // "Penetrating Attack (Rifles)": the talent, taken for that group.
+  return choice !== null && c.talents.some((t) => t.name === name && Boolean(t.choice) && norm(t.choice ?? "") === norm(choice));
 }
 
 /** Whether enough of an OR's children are met. "Any two Talents from ..." counts the talents that match, not the children. */
@@ -100,12 +107,14 @@ export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): 
   const fail = (ok: boolean) => (ok ? [] : [node.text]);
   switch (node.type) {
     case "AND": return (node.children ?? []).flatMap((n) => unmet(n, c));
-    case "OR": return orMet(node, c) ? [] : [(node.count ?? 1) > 1 ? node.text : `one of: ${node.text}`];
+    // "Medium or larger size" is one requirement, stored as an alternative for each size.
+    case "OR": return orMet(node, c) ? [] : [(node.count ?? 1) > 1 || node.children?.every((n) => n.text === node.text) ? node.text : `one of: ${node.text}`];
     case "TALENT": return fail(hasTalent(c, req));
     case "FEAT": return fail(hasFeat(c, req));
     case "BASE ATTACK BONUS": return fail(c.bab >= Number(req));
     case "CHARACTER LEVEL": return fail(c.level >= Number(req));
     case "SPECIES": return fail(NO_SUCH_SPECIES.has(req) || c.species === req);
+    case "TRAIT": return fail(!sizeAsked(req) || c.size === sizeAsked(req));
     case "SPECIAL": return fail(req === "Is a droid" ? c.droid : req === "Not a Droid" ? !c.droid : true);
     // "Chosen Skill" and "#payload#" leave the skill open: any trained skill meets them.
     case "TRAINED SKILL": return fail(req === "#payload#" || req === "Chosen Skill" ? c.trained.size > 0 : c.trained.has(SKILL_RENAMES[req] ?? req));
@@ -149,7 +158,7 @@ export function requirementState(node: PrereqNode, c: PrereqCharacter): Requirem
     return orMet(node, c) ? "met" : "unmet";
   }
   const req = node.requirement ?? "";
-  const read = READ_TYPES.has(node.type) || (node.type === "SPECIES" && !NO_SUCH_SPECIES.has(req)) || (node.type === "SPECIAL" && ["Is a droid", "Not a Droid"].includes(req));
+  const read = READ_TYPES.has(node.type) || (node.type === "SPECIES" && !NO_SUCH_SPECIES.has(req)) || (node.type === "TRAIT" && sizeAsked(req) !== undefined) || (node.type === "SPECIAL" && ["Is a droid", "Not a Droid"].includes(req));
   if (!read) return "unread";
   return unmet(node, c).length ? "unmet" : "met";
 }

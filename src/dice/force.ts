@@ -20,6 +20,7 @@ import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/p
 import { total as totalOf, untyped } from "../rules/modifiers.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
+import { payPoint } from "./points.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 
@@ -249,7 +250,6 @@ export function powerPost(power: Item.Implementation, caster: Actor.Implementati
 }
 
 const POINT_NAMES = { force: "Force Point", destiny: "Destiny Point" } as const;
-const POOLS = { force: "forcePoints", destiny: "destiny" } as const;
 
 /**
  * The range secrets the speaker owns that the card's current line can take, each not yet spent on
@@ -268,19 +268,14 @@ export function secretsOffered(message: ChatMessage.Implementation, flag: PowerF
 
 /**
  * Spends a Force secret on a power card (rulings.md, The Force: "a cost that you can spend when you
- * use the ability"): the card's target line changes and names the secret, then the point is spent.
+ * use the ability"): the point is spent, and the card's target line changes and names the secret.
  * No limit per round (Bryan, 2026-12-09). Warns and changes nothing when the pool is empty.
  */
 export async function spendSecret(message: ChatMessage.Implementation, secret: string, point: SecretPoint): Promise<boolean> {
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
   const actor = message.speakerActor as Actor.Implementation | null;
   if (!flag || !actor || flag.target === undefined || !secretsOffered(message, flag).includes(secret)) return false;
-  const pool = POOLS[point];
-  const left = (actor.system as CharacterModel)[pool].value;
-  if (left < 1) {
-    ui.notifications?.warn(`${actor.name} has no ${POINT_NAMES[point]}s left.`);
-    return false;
-  }
+  if (!(await payPoint(actor, point))) return false;
   const target = applySecret(flag.target, secret, point)!;
   const notes = [...(flag.notes ?? []), `${secret}, ${POINT_NAMES[point]}`];
   const card = document.createElement("div");
@@ -291,7 +286,6 @@ export async function spendSecret(message: ChatMessage.Implementation, secret: s
     "flags.holocron.power.target": target, "flags.holocron.power.notes": notes,
     "flags.holocron.power.secrets": [...(flag.secrets ?? []), { name: secret, point }],
   } as never);
-  await actor.update({ system: { [pool]: { value: left - 1 } } } as never);
   return true;
 }
 

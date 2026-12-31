@@ -15,7 +15,7 @@ const talent = (name: string, tree?: string) => {
 const ep7 = readFileSync("docs/rules/episode-vii.html", "utf8").replace(/<[^>]*>/g, "");
 
 const none: PrereqCharacter = {
-  talents: [], feats: [], bab: 0, level: 1, species: "", droid: false, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
+  talents: [], feats: [], bab: 0, level: 1, species: "", size: "medium", droid: false, trained: new Set(), powers: new Set(), techniques: 0, secrets: 0,
   scores: { Strength: 10, Dexterity: 10, Constitution: 10, Intelligence: 10, Wisdom: 10, Charisma: 10 },
   unlockedTrees: new Set(), sith: false, weaponGroups: new Set(), traditionTrees: traditionTreeMap(talents.map((t) => ({ tree: t.system.tree, nodes: t.system.prerequisite.nodes }))),
 };
@@ -28,6 +28,20 @@ describe("house lists against episode-vii", () => {
   it("the feat-or-talent feats are the ones the page calls a Feat or Talent", () => {
     const named = [...ep7.matchAll(/([A-Z][A-Za-z ]+?) is (?:considered|also) a Feat or Talent/g)].map((m) => m[1]);
     expect(named.sort()).toEqual([...FEAT_OR_TALENT].sort());
+  });
+});
+
+describe("size and a talent taken for a group", () => {
+  const nodes = (pack: string, file: string) => JSON.parse(readFileSync(`packs/_source/${pack}/${file}.json`, "utf8")).system.prerequisite.nodes as PrereqNode;
+  it("Powerful Charge asks for Medium or larger, named once", () => {
+    const at = (size: PrereqCharacter["size"]) => unmet(nodes("feats", "powerful-charge"), { ...none, size, bab: 1 });
+    expect([at("small"), at("tiny")]).toEqual([["Medium or larger size"], ["Medium or larger size"]]);
+    expect([at("medium"), at("large"), at("colossal")]).toEqual([[], [], []]);
+  });
+  it("a talent taken for a group counts for that group alone", () => {
+    const need: PrereqNode = { type: "TALENT", requirement: "Weapon Specialization (Lightsabers)", text: "Weapon Specialization (Lightsabers)" };
+    const taken = (choice: string) => unmet(need, { ...none, talents: [{ name: "Weapon Specialization", tree: "Weapon Specialist", choice }] }).length;
+    expect([taken("lightsabers"), taken("rifles"), taken("")]).toEqual([0, 1, 1]);
   });
 });
 

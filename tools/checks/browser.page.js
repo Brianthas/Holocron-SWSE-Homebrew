@@ -1,4 +1,4 @@
-/* global game, Actor, Hooks, ui, foundry, document, Event, DataTransfer, DragEvent, getComputedStyle, fromUuid, HTMLInputElement, MessageChannel, __ONCE__ */
+/* global game, Actor, Hooks, ui, foundry, document, Event, DataTransfer, DragEvent, getComputedStyle, fromUuid, HTMLInputElement, MessageChannel, setTimeout, __ONCE__ */
 // The compendium browser (mockup 3), driven through its own controls: the Compendium sidebar's
 // button, the sheet's Browse buttons, search, filters, Add, and a drag onto the sheet.
 //
@@ -141,6 +141,7 @@ const added = async (selector, hook) => {
   const done = Promise.all([once(hook), rendered()]);
   el().querySelector(selector).click();
   await done;
+  await new Promise((resolve) => setTimeout(resolve)); // Add answers again once its redraw is over
 };
 await added(`[data-action="add"][data-uuid="${moveUuid}"]`, "createItem");
 await added(`[data-action="add"][data-uuid="${moveUuid}"]`, "updateItem");
@@ -157,8 +158,8 @@ const known = [...el().querySelectorAll(".group-head .gname")].map((g) => g.text
 const knownGroup = el().querySelector('.group-head[data-group="For powers you know"]');
 const knownRows = [];
 for (let n = knownGroup?.nextElementSibling; n && n.classList.contains("result-row"); n = n.nextElementSibling) knownRows.push(n.querySelector(".tag")?.textContent);
-check("techniques: 'For powers you know' comes first and holds only Move Object's; no Add here (the target is powers)", known[0] === "For powers you know"
-  && knownRows.length > 0 && knownRows.every((t) => t === "Move Object") && !el().querySelector('[data-action="add"]'), { known, knownRows });
+check("techniques: 'For powers you know' comes first and holds only Move Object's; Add is here too, its target now techniques", known[0] === "For powers you know"
+  && knownRows.length > 0 && knownRows.every((t) => t === "Move Object") && el().querySelector('[data-action="add"]') && text(".cb-banner span").startsWith("Adding to Browser Probe's Force techniques"), { known, knownRows, banner: text(".cb-banner span") });
 
 // Talents: the same, and one with a limit is hidden once it is reached.
 {
@@ -603,7 +604,7 @@ await game.settings.set("holocron", "browserOnlyQualified", qualifiedBefore);
     own.push({ line: spoken(), want: `Speaks${language}, Shyriiwook`, asks: Boolean(ask()), hint: q('[data-card="languages"] .hint').textContent });
   }
   check("a Human, a Hutt and a Twi'lek speak their own language and Linguist's, with no trade language listed or asked for", own.length === 3
-    && own.every((o) => o.line === o.want && !o.asks && o.hint.startsWith("A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language. Linguist adds one more")), own);
+    && own.every((o) => o.line === o.want && !o.asks && o.hint.startsWith("Its own language is a trade language already, so it adds no other. Linguist adds one more")), own);
   await probe.update({ "system.languages.alsoSpeaks": "Ryl" });
   await speciesItem.update({ name: "Bothan", "system.language": "Bothese" });
   await feat.delete();

@@ -3,6 +3,8 @@ import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { rollAttack } from "../dice/attack.ts";
 import { flankingUsed, saberFlanking } from "../dice/flanking.ts";
 import { opportunities } from "../dice/opportunity.ts";
+import { forceLeft } from "../dice/points.ts";
+import { unlessBusy } from "../sheets/in-turn.ts";
 import { KINETIC_REACH, kineticPoint } from "../rules/kinetic-combat.ts";
 import { redrawAttacks } from "../sheets/attack-buttons.ts";
 import { breakdownHtml, signed } from "../sheets/breakdown.ts";
@@ -96,7 +98,7 @@ class SabersWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     });
     return {
       rootId: this.id, owner: actor.name, sabers, limit: state?.moves, reach: KINETIC_REACH, flanking: flankingUsed(),
-      attacks: sabers.filter((x) => x.attacks).length, spends: sabers.some((x) => x.twice && x.attacks), left, points: s.forcePoints.value > 0,
+      attacks: sabers.filter((x) => x.attacks).length, spends: sabers.some((x) => x.twice && x.attacks), left, points: forceLeft(this.actor) > 0,
     } as never;
   }
 
@@ -129,26 +131,30 @@ class SabersWindow extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** One attack for each saber with a target, one after another; the others have only moved. */
   static async #attack(this: SabersWindow): Promise<void> {
-    const p = picksOf(this.actor);
-    for (const { token, item, target } of this.#sabers()) {
-      const id = token.id ?? "";
-      if (target) await rollAttack(this.actor, item, { targets: [target], floating: { flanks: p.flanks.has(id), twice: p.twice === id } });
-    }
-    picks.delete(this.actor.uuid ?? "");
-    redrawAttacks();
+    await unlessBusy(this, async () => {
+      const p = picksOf(this.actor);
+      for (const { token, item, target } of this.#sabers()) {
+        const id = token.id ?? "";
+        if (target) await rollAttack(this.actor, item, { targets: [target], floating: { flanks: p.flanks.has(id), twice: p.twice === id } });
+      }
+      picks.delete(this.actor.uuid ?? "");
+      redrawAttacks();
+    });
   }
 
   static async #opportunity(this: SabersWindow, _event: PointerEvent, button: HTMLElement): Promise<void> {
-    const id = button.dataset["saber"];
-    const it = this.#sabers().find(({ token }) => token.id === id);
-    if (!it?.target) return;
-    const p = picksOf(this.actor);
-    const made = await rollAttack(this.actor, it.item, { targets: [it.target], opportunity: true, floating: { flanks: p.flanks.has(id ?? ""), twice: p.twice === id } });
-    if (made) {
-      p.flanks.delete(id ?? "");
-      if (p.twice === id) p.twice = null;
-    }
-    redrawAttacks();
+    await unlessBusy(this, async () => {
+      const id = button.dataset["saber"];
+      const it = this.#sabers().find(({ token }) => token.id === id);
+      if (!it?.target) return;
+      const p = picksOf(this.actor);
+      const made = await rollAttack(this.actor, it.item, { targets: [it.target], opportunity: true, floating: { flanks: p.flanks.has(id ?? ""), twice: p.twice === id } });
+      if (made) {
+        p.flanks.delete(id ?? "");
+        if (p.twice === id) p.twice = null;
+      }
+      redrawAttacks();
+    });
   }
 
   static async #remove(this: SabersWindow, _event: PointerEvent, button: HTMLElement): Promise<void> {

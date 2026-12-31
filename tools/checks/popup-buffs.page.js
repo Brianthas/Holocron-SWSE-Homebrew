@@ -75,6 +75,8 @@ const type = (section, box, value) => {
 };
 /** Casts from the sheet at an exact total. */
 const cast = async (who, name, total) => {
+  const power = who.items.getName(name);
+  if (power.system.ready < 1) await power.update({ "system.ready": power.system.copies });
   await shown(who);
   force(20, total - who.system.skillTotals.useTheForce.total);
   return card("power", () => click(who.sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${who.items.getName(name).id}"]`), { shiftKey: true }));

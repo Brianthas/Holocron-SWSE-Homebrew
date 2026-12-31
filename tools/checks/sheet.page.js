@@ -177,6 +177,15 @@ const act = async (selector, hook = "updateActor") => {
   await updated;
   await sheet.render();
 };
+/** As `act`, for a level taken or removed: its Destiny Point is a second update, so this waits until none has come for a moment. */
+const actLevel = async (...args) => {
+  await act(...args);
+  let last = Date.now();
+  const id = Hooks.on("updateActor", () => { last = Date.now(); });
+  while (Date.now() - last < 150) await tick();
+  Hooks.off("updateActor", id);
+  await sheet.render();
+};
 const playHasSteppers = Boolean(el().querySelector('[data-action="abilityStep"]'));
 wait = rendered();
 el().querySelector('[data-action="toggleMode"]').click();
@@ -317,7 +326,7 @@ check("Level up offers Jedi 2 as a button and Soldier from the compendium, not J
 
 await clickAndRender('[data-action="levelUpStart"]');
 await clickAndRender('[data-action="levelClass"]');
-await act('[data-action="levelHp"][data-mode="average"]');
+await actLevel('[data-action="levelHp"][data-mode="average"]');
 check("Jedi 2 at the average: hit points 6, maximum 30 + 6 = 36, level 2", actor._source.system.progression.length === 2 && actor._source.system.progression[1].hitPoints === 6
   && actor.system.hpMax.total === 36 && text(".hc-band .char-line") === "Bothan · MediumJedi 2Level 2BAB +2", { progression: actor._source.system.progression, max: actor.system.hpMax.total, band: text(".hc-band .char-line") });
 
@@ -331,7 +340,7 @@ await clickAndRender('[data-action="levelUpStart"]');
   await sheet.render();
 }
 const posted = once("createChatMessage");
-await act('[data-action="levelHp"][data-mode="roll"]');
+await actLevel('[data-action="levelHp"][data-mode="roll"]');
 const hpRoll = await posted;
 const soldier = actor.items.find((i) => i.type === "class" && i.name === "Soldier");
 const rolled = actor._source.system.progression[2]?.hitPoints;
@@ -394,7 +403,7 @@ check("Soldier 1 from the compendium, rolled: the class item is added, the roll 
 
 await clickAndRender('[data-action="levelUpStart"]');
 await clickAndRender('[data-action="levelClass"][data-class-id="' + jedi + '"]');
-await act('[data-action="levelHp"][data-mode="average"]');
+await actLevel('[data-action="levelHp"][data-mode="average"]');
 for (const a of ["str", "dex", "con"]) await clickAndRender(`[data-action="increasePick"][data-level="4"][data-ability="${a}"]`);
 const picked = [...el().querySelectorAll('[data-action="increasePick"][data-level="4"].on')].map((b) => b.dataset.ability);
 await act('[data-action="increaseSave"][data-level="4"]');
@@ -402,7 +411,7 @@ check("level 4: the picker takes two abilities and refuses a third; saving gives
   && JSON.stringify(actor._source.system.progression[3].increases) === '["str","dex"]' && actor.system.scores.str.value === 11 && actor.system.scores.dex.value === 13,
   { picked, increases: actor._source.system.progression[3]?.increases, str: actor.system.scores.str.value, dex: actor.system.scores.dex.value });
 
-await act('[data-action="removeLevel"]');
+await actLevel('[data-action="removeLevel"]');
 check("Remove level 4 leaves three levels, the increase with it", actor._source.system.progression.length === 3 && actor.system.scores.str.value === 10, { levels: actor._source.system.progression.length });
 
 // A level-up under way ends when its level goes; a class deleted under it takes no level.
@@ -420,13 +429,13 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
   const nobleTwo = async () => {
     await clickAndRender('[data-action="levelUpStart"]');
     await select("Noble");
-    await act('[data-action="levelHp"][data-mode="average"]');
+    await actLevel('[data-action="levelHp"][data-mode="average"]');
     await clickAndRender('[data-action="levelUpStart"]');
     await clickAndRender(`[data-action="levelClass"][data-class-id="${actor.items.getName("Noble").id}"]`);
   };
   await nobleTwo();
   const asking = Boolean(el().querySelector('[data-action="levelHp"]'));
-  await act('[data-action="removeLevel"]', "deleteItem");
+  await actLevel('[data-action="removeLevel"]', "deleteItem");
   const row = Boolean(el().querySelector("[data-level-up]"));
   el().querySelector('[data-action="levelHp"]')?.click();
   await new Promise((resolve) => setTimeout(resolve, 600));
@@ -442,7 +451,7 @@ check("Remove level 4 leaves three levels, the increase with it", actor._source.
   for (const end = Date.now() + 3000; !told.length && Date.now() < end; await new Promise((resolve) => setTimeout(resolve, 50)));
   ui.notifications.warn = real;
   check("a class deleted elsewhere while its hit points are asked takes no level, and the sheet says so", progression().length === 4 && told.join() === "Noble was taken off this character. Choose the class again.", { levels: progression().length, told });
-  await act('[data-action="removeLevel"]');
+  await actLevel('[data-action="removeLevel"]');
 }
 
 // Level 1 on a character with none: taken at once, with the class's level-1 hit points.
@@ -626,7 +635,7 @@ await showTab("talents");
 const featListed = Boolean(el().querySelector(`[data-list="feats"] [data-item-id="${toughness.id}"]`));
 const talentRow = el().querySelector(`[data-list="talents"] [data-item-id="${stance.id}"]`)?.textContent.replace(/\s+/g, " ").trim();
 const onPlay = [...el().querySelectorAll('[data-list="usable"] [data-item-id].list-row')].map((r) => r.textContent.replace(/\s+/g, " ").trim());
-check("a dropped feat and talent are listed on Talents & Feats, the talent with its action and tree; only Dueling Stance, a Reaction, is on Play", featListed && talentRow === "▸GrantedDueling StanceReactionLightsaber Combat" && onPlay.join() === "▸Dueling StanceReaction Use", { featListed, talentRow, onPlay });
+check("a dropped feat and talent are listed on Talents & Feats, the talent with its action and tree; only Dueling Stance, a Reaction, is on Play", featListed && talentRow === "▸GrantedDueling StanceReactionLightsaber Combat" && onPlay.join() === "▸Dueling StanceReaction Send to chat", { featListed, talentRow, onPlay });
 
 // The old species is deleted after the new one is created, so wait for the delete too.
 let replaced = once("deleteItem");
@@ -650,7 +659,7 @@ const nextMessage = () => once("createChatMessage");
   check("Shift+click Perception rolls 1d20 + Perception with no dialog", m.flavor === "Perception check" && roll.formula.startsWith("1d20")
     && roll.total === roll.dice[0].total + actor.system.skillTotals.perception.total, { flavor: m.flavor, formula: roll.formula, total: roll.total, skill: actor.system.skillTotals.perception.total });
 }
-await write({ system: { forcePoints: { value: 1 } } });
+await write({ system: { forcePoints: { value: 1 }, pooledForce: { value: 0 } } });
 {
   const shown = once("renderDialogV2");
   el().querySelector('.skill [data-action="rollSkill"][data-skill="stealth"]').click();
@@ -772,9 +781,10 @@ const rollPowerWith = async (id, other) => {
   el().querySelector(`[data-action="rollPower"][data-item-id="${id}"]`).click();
   const dialog = await shown;
   dialog.element.querySelector('input[name="other"]').value = String(other);
-  const message = nextMessage();
+  const message = nextMessage(), spent = once("updateItem");
   dialog.element.querySelector('[data-action="roll"]').click();
   const m = await message;
+  await spent; // the copy it used
   const html = await m.renderHTML();
   const rows = [...html.querySelectorAll(".ladder .band")].map((b) => ({ dc: Number(b.querySelector("b").textContent.replace("DC ", "")), cls: b.matches(".top") ? "reached" : b.matches(".met") ? "cleared" : "dim" }));
   return { flavor: m.flavor, total: m.rolls[0].total, shownTotal: html.querySelector(".res .total")?.textContent.trim(), rows, utf: actor.system.skillTotals.useTheForce.total, natural: m.rolls[0].dice[0].total };
@@ -965,6 +975,8 @@ await act(`[data-list="pins"] [data-pin-id="stance"]`, "createActiveEffect");
 const stanceFromChip = actor.effects.some((e) => e.statuses.has("defensiveStance"));
 await act(`[data-list="pins"] [data-pin-id="stance"]`, "deleteActiveEffect");
 const pressStrike = () => chip(assuredStrike.id).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
+await assuredStrike.update({ "system.ready": 1 }); // its copy was used by the roll on Force
+await sheet.render();
 const notices = [];
 const realWarn = ui.notifications.warn;
 ui.notifications.warn = (text) => { notices.push(text); };

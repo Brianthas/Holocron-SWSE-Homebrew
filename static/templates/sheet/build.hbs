@@ -82,7 +82,7 @@
     <div class="card" data-card="abilities">
       <div class="section-head"><h3>Ability scores</h3>
         {{#if abilityBuy}}<span class="hint pb-count{{#if pointBuy.over}} over{{/if}}">Point buy {{pointBuy.spent}} / {{pointBuy.budget}}</span>{{else}}<span class="hint">Scores entered by hand</span>{{/if}}</div>
-      {{#if abilityBuy}}<div class="meter" aria-hidden="true"><i style="width: {{pointBuy.percent}}%"></i></div>{{/if}}
+      {{#if abilityBuy}}<div class="meter{{#if pointBuy.over}} over{{/if}}" aria-hidden="true"><i style="width: {{pointBuy.percent}}%"></i></div>{{/if}}
       {{#if editMode}}
       <div class="minseg" role="group" aria-label="How scores are set">
         <button type="button" data-action="abilityEntry" data-mode="buy" aria-pressed="{{#if abilityBuy}}true{{else}}false{{/if}}">Point buy</button>
@@ -172,7 +172,7 @@
         <input type="text" name="system.languages.other" value="{{languages.other}}" placeholder="As the GM decides, separated by commas">
       </label>
       {{/if}}
-      <div class="hint">{{#if languages.binary}}Without a Vocabulator a droid speaks only Binary.{{else if languages.noneYet}}A Vocabulator gives the droid a language of its own besides Binary, set by the manufacturer.{{else}}{{#if languages.open}}Also speaks one trade language: {{languages.open}}.{{else if languages.ownTrade}}A species whose own language is Galactic Basic, Huttese or Ryl adds no trade language.{{else}}No trade language below INT 10.{{/if}}{{#if languages.linguist}} Linguist adds one more, of any kind.{{/if}}{{/if}} INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
+      <div class="hint">{{#if languages.binary}}Without a Vocabulator a droid speaks only Binary.{{else if languages.noneYet}}A Vocabulator gives the droid a language of its own besides Binary, set by the manufacturer.{{else}}{{#if languages.open}}Also speaks one trade language: {{languages.open}}.{{else if languages.ownTrade}}Its own language is a trade language already, so it adds no other.{{else}}No trade language below INT 10.{{/if}}{{#if languages.linguist}} Linguist adds one more, of any kind.{{/if}}{{/if}} INT 12 understands Commons, 16 Commons and Rares, 20 Commons, Rares and Secrets.</div>
     </div>
   </div>
 
@@ -217,7 +217,7 @@
       <div class="slots">
         {{#if hpEdit}}
         <span class="slot hp-edit"><span class="kind">Hit points</span>
-          <input type="text" inputmode="numeric" data-level-hp="{{level}}" data-die="{{hpEdit.die}}" value="{{hpEdit.value}}" placeholder="-" aria-label="Level {{level}} hit points" data-tooltip="The 1d{{hpEdit.die}} result, before Constitution">
+          <input type="text" inputmode="numeric" id="{{@root.rootId}}-hp-{{level}}" data-level-hp="{{level}}" data-die="{{hpEdit.die}}" value="{{hpEdit.value}}" placeholder="-" aria-label="Level {{level}} hit points" data-tooltip="The 1d{{hpEdit.die}} result, before Constitution">
           <button type="button" class="btn" data-action="setLevelHp" data-mode="average" data-level="{{level}}">Take {{hpEdit.average}}</button>
           <button type="button" class="btn" data-action="setLevelHp" data-mode="roll" data-level="{{level}}">Roll 1d{{hpEdit.die}}</button></span>
         {{else if hitPoints}}

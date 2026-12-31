@@ -117,6 +117,21 @@ export function registerTokens(): void {
     if (missing.length) actor.updateSource({ prototypeToken: foundry.utils.expandObject(Object.fromEntries(missing)) } as never);
   });
 
+  // A token named after its actor follows a new name, where core keeps the old one. A name of its own stays.
+  Hooks.on("preUpdateActor", ((actor: Actor.Implementation, changed: { name?: string }, options: { holocronRenamed?: string }) => {
+    const old = actor._source.name;
+    if (!isStatted(actor) || !changed.name || changed.name === old) return;
+    options.holocronRenamed = old;
+    if (actor.prototypeToken.name === old && !foundry.utils.hasProperty(changed, "prototypeToken.name")) foundry.utils.setProperty(changed, "prototypeToken.name", changed.name);
+  }) as never);
+  Hooks.on("updateActor", ((actor: Actor.Implementation, _changed: unknown, { holocronRenamed: old }: { holocronRenamed?: string }, userId: string) => {
+    if (old === undefined || actor.isToken || !isWriter(userId)) return;
+    for (const scene of game.scenes ?? []) {
+      const renamed = scene.tokens.filter((t) => t.actorLink && t.actorId === actor.id && t.name === old).map((t) => ({ _id: t.id, name: actor.name }));
+      if (renamed.length) void scene.updateEmbeddedDocuments("Token", renamed as never);
+    }
+  }) as never);
+
   const sync = (actor: Actor.Implementation | null | undefined, userId: string) => {
     if (actor && isWriter(userId)) void syncTokenSize(actor);
   };

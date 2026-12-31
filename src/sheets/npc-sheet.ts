@@ -9,17 +9,17 @@ import { damageRowsFor, damageTypeOf, rollAttack } from "../dice/attack.ts";
 import { checkDialog, rollCheck, useSecondWind } from "../dice/check.ts";
 import { dyingContext, rollDying, setDying } from "../dice/dying.ts";
 import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
-import { rollPower } from "../dice/force.ts";
-import { useAbility } from "../dice/item-card.ts";
+import { hasUse, useAbility } from "../dice/item-card.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
-import { sabersMissing } from "../dice/strike.ts";
 import { unarmedName, weaponOf } from "../dice/unarmed.ts";
+import { sabersUp, usePower } from "../dice/use-power.ts";
+import { openTextOnClick } from "./biography.ts";
+import { keyTabs, markTabs } from "./tabs.ts";
+import { giveTyping, holdTyping, reportTyping } from "./typing.ts";
 import { pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
 import { isHpState } from "../effects/hp-state.ts";
-import { useKinetic } from "../kinetic/power.ts";
 import { longRest } from "../rest.ts";
 import { DEFENSES, DEFENSE_LABELS } from "../rules/defenses.ts";
-import { KINETIC_COMBAT } from "../rules/kinetic-combat.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, npcPointBuy, npcPointsSpent, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
@@ -76,7 +76,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
 
   static override PARTS = {
     band: { template: `${TEMPLATES}/band.hbs` },
-    tabs: { template: `${TEMPLATES}/tabs.hbs` },
+    tabs: { template: "systems/holocron/templates/sheet/tabs.hbs" },
     play: { template: `${TEMPLATES}/play.hbs`, templates: [`${TEMPLATES}/row.hbs`, "systems/holocron/templates/sheet/dying.hbs", `${ITEM_TEMPLATES}/feat-info.hbs`, `${ITEM_TEMPLATES}/power-info.hbs`, `${ITEM_TEMPLATES}/gear-info.hbs`], scrollable: [""] },
     talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${TEMPLATES}/row.hbs`, `${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
   };
@@ -115,7 +115,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const max = s.hpMax.total, owner = s.owner, given = s.companionLevel;
     const spent = npcPointsSpent(npc.kind, Object.fromEntries(ABILITIES.map((a) => [a, s.abilities[a].base])) as Record<AbilityKey, number>), budget = npcPointBuy(npc.kind, Boolean(owner));
     return Object.assign(context, {
-      img: actor.img, name: actor.name, cl: npc.cl, speed: npc.speed, editable: this.isEditable,
+      img: actor.img, name: actor.name, cl: npc.cl, speed: npc.speed, droid: npc.kind === "heroic" ? { on: npc.droid } : null, editable: this.isEditable,
       level: s.level, canLower: s.level > 1, canRaise: s.level < maxLevel(npc.kind),
       given: owner && given !== null && given !== s.level ? { level: given, tooltip: `${owner.name} is level ${(owner.system as CharacterModel).progression.length}: a companion like this is level ${given}` } : null,
       classes: s.hasClassLevels ? await this.#classes() : null,
@@ -153,7 +153,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       powers: await Promise.all(items.filter((i) => i.type === "forcePower").map(async (p) => {
         const { copies, ready } = copiesOf(p), { action } = p.system as unknown as PowerFields;
         return {
-          id: p.id, name: p.name, action: actionTag(action), actionTitle: action, ready, last: copies === 1, info: this.#expanded.has(p.id ?? "") ? await powerInfo(p, actor) : null,
+          id: p.id, name: p.name, action: actionTag(action), actionTitle: action, usable: ready > 0 || sabersUp(actor, p), last: copies === 1, info: this.#expanded.has(p.id ?? "") ? await powerInfo(p, actor) : null,
           pips: Array.from({ length: copies }, (_, i) => ({ index: i, number: i + 1, on: i < ready })),
         };
       })),
@@ -214,7 +214,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const use = item.type === "droidSystem" ? { on: installed === true, label: installed ? "Installed" : "Removed" } : worn(item) === null ? null : { on: worn(item) === true, label: worn(item) ? "Worn" : "Not worn" };
     const kinds: Record<string, string> = { talent: tree, feat: "", armor: "Armor", equipment: quantity && quantity > 1 ? `Gear x ${quantity}` : "Gear", droidSystem: "System", feature: category === "beastQuality" ? "Quality" : "Trait" };
     return {
-      id: item.id, type: item.type, name: nameWithChoice(item), action: actionTag(action), kind: kinds[item.type] ?? "", use, feat: item.type === "talent" || item.type === "feat",
+      id: item.id, type: item.type, name: nameWithChoice(item), action: actionTag(action), kind: kinds[item.type] ?? "", use, feat: item.type === "talent" || item.type === "feat", does: hasUse(item),
       unproficient: item.type === "armor" && !this.#npc.armorProficient, unset: Boolean(choiceListOf(item)) && !(item.system as { choice?: string }).choice,
       info: !open ? null : item.type === "talent" || item.type === "feat" ? await featInfo(item, actor) : item.type === "armor" ? await armorInfo(item, actor) : item.type === "equipment" ? await equipmentInfo(item, actor) : await recordInfo(item, actor),
     };
@@ -250,10 +250,9 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       const box = event.target as HTMLInputElement;
       if (box.classList.contains("box")) box.select();
     });
-    this.element.addEventListener("focusout", (event) => {
-      const box = event.target as HTMLInputElement;
-      if (box.dataset["restored"] && box.isConnected && box.value !== box.defaultValue) void this.#typedIn(box);
-    });
+    reportTyping(this.element);
+    keyTabs(this.element);
+    openTextOnClick(this.element);
     // Enter saves the box and leaves it; the form has nothing to submit.
     this.element.addEventListener("keydown", (event) => {
       const box = event.target as HTMLInputElement;
@@ -275,19 +274,20 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     this.#dismiss();
   }
 
-  /**
-   * A redraw keeps what is being typed. The browser reports no change for text a script put in a box, so a
-   * box that got its text back is saved when it is left (focusout, above).
-   */
+  /** A redraw keeps what is being typed (typing.ts). */
+  override _preSyncPartState(partId: string, newElement: HTMLElement, priorElement: HTMLElement, state: object): void {
+    super._preSyncPartState(partId, newElement as never, priorElement as never, state as never);
+    holdTyping(priorElement, state);
+  }
+
   override _syncPartState(partId: string, newElement: HTMLElement, priorElement: HTMLElement, state: object): void {
-    const before = priorElement.querySelector<HTMLInputElement>("input.box:focus");
-    const typing = before && before.value !== before.defaultValue && !before.dataset["saving"] ? { value: before.value, id: before.id } : null;
     super._syncPartState(partId, newElement as never, priorElement as never, state as never);
-    const box = typing ? newElement.querySelector<HTMLInputElement>(`#${CSS.escape(typing.id)}`) : null;
-    if (!box || !typing) return;
-    box.value = typing.value;
-    box.dataset["restored"] = "true";
-    box.setSelectionRange(typing.value.length, typing.value.length);
+    giveTyping(newElement, state);
+  }
+
+  override changeTab(...args: Parameters<foundry.applications.sheets.ActorSheetV2["changeTab"]>): void {
+    super.changeTab(...args);
+    markTabs(this.element);
   }
 
   /** Boxes and selects of this sheet save what they name; the name, CL, speed and notes go through Foundry's form. */
@@ -298,11 +298,9 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
   }
 
   async #typedIn(input: HTMLInputElement): Promise<void> {
-    input.dataset["saving"] = "true";
     const saved = await this.#save(input);
     // Not a number, or no change: the box shows what it was.
     if (!saved && input.isConnected) input.value = input.defaultValue;
-    delete input.dataset["saving"];
   }
 
   /** Saves a control by what its data says it is. False when nothing was. */
@@ -415,7 +413,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
   static async #classStep(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const id = target.dataset["classId"] ?? "", by = target.dataset["by"] === "1" ? 1 : -1;
     await this.#change(async () => {
-      const levels = stepClass(this.#npc.toObject().progression, id, by, (cls) => ({ class: cls, hitPoints: 0, increases: [] }));
+      const levels = stepClass(this.#npc.toObject().progression, id, by, (cls) => ({ class: cls, hitPoints: 0, increases: [], destiny: true }));
       if (levels) await this.#setLevels(levels);
     });
   }
@@ -442,7 +440,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       const levels = this.#npc.toObject().progression;
       if (levels.length >= maxLevel("heroic")) return this.#say(`${this.actor.name} is level ${levels.length}, the highest with class levels.`);
       const id = owned?.id ?? await this.#createClass(source);
-      await this.#setLevels([...levels, { class: id, hitPoints: 0, increases: [] }]);
+      await this.#setLevels([...levels, { class: id, hitPoints: 0, increases: [], destiny: true }]);
     });
     return true;
   }
@@ -620,17 +618,8 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
 
   /** Rolls the power and spends a copy once it is rolled. Shift opens the check dialog first. */
   static async #power(this: NpcSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
-    const power = this.#item(target), actor = this.#actor;
-    if (!power || copiesOf(power).ready < 1) return;
-    const missing = (power.system as unknown as PowerFields).descriptors.includes("lightsaberForm") ? sabersMissing(actor, power.name) : null;
-    if (missing) return void ui.notifications?.warn(missing);
-    let rolled: boolean;
-    if (power.name === KINETIC_COMBAT) rolled = await useKinetic(actor, power);
-    else {
-      const choice = event.shiftKey ? await checkDialog(actor, "useTheForce") : { advantage: false, other: 0 };
-      rolled = choice !== null && await rollPower(actor, power, choice) !== null;
-    }
-    if (rolled) await this.#copies(power, ({ copies, ready }) => ({ copies, ready: ready - 1 }));
+    const power = this.#item(target);
+    if (power) await usePower(this.#actor, power, event.shiftKey);
   }
 
   static async #moreCopies(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {

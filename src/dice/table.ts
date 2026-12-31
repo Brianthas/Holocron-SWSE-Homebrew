@@ -1,4 +1,5 @@
 import { dialogWindow } from "../apps/window.ts";
+import { EXCEPTIONAL, exceptionalCount } from "../rules/skills.ts";
 
 /**
  * Dice rolled at the table (mockup 1, "Enter my own roll results"; the SWSE fork's v1.4.7, extended
@@ -79,7 +80,9 @@ export async function enteredD20(formula: string, entry: TableEntry): Promise<Ro
   const rolled = await new Roll(formula).evaluate({ allowInteractive: false });
   const terms = [...rolled.terms];
   const index = terms.findIndex((t) => t instanceof foundry.dice.terms.Die);
-  terms[index] = new foundry.dice.terms.Die({ number: 1, faces: 20, results: [{ result: entry.face, active: true }] } as never);
+  const exceptional = (terms[index] as { modifiers?: string[] } | undefined)?.modifiers?.includes(EXCEPTIONAL) ?? false;
+  const result = { result: entry.face, active: true, ...(exceptional ? exceptionalCount(entry.face) : {}) };
+  terms[index] = new foundry.dice.terms.Die({ number: 1, faces: 20, modifiers: exceptional ? [EXCEPTIONAL] : [], results: [result] } as never);
   return Roll.fromTerms(terms as never) as Roll;
 }
 

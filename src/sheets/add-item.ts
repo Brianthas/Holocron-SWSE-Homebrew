@@ -54,6 +54,38 @@ export function powerLevels(power: Item.Implementation): number[] {
 }
 
 /**
+ * What was taken at `level` or a later one: items that go whole, and Force powers that lose copies but are
+ * known from before, with the levels they keep.
+ */
+export function picksFrom(actor: Actor.Implementation, level: number): { whole: Item.Implementation[]; copies: { power: Item.Implementation; left: number; levels: number[] }[] } {
+  const whole: Item.Implementation[] = [], copies: { power: Item.Implementation; left: number; levels: number[] }[] = [];
+  for (const item of actor.items.contents as Item.Implementation[]) {
+    const slot = item.getFlag("holocron", "slot");
+    if (!slot) continue;
+    if (item.type !== "forcePower") {
+      if (slot.level >= level) whole.push(item);
+      continue;
+    }
+    const all = powerLevels(item), levels = all.filter((l) => l < level);
+    const left = (item.system as unknown as { copies: number }).copies - (all.length - levels.length);
+    if (left < 1) whole.push(item);
+    else if (levels.length < all.length) copies.push({ power: item, left, levels });
+  }
+  return { whole, copies };
+}
+
+/** Takes off what was taken at `level` or later. */
+export async function removePicks(actor: Actor.Implementation, level: number): Promise<void> {
+  const { whole, copies } = picksFrom(actor, level);
+  if (whole.length) await actor.deleteEmbeddedDocuments("Item", whole.map((i) => i.id ?? ""));
+  for (const { power, left, levels: [first, ...more] } of copies) {
+    const ready = Math.min((power.system as unknown as { ready: number }).ready, left);
+    await power.update({ "system.copies": left, "system.ready": ready, ...(first !== undefined && { "flags.holocron.slot": { level: first, kind: "power", more } }) } as never);
+    if (first === undefined) await power.unsetFlag("holocron", "slot");
+  }
+}
+
+/**
  * Adds a compendium item to a character the way a drop does. A Force power the character knows gains
  * a ready copy (mockup 3: "adds a copy of a power already known"). A species replaces the
  * character's species: the new one is created first and the old one removed after, so a failure

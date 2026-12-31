@@ -3,10 +3,11 @@ import type { CharacterModel } from "../data/actor/character.ts";
 import { checkDialog, rollCheck } from "../dice/check.ts";
 import type { Verdict } from "../dice/card-face.ts";
 import { rollPower, type PowerFlag } from "../dice/force.ts";
+import { forceLeft, spendForce } from "../dice/points.ts";
 import { CARRY_LABELS, type Carry } from "../rules/inventory.ts";
 import { concentrationDc, FIRST_MOVE, KINETIC_DC, type Crystal } from "../rules/kinetic-combat.ts";
 import { openSabers } from "./sabers-window.ts";
-import { endKinetic, floatable, kineticOf, raiseSabers, renewMoves, saberLimit, sabersOf, tokenOf } from "./sabers.ts";
+import { endKinetic, floatable, kineticOf, raiseSabers, renewMoves, saberLimit, tokenOf } from "./sabers.ts";
 
 /** Kinetic Combat's use, its upkeep at the start of a turn, and the check to keep it when damaged (rulings.md, The Force). */
 
@@ -30,15 +31,9 @@ export function crystalText(item: Item.Implementation): string {
   return [name || (attack || damage ? "Crystal" : ""), attack && `${signed(attack)} attack`, damage && `${signed(damage)} damage`].filter(Boolean).join(", ");
 }
 
-/** Kinetic Combat's button: the sabers' window while they are up, or the choice of which to raise and then the check. Whether a check was rolled. */
+/** Kinetic Combat's use with no saber up: the choice of which to raise, then the check. Whether a check was rolled. */
 export async function useKinetic(actor: Owner, power: Item.Implementation): Promise<boolean> {
-  if (kineticOf(actor)) {
-    if (sabersOf(actor).length) {
-      openSabers(actor);
-      return false;
-    }
-    await endKinetic(actor, "Its sabers are gone.");
-  }
+  if (kineticOf(actor)) await endKinetic(actor, "Its sabers are gone.");
   const lack = lacking(actor);
   if (lack) ui.notifications?.warn(lack);
   const choice = lack ? null : await askSabers(actor);
@@ -61,7 +56,7 @@ async function askSabers(actor: Owner): Promise<{ items: string[]; point: boolea
   const limit = saberLimit(actor);
   const carryOf = (i: Item.Implementation) => (i.system as unknown as { carry: Carry }).carry;
   const sabers = floatable(actor).sort((a, b) => Number(carryOf(b) === "hands") - Number(carryOf(a) === "hands") || a.name.localeCompare(b.name));
-  const points = statsOf(actor).forcePoints.value;
+  const points = forceLeft(actor);
   const use = statsOf(actor).skillTotals.useTheForce.total;
   const rows = sabers.map((s, i) => `<label class="pick"><input type="${limit > 1 ? "checkbox" : "radio"}" name="saber" value="${s.id}" ${i < limit ? "checked" : ""}><img src="${escape(s.img ?? "")}" alt=""><span>${escape(s.name)} <span class="hint">${escape([CARRY_LABELS[carryOf(s)], crystalText(s)].filter(Boolean).join(", "))}</span></span></label>`).join("");
   const result = await foundry.applications.api.DialogV2.wait({
@@ -115,10 +110,9 @@ export async function settleKinetic(actor: Owner, message: Message): Promise<voi
   const items = floatable(actor).filter((i) => use.items.includes(i.id ?? ""));
   const lack = lacking(actor);
   if (lack || !items.length) return void ui.notifications?.warn(lack || "The Lightsabers picked are gone.");
-  const points = statsOf(actor).forcePoints.value;
-  const point = use.point && points > 0;
+  const point = use.point && forceLeft(actor) > 0;
   await raiseSabers(actor, items, point);
-  if (point) await actor.update({ system: { forcePoints: { value: points - 1 } } } as never);
+  if (point) await spendForce(actor);
   await message.update({ "flags.holocron.power.kinetic.raised": true } as never);
   openSabers(actor);
 }
@@ -198,7 +192,7 @@ export async function onKineticAction(message: Message, action: string): Promise
 /** After a concentration roll: a failure drops the sabers at once when no Force Point is left to roll again with. */
 export async function settleConcentration(actor: Owner, message: Message): Promise<void> {
   const check = message.getFlag("holocron", "concentration") as Concentration | undefined;
-  if (check && !check.dropped && (message.rolls[0]?.total ?? 0) < check.dc && statsOf(actor).forcePoints.value < 1) await drop(actor, message);
+  if (check && !check.dropped && (message.rolls[0]?.total ?? 0) < check.dc && forceLeft(actor) < 1) await drop(actor, message);
 }
 
 async function drop(actor: Owner, message: Message): Promise<void> {

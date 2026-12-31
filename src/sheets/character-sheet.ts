@@ -2,23 +2,28 @@ import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../config/abilities.
 import { SIZE_ABILITY_ADJUSTMENTS } from "../config/sizes.ts";
 import { BASE_CLASS_LINES } from "../config/classes.ts";
 import { DROID_DEGREES } from "../config/droids.ts";
+import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { damageRowsFor, damageTypeOf } from "../dice/attack.ts";
-import { longRest } from "../rest.ts";
+import { askRest, longRest } from "../rest.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { dyingContext, rollDying, setDying } from "../dice/dying.ts";
-import { readyAllPowers, rollPower } from "../dice/force.ts";
+import { readyAllPowers } from "../dice/force.ts";
+import { openTextOnClick } from "./biography.ts";
+import { keyTabs, markTabs } from "./tabs.ts";
+import { giveTyping, holdTyping, reportTyping } from "./typing.ts";
 import { actionTag } from "../config/actions.ts";
-import { useAbility } from "../dice/item-card.ts";
+import { hasUse, useAbility } from "../dice/item-card.ts";
 import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
 import { cannotWind } from "../rules/conditions.ts";
 import { pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
-import { sabersMissing } from "../dice/strike.ts";
-import { addItem, grantStartingFeat, powerLevels, removeClasses } from "./add-item.ts";
+import { usePower } from "../dice/use-power.ts";
+import { dialogWindow } from "../apps/window.ts";
+import { addItem, grantStartingFeat, picksFrom, powerLevels, removeClasses, removePicks } from "./add-item.ts";
 import { fullAttackContext } from "./full-attack-row.ts";
 import { wear, worn } from "./wear.ts";
 import { armorInfo } from "./armor-info.ts";
@@ -45,9 +50,7 @@ import {
 } from "../rules/build.ts";
 import { DEFENSES, DEFENSE_LABELS, type DefenseKey } from "../rules/defenses.ts";
 import { openSabers } from "../kinetic/sabers-window.ts";
-import { useKinetic } from "../kinetic/power.ts";
 import { saberOf, sabersOf } from "../kinetic/sabers.ts";
-import { KINETIC_COMBAT } from "../rules/kinetic-combat.ts";
 import { CARRY_LABELS, handsFor, handsFree, nextCarry, nextSize, SLOT_LABELS, type Carry, type CarriedItem, type SlotSize } from "../rules/inventory.ts";
 import { averageHitDie, firstAidDc, hitDieEntry, hpEntry, onlyBinary, speciesLanguage, spokenLanguages, speciesLanguages, TRADE_LANGUAGES, tradeLanguage, type SpeciesSpeech } from "../rules/resources.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
@@ -75,7 +78,9 @@ type PipResource = keyof typeof PIP_RESOURCES;
 const QUICK_ROLLS: SkillKey[] = ["perception", "useTheForce", "initiative"];
 const CLASS_PACK = "holocron.classes";
 /** What can be pinned, and what its chip does (mockup 1: "Pin anything from Play or Force"). */
-const PIN_HINTS = { weapon: "Attack", forcePower: "Roll Use the Force", talent: "Use", feat: "Use", feature: "Use" } as const;
+const PIN_HINTS = { weapon: "Attack", forcePower: "Roll Use the Force", talent: "Send to chat", feat: "Send to chat", feature: "Send to chat" } as const;
+/** A pinned skill's id is "skill." and its key. */
+const pinnedSkill = (id: string) => SKILL_KEYS.find((k) => id === `skill.${k}`);
 /** The class a new level goes to: one the character has (item id) or one from the Classes compendium (uuid). */
 interface ClassRef { name: string; die: number; itemId?: string; uuid?: string }
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -95,7 +100,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       levelHp: CharacterSheet.#levelHp, removeLevel: CharacterSheet.#removeLevel, increasePick: CharacterSheet.#increasePick,
       increaseSave: CharacterSheet.#increaseSave, cycleCarry: CharacterSheet.#cycleCarry, toggleWorn: CharacterSheet.#toggleWorn,
       toggleInstalled: CharacterSheet.#toggleInstalled, toggleHidden: CharacterSheet.#toggleHidden, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
-      rollSkill: CharacterSheet.#rollSkill, secondWind: CharacterSheet.#secondWind, rollDying: CharacterSheet.#rollDying, treatDying: CharacterSheet.#treatDying, setDying: CharacterSheet.#setDying, firstAid: CharacterSheet.#firstAid,
+      rollSkill: CharacterSheet.#rollSkill, rest: CharacterSheet.#rest, secondWind: CharacterSheet.#secondWind, rollDying: CharacterSheet.#rollDying, treatDying: CharacterSheet.#treatDying, setDying: CharacterSheet.#setDying, firstAid: CharacterSheet.#firstAid,
       darkSide: CharacterSheet.#darkSide, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
       toggleCondition: CharacterSheet.#toggleCondition, toggleFullAttack: CharacterSheet.#toggleFullAttack, deleteEffect: CharacterSheet.#deleteEffect,
@@ -108,7 +113,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static override PARTS = {
     sidebar: { template: `${TEMPLATES}/sidebar.hbs`, templates: [`${TEMPLATES}/dying.hbs`], scrollable: [""] },
     band: { template: `${TEMPLATES}/band.hbs` },
-    tabs: { template: "templates/generic/tab-navigation.hbs" },
+    tabs: { template: `${TEMPLATES}/tabs.hbs` },
     play: { template: `${TEMPLATES}/play.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
     force: { template: `${TEMPLATES}/force.hbs`, templates: [`${ITEM_TEMPLATES}/power-info.hbs`], scrollable: [""] },
     talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
@@ -195,7 +200,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const abilities = (await Promise.all(actor.items.filter((i) => i.type === "talent" || i.type === "feat").map(async (i) => {
       const { tree = "", action = "" } = i.system as { tree?: string; action?: string };
       const info = this.#expanded.has(i.id ?? "") ? await featInfo(i as Item.Implementation, actor) : null;
-      return { id: i.id, type: i.type, name: nameWithChoice(i), img: ownPicture(i.img), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), needsChoice: needsChoice(i), info };
+      return { id: i.id, type: i.type, name: nameWithChoice(i), img: ownPicture(i.img), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), does: hasUse(i), needsChoice: needsChoice(i), info };
     }))).sort((a, b) => a.name.localeCompare(b.name));
     // Build's slots are the record of when each thing was taken; the other tabs read it from them.
     const levelSlots = this.#levelSlotsContext(editMode);
@@ -204,7 +209,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       .sort((a, b) => (a.taken?.[0] ?? Infinity) - (b.taken?.[0] ?? Infinity) || a.name.localeCompare(b.name))
       .map((a) => ({ ...a, level: levelLabel(a.taken) }));
     const opportunity = opportunitySwitch(actor);
-    const skill = (k: SkillKey) => ({ key: k, label: SKILLS[k].label, trained: s.isTrained(k), marked: s.skills[k].trained, total: signed(s.skillTotals[k].total), tooltip: breakdownHtml(SKILLS[k].label, s.skillTotals[k]) });
+    const skill = (k: SkillKey) => ({ key: k, label: SKILLS[k].label, trained: s.isTrained(k), marked: s.skills[k].trained, free: s.skills[k].trained ? "" : s.trainedBy(k).join(", "), pinned: pins.has(`skill.${k}`), total: signed(s.skillTotals[k].total), tooltip: breakdownHtml(SKILLS[k].label, s.skillTotals[k]) });
     return Object.assign(context, {
       img: actor.img,
       portraitShape: s.appearance.portrait,
@@ -219,7 +224,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       bab: signed(s.bab),
       speeds: s.speeds.map(({ name, breakdown }) => ({ name: s.speeds.length > 1 ? name : "", feet: breakdown.total, tooltip: breakdownHtml(name ? `Speed, ${name}` : "Speed", breakdown) })),
       hp: {
-        value: s.hp.value, max, temp: s.hp.temp, state: s.hpState, stateLabel: capitalise(s.hpState),
+        value: s.hp.value, max, temp: s.hp.temp, rests: max > 0 && s.hpState !== "dead", state: s.hpState, stateLabel: capitalise(s.hpState),
         percent: max > 0 ? Math.max(0, Math.min(100, Math.round((s.hp.value / max) * 100))) : 0,
         tooltip: breakdownHtml("Hit points", s.hpMax),
       },
@@ -241,6 +246,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         ...DEFENSES.map((d) => ({ key: d, label: DEFENSE_LABELS[d], total: s.defenses[d].total, tooltip: breakdownHtml(DEFENSE_LABELS[d], s.defenses[d]) })),
         { key: "maneuver", label: "DT+5", total: s.maneuver.total, tooltip: breakdownHtml("DT+5", s.maneuver) },
       ],
+      // The one that helps most counts, which depends on the weapon, so the hover lists them all.
+      damageReduction: s.damageReductions[0] ? {
+        total: s.damageReductions[0].dr,
+        tooltip: s.damageReductions.map((r) => `${r.name} ${r.dr}${r.bypass ? `, not against ${WEAPON_GROUPS[r.bypass as WeaponGroupKey] ?? r.bypass}` : ""}`).join("; ") + (s.damageReductions.length > 1 ? ". The one that helps most counts." : ""),
+      } : null,
       pips: (Object.keys(PIP_RESOURCES) as PipResource[]).map((key) => {
         const value = s[key].value;
         const cap = PIP_RESOURCES[key].max(s);
@@ -368,6 +378,22 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     await openSheetSettings(this.actor as Actor.Implementation);
   }
 
+  /** A redraw keeps what is being typed (typing.ts). */
+  override _preSyncPartState(partId: string, newElement: HTMLElement, priorElement: HTMLElement, state: object): void {
+    super._preSyncPartState(partId, newElement as never, priorElement as never, state as never);
+    holdTyping(priorElement, state);
+  }
+
+  override _syncPartState(partId: string, newElement: HTMLElement, priorElement: HTMLElement, state: object): void {
+    super._syncPartState(partId, newElement as never, priorElement as never, state as never);
+    giveTyping(newElement, state);
+  }
+
+  override changeTab(...args: Parameters<foundry.applications.sheets.ActorSheetV2["changeTab"]>): void {
+    super.changeTab(...args);
+    markTabs(this.element);
+  }
+
   /** The hit point box takes a total, -n or +n (hpEntry); anything else puts the value back. */
   override async _onRender(context: object, options: foundry.applications.sheets.ActorSheetV2.RenderOptions): Promise<void> {
     await super._onRender(context as never, options);
@@ -378,6 +404,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     // Right-click on a pinnable row pins or unpins it. The window element outlives renders, so the
     // listener is added once.
     if ((options as { isFirstRender?: boolean }).isFirstRender) {
+      reportTyping(this.element);
+      keyTabs(this.element);
+      openTextOnClick(this.element);
       this.element.addEventListener("contextmenu", (event) => {
         const row = (event.target as HTMLElement).closest<HTMLElement>("[data-pin-id]");
         if (!row || row.classList.contains("pin-chip")) return;
@@ -509,7 +538,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const s = this.actor.system as CharacterModel;
     const systems = this.actor.items.filter((i) => i.type === "droidSystem"), installed = systems.filter((i) => (i.system as { installed?: boolean }).installed);
     const degree = species ? DROID_DEGREES[species.name ?? ""] : undefined;
-    const budget = s.abilityEntry === "buy" ? POINT_BUY_BUDGET - (pointBuySpent(ABILITIES.map((a) => s.abilities[a].base)) ?? POINT_BUY_BUDGET) : 0;
+    const buys = s.abilityEntry === "buy", spent = pointBuySpent(ABILITIES.map((a) => s.abilities[a].base)), unbought = buys && spent === null;
+    const budget = buys ? POINT_BUY_BUDGET - (spent ?? POINT_BUY_BUDGET) : 0;
     const affordable = ABILITIES.some((a) => { const base = s.abilities[a].base; return base < POINT_BUY_MAX && (pointBuyCost(base + 1) ?? 0) - (pointBuyCost(base) ?? 0) <= budget; });
     const points = defensePointLimits(s.level).total - DEFENSES.reduce((n, d) => n + s.defensePoints[d], 0);
     const skills = s.trainedSkillsAllowed.total - s.trainedSkillsMarked;
@@ -520,8 +550,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       ...(species ? [] : [{ to: "identity", label: "Species", text: "not chosen" }]),
       ...(unsized ? [{ to: "identity", label: "Size", text: "not chosen" }] : []),
       ...(species && s.speciesChoice === "" ? [{ to: "abilities", label: "Species", text: "+2 to one ability" }] : []),
-      ...(affordable ? [{ to: "abilities", label: "Point buy", text: `${budget} left` }] : []),
-      ...(points > 0 ? [{ to: "defense-points", label: "Defense points", text: `${points} left` }] : []),
+      ...(unbought ? [{ to: "abilities", label: "Point buy", text: `a score above ${POINT_BUY_MAX}` }] : budget < 0 ? [{ to: "abilities", label: "Point buy", text: `${-budget} over` }]
+        : affordable ? [{ to: "abilities", label: "Point buy", text: `${budget} left` }] : []),
+      ...(points ? [{ to: "defense-points", label: "Defense points", text: points > 0 ? `${points} left` : `${-points} over` }] : []),
       ...due.map((level) => ({ to: "progression", label: `Level ${level} abilities`, text: "+1 and +1" })),
       ...languages.map((label) => ({ to: "languages", label, text: "not chosen" })),
     ];
@@ -529,7 +560,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       hasSpecies: Boolean(species), job: degree?.job ?? "", jobLine: degree?.line ?? "",
       classes: Object.entries(s.classLevels).map(([id, levels]) => {
         const item = this.actor.items.get(id);
-        const hitPoints = s.progression[0]?.class === id ? (item?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0 : 0;
+        const hitPoints = s.progression.length === 1 && s.progression[0]?.class === id ? (item?.system as { hpFirstLevel?: number } | undefined)?.hpFirstLevel ?? 0 : 0;
         return { name: item?.name ?? "Missing class", img: ownPicture(item?.img), levels, hitPoints };
       }),
       choices: { open: open.map((slot) => ({ ...slot, label: `Level ${slot.level} ${slot.label.toLowerCase()}` })), left, any: open.length > 0 || left.length > 0 || skills > 0, skills: skills > 0 },
@@ -675,7 +706,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /**
-   * Pinned chips, in pin order. Only ids that still name an item (or "stance", "fullAttack") become chips, so a
+   * Pinned chips, in pin order. Only ids that still name an item (or a skill, "stance", "fullAttack") become chips, so a
    * deleted item drops out; each chip says what clicking it does, which is what its row's main button does.
    */
   #pinsContext() {
@@ -683,9 +714,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     return s.pins.flatMap((id) => {
       if (id === "stance") return [{ id, name: "Defensive Stance", hint: "Enter or leave the stance" }];
       if (id === "fullAttack") return [{ id, name: "Full Attack", hint: "Start or end a full attack" }];
+      const skill = pinnedSkill(id);
+      if (skill) return [{ id, name: SKILLS[skill].label, hint: "Roll (Shift: no dialog)" }];
       const item = weaponOf(this.actor as Actor.Implementation, id);
       if (!item || !(item.type in PIN_HINTS)) return [];
-      return [{ id, name: item.name, hint: PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
+      return [{ id, name: item.name, hint: hasUse(item) ? "Use" : PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
     });
   }
 
@@ -819,14 +852,33 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     await this.#editProgression((progression) => {
       if (progression.length !== level - 1) return false;
       first = !progression.some((e) => e.class === cls);
-      progression.push({ class: cls, hitPoints, increases: [] });
+      progression.push({ class: cls, hitPoints, increases: [], destiny: true });
       return true;
     });
     if (first) await grantStartingFeat(this.actor as Actor.Implementation, cls);
+    if (!(await this.#gainDestiny(1))) {
+      await this.#editProgression((progression) => {
+        const entry = progression[level - 1];
+        if (entry) entry.destiny = false;
+        return Boolean(entry);
+      });
+    }
     // A new character starts with full hit points and its Force Points.
     if (level !== 1) return;
     await longRest(this.actor as Actor.Implementation, { chat: false });
     this.#startingHp = (this.actor.system as CharacterModel).hp.value;
+  }
+
+  /** "You also gain 1 Destiny Point per level", up to the maximum (episode-vii). A level removed takes its own back. Whether the points changed. */
+  async #gainDestiny(points: number): Promise<boolean> {
+    let changed = false;
+    await inTurn(this.actor, async () => {
+      const { destiny, destinyMax } = this.actor.system as CharacterModel;
+      const next = Math.max(0, Math.min(destinyMax, destiny.value + points));
+      changed = next !== destiny.value;
+      if (changed) await this.actor.update({ "system.destiny.value": next } as never);
+    });
+    return changed;
   }
 
   static async #levelUpStart(this: CharacterSheet): Promise<void> {
@@ -895,19 +947,45 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
   }
 
-  /** Removes the level on the button if it is still the last, and its class when that was the class's only level. */
+  /**
+   * Whether what was taken at a level goes with it: true or false, or null to leave the level. Kept, it fills the level's
+   * slots again when the level is taken again, as when a class is changed.
+   */
+  async #askPicks(level: number): Promise<boolean | null> {
+    const { whole, copies } = picksFrom(this.actor as Actor.Implementation, level);
+    const names = [...whole.map(nameWithChoice), ...copies.map(({ power }) => `${power.name} (a copy)`)].sort((a, b) => a.localeCompare(b));
+    if (!names.length) return true;
+    const answer = await foundry.applications.api.DialogV2.wait({
+      renderOptions: dialogWindow(),
+      window: { title: `Remove level ${level}` },
+      content: `<p>Taken at level ${level}:</p><ul>${names.map((n) => `<li>${foundry.utils.escapeHTML(n)}</li>`).join("")}</ul><p>Kept, they fill the same slots when level ${level} is taken again.</p>`,
+      buttons: [{ action: "remove", label: "Remove them", default: true }, { action: "keep", label: "Keep them" }, { action: "cancel", label: "Cancel" }],
+      rejectClose: false,
+    } as never) as unknown;
+    return answer === "remove" ? true : answer === "keep" ? false : null;
+  }
+
+  /** Removes the level on the button if it is still the last, with what was taken at it, and its class when that was the class's only level. */
   static async #removeLevel(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const level = Number(target.dataset["level"]);
+    if (!this.isEditable || level < 1 || (this.actor.system as CharacterModel).progression.length !== level) return;
+    const picks = await this.#askPicks(level);
+    if (picks === null) return;
     // A level-up under way counted on this level, and may have picked the class that goes with it.
     this.#levelUp = null;
-    let gone = "";
+    let gone = "", removed = false, gained = true;
     await this.#editProgression((progression) => {
-      if (level < 1 || progression.length !== level) return false;
-      const cls = progression.pop()?.class ?? "";
+      if (progression.length !== level) return false;
+      const last = progression.pop(), cls = last?.class ?? "";
+      gained = last?.destiny ?? true;
       if (!progression.some((entry) => entry.class === cls) && this.actor.items.has(cls)) gone = cls;
-      return true;
+      return removed = true;
     });
+    if (!removed) return;
     if (gone) await removeClasses(this.actor as Actor.Implementation, [gone]);
+    if (picks) await removePicks(this.actor as Actor.Implementation, level);
+    // With no point of its own it takes none, but the maximum may be lower without it.
+    await this.#gainDestiny(gained ? -1 : 0);
     // Without a class the maximum is 0. Taking level 1 again starts at full.
     if ((this.actor.system as CharacterModel).progression.length) return;
     this.#startingHp = null;
@@ -940,10 +1018,17 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   /** A skill check: the dialog (Normal or a Force Point's advantage, other modifier); Shift+click rolls straight away. */
   static async #rollSkill(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const key = target.dataset["skill"] as SkillKey | undefined;
-    if (!key || !SKILL_KEYS.includes(key)) return;
+    if (key && SKILL_KEYS.includes(key)) await this.#skillRoll(key, event.shiftKey);
+  }
+
+  async #skillRoll(key: SkillKey, skipDialog: boolean): Promise<void> {
     const actor = this.actor as Actor.Implementation;
-    const choice = event.shiftKey ? { advantage: false, other: 0 } : await checkDialog(actor, key);
+    const choice = skipDialog ? { advantage: false, other: 0 } : await checkDialog(actor, key);
     if (choice) await rollCheck(actor, key, choice);
+  }
+
+  static async #rest(this: CharacterSheet): Promise<void> {
+    if (this.isEditable) await askRest(this.actor as Actor.Implementation);
   }
 
   static async #firstAid(this: CharacterSheet): Promise<void> {
@@ -1137,7 +1222,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     await this.#pin(target.dataset["pinId"] ?? "");
   }
 
-  /** A chip does what its row's main button does: Attack, roll the power, Use, the stance or the full attack. */
+  /** A chip does what its row's main button does: Attack, roll the power or skill, Use, the stance or the full attack. */
   static async #usePin(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const id = target.dataset["pinId"] ?? "";
     if (id === "stance") {
@@ -1148,11 +1233,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       if (this.isEditable) await toggleFullAttack(this.actor as Actor.Implementation);
       return;
     }
+    const skill = pinnedSkill(id);
+    if (skill) return this.#skillRoll(skill, event.shiftKey);
     const item = weaponOf(this.actor as Actor.Implementation, id);
     if (!item) return;
     const actor = this.actor as Actor.Implementation;
     if (item.type === "weapon") await attackButton(actor, item as Item.Implementation, event.shiftKey);
-    else if (item.type === "forcePower") await this.#powerRoll(item as Item.Implementation, event.shiftKey);
+    else if (item.type === "forcePower") await usePower(actor, item as Item.Implementation, !event.shiftKey);
     else await useAbility(actor, item as Item.Implementation);
   }
 
@@ -1184,7 +1271,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (this.isEditable && Number.isInteger(value) && value >= 0 && value <= s.darkSideMax && value !== s.darkSide.value) await this.actor.update({ "system.darkSide.value": value } as never);
   }
 
-  /** A power's ready copies: a lit pip marks one used, an empty pip marks one ready. */
+  /** A power's ready copies, one lit pip each: clicking a lit one marks it used, an empty one ready. */
   static async #powerPip(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
     if (item?.type !== "forcePower" || !this.isEditable) return;
@@ -1213,26 +1300,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     });
   }
 
-  /** A power's check, through the check dialog; Shift+click rolls straight away, as skills do. */
+  /** A power's check, through the check dialog, which uses a ready copy; Shift+click rolls straight away, as skills do. */
   static async #rollPower(this: CharacterSheet, event: PointerEvent, target: HTMLElement): Promise<void> {
     const item = this.actor.items.get(target.dataset["itemId"] ?? "");
-    if (item?.type === "forcePower") await this.#powerRoll(item as Item.Implementation, event.shiftKey);
-  }
-
-  async #powerRoll(power: Item.Implementation, skipDialog: boolean): Promise<void> {
-    const actor = this.actor as Actor.Implementation;
-    const form = (power.system as unknown as PowerFields).descriptors.includes("lightsaberForm");
-    const missing = form ? sabersMissing(actor, power.name ?? "") : null;
-    if (missing) {
-      ui.notifications?.warn(missing);
-      return;
-    }
-    if (power.name === KINETIC_COMBAT) {
-      await useKinetic(actor, power);
-      return;
-    }
-    const choice = skipDialog ? { advantage: false, other: 0 } : await checkDialog(actor, "useTheForce");
-    if (choice) await rollPower(actor, power, choice);
+    if (item?.type === "forcePower") await usePower(this.actor as Actor.Implementation, item as Item.Implementation, !event.shiftKey);
   }
 
   static async #expand(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {

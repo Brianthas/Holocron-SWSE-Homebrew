@@ -148,17 +148,26 @@ const menuEntry = async (card) => {
 };
 const sheet = caster.sheet;
 await sheet.render({ force: true });
+/** Readies a power's copies when all are used, so a check can roll it as often as it needs. */
+const ready = async (name, who) => {
+  const power = who.items.getName(name);
+  if (power.system.ready < 1) await power.update({ "system.ready": power.system.copies });
+  return power;
+};
 const cast = async (name, face, who = caster) => {
+  const power = await ready(name, who), copies = power.system.ready;
   force(20, face);
   const made = waitHook("createChatMessage", (m) => Boolean(m.getFlag("holocron", "power")));
   if (!who.sheet.rendered) await who.sheet.render({ force: true });
   who.sheet.element.querySelector(`[data-action="rollPower"][data-item-id="${who.items.getName(name).id}"]`)
     ?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
   const message = await made;
+  if (message) await until(() => power.system.ready < copies);
   return { message, el: message ? await shown(message) : null };
 };
 // A power the sheet will not use: the notice it gives, and the cards made, once either has come.
 const refused = async (name, who) => {
+  await ready(name, who);
   const texts = [];
   const real = ui.notifications.warn;
   const before = game.messages.size;
@@ -1415,7 +1424,8 @@ try {
   const refused = { fp: fp(), against: sight.message.getFlag("holocron", "power").against.length };
   target(near);
   await press(sight.message, "extend");
-  await until(() => fp() === 3);
+  // The point is spent first, then the effect takes the second creature.
+  await until(() => fp() === 3 && sights().some((e) => e.system.changes.some((c) => c.condition.includes("Near"))));
   const two = { fp: fp(), conditions: [...new Set(sights().flatMap((e) => e.system.changes.map((c) => c.condition)))], button: await label(sight.message, "extend"), line: (await shown(sight.message)).querySelector(".hc-live")?.textContent.includes("Against Powers Far and Powers Near.") };
   check("the card offers one more target for a Force Point: refused with only Far targeted, then Near joins for a point and the button goes",
     offer === "Prescience: one more target, Force Point" && refused.fp === 4 && refused.against === 1 && two.fp === 3 && JSON.stringify(two.conditions) === '["against Powers Far and Powers Near"]' && two.button === null && two.line,

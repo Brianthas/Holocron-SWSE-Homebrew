@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { criticalFrom, criticalTimes, largerDice, rangeText } from "../src/rules/criticals.ts";
 import { rollParts, type RollTermLike } from "../src/rules/roll-parts.ts";
+import { exceptionalCount } from "../src/rules/skills.ts";
 
 describe("critical range and multiplier", () => {
   it("each +1 adds, and Flèche's 17 is a range of its own that they do not widen", () => {
@@ -47,6 +48,12 @@ describe("a roll taken apart for its card", () => {
     const [d20] = rollParts([die(20, [9, 16], "", ["kh"])]).parts;
     expect(d20).toEqual({ label: "2d20, the higher", value: 16, dice: { faces: 20, rolled: [{ n: 9, dropped: true }, { n: 16, dropped: false }] } });
     expect(rollParts([die(20, [9, 16], "", ["kl"])]).parts[0]?.label).toBe("2d20, the lower");
+  });
+  it("says what an Exceptional Skill's die counts as, and leaves one that counts as itself alone", () => {
+    const es = (result: number, total: number) => ({ ...die(20, [result]), modifiers: ["es"], results: [{ result, active: true, ...exceptionalCount(result) }], total });
+    expect(rollParts([es(3, 8)]).parts[0]).toEqual({ label: "1d20, counts as 8", value: 8, dice: { faces: 20, rolled: [{ n: 3, dropped: false }] } });
+    expect(rollParts([es(12, 12)]).parts[0]?.label).toBe("1d20");
+    expect([1, 2, 7, 8, 20].map((n) => exceptionalCount(n).count ?? n)).toEqual([1, 8, 8, 8, 20]);
   });
   it("critical damage has its parts, the damage before it and the multiplier", () => {
     const inside = [die(8, [8, 5], "Lightsaber"), op("+"), n(3, "Half level")];

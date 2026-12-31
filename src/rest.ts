@@ -1,6 +1,7 @@
 import type { CharacterModel } from "./data/actor/character.ts";
 import type { NpcModel } from "./data/actor/npc.ts";
 import { isStatted } from "./data/actor/kinds.ts";
+import { dialogWindow } from "./apps/window.ts";
 
 /**
  * A long rest (rulings.md, Hit points and healing: Rest): hit points to full, Force Points to their
@@ -72,17 +73,39 @@ function isPlayers(actor: Actor.Implementation): boolean {
   return actor.hasPlayerOwner || owner?.hasPlayerOwner === true;
 }
 
-/** New Day: a long rest for every player's character and companion, posted as one summary. GM only. */
-export async function newDay(): Promise<Record<string, string[]>> {
+/** Who a New Day rests: every player's character and companion that is not dead. */
+const party = () => game.actors.filter((a) => isStatted(a as Actor.Implementation) && isPlayers(a as Actor.Implementation) && (a.system as unknown as CharacterModel).hpState !== "dead");
+
+/** What a rest brings back, as the questions before one say it. */
+const RESTORES = "Hit points, Force Points, Second Wind and Force powers come back in full.";
+
+const ask = (title: string, text: string, yes: string) => foundry.applications.api.DialogV2.confirm({
+  renderOptions: dialogWindow(), window: { title }, content: `<p>${foundry.utils.escapeHTML(text)}</p>`, yes: { label: yes }, no: { label: "Cancel" }, rejectClose: false,
+} as never) as Promise<unknown>;
+
+/** The character sheet's Rest. It has no undo, so it asks first. */
+export async function askRest(actor: Actor.Implementation): Promise<void> {
+  if (await ask("Rest", `${actor.name} takes a long rest. ${RESTORES}`, "Rest") === true) await longRest(actor);
+}
+
+/** The GM's New Day button, on the Actors sidebar. */
+export async function askNewDay(): Promise<void> {
+  const names = party().map((a) => a.name);
+  if (!names.length) return void ui.notifications?.warn("New Day: no player owns a living character.");
+  if (await ask("New Day", `A long rest for ${names.join(", ")}. ${RESTORES}`, "New Day") === true) await newDay();
+}
+
+/** New Day: a long rest for the party, posted as one summary. GM only. */
+export async function newDay(): Promise<{ id: string; name: string; changed: string[] }[]> {
   if (!game.user.isGM) throw new Error("New Day is for the GM");
-  const party = game.actors.filter((a) => isStatted(a as Actor.Implementation) && isPlayers(a as Actor.Implementation));
-  const summary: Record<string, string[]> = {};
-  for (const actor of party) summary[actor.name] = await longRest(actor, { chat: false });
+  const resting = party();
+  const summary: { id: string; name: string; changed: string[] }[] = [];
+  for (const actor of resting) summary.push({ id: actor.id ?? "", name: actor.name, changed: await longRest(actor, { chat: false }) });
   const escape = (text: string) => foundry.utils.escapeHTML(text);
-  const rows = Object.entries(summary).map(([name, changed]) => `<li><b>${escape(name)}</b>: ${changed.length ? escape(changed.join("; ")) : "nothing to restore"}</li>`);
+  const rows = summary.map(({ name, changed }) => `<li><b>${escape(name)}</b>: ${changed.length ? escape(changed.join("; ")) : "nothing to restore"}</li>`);
   await ChatMessage.create({
     flavor: "New Day",
-    content: party.length ? `<ul>${rows.join("")}</ul>` : "<p>No player characters.</p>",
+    content: resting.length ? `<ul>${rows.join("")}</ul>` : "<p>No player characters.</p>",
     flags: { holocron: { newDay: summary } },
   } as never);
   return summary;

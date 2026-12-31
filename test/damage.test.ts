@@ -2,11 +2,27 @@ import { describe, expect, it } from "vitest";
 import { attackOutcome, damageFor, isCritical, knocksOut, marginText, takeDamage, type DamageRoll, type DamageTarget } from "../src/rules/damage.ts";
 
 // Mockup 2's sample cards: Battle Armor DR 2/Lightsabers (episode-vii armor table).
-const trooper: DamageTarget = { organic: true, armor: { name: "Battle Armor", dr: 2, bypass: "lightsabers" } };
-const droid: DamageTarget = { organic: false, armor: null };
-const unknown: DamageTarget = { organic: null, armor: null };
+const trooper: DamageTarget = { organic: true, reductions: [{ name: "Battle Armor", dr: 2, bypass: "lightsabers" }] };
+const droid: DamageTarget = { organic: false, reductions: [] };
+const unknown: DamageTarget = { organic: null, reductions: [] };
 const saber: DamageRoll = { total: 23, type: "Energy", group: "lightsabers", groupLabel: "Lightsabers", halfOnMiss: false };
 const grenade: DamageRoll = { total: 21, type: "Stun", group: "simple", groupLabel: "Simple Weapons", halfOnMiss: true };
+
+describe("several kinds of Damage Reduction (core rulebook, page 158)", () => {
+  const armor = { name: "Battle Armor", dr: 2, bypass: "lightsabers" }, own = { name: "Elite Trooper", dr: 5, bypass: "lightsabers" }, ion = { name: "Plating", dr: 9, bypass: "ion" };
+  const shot = (group: string): DamageRoll => ({ total: 20, type: "Energy", group, groupLabel: group === "ion" ? "Ion Weapons" : "Lightsabers", halfOnMiss: false });
+  it("do not add: the highest counts, in whichever order they come", () => {
+    for (const reductions of [[armor, own], [own, armor]]) expect(damageFor({ organic: true, reductions }, "hit", shot("rifles"))).toEqual({ n: 15, chips: [{ text: "Elite Trooper DR 5 (20 to 15)" }] });
+  });
+  it("the highest the weapon does not ignore counts", () => {
+    expect(damageFor({ organic: true, reductions: [armor, ion] }, "hit", shot("ion")).n).toBe(18);
+    expect(damageFor({ organic: true, reductions: [armor, ion] }, "hit", shot("rifles")).n).toBe(11);
+  });
+  it("all ignored: each is named and nothing comes off", () => {
+    expect(damageFor({ organic: true, reductions: [armor, own] }, "hit", shot("lightsabers"))).toEqual({ n: 20, chips: [{ text: "Elite Trooper DR 5: bypassed by lightsabers" }, { text: "Battle Armor DR 2: bypassed by lightsabers" }] });
+  });
+  it("one of 0, a class's at level 1, is not there", () => expect(damageFor({ organic: true, reductions: [{ ...own, dr: 0 }] }, "hit", shot("rifles"))).toEqual({ n: 20, chips: [] }));
+});
 
 describe("attack outcome (rulings.md, Combat)", () => {
   it("meeting the defense hits, one below misses", () => {

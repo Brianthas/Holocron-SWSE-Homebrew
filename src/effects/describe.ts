@@ -1,4 +1,5 @@
 import { ABILITY_LABELS, type AbilityKey } from "../config/abilities.ts";
+import { LEVEL_CLASSES } from "../config/classes.ts";
 import { SKILLS, type SkillKey } from "../config/skills.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import { DEFENSE_ABILITY, type DefenseKey } from "../rules/defenses.ts";
@@ -13,7 +14,7 @@ export interface ChangeLike { key: string; type: string; value: unknown; bonusTy
 
 const DEFENSE_TEXT: Record<string, string> = { reflex: "Reflex Defense", fortitude: "Fortitude Defense", will: "Will Defense" };
 const FIXED_TEXT: Record<string, string> = {
-  dt: "Damage Threshold", "hp.max": "HP", speed: "speed in feet", "healing.received": "healing received", forcePoints: "Force Points per day",
+  dt: "Damage Threshold", dr: "Damage Reduction", "hp.max": "HP", speed: "speed in feet", "healing.received": "healing received", forcePoints: "Force Points per day",
   secondWind: "Second Wind uses", "languages.int": "INT for languages", "slots.light": "Light slots", "slots.kit": "Kit slots",
 };
 export const FLAG_TEXT: Record<GrantFlag, string> = {
@@ -58,7 +59,9 @@ function amount(value: unknown): string {
   const half = /^floor\(@level \/ 2\)( - \d+)?$/.exec(text);
   if (half) return `+half level${half[1] ?? ""}`;
   const inClass = /^floor\(@levelIn\.(\w+) \/ 2\)$/.exec(text);
-  if (inClass) return `+half ${capital(inClass[1])} level`;
+  if (inClass) return `+half ${className(inClass[1])} level`;
+  const whole = /^@levelIn\.(\w+)$/.exec(text);
+  if (whole) return `+${className(whole[1])} level`;
   const least = /^max\(1, @scores\.(\w+)\.mod\)$/.exec(text);
   if (least) return `+${ability(least[1])} (at least 1)`;
   const score = /^@scores\.(\w+)\.value >= (\d+) \? (-\d+) : (-\d+)$/.exec(text);
@@ -66,7 +69,7 @@ function amount(value: unknown): string {
   return `+(${text})`;
 }
 
-const capital = (word = ""): string => word.charAt(0).toUpperCase() + word.slice(1);
+const className = (key = ""): string => LEVEL_CLASSES[key as keyof typeof LEVEL_CLASSES] ?? key;
 
 /** "CHA in place of WIS for Will Defense", "Use the Force in place of Persuasion (change a beast's Attitude)". */
 function swapText(kind: string, value: string, condition = ""): string {
@@ -94,7 +97,7 @@ export function describeChange(change: ChangeLike): string {
     const on = targetText(change.key);
     // Unarmed Stun: a die more at every fourth level of its class, from the second.
     const fourth = /^floor\(\(@levelIn\.(\w+) \+ 2\) \/ 4\)$/.exec(String(change.value));
-    if (fourth) return `+1 die of ${on ?? change.key}${when} from ${capital(fourth[1])} level 2, +2 from level 6, +3 from level 10`;
+    if (fourth) return `+1 die of ${on ?? change.key}${when} from ${className(fourth[1])} level 2, +2 from level 6, +3 from level 10`;
     if (Number.isNaN(n)) return `+${String(change.value)} ${on ?? change.key}${when}`;
     return `${n < 0 ? n : `+${n}`} ${Math.abs(n) === 1 ? "die" : "dice"} of ${on ?? change.key}${when}`;
   }

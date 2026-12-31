@@ -3,6 +3,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { LEVEL_CLASSES } from "../../../src/config/classes.ts";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
 import { CHOICE_TOKEN, extraDiceValue, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
 import { BANNED_TREES, REMOVED_POWERS } from "../rules.ts";
@@ -32,7 +33,7 @@ const ACTOR_KEYS = "_id,_key,effects,flags,folder,img,items,name,prototypeToken,
 const EFFECT_KEYS = "_id,_key,disabled,duration,flags,img,name,system,transfer,type";
 const CHANGE_KEYS = "bonusType,condition,key,phase,type,value";
 /** A bonus worked out from the character's level, its levels in one class, and its ability scores. Whether it gives a whole number is a test's business (convert.test.ts). */
-const FORMULA = /^(?=.*@)(?:[\d\s+\-*/().,?:>=]|floor|max|min|@level\b|@levelIn\.(?:agent|engineer|operative)\b|@scores\.(?:str|dex|con|int|wis|cha)\.(?:mod|value)\b)+$/;
+const FORMULA = new RegExp(String.raw`^(?=.*@)(?:[\d\s+\-*/().,?:>=]|floor|max|min|@level\b|@levelIn\.(?:${Object.keys(LEVEL_CLASSES).join("|")})\b|@scores\.(?:str|dex|con|int|wis|cha)\.(?:mod|value)\b)+$`);
 /** The effect type src/holocron.ts registers HolocronEffectModel for. */
 const EFFECT_TYPE = "base";
 

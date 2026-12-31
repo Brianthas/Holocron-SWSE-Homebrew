@@ -21,7 +21,31 @@
     "choiceList": "",
     "action": "Free Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "V1lRRz30IxMHEpxa",
+      "_key": "!items.effects!ExDa6hsLxRGGgf2R.V1lRRz30IxMHEpxa",
+      "name": "Hunter's Target",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "damage.all",
+            "type": "bonus",
+            "value": "@levelIn.bountyHunter",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "against your Hunter's Target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

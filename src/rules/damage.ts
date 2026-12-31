@@ -53,10 +53,15 @@ export interface DamageRoll { total: number; before?: number | undefined; type: 
 
 /**
  * What the card knows about a target. `organic` is null when the target has no statblock to say;
- * `armor` is its worn armor with damage reduction, if any. `bypass` is a weapon group key, blank
- * when nothing gets through (a DR written /-).
+ * `reductions` is each Damage Reduction it has: worn armor's, a class's, a creature's own.
  */
-export interface DamageTarget { organic: boolean | null; armor: { name: string; dr: number; bypass: string } | null }
+export interface DamageTarget { organic: boolean | null; reductions: readonly Reduction[] }
+
+/** A Damage Reduction and what gives it. `bypass` is the weapon group that ignores it, blank when none does (a DR written /-). */
+export interface Reduction { name: string; dr: number; bypass: string }
+
+/** Every Damage Reduction that takes something off, the highest first. */
+export const reductionsOf = (all: readonly Reduction[]): Reduction[] => all.filter((r) => r.dr > 0).sort((a, b) => b.dr - a.dr);
 
 export interface Chip { text: string; immune?: boolean }
 
@@ -67,8 +72,9 @@ const halve = (n: number) => Math.floor(n / 2);
  * half for a half-on-a-miss weapon) or a half chosen by hand, of the damage before the multiplier where a
  * critical was another target's, immunity by type ("Droids and all
  * other non-organic targets are immune to Stun Damage. Organic targets are immune to Ion Damage.",
- * episode-vii), then armor DR unless the weapon's group bypasses it. Halving comes before DR, and DR
- * applies to every type, Stun included (rulings.md, Combat).
+ * episode-vii), then Damage Reduction unless the weapon's group bypasses it: "When a character with multiple types of
+ * damage reduction takes damage, use whichever damage reduction value most benefits the character" (core rulebook, page
+ * 158). Halving comes before DR, and DR applies to every type, Stun included (rulings.md, Combat).
  */
 export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRoll): { n: number; chips: Chip[] } {
   let n = (outcome === "hit" || outcome === "miss") && roll.before !== undefined ? roll.before : roll.total;
@@ -86,15 +92,13 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
   }
   if (roll.type === "Stun" && target.organic === false) return { n: 0, chips: [...chips, { text: "Droid: immune to Stun", immune: true }] };
   if (roll.type === "Ion" && target.organic === true) return { n: 0, chips: [...chips, { text: "Organic: immune to Ion", immune: true }] };
-  const armor = target.armor;
-  if (armor && armor.dr > 0) {
-    if (armor.bypass && armor.bypass === roll.group) chips.push({ text: `${armor.name} DR ${armor.dr}: bypassed by ${roll.groupLabel.toLowerCase()}` });
-    else {
-      const after = Math.max(0, n - armor.dr);
-      chips.push({ text: `${armor.name} DR ${armor.dr} (${n} to ${after})` });
-      n = after;
-    }
-  }
+  const all = reductionsOf(target.reductions), bypassed = (r: Reduction) => Boolean(r.bypass) && r.bypass === roll.group;
+  const best = all.find((r) => !bypassed(r));
+  if (best) {
+    const after = Math.max(0, n - best.dr);
+    chips.push({ text: `${best.name} DR ${best.dr} (${n} to ${after})` });
+    n = after;
+  } else for (const r of all) chips.push({ text: `${r.name} DR ${r.dr}: bypassed by ${roll.groupLabel.toLowerCase()}` });
   return { n, chips };
 }
 

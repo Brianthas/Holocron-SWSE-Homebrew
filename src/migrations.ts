@@ -210,6 +210,29 @@ async function migrateAbilitiesAndSlots(): Promise<void> {
   }));
 }
 
+/**
+ * Migration 17: copies of the classes take the compendium's text while theirs is the printed one, with the passages the
+ * house rules replace; and copies of the classes and of Hunter's Target gain the bonuses they lacked.
+ */
+async function migrateClassFeatures(): Promise<void> {
+  type Effect = { name: string; toObject(): object };
+  const effectsOf = (item: unknown) => [...(item as { effects: Iterable<Effect> }).effects];
+  const targets = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Hunter's Target"] } as never) ?? [];
+  const now = new Map([...await game.packs?.get("holocron.classes")?.getDocuments() ?? [], ...targets].map((d) => [key(d as never), d as unknown as Item.Implementation] as const));
+  const description = (item: Item.Implementation) => (item.system as unknown as { description: string }).description;
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const from = item.type === "class" ? now.get(key(item)) : undefined;
+    return from && description(item).includes("<b>Defense Bonuses</b>") ? [{ _id: item.id, system: { description: description(from) } }] : [];
+  }));
+  for (const items of itemCollections()) {
+    for (const item of items) {
+      const from = now.get(key(item)), has = new Set(effectsOf(item).map((e) => e.name));
+      const missing = from ? effectsOf(from).filter((e) => !has.has(e.name)) : [];
+      if (missing.length) await item.createEmbeddedDocuments("ActiveEffect", missing.map((e) => e.toObject()) as never);
+    }
+  }
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -228,6 +251,7 @@ const MIGRATIONS: Migration[] = [
   { version: 14, label: "bursts of weapons", run: migrateBursts },
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
+  { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

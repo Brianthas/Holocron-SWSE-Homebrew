@@ -2,6 +2,7 @@ import { accentOf, applyAccent } from "../appearance.ts";
 import { dialogWindow } from "../apps/window.ts";
 import { isStatted } from "../data/actor/kinds.ts";
 import { addItem } from "./add-item.ts";
+import { giveTyping, holdTyping, reportTyping } from "./typing.ts";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 export const ITEM_TEMPLATES = "systems/holocron/templates/item";
@@ -96,10 +97,22 @@ export abstract class HolocronItemSheet extends HandlebarsApplicationMixin(found
     });
   }
 
+  /** A redraw keeps what is being typed (typing.ts). */
+  override _preSyncPartState(partId: string, newElement: HTMLElement, priorElement: HTMLElement, state: object): void {
+    super._preSyncPartState(partId, newElement as never, priorElement as never, state as never);
+    holdTyping(priorElement, state);
+  }
+
+  override _syncPartState(partId: string, newElement: HTMLElement, priorElement: HTMLElement, state: object): void {
+    super._syncPartState(partId, newElement as never, priorElement as never, state as never);
+    giveTyping(newElement, state);
+  }
+
   /** What the window says follows the character, so its changes redraw this window too. */
   override async _onFirstRender(context: object, options: object): Promise<void> {
     await super._onFirstRender(context as never, options as never);
     if (this.owner) (this.owner.apps as Record<string, unknown>)[this.id] = this;
+    reportTyping(this.element);
     this.element.addEventListener("change", (event) => {
       if (this.isEditable) void this.saveField(event.target as HTMLInputElement);
     });

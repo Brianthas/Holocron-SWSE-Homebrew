@@ -55,7 +55,7 @@ describe("an attack at a square (episode-vii, Weapons; the errata to page 155)",
     expect(isCritical(20, 20, [])).toBe(true);
   });
   it("a missed square deals nothing, though the weapon deals half on a miss", () => {
-    const roll = { total: 21, type: "Energy", group: "simple", groupLabel: "Simple Weapons", halfOnMiss: true }, target = { organic: true, armor: null };
+    const roll = { total: 21, type: "Energy", group: "simple", groupLabel: "Simple Weapons", halfOnMiss: true }, target = { organic: true, reductions: [] };
     expect(damageFor(target, "wide", roll)).toEqual({ n: 0, chips: [{ text: "Missed the area: no damage" }] });
     expect(damageFor(target, "miss", roll).n).toBe(10);
   });

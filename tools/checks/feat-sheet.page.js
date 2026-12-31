@@ -229,14 +229,14 @@ enter(stanceSheet, '[data-field="system.action"]', "");
 await until(() => !play().some((r) => r.startsWith("Dueling Stance")));
 const made = play();
 enter(stanceSheet, '[data-field="system.action"]', "2 Swift Actions");
-await until(() => play().includes("Dueling Stance 2 Swift Use"));
+await until(() => play().includes("Dueling Stance 2 Swift Send to chat"));
 const twoSwift = play();
 enter(stanceSheet, '[data-field="system.action"]', "Reaction");
-await until(() => play().includes("Dueling Stance Reaction Use"));
+await until(() => play().includes("Dueling Stance Reaction Send to chat"));
 await stanceSheet.close();
 check("Play lists only what is used, each with its action and a Use button; Talents & Feats lists every one; Passive in the edit view takes it off Play",
-  usable.join() === "Dueling Stance Reaction Use" && listed === actor.items.filter((i) => ["talent", "feat"].includes(i.type)).length && offeredActions[0] === "Passive" && offeredActions.includes("No Action")
-  && made.length === 0 && twoSwift.join() === "Dueling Stance 2 Swift Use", { usable, listed, offeredActions, made, twoSwift });
+  usable.join() === "Dueling Stance Reaction Send to chat" && listed === actor.items.filter((i) => ["talent", "feat"].includes(i.type)).length && offeredActions[0] === "Passive" && offeredActions.includes("No Action")
+  && made.length === 0 && twoSwift.join() === "Dueling Stance 2 Swift Send to chat", { usable, listed, offeredActions, made, twoSwift });
 
 // The edit view writes the effect the totals read.
 const tough = item("Toughness");

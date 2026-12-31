@@ -72,21 +72,21 @@ const hold = (states) => duelist.updateEmbeddedDocuments("Item", Object.entries(
 const add = async (pack, name, system = {}) => { const doc = await fromPack(pack, name); Object.assign(doc.system, system); return duelist.createEmbeddedDocuments("Item", [doc]); };
 
 const bare = { text: text(), first: options("first"), second: options("second"), disabled: button().disabled };
-check("nothing in hands: Unarmed alone, one attack, and it cannot start", same(bare, { text: "One attack: it needs a second weapon or Double Attack", first: ["[Unarmed]"], second: ["[None]"], disabled: true }), bare);
+check("nothing in hands: Unarmed alone, one attack, and it cannot start", same(bare, { text: "One attack: it needs a second weapon in hands or Double Attack", first: ["[Unarmed]"], second: ["[None]"], disabled: true }), bare);
 
 await hold({ "Lightsaber": "hands", "Shotosaber": "hands" });
 const pair = { text: await says("2 attacks at -8"), first: options("first"), second: options("second"), extra: select("extra") !== null };
 check("Lightsaber and Shotosaber in hands are picked by themselves: 2 attacks at -8, and no Extra attacks picker", same(pair,
   { text: "2 attacks at -8", first: ["[Lightsaber]", "Shotosaber", "Unarmed"], second: ["[Shotosaber]", "None"], extra: false }), pair);
 await pick("first", "Unarmed");
-const bareFist = [await says("One attack: it needs a second weapon or Double Attack"), options("second")];
+const bareFist = [await says("One attack: it needs a second weapon in hands or Double Attack"), options("second")];
 await pick("first", "Lightsaber");
 await says("2 attacks at -8");
 await add("equipment", "Power Gloves", { worn: true });
 await until(() => options("second").includes("Unarmed"));
 const gloved = options("second");
 check("Unarmed goes with a weapon only in gloves: no second weapon beside a bare fist, and Unarmed offered beside the Lightsaber with Power Gloves worn",
-  same(bareFist, ["One attack: it needs a second weapon or Double Attack", ["[None]"]]) && same(gloved, ["[Shotosaber]", "Unarmed", "None"]), { bareFist, gloved });
+  same(bareFist, ["One attack: it needs a second weapon in hands or Double Attack", ["[None]"]]) && same(gloved, ["[Shotosaber]", "Unarmed", "None"]), { bareFist, gloved });
 
 await add("feats", "Dual Weapon Mastery I");
 const mastery = await says("2 attacks at -3");
@@ -100,8 +100,8 @@ const flag = (await posted).getFlag("holocron", "attack");
 check("the Shotosaber's Attack button rolls at -2, with the full attack named in the roll", flag.bonus === -2 && flag.formula.includes("- 3[Full Attack]"), { bonus: flag.bonus, formula: flag.formula });
 
 await hold({ "Shotosaber": "carried" });
-const away = [await says("One attack: it needs a second weapon or Double Attack"), active().length, await shows(["-2", "-2", "-2", "-2"]), button().disabled];
-check("the Shotosaber put away mid-turn: the penalty stays, and the switch can still end it", same(away, ["One attack: it needs a second weapon or Double Attack", 1, ["-2", "-2", "-2", "-2"], false]), away);
+const away = [await says("One attack: it needs a second weapon in hands or Double Attack"), active().length, await shows(["-2", "-2", "-2", "-2"]), button().disabled];
+check("the Shotosaber put away mid-turn: the penalty stays, and the switch can still end it", same(away, ["One attack: it needs a second weapon in hands or Double Attack", 1, ["-2", "-2", "-2", "-2"], false]), away);
 await press(false);
 check("ended, the attacks are +1 again", same(await shows(["+1", "+1", "+1", "+1"]), ["+1", "+1", "+1", "+1"]), attacks());
 
@@ -114,7 +114,7 @@ await pick("second", "None");
 await until(() => active().length === 0);
 const none = [text(), active().length, await shows(["+1", "+1", "+1", "+1"])];
 check("picking Unarmed second while it is on makes it -5; picking None ends it", same(punched, ["2 attacks at -5", ["-4", "-4", "-4", "-4"]])
-  && same(none, ["One attack: it needs a second weapon or Double Attack", 0, ["+1", "+1", "+1", "+1"]]), { punched, none });
+  && same(none, ["One attack: it needs a second weapon in hands or Double Attack", 0, ["+1", "+1", "+1", "+1"]]), { punched, none });
 await pick("second", "Shotosaber");
 await pick("first", "Shotosaber");
 const swapped = [options("first"), options("second")];

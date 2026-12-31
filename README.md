@@ -63,7 +63,10 @@ npm run verify:swaps    # abilities and skills that stand in for others: the she
 npm run verify:species-feats # what a species gives besides its size, dropped on the sheet from the compendium
 npm run verify:npc      # the NPC sheet, driven through its own controls: a boss with class levels, a beast, a squad of three, a companion
 npm run verify:dying    # a Dying character's rolls, on the character sheet, an NPC's token and with dice rolled at the table
+npm run verify:session  # Rest, New Day, powers used, double clicks, levels added and removed, skill pins, token names, Add in the browser
 npm run verify:class-abilities # the free class ability's slot, the others from a talent slot, and what they add by class level
+npm run verify:class-features # Trusty Sidearm, Familiar Foe, Hunter's Target, the Elite Trooper's Damage Reduction, and Exceptional Skill's die
+npm run verify:sheet-editing # text half typed when a sheet redraws, tabs from the keyboard, the biography, budgets overspent, an NPC made a droid
 ```
 
 `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `npm run packs:build` run in

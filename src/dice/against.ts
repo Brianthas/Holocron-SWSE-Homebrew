@@ -5,6 +5,7 @@ import { versus, type Breakdown } from "../rules/modifiers.ts";
 import { attackOn, conditionsOf } from "../rules/conditions.ts";
 import { castStart } from "./buffs.ts";
 import type { PowerFlag } from "./force.ts";
+import { payPoint } from "./points.ts";
 
 /**
  * What counts between two particular creatures: bonuses whose condition names one (Prescience,
@@ -110,14 +111,9 @@ export async function extendDenial(message: ChatMessage.Implementation): Promise
   const flag = message.getFlag("holocron", "power") as PowerFlag | undefined;
   const caster = message.speakerActor as Actor.Implementation | null;
   if (!flag || !caster || !denialExtends(message, flag)) return;
-  const left = (caster.system as CharacterModel).forcePoints.value;
-  if (left < 1) {
-    ui.notifications?.warn(`${caster.name} has no Force Points left.`);
-    return;
-  }
+  if (!(await payPoint(caster))) return;
   await denialFrom(caster, message)?.update({ duration: durationOf(2) } as never);
   await message.update({ "flags.holocron.power.extended": true } as never);
-  await caster.update({ system: { forcePoints: { value: left - 1 } } } as never);
 }
 
 /** After a reroll: a check that no longer meets the target's Defense takes its unused denial with it. */

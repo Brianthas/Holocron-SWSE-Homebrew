@@ -15,6 +15,8 @@ const GRAMMAR: RegExp[] = [
   new RegExp(`^ability\\.(${alternatives(ABILITIES)})$`),
   /^defense\.(reflex|fortitude|will)$/,
   /^dt$/,
+  // Damage Reduction of its own: it does not add to another (rules/damage.ts).
+  /^dr$/,
   /^hp\.max$/,
   new RegExp(`^skill\\.(all|${alternatives(SKILL_KEYS)})$`),
   new RegExp(`^(attack|damage)\\.(?:opportunity\\.)?(all|melee|ranged|unarmed|group\\.(${alternatives(WEAPON_GROUP_KEYS)}))$`),

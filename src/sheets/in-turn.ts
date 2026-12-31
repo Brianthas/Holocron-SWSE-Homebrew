@@ -11,3 +11,19 @@ export function inTurn(doc: object, change: () => Promise<unknown>): Promise<voi
   last.set(doc, run.catch(() => undefined));
   return run;
 }
+
+const busy = new WeakSet<object>();
+
+/**
+ * Runs `use` unless one for the same document is still under way: a double click on something that is
+ * spent once would otherwise roll twice from the same stored values.
+ */
+export async function unlessBusy<T>(doc: object, use: () => Promise<T>): Promise<T | null> {
+  if (busy.has(doc)) return null;
+  busy.add(doc);
+  try {
+    return await use();
+  } finally {
+    busy.delete(doc);
+  }
+}

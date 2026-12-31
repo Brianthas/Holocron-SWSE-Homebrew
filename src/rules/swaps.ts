@@ -33,10 +33,11 @@ export function reflexTerm(own: Term, others: readonly Term[], denied: boolean):
  * of your Initiative modifier"). Of the replaced skill's own terms its penalties still apply, armor's among
  * them (rulings.md), except its ability's, which is replaced, and one the other skill's modifier already has.
  */
-export function standIn(skillLabel: string, source: string, skill: Breakdown, replaced: { skill: Breakdown; ability: string }): Breakdown {
+export function standIn(key: string, skillLabel: string, source: string, skill: Breakdown, replaced: { skill: Breakdown; ability: string }): Breakdown {
   const penalties = (list: readonly Modifier[], had: readonly Modifier[]) =>
     list.filter((m) => m.value < 0 && m.label !== replaced.ability && !had.some((h) => h.label === m.label && h.value === m.value));
   return {
+    standsIn: key,
     ...total([untyped(`${skillLabel} (${source})`, skill.total), ...penalties(replaced.skill.applied, skill.applied)]),
     situational: [...skill.situational, ...penalties(replaced.skill.situational, skill.situational)],
   };

@@ -191,6 +191,8 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   #traitQ = "";
   #showDenied = false;
   #speciesGroup: "rarity" | "size" = "rarity";
+  /** An Add under way, so a double click adds one. */
+  #adding = false;
   /** The input to give focus back to after a render, by name. */
   #refocus: string | null = null;
 
@@ -261,7 +263,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     // A slot and a species take one pick, so the button abandons it; the add-many modes keep what was added (mockup 3).
     const banner = slot && this.#actor ? `Filling ${this.#actor.name}'s level ${slot.level} ${SLOT_KIND_LABELS[slot.kind].toLowerCase()}. Pick one and press Add.`
       : onTargetTab && this.#actor && target === "species" ? `Choosing ${this.#actor.name}'s species. Pick one and press Add.`
-      : onTargetTab && this.#actor ? `Adding to ${this.#actor.name}'s ${TARGET_NOUN[target]}${this.#installed ? ", installed" : ""}. Add as many as you like, then press Done.` : null;
+      : onTargetTab && this.#actor ? `Adding to ${this.#actor.name}'s ${TARGET_NOUN[target]}${this.#installed && target === "droid" ? ", installed" : ""}. Add as many as you like, then press Done.` : null;
     return Object.assign(context, {
       data, tab: this.#tab, forceSub: this.#forceSub, equipSub: this.#equipSub,
       tabs: (Object.keys(TAB_LABELS) as Tab[]).map((t) => ({ id: t, label: TAB_LABELS[t], active: t === this.#tab })),
@@ -532,7 +534,7 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     await this.render();
   }
 
-  /** A segmented switch: Force type, equipment type, order, species grouping. */
+  /** A segmented switch: Force type, equipment type, order, species grouping. Add follows the type switched to. */
   static async #seg(this: CompendiumBrowser, _event: PointerEvent, target: HTMLElement): Promise<void> {
     const key = target.dataset["key"];
     const value = target.dataset["value"] ?? "";
@@ -540,7 +542,10 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
     else if (key === "equipSub") this.#equipSub = value as EquipSub;
     else if (key === "order") this.#order = value as "tree" | "name";
     else if (key === "speciesGroup") this.#speciesGroup = value as "rarity" | "size";
-    if (key === "forceSub" || key === "equipSub") { this.#sources.clear(); this.#q = ""; }
+    if (key === "forceSub" || key === "equipSub") {
+      this.#sources.clear(); this.#q = "";
+      if (this.#target && TARGET_TAB[this.#target] === this.#tab) this.#target = value as ForceSub | EquipSub;
+    }
     await this.render();
   }
 
@@ -568,13 +573,25 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static async #add(this: CompendiumBrowser, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    if (this.#adding) return;
+    this.#adding = true;
+    try {
+      await this.#addRow(target.dataset["uuid"] ?? "");
+    } finally {
+      this.#adding = false;
+    }
+  }
+
+  async #addRow(uuid: string): Promise<void> {
     const actor = this.#actor;
     if (!actor?.isOwner) return;
-    const source = await fromUuid(target.dataset["uuid"] ?? "") as Item.Implementation | null;
+    const source = await fromUuid(uuid) as Item.Implementation | null;
     if (!source) return;
     const slot = this.#slot;
     const added = await addItem(actor, source, slot ? { level: slot.level, kind: slot.kind } : undefined, this.#installed && source.type === "droidSystem" ? { installed: true } : {});
-    if (added) ui.notifications?.info(`${source.name} added to ${actor.name}.`);
+    // Its choice was cancelled, or it has none to offer: the list stays, to pick another.
+    if (!added) return;
+    ui.notifications?.info(`${source.name} added to ${actor.name}.`);
     // A slot and a species are one pick (mockup 3); the other targets add as many as wanted.
     if (slot || this.#target === "species") await this.close();
     else await this.render({ parts: ["results"] });
