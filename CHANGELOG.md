@@ -6,7 +6,13 @@
   is a button on the GM's Actors sidebar. Both ask first.
 - A character's Force power uses a ready copy when it is rolled, as an NPC's does. With none ready it says so and does not
   roll. The dots on the Force tab still set it by hand.
+- A rest ends temporary hit points.
+- A new level is taken on a rest: hit points, Force Points, Second Wind and Force powers are full. A level removed takes the hit
+  points past the new maximum.
 - A new level gives a Destiny Point, up to the maximum. Characters made before this keep the number they have.
+- A button under Destiny Points turns one into 3 pooled Force Points.
+- Feats, talents, Force powers, techniques and secrets that do nothing without a Condition Track are marked "Does nothing" in the
+  compendium browser, and their windows say so.
 - Removing a level lists the feats, talents and powers taken at it, and removes or keeps them. Kept, they fill the same
   slots when the level is taken again.
 - Class features that add numbers do so: the Gunslinger's Trusty Sidearm, with any ranged weapon; the Bounty Hunter's Familiar

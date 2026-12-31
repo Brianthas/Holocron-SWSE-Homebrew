@@ -1,14 +1,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { AUTOMATED } from "../src/config/automated.ts";
+import { AUTOMATED, doesNothing } from "../src/config/automated.ts";
 import { describeChange } from "../src/effects/describe.ts";
 import { isChoiceSelector, isSelector, isSwap } from "../src/effects/selectors.ts";
 import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, swapOptions, targetGroups, targetIsValue, type ChangeKind } from "../src/effects/targets.ts";
 import { requirements, requirementState, unmet, withChoice, type PrereqCharacter, type PrereqNode } from "../src/rules/prerequisites.ts";
 
-interface Doc { name: string; type: string; system: { tree?: string; prerequisite: { nodes: PrereqNode | null } }; effects: { system: { changes: { key: string; type: string; value: unknown }[] } }[] }
+interface Doc { name: string; type: string; system: { description?: string; tree?: string; prerequisite: { nodes: PrereqNode | null } }; effects: { system: { changes: { key: string; type: string; value: unknown }[] } }[] }
 const read = (pack: string): Doc[] => readdirSync(`packs/_source/${pack}`).map((f) => JSON.parse(readFileSync(`packs/_source/${pack}/${f}`, "utf8")) as Doc);
-const packs = { feat: read("feats"), talent: read("talents") };
+const packs = { feat: read("feats"), talent: read("talents"), forcePower: read("force-powers"), feature: [...read("force-techniques"), ...read("force-secrets"), ...read("force-regimens")] };
 const nodes = (type: "feat" | "talent", name: string): PrereqNode => {
   const found = packs[type].find((d) => d.name === name)?.system.prerequisite.nodes;
   if (!found) throw new Error(`no prerequisite on ${name}`);
@@ -149,10 +149,22 @@ describe("the bonus editor", () => {
 });
 
 describe("what the system does", () => {
-  it("names only feats and talents the compendiums hold, under the right type", () => {
-    for (const type of ["feat", "talent"] as const) {
+  const types = ["feat", "talent", "forcePower", "feature"] as const;
+  it("names only what the compendiums hold, under the right type", () => {
+    for (const type of types) {
       const names = new Set(packs[type].map((d) => d.name));
       expect(Object.keys(AUTOMATED[type]).filter((n) => !names.has(n))).toEqual([]);
     }
+  });
+  it("says there is no Condition Track only of what is about it, every item of that name included, and of none that carries a bonus", () => {
+    const about = /Condition Track|Recover Action|Damage Threshold/i, bases = /Resilience|Debilitating Shot|Adept Negotiator/;
+    const said = types.flatMap((type) => packs[type].filter((d) => AUTOMATED[type][d.name]?.includes("Condition Track")));
+    expect(said.length).toBeGreaterThan(60);
+    expect(said.filter((d) => d.effects.length || !(about.test(d.system.description ?? "") || bases.test(d.system.description ?? ""))).map((d) => d.name)).toEqual([]);
+  });
+  it("does not say it of what still works without the track", () => {
+    const works: [string, string][] = [["forcePower", "Force Lightning"], ["forcePower", "Vital Transfer"], ["talent", "Weakening Strike"], ["talent", "Jedi Healer"], ["talent", "Bolster Ally"], ["talent", "Ruthless"], ["talent", "Power Surge"], ["feat", "Burst of Speed"], ["feat", "Stay Up"]];
+    expect(works.filter(([type, name]) => doesNothing(type, name))).toEqual([]);
+    expect([doesNothing("talent", "Stunning Strike"), doesNothing("talent", "Counterpunch"), doesNothing("talent", "Soresu"), doesNothing("feat", "Stunning Strike")]).toEqual([true, true, false, false]);
   });
 });

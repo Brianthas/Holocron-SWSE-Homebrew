@@ -150,6 +150,34 @@ const badge = text(`.result-row[data-uuid="${moveUuid}"] .badge`);
 check("Browse powers opens Force with a banner; Add twice gives Move Object 2 copies and the 'Known, 2 copies' badge", text(".cb-tab.active") === "Force"
   && banner.startsWith("Adding to Browser Probe's Force powers") && moveObject?.system.copies === 2 && badge === "Known, 2 copies", { banner, copies: moveObject?.system.copies, badge });
 
+// What has nothing left without a Condition Track is marked before it is taken, and says so when opened.
+{
+  const look = async (q) => {
+    await type("q", q);
+    const row = [...el().querySelectorAll(".result-row")].find((r) => r.querySelector(".rname").textContent.trim() === q);
+    return row?.querySelector(".badge.warn")?.textContent.trim() ?? "";
+  };
+  const opened = async (q) => {
+    await look(q);
+    await click('.result-row .rname');
+    return text('.result-row [data-block="automated"]') ?? "";
+  };
+  const power = { stun: await look("Force Stun"), lightning: await look("Force Lightning"), says: await opened("Force Stun") };
+  await click('[data-action="seg"][data-key="forceSub"][data-value="secrets"]');
+  const secret = { badge: await look("Debilitating Power"), other: await look("Distant Power"), says: await opened("Debilitating Power") };
+  await click('[data-action="showTab"][data-tab="talents"]');
+  const talent = { badge: await look("Stunning Strike"), other: await look("Melee Smash"), says: await opened("Stunning Strike") };
+  await click('[data-action="showTab"][data-tab="feats"]');
+  const feat = { badge: await look("Shake It Off"), other: await look("Toughness"), says: await opened("Shake It Off") };
+  await type("q", "");
+  await click('[data-action="showTab"][data-tab="force"]');
+  await click('[data-action="seg"][data-key="forceSub"][data-value="powers"]');
+  await type("q", "");
+  const said = "What the system does Does nothing: there is no Condition Track.";
+  check("a power, secret, talent and feat with nothing left are marked 'Does nothing' and say why when opened; ones that work are not",
+    power.stun === "Does nothing" && !power.lightning && [power, secret, talent, feat].every((x) => x.says === said) && [secret, talent, feat].every((x) => x.badge === "Does nothing" && !x.other), { power, secret, talent, feat });
+}
+
 await tick("source", "Telekinetic");
 const teleRows = [...el().querySelectorAll(".result-row")].map((r) => [...r.querySelectorAll(".tag")].map((t) => t.textContent));
 check("the Telekinetic descriptor leaves only Telekinetic powers", teleRows.length > 0 && teleRows.every((tags) => tags.includes("Telekinetic")), { rows: teleRows.length });

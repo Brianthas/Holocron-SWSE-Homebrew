@@ -23,6 +23,15 @@ async function spend(actor: Actor.Implementation, pools: readonly ("forcePoints"
 /** Spends a Force Point: one of the day's first, since a rest brings those back, then a pooled one. */
 export const spendForce = (actor: Actor.Implementation): Promise<boolean> => spend(actor, ["forcePoints", "pooledForce"]);
 
+/** Whether a Destiny Point can be pooled: there is one, and room for more than the pool holds. */
+export const canPool = ({ destiny, pooledForce, pooledForceMax }: CharacterModel): boolean => destiny.value > 0 && pooledForce.value < pooledForceMax;
+
+/** "Turn 1 Destiny Point into 3 Force Points", pooled: "The maximum of Force Points you can pool this way cannot exceed 3" (episode-vii, Destiny Points). */
+export const poolDestiny = (actor: Actor.Implementation): Promise<void> => inTurn(actor, async () => {
+  const s = statsOf(actor);
+  if (canPool(s)) await actor.update({ system: { destiny: { value: s.destiny.value - 1 }, pooledForce: { value: s.pooledForceMax } } } as never);
+});
+
 /** Spends a Force or Destiny Point for a card's option, or says there is none and gives false. */
 export async function payPoint(actor: Actor.Implementation, point: "force" | "destiny" = "force"): Promise<boolean> {
   if (await (point === "force" ? spendForce(actor) : spend(actor, ["destiny"]))) return true;

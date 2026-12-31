@@ -82,10 +82,10 @@ try {
 
   // Rest: asks, does nothing when cancelled, and restores everything.
   {
-    await probe.update({ system: { hp: { value: 5 }, forcePoints: { value: 0 }, secondWind: { value: 0 } } });
+    await probe.update({ system: { hp: { value: 5, temp: 7 }, forcePoints: { value: 0 }, secondWind: { value: 0 } } });
     await named("Move Object").update({ "system.ready": 0 });
     await sheet.render();
-    const now = () => ({ hp: s().hp.value, force: s().forcePoints.value, wind: s().secondWind.value, move: named("Move Object").system.ready });
+    const now = () => ({ hp: s().hp.value, temp: s().hp.temp, force: s().forcePoints.value, wind: s().secondWind.value, move: named("Move Object").system.ready });
     press('[data-action="rest"]');
     const asked = squash(await until(dialog, 1500));
     await answer("no");
@@ -96,8 +96,8 @@ try {
     await answer("yes");
     await until(() => now().move === 2, 2000);
     const rested = now();
-    check("Rest on the sheet asks first; cancelled it changes nothing, and confirmed it restores hit points, Force Points, Second Wind and powers",
-      asked.includes("Session Probe takes a long rest") && Object.values(cancelled).join() === "5,0,0,0" && rested.hp === probe.system.hpMax.total && rested.force === 2 && rested.wind === 1 && rested.move === 2, { asked, cancelled, rested });
+    check("Rest on the sheet asks first; cancelled it changes nothing, and confirmed it restores hit points, Force Points, Second Wind and powers and ends temporary hit points",
+      asked.includes("Session Probe takes a long rest") && Object.values(cancelled).join() === "5,7,0,0,0" && rested.hp === probe.system.hpMax.total && rested.temp === 0 && rested.force === 2 && rested.wind === 1 && rested.move === 2, { asked, cancelled, rested });
     await dead.sheet.render({ force: true });
     check("a dead character has no Rest button", Boolean(q('[data-action="rest"]')) && !dead.sheet.element.querySelector('[data-action="rest"]') && dead.system.hpState === "dead", { state: dead.system.hpState });
     await dead.sheet.close();
@@ -215,6 +215,20 @@ try {
     };
     const spent = [await spend(1, 1), await spend(0, 1), await spend(0, 0)];
     check("a Force Point comes off the day's first, then off the pooled ones, and with neither there is none to spend", spent[0] === "2d20kh,0,1" && spent[1] === "2d20kh,0,0" && !spent[2].startsWith("2d20"), { spent });
+
+    // A Destiny Point into three pooled Force Points: twice clicked it takes one, and it is off with none or a full pool.
+    const pool = async (destiny, pooled, clicks) => {
+      await probe.update({ system: { destiny: { value: destiny }, pooledForce: { value: pooled } } });
+      await sheet.render();
+      const off = q('[data-action="poolDestiny"]').disabled;
+      for (let n = 0; n < clicks; n++) press('[data-action="poolDestiny"]');
+      await settle();
+      return [off, s().destiny.value, s().pooledForce.value].join();
+    };
+    const pooled = [await pool(2, 0, 2), await pool(1, 2, 1), await pool(1, 3, 1), await pool(0, 0, 1)];
+    check("1 Destiny Point becomes 3 pooled Force Points, never more than 3, and once for a double click; with none left or 3 pooled the button is off",
+      pooled.join(" ") === "false,1,3 false,0,3 true,1,3 true,0,0", { pooled });
+    await probe.update({ system: { pooledForce: { value: 0 } } });
   }
 
   // A level gives a Destiny Point, and takes it back when removed.
@@ -249,6 +263,49 @@ try {
     seen.push(s().destiny.value);
     await sheet.render();
     check("level 3 gives a Destiny Point, level 4 none past the maximum of 2; level 4 removed takes none and level 3 its own; a level with no picks asks nothing", seen.join() === "1,2,2,1" && s().progression.length === 2 && !dialogs().length, { seen, levels: s().progression.length, asked: dialogs().length });
+
+    // A level is taken on a rest: full hit points, with what its picks add once the sheet is locked. A dead character's stays dead.
+    {
+      // Two levels at CON 12: 30 + 1, 6 + 1. A third at the average, 6 + 1: 45. At CON 14 three levels have 48 and two have 40.
+      const hp = () => [s().hp.value, probe.system.hpMax.total].join(" of ");
+      const lock = async () => { await mode("play"); await settle(); return hp(); };
+      await named("Move Object").update({ "system.ready": 0 });
+      await probe.update({ system: { hp: { value: 3, temp: 4 }, forcePoints: { value: 0 } } });
+      await levelUp();
+      const taken = { hp: hp(), temp: s().hp.temp, force: s().forcePoints.value, ready: named("Move Object").system.ready };
+      await probe.update({ system: { abilities: { con: { base: 14 } } } });
+      const picked = hp(), locked = await lock();
+      await probe.update({ system: { hp: { value: 9 } } });
+      await mode("edit");
+      const hurt = await lock();
+      await mode("edit");
+      await probe.update({ system: { hp: { value: probe.system.hpMax.total } } });
+      const remove = async () => {
+        const levels = s().progression.length;
+        await sheet.render();
+        press(`[data-action="removeLevel"][data-level="${levels}"]`);
+        await until(() => s().progression.length === levels - 1);
+        await settle();
+        return hp();
+      };
+      const removed = await remove();
+      await probe.update({ system: { hp: { value: 5 } } });
+      await levelUp();
+      await probe.update({ system: { hp: { value: 6 } } });
+      const before = hp(), hurtFirst = await lock();
+      await mode("edit");
+      await probe.update({ system: { hp: { value: -500 } } });
+      await levelUp();
+      const dead = [s().hp.value, probe.system.hpState].join();
+      await remove();
+      await remove();
+      await probe.update({ system: { abilities: { con: { base: 12 } }, hp: { value: 10 } } });
+      await sheet.render();
+      check("a level taken gives full hit points, Force Points and powers and ends temporary hit points; a pick that raises the maximum counts when the sheet is locked",
+        taken.hp === "45 of 45" && taken.temp === 0 && taken.force === 2 && taken.ready === 2 && picked === "45 of 48" && locked === "48 of 48", { taken, picked, locked });
+      check("damage taken after a level is not healed by locking the sheet, a level removed takes the hit points past the maximum, and a dead character's new level leaves it dead",
+        hurt === "9 of 48" && removed === "40 of 40" && before === hurtFirst && hurtFirst.startsWith("6 of ") && dead === "-500,dead", { hurt, removed, before, hurtFirst, dead });
+    }
 
     // Removing a level lists what was taken at it.
     const items = () => ["Move Object", "Surge", "Quick Draw", "Dueling Stance", "Lightsaber Defense", "Force Sensitivity"].filter(named).join();

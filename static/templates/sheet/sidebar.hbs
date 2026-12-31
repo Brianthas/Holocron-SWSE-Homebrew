@@ -55,6 +55,7 @@
       <div class="row"><span {{#if (eq key "forcePoints")}}data-tooltip-html="{{@root.forcePointsTooltip}}"{{/if}}>{{label}}</span><span class="pip-count total">{{value}} / {{max}}</span></div>
       <span class="pips">{{#each pips}}<button type="button" class="pip{{#if on}} on{{/if}}" data-action="pip" data-resource="{{../key}}" data-index="{{index}}"
         aria-label="{{#if on}}Spend{{else}}Restore{{/if}} one" {{#unless @root.editable}}disabled{{/unless}}></button>{{/each}}</span>
+      {{#if pool}}<button type="button" class="btn" data-action="poolDestiny" data-tooltip="Spends 1 Destiny Point and fills Pooled FP to 3, the most it holds" {{#if pool.off}}disabled{{/if}}>1 into 3 Force Points</button>{{/if}}
     </div>
     {{/each}}
   </div>

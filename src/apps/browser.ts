@@ -1,3 +1,4 @@
+import { doesNothing } from "../config/automated.ts";
 import { DROID_DEGREES, DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { classAbilityTree, FORCE_SENSITIVITY_TREES } from "../config/talents.ts";
@@ -68,6 +69,8 @@ type RowKind = BrowseTarget | "feats" | "talents";
 const SLOT_ROWS: Record<SlotKind, RowKind> = {
   speciesFeat: "feats", feat: "feats", classFeat: "feats", talent: "talents", ability: "talents", power: "powers", technique: "techniques", secret: "secrets",
 };
+/** The item type of the rows that can be marked "Does nothing". */
+const ROW_TYPE: Partial<Record<RowKind, string>> = { feats: "feat", talents: "talent", powers: "forcePower", techniques: "feature", secrets: "feature" };
 const ROW_TAB: Record<RowKind, Tab> = { ...TARGET_TAB, feats: "feats", talents: "talents" };
 /** Species rarity groups, in order (the species rarity page); droids are their own group (Bryan). */
 const RARITY_GROUPS: [string, string][] = [["common", "Common"], ["rare", "Rare"], ["droid", "Droids"], ["", "Not on the rarity page"], ["denied", "Denied (GM)"]];
@@ -351,9 +354,9 @@ export class CompendiumBrowser extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   #row(r: Row, extra: { tags?: string[]; cost?: string; costTitle?: string; badges?: { cls: string; text: string }[]; line?: string; kind?: RowKind; addable?: boolean }): RowView {
-    const open = this.#opened.has(r.uuid);
+    const open = this.#opened.has(r.uuid), idle = doesNothing((extra.kind && ROW_TYPE[extra.kind]) ?? "", r.name);
     return {
-      uuid: r.uuid, name: r.name, img: r.img, sheet: extra.kind === "weapons", tags: extra.tags ?? [], cost: extra.cost ?? "", costTitle: extra.costTitle ?? "", badges: extra.badges ?? [], line: extra.line ?? "",
+      uuid: r.uuid, name: r.name, img: r.img, sheet: extra.kind === "weapons", tags: extra.tags ?? [], cost: extra.cost ?? "", costTitle: extra.costTitle ?? "", badges: [...(idle ? [{ cls: "warn", text: "Does nothing" }] : []), ...(extra.badges ?? [])], line: extra.line ?? "",
       open, description: open ? this.#descriptions.get(r.uuid) ?? "" : "",
       add: Boolean(extra.kind && extra.addable !== false && this.#canAdd(extra.kind)),
     };

@@ -1,3 +1,4 @@
+import { automatedFor } from "../config/automated.ts";
 import type { ItemFact } from "../rules/armor.ts";
 import { classFacts, droidSystemFacts, featureFacts, speciesFacts, type ClassFields, type DroidSystemFields, type FeatureFields, type SpeciesFields } from "../rules/records.ts";
 import { factsPost } from "./armor-info.ts";
@@ -26,7 +27,7 @@ const HEADINGS: Record<string, string> = { species: "The species", class: "The c
 export async function recordInfo(item: Item.Implementation, owner: Actor.Implementation | null) {
   const system = item.system as { description?: string; traits?: { name: string; description: string }[]; installed?: boolean };
   return {
-    heading: HEADINGS[item.type] ?? "Using it", facts: recordFacts(item), adds: addsContext(item, owner, system.installed === false ? "Counts while installed" : ""),
+    heading: HEADINGS[item.type] ?? "Using it", facts: recordFacts(item), adds: addsContext(item, owner, system.installed === false ? "Counts while installed" : ""), automated: automatedFor(item.type, item.name),
     traits: await Promise.all((system.traits ?? []).map(async (t) => ({ name: t.name, text: await enrich(t.description, item) }))),
     text: await enrich(system.description ?? "", item),
   };

@@ -4,7 +4,7 @@ import { isStatted } from "./data/actor/kinds.ts";
 import { dialogWindow } from "./apps/window.ts";
 
 /**
- * A long rest (rulings.md, Hit points and healing: Rest): hit points to full, Force Points to their
+ * A long rest (rulings.md, Hit points and healing: Rest): hit points to full, temporary ones gone, Force Points to their
  * per-day number, every Force power ready, Second Wind restored. The sheet's Rest runs it for one
  * character; the GM's New Day runs it for every character a player owns. Each posts what it changed.
  * Per-day talent uses join when talents track uses.
@@ -19,6 +19,7 @@ export async function longRest(actor: Actor.Implementation, { chat = true }: { c
     changed.push(`${label} ${from} to ${to}`);
   };
   restore("system.hp.value", "Hit points", s.hp.value, s.hpMax.total);
+  restore("system.hp.temp", "Temporary hit points", s.hp.temp, 0);
   restore("system.forcePoints.value", "Force Points", s.forcePoints.value, s.forcePointsPerDay.total);
   restore("system.secondWind.value", "Second Wind", s.secondWind.value, s.secondWindMax.total);
   if (Object.keys(update).length) await actor.update(update);
@@ -77,7 +78,7 @@ function isPlayers(actor: Actor.Implementation): boolean {
 const party = () => game.actors.filter((a) => isStatted(a as Actor.Implementation) && isPlayers(a as Actor.Implementation) && (a.system as unknown as CharacterModel).hpState !== "dead");
 
 /** What a rest brings back, as the questions before one say it. */
-const RESTORES = "Hit points, Force Points, Second Wind and Force powers come back in full.";
+const RESTORES = "Hit points, Force Points, Second Wind and Force powers come back in full. Temporary hit points end.";
 
 const ask = (title: string, text: string, yes: string) => foundry.applications.api.DialogV2.confirm({
   renderOptions: dialogWindow(), window: { title }, content: `<p>${foundry.utils.escapeHTML(text)}</p>`, yes: { label: yes }, no: { label: "Cancel" }, rejectClose: false,

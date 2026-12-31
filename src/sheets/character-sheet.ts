@@ -7,6 +7,7 @@ import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
 import { damageRowsFor, damageTypeOf } from "../dice/attack.ts";
 import { askRest, longRest } from "../rest.ts";
+import { canPool, poolDestiny } from "../dice/points.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { dyingContext, rollDying, setDying } from "../dice/dying.ts";
 import { readyAllPowers } from "../dice/force.ts";
@@ -92,7 +93,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     window: { resizable: true },
     form: { submitOnChange: true },
     actions: {
-      toggleOpportunity: CharacterSheet.#toggleOpportunity, toggleFlanking: CharacterSheet.#toggleFlanking, attack: CharacterSheet.#attack, damage: CharacterSheet.#damage, openItem: CharacterSheet.#openItem, cycleDamageType: CharacterSheet.#cycleDamageType, pip: CharacterSheet.#pip,
+      toggleOpportunity: CharacterSheet.#toggleOpportunity, toggleFlanking: CharacterSheet.#toggleFlanking, attack: CharacterSheet.#attack, damage: CharacterSheet.#damage, openItem: CharacterSheet.#openItem, cycleDamageType: CharacterSheet.#cycleDamageType, pip: CharacterSheet.#pip, poolDestiny: CharacterSheet.#poolDestiny,
       toggleMode: CharacterSheet.#toggleMode, abilityStep: CharacterSheet.#abilityStep, abilityEntry: CharacterSheet.#abilityEntry,
       speciesPick: CharacterSheet.#speciesPick, defenseStep: CharacterSheet.#defenseStep, toggleTrained: CharacterSheet.#toggleTrained,
       levelUpStart: CharacterSheet.#levelUpStart, levelUpCancel: CharacterSheet.#levelUpCancel, levelClass: CharacterSheet.#levelClass,
@@ -131,7 +132,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   #editMode = false;
   /** The character is being made: opened with no class, until the sheet first goes to Play with one. */
   #making = false;
-  /** The hit points it got with the class picked on this sheet. While it still has them, going to Play fills them to what the build came to. */
+  /** The hit points it got with the level last taken on this sheet. While it still has them, going to Play fills them to what the build came to. */
   #startingHp: number | null = null;
   /** A level is being added, so a second click adds nothing. */
   #taking = false;
@@ -254,7 +255,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       pips: (Object.keys(PIP_RESOURCES) as PipResource[]).map((key) => {
         const value = s[key].value;
         const cap = PIP_RESOURCES[key].max(s);
-        return { key, label: PIP_RESOURCES[key].label, value, max: cap, pips: Array.from({ length: Math.max(cap, value) }, (_, i) => ({ index: i, on: i < value })) };
+        return { key, label: PIP_RESOURCES[key].label, value, max: cap, pips: Array.from({ length: Math.max(cap, value) }, (_, i) => ({ index: i, on: i < value })), pool: key === "destiny" ? { off: !canPool(s) || !this.isEditable } : null };
       }),
       forcePointsTooltip: breakdownHtml("Force Points per day", s.forcePointsPerDay),
       quickRolls: QUICK_ROLLS.map(skill),
@@ -863,8 +864,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         return Boolean(entry);
       });
     }
-    // A new character starts with full hit points and its Force Points.
-    if (level !== 1) return;
+    // A level is taken on a rest (rulings.md, Hit points and healing), and a new character starts rested.
+    if ((this.actor.system as CharacterModel).hpState === "dead") return;
     await longRest(this.actor as Actor.Implementation, { chat: false });
     this.#startingHp = (this.actor.system as CharacterModel).hp.value;
   }
@@ -986,10 +987,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     if (picks) await removePicks(this.actor as Actor.Implementation, level);
     // With no point of its own it takes none, but the maximum may be lower without it.
     await this.#gainDestiny(gained ? -1 : 0);
-    // Without a class the maximum is 0. Taking level 1 again starts at full.
-    if ((this.actor.system as CharacterModel).progression.length) return;
-    this.#startingHp = null;
-    await this.actor.update({ "system.hp.value": 0 } as never);
+    // The hit points the level added go with it. Without a class there are none, and taking level 1 again starts at full.
+    const { hp, hpMax, progression } = this.actor.system as CharacterModel, left = progression.length ? Math.min(hp.value, hpMax.total) : 0;
+    this.#startingHp = progression.length && hp.value === this.#startingHp ? left : null;
+    if (left !== hp.value) await this.actor.update({ "system.hp.value": left } as never);
   }
 
   /** Picks or unpicks an ability for a level's +1 and +1: two different abilities. */
@@ -1113,13 +1114,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   static async #toggleMode(this: CharacterSheet): Promise<void> {
     if (!this.isEditable) return;
     this.#editMode = !this.#editMode;
-    // The first time a new character goes to Play: its Play tab, with the hit points its build came to.
     const s = this.actor.system as CharacterModel;
-    if (this.#making && !this.#editMode && s.progression.length) {
+    if (!this.#editMode && s.progression.length) {
+      // The first time a new character goes to Play, on its Play tab. After any level, with the hit points its picks came to.
+      if (this.#making) this.tabGroups["primary"] = "play";
       const unhurt = s.hp.value === this.#startingHp;
       this.#making = false;
       this.#startingHp = null;
-      this.tabGroups["primary"] = "play";
       if (unhurt) await longRest(this.actor as Actor.Implementation, { chat: false });
     }
     await this.render();
@@ -1345,6 +1346,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   /** Opens the compendium browser to add to this character: Force powers, gear, a species. */
   static async #browse(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
     await CompendiumBrowser.open({ actor: this.actor as Actor.Implementation, target: target.dataset["target"] as BrowseTarget, installed: target.dataset["installed"] === "true" });
+  }
+
+  static async #poolDestiny(this: CharacterSheet): Promise<void> {
+    if (this.isEditable) await poolDestiny(this.actor as Actor.Implementation);
   }
 
   /** A lit pip spends one, an empty pip restores one (mockup 1, sidebar pips). */

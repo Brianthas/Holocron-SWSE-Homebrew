@@ -1,4 +1,4 @@
-import { AUTOMATED } from "../config/automated.ts";
+import { automatedFor } from "../config/automated.ts";
 import { describeChange } from "../effects/describe.ts";
 import { fillChoice } from "../effects/selectors.ts";
 import { prereqHtml, requirements, requirementState, withChoice, type PrereqNode } from "../rules/prerequisites.ts";
@@ -29,7 +29,7 @@ export function changesOf(item: Item.Implementation): { effect: ActiveEffect.Imp
  */
 export async function featInfo(item: Item.Implementation, owner: Actor.Implementation | null) {
   return {
-    taken: await takenContext(item, owner), adds: addsContext(item, owner), automated: AUTOMATED[item.type as "talent" | "feat"][item.name] ?? "",
+    taken: await takenContext(item, owner), adds: addsContext(item, owner), automated: automatedFor(item.type, item.name),
     prerequisites: await prerequisitesContext(item, owner),
     text: await foundry.applications.ux.TextEditor.implementation.enrichHTML(fieldsOf(item).description, { relativeTo: item } as never),
   };

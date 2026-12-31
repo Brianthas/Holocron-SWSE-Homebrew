@@ -14,6 +14,12 @@
     <ul class="marks">{{#each adds}}<li><span class="mark{{#if counts}} ok{{/if}}">{{#if counts}}&#10003;{{else}}&#8226;{{/if}}</span><span>{{text}}{{#if why}} <span class="hint">{{why}}</span>{{/if}}</span></li>{{/each}}</ul>
   </section>
   {{/if}}
+  {{#if automated}}
+  <section class="block" data-block="automated">
+    <div class="section-head"><h3>What the system does</h3></div>
+    <div class="text">{{automated}}</div>
+  </section>
+  {{/if}}
   {{#if traits.length}}
   <section class="block" data-block="traits">
     <div class="section-head"><h3>Traits</h3></div>

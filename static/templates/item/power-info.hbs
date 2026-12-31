@@ -1,4 +1,10 @@
 <div class="feat-info">
+  {{#if automated}}
+  <section class="block" data-block="automated">
+    <div class="section-head"><h3>What the system does</h3></div>
+    <div class="text">{{automated}}</div>
+  </section>
+  {{/if}}
   {{#if uses}}
   <section class="block" data-block="using">
     <div class="section-head"><h3>Using it</h3></div>

@@ -71,6 +71,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 ## Combat
 
 - No Condition Track. Damage at or above Damage Threshold does nothing extra.
+- **What works only on the Condition Track does nothing** (Bryan, 2026-12-30: "nothing replaced a condition track thing, so if
+  it impacted condition track, its a useless ability"). The compendium browser marks these and their windows say so
+  (src/config/automated.ts). My reading: an item with another effect keeps that effect, such as Force Lightning's damage, and
+  the Recover action goes with the track, since moving on it is all it does.
 - **DT+5** is Fortitude Defense + 5, and is the defense against forced movement, grapple and disarm.
 - Bonuses of the same type do not stack; the highest applies. Untyped bonuses stack.
 - Critical hits multiply by 2 unless a weapon or feat says otherwise. A natural 1 always misses and
@@ -219,6 +223,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **Rest is a long rest** (Bryan, 2026-09-25): hit points to full, Force Points to their per-day
   number, every Force power ready, Second Wind and per-day uses restored. The sheet's Rest does this
   for one character; the GM's New Day does it for every player character that is not dead.
+- **A rest ends temporary hit points** (Bryan, 2026-12-30: "yes its cleared, otherwise its not temporary").
+- **A level is taken on a rest** (Bryan, 2026-12-30: "you only level on a rest so you automatically have full health"), so a new
+  level does what a rest does. A level removed takes the hit points past the new maximum.
 - **Death** (Bryan, 2026-09-25): a character at exactly minus their maximum hit points is still
   dying; below that, they are dead ("You can have a maximum number of negative HP equal to your full
   normal HP before you die").
@@ -408,6 +415,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   used would be good", Bryan, 2026-12-27, of NPCs).
 - **A level gives a Destiny Point as it is taken** ("You also gain 1 Destiny Point per level", episode-vii, The Force), level 1
   included, up to the maximum. A level removed takes one back.
+- **A Force Point to recover an ability is by hand** (episode-vii, Force Points: "Recover a per-encounter or per-day ability";
+  Bryan, 2026-12-30: "anything else is up to GM interpretation, so don't automate this").
 - **No limit on Force Points or Destiny Points spent per round** (Bryan, 2026-12-09: "no limit on
   force and destiny points per round"). The Force Unleashed Campaign Guide's "the normal limits on
   spending Force Points and Destiny Points during a round apply" (Force Secrets) does not apply.

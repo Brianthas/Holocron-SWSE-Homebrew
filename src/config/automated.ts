@@ -4,12 +4,26 @@ import { FORCE_SENSITIVITY_TREES } from "./talents.ts";
 const trees = [...FORCE_SENSITIVITY_TREES];
 
 /**
+ * Nothing is left of these: all they do is move someone on the Condition Track, act on such a move, or change the Recover
+ * action or the Damage Threshold for it (rulings.md, Combat). One with another effect is not here.
+ */
+const noTrack = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: there is no Condition Track."]));
+
+/**
  * What the system does for a feat or talent beyond the bonuses it carries, in words for its window
  * (mockup 4, "What the system does"). Each is code that looks for the name; the file is beside it. A
- * feat or talent missing here and carrying no bonus is played from its text.
+ * feat or talent missing here and carrying no bonus is played from its text. A Force power, technique or
+ * secret is here only when it does nothing.
  */
-export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, string> } = {
+export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature", Record<string, string>> = {
+  forcePower: noTrack("Force Stun", "Malacia"),
+  feature: {
+    ...noTrack("Debilitating Power", "Improved Malacia", "Unconditional Power"),
+    "Improved Ionize": "Does nothing: Ion damage is not halved.",
+  },
   feat: {
+    ...noTrack("Bone Crusher", "Damage Conversion", "Fortifying Recovery", "Galactic Alliance Military Training", "Ion Shielding", "Pinpoint Accuracy", "Quick Comeback",
+      "Rancor Crush", "Recovering Surge", "Sadistic Strike", "Shake It Off", "Strong Bellow"),
     // rules/proficiency.ts armorProficient
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
@@ -32,6 +46,11 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Weapon Proficiency": "Removes the -5 to attacks with the weapon group it was taken for.",
   },
   talent: {
+    ...noTrack("Adept Negotiator", "Bando Gora Surge", "Battlefield Remedy", "Crippling Hit", "Crushing Power", "Dark Preservation", "Dastardly Strike", "Debilitating Shot",
+      "Dull the Pain", "Durable", "Fear Me", "Focus Terror", "Force Crush", "Hardiness", "Hold Steady", "Hunter's Mark", "Improved Stunning Strike", "Indomitable", "Inspire Zeal",
+      "Keep it Together", "Lingering Debilitation", "Maintain Focus", "Master Mender", "Master Negotiator", "Mettle", "Regroup", "Relentless", "Resilience", "Resist Enervation",
+      "Retaliation", "Retribution", "Rising Panic", "Set for Stun", "Sickening Blast", "Slowing Shot", "Slowing Stun", "Soft Reset", "Soothe", "Stunning Strike", "System Hit",
+      "Tae-Jitsu Expertise", "Tested in Battle", "Unstoppable", "Wicked Strike"),
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts
@@ -63,3 +82,9 @@ export const AUTOMATED: { feat: Record<string, string>; talent: Record<string, s
     "Soresu": "Rerolls a failed Block or Deflect once, without being asked.",
   },
 };
+
+/** The words for an item, blank with none. */
+export const automatedFor = (type: string, name: string): string => (AUTOMATED as Record<string, Record<string, string>>)[type]?.[name] ?? "";
+
+/** Whether nothing is left of an item under these rules: the compendium browser marks it. */
+export const doesNothing = (type: string, name: string): boolean => automatedFor(type, name).startsWith("Does nothing");
