@@ -76,7 +76,7 @@ before using them anywhere else.
   Internal Comlink, Remote Processor, Repulsor-Assisted Lifting System, Secondary Battery, Tactician Battle
   Computer, Video Screen, Weapon-Detector Package
 
-166 are from a second sci-fi icon set:
+166 are from the sci-fi icon set by ArtifyrShop:
 
 - Classes: Engineer, Gunslinger
 - Talent trees: 3rd-Degree Droid, 5th-Degree Droid, Armor Specialist, Blockade Runner, Carbineer, Elite Droid,
