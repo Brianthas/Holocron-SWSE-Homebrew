@@ -9,6 +9,8 @@
 - A rest ends temporary hit points.
 - A new level is taken on a rest: hit points, Force Points, Second Wind and Force powers are full. A level removed takes the hit
   points past the new maximum.
+- 82 new pictures of blasters, helmets, droids, ships and gear, in place of real-world and medieval ones: 6 classes, 21 talent
+  trees, 23 feats, 18 pieces of equipment and 14 droid systems. An item already on a sheet shows its new one.
 - A new level gives a Destiny Point, up to the maximum. Characters made before this keep the number they have.
 - A button under Destiny Points turns one into 3 pooled Force Points.
 - Feats, talents, Force powers, techniques and secrets that do nothing without a Condition Track are marked "Does nothing" in the
