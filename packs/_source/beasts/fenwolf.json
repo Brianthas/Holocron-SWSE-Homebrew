@@ -1,0 +1,158 @@
+{
+  "_id": "btmbfeV60yH8nb7H",
+  "_key": "!actors!btmbfeV60yH8nb7H",
+  "name": "Fenwolf",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 18
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 17
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 13
+      },
+      "cha": {
+        "base": 6
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 54,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 61. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 4,
+      "size": "large",
+      "cl": "3",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "t8YDZIgkJ6Bx7zLH",
+      "_key": "!actors.items!btmbfeV60yH8nb7H.t8YDZIgkJ6Bx7zLH",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "ZJObC5BGSpv1KdXT",
+      "_key": "!actors.items!btmbfeV60yH8nb7H.ZJObC5BGSpv1KdXT",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "F3dKUHaHtoRnysbt",
+      "_key": "!actors.items!btmbfeV60yH8nb7H.F3dKUHaHtoRnysbt",
+      "name": "Trip",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/trip.webp",
+      "system": {
+        "description": "<p>You are skilled at Tripping Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, it falls Prone in its space and is no longer considered Grappled. A Prone opponent takes a -5 penalty on melee attack rolls. Melee attacks made against a Prone target gain a +5 bonus, while ranged attack made against a prone target take a -5 penalty.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats in the same round.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "bkP7EnQ6tFnVfH9r",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Fenwolf",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

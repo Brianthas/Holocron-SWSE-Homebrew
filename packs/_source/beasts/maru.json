@@ -1,0 +1,127 @@
+{
+  "_id": "OBu5WvFRGFf4RZVl",
+  "_key": "!actors!OBu5WvFRGFf4RZVl",
+  "name": "Maru",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 15
+      },
+      "dex": {
+        "base": 16
+      },
+      "con": {
+        "base": 14
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 9
+      },
+      "cha": {
+        "base": 5
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 34,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 62. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 2,
+      "size": "large",
+      "cl": "2",
+      "speed": "10 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Tail Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "lJT5osArnNnPtIiB",
+      "_key": "!actors.items!OBu5WvFRGFf4RZVl.lJT5osArnNnPtIiB",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sprint",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Maru can move up to 5 times its speed when using the Run action.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "6VU5teFseCsduaab",
+      "_key": "!actors.items!OBu5WvFRGFf4RZVl.6VU5teFseCsduaab",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Maru",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

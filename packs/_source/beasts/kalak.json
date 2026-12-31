@@ -1,0 +1,108 @@
+{
+  "_id": "G9L2qWJtmmC05pX2",
+  "_key": "!actors!G9L2qWJtmmC05pX2",
+  "name": "Kalak",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 16
+      },
+      "dex": {
+        "base": 13
+      },
+      "con": {
+        "base": 18
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 6
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 38,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 62. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 2,
+      "size": "large",
+      "cl": "1",
+      "speed": "12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "4eZjQBzXjMDwyWWO",
+      "_key": "!actors.items!G9L2qWJtmmC05pX2.4eZjQBzXjMDwyWWO",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Kalak",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

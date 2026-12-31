@@ -1,0 +1,273 @@
+{
+  "_id": "I32Tb1ftyaQyaOAg",
+  "_key": "!actors!I32Tb1ftyaQyaOAg",
+  "name": "Bolotaur",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 22
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 22
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "endurance": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 90,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Galaxy at War, page 58. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "large",
+      "cl": "5",
+      "speed": "8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "5FmoO0SGwkSqsYWs",
+      "_key": "!actors.items!I32Tb1ftyaQyaOAg.5FmoO0SGwkSqsYWs",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "yDLVh2umuhm2810y",
+      "_key": "!actors.items!I32Tb1ftyaQyaOAg.yDLVh2umuhm2810y",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Climbing Mount",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a Bolotaur falls, it can make a Climb check to catch itself while falling without any increase to the Climb check DC. (Normally, catching yourself while falling adds +20 to the DC of the surface being climbed.) If the Bolotaur is mounted by a rider Trained in the Ride skill, the Bolotaur always catches the rider if it catches itself while falling.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "14rjYF6JRhAnqXqb",
+      "_key": "!actors.items!I32Tb1ftyaQyaOAg.14rjYF6JRhAnqXqb",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "9NNgWsanV8KhZPa9",
+      "_key": "!actors.items!I32Tb1ftyaQyaOAg.9NNgWsanV8KhZPa9",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "2kQwegTKSx7SzAeo",
+      "_key": "!actors.items!I32Tb1ftyaQyaOAg.2kQwegTKSx7SzAeo",
+      "name": "Bantha Rush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/bantha-rush.webp",
+      "system": {
+        "description": "<p>You can shove your opponents around the battlefield to gain a tactical advantage.</p><p><b>Prerequisites:</b> Strength 13, Base Attack Bonus +1</p><p><b>Effect:</b> After making a successful melee attack against an opponent up to one size category larger than you, you can choose to move that opponent 1 square in any direction as a Free Action. You can't Bantha Rush an opponent that's being Grabbed or Grappled, and you can't Bantha Rush your opponent into a solid object or another creature's Fighting Space.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Strength 13, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "Free Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "iHDVtoXeXOVu9TE1",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "ObPDYGgCJxA1ppll",
+      "_key": "!actors.items!I32Tb1ftyaQyaOAg.ObPDYGgCJxA1ppll",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "athletics",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!I32Tb1ftyaQyaOAg.ObPDYGgCJxA1ppll.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Bolotaur",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "Galaxy at War"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "_id": "GJv1Kp8e4z4oPncE",
+  "_key": "!actors!GJv1Kp8e4z4oPncE",
+  "name": "Ukian Torbull",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 19
+      },
+      "dex": {
+        "base": 9
+      },
+      "con": {
+        "base": 22
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 3
+      }
+    },
+    "skills": {
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 30,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 63. Fighting space 3x3 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 1,
+      "size": "huge",
+      "cl": "1",
+      "speed": "12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Gore",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "gore",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Caf7g7rfKdpPPPPX",
+      "_key": "!actors.items!GJv1Kp8e4z4oPncE.Caf7g7rfKdpPPPPX",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "MmPh3rvtGELWC8fw",
+      "_key": "!actors.items!GJv1Kp8e4z4oPncE.MmPh3rvtGELWC8fw",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tame",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Ukian Torbull is exceptionally docile, providing its rider a +5 favorable circumstance bonus to Ride checks.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "UBKm68eFwoNqLgK5",
+      "_key": "!actors.items!GJv1Kp8e4z4oPncE.UBKm68eFwoNqLgK5",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Voracious",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Ukian Torbull takes a -5 penalty to Endurance checks made to ignore the effects of starvation.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "c5UdgkTlFfiC6H5H",
+      "_key": "!actors.items!GJv1Kp8e4z4oPncE.c5UdgkTlFfiC6H5H",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "KFZ9bfeE2N8p4HdA",
+      "_key": "!actors.items!GJv1Kp8e4z4oPncE.KFZ9bfeE2N8p4HdA",
+      "name": "Improved Defenses",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-defenses.webp",
+      "system": {
+        "description": "<p>You are skilled at fending off attacks of many forms.</p><p><b>Effect:</b> You gain a +1 bonus to your Reflex Defense, Fortitude Defense, and Will Defense.</p><h2>Additional Improved Defenses Effects</h2><p><b>Special:</b> This Feat does not apply to the Defenses of a Vehicle, even if you are piloting or commanding it. This is one reason many Pilots prefer the Dodge Feat to Improved Defenses.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "eCgOnsiRRelTrxQb",
+          "_key": "!actors.items.effects!GJv1Kp8e4z4oPncE.KFZ9bfeE2N8p4HdA.eCgOnsiRRelTrxQb",
+          "name": "Improved Defenses",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "defense.fortitude",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.will",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "defense.reflex",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "kivtpte3PPTWev36",
+          "sourceBook": "Star Wars Saga Edition Starships of the Galaxy"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Ukian Torbull",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

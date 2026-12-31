@@ -1,0 +1,244 @@
+{
+  "_id": "Zu5ZMXMD1qtlKmZN",
+  "_key": "!actors!Zu5ZMXMD1qtlKmZN",
+  "name": "Bergruutfa",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 26
+      },
+      "dex": {
+        "base": 6
+      },
+      "con": {
+        "base": 27
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 12
+      },
+      "cha": {
+        "base": 5
+      }
+    },
+    "skills": {
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 118,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 60. Fighting space 3x3 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 6,
+      "size": "huge",
+      "cl": "5",
+      "speed": "10 squares",
+      "drAll": false,
+      "typed": {
+        "dr": 5
+      },
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>With Head Butt.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "c0WZAzycnvhthVas",
+      "_key": "!actors.items!Zu5ZMXMD1qtlKmZN.c0WZAzycnvhthVas",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Head Butt",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>When a Bergruutfa makes a successful melee attack against an adjacent target, it makes an immediate opposed Grapple check. If the check is successful, the target is moved back 1 square for every 5 points by which it failed the check. This movement does not provoke an Attack of Opportunity. A Bergruutfa receives a +5 Circumstance bonus to its Grapple check if it Charges prior to making the attack.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "HEisEwE2CXW0MIkq",
+      "_key": "!actors.items!Zu5ZMXMD1qtlKmZN.HEisEwE2CXW0MIkq",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "hiJPTfQ9czXCcldq",
+      "_key": "!actors.items!Zu5ZMXMD1qtlKmZN.hiJPTfQ9czXCcldq",
+      "name": "Improved Damage Threshold",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/improved-damage-threshold.webp",
+      "system": {
+        "description": "<p>You are harder to take down in a fight.</p><p><b>Effect:</b> You increase your Damage Threshold by 5 points.</p><p><b>Normal:</b> A creature without this Feat has a Damage Threshold equal to its Fortitude Defense plus its size modifier (+5 for Large, +10 for Huge, +20 for Gargantuan, +50 for Colossal).</p><p><b>Special:</b> You may take this Feat more than once. It's effects stack. Each time you take this Feat, increase your Damage Threshold by 5 points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "AVJhNCWSWNHeZUJ8",
+          "_key": "!actors.items.effects!Zu5ZMXMD1qtlKmZN.hiJPTfQ9czXCcldq.AVJhNCWSWNHeZUJ8",
+          "name": "Improved Damage Threshold",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "dt",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "7jBwy6MfkIfaUY9L",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "Fxl9Q90SmcH9lm6t",
+      "_key": "!actors.items!Zu5ZMXMD1qtlKmZN.Fxl9Q90SmcH9lm6t",
+      "name": "Toughness",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/toughness.webp",
+      "system": {
+        "description": "<p>You are tougher than normal.</p><p><b>Effect:</b> You gain 5 Hit Points plus 1 Hit Point per Character Level, and +1 to any healing you receive, as if your Constitution had increased.</p><p><b>Special:</b> You can take Toughness more than once. The effects stack, except you do not gain another 5 Hit Points.</p>",
+        "prerequisite": {
+          "text": "",
+          "nodes": null
+        },
+        "repeatable": true,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "sHS30SHiObHrEv0b",
+          "_key": "!actors.items.effects!Zu5ZMXMD1qtlKmZN.Fxl9Q90SmcH9lm6t.sHS30SHiObHrEv0b",
+          "name": "Toughness",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": "@level",
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              },
+              {
+                "key": "hp.max",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "toughness",
+                "condition": ""
+              },
+              {
+                "key": "healing.received",
+                "type": "bonus",
+                "value": 1,
+                "phase": "derived",
+                "bonusType": "",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "zIcSXoUO6bFYQup0",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Bergruutfa",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

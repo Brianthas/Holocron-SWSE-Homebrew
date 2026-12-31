@@ -7,6 +7,9 @@
   before this get them.
 - The Jedi's, Noble's and Soldier's descriptions no longer print the book's Class Skills. Any class can train any skill.
 - No class's level table prints the book's base attack column. Base attack equals level, and five classes printed less.
+- 24 more beasts, for 122: Aiwha, Akk Dog, Bantha, Bergruutfa, Bolotaur, Cracian Thumper, Dactillion, Dewback, Eopie, Fenwolf,
+  Gelagrub, Kaadu, Kalak, Kybuck, Maru, Narglatch, Orray, Rakazzak Beast, Rockhopper, Ronto, Tauntaun, Ukian Torbull, Varactyl
+  and Ycaqt.
 - Fixed: Force Grip reads 12 squares, not 6.
 
 ## 0.1.1 - 2026-12-31

@@ -1,0 +1,146 @@
+{
+  "_id": "QdgEFnxjQKSBX6uY",
+  "_key": "!actors!QdgEFnxjQKSBX6uY",
+  "name": "Eopie",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 17
+      },
+      "dex": {
+        "base": 9
+      },
+      "con": {
+        "base": 18
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 8
+      },
+      "cha": {
+        "base": 4
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 38,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 61. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 2,
+      "size": "large",
+      "cl": "1",
+      "speed": "4 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wtWnHopFiVXhJXrm",
+      "_key": "!actors.items!QdgEFnxjQKSBX6uY.wtWnHopFiVXhJXrm",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Imperturbable",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Eopies gain a +5 Species bonus to Will Defense to resist the effect of a Mind-Affecting attack. In addition, a rider does not have to make a Ride check to control an Eopie mount in battle.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "l8Ba7JVeYtXbdg4c",
+      "_key": "!actors.items!QdgEFnxjQKSBX6uY.l8Ba7JVeYtXbdg4c",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Desert",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Survival checks made to endure extreme heat, keeping the better result.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "rr29rcGFjyvyPXMT",
+      "_key": "!actors.items!QdgEFnxjQKSBX6uY.rr29rcGFjyvyPXMT",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Eopie",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

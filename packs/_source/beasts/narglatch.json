@@ -1,0 +1,281 @@
+{
+  "_id": "qSMcg2DgbIE5Aoci",
+  "_key": "!actors!qSMcg2DgbIE5Aoci",
+  "name": "Narglatch",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 27
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 24
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 13
+      },
+      "cha": {
+        "base": 11
+      }
+    },
+    "skills": {
+      "initiative": {
+        "trained": true
+      },
+      "stealth": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 115,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 120. Fighting space 3x3 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 7,
+      "size": "huge",
+      "cl": "6",
+      "speed": "8 squares, swim 4 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "I5Bj9bBkTWDOLmS3",
+      "_key": "!actors.items!qSMcg2DgbIE5Aoci.I5Bj9bBkTWDOLmS3",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "qwixeBp8BspwrQc0",
+      "_key": "!actors.items!qSMcg2DgbIE5Aoci.qwixeBp8BspwrQc0",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "a1PG7Y6XhHV1inAT",
+      "_key": "!actors.items!qSMcg2DgbIE5Aoci.a1PG7Y6XhHV1inAT",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "prKrabUM5UotZTcJ",
+      "_key": "!actors.items!qSMcg2DgbIE5Aoci.prKrabUM5UotZTcJ",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Scent",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>Within 10 squares it ignores concealment and cover for Perception checks, and it takes no penalty from poor visibility when tracking.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "AMUCawdN0faXrrEc",
+      "_key": "!actors.items!qSMcg2DgbIE5Aoci.AMUCawdN0faXrrEc",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "GdONioXVafZdTCdC",
+      "_key": "!actors.items!qSMcg2DgbIE5Aoci.GdONioXVafZdTCdC",
+      "name": "Pin",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/pin.webp",
+      "system": {
+        "description": "<p>You are skilled at immobilizing Grappled foes.</p><p><b>Prerequisite:</b> Base Attack Bonus +1</p><p><b>Effect:</b> If you succeed on a Grappling attack and your opponent fails the opposed Grapple check, your opponent is automatically Pinned until the start of your next turn. A Pinned creature can't move or take any Actions while Pinned, and it loses its Dexterity bonus (if any) to Reflex Defense.</p><p><b>Special:</b> You cannot use the Pin and Trip Feats during the same round. You can use the Pin and Crush Feats in the same round, however.</p>",
+        "prerequisite": {
+          "text": "Base Attack Bonus 1",
+          "nodes": {
+            "text": "Base Attack Bonus 1",
+            "requirement": "1",
+            "type": "BASE ATTACK BONUS"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "oBOQ1YlYddnrs6WM",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    },
+    {
+      "_id": "da2zDkv2yETBMOxl",
+      "_key": "!actors.items!qSMcg2DgbIE5Aoci.da2zDkv2yETBMOxl",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "stealth",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!qSMcg2DgbIE5Aoci.da2zDkv2yETBMOxl.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Narglatch",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

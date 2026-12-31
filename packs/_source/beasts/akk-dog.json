@@ -1,0 +1,101 @@
+{
+  "_id": "zrHTIQC9Gt3lyL0D",
+  "_key": "!actors!zrHTIQC9Gt3lyL0D",
+  "name": "Akk Dog",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 16
+      },
+      "dex": {
+        "base": 8
+      },
+      "con": {
+        "base": 12
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {},
+    "hp": {
+      "value": 25,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Clone Wars Campaign Guide, page 57. Fighting space 2x2 squares, reach 1 square.</p><p>The book gives the traits of an Akk Dog Follower, with no level and no hit points: it is level 1 here. As a companion it takes its level from its owner's.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 1,
+      "size": "large",
+      "cl": "0",
+      "speed": "6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Natural Weapon",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "1QRJYBZW64ZX9DSx",
+      "_key": "!actors.items!zrHTIQC9Gt3lyL0D.1QRJYBZW64ZX9DSx",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Akk Dog",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Clone Wars Campaign Guide"
+    }
+  }
+}

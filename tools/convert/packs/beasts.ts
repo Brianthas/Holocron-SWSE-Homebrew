@@ -1,5 +1,5 @@
 // Beasts, as NPC actors. The numbers come from the printed stat blocks, kept in beast-blocks.json with
-// the book and page of each; the fork's beasts pack gives only the id each one came from. Feats, talents
+// the book and page of each; the fork's beasts pack gives only the id each one came from, for the 98 it has. Feats, talents
 // and Force powers are copies of the ones in this system's own packs, so this runs after the errata.
 //
 // The report has a line for each beast with its hit points and Reflex as printed and as they are here, and
@@ -24,7 +24,7 @@ interface Weapon {
   attackAbility?: AbilityKey; damageAbility?: AbilityKey; area?: true; note?: string;
 }
 export interface Beast {
-  name: string; fork: string; book: string; page: number | null; cl: string; size: SizeKey; level: number;
+  name: string; fork?: string; book: string; page: number | null; cl: string; size: SizeKey; level: number;
   /** A pack or swarm of another beast here (Threats of the Galaxy, page 130). */
   packOf?: string; group?: "Pack" | "Swarm";
   abilities: Record<AbilityKey, number>; speed: string; space: string; reach: string; trained: SkillKey[];
@@ -32,7 +32,7 @@ export interface Beast {
   dr?: number; drAll?: boolean; weapons: Weapon[];
   /** Without text, one of the shared traits. */
   traits: { name: string; text?: string[] }[];
-  note?: string; printed: { reflex: number; hp: number };
+  note?: string; printed?: { reflex: number; hp: number };
 }
 export const BLOCKS = JSON.parse(readFileSync(new URL("../beast-blocks.json", import.meta.url), "utf8")) as { traits: Record<string, string>; beasts: Beast[] };
 
@@ -46,7 +46,7 @@ const GROUP_TEXT = "<p>Three or more creatures that move and fight as one. It ha
 const has = (b: Beast, feat: string) => b.feats.some((f) => f.name === feat);
 const paragraphs = (lines: string[]) => lines.map((l) => `<p>${l.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</p>`).join("");
 
-/** "Do not increase intelligence for Beasts. They have a 1 or 2" (episode-vii): twelve printed blocks give 3 to 6. */
+/** "Do not increase intelligence for Beasts. They have a 1 or 2" (episode-vii): fourteen printed blocks give 3 to 6. */
 const MAX_INT = 2;
 
 /** Hit points by the house rules (rulings.md, NPCs); a pack or swarm has twice its base creature's. */
@@ -70,6 +70,7 @@ const bareReflex = (b: Beast): number => 10 + abilityMod(b.abilities.dex) + REFL
 export const beastReflex = (b: Beast): number => bareReflex(b) + npcLevelBonus(b.level);
 
 function compare(b: Beast, report: Report): void {
+  if (!b.printed) return;
   const { hp, reflex } = b.printed, core = coreHp(b), armor = reflex - bareReflex(b);
   report.note("beasts: printed, and here", `${b.name}: hit points ${hp}, ${beastHp(b)}; Reflex ${reflex}, ${beastReflex(b)}; natural armor in the printed Reflex ${armor}`);
   if (Math.abs(hp - core) > 1) report.note("beasts: printed hit points that the core rules do not give", `${b.name}: printed ${hp}, core rules ${core}, here ${beastHp(b)}`);
@@ -95,9 +96,8 @@ export function convertBeasts(packs: ReadonlyMap<string, OutputDoc[]>, report: R
   const fork = new Map(readPack(PACK).map((doc) => [doc._id, doc]));
   const out: ActorDoc[] = [];
   for (const b of BLOCKS.beasts) {
-    const source = fork.get(b.fork);
-    if (!source) { report.problems.push({ pack: PACK, name: b.name, message: `no fork beast ${b.fork}` }); continue; }
-    fork.delete(b.fork);
+    const fail = (message: string) => report.problems.push({ pack: PACK, name: b.name, message });
+    if (b.fork && !fork.delete(b.fork)) { fail(`no fork beast ${b.fork}`); continue; }
     const id = idFor(`${PACK}:${slugify(b.name)}`);
     const items: OutputDoc[] = [], typedDamage: Record<string, string> = {}, seen = new Map<string, number>();
     const add = (item: Parameters<typeof heldItem>[1], system: Record<string, unknown> = {}): OutputDoc => {
@@ -110,7 +110,7 @@ export function convertBeasts(packs: ReadonlyMap<string, OutputDoc[]>, report: R
     const copyOf = (pack: string, name: string, system: Record<string, unknown> = {}) => {
       const original = packs.get(pack)?.find((d) => d.name === name);
       if (original) add(original, system);
-      else report.problem(PACK, source, `${name} is not in ${pack}`);
+      else fail(`${name} is not in ${pack}`);
     };
     const own = (name: string, type: string, system: Record<string, unknown>) => add({ name, type, img: BEAST_PICTURE, system, effects: [], flags: { holocron: {} } });
     const quality = (name: string, description: string) => own(name, "feature", { description, category: "beastQuality", power: "", repeatable: false });
@@ -120,11 +120,11 @@ export function convertBeasts(packs: ReadonlyMap<string, OutputDoc[]>, report: R
       if (!w.damage) continue;
       const damage = damageEntry(w.damage);
       if (damage) typedDamage[weapon._id] = damage;
-      else report.problem(PACK, source, `${w.name}: "${w.damage}" is not damage`);
+      else fail(`${w.name}: "${w.damage}" is not damage`);
     }
     for (const t of b.traits) {
       const shared = BLOCKS.traits[t.name];
-      if (!t.text && !shared) report.problem(PACK, source, `${t.name} has no text`);
+      if (!t.text && !shared) fail(`${t.name} has no text`);
       quality(t.name, paragraphs(t.text ?? [shared ?? ""]));
     }
     if (b.group) {
@@ -150,7 +150,7 @@ export function convertBeasts(packs: ReadonlyMap<string, OutputDoc[]>, report: R
         },
       },
       items, effects: [], prototypeToken: { name: b.name, ...TOKEN, width: squares, height: squares, depth: squares, texture: { src: BEAST_PICTURE } },
-      folder: null, sort: 0, flags: { holocron: { sourceId: b.fork, sourceBook: b.book } },
+      folder: null, sort: 0, flags: { holocron: { ...(b.fork ? { sourceId: b.fork } : {}), sourceBook: b.book } },
     });
     compare(b, report);
   }

@@ -525,7 +525,7 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 
 ### The Beasts compendium
 
-98 beasts from the printed stat blocks (`tools/convert/beast-blocks.json`, each with its book and page), with this
+122 beasts from the printed stat blocks (`tools/convert/beast-blocks.json`, each with its book and page), with this
 system's hit points, base attack, Defenses and feats. The points below are my readings unless marked as his.
 
 - **No natural armor** (Bryan, 2026-12-28: "keep them without it, we need to adjust anyways"). A beast's Reflex is 10, 3/4 of its
@@ -535,11 +535,18 @@ system's hit points, base attack, Defenses and feats. The points below are my re
 - **Natural weapon dice printed for a beast stand where its size gives others** (27 weapons). A natural weapon added on
   the sheet still takes its dice from its size.
 - **INT is 2 where the printed block gives more** (Bryan, 2026-12-30, "yes" to setting the twelve to 2; episode-vii: "Do not
-  increase intelligence for Beasts. They have a 1 or 2"). The twelve were printed with 3 to 6.
+  increase intelligence for Beasts. They have a 1 or 2"). The twelve were printed with 3 to 6. The Cracian Thumper (3) and
+  the Dactillion (4), added after, are at 2 by the same rule.
 - A pack or swarm has twice its base creature's hit points, a Damage Threshold 10 higher and area attacks (Threats of
   the Galaxy, page 130). Two more dice of damage from area attacks against it are in its text, not applied.
 - Damage Reduction that depends on something, as a Taozin's does, is text.
 - A Dathomiri Rancor, printed as beast 9 / scout 3, is a beast of level 12.
+- **24 the fork lacks were added** (Bryan, 2026-12-31, "yes please"): 22 mounts, the Narglatch and the Akk Dog. Mnggal-Mnggal and its
+  Zombie were left out in the same answer. No rules for riding came with them.
+- The Varactyl has bite 2d6, two claws at 1d8, tail lash 1d6 and Challenge Level 3, as the wiki has it. The book prints 1d8, one
+  claw at 1d6, 1d4 and 4, and the errata has an entry for it whose text is lost.
+- A Ukian Torbull's Thick Hide (+3 natural armor) is left out: no beast here has natural armor.
+- The book has no level for an Akk Dog, only a follower's traits. It is level 1, and takes its owner's as a companion.
 - The fork's 98 other beasts are "Homebrew Content" on the wiki, in no book, and are left out (Content, above).
 
 ### Point buy

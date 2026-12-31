@@ -1,0 +1,199 @@
+{
+  "_id": "VIN9tX7fEtUnCi6k",
+  "_key": "!actors!VIN9tX7fEtUnCi6k",
+  "name": "Bantha",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 28
+      },
+      "dex": {
+        "base": 10
+      },
+      "con": {
+        "base": 26
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 11
+      },
+      "cha": {
+        "base": 4
+      }
+    },
+    "skills": {
+      "endurance": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 62,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 60. Fighting space 3x3 squares, reach 1 square.</p><p>A dune Bantha of Tatooine also has the Desert trait, and a white-furred Bantha of Nelvaan the Arctic trait.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "huge",
+      "cl": "2",
+      "speed": "4 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Gore",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "gore",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Lr2w2uaqJSaaQz3R",
+      "_key": "!actors.items!VIN9tX7fEtUnCi6k.Lr2w2uaqJSaaQz3R",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Trample",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "0yMPXXTekKxqq3ap",
+      "_key": "!actors.items!VIN9tX7fEtUnCi6k.0yMPXXTekKxqq3ap",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Trample",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Standard Action, a Bantha can attempt to Trample an adjacent target that is at least one size category smaller, making a melee attack roll against the target's Reflex Defense. If the attack succeeds, the target takes damage as normal. If the attack misses, the target takes half damage.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "QSwfaF7JzzueGStB",
+      "_key": "!actors.items!VIN9tX7fEtUnCi6k.QSwfaF7JzzueGStB",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "346BfRWBXwYYZQQt",
+      "_key": "!actors.items!VIN9tX7fEtUnCi6k.346BfRWBXwYYZQQt",
+      "name": "Bantha Rush",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/bantha-rush.webp",
+      "system": {
+        "description": "<p>You can shove your opponents around the battlefield to gain a tactical advantage.</p><p><b>Prerequisites:</b> Strength 13, Base Attack Bonus +1</p><p><b>Effect:</b> After making a successful melee attack against an opponent up to one size category larger than you, you can choose to move that opponent 1 square in any direction as a Free Action. You can't Bantha Rush an opponent that's being Grabbed or Grappled, and you can't Bantha Rush your opponent into a solid object or another creature's Fighting Space.</p>",
+        "prerequisite": {
+          "text": "Strength 13, and Base Attack Bonus 1",
+          "nodes": {
+            "children": [
+              {
+                "text": "Strength 13",
+                "requirement": "Strength 13",
+                "type": "ATTRIBUTE"
+              },
+              {
+                "text": "Base Attack Bonus 1",
+                "requirement": "1",
+                "type": "BASE ATTACK BONUS"
+              }
+            ],
+            "text": "Strength 13, and Base Attack Bonus 1",
+            "type": "AND"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": "Free Action"
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "iHDVtoXeXOVu9TE1",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Bantha",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

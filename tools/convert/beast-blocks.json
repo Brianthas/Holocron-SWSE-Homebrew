@@ -2467,6 +2467,532 @@
         {"name":"Low-Light Vision"}
       ],
       "printed": {"reflex":10,"hp":2}
+    },
+    {
+      "name": "Aiwha",
+      "book": "The Unknown Regions",
+      "page": 59,
+      "cl": "4",
+      "size": "gargantuan",
+      "level": 5,
+      "abilities": {"str":25,"dex":10,"con":20,"int":2,"wis":11,"cha":8},
+      "speed": "fly 12 squares, swim 12 squares",
+      "space": "4x4 squares",
+      "reach": "2 squares",
+      "trained": ["athletics","survival"],
+      "feats": [{"name":"Improved Defenses"}],
+      "weapons": [
+        {"name":"Slam","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Aquatic"}
+      ],
+      "printed": {"reflex":6,"hp":47}
+    },
+    {
+      "name": "Akk Dog",
+      "book": "The Clone Wars Campaign Guide",
+      "page": 57,
+      "cl": "0",
+      "size": "large",
+      "level": 1,
+      "abilities": {"str":16,"dex":8,"con":12,"int":2,"wis":10,"cha":8},
+      "speed": "6 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": [],
+      "feats": [],
+      "weapons": [
+        {"name":"Natural Weapon","natural":"claw"}
+      ],
+      "traits": [],
+      "note": "The book gives the traits of an Akk Dog Follower, with no level and no hit points: it is level 1 here. As a companion it takes its level from its owner's."
+    },
+    {
+      "name": "Bantha",
+      "book": "The Unknown Regions",
+      "page": 60,
+      "cl": "2",
+      "size": "huge",
+      "level": 3,
+      "abilities": {"str":28,"dex":10,"con":26,"int":2,"wis":11,"cha":4},
+      "speed": "4 squares",
+      "space": "3x3 squares",
+      "reach": "1 square",
+      "trained": ["endurance","survival"],
+      "feats": [{"name":"Bantha Rush"}],
+      "weapons": [
+        {"name":"Gore","natural":"gore"},
+        {"name":"Trample","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Trample","text":["As a Standard Action, a Bantha can attempt to Trample an adjacent target that is at least one size category smaller, making a melee attack roll against the target's Reflex Defense. If the attack succeeds, the target takes damage as normal. If the attack misses, the target takes half damage."]}
+      ],
+      "note": "A dune Bantha of Tatooine also has the Desert trait, and a white-furred Bantha of Nelvaan the Arctic trait.",
+      "printed": {"reflex":8,"hp":37}
+    },
+    {
+      "name": "Bergruutfa",
+      "book": "The Unknown Regions",
+      "page": 60,
+      "cl": "5",
+      "size": "huge",
+      "level": 6,
+      "abilities": {"str":26,"dex":6,"con":27,"int":2,"wis":12,"cha":5},
+      "speed": "10 squares",
+      "space": "3x3 squares",
+      "reach": "1 square",
+      "trained": ["perception"],
+      "feats": [{"name":"Improved Damage Threshold"},{"name":"Toughness"}],
+      "dr": 5,
+      "drAll": false,
+      "weapons": [
+        {"name":"Slam","natural":"slam","note":"With Head Butt."}
+      ],
+      "traits": [
+        {"name":"Head Butt","text":["When a Bergruutfa makes a successful melee attack against an adjacent target, it makes an immediate opposed Grapple check. If the check is successful, the target is moved back 1 square for every 5 points by which it failed the check. This movement does not provoke an Attack of Opportunity. A Bergruutfa receives a +5 Circumstance bonus to its Grapple check if it Charges prior to making the attack."]}
+      ],
+      "printed": {"reflex":4,"hp":81}
+    },
+    {
+      "name": "Bolotaur",
+      "book": "Galaxy at War",
+      "page": 58,
+      "cl": "5",
+      "size": "large",
+      "level": 6,
+      "abilities": {"str":22,"dex":14,"con":22,"int":2,"wis":12,"cha":10},
+      "speed": "8 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["athletics","endurance"],
+      "feats": [{"name":"Bantha Rush"},{"name":"Skill Focus","choice":"athletics"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"},
+        {"name":"Claw","natural":"claw","count":2}
+      ],
+      "traits": [
+        {"name":"Climbing Mount","text":["When a Bolotaur falls, it can make a Climb check to catch itself while falling without any increase to the Climb check DC. (Normally, catching yourself while falling adds +20 to the DC of the surface being climbed.) If the Bolotaur is mounted by a rider Trained in the Ride skill, the Bolotaur always catches the rider if it catches itself while falling."]},
+        {"name":"Low-Light Vision"}
+      ],
+      "printed": {"reflex":17,"hp":63}
+    },
+    {
+      "name": "Cracian Thumper",
+      "book": "Rebellion Era Campaign Guide",
+      "page": 157,
+      "cl": "2",
+      "size": "large",
+      "level": 4,
+      "abilities": {"str":16,"dex":18,"con":16,"int":3,"wis":14,"cha":11},
+      "speed": "7 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["stealth"],
+      "feats": [{"name":"Running Attack"},{"name":"Skill Focus","choice":"stealth"}],
+      "weapons": [
+        {"name":"Claw","natural":"claw"},
+        {"name":"Slam","natural":"slam","dice":"1d8"}
+      ],
+      "traits": [
+        {"name":"Uncanny Stealth","text":["A Cracian Thumper is unnaturally stealthy and may choose to Take 10 on Stealth checks, even when distracted or threatened."]},
+        {"name":"Scent"}
+      ],
+      "printed": {"reflex":15,"hp":30}
+    },
+    {
+      "name": "Dactillion",
+      "book": "The Clone Wars Campaign Guide",
+      "page": 221,
+      "cl": "2",
+      "size": "huge",
+      "level": 3,
+      "abilities": {"str":24,"dex":16,"con":26,"int":4,"wis":15,"cha":8},
+      "speed": "4 squares, fly 6 squares",
+      "space": "3x3 squares",
+      "reach": "2 squares",
+      "trained": ["athletics","initiative","survival"],
+      "feats": [],
+      "weapons": [
+        {"name":"Bite","natural":"bite"},
+        {"name":"Claw","natural":"claw","count":2}
+      ],
+      "traits": [
+        {"name":"Airborne"}
+      ],
+      "printed": {"reflex":12,"hp":37}
+    },
+    {
+      "name": "Dewback",
+      "book": "Core Rulebook",
+      "page": 276,
+      "cl": "2",
+      "size": "large",
+      "level": 3,
+      "abilities": {"str":19,"dex":8,"con":26,"int":1,"wis":8,"cha":3},
+      "speed": "6 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["survival"],
+      "feats": [{"name":"Improved Damage Threshold"},{"name":"Toughness"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"}
+      ],
+      "traits": [
+        {"name":"Desert"}
+      ],
+      "printed": {"reflex":12,"hp":43}
+    },
+    {
+      "name": "Eopie",
+      "book": "The Unknown Regions",
+      "page": 61,
+      "cl": "1",
+      "size": "large",
+      "level": 2,
+      "abilities": {"str":17,"dex":9,"con":18,"int":1,"wis":8,"cha":4},
+      "speed": "4 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["endurance","survival"],
+      "feats": [],
+      "weapons": [
+        {"name":"Bite","natural":"bite"}
+      ],
+      "traits": [
+        {"name":"Imperturbable","text":["Eopies gain a +5 Species bonus to Will Defense to resist the effect of a Mind-Affecting attack. In addition, a rider does not have to make a Ride check to control an Eopie mount in battle."]},
+        {"name":"Desert"}
+      ],
+      "printed": {"reflex":8,"hp":17}
+    },
+    {
+      "name": "Fenwolf",
+      "book": "The Unknown Regions",
+      "page": 61,
+      "cl": "3",
+      "size": "large",
+      "level": 4,
+      "abilities": {"str":18,"dex":14,"con":17,"int":2,"wis":13,"cha":6},
+      "speed": "8 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["perception","survival"],
+      "feats": [{"name":"Trip"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"}
+      ],
+      "traits": [
+        {"name":"Scent"}
+      ],
+      "printed": {"reflex":11,"hp":30}
+    },
+    {
+      "name": "Gelagrub",
+      "book": "Galaxy at War",
+      "page": 59,
+      "cl": "3",
+      "size": "large",
+      "level": 4,
+      "abilities": {"str":22,"dex":8,"con":24,"int":2,"wis":14,"cha":12},
+      "speed": "6 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["endurance"],
+      "feats": [{"name":"Improved Defenses"},{"name":"Toughness"}],
+      "weapons": [
+        {"name":"Slam","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Hazard Resistance","text":["The Gelagrub gains a +5 bonus to all Defenses against natural hazards. When mounted by a rider Trained in the Ride skill, the rider also gains this bonus against natural hazards."]}
+      ],
+      "printed": {"reflex":13,"hp":50}
+    },
+    {
+      "name": "Kaadu",
+      "book": "The Unknown Regions",
+      "page": 62,
+      "cl": "1",
+      "size": "large",
+      "level": 2,
+      "abilities": {"str":16,"dex":14,"con":16,"int":2,"wis":9,"cha":10},
+      "speed": "12 squares, swim 8 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["athletics","perception"],
+      "feats": [],
+      "weapons": [
+        {"name":"Kick","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Sprint","text":["A Kaadu can move up to 5 times its speed when using the Run action."]},
+        {"name":"Aquatic"},
+        {"name":"Low-Light Vision"}
+      ],
+      "printed": {"reflex":11,"hp":15}
+    },
+    {
+      "name": "Kalak",
+      "book": "The Unknown Regions",
+      "page": 62,
+      "cl": "1",
+      "size": "large",
+      "level": 2,
+      "abilities": {"str":16,"dex":13,"con":18,"int":2,"wis":8,"cha":6},
+      "speed": "12 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["perception","survival"],
+      "feats": [],
+      "weapons": [
+        {"name":"Bite","natural":"bite"}
+      ],
+      "traits": [],
+      "printed": {"reflex":10,"hp":17}
+    },
+    {
+      "name": "Kybuck",
+      "book": "The Clone Wars Campaign Guide",
+      "page": 129,
+      "cl": "1",
+      "size": "medium",
+      "level": 2,
+      "abilities": {"str":12,"dex":16,"con":8,"int":2,"wis":13,"cha":12},
+      "speed": "12 squares",
+      "space": "1 square",
+      "reach": "1 square",
+      "trained": ["athletics"],
+      "feats": [{"name":"Skill Focus","choice":"athletics"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"},
+        {"name":"Kick","natural":"slam","note":"With Kybuck Kick."}
+      ],
+      "traits": [
+        {"name":"Kybuck Kick","text":["As a Standard Action, a Kybuck can move its speed. At any point during its move, it can make a Kick attack against a target and exit that target's threatened space without provoking an Attack of Opportunity from the target."]}
+      ],
+      "printed": {"reflex":14,"hp":7}
+    },
+    {
+      "name": "Maru",
+      "book": "The Unknown Regions",
+      "page": 62,
+      "cl": "2",
+      "size": "large",
+      "level": 2,
+      "abilities": {"str":15,"dex":16,"con":14,"int":2,"wis":9,"cha":5},
+      "speed": "10 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["initiative","perception"],
+      "feats": [],
+      "weapons": [
+        {"name":"Tail Slam","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Sprint","text":["A Maru can move up to 5 times its speed when using the Run action."]}
+      ],
+      "printed": {"reflex":12,"hp":13}
+    },
+    {
+      "name": "Narglatch",
+      "book": "Threats of the Galaxy",
+      "page": 120,
+      "cl": "6",
+      "size": "huge",
+      "level": 7,
+      "abilities": {"str":27,"dex":14,"con":24,"int":2,"wis":13,"cha":11},
+      "speed": "8 squares, swim 4 squares",
+      "space": "3x3 squares",
+      "reach": "2 squares",
+      "trained": ["initiative","stealth"],
+      "feats": [{"name":"Pin"},{"name":"Skill Focus","choice":"stealth"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"},
+        {"name":"Claw","natural":"claw","count":2}
+      ],
+      "traits": [
+        {"name":"Aquatic"},
+        {"name":"Low-Light Vision"},
+        {"name":"Scent"}
+      ],
+      "printed": {"reflex":14,"hp":80}
+    },
+    {
+      "name": "Orray",
+      "book": "The Unknown Regions",
+      "page": 62,
+      "cl": "3",
+      "size": "large",
+      "level": 4,
+      "abilities": {"str":17,"dex":12,"con":15,"int":2,"wis":8,"cha":6},
+      "speed": "8 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["initiative","survival"],
+      "feats": [],
+      "weapons": [
+        {"name":"Bite","natural":"bite"}
+      ],
+      "traits": [
+        {"name":"Desert"}
+      ],
+      "printed": {"reflex":10,"hp":19}
+    },
+    {
+      "name": "Rakazzak Beast",
+      "book": "The Unknown Regions",
+      "page": 63,
+      "cl": "2",
+      "size": "huge",
+      "level": 3,
+      "abilities": {"str":14,"dex":20,"con":15,"int":1,"wis":14,"cha":4},
+      "speed": "10 squares",
+      "space": "3x3 squares",
+      "reach": "2 squares",
+      "trained": ["initiative"],
+      "feats": [{"name":"Pin"}],
+      "weapons": [
+        {"name":"Claw","natural":"claw","count":2}
+      ],
+      "traits": [],
+      "printed": {"reflex":13,"hp":19}
+    },
+    {
+      "name": "Rockhopper",
+      "book": "The Unknown Regions",
+      "page": 63,
+      "cl": "2",
+      "size": "large",
+      "level": 3,
+      "abilities": {"str":13,"dex":15,"con":14,"int":2,"wis":10,"cha":7},
+      "speed": "8 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["endurance","perception"],
+      "feats": [{"name":"Running Attack"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"},
+        {"name":"Tail Slam","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Sprint","text":["A Rockhopper can move up to 5 times its speed when using the Run action."]}
+      ],
+      "printed": {"reflex":11,"hp":19}
+    },
+    {
+      "name": "Ronto",
+      "book": "Threats of the Galaxy",
+      "page": 124,
+      "cl": "3",
+      "size": "huge",
+      "level": 4,
+      "abilities": {"str":26,"dex":9,"con":28,"int":2,"wis":12,"cha":6},
+      "speed": "8 squares",
+      "space": "3x3 squares",
+      "reach": "2 squares",
+      "trained": ["endurance"],
+      "feats": [{"name":"Skill Focus","choice":"endurance"},{"name":"Toughness"}],
+      "weapons": [
+        {"name":"Slam","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Poor Vision","text":["Rontos have very poor vision and take a -5 penalty to Perception checks involving sight."]},
+        {"name":"Desert"},
+        {"name":"Scent"}
+      ],
+      "printed": {"reflex":11,"hp":54}
+    },
+    {
+      "name": "Tauntaun",
+      "book": "Core Rulebook",
+      "page": 277,
+      "cl": "1",
+      "size": "large",
+      "level": 2,
+      "abilities": {"str":18,"dex":12,"con":16,"int":2,"wis":8,"cha":6},
+      "speed": "8 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["survival"],
+      "feats": [{"name":"Toughness"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"},
+        {"name":"Claw","natural":"claw"}
+      ],
+      "traits": [
+        {"name":"Arctic"},
+        {"name":"Scent"}
+      ],
+      "printed": {"reflex":13,"hp":17}
+    },
+    {
+      "name": "Ukian Torbull",
+      "book": "The Unknown Regions",
+      "page": 63,
+      "cl": "1",
+      "size": "huge",
+      "level": 1,
+      "abilities": {"str":19,"dex":9,"con":22,"int":1,"wis":8,"cha":3},
+      "speed": "12 squares",
+      "space": "3x3 squares",
+      "reach": "2 squares",
+      "trained": ["survival"],
+      "feats": [{"name":"Improved Defenses"}],
+      "weapons": [
+        {"name":"Gore","natural":"gore"},
+        {"name":"Tail Slam","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Tame","text":["A Ukian Torbull is exceptionally docile, providing its rider a +5 favorable circumstance bonus to Ride checks."]},
+        {"name":"Voracious","text":["A Ukian Torbull takes a -5 penalty to Endurance checks made to ignore the effects of starvation."]}
+      ],
+      "printed": {"reflex":11,"hp":10}
+    },
+    {
+      "name": "Varactyl",
+      "book": "Threats of the Galaxy",
+      "page": 126,
+      "cl": "3",
+      "size": "huge",
+      "level": 4,
+      "abilities": {"str":26,"dex":18,"con":32,"int":2,"wis":14,"cha":8},
+      "speed": "10 squares",
+      "space": "3x3 squares",
+      "reach": "1 square",
+      "trained": ["athletics"],
+      "feats": [{"name":"Running Attack"},{"name":"Skill Focus","choice":"athletics"}],
+      "weapons": [
+        {"name":"Bite","natural":"bite"},
+        {"name":"Claw","natural":"claw","count":2},
+        {"name":"Tail Lash","natural":"slam","dice":"1d6","note":"With Trip."}
+      ],
+      "traits": [
+        {"name":"Excellent Climber","text":["A Varactyl can choose to reroll any Climb check, but the result of the reroll must be accepted, even if it is worse."]},
+        {"name":"Trip","text":["A Varactyl that hits with a Tail Lash attack can attempt to Trip an opponent (as if using the Trip feat) as a Free Action that does not provoke Attacks of Opportunity."]},
+        {"name":"Low-Light Vision"}
+      ],
+      "printed": {"reflex":12,"hp":62}
+    },
+    {
+      "name": "Ycaqt",
+      "book": "The Unknown Regions",
+      "page": 64,
+      "cl": "1",
+      "size": "large",
+      "level": 2,
+      "abilities": {"str":19,"dex":12,"con":18,"int":1,"wis":10,"cha":4},
+      "speed": "12 squares",
+      "space": "2x2 squares",
+      "reach": "1 square",
+      "trained": ["athletics","survival"],
+      "feats": [],
+      "weapons": [
+        {"name":"Tail Slam","natural":"slam"},
+        {"name":"Trample","natural":"slam"}
+      ],
+      "traits": [
+        {"name":"Trample","text":["As a Standard Action, a Ycaqt can attempt to Trample an adjacent target that is at least one size category smaller, making a melee attack roll against the target's Reflex Defense. If the attack succeeds, the target takes damage as normal. If the attack misses, the target takes half damage."]}
+      ],
+      "printed": {"reflex":10,"hp":17}
     }
   ]
 }

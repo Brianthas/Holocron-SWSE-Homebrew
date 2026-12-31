@@ -1,0 +1,308 @@
+{
+  "_id": "JpJZ9azVcX58geoF",
+  "_key": "!actors!JpJZ9azVcX58geoF",
+  "name": "Varactyl",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 26
+      },
+      "dex": {
+        "base": 18
+      },
+      "con": {
+        "base": 32
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 14
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 89,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>Threats of the Galaxy, page 126. Fighting space 3x3 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 4,
+      "size": "huge",
+      "cl": "3",
+      "speed": "10 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "HKrS0UeXau0wG5As",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.HKrS0UeXau0wG5As",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "IOgz8cMTUHml2EMA",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.IOgz8cMTUHml2EMA",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Tail Lash",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>With Trip.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "other",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "51gyrixa4hqd3AkC",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.51gyrixa4hqd3AkC",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Excellent Climber",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Varactyl can choose to reroll any Climb check, but the result of the reroll must be accepted, even if it is worse.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "zFK674xMN9EecM5Q",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.zFK674xMN9EecM5Q",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Trip",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Varactyl that hits with a Tail Lash attack can attempt to Trip an opponent (as if using the Trip feat) as a Free Action that does not provoke Attacks of Opportunity.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "gme2B6vAOZmbTfnX",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.gme2B6vAOZmbTfnX",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "cUxl05fVOu2sxVB1",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.cUxl05fVOu2sxVB1",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "gsVBT681e1gv0sdl",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.gsVBT681e1gv0sdl",
+      "name": "Running Attack",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/running-attack.webp",
+      "system": {
+        "description": "<p>You can move as you attack.</p><p><b>Prerequisite:</b> Dexterity 13</p><p><b>Effect:</b> When making an attack with a melee or ranged weapon, you can move both before and after the attack, provided that the total distance moved is not greater than your Speed.</p><h2>Additional Running Attack Effects</h2><p><b>Combined Feat</b><b> (Dodge):</b> You can add your dodge bonus to your&nbsp;Reflex Defense&nbsp;against anyone who makes an&nbsp;Attack of Opportunity&nbsp;against you while using the&nbsp;Running Attack&nbsp;Feat.</p>",
+        "prerequisite": {
+          "text": "Dexterity 13",
+          "nodes": {
+            "text": "Dexterity 13",
+            "requirement": "Dexterity 13",
+            "type": "ATTRIBUTE"
+          }
+        },
+        "repeatable": false,
+        "choice": "",
+        "choiceList": "",
+        "action": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "jzn86h1zIlyhn3rP",
+          "sourceBook": "Star Wars Saga Edition Knights of the Old Republic Campaign Guide"
+        }
+      }
+    },
+    {
+      "_id": "eoEh5J1kaJQcHhEf",
+      "_key": "!actors.items!JpJZ9azVcX58geoF.eoEh5J1kaJQcHhEf",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "athletics",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!JpJZ9azVcX58geoF.eoEh5J1kaJQcHhEf.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Varactyl",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "Threats of the Galaxy"
+    }
+  }
+}

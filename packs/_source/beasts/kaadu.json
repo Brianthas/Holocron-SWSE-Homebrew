@@ -1,0 +1,165 @@
+{
+  "_id": "o9i0LmMC529ldXLR",
+  "_key": "!actors!o9i0LmMC529ldXLR",
+  "name": "Kaadu",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 16
+      },
+      "dex": {
+        "base": 14
+      },
+      "con": {
+        "base": 16
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 9
+      },
+      "cha": {
+        "base": 10
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "perception": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 36,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 62. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 2,
+      "size": "large",
+      "cl": "1",
+      "speed": "12 squares, swim 8 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Kick",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wtdcWeGJeXAFuQTs",
+      "_key": "!actors.items!o9i0LmMC529ldXLR.wtdcWeGJeXAFuQTs",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Sprint",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>A Kaadu can move up to 5 times its speed when using the Run action.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "WSRJyEegityl1FyW",
+      "_key": "!actors.items!o9i0LmMC529ldXLR.WSRJyEegityl1FyW",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Aquatic",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It cannot drown in water and does not need to make Swim checks. It has low-light vision.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "6BKRAAgdlHLplb7O",
+      "_key": "!actors.items!o9i0LmMC529ldXLR.6BKRAAgdlHLplb7O",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Low-Light Vision",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It ignores concealment, but not total concealment, from darkness.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "KgwDRu2WqeOCZXYC",
+      "_key": "!actors.items!o9i0LmMC529ldXLR.KgwDRu2WqeOCZXYC",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Kaadu",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}

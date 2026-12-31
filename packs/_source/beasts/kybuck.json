@@ -1,0 +1,209 @@
+{
+  "_id": "gYlfaV2DQJCy0xNn",
+  "_key": "!actors!gYlfaV2DQJCy0xNn",
+  "name": "Kybuck",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 12
+      },
+      "dex": {
+        "base": 16
+      },
+      "con": {
+        "base": 8
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 13
+      },
+      "cha": {
+        "base": 12
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 27,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Clone Wars Campaign Guide, page 129. Fighting space 1 square, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 2,
+      "size": "medium",
+      "cl": "1",
+      "speed": "12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "fc8g4aNg2e0uNzKx",
+      "_key": "!actors.items!gYlfaV2DQJCy0xNn.fc8g4aNg2e0uNzKx",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Kick",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>With Kybuck Kick.</p>",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d4",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "wIaOK5LHHEm2KofE",
+      "_key": "!actors.items!gYlfaV2DQJCy0xNn.wIaOK5LHHEm2KofE",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Kybuck Kick",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Standard Action, a Kybuck can move its speed. At any point during its move, it can make a Kick attack against a target and exit that target's threatened space without provoking an Attack of Opportunity from the target.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "GlcLmleH1cbii0BK",
+      "_key": "!actors.items!gYlfaV2DQJCy0xNn.GlcLmleH1cbii0BK",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "_id": "umpZVxYj7tIbKfEv",
+      "_key": "!actors.items!gYlfaV2DQJCy0xNn.umpZVxYj7tIbKfEv",
+      "name": "Skill Focus",
+      "type": "feat",
+      "img": "systems/holocron/icons/feats/skill-focus.webp",
+      "system": {
+        "description": "<p>One of your Skills is particularly well honed.</p><p><b>Effect:</b> Choose one Skill in which you are Trained. You gain a +5 competence bonus on all Skill Checks made with that Skill.</p><p><b>Special:</b> This Feat may be selected multiple times. Its effects do not stack. Each time you take this Feat, it applies to a different Trained Skill.</p>",
+        "prerequisite": {
+          "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+          "nodes": {
+            "text": "Trained in #payload#; for Use the Force, also level 10 and a justification",
+            "requirement": "#payload#",
+            "type": "TRAINED SKILL"
+          }
+        },
+        "repeatable": true,
+        "choice": "athletics",
+        "choiceList": "skillFocus",
+        "action": ""
+      },
+      "effects": [
+        {
+          "_id": "M66aOVDw4BhutGh0",
+          "_key": "!actors.items.effects!gYlfaV2DQJCy0xNn.umpZVxYj7tIbKfEv.M66aOVDw4BhutGh0",
+          "name": "Skill Focus",
+          "type": "base",
+          "img": "icons/svg/aura.svg",
+          "transfer": true,
+          "disabled": false,
+          "system": {
+            "changes": [
+              {
+                "key": "skill.{choice}",
+                "type": "bonus",
+                "value": 5,
+                "phase": "derived",
+                "bonusType": "competence",
+                "condition": ""
+              }
+            ]
+          },
+          "duration": {},
+          "flags": {}
+        }
+      ],
+      "folder": null,
+      "sort": 0,
+      "flags": {
+        "holocron": {
+          "sourceId": "xeGKBRBOgp4kdk6N",
+          "sourceBook": "Star Wars Saga Edition Core Rulebook"
+        }
+      }
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Kybuck",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 1,
+    "height": 1,
+    "depth": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Clone Wars Campaign Guide"
+    }
+  }
+}

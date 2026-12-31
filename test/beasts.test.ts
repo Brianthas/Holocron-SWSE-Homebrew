@@ -20,6 +20,8 @@ describe("a beast's numbers", () => {
     expect(beastHp(block("Acklay"))).toBe(193);
     // Rancor, huge 12, CON 23, Toughness: 24 + 11 x 7 + 12 x 6 + 5 + 12.
     expect(beastHp(block("Rancor"))).toBe(190);
+    // Bantha, huge 3, CON 26: 24 + 2 x 7 + 3 x 8. Kybuck, medium 2, CON 8: 24 + 5 - 2. Akk Dog, level 1, CON 12.
+    expect(["Bantha", "Kybuck", "Akk Dog"].map((n) => beastHp(block(n)))).toEqual([62, 27, 25]);
   });
   it("doubles a pack's or swarm's from the beast it is made of", () => {
     // Womp Rat, medium 3, CON 14, Toughness: 24 + 2 x 5 + 3 x 2 + 5 + 3 = 48.
@@ -35,8 +37,14 @@ describe("a beast's numbers", () => {
 });
 
 describe("a converted beast", () => {
+  it("names the fork's document it came from only when there is one", () => {
+    const own = docs.filter((d) => !("sourceId" in d.flags.holocron)).map((d) => d.name);
+    expect(own.length).toBe(24);
+    for (const name of ["Akk Dog", "Bantha", "Dewback", "Narglatch", "Tauntaun", "Varactyl"]) expect(own).toContain(name);
+    expect(doc("Akk Dog").system.details.biography).toContain("it is level 1 here");
+  });
   it("is every printed block, once, at full hit points and its size's token", () => {
-    expect(docs.length).toBe(98);
+    expect(docs.length).toBe(122);
     expect(docs.map((d) => d.name).sort()).toEqual(BLOCKS.beasts.map((b) => b.name).sort());
     for (const d of docs) {
       const b = block(d.name);
@@ -44,7 +52,7 @@ describe("a converted beast", () => {
     }
   });
   it("has INT 1 or 2, and its other printed scores", () => {
-    // Printed with 6 and 1 (the Wampa and the Ronto stand for the twelve above 2 and the ones at 1).
+    // Printed with 6 and 1 (the Wampa and the Ronto stand for the fourteen above 2 and the ones at 1).
     expect(block("Wampa").abilities.int).toBe(6);
     expect(doc("Wampa").system.abilities.int.base).toBe(2);
     for (const d of docs) {

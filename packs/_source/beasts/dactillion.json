@@ -1,0 +1,160 @@
+{
+  "_id": "QQ09eqkOs8ExEgUC",
+  "_key": "!actors!QQ09eqkOs8ExEgUC",
+  "name": "Dactillion",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 24
+      },
+      "dex": {
+        "base": 16
+      },
+      "con": {
+        "base": 26
+      },
+      "int": {
+        "base": 2
+      },
+      "wis": {
+        "base": 15
+      },
+      "cha": {
+        "base": 8
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "initiative": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 62,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Clone Wars Campaign Guide, page 221. Fighting space 3x3 squares, reach 2 squares.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 3,
+      "size": "huge",
+      "cl": "2",
+      "speed": "4 squares, fly 6 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Bite",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "2d6",
+        "damageTypes": [
+          "Piercing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "bite",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "8Jw849ZN3dfQ5aAP",
+      "_key": "!actors.items!QQ09eqkOs8ExEgUC.8Jw849ZN3dfQ5aAP",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Claw",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d8",
+        "damageTypes": [
+          "Slashing"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "claw",
+        "count": 2,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "S4TKxDaxNeYS0RPA",
+      "_key": "!actors.items!QQ09eqkOs8ExEgUC.S4TKxDaxNeYS0RPA",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Airborne",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>It may reroll Initiative checks, but must keep the second result, even if it is worse.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "vPE1p3U5A8hbLwcQ",
+      "_key": "!actors.items!QQ09eqkOs8ExEgUC.vPE1p3U5A8hbLwcQ",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Dactillion",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 3,
+    "height": 3,
+    "depth": 3,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Clone Wars Campaign Guide"
+    }
+  }
+}

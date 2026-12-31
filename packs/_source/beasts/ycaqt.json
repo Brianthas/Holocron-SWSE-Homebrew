@@ -1,0 +1,157 @@
+{
+  "_id": "WrDjoJLdUG8eGf7e",
+  "_key": "!actors!WrDjoJLdUG8eGf7e",
+  "name": "Ycaqt",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "abilities": {
+      "str": {
+        "base": 19
+      },
+      "dex": {
+        "base": 12
+      },
+      "con": {
+        "base": 18
+      },
+      "int": {
+        "base": 1
+      },
+      "wis": {
+        "base": 10
+      },
+      "cha": {
+        "base": 4
+      }
+    },
+    "skills": {
+      "athletics": {
+        "trained": true
+      },
+      "survival": {
+        "trained": true
+      }
+    },
+    "hp": {
+      "value": 38,
+      "temp": 0
+    },
+    "details": {
+      "biography": "<p>The Unknown Regions, page 64. Fighting space 2x2 squares, reach 1 square.</p>"
+    },
+    "npc": {
+      "kind": "beast",
+      "level": 2,
+      "size": "large",
+      "cl": "1",
+      "speed": "12 squares",
+      "drAll": false,
+      "typed": {},
+      "typedDamage": {}
+    }
+  },
+  "items": [
+    {
+      "name": "Tail Slam",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "Iof9neoAmjKeQkm0",
+      "_key": "!actors.items!WrDjoJLdUG8eGf7e.Iof9neoAmjKeQkm0",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Trample",
+      "type": "weapon",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "",
+        "category": "melee",
+        "group": "simple",
+        "damage": "1d6",
+        "damageTypes": [
+          "Bludgeoning"
+        ],
+        "hands": "one",
+        "grip": "one",
+        "attackAbility": "",
+        "damageAbility": "",
+        "area": false,
+        "natural": "slam",
+        "count": 1,
+        "carry": "hands"
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "VemhMROrZqfFeSqG",
+      "_key": "!actors.items!WrDjoJLdUG8eGf7e.VemhMROrZqfFeSqG",
+      "folder": null,
+      "sort": 0
+    },
+    {
+      "name": "Trample",
+      "type": "feature",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "description": "<p>As a Standard Action, a Ycaqt can attempt to Trample an adjacent target that is at least one size category smaller, making a melee attack roll against the target's Reflex Defense. If the attack succeeds, the target takes damage as normal. If the attack misses, the target takes half damage.</p>",
+        "category": "beastQuality",
+        "power": "",
+        "repeatable": false
+      },
+      "effects": [],
+      "flags": {
+        "holocron": {}
+      },
+      "_id": "mvSUuPX2X0nlVXWP",
+      "_key": "!actors.items!WrDjoJLdUG8eGf7e.mvSUuPX2X0nlVXWP",
+      "folder": null,
+      "sort": 0
+    }
+  ],
+  "effects": [],
+  "prototypeToken": {
+    "name": "Ycaqt",
+    "actorLink": false,
+    "appendNumber": true,
+    "disposition": -1,
+    "displayName": 40,
+    "displayBars": 40,
+    "width": 2,
+    "height": 2,
+    "depth": 2,
+    "texture": {
+      "src": "icons/svg/pawprint.svg"
+    }
+  },
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceBook": "The Unknown Regions"
+    }
+  }
+}
