@@ -43,7 +43,8 @@ const FORK_WEAPON = new Map([["Advanced Melee", "Advanced Melee Weapons"], ["Sim
 /**
  * Printed passages the house rules replace (Bryan, 2026-12-30: cut them). For every class: "The only prerequisites for
  * ANY Prestige Class are having Heroic Levels and roleplay justification", Force Points are a number per day by level,
- * and "There is no longer default class bonus to Defenses per class". The rest by class: features it does "not gain",
+ * and "There is no longer default class bonus to Defenses per class". For a base class its Class Skills (Bryan, 2026-12-31):
+ * any class trains any skill, and the number printed there is the book's. The rest by class: features it does "not gain",
  * which its opening line says (all episode-vii, Classes, Force Points and Prestige Classes).
  */
 const REPLACED = ["Prerequisites", "Force Points", "Defense Bonuses"];
@@ -52,9 +53,9 @@ const REPLACED_IN: Record<string, string[]> = { "Force Disciple": ["Indomitable"
 /** Cuts those sections and their names in the level table. Says what it did not find; a text with no sections has none to cut. */
 function cutReplaced(html: string, name: string, base: boolean): { html: string; missing: string[] } {
   if (!html.includes("<h4>")) return { html, missing: [] };
-  const names = [...REPLACED.filter((n) => !base || n !== "Prerequisites"), ...(REPLACED_IN[name] ?? [])], missing: string[] = [];
+  const names = [...REPLACED.map((n) => (base && n === "Prerequisites" ? "Class Skills" : n)), ...(REPLACED_IN[name] ?? [])], missing: string[] = [];
   for (const section of names) {
-    const start = html.indexOf(`<h4><b>${section}</b></h4>`);
+    const start = html.search(new RegExp(`<h4><b>${section} ?</b></h4>`));
     if (start < 0) { missing.push(section); continue; }
     const next = html.slice(start + 4).search(/<h[34]>/);
     html = html.slice(0, start) + (next < 0 ? "" : html.slice(start + 4 + next));

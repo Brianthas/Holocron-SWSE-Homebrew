@@ -14,10 +14,10 @@ const one = (name: string): ClassDoc => {
 const headings = (c: ClassDoc) => [...c.system.description.matchAll(/<h[34]>(.*?)<[/]h[34]>/g)].map((m) => (m[1] ?? "").replace(/<[^>]+>|&nbsp;/g, "").trim());
 
 describe("class text", () => {
-  it("has no printed Prerequisites, Force Points or Defense Bonuses, in a section or in a level table", () => {
+  it("has no printed Prerequisites, Force Points, Defense Bonuses or Class Skills, in a section or in a level table", () => {
     for (const c of classes) {
-      expect(headings(c).filter((h) => ["Prerequisites", "Force Points", "Defense Bonuses"].includes(h)), c.name).toEqual([]);
-      expect(c.system.description, c.name).not.toMatch(/Defense Bonuses|To qualify to become|gains? a number of Force Points/);
+      expect(headings(c).filter((h) => ["Prerequisites", "Force Points", "Defense Bonuses", "Class Skills"].includes(h.trim())), c.name).toEqual([]);
+      expect(c.system.description, c.name).not.toMatch(/Defense Bonuses|Class Skill|Intelligence modifier: |To qualify to become|gains? a number of Force Points/);
     }
   });
   it("has none of the features three classes do not gain, and still says they do not", () => {

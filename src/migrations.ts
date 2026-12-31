@@ -238,13 +238,21 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
   }
 }
 
-/** Migration 18: copies of Force Grip read 12 squares again, and copies of three talents gain their Class Level bonus. */
+/**
+ * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus, and copies
+ * of the base classes that print a Class Skills list take the compendium's text.
+ */
 async function migrateErrata(): Promise<void> {
   const [was, now] = ["One target within 6 squares and within Line of Sight.", "One target within 12 squares and within Line of Sight."];
   await updateCopies((items) => [...items].flatMap((item) => {
     if (item.type !== "forcePower" || item.name !== "Force Grip") return [];
     const { target, description } = item.system as unknown as { target: string; description: string };
     return [{ _id: item.id, system: { target: target.replace(was, now), description: description.replace(was, now) } }];
+  }));
+  const classes = new Map([...await game.packs?.get("holocron.classes")?.getDocuments() ?? []].map((d) => [key(d as never), (d.system as unknown as { description: string }).description] as const));
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const text = item.type === "class" ? classes.get(key(item)) : undefined;
+    return text && (item.system as unknown as { description: string }).description.includes("<b>Class Skills") ? [{ _id: item.id, system: { description: text } }] : [];
   }));
   const talents = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Sniping Assassin", "Psychic Citadel", "Strong-Willed"] } as never) ?? [];
   await addEffects(new Map(talents.map((d) => [key(d as never), d as unknown as Item.Implementation] as const)));
@@ -269,7 +277,7 @@ const MIGRATIONS: Migration[] = [
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
-  { version: 18, label: "Force Grip's range and three talents' Class Level", run: migrateErrata },
+  { version: 18, label: "Force Grip's range, three talents' Class Level and the Class Skills lists", run: migrateErrata },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;
