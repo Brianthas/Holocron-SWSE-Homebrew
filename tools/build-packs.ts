@@ -3,8 +3,7 @@
 // reads every pack back and compares its documents, their items and effects with the source files.
 //
 // A running world holds each declared pack open, and compiling one fails on the LevelDB lock before
-// anything is written. Rebuild with the world shut down: foundry-console-tools/relaunch-world.mjs
-// <world> --build-packs shuts it down, runs this, and launches it again.
+// anything is written. Rebuild with the world shut down.
 //
 //   node tools/build-packs.ts
 

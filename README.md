@@ -103,9 +103,7 @@ a pack it cannot read with only a warning in the server log.
 with `@foundryvtt/foundryvtt-cli`), and reads every pack back against its source counts. It
 builds nothing on a validation problem. A running world holds its packs open, so the build stops at
 the first pack with "Foundry has this pack open" and changes nothing; rebuild with the world shut
-down. `foundry-console-tools/relaunch-world.mjs holocron-testing --build-packs Holocron` shuts the
-world down, builds and launches it again. A world needs a relaunch, not a reload, to pick up a pack
-added to `system.json`.
+down. A world needs a relaunch, not a reload, to pick up a pack added to `system.json`.
 
 `verify:packs` loads every pack from the running client, checks its documents and effects against
 `packs/_source`, and embeds every item on scratch level-1 Jedi, 200 items each. With Armor Proficiency, armor worn and
