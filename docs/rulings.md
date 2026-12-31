@@ -44,7 +44,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Armor Specialist** (Bryan, 2026-12-30, on episode-vii's "has been retooled in accordance with the current Armor rules"):
   "armored defense and improved armored defense are gone", so the talents that needed Armored Defense need no other talent (my
   reading). "Juggernaut lets you negate speed and armor check penalties for all armor you are proficient in." "Second Skin: +1 to
-  reflex and fortitude defense, so no changes." Armor Mastery is open: no armor here has a maximum Dexterity bonus.
+  reflex and fortitude defense, so no changes." Armor Mastery adds 1 to Reflex, since no armor here has a maximum Dexterity bonus. The Knight's Armor tree's
+  talent of that name was Armored Defense and Improved Armored Defense in one, and is gone with them (Bryan agreed to both).
 - **Force Sensitivity** grants the general Force talent trees: Alter, Control, Dark Side, Guardian
   Spirit, Light Side, Sense. (The packs' "Force Talent Trees" minus "Force Tradition Talent Trees",
   minus Homebrew Content.) Anyone may take Force Sensitivity.

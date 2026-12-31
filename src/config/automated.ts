@@ -73,6 +73,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature", Rec
     // rules/speed.ts
     "Juggernaut": "With Armor Proficiency, armor you wear takes nothing off your speed or your skills. Running is played from the text.",
     // data/actor/character.ts
+    "Armor Mastery": "With Armor Proficiency, wearing armor adds 1 to your Reflex Defense.",
     "Second Skin": "With Armor Proficiency, wearing armor adds 1 to your Reflex Defense and 1 to your Fortitude Defense.",
     "Long Stride": "Your speed is 10 feet higher in Mesh Armor or no armor.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",

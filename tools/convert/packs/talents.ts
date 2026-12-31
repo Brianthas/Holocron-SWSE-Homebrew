@@ -16,7 +16,7 @@ import { cleanDescription } from "../lib/html.ts";
 import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { pictureFor } from "../lib/pictures.ts";
-import { REMOVED_ITEMS } from "../rules.ts";
+import { REMOVED_ITEMS, removedItem } from "../rules.ts";
 import { CLASS_ABILITIES } from "./class-abilities.ts";
 
 const PACK = "talents";
@@ -235,6 +235,7 @@ export function talentTreeGroups(): Map<string, Set<string>> {
 
 /** Text of the fork's put in the words of rulings.md (Attacks). */
 const REWORDED: Record<string, [string, string]> = {
+  "Armor Mastery (Armor Specialist Talent Tree)": ["The maximum Dexterity bonus of your Armor improves by +1.", "You gain a +1 bonus to your Reflex Defense while wearing Armor."],
   "Juggernaut": ["the distance you can move while Running.", "the distance you can move while Running, and you ignore its Armor Check Penalty."],
   "Noble Fencing Style": [
     "<p>This talent now applies to both attack AND damage rolls (not attack-only), and is selected as a per-attack toggle rather than automatic. It works only on a weapon wielded single-handed.</p>",
@@ -243,6 +244,7 @@ const REWORDED: Record<string, [string, string]> = {
 };
 
 export function convertTalents(report: Report): OutputDoc[] {
+  const converted = new Set<string>();
   const all = readPack(PACK);
   const folders = new Map(all.filter((d) => String(d["_key"]).startsWith("!folders!")).map((f) => [f._id, f.name]));
   const out: OutputDoc[] = [];
@@ -256,11 +258,12 @@ export function convertTalents(report: Report): OutputDoc[] {
       report.exclude(PACK, doc, `Homebrew Content or a fan creator's tag (rulings.md, Content); tree ${folder}`);
       continue;
     }
-    const removed = REMOVED_ITEMS.get(plainName(doc.name, folder));
+    const removed = removedItem(plainName(doc.name, folder), treeName(folder));
     if (removed) {
       report.exclude(PACK, doc, `removed (${removed})`);
       continue;
     }
+    converted.add(doc.name);
     const embedded = EMBEDDED_EFFECTS[doc.name];
     const source: SourceDoc = embedded ? { ...doc, effects: [] } : doc;
     if (embedded) report.note(`dropped: ${embedded}`, doc.name);
@@ -315,6 +318,9 @@ export function convertTalents(report: Report): OutputDoc[] {
     }, doc, { sourceBook: String(doc.system["source"] ?? "") || cleaned.sourceBook });
     attachEffect(item, seed, ctx.changes);
     out.push(item);
+  }
+  for (const key of [EMBEDDED_EFFECTS, HOUSE_CHANGES, REWORDED, PREREQUISITE_TREES].flatMap(Object.keys)) {
+    if (!converted.has(key)) report.problems.push({ pack: PACK, name: key, message: "named in talents.ts, but no converted talent has this name" });
   }
   for (const entry of HOUSE_TALENTS) {
     if (out.some((t) => t.name === entry.name && t.system["tree"] === entry.tree)) report.problems.push({ pack: PACK, name: entry.name, message: "house talent also converted from the fork" });

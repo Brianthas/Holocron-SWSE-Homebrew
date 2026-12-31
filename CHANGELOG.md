@@ -12,8 +12,9 @@
 - 82 new pictures of blasters, helmets, droids, ships and gear, in place of real-world and medieval ones: 6 classes, 21 talent
   trees, 23 feats, 18 pieces of equipment and 14 droid systems. An item already on a sheet shows its new one.
 - The Armor Specialist tree follows the armor rules. Juggernaut takes away armor's check penalty as well as its speed penalty, and
-  needs Armor Proficiency. Second Skin adds 1 to Reflex and Fortitude in armor. Armored Defense and Improved Armored Defense are
-  gone, and the other talents no longer need them.
+  needs Armor Proficiency. Second Skin adds 1 to Reflex and Fortitude in armor, and Armor Mastery 1 to Reflex. Armored
+  Defense and Improved Armored Defense are gone, and the other talents no longer need them. So is the Knight's Armor tree's Armor
+  Mastery, which was the two in one.
 - 11 feats and talents whose cost was a move on the Condition Track are gone: Adrenaline Surge, Burst of Speed, Channel Anger, Channel
   Vitality, Force Exertion, Hotwired Processor, Mercenary's Grit, Power Boost, Power Surge, Stay Up and Weapons Power Surge.
   A character who has one keeps it.

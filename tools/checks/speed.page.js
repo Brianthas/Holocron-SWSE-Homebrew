@@ -1,7 +1,8 @@
 /* global game, Actor, MessageChannel, __PACK_DOCS__, __ONCE__ */
 // Speed on Play, in feet, through the sheet's own Worn and Installed buttons:
 //   Medium 30; Battle Armor 25; Long Stride 40 with no armor or in Mesh Armor and 25 in Battle Armor; Juggernaut 30 there with Armor Proficiency.
-//   Juggernaut also takes away the check penalty; Second Skin adds 1 to Reflex and Fortitude. Neither counts without the feat.
+//   Juggernaut also takes away the check penalty; Second Skin adds 1 to Reflex and Fortitude, Armor Mastery 1 to Reflex. None counts without the feat.
+//   The Armor Mastery of the Knight's Armor tree, which a character may still hold, adds nothing.
 //   A Small character 25. A droid: Magnetic Feet alone 30; Wheeled 40; Flying beside it, both named;
 //   the same systems on a species that is no droid, 30.
 //   A +10 speed bonus from an effect counts.
@@ -54,12 +55,16 @@ try {
   const stride = [text(), /Long Stride/.test(strip()?.querySelector("b")?.dataset.tooltipHtml ?? "")];
   const numbers = () => [actor.system.speeds[0].breakdown.total, actor.system.skillTotals.stealth.total, actor.system.defenses.reflex.total, actor.system.defenses.fortitude.total, actor.system.defenses.will.total];
   const bareSkill = numbers();
-  await actor.createEmbeddedDocuments("Item", [await talent("Juggernaut"), await talent("Second Skin")]);
+  await actor.createEmbeddedDocuments("Item", [await talent("Juggernaut"), await talent("Second Skin"), await talent("Armor Mastery")]);
   const unproficient = numbers();
   const feats = game.packs.get("holocron.feats");
   await actor.createEmbeddedDocuments("Item", [(await feats.getDocument(feats.index.getName("Armor Proficiency")._id)).toObject()]);
   stride.push(await reads("Speed 30 ft."));
   const proficient = numbers();
+  await item("Armor Mastery").update({ "system.tree": "Knight's Armor" });
+  const otherMastery = numbers();
+  await actor.deleteEmbeddedDocuments("Item", [item("Armor Mastery").id]);
+  const noMastery = numbers();
   await actor.deleteEmbeddedDocuments("Item", [item("Second Skin").id]);
   const noSkin = numbers();
   await actor.deleteEmbeddedDocuments("Item", [item("Juggernaut").id]);
@@ -67,11 +72,11 @@ try {
   await actor.createEmbeddedDocuments("Item", [await talent("Juggernaut")]);
   await reads("Speed 30 ft.");
   // DEX 10: Battle Armor's 4 stands in for 0, its check penalty is 2.
-  check("without Armor Proficiency, Juggernaut and Second Skin change nothing in Battle Armor", JSON.stringify(unproficient) === JSON.stringify(bareSkill), { bareSkill, unproficient });
+  check("without Armor Proficiency, Juggernaut, Second Skin and Armor Mastery change nothing in Battle Armor", JSON.stringify(unproficient) === JSON.stringify(bareSkill), { bareSkill, unproficient });
   const [, stealth, reflex, fortitude, will] = bareSkill;
-  check("with it, Juggernaut takes away the speed and check penalties and Second Skin adds 1 to Reflex and Fortitude",
-    JSON.stringify([proficient, noSkin, noJuggernaut]) === JSON.stringify([[30, stealth + 2, reflex + 5, fortitude + 1, will], [30, stealth + 2, reflex + 4, fortitude, will], [25, stealth, reflex + 4, fortitude, will]]),
-    { bareSkill, proficient, noSkin, noJuggernaut });
+  check("with it, Juggernaut takes away the speed and check penalties, Second Skin adds 1 to Reflex and Fortitude, and Armor Mastery 1 to Reflex, in its own tree only",
+    JSON.stringify([proficient, otherMastery, noMastery, noSkin, noJuggernaut]) === JSON.stringify([[30, stealth + 2, reflex + 6, fortitude + 1, will], [30, stealth + 2, reflex + 5, fortitude + 1, will], [30, stealth + 2, reflex + 5, fortitude + 1, will], [30, stealth + 2, reflex + 4, fortitude, will], [25, stealth, reflex + 4, fortitude, will]]),
+    { bareSkill, proficient, otherMastery, noMastery, noSkin, noJuggernaut });
   await click("toggleWorn", "Battle Armor");
   stride.push(await reads("Speed 40 ft."));
   const meshPack = game.packs.get("holocron.armor");

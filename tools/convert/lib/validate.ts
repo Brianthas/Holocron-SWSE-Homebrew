@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { LEVEL_CLASSES } from "../../../src/config/classes.ts";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
 import { CHOICE_TOKEN, extraDiceValue, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
-import { BANNED_TREES, REMOVED_ITEMS, REMOVED_POWERS } from "../rules.ts";
+import { BANNED_TREES, REMOVED_POWERS, removedItem } from "../rules.ts";
 import { fileName } from "./pack.ts";
 import { BEAST_PICTURE } from "./pictures.ts";
 import { classTable } from "./rules-tables.ts";
@@ -199,7 +199,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
     checkText(name, system, fail);
     if (REMOVED_POWERS.has(String(name)) || [...REMOVED_POWERS.keys()].some((p) => name === `Improved ${p}`)) fail("the house rules remove this power or its technique (tools/convert/rules.ts)");
 
-    if (REMOVED_ITEMS.has(String(name))) fail("the rules remove this feat or talent (tools/convert/rules.ts)");
+    if (removedItem(String(name), String(system["tree"] ?? ""))) fail("the rules remove this feat or talent (tools/convert/rules.ts)");
 
     checkEffects(doc["effects"], `!${actor ? "actors" : "items"}.effects!${id}`, name, system, fail);
     if (actor && Array.isArray(doc["items"])) checkHeld(at, id, doc["items"]);

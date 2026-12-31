@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/armor-specialist.webp",
   "system": {
-    "description": "The maximum Dexterity bonus of your Armor improves by +1. You must be proficient with the Armor you are wearing to gain this benefit.",
+    "description": "You gain a +1 bonus to your Reflex Defense while wearing Armor. You must be proficient with the Armor you are wearing to gain this benefit.",
     "tree": "Armor Specialist",
     "prerequisite": {
       "text": "",

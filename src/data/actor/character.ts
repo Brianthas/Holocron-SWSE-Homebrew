@@ -637,7 +637,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     ]);
     // Conditions: Helpless and Unconscious replace the ability term, whatever stands in for it; the others take off
     // a bonus and leave a penalty.
-    const talent = (name: string) => items.some((i) => i.type === "talent" && i.name === name);
+    const talent = (name: string, tree?: string) => items.some((i) => i.type === "talent" && i.name === name && (!tree || (i.system as { tree?: string }).tree === tree));
     const helpless = this.conditions.has("helpless");
     const unconscious = this.conditions.has("unconscious");
     const denied = helpless ? null : dexterityDenied(this.conditions, talent("Uncanny Dodge I"));
@@ -654,7 +654,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
         ability: d === "reflex" ? reflex : term,
         points: assigned[d],
         size: d === "reflex" ? REFLEX_SIZE_MODIFIER[this.size] : 0,
-        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(armor && d !== "will" && talent("Second Skin") ? [untyped("Second Skin", 1)] : []), ...(d === "reflex" ? [...this.deflection(), ...(denied && lost ? [untyped(denied, -lost)] : [])] : [])],
+        bonuses: [...(this.modifiers[`defense.${d}`] ?? []), ...(armor && d !== "will" && talent("Second Skin") ? [untyped("Second Skin", 1)] : []), ...(armor && d === "reflex" && talent("Armor Mastery", "Armor Specialist") ? [untyped("Armor Mastery", 1)] : []), ...(d === "reflex" ? [...this.deflection(), ...(denied && lost ? [untyped(denied, -lost)] : [])] : [])],
       }))];
     })) as Record<DefenseKey, Breakdown>;
     this.reflexDexterity = atRisk;
