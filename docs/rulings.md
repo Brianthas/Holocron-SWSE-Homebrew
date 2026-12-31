@@ -553,11 +553,11 @@ the count is left out.
 
 The rule (episode-vii, Companion): "A Nonheroic Class Companion has HD equal to your level. A Beast
 Companion has HD equal to 3/4 your level (minimum difference of your level - 2). A Heroic Class Companion has HD equal
-to 3/4 your level minus 1 (minimum difference of your level - 2)." The readings below are mine, made at Bryan's request
-(2026-12-27), and he can overturn them.
+to 3/4 your level minus 1 (minimum difference of your level - 2)." Bryan confirmed the first reading below
+(2026-12-31). The rest are mine, made at his request (2026-12-27), and he can overturn them.
 
-- **"Minimum difference" is a cap: a beast or heroic companion is at least 2 levels below its owner.** Its level is the
-  lower of the fraction and the owner's level - 2. The other way to read it, never more than 2 below, would replace the
+- **"Minimum difference" is a cap: a beast or heroic companion is at least 2 levels below its owner** (Bryan, 2026-12-31: "its
+  what you built yeah"). Its level is the lower of the fraction and the owner's level - 2. The other way to read it, never more than 2 below, would replace the
   fraction from owner level 9 up for a beast and from 5 up for a heroic companion, where the 3/4 is meant to count.
 - Fractions round down (General). The cap then changes a beast's level only while its owner is level 1 to 4, and never
   changes a heroic companion's.
