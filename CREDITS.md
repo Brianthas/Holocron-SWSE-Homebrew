@@ -31,13 +31,14 @@ The files are in `static/fonts`, each with its licence and copyright notice.
 ## Pictures
 
 The weapon, armor, species, Force power and Force regimen pictures in `static/icons` were drawn in code for
-Holocron and contain no third-party art. So were the Force technique pictures, except the eight named below.
+Holocron and contain no third-party art, except four armors and four weapons. So were the Force technique
+pictures, except eight. Those sixteen are named below.
 The unarmed attack's picture is one of Foundry's own, used from Foundry.
 
 The feat, talent, class, equipment, droid system and Force secret pictures (`static/icons/feats`, `talents`,
-`classes`, `equipment`, `droid-systems`, `force-secrets`), and eight Force techniques' (Force Point Recovery,
-Force Power Mastery, Language Absorption, and Improved Force Trance, Move Light Object, Sense Force, Sense
-Surroundings and Telepathy), are, except the 211 below, shapes from
+`classes`, `equipment`, `droid-systems`, `force-secrets`), and four Force techniques' (Force Point Recovery,
+Force Power Mastery, Improved Sense Force and Language Absorption), are, except those listed below from two
+other sources, shapes from
 [game-icons.net](https://game-icons.net), licensed under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) except where marked CC0. Changes: each shape is
 coloured, lit and set on a drawn background. The Jedi, Jedi Master and Holocron
@@ -56,16 +57,15 @@ Loremaster shapes are Holocron's own. Icons made by:
 - Quoting
 - Sbed (<http://opengameart.org/content/95-game-icons>)
 - Skoll
-- SpencerDub
 - Zeromancer (CC0)
 
-211 of those pictures are shapes from two other sources, used with their makers' permission and coloured, lit and
-set on a drawn background the same way. They are not under CC BY 3.0 or Holocron's MIT licence: ask the maker
-before using them anywhere else.
+266 pictures are shapes from two other sources, used with their makers' permission and coloured, lit and set on a
+drawn background. They are not under CC BY 3.0 or Holocron's MIT licence: ask the maker before using them
+anywhere else.
 
-45 are from the sci-fi icon sets by WalaoDesigns:
+42 are from the sci-fi icon sets by WalaoDesigns:
 
-- Classes: Ace Pilot, Bounty Hunter, Droid Commander, Elite Trooper, Imperial Legionnaire, Soldier
+- Classes: Ace Pilot, Droid Commander, Soldier
 - Talent trees: 2nd-Degree Droid, Commando, Droid Commander, Enforcement, Knight's Armor, Mandalorian Warrior,
   Military Engineer, Republic Commando, Smuggling, Vanguard
 - Feats: Distracting Droid, Droid Focus, Flawless Pilot, Grand Army of the Republic Training, Halt, Leader of
@@ -76,36 +76,46 @@ before using them anywhere else.
   Internal Comlink, Remote Processor, Repulsor-Assisted Lifting System, Secondary Battery, Tactician Battle
   Computer, Video Screen, Weapon-Detector Package
 
-166 are from the sci-fi icon set by ArtifyrShop:
+224 are from the sci-fi icon set by ArtifyrShop. The armors and weapons are painted over its shapes:
 
-- Classes: Engineer, Gunslinger
-- Talent trees: 3rd-Degree Droid, 5th-Degree Droid, Armor Specialist, Blockade Runner, Carbineer, Elite Droid,
-  Expert Pilot, Gunner, Gunslinger, Implant, Mobile Scout, Naval Officer, Outlaw Tech, Override, Piracy, Pistoleer,
-  Privateer, Protection, Reconnaissance, Revolutionary, Rocket Jumper, Run and Gun, Sabotage, Sharpshooter, Slicer,
-  Spacer, Squad Leader, Squadron Leader, Surveillance, Trooper, Turret, Weapon Specialist, Wingman
-- Feats: Artillery Shot, Autofire Assault, Binary Mind, Blaster Barrage, Cybernetic Surgery, Deadly Sniper, Droid
-  Shield Mastery, Flood of Fire, Galactic Alliance Military Training, Gearhead, Gunnery Specialist, Heavy Hitter,
-  Imperial Military Training, Implant Training, Ion Shielding, Logic Upgrade: Self-Defense, Logic Upgrade:
-  Tactician, Officer Candidacy Training, Pistoleer, Poison Resistance, Rebel Military Training, Riflemaster, Slicer
-  Team, Sniper, Spray Shot, Starship Designer, Starship Tactics, Tech Specialist, Technical Experts, Vehicle Systems
-  Expertise, Vehicular Combat, Weapon Focus, Zero Range
-- Equipment: Anti-Rad Dose, Antidote Synthesizer, Antitoxin Patch, Bacta Tank, Basic Datapad, Bioscanner, Biotech
-  Tool Kit, Blank Datacards, Bracer Computer, Breath Mask, Code Cylinder, Combat Gloves, Computer Interface Visor,
-  Computer Spike, Cryogenic Pouch, Darth Krayt's Holocron, Datapad, Electrobinoculars, FastFlesh Medpac, Field Food
-  Processor, Field Kit, Fire Extinguisher, Fire Paste, Fire Rod, Flight Suit, Force Cage, Fusion Lantern, Hands-Free
-  Comlink, Healing Stimulant, Heat Sensor, Holo Converter, Holocrons, Hush-About Personal Jet Pack, Hypoinjector
-  Wristband, Jet Pack, Lectroticker, Mandalorian Jet Pack, Medical Kit, Medisensor, Microlab, Motion Sensing Visor,
-  Neural Band, Personal Holoprojector, Plasma Cutter, Portable Computer, Power Generator, Power Gloves, Power Pack,
+- Armor: Assault Armor, Battle Armor, Mesh Armor, Power Armor
+- Weapons: Assault Cannon, Hold-out Blaster, Sonic Pistol, Tactical Cannon
+- Force techniques: Improved Force Trance, Improved Move Light Object, Improved Sense Surroundings, Improved
+  Telepathy
+- Classes: Bounty Hunter, Elite Trooper, Engineer, Gunslinger, Imperial Legionnaire, Melee Duelist, Officer
+- Talent trees: 1st-Degree Droid, 3rd-Degree Droid, 4th-Degree Droid, 5th-Degree Droid, Armor Specialist, Blockade
+  Runner, Carbineer, Elite Droid, Expert Pilot, Gunner, Gunslinger, Hyperspace Explorer, Implant, Melee Duelist,
+  Mobile Scout, Naval Officer, Outlaw Tech, Override, Piracy, Pistoleer, Privateer, Protection, Reconnaissance,
+  Revolutionary, Rocket Jumper, Run and Gun, Sabotage, Sharpshooter, Slicer, Spacer, Squad Leader, Squadron Leader,
+  Surveillance, Trooper, Turret, Weapon Specialist, Wingman
+- Feats: A Few Maneuvers, Artillery Shot, Attack Combo (Ranged), Autofire Assault, Binary Mind, Blaster Barrage,
+  Cybernetic Surgery, Deadly Sniper, Droid Shield Mastery, Flood of Fire, Galactic Alliance Military Training,
+  Gearhead, Gunnery Specialist, Heavy Hitter, Hyperblazer, Imperial Military Training, Implant Training, Ion
+  Shielding, Logic Upgrade: Self-Defense, Logic Upgrade: Tactician, Mon Calamari Shipwright, Officer Candidacy
+  Training, Pistoleer, Poison Resistance, Rebel Military Training, Republic Military Training, Riflemaster,
+  Separatist Military Training, Shield Surge, Sith Military Training, Slicer Team, Sniper, Spacer's Surge, Spray
+  Shot, Starship Designer, Starship Tactics, Tech Specialist, Technical Experts, Vehicle Systems Expertise,
+  Vehicular Combat, Veteran Spacer, Weapon Focus, Zero Range
+- Equipment: ABC Scrambler, Anti-Rad Dose, Antidote Synthesizer, Antitoxin Patch, Aquata Breather, Bacta Tank,
+  Bandolier, Basic Datapad, Bioscanner, Biotech Tool Kit, Blank Datacards, Bracer Computer, Breath Mask, Celegian
+  Life-Support Chamber, Code Cylinder, Combat Gloves, Computer Interface Visor, Computer Spike, Cryogenic Pouch,
+  Darth Krayt's Holocron, Datapad, Decoy Glow Rod, Electrobinoculars, Emergency Vacuum Seal, FastFlesh Medpac, Field
+  Food Processor, Field Kit, Fire Extinguisher, Fire Paste, Fire Rod, Flight Suit, Force Cage, Fusion Lantern, Glow
+  Rod, Hands-Free Comlink, Healing Stimulant, Heat Sensor, Holo Converter, Holocrons, Hush-About Personal Jet Pack,
+  Hypoinjector Wristband, Jet Pack, Lectroticker, Mandalorian Jet Pack, Mechanical Interface Visor, Medical Bundle,
+  Medical Interface Visor, Medical Kit, Medisensor, Medpac, Microlab, Motion Sensing Visor, Neural Band, Personal
+  Holoprojector, Personal Multitool, Plasma Cutter, Portable Computer, Power Generator, Power Gloves, Power Pack,
   Power Recharger, Ration Pack, Redirection Crystal, Security Kit, Shield Cage, Shipsuit, Shock Gloves, Sith
-  Artifacts, Sith Battle Harness, Space Suit, Spy Bug, Stealth Field Generator, Syntherope, Tool Kit, Triangulation
-  Visor, Vacuum Mask, Vacuum Survival Pouch, Visual Wrist Comm, Vox-Box, Xcalq-3GA "Slicer Special" Portable
-  Computer
+  Artifacts, Sith Battle Harness, Sith Talismans, Space Suit, Spy Bug, Stealth Field Generator, Surgery Kit,
+  Syntherope, The Mask of Darth Nihilus, Tool Kit, Triangulation Visor, Universal Energy Cage, Vacuum Mask, Vacuum
+  Survival Pouch, Vid-Vox Scrambler, Visual Wrist Comm, Vox-Box, Xcalq-3GA "Slicer Special" Portable Computer
 - Droid systems: Automap, Basic Processor, Claw, Climbing Claws, Diagnostics Package, Droid Battle Station, Droid
-  Command Station, Droid Oil Bath, Electric Defense Grid, Hand, Hardened Systems (x2), Hardened Systems (x3),
-  Hardened Systems (x4), Hardened Systems (x5), Heuristic Processor, High-Speed Cutting Torch and Welder, Hovering,
-  Miniaturized Self-Destruct System, Personality Downloader, Probe, Projectile Appendage, Remote Starship Starter,
-  Repulsorcam, Rocket Arm, Space-Beacon Launcher, Specialized Subprocessor, Tool, Underwater Drive, Voice-Print
-  Command Lock, Walking
+  Command Station, Droid Oil Bath, Droid Recharge Station, Droid Remote Control, Electric Defense Grid, Emergency
+  Oxygen Supply, Extra Legs, Hand, Hardened Systems (x2), Hardened Systems (x3), Hardened Systems (x4), Hardened
+  Systems (x5), Heuristic Processor, High-Speed Cutting Torch and Welder, Hovering, Internal Defenses, Locked
+  Access, Micro Shield, Miniaturized Self-Destruct System, Personality Downloader, Probe, Projectile Appendage,
+  Remote Starship Starter, Remote Viewer, Repulsorcam, Rocket Arm, Scomp Link, Space-Beacon Launcher, Specialized
+  Subprocessor, Tool, Tracked, Underwater Drive, Voice-Print Command Lock, Walking
 
 The tab icons (`static/icons/tabs`) are from the same ArtifyrShop set, unchanged and on the same terms.
 

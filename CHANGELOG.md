@@ -9,8 +9,9 @@
 - A rest ends temporary hit points.
 - A new level is taken on a rest: hit points, Force Points, Second Wind and Force powers are full. A level removed takes the hit
   points past the new maximum.
-- 211 new pictures of blasters, helmets, droids, ships and gear, in place of real-world and medieval ones: 8 classes, 43 talent
-  trees, 41 feats, 77 pieces of equipment and 42 droid systems. An item already on a sheet shows its new one.
+- 266 new pictures of blasters, helmets, droids, ships and gear, in place of real-world and medieval ones: 10 classes, 47 talent
+  trees, 51 feats, 94 pieces of equipment, 52 droid systems, 4 armors, 4 weapons and 4 Force techniques. An item already on
+  a sheet shows its new one.
 - The character sheet's and Compendium Browser's tabs have icons.
 - The Armor Specialist tree follows the armor rules. Juggernaut takes away armor's check penalty as well as its speed penalty, and
   needs Armor Proficiency. Second Skin adds 1 to Reflex and Fortitude in armor, and Armor Mastery 1 to Reflex. Armored
