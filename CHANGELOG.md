@@ -107,7 +107,7 @@
   - A bonus typed but not added counts when the roll is made. One that is no number or dice keeps the popup open.
 - Improved Battle Strike: during a full attack Battle Strike's bonus and dice stay for every attack. With Combat Trance as
   well, the power's card has a button to pick which one the use gets.
-- NPCs: the point buy the scores cost, beside the usual budget for what it is built as.
+- NPCs: the point buy the scores cost, beside the usual budget for what it is built as. A beast's INT counts as 10.
 - A droid speaks only Binary until a Vocabulator is installed. With one, the sheet asks for the language it speaks
   besides Binary, then for a trade language, and a Translator Unit adds one more. First Aid on a droid is a Mechanics check.
 - Extra dice on a feat, talent or item can have a condition, and can be dice of their own, like 1d6.
@@ -131,7 +131,7 @@
     should be.
 - A Beasts compendium: 98 beasts with their natural weapons, species traits, feats, talents and Force powers, worked out
   by the house rules from their printed stat blocks. Each says which book and page it is from. Dragged onto a scene, a
-  beast is hostile, unlinked, numbered and its size.
+  beast is hostile, unlinked, numbered and its size. INT is 1 or 2, also for the twelve printed with more.
 - The character sheet (mockup 1), first slice, is the default sheet for characters. Sidebar: hit
   points with their state, temp HP and a bar, where the box takes a total, -5 or +3 in play;
   Second Wind uses; Reflex, Fortitude, Will and DT+5 with their breakdowns; Force Point, Destiny

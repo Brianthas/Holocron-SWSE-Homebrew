@@ -43,6 +43,16 @@ describe("a converted beast", () => {
       expect([d.name, d.system.hp.value, d.prototypeToken.width, d.prototypeToken.actorLink]).toEqual([d.name, beastHp(b), TOKEN_SQUARES[b.size], false]);
     }
   });
+  it("has INT 1 or 2, and its other printed scores", () => {
+    // Printed with 6 and 1 (the Wampa and the Ronto stand for the twelve above 2 and the ones at 1).
+    expect(block("Wampa").abilities.int).toBe(6);
+    expect(doc("Wampa").system.abilities.int.base).toBe(2);
+    for (const d of docs) {
+      const { int, ...printed } = block(d.name).abilities, { int: own, ...others } = d.system.abilities;
+      expect([d.name, own.base]).toEqual([d.name, int === 1 ? 1 : 2]);
+      expect(others).toEqual(Object.fromEntries(Object.entries(printed).map(([key, base]) => [key, { base }])));
+    }
+  });
   it("takes a natural weapon's dice from its size, and keeps printed ones that differ", () => {
     const weapons = (name: string) => items(name, "weapon").map((w) => [w.name, w.system.natural, w.system.damage, w.system.count]);
     expect(weapons("Nexu")).toEqual([["Bite", "bite", "1d6", 1], ["Claw", "claw", "1d4", 2]]);

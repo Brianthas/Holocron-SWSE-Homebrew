@@ -21,8 +21,7 @@ import { longRest } from "../rest.ts";
 import { DEFENSES, DEFENSE_LABELS } from "../rules/defenses.ts";
 import { KINETIC_COMBAT } from "../rules/kinetic-combat.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
-import { pointBuySpent } from "../rules/build.ts";
-import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, npcPointBuy, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
+import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, npcPointBuy, npcPointsSpent, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
 import { cannotWind } from "../rules/conditions.ts";
 import { addItem, grantStartingFeat, removeClasses } from "./add-item.ts";
@@ -114,7 +113,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const rows = await Promise.all(items.filter((i) => !["weapon", "class", "forcePower", "species"].includes(i.type)).map((i) => this.#row(i)));
     const of = (type: string) => rows.filter((r) => r.type === type);
     const max = s.hpMax.total, owner = s.owner, given = s.companionLevel;
-    const spent = pointBuySpent(ABILITIES.map((a) => s.abilities[a].base)), budget = npcPointBuy(npc.kind, Boolean(owner));
+    const spent = npcPointsSpent(npc.kind, Object.fromEntries(ABILITIES.map((a) => [a, s.abilities[a].base])) as Record<AbilityKey, number>), budget = npcPointBuy(npc.kind, Boolean(owner));
     return Object.assign(context, {
       img: actor.img, name: actor.name, cl: npc.cl, speed: npc.speed, editable: this.isEditable,
       level: s.level, canLower: s.level > 1, canRaise: s.level < maxLevel(npc.kind),

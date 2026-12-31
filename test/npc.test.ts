@@ -3,7 +3,7 @@ import { SIZES } from "../src/config/sizes.ts";
 import { weaponDamage } from "../src/rules/attacks.ts";
 import { total, untyped } from "../src/rules/modifiers.ts";
 import {
-  averageRolls, companionLevel, damageEntry, naturalDice, npcPointBuy, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
+  averageRolls, companionLevel, damageEntry, naturalDice, npcPointBuy, npcPointsSpent, npcDamageReduction, npcFirstHp, npcHitDie, npcLevelBonus, npcStealth, npcWeaponGroups, numberEntry, spreadPoints, stepClass, typedDamage, typedOver,
 } from "../src/rules/npc.ts";
 import { hitPointMax } from "../src/rules/resources.ts";
 
@@ -45,6 +45,11 @@ describe("the point buy an NPC is built with (rulings.md, Point buy)", () => {
     const kinds = ["nonheroic", "droid", "heroic", "beast"] as const;
     expect(kinds.map((k) => npcPointBuy(k, false))).toEqual([[15], [15], [20, 25], [15, 20, 25]]);
     expect(kinds.map((k) => npcPointBuy(k, true))).toEqual([[15], [15], [15], [15]]);
+  });
+  it("counts a beast's INT as 10, and anyone else's as it is", () => {
+    // The Nexu: 17 + 17 + 13 + 5 + 2, and an INT of 2 gives 2 back outside a beast.
+    const nexu = { str: 18, dex: 18, con: 17, int: 2, wis: 14, cha: 12 };
+    expect([npcPointsSpent("beast", nexu), npcPointsSpent("nonheroic", nexu)]).toEqual([54, 52]);
   });
 });
 

@@ -46,6 +46,9 @@ const GROUP_TEXT = "<p>Three or more creatures that move and fight as one. It ha
 const has = (b: Beast, feat: string) => b.feats.some((f) => f.name === feat);
 const paragraphs = (lines: string[]) => lines.map((l) => `<p>${l.replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</p>`).join("");
 
+/** "Do not increase intelligence for Beasts. They have a 1 or 2" (episode-vii): twelve printed blocks give 3 to 6. */
+const MAX_INT = 2;
+
 /** Hit points by the house rules (rulings.md, NPCs); a pack or swarm has twice its base creature's. */
 export function beastHp(b: Beast): number {
   if (b.packOf) return 2 * beastHp(baseOf(b));
@@ -137,7 +140,7 @@ export function convertBeasts(packs: ReadonlyMap<string, OutputDoc[]>, report: R
     out.push({
       _id: id, _key: `!actors!${id}`, name: b.name, type: "npc", img: BEAST_PICTURE,
       system: {
-        abilities: Object.fromEntries(Object.entries(b.abilities).map(([key, base]) => [key, { base }])),
+        abilities: Object.fromEntries(Object.entries({ ...b.abilities, int: Math.min(b.abilities.int, MAX_INT) }).map(([key, base]) => [key, { base }])),
         skills: Object.fromEntries(b.trained.map((key) => [key, { trained: true }])),
         hp: { value: hp, temp: 0 },
         details: { biography: paragraphs([`${b.book}${b.page ? `, page ${b.page}` : ""}. Fighting space ${b.space}, reach ${b.reach}.`, ...(b.note ? [b.note] : [])]) },

@@ -495,6 +495,8 @@ system's hit points, base attack, Defenses and feats. The points below are my re
   sheets are adjustable"), not the house page's "BASE DAMAGE PER SIZE".
 - **Natural weapon dice printed for a beast stand where its size gives others** (27 weapons). A natural weapon added on
   the sheet still takes its dice from its size.
+- **INT is 2 where the printed block gives more** (Bryan, 2026-12-30, "yes" to setting the twelve to 2; episode-vii: "Do not
+  increase intelligence for Beasts. They have a 1 or 2"). The twelve were printed with 3 to 6.
 - A pack or swarm has twice its base creature's hit points, a Damage Threshold 10 higher and area attacks (Threats of
   the Galaxy, page 130). Two more dice of damage from area attacks against it are in its text, not applied.
 - Damage Reduction that depends on something, as a Taozin's does, is text.
@@ -505,7 +507,7 @@ system's hit points, base attack, Defenses and feats. The points below are my re
 
 The NPC sheet counts what the scores cost, beside the usual budget (episode-vii, Non-Player Characters and Companion):
 nonheroic 15, with class levels 20 or 25, a beast 15, 20 or 25, a companion 15 whatever it is built as. It is a count, not
-a limit. A droid with no class levels goes by the nonheroic line, as its level does. A score past 18 cannot be bought, and
+a limit. A beast's INT counts as 10 ("put a 10 into a calculator"). A droid with no class levels goes by the nonheroic line, as its level does. A score past 18 cannot be bought, and
 the count is left out.
 
 ### A companion's level

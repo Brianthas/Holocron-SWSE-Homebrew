@@ -1,5 +1,7 @@
+import { ABILITIES, type AbilityKey } from "../config/abilities.ts";
 import { SIZES, type SizeKey } from "../config/sizes.ts";
 import { addDice, type Damage } from "./attacks.ts";
+import { pointBuySpent } from "./build.ts";
 import { total, untyped, type Breakdown } from "./modifiers.ts";
 import { averageHitDie } from "./resources.ts";
 
@@ -25,6 +27,10 @@ export const npcLevelBonus = (level: number): number => Math.floor((level * 3) /
  */
 export const npcPointBuy = (kind: NpcKind, companion: boolean): number[] =>
   companion ? [15] : kind === "beast" ? [15, 20, 25] : kind === "heroic" ? [20, 25] : [15];
+
+/** What an NPC's scores cost. A beast's INT counts as 10: "They have a 1 or 2 (but put a 10 into a calculator)" (episode-vii). */
+export const npcPointsSpent = (kind: NpcKind, scores: Readonly<Record<AbilityKey, number>>): number | null =>
+  pointBuySpent(ABILITIES.map((a) => (kind === "beast" && a === "int" ? 10 : scores[a])));
 
 /**
  * A companion's level (episode-vii, Companion; the readings are in rulings.md, A companion's level). A

@@ -247,6 +247,7 @@ const [nexu, n] = await make("Probe Nexu", { abilities: scores(18, 18, 17, 2, 14
 await n.click('[data-action="level"][data-by="1"]', () => nexu.system.level === 6);
 await settle();
 check("a level 6 beast has 67 hit points, and current ones followed the last level", n.hp() === "67/67", { hp: n.hp() });
+check("a beast's INT of 2 costs nothing in the point buy", squash(n.q(".pb-count")) === "Point buy 54. Usual: 15, 20, or 25.", { count: squash(n.q(".pb-count")) });
 await n.set("[data-add-natural]", "claw", () => n.row("Claw", "attacks"));
 await n.set("[data-add-natural]", "bite", () => n.row("Bite", "attacks"));
 await n.click(n.row("Claw", "attacks").querySelector('[data-action="count"][data-by="1"]'), () => nexu.items.getName("Claw").system.count === 2);
