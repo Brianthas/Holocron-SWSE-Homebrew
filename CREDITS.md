@@ -37,7 +37,7 @@ The unarmed attack's picture is one of Foundry's own, used from Foundry.
 The feat, talent, class, equipment, droid system and Force secret pictures (`static/icons/feats`, `talents`,
 `classes`, `equipment`, `droid-systems`, `force-secrets`), and eight Force techniques' (Force Point Recovery,
 Force Power Mastery, Language Absorption, and Improved Force Trance, Move Light Object, Sense Force, Sense
-Surroundings and Telepathy), are, except the 82 below, shapes from
+Surroundings and Telepathy), are, except the 211 below, shapes from
 [game-icons.net](https://game-icons.net), licensed under
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) except where marked CC0. Changes: each shape is
 coloured, lit and set on a drawn background. The Jedi, Jedi Master and Holocron
@@ -59,24 +59,53 @@ Loremaster shapes are Holocron's own. Icons made by:
 - SpencerDub
 - Zeromancer (CC0)
 
-82 of those pictures are shapes from the sci-fi icon sets by WalaoDesigns, used with the maker's permission and
-coloured, lit and set on a drawn background the same way. They are not under CC BY 3.0 or Holocron's MIT licence:
-ask WalaoDesigns before using them anywhere else. They are:
+211 of those pictures are shapes from two other sources, used with their makers' permission and coloured, lit and
+set on a drawn background the same way. They are not under CC BY 3.0 or Holocron's MIT licence: ask the maker
+before using them anywhere else.
+
+45 are from the sci-fi icon sets by WalaoDesigns:
 
 - Classes: Ace Pilot, Bounty Hunter, Droid Commander, Elite Trooper, Imperial Legionnaire, Soldier
-- Talent trees: 2nd-Degree Droid, 5th-Degree Droid, Armor Specialist, Carbineer, Commando, Droid Commander,
-  Enforcement, Gunner, Gunslinger, Implant, Knight's Armor, Mandalorian Warrior, Military Engineer, Mobile
-  Scout, Pistoleer, Republic Commando, Run and Gun, Smuggling, Surveillance, Trooper, Vanguard
-- Feats: Artillery Shot, Autofire Assault, Binary Mind, Deadly Sniper, Distracting Droid, Droid Focus,
-  Flawless Pilot, Flood of Fire, Grand Army of the Republic Training, Halt, Heavy Hitter, Implant Training,
-  Leader of Droids, Mandalorian Training, Pistoleer, Riflemaster, Sniper, Spray Shot, Starship Designer,
-  Technical Experts, Unified Squadron, Weapon Focus, Zero Range
-- Equipment: Bacta (liter), Basic Datapad, Breath Mask, Combat Gloves, Comlink, Droid Diagnostic, Energy Cell,
-  Flight Suit, Mandalorian Jet Pack, Personal Field Shelter, Power Generator, Radiation Detector, Repulsor
-  Boots, Space Suit, Spacer's Chest, Spy Bug, Tool Kit, Veridicator
-- Droid systems: Basic Processor, Compartment Space, Courier Compartments, Droid Socket, Flying, Heuristic
-  Processor, Hidden Holster (Droid Accessory), Internal Comlink, Remote Processor, Repulsor-Assisted Lifting
-  System, Secondary Battery, Tactician Battle Computer, Video Screen, Weapon-Detector Package
+- Talent trees: 2nd-Degree Droid, Commando, Droid Commander, Enforcement, Knight's Armor, Mandalorian Warrior,
+  Military Engineer, Republic Commando, Smuggling, Vanguard
+- Feats: Distracting Droid, Droid Focus, Flawless Pilot, Grand Army of the Republic Training, Halt, Leader of
+  Droids, Mandalorian Training, Unified Squadron
+- Equipment: Bacta (liter), Comlink, Droid Diagnostic, Energy Cell, Personal Field Shelter, Radiation Detector,
+  Repulsor Boots, Spacer's Chest, Veridicator
+- Droid systems: Compartment Space, Courier Compartments, Droid Socket, Flying, Hidden Holster (Droid Accessory),
+  Internal Comlink, Remote Processor, Repulsor-Assisted Lifting System, Secondary Battery, Tactician Battle
+  Computer, Video Screen, Weapon-Detector Package
+
+166 are from a second sci-fi icon set:
+
+- Classes: Engineer, Gunslinger
+- Talent trees: 3rd-Degree Droid, 5th-Degree Droid, Armor Specialist, Blockade Runner, Carbineer, Elite Droid,
+  Expert Pilot, Gunner, Gunslinger, Implant, Mobile Scout, Naval Officer, Outlaw Tech, Override, Piracy, Pistoleer,
+  Privateer, Protection, Reconnaissance, Revolutionary, Rocket Jumper, Run and Gun, Sabotage, Sharpshooter, Slicer,
+  Spacer, Squad Leader, Squadron Leader, Surveillance, Trooper, Turret, Weapon Specialist, Wingman
+- Feats: Artillery Shot, Autofire Assault, Binary Mind, Blaster Barrage, Cybernetic Surgery, Deadly Sniper, Droid
+  Shield Mastery, Flood of Fire, Galactic Alliance Military Training, Gearhead, Gunnery Specialist, Heavy Hitter,
+  Imperial Military Training, Implant Training, Ion Shielding, Logic Upgrade: Self-Defense, Logic Upgrade:
+  Tactician, Officer Candidacy Training, Pistoleer, Poison Resistance, Rebel Military Training, Riflemaster, Slicer
+  Team, Sniper, Spray Shot, Starship Designer, Starship Tactics, Tech Specialist, Technical Experts, Vehicle Systems
+  Expertise, Vehicular Combat, Weapon Focus, Zero Range
+- Equipment: Anti-Rad Dose, Antidote Synthesizer, Antitoxin Patch, Bacta Tank, Basic Datapad, Bioscanner, Biotech
+  Tool Kit, Blank Datacards, Bracer Computer, Breath Mask, Code Cylinder, Combat Gloves, Computer Interface Visor,
+  Computer Spike, Cryogenic Pouch, Darth Krayt's Holocron, Datapad, Electrobinoculars, FastFlesh Medpac, Field Food
+  Processor, Field Kit, Fire Extinguisher, Fire Paste, Fire Rod, Flight Suit, Force Cage, Fusion Lantern, Hands-Free
+  Comlink, Healing Stimulant, Heat Sensor, Holo Converter, Holocrons, Hush-About Personal Jet Pack, Hypoinjector
+  Wristband, Jet Pack, Lectroticker, Mandalorian Jet Pack, Medical Kit, Medisensor, Microlab, Motion Sensing Visor,
+  Neural Band, Personal Holoprojector, Plasma Cutter, Portable Computer, Power Generator, Power Gloves, Power Pack,
+  Power Recharger, Ration Pack, Redirection Crystal, Security Kit, Shield Cage, Shipsuit, Shock Gloves, Sith
+  Artifacts, Sith Battle Harness, Space Suit, Spy Bug, Stealth Field Generator, Syntherope, Tool Kit, Triangulation
+  Visor, Vacuum Mask, Vacuum Survival Pouch, Visual Wrist Comm, Vox-Box, Xcalq-3GA "Slicer Special" Portable
+  Computer
+- Droid systems: Automap, Basic Processor, Claw, Climbing Claws, Diagnostics Package, Droid Battle Station, Droid
+  Command Station, Droid Oil Bath, Electric Defense Grid, Hand, Hardened Systems (x2), Hardened Systems (x3),
+  Hardened Systems (x4), Hardened Systems (x5), Heuristic Processor, High-Speed Cutting Torch and Welder, Hovering,
+  Miniaturized Self-Destruct System, Personality Downloader, Probe, Projectile Appendage, Remote Starship Starter,
+  Repulsorcam, Rocket Arm, Space-Beacon Launcher, Specialized Subprocessor, Tool, Underwater Drive, Voice-Print
+  Command Lock, Walking
 
 ## Code
 
