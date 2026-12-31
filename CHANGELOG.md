@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 - 2026-12-31
 
 - Rest is a button under a character's hit points. New Day, a long rest for every living player character and companion,
   is a button on the GM's Actors sidebar. Both ask first.
