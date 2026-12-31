@@ -237,7 +237,8 @@ try {
   moves.push(await reads("Green", "6 squares left"));
   check("each saber has 6 squares a turn, counted along its path; going along with the character costs none; undoing a move gives it back; the next turn renews them",
     same(moves, ["6 squares left", "4 squares left", "6 squares left", true, "2 squares left", "1 square too far", true, "6 squares left", "6 squares left"]), { moves });
-  // The drag ruler: the same count, red past it.
+  // The drag ruler: the same count, red past it. A token has its ruler once it is drawn.
+  await until(() => token("Green").object?.ruler && me.object?.ruler);
   const ruler = token("Green").object.ruler;
   const point = (squares) => ({ ...token("Green")._source, measurement: { distance: squares * 5, cost: squares * 5, backward: { distance: 5 } }, cost: 5, index: 1, explicit: true, next: null, previous: { elevation: 0 }, ray: { distance: 100 }, actionConfig: CONFIG.Token.movement.actions.walk, center: { x: 0, y: 0 }, stage: "pending", userId: game.user.id });
   const label = (squares) => { const c = ruler._getWaypointLabelContext(point(squares), {}); return `${c.cost.total} ${c.cost.units}`; };
