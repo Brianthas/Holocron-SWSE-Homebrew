@@ -243,7 +243,8 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
 /**
  * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus,
  * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
- * and copies of the species take the book's traits (migrateTraits).
+ * copies of the Burrower Drive lose their attack's Condition Track cost, and copies of the species take the book's traits
+ * (migrateTraits).
  */
 async function migrateErrata(): Promise<void> {
   const [was, now] = ["One target within 6 squares and within Line of Sight.", "One target within 12 squares and within Line of Sight."];
@@ -251,6 +252,12 @@ async function migrateErrata(): Promise<void> {
     if (item.type !== "forcePower" || item.name !== "Force Grip") return [];
     const { target, description } = item.system as unknown as { target: string; description: string };
     return [{ _id: item.id, system: { target: target.replace(was, now), description: description.replace(was, now) } }];
+  }));
+  await updateCopies((items) => [...items].flatMap((item) => {
+    if (item.type !== "droidSystem" || item.name !== "Burrower Drive") return [];
+    const { description } = item.system as unknown as { description: string };
+    const cut = description.replace(/ However, each successful attack moves the Droid -1 step on the Condition Track[^<]*/, "");
+    return cut === description ? [] : [{ _id: item.id, system: { description: cut } }];
   }));
   await updateCopies((items) => [...items].flatMap((item) => {
     if (item.type !== "class") return [];

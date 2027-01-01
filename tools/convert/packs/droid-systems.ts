@@ -24,6 +24,10 @@ const EXCLUDED: Record<string, string> = {
 };
 /** Paragraphs a ruling rewrites, each named by how it starts. */
 const HOUSE_TEXT: Record<string, { replace: [string, string][]; source: string }> = {
+  "Burrower Drive": {
+    replace: [["<p>A Burrower Drive can be used as a Weapon.", "<p>A Burrower Drive can be used as a Weapon. The Droid makes a melee attack. If the attack is successful, the Droid deals damage equal to the amount it would do if it had used a Self-Destruct System.</p>"]],
+    source: "its attack has no Condition Track cost (Bryan, 2026-12-31; rulings.md)",
+  },
   "Vocabulator": {
     replace: [["<p>Costs 1,000 credits. A Vocabulator lets a Droid speak any language it knows", "<p>Costs 1,000 credits. A Vocabulator lets a Droid speak any language it knows; a Droid without one can speak only Binary. A Droid with a Vocabulator still speaks Binary, and gains another default Species language set by its manufacturer or the Vocabulator's.</p>"]],
     source: "a Droid always speaks Binary (Bryan, 2026-12-30; rulings.md)",

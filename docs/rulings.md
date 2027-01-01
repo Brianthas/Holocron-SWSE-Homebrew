@@ -83,6 +83,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **A text that names the Condition Track says to ignore that part** (Bryan, 2026-12-31: "yes"), in its window and on its chat card: "There
   is no Condition Track: ignore that part." The book's text stays. Audio-Radial Stunner, Morichro, Dark Dream and the traits
   Pacifism, Pheromones, Poison (Species), Resilience and Unsettling have nothing left and say so.
+- **The Burrower Drive's attack** stays, with no cost in place of its Condition Track step (Bryan, 2026-12-31: "leave as is and remove
+  the CT stuff, we arent balancing that yet").
 - **What used the Condition Track only as its cost is cut** (Bryan, 2026-12-30: "all cut, including channel vitality"): Adrenaline
   Surge, Burst of Speed, Channel Anger, Channel Vitality, Force Exertion, Hotwired Processor, Mercenary's Grit, Power Boost, Power
   Surge, Stay Up and Weapons Power Surge are not in the packs (tools/convert/rules.ts). A prerequisite that named one loses that

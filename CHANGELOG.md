@@ -29,6 +29,7 @@
 - An item or species trait whose text names the Condition Track or a Persistent Condition says to ignore that part, in its window and
   on its chat card. Audio-Radial Stunner, Morichro, Dark Dream, and the species traits Pacifism, Pheromones, Poison, Resilience and
   Unsettling say they do nothing.
+- The Burrower Drive's attack has no Condition Track cost in its text.
 - The Ithorian's Bellow is 3d6 Sonic damage, half on a miss, with no cost and no extra dice.
 - Ten species traits that no book gives, or that repeat another trait, are gone, from characters too unless the text was changed by
   hand:

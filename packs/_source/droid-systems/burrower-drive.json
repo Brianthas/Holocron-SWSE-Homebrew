@@ -5,7 +5,7 @@
   "type": "droidSystem",
   "img": "systems/holocron/icons/droid-systems/burrower-drive.webp",
   "system": {
-    "description": "<p>Mining and other 5th-Degree Droids can use a Burrower Drive to tear through large chunks of ore embedded in the crust of a planet or in an asteroid. A Burrower Drive enables a Droid to move at half-speed underground. It can also move vertically up or down at a similar rate.</p><p>A Burrower Drive can be used as a Weapon. The Droid makes a melee attack. If the attack is successful, the Droid deals damage equal to the amount it would do if it had used a Self-Destruct System. However, each successful attack moves the Droid -1 step on the Condition Track with a Persistent Condition, as the drill gears and bits strip down and damage the Droid.</p>",
+    "description": "<p>Mining and other 5th-Degree Droids can use a Burrower Drive to tear through large chunks of ore embedded in the crust of a planet or in an asteroid. A Burrower Drive enables a Droid to move at half-speed underground. It can also move vertically up or down at a similar rate.</p><p>A Burrower Drive can be used as a Weapon. The Droid makes a melee attack. If the attack is successful, the Droid deals damage equal to the amount it would do if it had used a Self-Destruct System.</p>",
     "group": "locomotion",
     "cost": "200 x Cost Factor x (Speed squared)",
     "requires": "",
