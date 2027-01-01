@@ -68,8 +68,8 @@
   and Telekinetic Strike.
 - Apprentice Boon, Infuse Weapon, Instinctive Attack and Risk Taker say to ignore their sentence about that die.
 - What only acts on Biotech weapons, armor, devices or ships is marked too, as there are none: Biotech Adept, Biotech Mastery, Biotech
-  Specialist, Bugbite, Curved Throw, Expedient Mending, Expert Shaper, Returning Bug, Surprising Weapons and the Yuuzhan Vong's
-  Biotech Proficiency. Biotech Surgery still installs a prosthesis.
+  Specialist, Bugbite, Curved Throw, Expedient Mending, Expert Shaper, Returning Bug, Surprising Weapons, the Yuuzhan Vong's
+  Biotech Proficiency, and the equipment Ooglith Masquer and Spy Bug. Biotech Surgery still installs a prosthesis.
 - Starship Designer's Improve Hyperdrive has the book's two notes on hyperdrive classes.
 - Feats and talents taken for one weapon group say so, where 25 of them offered an Exotic Weapon or named "the chosen weapon".
   Greater Weapon Specialization lists Lightsabers, which it could already be taken for.

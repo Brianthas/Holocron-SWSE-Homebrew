@@ -241,6 +241,8 @@ check("feats: Quick Draw and Force Sensitivity (taken) are hidden, Force Trainin
   see("feats");
   await click('[data-action="showTab"][data-tab="equipment"]');
   for (const sub of ["weapons", "armor", "equipment"]) { await click(`[data-action="seg"][data-key="equipSub"][data-value="${sub}"]`); see(sub); }
+  const marks = Object.fromEntries([...el().querySelectorAll(".rn")].map((r) => [r.querySelector(".rname").textContent.trim(), r.querySelector(".does-nothing")?.textContent.trim() ?? ""]));
+  check("equipment with no effect is marked '(does nothing)', and the rest is not", marks["Spy Bug"] === "(does nothing)" && marks["Ooglith Masquer"] === "(does nothing)" && marks["Biotech Tool Kit"] === "" && Object.values(marks).filter(Boolean).length === 2, { rows: Object.keys(marks).length, marked: Object.keys(marks).filter((n) => marks[n]) });
   await click('[data-action="showTab"][data-tab="force"]');
   for (const sub of ["techniques", "secrets", "powers"]) { await click(`[data-action="seg"][data-key="forceSub"][data-value="${sub}"]`); see(sub); }
   check("Clear all filters shows on Feats, Weapons and Force powers, and not where there is only a search", JSON.stringify(has) === JSON.stringify({ feats: true, weapons: true, armor: false, equipment: false, techniques: false, secrets: false, powers: true }), has);

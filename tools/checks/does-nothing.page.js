@@ -1,7 +1,7 @@
 /* global game, document, foundry, Actor, MessageChannel, MouseEvent, getComputedStyle, __PACK_DOCS__ */
 // "(does nothing)" in red beside the name of what has no effect (src/config/automated.ts), everywhere a name is listed: each place
 // shows one that does nothing and, where there is one, one that works. The compendium browser's is checked by the browser suite.
-// pack-docs: feats/master-tracker, feats/toughness, talents/superior-skills--skill-boon, talents/squadron-leader--regroup, talents/jedi-guardian--battle-meditation, force-powers/force-stun, force-powers/force-lightning, force-secrets/debilitating-power, force-secrets/distant-power, droid-systems/audio-radial-stunner, droid-systems/vocabulator, species/3rd-degree-droid, species/falleen, species/republic-clone, feats/biotech-specialist, feats/biotech-surgery
+// pack-docs: feats/master-tracker, feats/toughness, talents/superior-skills--skill-boon, talents/squadron-leader--regroup, talents/jedi-guardian--battle-meditation, force-powers/force-stun, force-powers/force-lightning, force-secrets/debilitating-power, force-secrets/distant-power, droid-systems/audio-radial-stunner, droid-systems/vocabulator, species/3rd-degree-droid, species/falleen, species/republic-clone, feats/biotech-specialist, feats/biotech-surgery, equipment/spy-bug, equipment/biotech-tool-kit
 
 (async () => {
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
@@ -36,7 +36,7 @@ const jedi = foundry.utils.randomID();
 const ITEMS = [
   embed("feats/master-tracker", { level: 1, kind: "feat" }), embed("feats/toughness"), embed("feats/biotech-specialist"), embed("feats/biotech-surgery"), embed("talents/superior-skills--skill-boon", { level: 1, kind: "talent" }, { choice: "stealth" }), embed("talents/squadron-leader--regroup"),
   embed("talents/jedi-guardian--battle-meditation", { level: 2, kind: "talent" }), embed("force-powers/force-stun"), embed("force-powers/force-lightning"), embed("force-secrets/debilitating-power"), embed("force-secrets/distant-power"),
-  embed("droid-systems/audio-radial-stunner"), embed("droid-systems/vocabulator"),
+  embed("droid-systems/audio-radial-stunner"), embed("droid-systems/vocabulator"), embed("equipment/spy-bug"), embed("equipment/biotech-tool-kit"),
 ];
 const actor = await Actor.create({
   name: "Idle Probe", type: "character", flags: FLAG, system: { progression: [{ class: jedi }, { class: jedi }] },
@@ -57,8 +57,8 @@ await show("force");
 const force = Object.fromEntries(["Force Stun", "Debilitating Power", "Force Lightning", "Distant Power"].map((n) => [n, markIn(row("force", n))]));
 check("Force marks a power and a secret with no effect, and not two that work", force["Force Stun"] === "red" && force["Debilitating Power"] === "red" && force["Force Lightning"] === "" && force["Distant Power"] === "", force);
 await show("inventory");
-const gear = { stunner: markIn(row("inventory", "Audio-Radial Stunner")), vocabulator: markIn(row("inventory", "Vocabulator")) };
-check("Inventory marks a droid system with no effect, and not one that works", gear.stunner === "red" && gear.vocabulator === "", gear);
+const gear = { stunner: markIn(row("inventory", "Audio-Radial Stunner")), vocabulator: markIn(row("inventory", "Vocabulator")), bug: markIn(row("inventory", "Spy Bug")), kit: markIn(row("inventory", "Biotech Tool Kit")) };
+check("Inventory marks a droid system and a piece of equipment with no effect, and not ones that work", gear.stunner === "red" && gear.vocabulator === "" && gear.bug === "red" && gear.kit === "", gear);
 await show("play");
 const pin = (name) => sheet().querySelector(`.pin-chip[data-pin-id="${item(name).id}"]`);
 const play = { regroup: markIn(row("play", "Regroup")), meditation: markIn(row("play", "Battle Meditation")), stun: markIn(pin("Force Stun")), lightning: markIn(pin("Force Lightning")) };
@@ -103,9 +103,9 @@ const band = async (name) => {
   await it.sheet.close();
   return seen;
 };
-const windows = { tracker: await band("Master Tracker"), stun: await band("Force Stun"), stunner: await band("Audio-Radial Stunner"), works: await band("Toughness") };
+const windows = { tracker: await band("Master Tracker"), stun: await band("Force Stun"), stunner: await band("Audio-Radial Stunner"), bug: await band("Spy Bug"), works: await band("Toughness") };
 check("its window marks the name in Play and in Edit mode, where the name typed stays its own",
-  ["tracker", "stun", "stunner"].every((k) => windows[k][0] === "red" && windows[k][1] === "red") && windows.tracker[2] === "Master Tracker" && windows.works[0] === "" && windows.works[1] === "", windows);
+  ["tracker", "stun", "stunner", "bug"].every((k) => windows[k][0] === "red" && windows[k][1] === "red") && windows.tracker[2] === "Master Tracker" && windows.works[0] === "" && windows.works[1] === "", windows);
 
 // A species' traits, one marked by its name and one by its own text.
 const traits = async (name) => {

@@ -70,7 +70,7 @@ const SLOT_ROWS: Record<SlotKind, RowKind> = {
   speciesFeat: "feats", feat: "feats", classFeat: "feats", talent: "talents", ability: "talents", power: "powers", technique: "techniques", secret: "secrets",
 };
 /** The item type of the rows that can be marked "(does nothing)". */
-const ROW_TYPE: Partial<Record<RowKind, string>> = { feats: "feat", talents: "talent", powers: "forcePower", techniques: "feature", secrets: "feature", droid: "droidSystem" };
+const ROW_TYPE: Partial<Record<RowKind, string>> = { feats: "feat", talents: "talent", powers: "forcePower", techniques: "feature", secrets: "feature", droid: "droidSystem", equipment: "equipment" };
 const ROW_TAB: Record<RowKind, Tab> = { ...TARGET_TAB, feats: "feats", talents: "talents" };
 /** Species rarity groups, in order (the species rarity page); droids are their own group (Bryan). */
 const RARITY_GROUPS: [string, string][] = [["common", "Common"], ["rare", "Rare"], ["droid", "Droids"], ["", "Not on the rarity page"], ["denied", "Denied (GM)"]];

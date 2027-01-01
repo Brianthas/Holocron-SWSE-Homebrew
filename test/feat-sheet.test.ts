@@ -211,6 +211,9 @@ describe("what the system does", () => {
     expect(about.filter((d) => !doesNothing(d.type, d.name)).map((d) => d.name).sort()).toEqual(["Biotech Surgery", "Skilled Implanter", "Veiled Biotech"]);
     expect(packs.filter((d) => systemNote(d.type, d.name, "") === note && !about.includes(d))).toEqual([]);
     expect(ignoreNote("trait", "Biotech Proficiency", "<p>Beings suffer no penalties while wielding Biotechnology.</p>")).toBe(note);
+    const gear = (read("equipment") as unknown as { name: string; type: string; system: { description: string } }[]).filter((d) => doesNothing(d.type, d.name));
+    expect(gear.map((d) => d.name).sort()).toEqual(Object.keys(AUTOMATED.equipment).sort());
+    expect(gear.map((d) => systemNote(d.type, d.name, d.system.description))).toEqual([note, note]);
   });
   it("marks a name in red only when nothing is left", () => {
     const mark = '<span class="does-nothing">(does nothing)</span>';

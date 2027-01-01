@@ -513,7 +513,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const of = (type: string) => this.actor.items.filter((i) => i.type === type).sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
     const carried = (i: Item.Implementation) => {
       const sys = i.system as { slot?: SlotSize; carry?: Carry; quantity?: number; integrated?: boolean; unarmed?: string; worn?: boolean };
-      return { id: i.id, name: i.name, gloves: Boolean(sys.unarmed), worn: sys.worn === true, size: SLOT_LABELS[sys.slot ?? "light"], quantity: sys.quantity, integrated: sys.integrated === true, carry: sys.carry ?? "carried", carryLabel: CARRY_LABELS[sys.carry ?? "carried"] };
+      return { id: i.id, name: i.name, idle: idleMark(i.type, i.name), gloves: Boolean(sys.unarmed), worn: sys.worn === true, size: SLOT_LABELS[sys.slot ?? "light"], quantity: sys.quantity, integrated: sys.integrated === true, carry: sys.carry ?? "carried", carryLabel: CARRY_LABELS[sys.carry ?? "carried"] };
     };
     return {
       light: bar(s.slotsUsed.light, s.slots.light, "Light slots"),

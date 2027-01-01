@@ -22,11 +22,12 @@ const PART_FORCE_DIE: Record<string, readonly string[]> = { feat: ["Instinctive 
  * What the system does for a feat or talent beyond the bonuses it carries, in words for its window
  * (mockup 4, "What the system does"). Each is code that looks for the name; the file is beside it. A
  * feat or talent missing here and carrying no bonus is played from its text. A Force power, technique,
- * secret, droid system or species trait is here only when it does nothing.
+ * secret, droid system, species trait or piece of gear is here only when it does nothing.
  */
-export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "droidSystem" | "trait", Record<string, string>> = {
+export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "droidSystem" | "equipment" | "trait", Record<string, string>> = {
   forcePower: noTrack("Force Stun", "Malacia", "Morichro"),
   droidSystem: noTrack("Audio-Radial Stunner"),
+  equipment: noBiotech("Ooglith Masquer", "Spy Bug"),
   trait: {
     ...noTrack("Pacifism", "Pheromones", "Poison (Species)", "Resilience", "Unsettling"),
     ...noBiotech("Biotech Proficiency"),
