@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "801UyCPjNtNKGlev",
+      "_key": "!items.effects!RQxbvGxYkzYey9Cg.801UyCPjNtNKGlev",
+      "name": "Mandalorian Training",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.ranged",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on a Charge with Charging Fire"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Bgj1kcp6PlpUCMfp",
+      "_key": "!items.effects!ZIN2XZGfwpx8g7Bn.Bgj1kcp6PlpUCMfp",
+      "name": "Unhindered Approach",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.athletics",
+            "type": "bonus",
+            "value": 3,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": "to Jump"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

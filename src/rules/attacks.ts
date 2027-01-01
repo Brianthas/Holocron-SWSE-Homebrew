@@ -77,8 +77,8 @@ export function weaponDamage({ dice, ability, heroicLevel, bonuses = [], extraDi
 }
 
 /**
- * A damage formula with another weapon's dice added (Twin Strike: "add the base damage of your other
- * Lightsaber"): dice of the same size join the leading term ("2d8 + 3" with "2d8" is "4d8 + 3"), so
+ * A damage formula with another weapon's dice added (Twin Strike: "add the base damage dice of your
+ * other Lightsaber"): dice of the same size join the leading term ("2d8 + 3" with "2d8" is "4d8 + 3"), so
  * the table enters one total; other dice follow it ("2d8 + 3" with "2d6" is "2d8 + 2d6 + 3"), and lead a
  * formula with none ("1 + 3").
  */

@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "KJ9Mje6QRZKUJ5MC",
+      "_key": "!items.effects!ItBFLc5kck2Q0NlT.KJ9Mje6QRZKUJ5MC",
+      "name": "Technical Experts",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.mechanics",
+            "type": "bonus",
+            "value": 3,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

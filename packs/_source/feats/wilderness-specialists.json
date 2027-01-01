@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "PuNssIQnrLvPMf9Y",
+      "_key": "!items.effects!TEdTbcpWgMizgyyJ.PuNssIQnrLvPMf9Y",
+      "name": "Wilderness Specialists",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.survival",
+            "type": "bonus",
+            "value": 3,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

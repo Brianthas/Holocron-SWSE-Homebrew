@@ -34,6 +34,29 @@
   bonus.
 - The Burrower Drive's attack has no Condition Track cost in its text.
 - The Ithorian's Bellow is 3d6 Sonic damage, half on a miss, with no cost and no extra dice.
+- 13 Force powers read as their books print them. The ones that change play:
+  - Combustion: a miss deals half damage, and its card now says so.
+  - Resist Force: +5 at DC 25, not +3.
+  - Force Light and Plant Surge last until the end of your next turn. Maintaining Force Light is a Standard Action.
+  - Cryokinesis: maintaining it takes no new check.
+  - Levitate: failing the check to keep it up after taking damage makes you fall.
+  - Contentious Opportunity and Deflecting Slash: their Force Point use is not a Reaction.
+  - Twin Strike adds the other Lightsaber's damage dice. Obscure, Prescience and Stagger name an enemy. Pushing Slash's push is an Area
+    Effect.
+- 17 feats read as their books or the rules print them. The ones that change play:
+  - Critical Strike works with every melee weapon you have Weapon Focus in. It no longer asks for a group.
+  - Extra Second Wind has no limit of one per encounter.
+  - Rapport has no prerequisite.
+  - Starship Tactics counts Intelligence. It and Force Training give more when Intelligence goes up for good.
+  - Echani Training has its size modifiers, and is a Free Action. Deft Charge takes no action.
+  - Staggering Attack (Scum and Villainy) gives up dice from feats only. Expert Briber is for Haggle only. Master of Disguise covers forged
+    documents.
+- 23 feats add bonuses they only had in their text: Thick Skin (+2 Fortitude), Mind of Reason (Wisdom for Intelligence skills), the 13 team
+  feats (+3 to their skill; the +1 for each ally is by hand), and, switched on in the roll window, Aiming Accuracy, Anointed Hunter,
+  Mandalorian Training, Sniper Shot, Staggering Attack (GaW), Tool Frenzy, Wicked Strike and Wookiee Grip.
+- Force Regimen Mastery and Regimen Mastery say they do nothing: there are no Force regimens.
+- All of these reach characters made before this. Notes added to a description stay.
+- Fixed: an Arkanian Offshoot made before 0.1.1 gains the text of its Skill Focus. Add the species again to choose the skill.
 - Ten species traits that no book gives, or that repeat another trait, are gone, from characters too unless the text was changed by
   hand:
   - Mrlssi: Bonus Trained Skill. Scholarly Inclination, one Knowledge skill, now counts toward the trained skills in its place.

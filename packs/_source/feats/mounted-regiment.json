@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": "Reaction"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "GKOmCfeqwaj0Bxrh",
+      "_key": "!items.effects!yENDoUuwzfUz6lnt.GKOmCfeqwaj0Bxrh",
+      "name": "Mounted Regiment",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.ride",
+            "type": "bonus",
+            "value": 3,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

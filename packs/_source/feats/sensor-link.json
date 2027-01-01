@@ -5,9 +5,9 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/sensor-link.webp",
   "system": {
-    "description": "<p>You can broadcast your sensor input to an ally, such as another Droid or a Friendly computer system.</p><p><b>Prerequisite:</b> Droid or Cyborg Hybrid</p><p><b>Effect:</b> As a Swift Action, you can broadcast the input from your audio, visual, and special sensors to a Droid ally, Comlink, communications system, or holographic receiver within 24 squares.</p><p>That ally is aware of anything you are aware of, and can use the Aid Another Action to aid on your Perception checks even if you do not have line of sight to one another. If both you and your ally have Sensor Link, you share information simultaneously, granting a +2 bonus to Perception checks.</p><p><b>Special:</b> Cyborg Hybrids with built-in Subcutaneous Comlink can also take this Feat.</p>",
+    "description": "<p>You can broadcast your sensor input to an ally, such as another Droid or a Friendly computer system.</p><p><b>Prerequisite:</b> Droid or some Cyborgs (see below)</p><p><b>Effect:</b> As a Swift Action, you can broadcast the input from your audio, visual, and special sensors to a Droid ally, Comlink, communications system, or holographic receiver within 24 squares.</p><p>That ally is aware of anything you are aware of, and can use the Aid Another Action to aid on your Perception checks even if you do not have line of sight to one another. If both you and your ally have Sensor Link, you share information simultaneously, granting a +2 bonus to Perception checks.</p><p><b>Special:</b> Cyborgs with built-in cybernetic sensors and communications gear can also take this Feat.</p>",
     "prerequisite": {
-      "text": "Droid or Cyborg Hybrid",
+      "text": "Droid or some Cyborgs (see below)",
       "nodes": {
         "children": [
           {
@@ -16,13 +16,13 @@
             "type": "SPECIAL"
           },
           {
-            "text": "Cyborg Hybrid",
-            "requirement": "Cyborg Hybrid",
+            "text": "Cyborg",
+            "requirement": "Cyborg",
             "type": "SPECIAL"
           }
         ],
         "count": 1,
-        "text": "Droid or Cyborg Hybrid",
+        "text": "Droid or some Cyborgs (see below)",
         "type": "OR"
       }
     },

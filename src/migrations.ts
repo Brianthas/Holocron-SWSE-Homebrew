@@ -1,7 +1,8 @@
-import { withoutAttackColumn } from "./config/classes.ts";
+import { withoutAttackColumn, withoutClassSkills } from "./config/classes.ts";
 import { classAbilityTree } from "./config/talents.ts";
 import { migrateHpStates } from "./effects/hp-state.ts";
-import { printedTraits, type Trait } from "./rules/trait-text.ts";
+import { FEAT_FIELDS, GAINED_EFFECTS, printedText } from "./rules/printed-text.ts";
+import { bonusFeatTraits, missingSkillEffects, traitPlan, type EffectData, type Trait } from "./rules/trait-text.ts";
 import { grantSpeciesFeat, speciesFeats } from "./sheets/add-item.ts";
 import { migrateTokens } from "./tokens.ts";
 
@@ -151,6 +152,8 @@ async function migrateSwaps(): Promise<void> {
   }
 }
 
+const effectData = (item: unknown): EffectData[] => [...(item as { effects: Iterable<{ toObject(): EffectData }> }).effects].map((e) => e.toObject());
+
 /**
  * Migration 13: species copies take from the compendium what their bonus feats give: the skill or Skill Focus
  * effect, the feat to add, and the text of a trait stored with none or with the text of a free pick. A
@@ -158,25 +161,19 @@ async function migrateSwaps(): Promise<void> {
  * to the player, who drops it again.
  */
 async function migrateSpeciesFeats(): Promise<void> {
-  type Trait = { name: string; description: string };
-  type Effect = { name: string; toObject(): object; system: unknown };
-  const isSkill = (e: Effect) => ((e.system as { changes?: { key: string }[] }).changes ?? []).some((c) => c.key === "skill.focus" || c.key === "skill.trained");
   const species = new Map((await game.packs?.get("holocron.species")?.getDocuments() ?? []).map((d) => [d.name, d as unknown as Item.Implementation] as const));
   await updateCopies((items) => [...items].flatMap((item) => {
     const now = item.type === "species" ? species.get(item.name) : undefined;
     if (!now) return [];
     const old = (item._source.system as unknown as { traits: Trait[] }).traits;
     const printed = (now.system as unknown as { traits: Trait[] }).traits;
-    // The compendium keeps the order, and Ebruchi's trait has a new name, so traits pair by place.
-    const traits = old.length === printed.length ? old.map((t, i) => (!t.description || t.name.startsWith("Bonus Feat (") ? { ...(printed[i] ?? t) } : t)) : old;
-    return [{ _id: item.id, system: { traits, bonusFeat: speciesFeats(now).map((f) => ({ ...f })) } }];
+    return [{ _id: item.id, system: { traits: bonusFeatTraits(old, printed), bonusFeat: speciesFeats(now).map((f) => ({ ...f })) } }];
   }));
   for (const items of itemCollections()) {
     for (const item of items) {
       if (item.type !== "species") continue;
-      const has = new Set([...(item.effects as unknown as Iterable<Effect>)].map((e) => e.name));
-      const effects = [...(species.get(item.name)?.effects ?? []) as unknown as Iterable<Effect>].filter((e) => isSkill(e) && !has.has(e.name));
-      if (effects.length) await item.createEmbeddedDocuments("ActiveEffect", effects.map((e) => e.toObject()) as never);
+      const from = species.get(item.name), effects = from ? missingSkillEffects(effectData(item), effectData(from)) : [];
+      if (effects.length) await item.createEmbeddedDocuments("ActiveEffect", effects as never);
       const actor = item.actor as Actor.Implementation | null;
       const [feat, ...more] = speciesFeats(item);
       if (actor && feat && !more.length && !actor.items.some((i) => i.type === "feat" && i.name === feat.name)) await grantSpeciesFeat(actor, feat);
@@ -243,8 +240,8 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
 /**
  * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus,
  * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
- * copies of the Burrower Drive lose their attack's Condition Track cost, copies of Attune Armor their maximum Dexterity bonus, and copies of the species take the book's traits
- * (migrateTraits).
+ * copies of the Burrower Drive lose their attack's Condition Track cost, copies of Attune Armor their maximum Dexterity bonus, copies of the species take the book's traits
+ * (migrateTraits), and copies of Force powers and feats the corrections to their text and the bonuses they lacked (migratePrinted).
  */
 async function migrateErrata(): Promise<void> {
   const [was, now] = ["One target within 6 squares and within Line of Sight.", "One target within 12 squares and within Line of Sight."];
@@ -263,41 +260,58 @@ async function migrateErrata(): Promise<void> {
   await updateCopies((items) => [...items].flatMap((item) => {
     if (item.type !== "class") return [];
     const { description } = item.system as unknown as { description: string };
-    const cut = withoutAttackColumn(description.replace(/<h4><b>Class Skills ?<[/]b><[/]h4>[\s\S]*?(?=<h[34]>)/, ""));
+    const cut = withoutAttackColumn(withoutClassSkills(description));
     return cut === description ? [] : [{ _id: item.id, system: { description: cut } }];
   }));
   await migrateTraits();
+  await migratePrinted();
   const talents = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Sniping Assassin", "Psychic Citadel", "Strong-Willed"] } as never) ?? [];
   await addEffects(new Map(talents.map((d) => [key(d as never), d as unknown as Item.Implementation] as const)));
 }
 
 /**
- * Copies of the species take the traits migration 18 changed, by name, and the effects of those traits. Vultan's Skill
- * Focus is the player's pick, so a copy gains its text and no effect: the species is dropped on the sheet again to pick.
+ * Copies of the species take the traits migration 18 changed, by name, and the effects of those traits. Vultan's and the
+ * Arkanian Offshoot's Skill Focus is the player's pick, so a copy gains its text and no effect: the species is dropped on the sheet again to pick.
+ * The text goes last: a run cut short leaves it as it was, so the next run does the copy again.
  */
 async function migrateTraits(): Promise<void> {
-  type Effect = { id: string | null; name: string; toObject(): { system: { changes: object[] } } };
-  const effectsOf = (item: unknown) => [...(item as { effects: Iterable<Effect> }).effects];
   const traitsOf = (item: unknown) => (item as { _source: { system: { traits: Trait[] } } })._source.system.traits;
   const species = new Map((await game.packs?.get("holocron.species")?.getDocuments() ?? []).map((d) => [d.name, d as unknown as Item.Implementation] as const));
   for (const items of itemCollections()) {
     for (const item of items) {
       const from = item.type === "species" ? species.get(item.name) : undefined;
-      if (!from) continue;
-      const { traits, changed, dropped } = printedTraits(item.name, traitsOf(item), traitsOf(from));
-      if (!changed.length && !dropped.length) continue;
-      await item.update({ system: { traits } } as never);
-      const gone = effectsOf(item).filter((e) => dropped.includes(e.name)).map((e) => e.id);
-      if (gone.length) await item.deleteEmbeddedDocuments("ActiveEffect", gone as never);
-      if (item.name === "Vultan") continue;
-      // An effect is named for its trait, or for the feat its trait gives: "Conditional Bonus Feat (Skill Focus (Mechanics))".
-      const now = effectsOf(from).filter((e) => changed.some((name) => name === e.name || name.endsWith(` Feat (${e.name})`)));
-      const has = new Map(effectsOf(item).map((e) => [e.name, e.id] as const));
-      const kept = now.filter((e) => has.has(e.name)), missing = now.filter((e) => !has.has(e.name));
-      if (kept.length) await item.updateEmbeddedDocuments("ActiveEffect", kept.map((e) => ({ _id: has.get(e.name), system: { changes: e.toObject().system.changes } })) as never);
-      if (missing.length) await item.createEmbeddedDocuments("ActiveEffect", missing.map((e) => e.toObject()) as never);
+      const plan = from ? traitPlan(item.name, { traits: traitsOf(item), effects: effectData(item) }, { traits: traitsOf(from), effects: effectData(from) }) : null;
+      if (!plan) continue;
+      if (plan.remove.length) await item.deleteEmbeddedDocuments("ActiveEffect", plan.remove as never);
+      if (plan.update.length) await item.updateEmbeddedDocuments("ActiveEffect", plan.update as never);
+      if (plan.create.length) await item.createEmbeddedDocuments("ActiveEffect", plan.create as never);
+      await item.update({ system: { traits: plan.traits } } as never);
     }
   }
+}
+
+/** Copies of Force powers and feats take the corrections in rules/printed-text.ts, notes added by hand kept; feats also take the effects they lacked. */
+async function migratePrinted(): Promise<void> {
+  const names = [...GAINED_EFFECTS, ...Object.keys(FEAT_FIELDS)];
+  const feats = await game.packs?.get("holocron.feats")?.getDocuments({ name__in: names } as never) ?? [];
+  const now = new Map(feats.map((d) => [d.name, d as unknown as Item.Implementation] as const));
+  const source = (item: unknown) => (item as { _source: { system: Record<string, unknown> } })._source.system;
+  const critical = now.get("Critical Strike"), group = "critical.range.group.{choice}";
+  for (const items of itemCollections()) {
+    for (const item of items) {
+      // Critical Strike was for one weapon group; it is for every melee weapon the character has Weapon Focus in.
+      const old = item.type === "feat" && item.name === "Critical Strike" ? effectData(item).filter((e) => e.system.changes.some((c) => c.key === group)) : [];
+      const changes = critical ? effectData(critical)[0]?.system.changes : undefined;
+      if (old.length && changes) await item.updateEmbeddedDocuments("ActiveEffect", old.map((e) => ({ _id: e._id, system: { changes } })) as never);
+    }
+  }
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const text = printedText(item.type, item.name, source(item));
+    const field = item.type === "feat" ? FEAT_FIELDS[item.name] : undefined, from = field ? now.get(item.name) : undefined;
+    const system = { ...text, ...(field && from ? { [field]: source(from)[field] } : {}), ...(field === "choiceList" && from ? { choice: "" } : {}) };
+    return Object.keys(system).length ? [{ _id: item.id, system }] : [];
+  }));
+  await addEffects(new Map(GAINED_EFFECTS.flatMap((name) => { const d = now.get(name); return d ? [[key(d), d] as const] : []; })));
 }
 
 /** Append only. Never renumber or remove an entry that has shipped. */
@@ -319,7 +333,7 @@ const MIGRATIONS: Migration[] = [
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
-  { version: 18, label: "Force Grip's range, three talents' Class Level, printed class text and species traits", run: migrateErrata },
+  { version: 18, label: "printed text of Force powers, feats, classes and species traits, and the bonuses they lacked", run: migrateErrata },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": "No Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "y4Is3afATFJYlgdc",
+      "_key": "!items.effects!KeZTmgKDWU3xWS3R.y4Is3afATFJYlgdc",
+      "name": "Wicked Strike",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": -2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on its attack against the second target"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

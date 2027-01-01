@@ -5,14 +5,10 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/rapport.webp",
   "system": {
-    "description": "<p>You are adept at working with certain individuals, able to anticipate their next move.</p><p><b>Prerequisite:</b> Wisdom 13</p><p><b>Effect:</b> When using the Aid Another Action, you grant an additional +2 insight bonus on Skill Checks and attack rolls to the character you are assisting. This bonus does not stack with any bonus provided by the Noble's <b>Coordinate</b> Talent.</p>",
+    "description": "<p>You are adept at working with certain individuals, able to anticipate their next move.</p><p><b>Effect:</b> When using the Aid Another Action, you grant an additional +2 insight bonus on Skill Checks and attack rolls to the character you are assisting. This bonus does not stack with any bonus provided by the Noble's <b>Coordinate</b> Talent.</p>",
     "prerequisite": {
-      "text": "Wisdom 13",
-      "nodes": {
-        "text": "Wisdom 13",
-        "requirement": "Wisdom 13",
-        "type": "ATTRIBUTE"
-      }
+      "text": "",
+      "nodes": null
     },
     "repeatable": false,
     "choice": "",

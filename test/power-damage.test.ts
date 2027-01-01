@@ -31,7 +31,7 @@ describe("Force power damage table, against the converted powers", () => {
       if (d.type) expect(text.toLowerCase(), name).toContain(`${d.type.toLowerCase()} damage`);
     }
     const half = Object.entries(POWER_DAMAGE).filter(([, d]) => d.halfOnMiss).map(([n]) => n);
-    expect(half).toEqual(["Force Grip", "Force Lightning", "Force Slam", "Lightning Burst"]);
+    expect(half).toEqual(["Force Grip", "Combustion", "Force Lightning", "Force Slam", "Lightning Burst"]);
     for (const name of half) expect(plain(powers.find((p) => p.name === name)!.system.description), name).toContain("half damage");
     expect(Object.entries(POWER_DAMAGE).filter(([, d]) => d.critOnNatural20).map(([n]) => n)).toEqual(["Rend"]);
   });

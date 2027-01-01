@@ -15,8 +15,8 @@ import { addEffect, attachEffect, bonus, dice, grant, type ChangeOut } from "../
 import { slugify } from "../lib/ids.ts";
 import type { OutputDoc, Report } from "../lib/pack.ts";
 
-/** `choiceList`: the choice the item's text asks for, where the source has none. */
-export type AttackBonuses = Record<string, { text: string; changes: ChangeOut[]; choiceList?: ChoiceListKey }>;
+/** `choiceList`: the choice the item's text asks for, where the source has none; blank where the source has one and the text asks for none. */
+export type AttackBonuses = Record<string, { text: string; changes: ChangeOut[]; choiceList?: ChoiceListKey | "" }>;
 
 /** A bonus on attack rolls and one on damage rolls of one size, type and condition. */
 const both = (scope: string, amount: number, bonusType: string, condition: string): ChangeOut[] =>
@@ -32,6 +32,8 @@ const CHARGE = "on a Charge";
 const AIMED = "after you Aim";
 
 export const FEAT_BONUSES: AttackBonuses = {
+  "Aiming Accuracy": { text: "you gain a +5 bonus to your next attack", changes: [bonus("attack.all", 5, "", "on your next attack after you Aim as a Full-Round Action")] },
+  "Anointed Hunter": { text: "you gain a +1 competence bonus on attacks made with Thrown Weapons", changes: [bonus("attack.all", 1, "competence", "with a thrown weapon after you end your move 2 squares from where you started")] },
   "Acrobatic Strike": { text: "you gain a +2 competence bonus on the next attack roll you make against that foe", changes: [bonus("attack.all", 2, "competence", "on your next attack after you Tumble past the target")] },
   "Attack Combo (Fire and Strike)": { text: "deal +1 die of damage on a hit", changes: [dice("damage.all", 1, "after two hits in a row on one target")] },
   "Attack Combo (Melee)": { text: "deal +1 die of damage on a hit", changes: [dice("damage.melee", 1, "after two hits in a row on one target")] },
@@ -44,7 +46,7 @@ export const FEAT_BONUSES: AttackBonuses = {
   "Careful Shot": { text: "If you Aim before making a ranged attack, you gain a +1 bonus on your attack roll.", changes: [bonus("attack.ranged", 1, "", AIMED)] },
   "Collateral Damage": { text: "make a second attack at a -2 penalty against a second target", changes: [bonus("attack.ranged", -2, "", "on its attack against the second target")] },
   "Cornered": { text: "you gain a +2 bonus on attack rolls against opponents that threaten you", changes: [bonus("attack.all", 2, "", "against one who threatens you while you cannot Withdraw")] },
-  "Critical Strike": { text: "you can take two consecutive Swift Actions in the same round to increase the critical threat range of your next melee attack by 1", changes: [bonus("critical.range.group.{choice}", 1, "", "on a melee attack after two Swift Actions")] },
+  "Critical Strike": { text: "you can take two consecutive Swift Actions in the same round to increase the critical threat range of your next melee attack by 1", changes: [bonus("critical.range.melee", 1, "", "with a weapon you have Weapon Focus in, after two Swift Actions")], choiceList: "" },
   "Cunning Attack": { text: "You gain a +2 bonus on attack rolls against a Flat-Footed enemy", changes: [bonus("attack.all", 2, "", FLAT_FOOTED)] },
   "Deadeye": { text: "increase the damage you deal by an additional weapon die", changes: [dice("damage.ranged", 1, AIMED)] },
   "Deadly Sniper": {
@@ -67,6 +69,7 @@ export const FEAT_BONUSES: AttackBonuses = {
   "Improvised Weapon Mastery": { text: "You also deal an additional 1d6 points of damage on a successful hit.", changes: [dice("damage.all", "1d6", "with an Improvised Weapon")] },
   "Justice Seeker": { text: "You gain a +2 bonus to damage rolls for attacks against targets that have damaged one of your allies", changes: [bonus("damage.all", 2, "", "against one who has damaged an ally since your last turn")] },
   "K'tara Training": { text: "You roll an extra die of damage against a Flat-Footed enemy on one Unarmed Attack during your turn.", changes: [dice("damage.unarmed", 1, "against the Flat-Footed, one attack a turn")] },
+  "Mandalorian Training": { text: "you gain a +2 bonus to a ranged attack made at the end of a Charge", changes: [bonus("attack.ranged", 2, "", "on a Charge with Charging Fire")] },
   "Mighty Swing": { text: "You can spend two Swift Actions in the same round to deal +1 die of damage on your next melee attack", changes: [dice("damage.melee", 1, "after two Swift Actions")] },
   "Momentum Strike": { text: "you add +1 die of damage to any melee attacks if your Mount or Vehicle has already moved at least its speed this turn", changes: [dice("damage.melee", 1, "when your Mount or Speeder Bike has moved its speed this turn")] },
   "Pistoleer": { text: "If you fire a Hold-Out Blaster Pistol at a target that has not yet acted in combat, you gain a +2 bonus", changes: [bonus("attack.group.pistols", 2, "", "with a Hold-out Blaster against one who has not acted yet")] },
@@ -87,9 +90,17 @@ export const FEAT_BONUSES: AttackBonuses = {
   "Relentless Attack": { text: "you gain a +2 competence bonus on your next attack roll made before the end of your next turn against the missed target", changes: [bonus("attack.group.{choice}", 2, "competence", "on your next attack against the target you missed")] },
   "Savage Attack": { text: "you deal +1 die of damage on each successful attack remaining in the Full Attack made against that target", changes: [dice("damage.group.{choice}", 1, "after the first attack of your Full Attack hit the target")] },
   "Separatist Military Training": { text: "you gain a +1 circumstance bonus on any one attack roll you make on your turn", changes: [bonus("attack.all", 1, "circumstance", "on one attack a turn while adjacent to an ally")] },
+  "Sniper Shot": { text: "you can gain a +2 bonus on your ranged attacks until the beginning of your next turn", changes: [bonus("attack.ranged", 2, "", USED)] },
+  "Staggering Attack (GaW)": {
+    text: "You take a -2 penalty on your attack roll, and if your attack deals damage, the target takes a -2 penalty to Skill Checks",
+    changes: [bonus("attack.melee", -2, "", "for -2 to the target's Skill Checks"), bonus("attack.melee", -5, "", "for -5 to the target's Skill Checks")],
+  },
   "Tae-Jitsu Training": { text: "the damage dealt by your attack increases by one die step, to a maximum of d12", changes: [grant("flag", "taeJitsu")] },
+  "Tool Frenzy": { text: "Make an Unarmed melee attack with a +2 bonus", changes: [bonus("attack.unarmed", 2, "", USED)] },
   "Trench Warrior": { text: "you gain a +1 circumstance bonus on your attack rolls against that target", changes: [bonus("attack.all", 1, "circumstance", "beside a wall or object that gives you Cover from the target")] },
   "Triple Crit": { text: "When you score a Critical Hit with a weapon from that group, you deal triple damage.", changes: [bonus("critical.multiplier.group.{choice}", 1)], choiceList: "tripleCrit" },
+  "Wicked Strike": { text: "you can immediately make a second attack at a -2 penalty against a second target", changes: [bonus("attack.melee", -2, "", "on its attack against the second target")] },
+  "Wookiee Grip": { text: "You take a -2 penalty to attack rolls with the weapon when it is used in this manner.", changes: [bonus("attack.all", -2, "", "with a two-handed weapon in one hand")] },
   "Withdrawal Strike": { text: "select a single Exotic Weapon (Melee) or melee weapon group with which you are proficient", changes: [], choiceList: "withdrawalStrike" },
   "Zero Range": {
     text: "you gain a +1 bonus on the attack roll and deal +1 die of damage on a hit",
@@ -232,7 +243,7 @@ export function applyAttackBonuses(packs: Map<string, OutputDoc[]>, report: Repo
       const [item] = named;
       if (!item || named.length > 1) { fail(`${named.length} documents of that name, expected 1`); continue; }
       if (!plain(String(item.system["description"])).includes(entry.text)) { fail(`its text does not say "${entry.text}"`); continue; }
-      if (entry.choiceList) item.system["choiceList"] = entry.choiceList;
+      if (entry.choiceList !== undefined) item.system["choiceList"] = entry.choiceList;
       const [effect] = item.effects as { system: { changes: ChangeOut[] } }[];
       if (effect) effect.system.changes.push(...entry.changes);
       else attachEffect(item, [pack, ...(pack === "talents" ? [slugify(String(item.system["tree"]))] : []), slugify(item.name)].join(":"), entry.changes);

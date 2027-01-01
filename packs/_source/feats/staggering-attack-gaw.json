@@ -19,7 +19,39 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "tPZazZHsNlEBPdnN",
+      "_key": "!items.effects!iIic5dOWVoPBBSTt.tPZazZHsNlEBPdnN",
+      "name": "Staggering Attack (GaW)",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": -2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "for -2 to the target's Skill Checks"
+          },
+          {
+            "key": "attack.melee",
+            "type": "bonus",
+            "value": -5,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "for -5 to the target's Skill Checks"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

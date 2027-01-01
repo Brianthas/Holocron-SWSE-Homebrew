@@ -47,7 +47,7 @@ describe("Force powers' Lightsaber attacks, against the converted packs", () => 
       const text = byName(name).system.description;
       expect(strike.twoSabers === true, `${name} two`).toBe(/must be wielding two Lightsabers/.test(text));
       expect(strike.keepHigher === true, `${name} keep`).toBe(/rolling twice and keeping the higher/.test(text));
-      expect(strike.otherSaber === true, `${name} other`).toBe(/base damage of your other Lightsaber/.test(text));
+      expect(strike.otherSaber === true, `${name} other`).toBe(/base damage dice of your other Lightsaber/.test(text));
       expect(strike.halfOnMiss === true, `${name} half`).toBe(/half damage to the target on a miss/.test(text));
       expect(strike.attacks ?? 1, `${name} attacks`).toBe(/two Lightsaber melee attacks/.test(text) ? 2 : 1);
       expect(strike.attackType ?? null, `${name} type`).toBe(/Force bonus to the attack roll/.test(text) ? "force" : null);

@@ -3,6 +3,7 @@
 // with its reason; any other key fails the run. Mechanics the house rules give a feat and the fork
 // does not carry come from HOUSE_CHANGES, each with the line that states it.
 
+import { SKILL_KEYS, SKILLS, type SkillKey } from "../../../src/config/skills.ts";
 import { actionCost } from "../action-cost.ts";
 import {
   attachEffect, bonus, choiceListOf, dice, dropped, exact, flatOrSwap, grant, isFanContent, number, runChanges, skillSwap, swap,
@@ -16,12 +17,25 @@ import { REMOVED_ITEMS } from "../rules.ts";
 
 const PACK = "feats";
 
+/** The feats that give +3 to one skill; the +1 for each ally near who has the feat is added by hand. */
+const TEAM_FEATS: [string, SkillKey, string?][] = [
+  ["Aquatic Specialists", "athletics", "to Swim"], ["Ascension Specialists", "athletics", "to Climb"], ["Unhindered Approach", "athletics", "to Jump"],
+  ["Covert Operatives", "stealth"], ["Medical Team", "treatInjury"], ["Mounted Regiment", "ride"], ["Nimble Team", "acrobatics"], ["Slicer Team", "useComputer"],
+  ["Technical Experts", "mechanics"], ["Tireless Squad", "endurance"], ["Unified Squadron", "pilot"], ["Wary Sentries", "perception"], ["Wilderness Specialists", "survival"],
+];
+
 /** Changes the house rules or a feat's own text give it that the fork's data does not. */
 export const HOUSE_CHANGES: Record<string, { changes: ChangeOut[]; source: string }> = {
   "Force Sensitivity": { changes: [bonus("forcePoints", 1)], source: 'episode-vii, The Force: "Characters with Force Sensitivity gain 1 extra Force Point per day."' },
   "Force Boon": { changes: [bonus("forcePoints", 2)], source: 'episode-vii, The Force: "Force Boon gain 2 extra Force Points per day."' },
   "Opportunistic Shooter": { changes: [bonus("attack.opportunity.ranged", 2)], source: 'its text: "You gain a +2 bonus on Attacks of Opportunity with ranged weapons."' },
   "Linguist": { changes: [bonus("languages.int", 4)], source: 'episode-vii, Languages: "Linguist effectively considers the Intelligence of the character to be 4 higher"' },
+  "Thick Skin": { changes: [bonus("defense.fortitude", 2, "species")], source: 'its text: "You gain a +2 Species bonus to your Fortitude Defense."' },
+  "Mind of Reason": {
+    changes: SKILL_KEYS.filter((k) => SKILLS[k].ability === "int").map((k) => swap(`swap.skill.${k}`, "wis")),
+    source: 'its text: "You may use your Wisdom bonus instead of your Intelligence bonus for all Intelligence-based Skill Checks."',
+  },
+  ...Object.fromEntries(TEAM_FEATS.map(([name, skill, use]) => [name, { changes: [bonus(`skill.${skill}`, 3, "competence", use)], source: 'its text: "You gain a +3 competence bonus"' }])),
   "Friends in Low Places": {
     changes: [swap("swap.skill.knowledgeBureaucracy", "gatherInformation", "to acquire a license for a Restricted or Military object")],
     source: 'its text: "Whenever you would acquire a license for a Restricted or Military object, you can substitute a Gather Information check for a Knowledge (Bureaucracy) check."',
@@ -173,12 +187,14 @@ export const FEAT_KEYS: Record<string, Mapper> = {
   returnFire: dropped(ACTION),
 };
 
-/** Prerequisites the house rules change. */
+/** Prerequisites the house rules or the feat's printed entry change. */
 const HOUSE_PREREQUISITES: Record<string, { apply: (p: Prerequisite | null) => Prerequisite | null; source: string }> = {
   "Force Sensitivity": {
     apply: () => null,
     source: 'episode-vii, Feats: "Ignore the prerequisite for Force Sensitivity. Anyone can take it, including non-force sensitives and Droids."',
   },
+  // Tumble Defense, whose table and entry disagree the same way, follows its entry too.
+  "Rapport": { apply: () => null, source: "The Force Unleashed Campaign Guide, page 34: the entry has no prerequisite, only the table on page 32 does" },
   // Text only: the check against level 10 is the sheet's, and the justification is the GM's.
   "Skill Focus": {
     apply: (p) => ({ ...(p ?? {}), text: `${p?.text ?? ""}; for Use the Force, also level 10 and a justification`.replace(/^; /, "") }),

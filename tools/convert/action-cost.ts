@@ -24,7 +24,7 @@ const POINT = /\byou (?:can|may) (?:also )?(?:spend|expend) (?:a|one) (?:Force|D
 /** Read by hand where the text's wording misleads the rule above. "" is passive. */
 const PASSIVE = [
   // Make something else quicker, or change an action that is not theirs.
-  "Accelerated Strike", "Adept Spellcaster", "Advanced Intel", "Aquatic Specialists", "Ascension Specialists", "Bloodthirsty", "Fast Attack Specialist", "Fatal Hit", "Force Readiness", "Gearhead",
+  "Accelerated Strike", "Adept Spellcaster", "Advanced Intel", "Aquatic Specialists", "Ascension Specialists", "Bloodthirsty", "Deft Charge", "Fast Attack Specialist", "Fatal Hit", "Force Readiness", "Gearhead",
   "Hidden Weapons", "Improved Battle Meditation", "Improved Jury-Rig", "Improved Quick Draw (Lightsabers)", "Jet Pack Training", "Maho-Kai", "Multi-Targeting", "Quick Draw", "Rapid Reload", "Repairs on the Fly",
   "Silver Tongue", "Skilled Demolitionist", "Sniping Master", "Steel Resolve", "Surprisingly Quick",
   // Name attacks made as Reactions, or a number of uses, without being used themselves.
@@ -32,7 +32,7 @@ const PASSIVE = [
 ];
 const BY_NAME: Record<string, string> = {
   ...Object.fromEntries(PASSIVE.map((name) => [name, ""])),
-  "Bantha Herder": "Free Action", "Bantha Rush": "Free Action", "Demoralizing Strike": "Free Action", "Forceful Blast": "Free Action", "Knockback": "Free Action", "Tempest Tossed": "Free Action",
+  "Bantha Herder": "Free Action", "Bantha Rush": "Free Action", "Demoralizing Strike": "Free Action", "Echani Training": "Free Action", "Forceful Blast": "Free Action", "Knockback": "Free Action", "Tempest Tossed": "Free Action",
   "Befuddle": "Swift Action", "Helpful": "Swift Action", "Leading Feint": "Swift Action", "Maintain Focus": "Swift Action", "Swift Shot": "Swift Action", "Visions": "Swift Action",
   "Grab Back": "Reaction", "Melee Opportunist": "Reaction", "Mounted Regiment": "Reaction", "Risk for Reward": "Reaction", "Target Visions": "Reaction", "Velocity": "Reaction",
   "Coordinate": "Standard Action", "Dark Healing": "Standard Action", "Hesitate": "Standard Action", "Trust": "Standard Action",

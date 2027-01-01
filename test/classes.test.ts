@@ -2,7 +2,7 @@
 // features that add numbers carry them.
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { LEVEL_CLASSES, withoutAttackColumn } from "../src/config/classes.ts";
+import { LEVEL_CLASSES, withoutAttackColumn, withoutClassSkills } from "../src/config/classes.ts";
 
 interface ClassDoc { name: string; system: { description: string }; effects: { name: string; system: { changes: { key: string; value: unknown; condition: string }[] } }[] }
 const classes = readdirSync("packs/_source/classes").map((f) => JSON.parse(readFileSync(`packs/_source/classes/${f}`, "utf8")) as ClassDoc);
@@ -34,6 +34,19 @@ describe("class text", () => {
     const own = "<table><tr><td>+2</td></tr></table>";
     expect(withoutAttackColumn(`<table><tr><td><p>LEVEL</p></td><td><p>BASE ATTACK BONUS</p></td></tr><tr><td><p>1</p></td><td colspan="1"><p>+0</p></td></tr></table>${own}`))
       .toBe(`<table><tr><td><p>LEVEL</p></td></tr><tr><td><p>1</p></td></tr></table>${own}`);
+  });
+  it("loses only the cells of that column: a bonus in another, or a note in its own, stays", () => {
+    const row = (...cells: string[]) => `<tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+    expect(withoutAttackColumn(`<table>${row("LEVEL", "BASE ATTACK BONUS", "DEFENSE")}${row("1", "+1", "+2")}${row("2", "ask the GM", "+3")}</table>`))
+      .toBe(`<table>${row("LEVEL", "DEFENSE")}${row("1", "+2")}${row("2", "ask the GM", "+3")}</table>`);
+  });
+  it("loses its Class Skills section with either bold tag, and nothing after it", () => {
+    for (const b of ["b", "strong"]) {
+      expect(withoutClassSkills(`<p>Jedi.</p><h4><${b}>Class Skills </${b}></h4><p>Trained in 2 + Int.</p><ul><li>Jump</li></ul><h4><${b}>Talents</${b}></h4><p>Mine.</p>`), b)
+        .toBe(`<p>Jedi.</p><h4><${b}>Talents</${b}></h4><p>Mine.</p>`);
+    }
+    const last = "<h4><b>Class Skills</b></h4><p>My notes.</p>";
+    expect(withoutClassSkills(last)).toBe(last);
   });
   it("has none of the features three classes do not gain, and still says they do not", () => {
     for (const [name, gone, line] of [["Force Disciple", ["Indomitable", "Prophet"], /not gain[^.]*Prophet/], ["Jedi Master", ["Fearless", "Serenity"], /not gain[^.]*Serenity/], ["Sith Lord", ["Fearless", "Temptation"], /not gain[^.]*Temptation/]] as const) {

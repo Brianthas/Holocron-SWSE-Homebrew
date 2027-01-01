@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "aaWdWUQGRDHvh3gi",
+      "_key": "!items.effects!bgabyxU2SjBDQFar.aaWdWUQGRDHvh3gi",
+      "name": "Aquatic Specialists",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.athletics",
+            "type": "bonus",
+            "value": 3,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": "to Swim"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

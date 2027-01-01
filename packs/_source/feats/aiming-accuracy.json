@@ -35,7 +35,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "b3XVac6I0GjhdZXt",
+      "_key": "!items.effects!c5TNg9mQi3k3hue1.b3XVac6I0GjhdZXt",
+      "name": "Aiming Accuracy",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 5,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "on your next attack after you Aim as a Full-Round Action"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

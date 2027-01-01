@@ -5,9 +5,9 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/ion-shielding.webp",
   "system": {
-    "description": "<p>Your systems are insulated to improve your resistance to Ion damage.</p><p><b>Prerequisites:</b> (Droid and Strength 13) or (Cyborg Hybrid and Constitution 13)</p><p><b>Effect:</b> If the Ion damage (Before being halved) equals or exceeds your Damage Threshold, you move only -1 step on the Condition Track.</p><p><b>Normal:</b> If the Ion damage (Before being halved) equals or exceeds your Damage Threshold, you normally move -2 steps on the Condition Track.</p>",
+    "description": "<p>Your systems are insulated to improve your resistance to Ion damage.</p><p><b>Prerequisites:</b> (Droid and Strength 13) or (Cyborg and Constitution 13)</p><p><b>Effect:</b> If the Ion damage (Before being halved) equals or exceeds your Damage Threshold, you move only -1 step on the Condition Track.</p><p><b>Normal:</b> If the Ion damage (Before being halved) equals or exceeds your Damage Threshold, you normally move -2 steps on the Condition Track.</p>",
     "prerequisite": {
-      "text": "(Droid and Strength 13) or (Cyborg Hybrid and Constitution 13)",
+      "text": "(Droid and Strength 13) or (Cyborg and Constitution 13)",
       "nodes": {
         "children": [
           {
@@ -29,8 +29,8 @@
           {
             "children": [
               {
-                "text": "Cyborg Hybrid",
-                "requirement": "Cyborg Hybrid",
+                "text": "Cyborg",
+                "requirement": "Cyborg",
                 "type": "SPECIAL"
               },
               {
@@ -39,12 +39,12 @@
                 "type": "ATTRIBUTE"
               }
             ],
-            "text": "Cyborg Hybrid and Constitution 13",
+            "text": "Cyborg and Constitution 13",
             "type": "AND"
           }
         ],
         "count": 1,
-        "text": "(Droid and Strength 13) or (Cyborg Hybrid and Constitution 13)",
+        "text": "(Droid and Strength 13) or (Cyborg and Constitution 13)",
         "type": "OR"
       }
     },

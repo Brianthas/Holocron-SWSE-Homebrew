@@ -5,7 +5,7 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/zero-range.webp",
   "system": {
-    "description": "<p>You are lethal when using ranged weapons against adjacent targets.</p><p><b>Prerequisite:</b> Point-Blank Shot</p><p><b>Effect:</b> When firing a ranged weapon at a target within or adjacent to your Fighting Space, you gain a +1 bonus on the attack roll and deal +1 die of damage on a hit.</p><p><b>Special:</b> The effects of this Feat do not stack with the extra damage provided by the Burst Fire or Rapid Shot Feats. This Feat does not apply to Heavy Weapons or Vehicle Weapons, or in Vehicle Combat.</p>",
+    "description": "<p>You are lethal when using ranged weapons against adjacent targets.</p><p><b>Prerequisite:</b> Point-Blank Shot</p><p><b>Effect:</b> When firing a ranged weapon at a target within or adjacent to your Fighting Space, you gain a +1 bonus on the attack roll and deal +1 die of damage on a hit.</p><p><b>Special:</b> The effects of this Feat do not stack with the extra damage provided by the Burst Fire or Rapid Shot Feats. This Feat does not apply to Heavy Weapons or Vehicle Weapons, or in starship combat.</p>",
     "prerequisite": {
       "text": "Point-Blank Shot feat",
       "nodes": {

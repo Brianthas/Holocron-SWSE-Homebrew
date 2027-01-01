@@ -22,7 +22,7 @@ export interface PowerStrike {
   twoSabers?: boolean;
   /** Assured Strike: "rolling twice and keeping the higher result". */
   keepHigher?: boolean;
-  /** Twin Strike: "add the base damage of your other Lightsaber to the damage roll". */
+  /** Twin Strike: "add the base damage dice of your other Lightsaber to the damage roll". */
   otherSaber?: boolean;
   /** Makashi Riposte: "You deal half damage to the target on a miss." */
   halfOnMiss?: boolean;

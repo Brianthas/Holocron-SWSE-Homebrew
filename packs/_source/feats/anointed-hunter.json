@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "XdQ65jWLOGreLUNK",
+      "_key": "!items.effects!CYfNY96DIMkZOr2U.XdQ65jWLOGreLUNK",
+      "name": "Anointed Hunter",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": 1,
+            "phase": "derived",
+            "bonusType": "competence",
+            "condition": "with a thrown weapon after you end your move 2 squares from where you started"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

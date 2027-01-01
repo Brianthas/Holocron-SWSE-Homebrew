@@ -5,7 +5,7 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/critical-strike.webp",
   "system": {
-    "description": "<p>At the cost of speed, you can make a devastating attack.</p><p><b>Prerequisite:</b> Base Attack Bonus +9, Weapon Focus (Chosen Weapon)</p><p><b>Effect:</b> While wielding a weapon for which you possess the Weapon Focus feat, you can take two consecutive Swift Actions in the same round to increase the critical threat range of your next melee attack by 1.</p><p>Thus, if a weapon scores a Critical Hit on a Natural 20, it can score a Critical Hit on a natural roll of 19 or 20 instead. However, any roll other than a Natural 20 is not considered an automatic hit; if you roll a Natural 19 and miss the target, you do not score a Critical Hit. You lose the benefits of Critical Strike if you lose line of sight to your target or if you take any other Action before making your attack.</p>",
+    "description": "<p>At the cost of speed, you can make a devastating attack.</p><p><b>Prerequisite:</b> Base Attack Bonus +9, proficient with the melee weapon used, Weapon Focus for the melee weapon used</p><p><b>Effect:</b> While wielding a melee weapon for which you possess the Weapon Focus feat, you can take two consecutive Swift Actions in the same round to increase the critical threat range of your next melee attack by 1.</p><p>Thus, if a weapon scores a Critical Hit on a Natural 20, it can score a Critical Hit on a natural roll of 19 or 20 instead. However, any roll other than a Natural 20 is not considered an automatic hit; if you roll a Natural 19 and miss the target, you do not score a Critical Hit. You lose the benefits of Critical Strike if you lose line of sight to your target or if you take any other Action before making your attack.</p>",
     "prerequisite": {
       "text": "Base Attack Bonus 9, and Weapon Focus (#payload#)",
       "nodes": {
@@ -27,7 +27,7 @@
     },
     "repeatable": false,
     "choice": "",
-    "choiceList": "criticalStrike",
+    "choiceList": "",
     "action": "2 Swift Actions"
   },
   "effects": [
@@ -42,12 +42,12 @@
       "system": {
         "changes": [
           {
-            "key": "critical.range.group.{choice}",
+            "key": "critical.range.melee",
             "type": "bonus",
             "value": 1,
             "phase": "derived",
             "bonusType": "",
-            "condition": "on a melee attack after two Swift Actions"
+            "condition": "with a weapon you have Weapon Focus in, after two Swift Actions"
           }
         ]
       },

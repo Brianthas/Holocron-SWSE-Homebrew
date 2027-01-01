@@ -29,6 +29,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
   feat: {
     ...noTrack("Bone Crusher", "Damage Conversion", "Fortifying Recovery", "Galactic Alliance Military Training", "Ion Shielding", "Pinpoint Accuracy", "Quick Comeback",
       "Rancor Crush", "Recovering Surge", "Sadistic Strike", "Shake It Off", "Strong Bellow"),
+    "Force Regimen Mastery": "Does nothing: there are no Force regimens.",
     // rules/proficiency.ts armorProficient
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
@@ -56,6 +57,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
       "Keep it Together", "Lingering Debilitation", "Maintain Focus", "Master Mender", "Master Negotiator", "Mettle", "Regroup", "Relentless", "Resilience", "Resist Enervation",
       "Retaliation", "Retribution", "Rising Panic", "Set for Stun", "Sickening Blast", "Slowing Shot", "Slowing Stun", "Soft Reset", "Soothe", "Stunning Strike", "System Hit",
       "Tae-Jitsu Expertise", "Tested in Battle", "Unstoppable", "Wicked Strike"),
+    "Regimen Mastery": "Does nothing: there are no Force regimens.",
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts

@@ -19,7 +19,31 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "630prGph679gLirC",
+      "_key": "!items.effects!TgiMESesRNcU5iKl.630prGph679gLirC",
+      "name": "Wookiee Grip",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.all",
+            "type": "bonus",
+            "value": -2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "with a two-handed weapon in one hand"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

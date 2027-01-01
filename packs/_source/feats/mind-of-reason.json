@@ -19,7 +19,79 @@
     "choiceList": "",
     "action": ""
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "LrEagSjo4SR2cf00",
+      "_key": "!items.effects!4Wq0fC6RuGpCDj88.LrEagSjo4SR2cf00",
+      "name": "Mind of Reason",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "swap.skill.knowledgeBureaucracy",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          },
+          {
+            "key": "swap.skill.knowledgeGalacticLore",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          },
+          {
+            "key": "swap.skill.knowledgeSciences",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          },
+          {
+            "key": "swap.skill.knowledgeTactics",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          },
+          {
+            "key": "swap.skill.knowledgeTechnology",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          },
+          {
+            "key": "swap.skill.mechanics",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          },
+          {
+            "key": "swap.skill.useComputer",
+            "type": "grant",
+            "value": "wis",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

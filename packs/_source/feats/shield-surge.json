@@ -5,9 +5,9 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/shield-surge.webp",
   "system": {
-    "description": "<p>You can surge the power of a Vehicle's shields through your direct data link at precisely the right moment to reduce the damage to the Vehicle from incoming enemy fire.</p><p><b>Prerequisites:</b> Droid or Cyborg Hybrid, Trained in Mechanics</p><p><b>Effect:</b> As a Reaction, when your Vehicle takes damage above its Shield Rating, after the Shield Rating is reduced you can reduce the amount of damage sustained by the Vehicle by an amount up to the remaining Shield Rating. However, the Shield Rating is immediately reduced by one point for every point of damage reduced.</p><p><b>Special:</b> The Recharge Shields Action cannot be used on the Vehicle until a full round after the use of Shield Surge. You must have a Scomp Link or similar direct data link to the Vehicle to use this Feat.</p>",
+    "description": "<p>You can surge the power of a Vehicle's shields through your direct data link at precisely the right moment to reduce the damage to the Vehicle from incoming enemy fire.</p><p><b>Prerequisites:</b> Droid or Cyborg, Trained in Mechanics</p><p><b>Effect:</b> As a Reaction, when your Vehicle takes damage above its Shield Rating, after the Shield Rating is reduced you can reduce the amount of damage sustained by the Vehicle by an amount up to the remaining Shield Rating. However, the Shield Rating is immediately reduced by one point for every point of damage reduced.</p><p><b>Special:</b> The Recharge Shields Action cannot be used on the Vehicle until a full round after the use of Shield Surge. You must have a Scomp Link or similar direct data link to the Vehicle to use this Feat.</p>",
     "prerequisite": {
-      "text": "(Droid or Cyborg Hybrid), and Trained in Mechanics",
+      "text": "(Droid or Cyborg), and Trained in Mechanics",
       "nodes": {
         "children": [
           {
@@ -18,13 +18,13 @@
                 "type": "SPECIAL"
               },
               {
-                "text": "Cyborg Hybrid",
-                "requirement": "Cyborg Hybrid",
+                "text": "Cyborg",
+                "requirement": "Cyborg",
                 "type": "SPECIAL"
               }
             ],
             "count": 1,
-            "text": "Droid or Cyborg Hybrid",
+            "text": "Droid or Cyborg",
             "type": "OR"
           },
           {
@@ -33,7 +33,7 @@
             "type": "TRAINED SKILL"
           }
         ],
-        "text": "(Droid or Cyborg Hybrid), and Trained in Mechanics",
+        "text": "(Droid or Cyborg), and Trained in Mechanics",
         "type": "AND"
       }
     },

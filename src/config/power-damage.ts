@@ -73,8 +73,8 @@ export const POWER_DAMAGE: Record<string, PowerDamage> = {
   // Bludgeoning, Piercing, or Slashing damage (your choice)". Half on a miss only for a Force Point
   // spent on activation, which the card does not offer yet.
   "Ballistakinesis": judged("reflex", "", false, false, "3d8"),
-  // "If the check result equals or exceeds a target's Fortitude Defense, the target takes 4d6 points of Fire damage"
-  "Combustion": judged("fortitude", "Fire", false, false, "4d6"),
+  // "If the check result equals or exceeds a target's Fortitude Defense, the target takes 4d6 points of Fire damage ... If the attack misses, the target takes half damage"
+  "Combustion": judged("fortitude", "Fire", false, true, "4d6"),
   // "If your Use the Force check equals or exceeds the target's Reflex Defense, the target takes 8d6 points of Force damage ... Otherwise, the target takes half damage"
   "Force Lightning": judged("reflex", "Force", false, true, "8d6"),
   // "If the result equals or exceeds a target's Fortitude Defense, it takes 4d6 points of Force damage ... If the result is less ... it takes half damage"; "Targets larger than Medium add a size modifier"

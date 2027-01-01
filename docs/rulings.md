@@ -35,7 +35,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Denied species stay in the packs** (the Species Rarity page's Denied list), in case the GM
   allows one. Felucian Shamans stays a tradition for the same reason.
 - **Shield Expansion Module** (droid system) is left out: no personal shields.
-- **Force regimens are banned** (Bryan, 2026-11-02). The character sheet has no place for them.
+- **Force regimens are banned** (Bryan, 2026-11-02). The character sheet has no place for them. The feat Force Regimen Mastery and the
+  talent Regimen Mastery say they do nothing (my reading).
 
 ## Talent trees
 
@@ -343,6 +344,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   groups are episode-vii's weapon tables: Simple, Advanced Melee, Lightsabers, Pistols, Rifles, Heavy Weapons. So Triple
   Crit takes a group the character is proficient with, and Brutal Attack one it has Weapon Focus in. A krayt dragon's
   printed Triple Crit (bite) is Simple Weapons, which its other natural weapon is too.
+- **Critical Strike takes no group.** It works with every melee weapon the character is proficient with and has Weapon Focus in (Knights
+  of the Old Republic, page 32).
 - **Unarmed attacks are light Simple melee weapons** (Core errata, p. 120: "Unarmed attacks and
   natural weapons are considered light simple weapons in which all characters are proficient").
   The die is episode-vii's Species table, UNARMED DMG: Small d4, Medium d6, Large d8. Teräs Käsi
@@ -359,8 +362,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - **A species' trait is what its own book prints** (Source order; Bryan asked for the comparison on 2026-12-31). The fork's
   trait texts are the wiki's, one for every species with that trait. Each printed trait box in the books was read against them on
   2026-12-31, and `PRINTED_TEXT` in `tools/convert/packs/traits.ts` names the page of each one that differed. Where two books print a
-  species the later one counts (Neimoidian, Barabel). No printed trait box was found for Amani, Arcona, Nazren, O'reenian, Pau'an,
-  Phindian, Polis Massan and Skakoan, so theirs are the wiki's.
+  species the later one counts (Neimoidian, Barabel). No printed trait box was found for Amani, Arcona, Nazren, Pau'an, Phindian,
+  Polis Massan and Skakoan, so theirs are the wiki's. An O'reenian is a Near-Human with Heightened Awareness and Persistent (The
+  Unknown Regions, page 179; the traits are on page 18).
 - **No species is barred from the Force** (Bryan, 2026-12-31: "house rules trump all, so no not barred"; of Use the Force checks and
   Force Points, "they still get them"). Episode-vii: "Anyone can take it, including non-force sensitives and Droids" and "All
   characters gain a number of Force Points per day". Force Blind (Rakata, Ssi-Ruuk) was only that ban and does nothing. Force

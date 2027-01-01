@@ -17,7 +17,7 @@ describe("buff powers, against the converted packs", () => {
     for (const [name, buff] of Object.entries(POWER_BUFFS)) {
       for (const s of buff.selectors) expect(isSelector(s), `${name} ${s}`).toBe(true);
       const power = powers.find((p) => p.name === name)!;
-      expect(power.system.target, name).toMatch(buff.against ? /^One target/ : buff.selectors.length || buff.unarmed ? /^Self\.?$/ : /^One enemy within reach/);
+      expect(power.system.target, name).toMatch(buff.against ? /^One enemy/ : buff.selectors.length || buff.unarmed ? /^Self\.?$/ : /^One enemy within reach/);
       // High Ground Defense's first band has no bonus; its own test reads each band.
       if (!buff.form) for (const band of power.system.bands) expect(buffValue(buff, band.text), `${name} DC ${band.dc}`).not.toBeNull();
     }
@@ -60,7 +60,7 @@ describe("buff powers, against the converted packs", () => {
     for (const [i, band] of prescience.system.bands.entries()) {
       expect(band.text).toBe(`Until the end of your next turn, you gain a +${i + 1} insight bonus to all Defenses against attacks or effects originating from the target, as well as a +${i + 1} insight bonus on attack rolls made against the target.`);
     }
-    expect(prescience.system.description).toContain("You can spend a Force Point when you activate this Force Power to affect one additional target in your line of sight.");
+    expect(prescience.system.description).toContain("You can spend a Force Point when you activate this Force Power to affect one additional enemy in your line of sight.");
     expect(buff).toMatchObject({ selectors: ["attack.all", "defense.reflex", "defense.fortitude", "defense.will"], bonusType: "insight", expiry: "nextTurnEnd", against: true });
     expect(Object.entries(POWER_BUFFS).filter(([, b]) => b.against).map(([n]) => n)).toEqual(["Prescience"]);
   });

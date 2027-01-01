@@ -104,7 +104,7 @@ export function convertSpecies(report: Report): OutputDoc[] {
     const traitEffects: { name: string; changes: ChangeOut[] }[] = [];
     const feats: { name: string; choice: string }[] = [];
     const cleanedSpecies = cleanDescription(String(doc.system["description"] ?? ""));
-    const dropped = DROPPED_TRAITS[doc.name]?.trait;
+    const dropped = DROPPED_TRAITS[doc.name];
     if (dropped && !links.some((l) => l.name === dropped)) report.problem(PACK, doc, `no trait "${dropped}" to drop`);
     for (const { type, name } of links) {
       const link = { type, name: PRINTED_NAMES[doc.name]?.[name] ?? name };

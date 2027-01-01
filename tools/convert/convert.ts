@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { applyErrata } from "./errata.ts";
+import { applyErrata, applyPrintedText } from "./errata.ts";
 import { fileName, Report, type OutputDoc } from "./lib/pack.ts";
 import { applyAttackBonuses } from "./packs/attack-bonuses.ts";
 import { convertBeasts } from "./packs/beasts.ts";
@@ -34,6 +34,7 @@ const packs = new Map<string, OutputDoc[]>([
   ["droid-systems", convertDroidSystems(report)],
 ]);
 applyErrata(packs, report);
+applyPrintedText(packs, report);
 applyAttackBonuses(packs, report);
 packs.set("beasts", convertBeasts(packs, report));
 

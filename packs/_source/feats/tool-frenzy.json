@@ -82,7 +82,31 @@
     "choiceList": "",
     "action": "Standard Action"
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "xbdvy1ANOIqwt2zj",
+      "_key": "!items.effects!rq8b6Tap5OTvBegd.xbdvy1ANOIqwt2zj",
+      "name": "Tool Frenzy",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "attack.unarmed",
+            "type": "bonus",
+            "value": 2,
+            "phase": "derived",
+            "bonusType": "",
+            "condition": "when you use it"
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {
