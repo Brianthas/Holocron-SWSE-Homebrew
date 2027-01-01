@@ -58,6 +58,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
       "Retaliation", "Retribution", "Rising Panic", "Set for Stun", "Sickening Blast", "Slowing Shot", "Slowing Stun", "Soft Reset", "Soothe", "Stunning Strike", "System Hit",
       "Tae-Jitsu Expertise", "Tested in Battle", "Unstoppable", "Wicked Strike"),
     "Regimen Mastery": "Does nothing: there are no Force regimens.",
+    "Vital Synchronism": "Does nothing: Vital Transfer does not damage you.",
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts

@@ -181,6 +181,7 @@ describe("what the system does", () => {
     expect(systemNote("talent", "Bolster Ally", track)).toBe("There is no Condition Track: ignore that part.");
     expect(systemNote("feat", "Slammer", "<p>it has a Persistent Condition</p>")).toBe("There are no Persistent Conditions: ignore that part.");
     expect(systemNote("forcePower", "Morichro", track)).toBe("Does nothing: there is no Condition Track.");
+    expect(systemNote("talent", "Vital Synchronism", "<p>Half.</p>")).toBe("Does nothing: Vital Transfer does not damage you.");
     expect(systemNote("feat", "Skill Training", "<p>One skill.</p>")).toBe("Adds one trained skill to mark, each time you take it.");
     expect(systemNote("feat", "Skill Training", track)).toBe("Adds one trained skill to mark, each time you take it. There is no Condition Track: ignore that part.");
     expect(ignoreNote("trait", "Bonus Trained Skill", "<p>from the character's list of Class Skills.</p>")).toBe("There are no Class Skills: any skill can be trained.");

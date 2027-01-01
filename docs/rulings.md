@@ -483,6 +483,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   melee attack"; "Additionally, you can make a single melee attack"), so it is offered on any result.
   Contentious Opportunity's dice go on the Attack of Opportunity it is used with. Used before the
   caster's turn this round, the "next turn" is this round's; used after it, the next round's.
+- **Vital Transfer does not damage the healer, and heals once for each injury** (the GM, through Bryan, 2026-12-31: "per dm vital
+  transfer doesnt do damage to the healer and can be used once per injury not 24 hours... so basically once they are hit they
+  are primed for either vital transfer or a medicine check"). One or the other for each injury, not both (my reading of
+  "either", not yet confirmed). The limit is kept by hand, as First Aid's is.
 - **Both books' Force Storm** (Bryan, 2026-12-31: "Both- just name one Force Storm (Jedi Academy) and one Force Storm (Force
   Unleashed)"). Improved Force Storm is the Jedi Academy one's, its own book. Dark Side Maelstrom asks for Force Storm, and
   either one meets it (my reading, not yet confirmed).

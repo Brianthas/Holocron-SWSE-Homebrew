@@ -43,6 +43,8 @@
   - Contentious Opportunity and Deflecting Slash: their Force Point use is not a Reaction.
   - Twin Strike adds the other Lightsaber's damage dice. Obscure, Prescience and Stagger name an enemy. Pushing Slash's push is an Area
     Effect.
+- Vital Transfer does not damage the healer, and each injury can be healed once, by it or by First Aid. Its two optional 24-hour rules
+  are gone. Vital Synchronism, which lowered that damage, says it does nothing.
 - Two Force powers are named Force Storm, so each has its book in its name. Force Storm (Jedi Academy) is the one already here, renamed
   on characters too. Force Storm (Force Unleashed) is new: 2d6 damage to everything next to you at the end of your turn, for 2 to 8
   rounds.
