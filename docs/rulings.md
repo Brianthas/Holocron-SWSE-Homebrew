@@ -91,6 +91,11 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
     Fighter, Force Momentum, Gungan Weapon Master, Imperceptible Liar, Master Tracker, Nature Specialist, Perfect Attunement, Power of
     the Dark Side, Reliable Boon, Sharp Senses, Skill Boon, Strong in the Force, Tactical Savvy, Telekinetic Strike. Apprentice Boon,
     Infuse Weapon, Instinctive Attack and Risk Taker lose the sentence about it and keep the rest.
+  - There is no Biotech equipment (Bryan, 2027-01-01, of Biotech Specialist: "biotech weapons, armors, ships, devices dont exist").
+    My reading, for the same reason: Biotech Adept, Biotech Mastery, Bugbite, Curved Throw, Expedient Mending, Expert Shaper,
+    Returning Bug, Surprising Weapons and the Yuuzhan Vong's Biotech Proficiency. The Biotech skill and the feat Biotech Surgery
+    stay (episode-vii, Skills: "still required when attempting to install a Biotech prosthesis"), so Skilled Implanter and Veiled
+    Biotech, which work on implants, are not marked.
 - **A text that names the Condition Track says to ignore that part** (Bryan, 2026-12-31: "yes"), in its window and on its chat card: "There
   is no Condition Track: ignore that part." The book's text stays. Audio-Radial Stunner, Morichro, Dark Dream and the traits
   Pacifism, Pheromones, Poison (Species), Resilience and Unsettling have nothing left and say so.

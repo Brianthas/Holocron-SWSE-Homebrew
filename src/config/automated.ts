@@ -13,6 +13,8 @@ const noTrack = (...names: string[]) => Object.fromEntries(names.map((name) => [
 const standardFullAttack = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a full attack already takes only a Standard Action."]));
 /** These improve, or use the result of, the die a Force Point adds in the books: it adds none (rulings.md, The Force). */
 const noForceDie = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a Force Point does not roll a die to add."]));
+/** All these do is act on Biotech weapons, armor, devices or ships (rulings.md, Combat). One that also works on an implant is not here. */
+const noBiotech = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: there are no Biotech weapons, armor, devices or ships."]));
 /** One sentence of these is about that die; the rest counts. */
 const PART_FORCE_DIE: Record<string, readonly string[]> = { feat: ["Instinctive Attack", "Risk Taker"], talent: ["Apprentice Boon", "Infuse Weapon"] };
 
@@ -27,6 +29,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
   droidSystem: noTrack("Audio-Radial Stunner"),
   trait: {
     ...noTrack("Pacifism", "Pheromones", "Poison (Species)", "Resilience", "Unsettling"),
+    ...noBiotech("Biotech Proficiency"),
     ...Object.fromEntries(["Climb", "Gather Information", "Mechanics", "Stealth", "Survival"].map((skill) => [`Bonus Class Skill (${skill})`, "Does nothing: there are no Class Skills."])),
   },
   feature: {
@@ -39,6 +42,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     "Force Regimen Mastery": "Does nothing: there are no Force regimens.",
     ...standardFullAttack("Accelerated Strike"),
     ...noForceDie("Bowcaster Marksman", "Gungan Weapon Master", "Imperceptible Liar", "Master Tracker", "Nature Specialist", "Sharp Senses", "Strong in the Force"),
+    ...noBiotech("Biotech Specialist", "Returning Bug"),
     // rules/proficiency.ts armorProficient
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
@@ -70,6 +74,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     ...standardFullAttack("Blaster and Blade III", "Dual Weapon Flourish II", "Fast Attack Specialist", "Flanking Fire", "Single Weapon Flourish II", "Teräs Käsi Mastery"),
     ...noForceDie("Dark Side Manipulation", "Defensive Protection", "Force Direction", "Force Fighter", "Force Momentum", "Perfect Attunement", "Power of the Dark Side", "Reliable Boon",
       "Skill Boon", "Tactical Savvy", "Telekinetic Strike"),
+    ...noBiotech("Biotech Adept", "Biotech Mastery", "Bugbite", "Curved Throw", "Expedient Mending", "Expert Shaper", "Surprising Weapons"),
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts

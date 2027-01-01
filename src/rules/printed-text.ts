@@ -100,6 +100,11 @@ export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
     replace: "When wielding only weapons with which you are proficient, you can gain a +2 bonus on your ranged attacks until the beginning of your next turn, but you take a -5 penalty to Reflex Defense until the beginning of your next turn.",
   },
   { type: "feat", name: "Staggering Attack", source: "Scum and Villainy, page 24", find: "from a Feat or Talent that", replace: "from a Feat that" },
+  {
+    type: "feat", name: "Starship Designer", source: "Starships of the Galaxy, page 20",
+    find: "to improve its class by 1 step. The hyperdrive obeys all the restrictions of its new class.",
+    replace: "to improve its class by 1 step (x2 to x1, x1 to x.75, and so on). The hyperdrive obeys all the restrictions of its new class. (This is the primary way that class .75 and class .5 hyperdrives come into existence.)",
+  },
   { type: "feat", name: "Starship Tactics", source: 'episode-vii, The Force: "Use Intelligence for \'number known\' abilities"', find: "your Wisdom modifier", replace: "your Intelligence modifier" },
   {
     type: "feat", name: "Starship Tactics", source: "Starships of the Galaxy, page 20",

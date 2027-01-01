@@ -1,7 +1,7 @@
 /* global game, document, foundry, Actor, MessageChannel, MouseEvent, getComputedStyle, __PACK_DOCS__ */
 // "(does nothing)" in red beside the name of what has no effect (src/config/automated.ts), everywhere a name is listed: each place
 // shows one that does nothing and, where there is one, one that works. The compendium browser's is checked by the browser suite.
-// pack-docs: feats/master-tracker, feats/toughness, talents/superior-skills--skill-boon, talents/squadron-leader--regroup, talents/jedi-guardian--battle-meditation, force-powers/force-stun, force-powers/force-lightning, force-secrets/debilitating-power, force-secrets/distant-power, droid-systems/audio-radial-stunner, droid-systems/vocabulator, species/3rd-degree-droid, species/falleen, species/republic-clone
+// pack-docs: feats/master-tracker, feats/toughness, talents/superior-skills--skill-boon, talents/squadron-leader--regroup, talents/jedi-guardian--battle-meditation, force-powers/force-stun, force-powers/force-lightning, force-secrets/debilitating-power, force-secrets/distant-power, droid-systems/audio-radial-stunner, droid-systems/vocabulator, species/3rd-degree-droid, species/falleen, species/republic-clone, feats/biotech-specialist, feats/biotech-surgery
 
 (async () => {
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
@@ -34,7 +34,7 @@ const embed = (path, slot, system = {}) => ({ ...withoutKey(DOCS[path]), system:
 
 const jedi = foundry.utils.randomID();
 const ITEMS = [
-  embed("feats/master-tracker", { level: 1, kind: "feat" }), embed("feats/toughness"), embed("talents/superior-skills--skill-boon", { level: 1, kind: "talent" }, { choice: "stealth" }), embed("talents/squadron-leader--regroup"),
+  embed("feats/master-tracker", { level: 1, kind: "feat" }), embed("feats/toughness"), embed("feats/biotech-specialist"), embed("feats/biotech-surgery"), embed("talents/superior-skills--skill-boon", { level: 1, kind: "talent" }, { choice: "stealth" }), embed("talents/squadron-leader--regroup"),
   embed("talents/jedi-guardian--battle-meditation", { level: 2, kind: "talent" }), embed("force-powers/force-stun"), embed("force-powers/force-lightning"), embed("force-secrets/debilitating-power"), embed("force-secrets/distant-power"),
   embed("droid-systems/audio-radial-stunner"), embed("droid-systems/vocabulator"),
 ];
@@ -50,9 +50,9 @@ const show = async (tab) => { actor.sheet.changeTab(tab, "primary"); await tick(
 const row = (tab, name) => sheet().querySelector(`[data-tab="${tab}"].tab .list-row[data-item-id="${item(name).id}"]`);
 
 await show("talents");
-const talents = Object.fromEntries(["Master Tracker", "Skill Boon", "Regroup", "Toughness", "Battle Meditation"].map((n) => [n, markIn(row("talents", n))]));
-check("Talents & Feats marks a feat and two talents with no effect, one of them named with its choice, and not two that work",
-  talents["Master Tracker"] === "red" && talents["Skill Boon"] === "red" && talents.Regroup === "red" && talents.Toughness === "" && talents["Battle Meditation"] === "" && squash(row("talents", "Skill Boon").querySelector("button.nm")) === "Skill Boon (Stealth)", talents);
+const talents = Object.fromEntries(["Master Tracker", "Skill Boon", "Regroup", "Toughness", "Battle Meditation", "Biotech Specialist", "Biotech Surgery"].map((n) => [n, markIn(row("talents", n))]));
+check("Talents & Feats marks two feats and two talents with no effect, one of them named with its choice, and not three that work",
+  talents["Master Tracker"] === "red" && talents["Skill Boon"] === "red" && talents.Regroup === "red" && talents.Toughness === "" && talents["Battle Meditation"] === "" && talents["Biotech Specialist"] === "red" && talents["Biotech Surgery"] === "" && squash(row("talents", "Skill Boon").querySelector("button.nm")) === "Skill Boon (Stealth)", talents);
 await show("force");
 const force = Object.fromEntries(["Force Stun", "Debilitating Power", "Force Lightning", "Distant Power"].map((n) => [n, markIn(row("force", n))]));
 check("Force marks a power and a secret with no effect, and not two that work", force["Force Stun"] === "red" && force["Debilitating Power"] === "red" && force["Force Lightning"] === "" && force["Distant Power"] === "", force);
@@ -115,10 +115,10 @@ const traits = async (name) => {
   await species.sheet.close();
   return seen;
 };
-const species = { falleen: await traits("Falleen"), clone: await traits("Republic Clone") };
+const species = { falleen: await traits("Falleen"), clone: await traits("Republic Clone"), vong: await traits("Yuuzhan Vong") };
 const others = [...Object.entries(species.falleen), ...Object.entries(species.clone)].filter(([n]) => !["Pheromones", "Disable Attribute Modification"].includes(n));
 check("a species' window marks a trait with no effect, by its name or its text, and not every trait",
-  species.falleen.Pheromones === "red" && species.clone["Disable Attribute Modification"] === "red" && others.some(([, mark]) => mark === ""), species);
+  species.falleen.Pheromones === "red" && species.clone["Disable Attribute Modification"] === "red" && species.vong["Biotech Proficiency"] === "red" && others.some(([, mark]) => mark === ""), species);
 
 // An NPC's rows.
 const npc = await Actor.create({ name: "Idle NPC", type: "npc", flags: FLAG, items: ITEMS });

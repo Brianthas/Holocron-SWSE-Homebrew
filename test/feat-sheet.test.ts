@@ -173,7 +173,7 @@ describe("what the system does", () => {
     expect(notes.filter((n) => !n)).toEqual([]);
     expect(notes.filter((n) => n.startsWith("There is no")).length).toBeGreaterThan(55);
     expect(texts.filter((t) => !about.includes(t) && /^There (?:is|are) no/.test(ignoreNote(t.type, t.name, t.text)))).toEqual([]);
-    expect([...new Set(about.filter((t) => t.type === "trait" && doesNothing("trait", t.name)).map((t) => t.name))].sort()).toEqual(Object.keys(AUTOMATED.trait).sort());
+    expect([...new Set(about.filter((t) => t.type === "trait" && doesNothing("trait", t.name)).map((t) => t.name))].sort()).toEqual(Object.keys(AUTOMATED.trait).filter((n) => n !== "Biotech Proficiency").sort());
     expect(about.filter((t) => t.type === "droidSystem" && doesNothing("droidSystem", t.name)).map((t) => t.name)).toEqual(Object.keys(AUTOMATED.droidSystem));
   });
   it("words each note once", () => {
@@ -202,6 +202,15 @@ describe("what the system does", () => {
     const part = said("A Force Point does not roll a die to add: ignore that part.");
     expect(part.map((d) => d.name).sort()).toEqual(["Apprentice Boon", "Infuse Weapon", "Instinctive Attack", "Risk Taker"]);
     expect(part.map((d) => idleMark(d.type, d.name))).toEqual(["", "", "", ""]);
+  });
+  it("marks what only acts on Biotech weapons, armor, devices or ships, and not what works on an implant", () => {
+    const packs = [...read("feats"), ...read("talents")] as unknown as { name: string; type: string; system: { description: string; tree?: string } }[];
+    const about = packs.filter((d) => /biotech|razor bug|thud bug|bio-implant/i.test(d.name + d.system.description));
+    const note = "Does nothing: there are no Biotech weapons, armor, devices or ships.";
+    expect(about.filter((d) => systemNote(d.type, d.name, "") === note).map((d) => d.name).sort()).toEqual(["Biotech Adept", "Biotech Mastery", "Biotech Specialist", "Bugbite", "Curved Throw", "Expedient Mending", "Expert Shaper", "Returning Bug", "Surprising Weapons"]);
+    expect(about.filter((d) => !doesNothing(d.type, d.name)).map((d) => d.name).sort()).toEqual(["Biotech Surgery", "Skilled Implanter", "Veiled Biotech"]);
+    expect(packs.filter((d) => systemNote(d.type, d.name, "") === note && !about.includes(d))).toEqual([]);
+    expect(ignoreNote("trait", "Biotech Proficiency", "<p>Beings suffer no penalties while wielding Biotechnology.</p>")).toBe(note);
   });
   it("marks a name in red only when nothing is left", () => {
     const mark = '<span class="does-nothing">(does nothing)</span>';
