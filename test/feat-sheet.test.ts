@@ -189,15 +189,19 @@ describe("what the system does", () => {
     expect(packs.talent.find((d) => d.name === "Attune Armor")?.system.description).toMatch(/armor bonus by \+2\. In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher\. Only you/);
     expect(systemNote("feat", "Toughness", "<p>Hit points.</p>")).toBe("");
   });
-  it("marks what only makes a full attack a Standard Action, or only changes a Force Point's die on a skill check", () => {
+  it("marks what only makes a full attack a Standard Action, or only uses a Force Point's die", () => {
     const packs = [...read("feats"), ...read("talents")] as unknown as { name: string; type: string; system: { description: string } }[];
     const said = (note: string) => packs.filter((d) => systemNote(d.type, d.name, "") === note);
-    const attacks = said("Does nothing: a full attack already takes only a Standard Action."), dice = said("Does nothing: a Force Point adds no die to a skill check.");
+    const attacks = said("Does nothing: a full attack already takes only a Standard Action."), dice = said("Does nothing: a Force Point does not roll a die to add.");
     expect(attacks.map((d) => d.name).sort()).toEqual(["Accelerated Strike", "Blaster and Blade III", "Dual Weapon Flourish II", "Fast Attack Specialist", "Flanking Fire", "Single Weapon Flourish II", "Teräs Käsi Mastery"]);
-    expect(dice.map((d) => d.name).sort()).toEqual(["Imperceptible Liar", "Master Tracker", "Nature Specialist", "Reliable Boon", "Sharp Senses", "Skill Boon"]);
+    expect(dice.map((d) => d.name).sort()).toEqual(["Bowcaster Marksman", "Dark Side Manipulation", "Defensive Protection", "Force Direction", "Force Fighter", "Force Momentum", "Gungan Weapon Master", "Imperceptible Liar",
+      "Master Tracker", "Nature Specialist", "Perfect Attunement", "Power of the Dark Side", "Reliable Boon", "Sharp Senses", "Skill Boon", "Strong in the Force", "Tactical Savvy", "Telekinetic Strike"]);
     const plain = (d: { system: { description: string } }) => d.system.description.replace(/<[^>]+>|&nbsp;/g, " ").replace(/\s+/g, " ");
     for (const d of attacks) expect(plain(d), d.name).toMatch(/full attack( action)? as a standard action/i);
-    for (const d of dice) expect(plain(d), d.name).toMatch(/spend a Force Point to add to (a|that) /);
+    for (const d of dice) expect(plain(d), d.name).toMatch(/die type|d8s|bonus die|Force Point dice|maximum on the die|(results?|amount) .{0,45}(Force Point|added|roll)|Force Point('s)? (result|roll)|add(ed)? .{0,10}same amount/i);
+    const part = said("A Force Point does not roll a die to add: ignore that part.");
+    expect(part.map((d) => d.name).sort()).toEqual(["Apprentice Boon", "Infuse Weapon", "Instinctive Attack", "Risk Taker"]);
+    expect(part.map((d) => idleMark(d.type, d.name))).toEqual(["", "", "", ""]);
   });
   it("marks a name in red only when nothing is left", () => {
     const mark = '<span class="does-nothing">(does nothing)</span>';

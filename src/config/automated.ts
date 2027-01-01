@@ -11,8 +11,10 @@ const noTrack = (...names: string[]) => Object.fromEntries(names.map((name) => [
 
 /** A full attack costs a Standard Action for everyone (episode-vii, Combat), which is all these give. */
 const standardFullAttack = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a full attack already takes only a Standard Action."]));
-/** These change the die a Force Point adds to a skill check: "Do not add 1d6 to a d20 roll" (episode-vii, Force Points). */
-const noForceDie = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a Force Point adds no die to a skill check."]));
+/** These improve, or use the result of, the die a Force Point adds in the books: it adds none (rulings.md, The Force). */
+const noForceDie = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a Force Point does not roll a die to add."]));
+/** One sentence of these is about that die; the rest counts. */
+const PART_FORCE_DIE: Record<string, readonly string[]> = { feat: ["Instinctive Attack", "Risk Taker"], talent: ["Apprentice Boon", "Infuse Weapon"] };
 
 /**
  * What the system does for a feat or talent beyond the bonuses it carries, in words for its window
@@ -36,7 +38,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
       "Rancor Crush", "Recovering Surge", "Sadistic Strike", "Shake It Off", "Strong Bellow"),
     "Force Regimen Mastery": "Does nothing: there are no Force regimens.",
     ...standardFullAttack("Accelerated Strike"),
-    ...noForceDie("Imperceptible Liar", "Master Tracker", "Nature Specialist", "Sharp Senses"),
+    ...noForceDie("Bowcaster Marksman", "Gungan Weapon Master", "Imperceptible Liar", "Master Tracker", "Nature Specialist", "Sharp Senses", "Strong in the Force"),
     // rules/proficiency.ts armorProficient
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
@@ -66,7 +68,8 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
       "Tae-Jitsu Expertise", "Tested in Battle", "Unstoppable", "Wicked Strike"),
     "Regimen Mastery": "Does nothing: there are no Force regimens.",
     ...standardFullAttack("Blaster and Blade III", "Dual Weapon Flourish II", "Fast Attack Specialist", "Flanking Fire", "Single Weapon Flourish II", "Teräs Käsi Mastery"),
-    ...noForceDie("Reliable Boon", "Skill Boon"),
+    ...noForceDie("Dark Side Manipulation", "Defensive Protection", "Force Direction", "Force Fighter", "Force Momentum", "Perfect Attunement", "Power of the Dark Side", "Reliable Boon",
+      "Skill Boon", "Tactical Savvy", "Telekinetic Strike"),
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts
@@ -115,6 +118,7 @@ export const idleMark = (type: string, name: string, text = ""): string =>
 /** What to ignore in an item's or trait's text, for a chat card: all of it, its part about a rule not in use, or blank. */
 export function ignoreNote(type: string, name: string, text: string): string {
   if (doesNothing(type, name)) return automatedFor(type, name);
+  if (PART_FORCE_DIE[type]?.includes(name)) return "A Force Point does not roll a die to add: ignore that part.";
   if (/Condition Track/i.test(text)) return "There is no Condition Track: ignore that part.";
   if (/Persistent Condition/i.test(text)) return "There are no Persistent Conditions: ignore that part.";
   return /Class Skill/i.test(text) ? "There are no Class Skills: any skill can be trained." : "";

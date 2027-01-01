@@ -87,8 +87,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   "I still want them to exist in this case but players should know"). Besides the Condition Track's, these:
   - A full attack for a Standard Action is everyone's (episode-vii, Combat): Accelerated Strike, Blaster and Blade III, Dual Weapon
     Flourish II, Fast Attack Specialist, Flanking Fire, Single Weapon Flourish II, Teräs Käsi Mastery.
-  - A Force Point's die on a skill check is gone ("Do not add 1d6 to a d20 roll", episode-vii, Force Points): Imperceptible Liar, Master
-    Tracker, Nature Specialist, Reliable Boon, Sharp Senses, Skill Boon.
+  - A Force Point has no die (see The Force): Bowcaster Marksman, Dark Side Manipulation, Defensive Protection, Force Direction, Force
+    Fighter, Force Momentum, Gungan Weapon Master, Imperceptible Liar, Master Tracker, Nature Specialist, Perfect Attunement, Power of
+    the Dark Side, Reliable Boon, Sharp Senses, Skill Boon, Strong in the Force, Tactical Savvy, Telekinetic Strike. Apprentice Boon,
+    Infuse Weapon, Instinctive Attack and Risk Taker lose the sentence about it and keep the rest.
 - **A text that names the Condition Track says to ignore that part** (Bryan, 2026-12-31: "yes"), in its window and on its chat card: "There
   is no Condition Track: ignore that part." The book's text stays. Audio-Radial Stunner, Morichro, Dark Dream and the traits
   Pacifism, Pheromones, Poison (Species), Resilience and Unsettling have nothing left and say so.
@@ -443,6 +445,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
 - Force Points per day: by level, +1 for Force Sensitivity, +2 for Force Boon.
 - A Force Point spent before a roll: roll 2d20 and keep the higher. Spent after: reroll and take the
   new roll.
+- **A Force Point never rolls a die to add**, to damage, healing or a Defense either (Bryan, 2027-01-01: "a force point does not roll
+  additional +d6. If you read the house rules, it tells you exactly what a force point does"). episode-vii's Force Points list is the
+  whole of it. A Force power whose own text adds dice for a Force Point still does (my reading: "spend a Force Point or Destiny Point to
+  increase the effect on this power", the same list).
 - Force of Personality uses Charisma instead of Wisdom for Will Defense.
 - **Charismatic Force: "allows you to use Charisma in place of Wisdom for the Force"** (Bryan, 2026-12-26). It
   is the feat episode-vii calls Force of Personality, under Feats and in The Force's Dark Side Score line; it has

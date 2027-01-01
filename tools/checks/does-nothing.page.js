@@ -86,7 +86,7 @@ const sent = async (name, tab = "talents", action = "useItem") => {
 };
 const cards = { boon: await sent("Skill Boon"), works: await sent("Toughness") };
 check("its chat card has the mark in its title and the reason under its text; one that works has neither",
-  cards.boon.mark === "red" && cards.boon.title === `Skill Boon (Stealth) ${SAYS}` && cards.boon.note === "Does nothing: a Force Point adds no die to a skill check." && cards.works.mark === "" && !cards.works.note, cards);
+  cards.boon.mark === "red" && cards.boon.title === `Skill Boon (Stealth) ${SAYS}` && cards.boon.note === "Does nothing: a Force Point does not roll a die to add." && cards.works.mark === "" && !cards.works.note, cards);
 
 const rolled = { stun: await sent("Force Stun", "force", "rollPower"), lightning: await sent("Force Lightning", "force", "rollPower"), posted: await sent("Force Stun", "force") };
 check("a power with no effect has the mark and the reason on the card of its roll, as on the one sent to chat; one that works has neither",
