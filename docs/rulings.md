@@ -83,6 +83,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **A text that names the Condition Track says to ignore that part** (Bryan, 2026-12-31: "yes"), in its window and on its chat card: "There
   is no Condition Track: ignore that part." The book's text stays. Audio-Radial Stunner, Morichro, Dark Dream and the traits
   Pacifism, Pheromones, Poison (Species), Resilience and Unsettling have nothing left and say so.
+- **Attune Armor** (Bryan, 2026-12-31: "it would be treat its str or dex as 2 higher for attune armor"): this takes the place of the higher
+  maximum Dexterity bonus, which no armor has. Its +2 armor bonus stays (my reading). By hand.
 - **The Burrower Drive's attack** stays, with no cost in place of its Condition Track step (Bryan, 2026-12-31: "leave as is and remove
   the CT stuff, we arent balancing that yet").
 - **What used the Condition Track only as its cost is cut** (Bryan, 2026-12-30: "all cut, including channel vitality"): Adrenaline
@@ -365,6 +367,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Immunity (Yuuzhan Vong) keeps its immunity to Force effects against Will, which no house rule changes.
 - **A Republic Clone is built with point buy.** Clone Wars page 91 gives it a set array; episode-vii has "Characters must be built
   with 25 point buy", and house rules come first. Its trait Disable Attribute Modification does nothing.
+- **A text that names Class Skills says there are none** (Bryan, 2026-12-31: "yes on class skills for human"). Episode-vii: "Characters may
+  choose to train in any skills they wish". The same note is on the other species and talents that name them (my reading).
 - **Ithorian Bellow** costs nothing and has no extra dice (Bryan, 2026-12-31: "ignore the bonuses and penalties for ithorian bellow. so
   no -1 ct per use, no -1 ct to do an extra d6"). It is 3d6, half on a miss, as often as the Standard Action allows. My reading: the
   extra d6 goes with the step that paid for it.

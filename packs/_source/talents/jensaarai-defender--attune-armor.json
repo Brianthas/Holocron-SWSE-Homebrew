@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/jensaarai-defender.webp",
   "system": {
-    "description": "As a Full-Round Action, you may spend a Force Point to attune a suit of armor to The Force, permanently increasing its armor bonus by +2. In addition, the maximum Dexterity bonus of the attuned armor permanently improves by +1. Only you can benefit from wearing the attuned armor; the benefits do not apply if someone else dons the armor.",
+    "description": "As a Full-Round Action, you may spend a Force Point to attune a suit of armor to The Force, permanently increasing its armor bonus by +2. In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher. Only you can benefit from wearing the attuned armor; the benefits do not apply if someone else dons the armor.",
     "tree": "Jensaarai Defender",
     "prerequisite": {
       "text": "a member of The Jensaarai",

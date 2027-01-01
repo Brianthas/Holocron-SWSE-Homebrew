@@ -240,6 +240,7 @@ export function talentTreeGroups(): Map<string, Set<string>> {
 /** Text of the fork's put in the words of rulings.md (Attacks). */
 const REWORDED: Record<string, [string, string]> = {
   "Armor Mastery (Armor Specialist Talent Tree)": ["The maximum Dexterity bonus of your Armor improves by +1.", "You gain a +1 bonus to your Reflex Defense while wearing Armor."],
+  "Attune Armor": ["In addition, the maximum Dexterity bonus of the attuned armor permanently improves by +1.", "In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher."],
   "Juggernaut": ["the distance you can move while Running.", "the distance you can move while Running, and you ignore its Armor Check Penalty."],
   "Noble Fencing Style": [
     "<p>This talent now applies to both attack AND damage rolls (not attack-only), and is selected as a per-attack toggle rather than automatic. It works only on a weapon wielded single-handed.</p>",

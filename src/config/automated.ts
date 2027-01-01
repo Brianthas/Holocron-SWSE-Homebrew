@@ -18,7 +18,10 @@ const noTrack = (...names: string[]) => Object.fromEntries(names.map((name) => [
 export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "droidSystem" | "trait", Record<string, string>> = {
   forcePower: noTrack("Force Stun", "Malacia", "Morichro"),
   droidSystem: noTrack("Audio-Radial Stunner"),
-  trait: noTrack("Pacifism", "Pheromones", "Poison (Species)", "Resilience", "Unsettling"),
+  trait: {
+    ...noTrack("Pacifism", "Pheromones", "Poison (Species)", "Resilience", "Unsettling"),
+    ...Object.fromEntries(["Climb", "Gather Information", "Mechanics", "Stealth", "Survival"].map((skill) => [`Bonus Class Skill (${skill})`, "Does nothing: there are no Class Skills."])),
+  },
   feature: {
     ...noTrack("Debilitating Power", "Improved Malacia", "Unconditional Power"),
     "Improved Ionize": "Does nothing: Ion damage is not halved.",
@@ -94,11 +97,12 @@ export const automatedFor = (type: string, name: string): string => (AUTOMATED a
 /** Whether nothing is left of an item under these rules: the compendium browser marks it. */
 export const doesNothing = (type: string, name: string): boolean => automatedFor(type, name).startsWith("Does nothing");
 
-/** What to ignore in an item's or trait's text, for a chat card: all of it, its part about the Condition Track, or blank. */
+/** What to ignore in an item's or trait's text, for a chat card: all of it, its part about a rule not in use, or blank. */
 export function ignoreNote(type: string, name: string, text: string): string {
   if (doesNothing(type, name)) return automatedFor(type, name);
   if (/Condition Track/i.test(text)) return "There is no Condition Track: ignore that part.";
-  return /Persistent Condition/i.test(text) ? "There are no Persistent Conditions: ignore that part." : "";
+  if (/Persistent Condition/i.test(text)) return "There are no Persistent Conditions: ignore that part.";
+  return /Class Skill/i.test(text) ? "There are no Class Skills: any skill can be trained." : "";
 }
 
 /** What the system does for an item and what to ignore in its text, for its window. */

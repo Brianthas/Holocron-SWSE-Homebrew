@@ -162,18 +162,18 @@ describe("what the system does", () => {
     expect(said.length).toBeGreaterThan(60);
     expect(said.filter((d) => d.effects.length || !(about.test(d.system.description ?? "") || bases.test(d.system.description ?? ""))).map((d) => d.name)).toEqual([]);
   });
-  it("every text that names the Condition Track or a Persistent Condition has a note, and no other text has one", () => {
+  it("every text that names the Condition Track, a Persistent Condition or a Class Skill has a note, and no other text has one", () => {
     const TYPES = ["feats", "talents", "force-powers", "force-techniques", "force-secrets", "force-regimens", "droid-systems", "equipment", "armor", "weapons", "classes"];
     const texts = [
       ...TYPES.flatMap((p) => read(p) as unknown as { name: string; type: string; system: { description?: string } }[]).map((d) => ({ type: d.type, name: d.name, text: d.system.description ?? "" })),
       ...(read("species") as unknown as { system: { traits: { name: string; description: string }[] } }[]).flatMap((d) => d.system.traits.map((t) => ({ type: "trait", name: t.name, text: t.description }))),
     ];
-    const about = texts.filter((t) => /Condition Track|Persistent Condition/i.test(t.text));
+    const about = texts.filter((t) => /Condition Track|Persistent Condition|Class Skill/i.test(t.text));
     const notes = about.map((t) => ignoreNote(t.type, t.name, t.text));
     expect(notes.filter((n) => !n)).toEqual([]);
     expect(notes.filter((n) => n.startsWith("There is no")).length).toBeGreaterThan(55);
     expect(texts.filter((t) => !about.includes(t) && /^There (?:is|are) no/.test(ignoreNote(t.type, t.name, t.text)))).toEqual([]);
-    expect(about.filter((t) => t.type === "trait" && doesNothing("trait", t.name)).map((t) => t.name).sort()).toEqual(Object.keys(AUTOMATED.trait).sort());
+    expect([...new Set(about.filter((t) => t.type === "trait" && doesNothing("trait", t.name)).map((t) => t.name))].sort()).toEqual(Object.keys(AUTOMATED.trait).sort());
     expect(about.filter((t) => t.type === "droidSystem" && doesNothing("droidSystem", t.name)).map((t) => t.name)).toEqual(Object.keys(AUTOMATED.droidSystem));
   });
   it("words each note once", () => {
@@ -183,6 +183,9 @@ describe("what the system does", () => {
     expect(systemNote("forcePower", "Morichro", track)).toBe("Does nothing: there is no Condition Track.");
     expect(systemNote("feat", "Skill Training", "<p>One skill.</p>")).toBe("Adds one trained skill to mark, each time you take it.");
     expect(systemNote("feat", "Skill Training", track)).toBe("Adds one trained skill to mark, each time you take it. There is no Condition Track: ignore that part.");
+    expect(ignoreNote("trait", "Bonus Trained Skill", "<p>from the character's list of Class Skills.</p>")).toBe("There are no Class Skills: any skill can be trained.");
+    expect(ignoreNote("trait", "Bonus Class Skill (Stealth)", "<p>always a Class Skill</p>")).toBe("Does nothing: there are no Class Skills.");
+    expect(packs.talent.find((d) => d.name === "Attune Armor")?.system.description).toMatch(/armor bonus by \+2\. In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher\. Only you/);
     expect(systemNote("feat", "Toughness", "<p>Hit points.</p>")).toBe("");
   });
   it("does not say it of what still works without the track", () => {
