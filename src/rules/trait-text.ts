@@ -37,18 +37,37 @@ const OLD_TRAIT_TEXT: Record<string, RegExp> = {
 /** Species with a trait 0.1.1 did not have. */
 const GAINED_TRAIT = ["Rakata", "Vultan"];
 
+/**
+ * Traits no book gives the species, or that repeat another of its traits (rulings.md, Character creation), each with
+ * 0.1.1's text. The converter leaves them out, and migration 18 takes them off copies still saying it.
+ */
+export const DROPPED_TRAITS: Record<string, { trait: string; says: RegExp }> = {
+  "Advozse": { trait: "Advozsec", says: /^The Advozsec come from/ },
+  "Amani": { trait: "Amanin", says: /^These arboreal humanoids/ },
+  "Codru-Ji": { trait: "Extra Arms 2", says: /^Beings can hold up to four items/ },
+  "Jawa": { trait: "Bonus Class Skill (Mechanics)", says: /^A particular Skill is always/ },
+  "Krevaaki": { trait: "Natural Armor (+1)", says: /^A being gains a Natural Armor bonus/ },
+  "Mrlssi": { trait: "Bonus Trained Skill", says: /^A being chooses one additional Trained Skill/ },
+  "Shard": { trait: "Bonus Trained Skill", says: /^A being chooses one additional Trained Skill/ },
+  "Sorcerer of Rhand": { trait: "Sorcerers of Rhand", says: /^The Sorcerers of Rhand live/ },
+  "Squib": { trait: "Bonus Class Skill (Persuasion)", says: /^A particular Skill is always/ },
+  "Umbaran (Alternate Species Traits)": { trait: "Umbarans", says: /^The Umbarans hail from/ },
+};
+
 export type Trait = { name: string; description: string };
 const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 
-/** A species copy's traits as the compendium's `printed` have them, and the names of those that changed. */
-export function printedTraits(name: string, old: readonly Trait[], printed: readonly Trait[]): { traits: Trait[]; changed: string[] } {
+/** A species copy's traits as the compendium's `printed` have them, and the names of those that changed or went. */
+export function printedTraits(name: string, old: readonly Trait[], printed: readonly Trait[]): { traits: Trait[]; changed: string[]; dropped: string[] } {
   const changed: string[] = [];
-  const traits = old.map((t) => {
+  const drop = DROPPED_TRAITS[name];
+  const goes = (t: Trait) => t.name === drop?.trait && drop.says.test(plain(t.description));
+  const traits = old.filter((t) => !goes(t)).map((t) => {
     const says = OLD_TRAIT_TEXT[t.name], now = printed.find((p) => p.name === t.name);
     if (!says || !now || !says.test(plain(t.description)) || says.test(plain(now.description))) return t;
     changed.push(t.name);
     return { ...t, description: now.description };
   });
   const gained = GAINED_TRAIT.includes(name) ? printed.filter((p) => !old.some((t) => t.name === p.name)) : [];
-  return { traits: [...traits, ...gained], changed: [...changed, ...gained.map((t) => t.name)] };
+  return { traits: [...traits, ...gained], changed: [...changed, ...gained.map((t) => t.name)], dropped: old.filter(goes).map((t) => t.name) };
 }

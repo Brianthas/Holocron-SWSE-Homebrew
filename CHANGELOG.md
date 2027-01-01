@@ -23,6 +23,14 @@
   - Vultan: Skill Focus in one Knowledge skill, asked when the species is added. A Vultan made before this adds the species again to
     choose.
   - Rakata: Weapon Focus with simple weapons or an exotic melee weapon, added by hand.
+- Ten species traits that no book gives, or that repeat another trait, are gone, from characters too unless the text was changed by
+  hand:
+  - Mrlssi: Bonus Trained Skill. Scholarly Inclination, one Knowledge skill, now counts toward the trained skills in its place.
+  - Shard: the free Bonus Trained Skill. Use Computer stays.
+  - Krevaaki: Natural Armor (+1), which is in Carapace. No Defense changes.
+  - Codru-Ji: the second Extra Arms.
+  - Jawa and Squib: Bonus Class Skill, which is in Tinkerer and Natural Diplomat.
+  - Advozse, Amani, Sorcerer of Rhand and the alternate Umbaran: a trait that repeated the species' description.
 
 ## 0.1.1 - 2026-12-31
 

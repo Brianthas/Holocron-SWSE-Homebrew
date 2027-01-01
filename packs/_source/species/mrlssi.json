@@ -19,10 +19,6 @@
         "description": "<p>A being with Persuasion as a trained skill gains Skill Focus (Persuasion) as a bonus feat.</p>"
       },
       {
-        "name": "Bonus Trained Skill",
-        "description": "<p>A being chooses one additional Trained Skill at 1st level. The Skill must be chosen from the character's list of Class Skills.</p>"
-      },
-      {
         "name": "Scholarly Inclination",
         "description": "<p>At 1st level, a being gains any one&nbsp;Knowledge&nbsp;skill as a bonus&nbsp;Trained Skill.</p>"
       },

@@ -53,7 +53,7 @@ export function speciesChoiceAllowed(ability: AbilityKey, size: SizeKey, droid: 
 
 /**
  * Trained skills a character may have (rulings.md, Skills): the class taken at level 1, the
- * Intelligence modifier, species features (Bonus Trained Skill traits, Primitive +1) and Skill
+ * Intelligence modifier, species features (Bonus Trained Skill and Scholarly Inclination traits, Primitive +1) and Skill
  * Training feats. Never below 0.
  */
 export function trainedSkillsAllowed({ firstClass, intMod, bonusTraits, primitive, skillTraining }: {

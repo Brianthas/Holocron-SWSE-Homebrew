@@ -15,10 +15,6 @@
     "bonusFeatAll": false,
     "traits": [
       {
-        "name": "Bonus Class Skill (Persuasion)",
-        "description": "<p>A particular Skill is always a Class Skill for beings.</p>"
-      },
-      {
         "name": "Natural Diplomat",
         "description": "<p>A being gains a +5&nbsp;Species&nbsp;bonus to&nbsp;Persuasion&nbsp;checks made to&nbsp;Haggle. Additionally,&nbsp;Persuasion&nbsp;is always a Class Skill for beings.</p>"
       },

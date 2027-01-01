@@ -682,7 +682,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.trainedSkillsAllowed = trainedSkillsAllowed({
       firstClass: first ? { name: first.name ?? "Class", skills: (first.system as { trainedSkills?: number }).trainedSkills ?? 0 } : null,
       intMod: this.scores.int.mod,
-      bonusTraits: traitNames.filter((n) => n === "Bonus Trained Skill").length,
+      bonusTraits: traitNames.filter((n) => n === "Bonus Trained Skill" || n === "Scholarly Inclination").length,
       primitive: traitNames.includes("Primitive"),
       skillTraining: items.filter((i) => i.type === "feat" && i.name === "Skill Training").length,
     });

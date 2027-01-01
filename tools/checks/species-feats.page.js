@@ -14,6 +14,8 @@
 //   Arkanian Offshoot: Skill Focus in one of five skills, asked; 5 + 5 trained in it, 0 in it untrained.
 //   Vultan: the same in one of the five Knowledge skills. Stereb: 5 trained in Mechanics, its Skill Focus listed as a condition.
 //   Shard: Use Computer trained at 5, with no skill marked by hand. Kaminoan: Fortitude 2 over a Bothan's.
+//   Trained skills allowed: Bothan 4 (Jedi), Mrlssi 5 with Scholarly Inclination, Shard 4. Krevaaki: Reflex and
+//   Fortitude 1 over a Bothan's, from Carapace.
 //   Sorcerer of Rhand: Force Sensitivity and Force Training, both; Human takes the second away again.
 //   Skakoan on a character whose level 1 pick was Armor Proficiency: one Armor Proficiency, its pick free.
 //   Felucian then Human on a Jedi: Force Sensitivity stays, since it is the Jedi's starting feat.
@@ -143,6 +145,15 @@ const stereb = await character("Species Feat Stereb", { skills: { mechanics: tru
 await take(stereb, "Stereb");
 const shard = await character("Species Feat Shard");
 await take(shard, "Shard");
+const mrlssi = await character("Species Feat Mrlssi");
+await take(mrlssi, "Mrlssi");
+const krevaaki = await character("Species Feat Krevaaki");
+await take(krevaaki, "Krevaaki");
+const allowed = (actor) => actor.system.trainedSkillsAllowed.total;
+const over = (key) => krevaaki.system.defenses[key].total - plain.system.defenses[key].total;
+check("Trained skills allowed: Bothan 4, Mrlssi 5, Shard 4; Krevaaki: Reflex and Fortitude 1 more than a Bothan",
+  allowed(plain) === 4 && allowed(mrlssi) === 5 && allowed(shard) === 4 && over("reflex") === 1 && over("fortitude") === 1,
+  { bothan: allowed(plain), mrlssi: allowed(mrlssi), shard: allowed(shard), reflex: over("reflex"), fortitude: over("fortitude") });
 const kaminoan = await character("Species Feat Kaminoan");
 await take(kaminoan, "Kaminoan");
 const fort = (a) => a.system.defenses.fortitude.total;

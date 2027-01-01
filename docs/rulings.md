@@ -354,6 +354,11 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   2026-12-31, and `PRINTED_TEXT` in `tools/convert/packs/traits.ts` names the page of each one that differed. Where two books print a
   species the later one counts (Neimoidian, Barabel). No printed trait box was found for Amani, Arcona, Nazren, O'reenian, Pau'an,
   Phindian, Polis Massan and Skakoan, so theirs are the wiki's.
+- **Ten species traits are removed** (Bryan, 2026-12-31: "yes, remove all ten"), from the compendium and from characters: Mrlssi's and
+  Shard's free Bonus Trained Skill, Krevaaki's Natural Armor (+1), Codru-Ji's second Extra Arms, Jawa's and Squib's Bonus Class
+  Skill, and the traits of Advozse, Amani, Sorcerer of Rhand and Umbaran (Alternate Species Traits) that repeat the description.
+  No book gives them, or another trait of the species does. `DROPPED_TRAITS` in `src/rules/trait-text.ts` lists them. Mrlssi's
+  Scholarly Inclination counts as one trained skill.
 - 25 point buy with Pathfinder costs: 8 -2, 9 -1, 10 0, 11 1, 12 2, 13 3, 14 5, 15 7, 16 10, 17 13,
   18 17. A score below 8 refunds the same as 8.
 - **Every character is level 1** (Bryan, 2026-12-30: "Everyone should be level 1 by default"), a character whose class is not

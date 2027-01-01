@@ -11,6 +11,7 @@ import { addEffect, grant, isFanContent, type ChangeOut } from "../lib/changes.t
 import { cleanDescription, textNotIn } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
+import { DROPPED_TRAITS } from "../../../src/rules/trait-text.ts";
 import { languageOf } from "../species-languages.ts";
 import { convertDegree } from "./droid-degrees.ts";
 import { ADDED_TRAITS, asPrinted, bonusFeat, conditionalFocus, FEATS_BESIDE, FOCUS_PICKS, PRINTED_NAMES, PRINTED_TEXT, traitChanges } from "./traits.ts";
@@ -103,6 +104,8 @@ export function convertSpecies(report: Report): OutputDoc[] {
     const traitEffects: { name: string; changes: ChangeOut[] }[] = [];
     const feats: { name: string; choice: string }[] = [];
     const cleanedSpecies = cleanDescription(String(doc.system["description"] ?? ""));
+    const dropped = DROPPED_TRAITS[doc.name]?.trait;
+    if (dropped && !links.some((l) => l.name === dropped)) report.problem(PACK, doc, `no trait "${dropped}" to drop`);
     for (const { type, name } of links) {
       const link = { type, name: PRINTED_NAMES[doc.name]?.[name] ?? name };
       if (link.type === "feat") { report.note("dropped: species feats; the bonus feat trait covers them (traits.ts)", `${doc.name}: ${link.name}`); continue; }
@@ -111,6 +114,7 @@ export function convertSpecies(report: Report): OutputDoc[] {
       if (sized) { size = sized; continue; }
       if (REPLACED.test(link.name)) { report.note("dropped: replaced by the size table (episode-vii, Species)", `${doc.name}: ${link.name}`); continue; }
       if (NOT_TRAITS.has(link.name) || ruling?.replaces.includes(link.name)) { report.note("dropped: not a trait, or replaced by a ruling", `${doc.name}: ${link.name}`); continue; }
+      if (link.name === dropped) { report.note("dropped: in no book, or repeats another trait (rulings.md, Character creation)", `${doc.name}: ${link.name}`); continue; }
       const traitDoc = traitDocs.get(link.name) ?? traitDocs.get(link.name.replace(/ \(.*\)$/, ""));
       const focus = conditionalFocus(link.name);
       const free = bonusFeat(link.name);

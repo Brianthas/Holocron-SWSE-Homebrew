@@ -276,9 +276,11 @@ async function migrateTraits(): Promise<void> {
     for (const item of items) {
       const from = item.type === "species" ? species.get(item.name) : undefined;
       if (!from) continue;
-      const { traits, changed } = printedTraits(item.name, traitsOf(item), traitsOf(from));
-      if (!changed.length) continue;
+      const { traits, changed, dropped } = printedTraits(item.name, traitsOf(item), traitsOf(from));
+      if (!changed.length && !dropped.length) continue;
       await item.update({ system: { traits } } as never);
+      const gone = effectsOf(item).filter((e) => dropped.includes(e.name)).map((e) => e.id);
+      if (gone.length) await item.deleteEmbeddedDocuments("ActiveEffect", gone as never);
       if (item.name === "Vultan") continue;
       // An effect is named for its trait, or for the feat its trait gives: "Conditional Bonus Feat (Skill Focus (Mechanics))".
       const now = effectsOf(from).filter((e) => changed.some((name) => name === e.name || name.endsWith(` Feat (${e.name})`)));

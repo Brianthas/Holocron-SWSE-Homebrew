@@ -15,10 +15,6 @@
     "bonusFeatAll": false,
     "traits": [
       {
-        "name": "Natural Armor (+1)",
-        "description": "<p>A being gains a Natural Armor bonus to their&nbsp;Reflex Defense. A Natural Armor bonus stacks with an Armor bonus.</p>"
-      },
-      {
         "name": "Carapace",
         "description": "<p>Beings gain a +1 Natural Armor bonus to their Reflex Defense and a +1 Natural Armor bonus to their Fortitude Defense. A Natural Armor bonus stacks with an Armor bonus.</p>"
       },
@@ -37,29 +33,6 @@
     ]
   },
   "effects": [
-    {
-      "_id": "nmEcZgVecdervt60",
-      "_key": "!items.effects!wx600z5xjeMBgf03.nmEcZgVecdervt60",
-      "name": "Natural Armor (+1)",
-      "type": "base",
-      "img": "icons/svg/aura.svg",
-      "transfer": true,
-      "disabled": false,
-      "system": {
-        "changes": [
-          {
-            "key": "defense.reflex",
-            "type": "bonus",
-            "value": 1,
-            "phase": "derived",
-            "bonusType": "natural",
-            "condition": ""
-          }
-        ]
-      },
-      "duration": {},
-      "flags": {}
-    },
     {
       "_id": "yGLAdUoWvz5rJwWC",
       "_key": "!items.effects!wx600z5xjeMBgf03.yGLAdUoWvz5rJwWC",

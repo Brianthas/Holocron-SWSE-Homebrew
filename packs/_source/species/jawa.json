@@ -29,10 +29,6 @@
       {
         "name": "Scavenger",
         "description": "<p>Whenever a being armed with an Ion weapon successfully damages a Droid or Vehicle, the being adds half their Character Level in Ion damage.</p>"
-      },
-      {
-        "name": "Bonus Class Skill (Mechanics)",
-        "description": "<p>A particular Skill is always a Class Skill for beings.</p>"
       }
     ]
   },

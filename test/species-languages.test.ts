@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { printedTraits } from "../src/rules/trait-text.ts";
+import { DROPPED_TRAITS, printedTraits } from "../src/rules/trait-text.ts";
 import { SPECIES_LANGUAGES } from "../tools/convert/species-languages.ts";
 
 const dir = new URL("../packs/_source/species/", import.meta.url);
@@ -64,10 +64,28 @@ describe("species traits", () => {
     const was = { name: "Resilient", description: "<p>Beings gain a +1 Species bonus to their Fortitude Defense.</p>" };
     const own = { name: "Resilient", description: "<p>Ours: +3 to Fortitude.</p>" };
     const traits = (name: string) => full(name).system.traits;
-    expect(printedTraits("Kaminoan", [was], traits("Kaminoan"))).toEqual({ traits: [traits("Kaminoan").find((t) => t.name === "Resilient")], changed: ["Resilient"] });
-    expect(printedTraits("Kaminoan", [own], traits("Kaminoan"))).toEqual({ traits: [own], changed: [] });
-    expect(printedTraits("Amani", [was], traits("Amani"))).toEqual({ traits: [was], changed: [] });
-    expect(printedTraits("Rakata", traits("Rakata").slice(0, -1), traits("Rakata"))).toEqual({ traits: traits("Rakata"), changed: ["Conditional Bonus Feat (Weapon Focus)"] });
+    expect(printedTraits("Kaminoan", [was], traits("Kaminoan"))).toEqual({ traits: [traits("Kaminoan").find((t) => t.name === "Resilient")], changed: ["Resilient"], dropped: [] });
+    expect(printedTraits("Kaminoan", [own], traits("Kaminoan"))).toEqual({ traits: [own], changed: [], dropped: [] });
+    expect(printedTraits("Amani", [was], traits("Amani"))).toEqual({ traits: [was], changed: [], dropped: [] });
+    expect(printedTraits("Rakata", traits("Rakata").slice(0, -1), traits("Rakata"))).toEqual({ traits: traits("Rakata"), changed: ["Conditional Bonus Feat (Weapon Focus)"], dropped: [] });
     expect(printedTraits("Rakata", traits("Rakata"), traits("Rakata")).changed).toEqual([]);
+  });
+  it("ten traits no book gives, or that repeat another, are gone, and what the book gives in their place stays", () => {
+    const names = (name: string) => full(name).system.traits.map((t) => t.name);
+    expect(Object.entries(DROPPED_TRAITS).filter(([name, { trait }]) => names(name).includes(trait))).toEqual([]);
+    expect(Object.keys(DROPPED_TRAITS).length).toBe(10);
+    expect(names("Mrlssi")).toContain("Scholarly Inclination");
+    expect(names("Shard")).toContain("Bonus Trained Skill (Use Computer)");
+    expect(names("Codru-Ji")).toContain("Extra Arms");
+    expect(names("Human")).toContain("Bonus Trained Skill");
+    expect(changes("Krevaaki").filter((c) => c.includes("defense."))).toEqual(["Carapace: defense.reflex 1 natural|", "Carapace: defense.fortitude 1 natural|"]);
+  });
+  it("an old copy loses its dropped trait, one rewritten by hand keeps it, and another species' of that name stays", () => {
+    const was = { name: "Bonus Trained Skill", description: "<p>A being chooses one additional Trained Skill at 1st level.</p>" };
+    const own = { name: "Bonus Trained Skill", description: "<p>Ours: any skill.</p>" };
+    const printed = full("Mrlssi").system.traits;
+    expect(printedTraits("Mrlssi", [was, ...printed], printed)).toEqual({ traits: printed, changed: [], dropped: ["Bonus Trained Skill"] });
+    expect(printedTraits("Mrlssi", [own, ...printed], printed)).toEqual({ traits: [own, ...printed], changed: [], dropped: [] });
+    expect(printedTraits("Human", [was], full("Human").system.traits).dropped).toEqual([]);
   });
 });

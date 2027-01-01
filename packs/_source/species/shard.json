@@ -21,10 +21,6 @@
       {
         "name": "Droid Shell",
         "description": "<p>Beings must inhabit Droid Bodies to travel and function in the galaxy at large. In this form, they gain the following traits:</p><ul>\n <li>Beings must undergo Maintenance, as per a Droid.</li>\n <li>Beings are immune to Poison, Disease, Radiation, noncorrosive Atmospheric Hazards, and Vacuum. They can regain Hit Points only through the Repair Droid application of the Mechanics skill. They do not benefit from Natural Healing, unless they have the <b>Force Repair</b> Talent.</li>\n <li>Beings are considered cybernetic creatures for the purposes of Ion Damage.</li>\n <li>Beings can make use of Droid systems and accessories, subject to some limitations. Beings can have the following Droid Systems, with a Cost Modifier of x1: \n  <ul>\n   <li>Appendages</li>\n   <li>Droid Armor</li>\n   <li>Communications Systems</li>\n   <li>Compartment Space</li>\n   <li>Sensor Systems</li>\n   <li>Translator Units</li>\n  </ul></li>\n</ul>"
-      },
-      {
-        "name": "Bonus Trained Skill",
-        "description": "<p>A being chooses one additional Trained Skill at 1st level. The Skill must be chosen from the character's list of Class Skills.</p>"
       }
     ]
   },

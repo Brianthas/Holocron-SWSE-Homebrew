@@ -31,10 +31,6 @@
         "description": "<p>Primitive does not limit starting weapon proficiencies. For understanding and speaking languages, a Primitive character counts their Intelligence as 4 lower.</p>"
       },
       {
-        "name": "Amanin",
-        "description": "<p><br> These arboreal humanoids live in small tribes that each lay claim to one of the many sparse forests of <span class=\"new\" title=\"Maridun (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvTWFyaWR1bj9hY3Rpb249ZWRpdCZyZWRsaW5rPTE=\">Maridun</span>, their homeworld. When a tribe grows too large, the younger adults set out to claim a new forest. The arrival of the Empire on <span class=\"new\" title=\"Maridun (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvTWFyaWR1bj9hY3Rpb249ZWRpdCZyZWRsaW5rPTE=\">Maridun</span> went largely unnoticed, until one Amanin lorekeeper agreed to turn over prisoners from rival tribes as slaves. Not long after the Battle of Endor, operations on <span class=\"new\" title=\"Maridun (page does not exist)\" data-uncrawlable-url=\"L3dpa2kvTWFyaWR1bj9hY3Rpb249ZWRpdCZyZWRsaW5rPTE=\">Maridun</span> were taken over by The Hutt Kajidics and various criminal syndicates, which constructed spaceports to support the growth of several small cities populated by crime lords, scoundrels, consortiums, mining companies, and Amanin slaves.</p><p>As their society becomes more and more integrated with the rest of the galaxy, Amanin become more comfortable with space travel and technology, though they lack the scientific knowledge to build technology of their own. Amanin collect various trapping of their rich history, such as trinkets and trophies.</p>"
-      },
-      {
         "name": "Resilient",
         "description": "<p>Beings gain a +1 Species bonus to their Fortitude Defense.</p>"
       }
