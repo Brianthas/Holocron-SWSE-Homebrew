@@ -29,6 +29,7 @@ export const PRINTED_PREREQUISITES: Record<string, Printed> = {
       any("Any other Ace Pilot Talent", ...["Blockade Runner", "Expert Pilot", "Gunner", "Spacer", "Squadron Leader", "Wingman"].map(acePilotTree)),
     ],
   },
+  "Jensaarai Defender: Force Cloak Mastery": { source: "Core Rulebook, page 107", add: [talent("Force Cloak")] },
   "Jedi Battlemaster: Slashing Charge": { source: `${KOTOR}, page 39`, add: [feat("Weapon Proficiency (Lightsabers)")] },
   "Alter: Telepathic Link": { source: `${KOTOR}, page 53`, add: [trained("Use the Force")] },
   "Alter: Telepathic Influence": { source: `${KOTOR}, page 53`, add: [trained("Use the Force")] },

@@ -1,0 +1,32 @@
+{
+  "_id": "0A3alAyaTavzXxe2",
+  "_key": "!items!0A3alAyaTavzXxe2",
+  "name": "Force Cloak",
+  "type": "talent",
+  "img": "systems/holocron/icons/talents/jensaarai-defender.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>As a Swift Action, you can surround yourself with an invisible bubble of Force power that shields you and anything you're carrying from electronic surveillance. The bubble also blocks all electronic sensors and communications. The Force Cloak lasts for as long as you concentrate (a Standard Action) or until the start of your next turn.</p>",
+    "tree": "Jensaarai Defender",
+    "prerequisite": {
+      "text": "a member of The Jensaarai",
+      "nodes": {
+        "text": "a member of The Jensaarai",
+        "requirement": "The Jensaarai",
+        "type": "TRADITION"
+      }
+    },
+    "repeatable": false,
+    "maxTimes": 0,
+    "choice": "",
+    "choiceList": "",
+    "action": "Swift Action"
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Core Rulebook"
+    }
+  }
+}

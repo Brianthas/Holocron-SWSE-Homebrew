@@ -8,11 +8,22 @@
     "description": "As the <b>Force Cloak</b> Talent, except you can expand the bubble to envelop a number of creatures (including yourself) equal to your Character Level.",
     "tree": "Jensaarai Defender",
     "prerequisite": {
-      "text": "a member of The Jensaarai",
+      "text": "a member of The Jensaarai, and Force Cloak talent",
       "nodes": {
-        "text": "a member of The Jensaarai",
-        "requirement": "The Jensaarai",
-        "type": "TRADITION"
+        "text": "a member of The Jensaarai, and Force Cloak talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Jensaarai",
+            "requirement": "The Jensaarai",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Cloak talent",
+            "requirement": "Force Cloak",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

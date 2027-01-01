@@ -1,0 +1,43 @@
+{
+  "_id": "3vdFRh6x9dW6XD4L",
+  "_key": "!items!3vdFRh6x9dW6XD4L",
+  "name": "Cloak",
+  "type": "forcePower",
+  "img": "systems/holocron/icons/force-powers/cloak.webp",
+  "system": {
+    "description": "<p>You bend light around your body, rendering yourself invisible to anyone looking in your direction. </p><p><b>Time:</b> Standard Action </p><p><b>Targets:</b> Self </p><p><b>Make a Use the Force check.</b> The result of the check determines the effect, if any: </p><table> \n <tbody>\n  <tr> \n   <th>DC </th> \n   <th> </th> \n   <th>EFFECT </th>\n  </tr> \n  <tr> \n   <td>15 </td> \n   <td> </td> \n   <td>You are considered to have Total Concealment against all targets until the beginning of your next turn. </td>\n  </tr> \n  <tr> \n   <td>20 </td> \n   <td> </td> \n   <td>You are considered to have Total Concealment against all targets until the beginning of your next turn. Additionally, you gain a +2 Force bonus to Stealth checks until the beginning of your next turn. </td>\n  </tr> \n  <tr> \n   <td>25 </td> \n   <td> </td> \n   <td>You are considered to have Total Concealment against all targets until the beginning of your next turn. Additionally, you gain a +3 Force bonus to Stealth checks until the beginning of your next turn. </td>\n  </tr> \n  <tr> \n   <td>30 </td> \n   <td> </td> \n   <td>You are considered to have Total Concealment against all targets until the beginning of your next turn. Additionally, you gain a +5 Force bonus to Stealth checks until the beginning of your next turn. </td>\n  </tr>\n </tbody>\n</table><p><b>Special:</b> You can maintain&nbsp;<i>Cloak</i>&nbsp;from round to round, extending the normal duration. Maintaining the&nbsp;<i>Cloak </i>Force Power&nbsp;is a&nbsp;Standard Action, and you must make a new Use the Force check each round. If you take damage while maintaining&nbsp;<i>Cloak</i>, you must succeed on a&nbsp;Use the Force&nbsp;check (DC = 10 + damage taken, after DR and SR) to continue maintaining the&nbsp;<i>Cloak</i>. </p><p>You can spend a Force Point to increase the bonus to your Stealth checks by +5. </p>",
+    "descriptors": [],
+    "action": "Standard Action",
+    "target": "Self",
+    "skill": "useTheForce",
+    "bands": [
+      {
+        "dc": 15,
+        "text": "You are considered to have Total Concealment against all targets until the beginning of your next turn."
+      },
+      {
+        "dc": 20,
+        "text": "You are considered to have Total Concealment against all targets until the beginning of your next turn. Additionally, you gain a +2 Force bonus to Stealth checks until the beginning of your next turn."
+      },
+      {
+        "dc": 25,
+        "text": "You are considered to have Total Concealment against all targets until the beginning of your next turn. Additionally, you gain a +3 Force bonus to Stealth checks until the beginning of your next turn."
+      },
+      {
+        "dc": 30,
+        "text": "You are considered to have Total Concealment against all targets until the beginning of your next turn. Additionally, you gain a +5 Force bonus to Stealth checks until the beginning of your next turn."
+      }
+    ],
+    "copies": 1,
+    "ready": 1
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "XJY58NeY335RCREV",
+      "sourceBook": "Star Wars Saga Edition Clone Wars Campaign Guide"
+    }
+  }
+}

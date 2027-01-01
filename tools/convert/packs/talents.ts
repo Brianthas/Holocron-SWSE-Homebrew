@@ -165,7 +165,7 @@ export const TALENT_KEYS: Record<string, Mapper> = {
 };
 
 /**
- * Talents the house rules allow that the fork does not have, written from the ruling's text. Who
+ * Talents the rules allow, or keep and mark, that the fork does not have, written from the ruling's or the printed text. Who
  * may take one is the class's access (rulings.md, Talent trees), not the item's.
  */
 export const HOUSE_TALENTS: { name: string; tree: string; cls?: string; description: string; prerequisite: { text: string; nodes: Prerequisite | null }; sourceBook: string; source: string }[] = [
@@ -176,6 +176,14 @@ export const HOUSE_TALENTS: { name: string; tree: string; cls?: string; descript
     prerequisite: { text: "Intercept", nodes: { text: "Intercept", requirement: "Intercept", type: "FORCE POWER" } },
     sourceBook: "Star Wars Saga Edition Jedi Academy Training Manual",
     source: "rulings.md, Talent trees: Zeison Sha (Bryan, from tovec, 2026-11-01)",
+  },
+  {
+    name: "Force Cloak",
+    tree: "Jensaarai Defender",
+    description: "<p>As a Swift Action, you can surround yourself with an invisible bubble of Force power that shields you and anything you're carrying from electronic surveillance. The bubble also blocks all electronic sensors and communications. The Force Cloak lasts for as long as you concentrate (a Standard Action) or until the start of your next turn.</p>",
+    prerequisite: { text: "a member of The Jensaarai", nodes: { text: "a member of The Jensaarai", requirement: "The Jensaarai", type: "TRADITION" } },
+    sourceBook: "Star Wars Saga Edition Core Rulebook",
+    source: "Core Rulebook, page 107; rulings.md, The Force: kept, and marked as doing nothing (Bryan, 2027-01-01)",
   },
   ...CLASS_ABILITIES.map(({ cls, name, book, page, text }) => ({
     name, tree: CLASS_ABILITY_TREES[cls], cls, description: text.map((t) => `<p>${t}</p>`).join(""),

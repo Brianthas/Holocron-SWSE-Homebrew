@@ -15,6 +15,10 @@ const standardFullAttack = (...names: string[]) => Object.fromEntries(names.map(
 const noForceDie = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a Force Point does not roll a die to add."]));
 /** All these do is act on Biotech weapons, armor, devices or ships (rulings.md, Combat). One that also works on an implant is not here. */
 const noBiotech = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: there are no Biotech weapons, armor, devices or ships."]));
+/** episode-vii, Force Power Changes: "Force Cloak is removed." Kept, and marked (rulings.md, The Force). */
+const noForceCloak = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: Force Cloak is removed."]));
+/** These keep someone from being seen at all (rulings.md, The Force). One that only gives Concealment, or hides in a crowd, is not here. */
+const noInvisibility = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: there is no invisibility."]));
 /** One sentence of these is about that die; the rest counts. */
 const PART_FORCE_DIE: Record<string, readonly string[]> = { feat: ["Instinctive Attack", "Risk Taker"], talent: ["Apprentice Boon", "Infuse Weapon"] };
 
@@ -25,16 +29,18 @@ const PART_FORCE_DIE: Record<string, readonly string[]> = { feat: ["Instinctive 
  * secret, droid system, species trait or piece of gear is here only when it does nothing.
  */
 export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "droidSystem" | "equipment" | "trait", Record<string, string>> = {
-  forcePower: noTrack("Force Stun", "Malacia", "Morichro"),
+  forcePower: { ...noTrack("Force Stun", "Malacia", "Morichro"), ...noForceCloak("Cloak") },
   droidSystem: noTrack("Audio-Radial Stunner"),
   equipment: noBiotech("Ooglith Masquer", "Spy Bug"),
   trait: {
     ...noTrack("Pacifism", "Pheromones", "Poison (Species)", "Resilience", "Unsettling"),
     ...noBiotech("Biotech Proficiency"),
+    ...noInvisibility("Partial Invisibility"),
     ...Object.fromEntries(["Climb", "Gather Information", "Mechanics", "Stealth", "Survival"].map((skill) => [`Bonus Class Skill (${skill})`, "Does nothing: there are no Class Skills."])),
   },
   feature: {
     ...noTrack("Debilitating Power", "Improved Malacia", "Unconditional Power"),
+    ...noForceCloak("Improved Cloak"),
     "Improved Ionize": "Does nothing: Ion damage is not halved.",
   },
   feat: {
@@ -76,6 +82,8 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     ...noForceDie("Dark Side Manipulation", "Defensive Protection", "Force Direction", "Force Fighter", "Force Momentum", "Perfect Attunement", "Power of the Dark Side", "Reliable Boon",
       "Skill Boon", "Tactical Savvy", "Telekinetic Strike"),
     ...noBiotech("Biotech Adept", "Biotech Mastery", "Bugbite", "Curved Throw", "Expedient Mending", "Expert Shaper", "Surprising Weapons"),
+    ...noForceCloak("Force Cloak", "Force Cloak Mastery"),
+    ...noInvisibility("Force Haze", "Persistent Haze", "Unseen Eyes", "Vanish"),
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts

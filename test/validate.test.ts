@@ -96,8 +96,8 @@ describe("the validator's document checks", () => {
   });
   it("rejects a power the house rules remove", () => {
     // Assured Strike: no technique names it, so the rename breaks nothing else.
-    expect(broken("force-powers/assured-strike.json", (d) => { d.name = "Cloak"; }, "cloak.json"))
-      .toEqual(["force-powers/cloak.json: the house rules remove this power or its technique (tools/convert/rules.ts)"]);
+    expect(broken("force-powers/assured-strike.json", (d) => { d.name = "Dark Transfer"; }, "dark-transfer.json"))
+      .toEqual(["force-powers/dark-transfer.json: the house rules remove this power or its technique (tools/convert/rules.ts)"]);
     expect(broken("force-techniques/cure-disease.json", (d) => { d.name = "Improved Dark Transfer"; d.system.power = ""; }, "improved-dark-transfer.json"))
       .toEqual(["force-techniques/improved-dark-transfer.json: the house rules remove this power or its technique (tools/convert/rules.ts)"]);
   });

@@ -70,6 +70,9 @@
 - What only acts on Biotech weapons, armor, devices or ships is marked too, as there are none: Biotech Adept, Biotech Mastery, Biotech
   Specialist, Bugbite, Curved Throw, Expedient Mending, Expert Shaper, Returning Bug, Surprising Weapons, the Yuuzhan Vong's
   Biotech Proficiency, and the equipment Ooglith Masquer and Spy Bug. Biotech Surgery still installs a prosthesis.
+- There is no invisibility: Force Haze, Persistent Haze, Unseen Eyes, Vanish and the Defel's Partial Invisibility are marked.
+- Added, and marked, as Force Cloak is removed: the Force power Cloak, the technique Improved Cloak and the Jensaarai Defender talent
+  Force Cloak. Force Cloak Mastery is marked too, and has Force Cloak as its prerequisite, as the book prints it.
 - Starship Designer's Improve Hyperdrive has the book's two notes on hyperdrive classes.
 - Feats and talents taken for one weapon group say so, where 25 of them offered an Exotic Weapon or named "the chosen weapon".
   Greater Weapon Specialization lists Lightsabers, which it could already be taken for.

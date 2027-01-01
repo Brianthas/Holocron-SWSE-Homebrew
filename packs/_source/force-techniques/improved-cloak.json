@@ -1,0 +1,22 @@
+{
+  "_id": "2MOdUkKcVbZP2XQk",
+  "_key": "!items!2MOdUkKcVbZP2XQk",
+  "name": "Improved Cloak",
+  "type": "feature",
+  "img": "systems/holocron/icons/force-techniques/improved-cloak.webp",
+  "system": {
+    "description": "<p>You can maintain your <i>Cloak</i> Force Power as a Move Action instead of a Standard Action. </p>",
+    "category": "forceTechnique",
+    "power": "Cloak",
+    "repeatable": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "flags": {
+    "holocron": {
+      "sourceId": "cuFM3tb8ZZFoDAyw",
+      "sourceBook": "Star Wars Saga Edition Clone Wars Campaign Guide"
+    }
+  }
+}

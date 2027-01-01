@@ -173,7 +173,7 @@ describe("what the system does", () => {
     expect(notes.filter((n) => !n)).toEqual([]);
     expect(notes.filter((n) => n.startsWith("There is no")).length).toBeGreaterThan(55);
     expect(texts.filter((t) => !about.includes(t) && /^There (?:is|are) no/.test(ignoreNote(t.type, t.name, t.text)))).toEqual([]);
-    expect([...new Set(about.filter((t) => t.type === "trait" && doesNothing("trait", t.name)).map((t) => t.name))].sort()).toEqual(Object.keys(AUTOMATED.trait).filter((n) => n !== "Biotech Proficiency").sort());
+    expect([...new Set(about.filter((t) => t.type === "trait" && doesNothing("trait", t.name)).map((t) => t.name))].sort()).toEqual(Object.keys(AUTOMATED.trait).filter((n) => !["Biotech Proficiency", "Partial Invisibility"].includes(n)).sort());
     expect(about.filter((t) => t.type === "droidSystem" && doesNothing("droidSystem", t.name)).map((t) => t.name)).toEqual(Object.keys(AUTOMATED.droidSystem));
   });
   it("words each note once", () => {
@@ -214,6 +214,15 @@ describe("what the system does", () => {
     const gear = (read("equipment") as unknown as { name: string; type: string; system: { description: string } }[]).filter((d) => doesNothing(d.type, d.name));
     expect(gear.map((d) => d.name).sort()).toEqual(Object.keys(AUTOMATED.equipment).sort());
     expect(gear.map((d) => systemNote(d.type, d.name, d.system.description))).toEqual([note, note]);
+  });
+  it("keeps Force Cloak and what makes someone invisible, marked, and leaves Concealment alone", () => {
+    const every = ["feats", "talents", "force-powers", "force-techniques", "force-secrets"].flatMap((p) => read(p) as unknown as { name: string; type: string; system: { description: string; prerequisite?: { text: string } } }[]);
+    const said = (note: string) => every.filter((d) => systemNote(d.type, d.name, "") === note).map((d) => d.name).sort();
+    expect(said("Does nothing: Force Cloak is removed.")).toEqual(["Cloak", "Force Cloak", "Force Cloak Mastery", "Improved Cloak"]);
+    expect(said("Does nothing: there is no invisibility.")).toEqual(["Force Haze", "Persistent Haze", "Unseen Eyes", "Vanish"]);
+    expect(ignoreNote("trait", "Partial Invisibility", "<p>Total Concealment.</p>")).toBe("Does nothing: there is no invisibility.");
+    expect(every.find((d) => d.name === "Force Cloak Mastery")?.system.prerequisite?.text).toBe("a member of The Jensaarai, and Force Cloak talent");
+    for (const [type, name] of [["talent", "Cloak of Shadows"], ["talent", "Ride the Current"], ["talent", "Blend In"], ["talent", "Invisible Attacker"], ["talent", "Aversion"], ["equipment", "Stealth Field Generator"]] as const) expect(doesNothing(type, name), name).toBe(false);
   });
   it("marks a name in red only when nothing is left", () => {
     const mark = '<span class="does-nothing">(does nothing)</span>';

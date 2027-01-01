@@ -469,8 +469,14 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Charismatic Force. Half level is not added. Powers that deal half damage on a failed check add
   it too; the modifier is part of the damage that is halved (see Damage order). The GM plans to
   add this to the house rules page.
-- **"Force Cloak is removed"** means the Cloak Force power (Bryan, 2026-09-25). Anything that
-  grants invisibility is removed too; which items that covers is still to be settled.
+- **"Force Cloak is removed"** means the Cloak Force power (Bryan, 2026-09-25), and "anything that gives invisibility is removed". Since
+  2027-01-01 they are in the compendiums and do nothing: "I would add force cloak back in though, just have the red text that it does
+  nothing". Cloak, its technique Improved Cloak, and the Jensaarai Defender talents Force Cloak and Force Cloak Mastery (Core Rulebook,
+  page 107) say Force Cloak is removed.
+  - Marked for invisibility (Bryan, 2027-01-01: "yes" to the list): Force Haze, Persistent Haze, Unseen Eyes, Vanish and the Defel's
+    Partial Invisibility. Conceal Other still works with Buried Presence.
+  - Not invisibility, and they work: Stealth Field Generator and Cloak of Shadows give only Concealment; Ride the Current dodges and
+    Blend In hides in a crowd; Invisible Attacker and Aversion hide nobody.
 - **A Force power's check gives the highest DC row it reaches, and only that one**, on every power
   (Bryan, 2026-12-21, "yeah" to dropping the fork's "cumulative" flag from 25 of them). Core rulebook,
   page 95: the result "determines the maximum effect you can achieve, although you can always choose a
