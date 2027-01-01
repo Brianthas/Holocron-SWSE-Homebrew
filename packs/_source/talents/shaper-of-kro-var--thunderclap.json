@@ -8,11 +8,27 @@
     "description": "When you use a Force Power that deals damage, you can use the Bantha Rush feat against that target as though you had made a melee attack.",
     "tree": "Shaper of Kro Var",
     "prerequisite": {
-      "text": "a member of The Shapers of Kro Var",
+      "text": "a member of The Shapers of Kro Var, and Bantha Rush feat, and Force Training feat",
       "nodes": {
-        "text": "a member of The Shapers of Kro Var",
-        "requirement": "The Shapers of Kro Var",
-        "type": "TRADITION"
+        "text": "a member of The Shapers of Kro Var, and Bantha Rush feat, and Force Training feat",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Shapers of Kro Var",
+            "requirement": "The Shapers of Kro Var",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Bantha Rush feat",
+            "requirement": "Bantha Rush",
+            "type": "FEAT"
+          },
+          {
+            "text": "Force Training feat",
+            "requirement": "Force Training",
+            "type": "FEAT"
+          }
+        ]
       }
     },
     "repeatable": false,

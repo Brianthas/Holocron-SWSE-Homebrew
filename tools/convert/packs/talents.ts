@@ -18,6 +18,7 @@ import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceD
 import { pictureFor } from "../lib/pictures.ts";
 import { REMOVED_ITEMS, removedItem } from "../rules.ts";
 import { CLASS_ABILITIES } from "./class-abilities.ts";
+import { PRINTED_LIMITS, PRINTED_PREREQUISITES, printedPrerequisite } from "./talent-prerequisites.ts";
 
 const PACK = "talents";
 
@@ -310,13 +311,19 @@ export function convertTalents(report: Report): OutputDoc[] {
     const kept = withoutRemoved(prerequisite, REMOVED_ITEMS);
     if (kept !== prerequisite) report.note("prerequisites without a removed item", `${doc.name}: ${prerequisite?.text} -> ${kept?.text ?? "none"}`);
     prerequisite = kept;
+    const place = `${tree}: ${name}`, printed = PRINTED_PREREQUISITES[place], limit = PRINTED_LIMITS[place];
+    if (printed) {
+      prerequisite = printedPrerequisite(kept, printed);
+      report.note("printed prerequisites", `${place}: ${kept?.text || "none"} -> ${prerequisite?.text ?? "none"} (${printed.source})`);
+    }
+    if (limit) report.note("printed limits", `${place}: ${ctx.maxTimes} -> ${limit.times} (${limit.source})`);
     const seed = `${PACK}:${slugify(tree)}:${slugify(name)}`;
     const item = itemDoc(seed, name, "talent", {
       description: shortDescriptionCarry(doc, report, PACK) + cleaned.html,
       tree,
       prerequisite: { text: prerequisite?.text ?? "", nodes: prerequisite && Object.keys(prerequisite).length ? prerequisite : null },
       repeatable: ctx.repeatable || SAYS_REPEATABLE.test(cleaned.html),
-      maxTimes: ctx.maxTimes || (/this Talent up to two times/i.test(cleaned.html) ? 2 : 0),
+      maxTimes: limit?.times ?? (ctx.maxTimes || (/this Talent up to two times/i.test(cleaned.html) ? 2 : 0)),
       choice: "",
       choiceList: choiceListOf(doc, report, PACK),
       action: actionCost(doc.name, cleaned.html),
@@ -326,6 +333,9 @@ export function convertTalents(report: Report): OutputDoc[] {
   }
   for (const key of [EMBEDDED_EFFECTS, HOUSE_CHANGES, REWORDED, PREREQUISITE_TREES].flatMap(Object.keys)) {
     if (!converted.has(key)) report.problems.push({ pack: PACK, name: key, message: "named in talents.ts, but no converted talent has this name" });
+  }
+  for (const place of [PRINTED_PREREQUISITES, PRINTED_LIMITS].flatMap(Object.keys)) {
+    if (!out.some((t) => `${String(t.system["tree"])}: ${t.name}` === place)) report.problems.push({ pack: PACK, name: place, message: "named in talent-prerequisites.ts, but no converted talent is" });
   }
   for (const entry of HOUSE_TALENTS) {
     if (out.some((t) => t.name === entry.name && t.system["tree"] === entry.tree)) report.problems.push({ pack: PACK, name: entry.name, message: "house talent also converted from the fork" });

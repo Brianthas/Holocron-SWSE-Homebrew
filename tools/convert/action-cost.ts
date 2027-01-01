@@ -37,6 +37,8 @@ const BY_NAME: Record<string, string> = {
   "Grab Back": "Reaction", "Melee Opportunist": "Reaction", "Mounted Regiment": "Reaction", "Risk for Reward": "Reaction", "Target Visions": "Reaction", "Velocity": "Reaction",
   "Coordinate": "Standard Action", "Dark Healing": "Standard Action", "Hesitate": "Standard Action", "Trust": "Standard Action",
   "Mind Probe": "Full-Round Action", "Flurry Attack": "No Action", "Force Bond": "No Action", "Punishing Strike": "No Action",
+  // A list of options: the cost is the one most of them have. Squadron Tactics' Free Action is for naming the squadron.
+  "Dedicated Guardian": "Swift Action", "Scripted Routines": "No Action", "Squadron Tactics": "No Action",
 };
 
 const plain = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();

@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/warrior.webp",
   "system": {
-    "description": "You can make Attacks of Opportunity when using a Simple Weapon (Ranged) against a single target. Grenades, as well as other Area Attack Simple Weapons, can not be used with this Talent.&nbsp;",
+    "description": "You can make Attacks of Opportunity when using a ranged or thrown Simple Weapon against a single target. Grenades, as well as other Area Attack Simple Weapons, can not be used with this Talent.&nbsp;",
     "tree": "Warrior",
     "prerequisite": {
       "text": "Weapon Proficiency (Simple Weapons)",

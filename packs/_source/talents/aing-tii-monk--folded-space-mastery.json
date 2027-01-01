@@ -8,11 +8,22 @@
     "description": "While you are the Pilot of a Vehicle, you can use the <i>Fold Space</i> Force Power to move the Vehicle across long distances. If your Use the Force check to activate the Force Power is sufficient to move an object the same size as your Vehicle (or larger), you can use the Force Power to move your Vehicle and all of its occupants safely to the desired destination.<br><br>You can use your Use the Force check result instead of a Use Computer check, as though performing Astrogation. This otherwise uses the normal rules for Hyperspace travel, and requires no Hyperdrive.<br><br>Travel this way through hyperspace is extremely slow.",
     "tree": "Aing-Tii Monk",
     "prerequisite": {
-      "text": "a member of The Aing-Tii Monks",
+      "text": "a member of The Aing-Tii Monks, and Fold Space force power",
       "nodes": {
-        "text": "a member of The Aing-Tii Monks",
-        "requirement": "The Aing-Tii Monks",
-        "type": "TRADITION"
+        "text": "a member of The Aing-Tii Monks, and Fold Space force power",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Aing-Tii Monks",
+            "requirement": "The Aing-Tii Monks",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Fold Space force power",
+            "requirement": "Fold Space",
+            "type": "FORCE POWER"
+          }
+        ]
       }
     },
     "repeatable": false,

@@ -292,12 +292,29 @@ async function migrateTraits(): Promise<void> {
   }
 }
 
-/** Copies of Force powers and feats take the corrections in rules/printed-text.ts, notes added by hand kept; feats also take the effects they lacked. */
+/**
+ * Copies of Force powers, feats and talents take the corrections in rules/printed-text.ts, notes added by hand kept; feats also
+ * take the effects they lacked. A talent takes the compendium's prerequisite unless its own was typed by hand (text with no parts),
+ * its action where its text changed, and its limit where it had none.
+ */
 async function migratePrinted(): Promise<void> {
   const names = [...GAINED_EFFECTS, ...Object.keys(FEAT_FIELDS)];
   const feats = await game.packs?.get("holocron.feats")?.getDocuments({ name__in: names } as never) ?? [];
   const now = new Map(feats.map((d) => [d.name, d as unknown as Item.Implementation] as const));
   const source = (item: unknown) => (item as { _source: { system: Record<string, unknown> } })._source.system;
+  const talents = new Map((await game.packs?.get("holocron.talents")?.getDocuments() ?? []).map((d) => [key(d as never), source(d)] as const));
+  const talentFields = (item: Item.Implementation, reworded: boolean) => {
+    const from = item.type === "talent" ? talents.get(key(item)) : undefined, old = source(item);
+    if (!from) return {};
+    const { text, nodes } = old["prerequisite"] as { text: string; nodes: unknown }, printed = from["prerequisite"] as { text: string; nodes: object | null };
+    return {
+      ...((!text || nodes) && !foundry.utils.equals(old["prerequisite"] as never, printed as never)
+        // Replaced whole: an update merges into the parts that are there, and the old ones would stay.
+        ? { prerequisite: { text: printed.text, nodes: printed.nodes && _replace(printed.nodes) } } : {}),
+      ...(reworded && old["action"] !== from["action"] ? { action: from["action"] } : {}),
+      ...(!old["maxTimes"] && from["maxTimes"] ? { maxTimes: from["maxTimes"] } : {}),
+    };
+  };
   const critical = now.get("Critical Strike"), group = "critical.range.group.{choice}";
   for (const items of itemCollections()) {
     for (const item of items) {
@@ -310,7 +327,7 @@ async function migratePrinted(): Promise<void> {
   await updateCopies((items) => [...items].flatMap((item) => {
     const text = printedText(item.type, item.name, source(item));
     const field = item.type === "feat" ? FEAT_FIELDS[item.name] : undefined, from = field ? now.get(item.name) : undefined;
-    const system = { ...text, ...(field && from ? { [field]: source(from)[field] } : {}), ...(field === "choiceList" && from ? { choice: "" } : {}) };
+    const system = { ...text, ...talentFields(item, !!text), ...(field && from ? { [field]: source(from)[field] } : {}), ...(field === "choiceList" && from ? { choice: "" } : {}) };
     return Object.keys(system).length ? [{ _id: item.id, system }] : [];
   }));
   await addEffects(new Map(GAINED_EFFECTS.flatMap((name) => { const d = now.get(name); return d ? [[key(d), d] as const] : []; })));

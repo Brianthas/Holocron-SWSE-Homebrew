@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/advance-patrol.webp",
   "system": {
-    "description": "You know that the key to winning a fight is keeping your enemies from pinning you down. You can use each of the following Actions once per encounter:",
+    "description": "You know that the key to winning a fight is keeping your enemies from pinning you down. You can use each of the following Actions once per encounter:<ul><li><b>Evasive Assault:</b> As a Standard Action, make a single melee or ranged attack. If the attack successfully deals damage, you gain a +5 dodge bonus to your Reflex Defense until the end of your next turn.</li><li><b>Expeditious Attack:</b> As a Standard Action, make a single melee or ranged attack, then move up to half your speed as a Free Action. This movement does not provoke an Attack of Opportunity.</li><li><b>Yielding Assault:</b> When you are damaged by an enemy's melee or ranged attack, you can move up to one-half your speed as a Reaction. This movement does not provoke an Attack of Opportunity. On your next turn, you gain a favorable circumstance to your first attack roll against the same enemy that damaged you.</li></ul>",
     "tree": "Advance Patrol",
     "prerequisite": {
       "text": "Forward Patrol talent, and Watchful Step talent",
@@ -30,7 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

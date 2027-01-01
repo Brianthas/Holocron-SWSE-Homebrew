@@ -8,11 +8,27 @@
     "description": "When you use the Persuasion skill to Intimidate, you can Intimidate all targets in a 6-Square Cone (originating from your square) instead of Intimidating a single target. All other limitations to the Intimidation use of the Persuasion skill still apply.",
     "tree": "Imperial Inquisitor",
     "prerequisite": {
-      "text": "a member of The Inquisitorius",
+      "text": "a member of The Inquisitorius, and Dark Side Score 1+, and Force Interrogation talent",
       "nodes": {
-        "text": "a member of The Inquisitorius",
-        "requirement": "The Inquisitorius",
-        "type": "TRADITION"
+        "text": "a member of The Inquisitorius, and Dark Side Score 1+, and Force Interrogation talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Inquisitorius",
+            "requirement": "The Inquisitorius",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Dark Side Score 1+",
+            "requirement": "1",
+            "type": "DARK SIDE SCORE"
+          },
+          {
+            "text": "Force Interrogation talent",
+            "requirement": "Force Interrogation",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

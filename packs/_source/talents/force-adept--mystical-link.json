@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/force-adept.webp",
   "system": {
-    "description": "The Force guides you in unexpected ways. As a Standard Action, make a DC 30 Use the Force check. If the check is successful, you gain one of the following benefits, as selected by the Gamemaster:",
+    "description": "The Force guides you in unexpected ways. As a Standard Action, make a DC 30 Use the Force check. If the check is successful, you gain one of the following benefits, as selected by the Gamemaster:<ul><li>One Force Power is returned to your Force Power Suite.</li><li>One Force Point that is lost if it is not spent before the end of the encounter.</li><li>An additional use of a Force-related Talent or feat normally restricted to once per encounter.</li><li>Roll an additional die when making a Force check and select the highest die rolled.</li></ul>",
     "tree": "Force Adept",
     "prerequisite": {
       "text": "",

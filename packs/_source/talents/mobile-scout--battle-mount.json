@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/mobile-scout.webp",
   "system": {
-    "description": "You know how to fight from a living mount. You can use each of the following Actions once per encounter:",
+    "description": "You know how to fight from a living mount. You can use each of the following Actions once per encounter:<ul><li><b>Covered Attack:</b> Once per encounter, when you use Use Mount as Cover (but not improved cover) with the Ride skill, you can make an attack as a Standard Action, but you must have a free hand to do so.</li><li><b>Reduce Profile:</b> You gain additional cover from your mount. When you succeed in using the Use Mount as Cover application of the Ride skill, you gain improved cover. If you fail by less than 10, you still gain the benefit of normal cover. You gain no benefit if you fail by 10 or more.</li><li><b>Swift Attack Mount:</b> Once per encounter, the mount you are riding can make an attack as a Swift Action instead of as a Standard Action.</li></ul>",
     "tree": "Mobile Scout",
     "prerequisite": {
       "text": "Expert Rider talent, Terrain Guidance talent, and Trained in Ride",
@@ -35,7 +35,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

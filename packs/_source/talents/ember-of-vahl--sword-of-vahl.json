@@ -8,11 +8,22 @@
     "description": "Your devotion to Vahl allows you to eschew advanced weapons in favor of simple implements of war. You gain a +1 Force bonus on attack rolls made with Simple Weapons.",
     "tree": "Ember of Vahl",
     "prerequisite": {
-      "text": "a member of The Ember of Vahl",
+      "text": "a member of The Ember of Vahl, and Initiate of Vahl talent",
       "nodes": {
-        "text": "a member of The Ember of Vahl",
-        "requirement": "The Ember of Vahl",
-        "type": "TRADITION"
+        "text": "a member of The Ember of Vahl, and Initiate of Vahl talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Ember of Vahl",
+            "requirement": "The Ember of Vahl",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Initiate of Vahl talent",
+            "requirement": "Initiate of Vahl",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

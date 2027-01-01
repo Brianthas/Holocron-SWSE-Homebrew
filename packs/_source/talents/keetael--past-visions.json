@@ -8,11 +8,22 @@
     "description": "The long-lived Draethos are particularly adept at searching and understanding the past. When using <i>Farseeing</i> to look into the past, reduce your DC numbers by half. Also, you are able to see everything within 6 squares of your target clearly without spending a Force Point.",
     "tree": "Keetael",
     "prerequisite": {
-      "text": "a member of The Keetael",
+      "text": "a member of The Keetael, and Visions talent",
       "nodes": {
-        "text": "a member of The Keetael",
-        "requirement": "The Keetael",
-        "type": "TRADITION"
+        "text": "a member of The Keetael, and Visions talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Keetael",
+            "requirement": "The Keetael",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Visions talent",
+            "requirement": "Visions",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

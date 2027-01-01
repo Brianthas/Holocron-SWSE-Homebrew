@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/3rd-degree-droid.webp",
   "system": {
-    "description": "You are programmed to oversee other Droids. You can use each of the following actions once per encounter:",
+    "description": "You are programmed to oversee other Droids. You can use each of the following actions once per encounter:<ul><li><b>Combat Support:</b> As a Standard Action, you automatically Aid Another on an allied droid's attack roll, provided you are capable of using the Aid Another action to assist that ally. If you also have Weapon Focus with this weapon, you increase the bonus provided by the Aid Another action from +2 to +3.</li><li><b>Director:</b> As a Standard Action, you automatically Aid Another droid with a skill you are trained in. If you also have Skill Focus in the skill, you increase the Aid Another bonus from +2 to +5.</li><li><b>Instant Action:</b> As a Swift Action, you grant one ally a Swift Action that it can use immediately as a Free Action.</li></ul>",
     "tree": "3rd-Degree Droid",
     "prerequisite": {
       "text": "Observant talent, and (Any Talent from the Influence Talent Tree, Inspiration Talent Tree, or Leadership Talent Tree)",
@@ -47,7 +47,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

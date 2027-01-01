@@ -8,11 +8,22 @@
     "description": "When you use the <i>Force Blast</i> Force Power, you can spend a Force Point to compare the result of your Use the Force check to the Reflex Defense of all other characters, creatures, and Droids within 2 squares of your target. If you exceed the Reflex Defense of those secondary targets, they also take damage from the <i>Force Blast</i>, and if you fail to exceed their Reflex Defense, they take half damage instead.<br><br>This is considered to be an Area Attack against the secondary targets (but not against the original target).",
     "tree": "Felucian Shaman",
     "prerequisite": {
-      "text": "a member of The Felucian Shamans",
+      "text": "a member of The Felucian Shamans, and Force Blast force power",
       "nodes": {
-        "text": "a member of The Felucian Shamans",
-        "requirement": "The Felucian Shamans",
-        "type": "TRADITION"
+        "text": "a member of The Felucian Shamans, and Force Blast force power",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Felucian Shamans",
+            "requirement": "The Felucian Shamans",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Blast force power",
+            "requirement": "Force Blast",
+            "type": "FORCE POWER"
+          }
+        ]
       }
     },
     "repeatable": false,

@@ -8,11 +8,22 @@
     "description": "You add your Wisdom bonus to your Reflex Defense whenever your Dexterity bonus would normally be denied to you.",
     "tree": "Baran Do Sage",
     "prerequisite": {
-      "text": "a member of The Baran Do Sages",
+      "text": "a member of The Baran Do Sages, and Enhanced Danger Sense talent",
       "nodes": {
-        "text": "a member of The Baran Do Sages",
-        "requirement": "The Baran Do Sages",
-        "type": "TRADITION"
+        "text": "a member of The Baran Do Sages, and Enhanced Danger Sense talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Baran Do Sages",
+            "requirement": "The Baran Do Sages",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Enhanced Danger Sense talent",
+            "requirement": "Enhanced Danger Sense",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

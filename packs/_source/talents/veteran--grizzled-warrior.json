@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/veteran.webp",
   "system": {
-    "description": "You can draw upon your extensive battlefield experience to encourage your comrades and drive your enemies before you. You can use each of the following Actions once per encounter as a Standard Action:",
+    "description": "You can draw upon your extensive battlefield experience to encourage your comrades and drive your enemies before you. You can use each of the following Actions once per encounter as a Standard Action:<ul><li><b>Defy the Odds:</b> Make a single melee or ranged attack. You immediately gain a number of bonus Hit Points equal to your Constitution score.</li><li><b>Double the Pain:</b> When you use the Aid Another action to provide an ally within 6 squares of you a bonus to his or her attack roll, add one-half your character level to the ally's damage roll if the attack is successful.</li><li><b>Guarded Assault:</b> Make a single melee or ranged attack. You gain a +2 dodge bonus to your Reflex Defense against all attacks until the start of your next turn.</li></ul>",
     "tree": "Veteran",
     "prerequisite": {
       "text": "Seen It All talent, and Tested in Battle talent",

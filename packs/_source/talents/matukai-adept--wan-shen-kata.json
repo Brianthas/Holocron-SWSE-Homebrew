@@ -8,11 +8,22 @@
     "description": "You treat the Wan-Shen as a Medium Weapon instead of a Large Weapon. You can use the Pin and Trip feats with a Wan-Shen, substituting your attack bonus with the Wan-Shen for your Grapple check. You must have your Wan-Shen in hand to use this Talent.<br><br>In addition, when you use the Wan-Shen as a Double Weapon, you reduce all attack penalties for attacking with both ends of the weapon by 1.",
     "tree": "Matukai Adept",
     "prerequisite": {
-      "text": "a member of The Matukai",
+      "text": "a member of The Matukai, and Proficient with the Wan-Shen",
       "nodes": {
-        "text": "a member of The Matukai",
-        "requirement": "The Matukai",
-        "type": "TRADITION"
+        "text": "a member of The Matukai, and Proficient with the Wan-Shen",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Matukai",
+            "requirement": "The Matukai",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Proficient with the Wan-Shen",
+            "requirement": "Wan-Shen",
+            "type": "PROFICIENCY"
+          }
+        ]
       }
     },
     "repeatable": false,

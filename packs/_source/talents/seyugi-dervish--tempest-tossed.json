@@ -8,11 +8,22 @@
     "description": "When you damage a target with a Whirlwind Attack, you can choose to move that target 1 square in any direction as a Free Action. You can't move a target that's being Grabbed or Grappled, and you can't move the opponent into a solid object or another creature's Fighting Space. This forced movement does not provoke Attacks of Opportunity.",
     "tree": "Seyugi Dervish",
     "prerequisite": {
-      "text": "a member of The Seyugi Dervishes",
+      "text": "a member of The Seyugi Dervishes, and Seyugi Cyclone talent",
       "nodes": {
-        "text": "a member of The Seyugi Dervishes",
-        "requirement": "The Seyugi Dervishes",
-        "type": "TRADITION"
+        "text": "a member of The Seyugi Dervishes, and Seyugi Cyclone talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Seyugi Dervishes",
+            "requirement": "The Seyugi Dervishes",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Seyugi Cyclone talent",
+            "requirement": "Seyugi Cyclone",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

@@ -8,11 +8,22 @@
     "description": "Choose one Force Power with the [<i>Dark Side</i>] or [<i>Light Side</i>] descriptor in your Force Power Suite. That Force Power is no longer considered to have that descriptor for you.",
     "tree": "Aing-Tii Monk",
     "prerequisite": {
-      "text": "a member of The Aing-Tii Monks",
+      "text": "a member of The Aing-Tii Monks, and Force Training feat",
       "nodes": {
-        "text": "a member of The Aing-Tii Monks",
-        "requirement": "The Aing-Tii Monks",
-        "type": "TRADITION"
+        "text": "a member of The Aing-Tii Monks, and Force Training feat",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Aing-Tii Monks",
+            "requirement": "The Aing-Tii Monks",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Training feat",
+            "requirement": "Force Training",
+            "type": "FEAT"
+          }
+        ]
       }
     },
     "repeatable": false,

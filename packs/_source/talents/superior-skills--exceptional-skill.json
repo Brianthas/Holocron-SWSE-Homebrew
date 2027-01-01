@@ -8,8 +8,12 @@
     "description": "When you select this Talent, choose one Trained Skill. Whenever you roll a Skill Check with that Skill, a result of 2-7 on the die is always treated as though you had rolled an 8. You can select this Talent multiple times. Each time you do so, you must choose a different Skill to gain the benefits of this Talent.",
     "tree": "Superior Skills",
     "prerequisite": {
-      "text": "",
-      "nodes": null
+      "text": "Trained in Chosen Skill",
+      "nodes": {
+        "text": "Trained in Chosen Skill",
+        "requirement": "Chosen Skill",
+        "type": "TRAINED SKILL"
+      }
     },
     "repeatable": true,
     "maxTimes": 0,

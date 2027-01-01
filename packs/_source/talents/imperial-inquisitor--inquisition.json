@@ -8,11 +8,22 @@
     "description": "You are particularly adept at dealing with Force-sensitive foes. You gain a +1 bonus on attack rolls and deal +1 die of damage against targets that have the Force Sensitivity feat.",
     "tree": "Imperial Inquisitor",
     "prerequisite": {
-      "text": "a member of The Inquisitorius",
+      "text": "a member of The Inquisitorius, and Dark Side Score 1+",
       "nodes": {
-        "text": "a member of The Inquisitorius",
-        "requirement": "The Inquisitorius",
-        "type": "TRADITION"
+        "text": "a member of The Inquisitorius, and Dark Side Score 1+",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Inquisitorius",
+            "requirement": "The Inquisitorius",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Dark Side Score 1+",
+            "requirement": "1",
+            "type": "DARK SIDE SCORE"
+          }
+        ]
       }
     },
     "repeatable": false,

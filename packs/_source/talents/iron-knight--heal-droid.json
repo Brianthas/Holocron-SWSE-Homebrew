@@ -8,11 +8,22 @@
     "description": "You can use the <i>Vital Transfer</i> Force Power to heal Droids (including Shard-inhabited Droids), which are normally immune to this Force Power.",
     "tree": "Iron Knight",
     "prerequisite": {
-      "text": "a member of The Iron Knights",
+      "text": "a member of The Iron Knights, and Vital Transfer force power",
       "nodes": {
-        "text": "a member of The Iron Knights",
-        "requirement": "The Iron Knights",
-        "type": "TRADITION"
+        "text": "a member of The Iron Knights, and Vital Transfer force power",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Iron Knights",
+            "requirement": "The Iron Knights",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Vital Transfer force power",
+            "requirement": "Vital Transfer",
+            "type": "FORCE POWER"
+          }
+        ]
       }
     },
     "repeatable": false,

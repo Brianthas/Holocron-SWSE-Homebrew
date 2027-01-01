@@ -46,6 +46,16 @@
 - Vital Transfer does not damage the healer, and each injury can be healed once, by it or by First Aid. Its two optional 24-hour rules
   are gone. Vital Synchronism, which lowered that damage, says it does nothing.
 - Extra First Aid gives one more First Aid on the same injury, not one more per day.
+- 75 talents read as their books print them. 38 of them had lost a list or a table: what each option does is there now, such as the
+  three actions of Commanding Presence and the traits of Sith Alchemy Specialist. Others that change play:
+  - Debilitating Shot, Deceptive Shot, Knockdown Shot, Ranged Disarm and Trigger Work are for pistols and rifles only (official errata).
+  - Direct Fire is once per turn. Cover Escape negates a melee attack. Surprise Attack works on a target denied its Dexterity bonus.
+  - Begin Attack Run, Regroup, Squadron Maneuvers and Squadron Tactics say what a squadron is.
+  - Six Questions needs no line of sight, and Galactic Guidance does. Nonlethal Tactics does not count Riot Shields.
+  - Illusion has no prerequisite, and a check that equals Will Defense is enough.
+- 68 more talents have their printed prerequisite. Most belong to a Force tradition and asked only for the tradition.
+- Coordinate can be taken 5 times, Shadow Armor 4 and Wan-Shen Defense 3.
+- Characters made before this get the talents' changes, unless the text or the prerequisite was changed by hand.
 - Two Force powers are named Force Storm, so each has its book in its name. Force Storm (Jedi Academy) is the one already here, renamed
   on characters too. Force Storm (Force Unleashed) is new: 2d6 damage to everything next to you at the end of your turn, for 2 to 8
   rounds.

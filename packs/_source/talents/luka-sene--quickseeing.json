@@ -8,11 +8,27 @@
     "description": "As a Free Action on your turn, you can make a Use the Force check against a living creature within 12 squares, removing one use of the <i>Farseeing</i> Force Power from your active Force Power Suite (as though you had activated the Force Power).<br><br>If your check result equals or exceeds the Will Defense of the target, you gain a +2 insight bonus on attack rolls against that target until the end of your turn. This counts as using the <i>Farseeing</i> Force Power against that target, but this Talent replaces the normal rules and effects of that Force Power.",
     "tree": "Luka Sene",
     "prerequisite": {
-      "text": "a member of The Luka Sene",
+      "text": "a member of The Luka Sene, and Trained in Use the Force, and Farseeing force power",
       "nodes": {
-        "text": "a member of The Luka Sene",
-        "requirement": "The Luka Sene",
-        "type": "TRADITION"
+        "text": "a member of The Luka Sene, and Trained in Use the Force, and Farseeing force power",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Luka Sene",
+            "requirement": "The Luka Sene",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Trained in Use the Force",
+            "requirement": "Use the Force",
+            "type": "TRAINED SKILL"
+          },
+          {
+            "text": "Farseeing force power",
+            "requirement": "Farseeing",
+            "type": "FORCE POWER"
+          }
+        ]
       }
     },
     "repeatable": false,

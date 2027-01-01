@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
-    "description": "Your knowledge of Sith sorcery allows you to imbue talismans and other objects with the power of the Dark Side.",
+    "description": "Your knowledge of Sith sorcery allows you to imbue talismans and other objects with the power of the Dark Side.<ul><li><b>Create Sith Talisman:</b> You can spend one Force Point to imbue a portable object with the Dark Side, creating a Sith talisman that provides offensive strength to a Force Power or lightsaber attack. Creating the talisman takes a Full-Round Action. While you wear or carry the talisman on your person, add 1d6 to your damage with Force Powers. You gain a Dark Side point when you first put on or carry a Sith talisman. You can have only one Sith talisman active at any given time, and if it is destroyed, you cannot create another one for 24 hours.</li><li><b>Create Sith Weapon:</b> You can alchemically treat a properly prepared weapon to become a Sith weapon. You may spend a Force Point to imbue the weapon with the properties of the Sith alchemical weapon template (this process takes one hour to complete).</li></ul>",
     "tree": "Sith",
     "prerequisite": {
       "text": "Dark Side Adept talent, and Dark Side Master talent",
@@ -30,7 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": ""
+    "action": "Full-Round Action"
   },
   "effects": [],
   "folder": null,

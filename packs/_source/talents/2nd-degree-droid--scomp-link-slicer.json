@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/2nd-degree-droid.webp",
   "system": {
-    "description": "Your inherent speed and advanced skill reduce the danger of slicing computer systems. You must be physically linked to the system you are slicing. You can use each of the following actions once per encounter:",
+    "description": "Your inherent speed and advanced skill reduce the danger of slicing computer systems. You must be physically linked to the system you are slicing. You can use each of the following actions once per encounter:<ul><li><b>Lockout:</b> If you succeed on an opposed Use Computer check when you Issue a Routine Command to counteract another programmer's actions, you automatically lock the other programmer out of the system. He or she must succeed in an opposed Use Computer check against you to regain access to the system. You resist the attempt as a Reaction.</li><li><b>Untraceable:</b> As a Reaction, you automatically keep a hostile computer from tracing your location if you fail a Use Computer check by 10 or less.</li></ul>",
     "tree": "2nd-Degree Droid",
     "prerequisite": {
       "text": "Any two Talents from the Slicer Talent Tree, Burst Transfer can be one of these Talents",
@@ -31,7 +31,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Reaction"
   },
   "effects": [],
   "folder": null,

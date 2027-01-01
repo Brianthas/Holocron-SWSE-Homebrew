@@ -8,22 +8,11 @@
     "description": "When you use the Aid Another Action to grant a bonus on attack rolls, if you are aiding the target of your <b>Dedicated Protector</b> Talent, that ally also gains a +2 bonus to damage rolls on the attack you aided.",
     "tree": "Commando",
     "prerequisite": {
-      "text": "Dedicated Protector talent, and Harm's Way talent",
+      "text": "Dedicated Protector talent",
       "nodes": {
-        "children": [
-          {
-            "text": "Dedicated Protector talent",
-            "requirement": "Dedicated Protector",
-            "type": "TALENT"
-          },
-          {
-            "text": "Harm's Way talent",
-            "requirement": "Harm's Way",
-            "type": "TALENT"
-          }
-        ],
-        "text": "Dedicated Protector talent, and Harm's Way talent",
-        "type": "AND"
+        "text": "Dedicated Protector talent",
+        "requirement": "Dedicated Protector",
+        "type": "TALENT"
       }
     },
     "repeatable": false,

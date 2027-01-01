@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/exile.webp",
   "system": {
-    "description": "You can inspire disparate beings to temporarily ally for a common cause. You can use each of the following Actions once per encounter:",
+    "description": "You can inspire disparate beings to temporarily ally for a common cause. You can use each of the following Actions once per encounter:<ul><li><b>Directed Attack:</b> As a Swift Action, designate one enemy character or vehicle as the target of this talent. Until the end of your next turn, whenever an ally within 12 squares of you hits the target, add 1d6 points of damage to each hit.</li><li><b>Strength in Numbers:</b> Your allies gain confidence in numbers. As a Swift Action, you grant all allies within 12 squares of you and within your line of sight a +5 bonus to Will Defense until the end of your next turn. You must have a minimum of two allies to use this action.</li><li><b>Temporary Allies:</b> With a successful Persuasion check, you can turn a Gamemaster character with an attitude toward you of unfriendly or indifferent into an ally willing to aid you and follow your direction for the remainder of the encounter. As a Swift Action, you direct the Gamemaster character to attack a target, Aid Another character, or use a skill to aid you or your allies. This is a Mind-Affecting effect.</li></ul>",
     "tree": "Exile",
     "prerequisite": {
       "text": "Galactic Guidance talent, Self-Reliant talent, Trained in Persuasion, and Trained in Knowledge (Galactic Lore)",
@@ -40,7 +40,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Swift Action"
   },
   "effects": [],
   "folder": null,

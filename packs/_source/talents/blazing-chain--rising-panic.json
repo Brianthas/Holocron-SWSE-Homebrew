@@ -8,11 +8,27 @@
     "description": "You start a <b>Rising Panic</b> in an enemy who observes your attacks and actions, inhibiting the enemy's ability to respond. Once per round as a Reaction to an enemy damaging one of your allies or moving one of your allies down the Condition Track, you can make a Use the Force check against the target's Will Defense.<br><br>If the check equals or exceeds the target's Will Defense, you move the target -1 step on the Condition Track. An enemy moved to the bottom of the Condition Track by this Talent does not fall unconscious, but instead must spend its actions fleeing combat for one minute or until it moves up the Condition Track.<br><br>This is a Mind-Affecting Fear effect.",
     "tree": "Blazing Chain",
     "prerequisite": {
-      "text": "a member of The Blazing Chain",
+      "text": "a member of The Blazing Chain, and Force Sensitivity feat, and Dark Side Score 1+",
       "nodes": {
-        "text": "a member of The Blazing Chain",
-        "requirement": "The Blazing Chain",
-        "type": "TRADITION"
+        "text": "a member of The Blazing Chain, and Force Sensitivity feat, and Dark Side Score 1+",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Blazing Chain",
+            "requirement": "The Blazing Chain",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Sensitivity feat",
+            "requirement": "Force Sensitivity",
+            "type": "FEAT"
+          },
+          {
+            "text": "Dark Side Score 1+",
+            "requirement": "1",
+            "type": "DARK SIDE SCORE"
+          }
+        ]
       }
     },
     "repeatable": false,

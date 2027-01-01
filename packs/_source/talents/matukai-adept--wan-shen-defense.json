@@ -8,15 +8,26 @@
     "description": "As a Swift Action, you can use your Wan-Shen to parry your opponents' attacks, gaining a +1 deflection bonus to your Reflex Defense against melee attacks until the start of your next turn. You must have your Wan-Shen in hand to use this Talent, and you do not gain the deflection bonus if you are Flat-Footed or otherwise unaware of the incoming attack.<br><br>You can take this Talent multiple times; each time you take this Talent, the deflection bonus increases by +1 (to a maximum of +3).",
     "tree": "Matukai Adept",
     "prerequisite": {
-      "text": "a member of The Matukai",
+      "text": "a member of The Matukai, and Proficient with the Wan-Shen",
       "nodes": {
-        "text": "a member of The Matukai",
-        "requirement": "The Matukai",
-        "type": "TRADITION"
+        "text": "a member of The Matukai, and Proficient with the Wan-Shen",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Matukai",
+            "requirement": "The Matukai",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Proficient with the Wan-Shen",
+            "requirement": "Wan-Shen",
+            "type": "PROFICIENCY"
+          }
+        ]
       }
     },
     "repeatable": true,
-    "maxTimes": 0,
+    "maxTimes": 3,
     "choice": "",
     "choiceList": "",
     "action": "Swift Action"

@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
-    "description": "You are a master of the elegant, if archaic, custom of dueling with Pistols. You can use each of the following Actions once per encounter as a Standard Action:",
+    "description": "You are a master of the elegant, if archaic, custom of dueling with Pistols. You can use each of the following Actions once per encounter as a Standard Action:<ul><li><b>End Game:</b> You make a single ranged attack with a pistol against an opponent within range. The opponent's Damage Threshold is halved (round down) for the purposes of this attack.</li><li><b>Snap Aiming:</b> You make a single ranged attack with the benefits of aiming.</li><li><b>Stand Steady:</b> You gain a +4 bonus to your Reflex Defense until the end of your next turn and make a single ranged attack.</li></ul>",
     "tree": "Gunslinger",
     "prerequisite": {
       "text": "",

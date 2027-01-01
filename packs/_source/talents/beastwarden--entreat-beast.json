@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/beastwarden.webp",
   "system": {
-    "description": "You can use The Force to convince a small Beast to carry objects, deliver messages, or perform other minor tasks for you. If you are near a Beast that is at least Indifferent to you (whether this be a pet you bring with you or a Beast encountered in the wild), you can make a Use the Force check against the Beast's Will Defense as a Swift Action.<br><br>If your Skill Check equals or exceeds the Beast's Will Defense, the Beast performs one task for you from the following list:",
+    "description": "You can use The Force to convince a small Beast to carry objects, deliver messages, or perform other minor tasks for you. If you are near a Beast that is at least Indifferent to you (whether this be a pet you bring with you or a Beast encountered in the wild), you can make a Use the Force check against the Beast's Will Defense as a Swift Action.<br><br>If your Skill Check equals or exceeds the Beast's Will Defense, the Beast performs one task for you from the following list:<ul><li>Deliver one object from your person to another target within 30 squares of you.</li><li>Retrieve one unattended object within 30 squares of it and in its line of sight and bring it to you.</li><li>Press a button, pull a lever, or otherwise perform some minor activation of an unattended item within 30 squares.</li></ul>",
     "tree": "Beastwarden",
     "prerequisite": {
       "text": "Charm Beast (Beastwarden Talent Tree) talent",

@@ -8,11 +8,22 @@
     "description": "When you use the <i>Force Blast</i> Force Power, if your Use the Force check exceeds the target's Fortitude Defense, you can choose to move the target -1 step along the Condition Track. Doing so increases your Dark Side Score by 1.",
     "tree": "Felucian Shaman",
     "prerequisite": {
-      "text": "a member of The Felucian Shamans",
+      "text": "a member of The Felucian Shamans, and Force Blast force power",
       "nodes": {
-        "text": "a member of The Felucian Shamans",
-        "requirement": "The Felucian Shamans",
-        "type": "TRADITION"
+        "text": "a member of The Felucian Shamans, and Force Blast force power",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Felucian Shamans",
+            "requirement": "The Felucian Shamans",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Blast force power",
+            "requirement": "Force Blast",
+            "type": "FORCE POWER"
+          }
+        ]
       }
     },
     "repeatable": false,

@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/loyal-protector.webp",
   "system": {
-    "description": "You and your Followers have learned to work together to great effect, ensuring that you remain safe while allowing them to do their duty. You can use any of the following actions on your turn:",
+    "description": "You and your Followers have learned to work together to great effect, ensuring that you remain safe while allowing them to do their duty. You can use any of the following actions on your turn:<ul><li><b>Bodyguard:</b> As a Standard Action, you can make a melee or ranged attack against a target within range. Until the end of your next turn, if that target damages you with an attack or a Force Power, as a Reaction you can choose to redirect the attack or Force Power to an adjacent follower; the attack or Force Power is resolved against that ally as normal.</li><li><b>Diversion Attack:</b> As a Standard Action, you can make a melee or ranged attack against a target within range. If that target attacks you or one of your allies before the beginning of your next turn, you can move one of your followers up to its speed directly toward that target.</li><li><b>The Best Defense:</b> As a Standard Action, you can make a melee or ranged attack against a target within range. For each of your followers armed with a ranged weapon and having line of sight to the target, that target takes a -1 penalty on attack rolls until the beginning of your next turn.</li></ul>",
     "tree": "Loyal Protector",
     "prerequisite": {
       "text": "Inspire Loyalty talent",
@@ -19,7 +19,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": ""
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

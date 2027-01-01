@@ -8,11 +8,22 @@
     "description": "Once per round as a Reaction, you can negate a ranged attack by making a successful Use the Force check. The DC of the skill check is equal to the result of the attack roll you wish to negate. To use this this Talent, you must be wearing an active Shield Gauntlet, you must be aware of the attack, and you must not be Flat-Footed. You can spend a Force Point to use this Talent to negate a ranged attack against an adjacent character.<br><br>You can use <b>Shield Gauntlet Deflect</b> to deflect some of the barrage of shots fired from a ranged weapon set on Autofire. If your Use the Force check succeeds, you take half damage if the attack hits an no damage if the attack misses.",
     "tree": "Kilian Ranger",
     "prerequisite": {
-      "text": "a member of The Kilian Rangers",
+      "text": "a member of The Kilian Rangers, and Shield Gauntlet Defense talent",
       "nodes": {
-        "text": "a member of The Kilian Rangers",
-        "requirement": "The Kilian Rangers",
-        "type": "TRADITION"
+        "text": "a member of The Kilian Rangers, and Shield Gauntlet Defense talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Kilian Rangers",
+            "requirement": "The Kilian Rangers",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Shield Gauntlet Defense talent",
+            "requirement": "Shield Gauntlet Defense",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

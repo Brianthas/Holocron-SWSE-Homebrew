@@ -8,11 +8,32 @@
     "description": "As a Standard Action, you make two attacks with your Wan-Shen, each one against a different target within your reach. You must have your Wan-Shen in hand to use this Talent.",
     "tree": "Matukai Adept",
     "prerequisite": {
-      "text": "a member of The Matukai",
+      "text": "a member of The Matukai, and Proficient with the Wan-Shen, and Wan-Shen Kata talent, and Base Attack Bonus 5",
       "nodes": {
-        "text": "a member of The Matukai",
-        "requirement": "The Matukai",
-        "type": "TRADITION"
+        "text": "a member of The Matukai, and Proficient with the Wan-Shen, and Wan-Shen Kata talent, and Base Attack Bonus 5",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Matukai",
+            "requirement": "The Matukai",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Proficient with the Wan-Shen",
+            "requirement": "Wan-Shen",
+            "type": "PROFICIENCY"
+          },
+          {
+            "text": "Wan-Shen Kata talent",
+            "requirement": "Wan-Shen Kata",
+            "type": "TALENT"
+          },
+          {
+            "text": "Base Attack Bonus 5",
+            "requirement": "5",
+            "type": "BASE ATTACK BONUS"
+          }
+        ]
       }
     },
     "repeatable": false,

@@ -8,11 +8,22 @@
     "description": "You can designate an ally within 12 squares of you and in your line of sight once per turn as a Swift Action; that ally immediately takes its Second Wind if it has not yet done so in this encounter.",
     "tree": "Tyia Adept",
     "prerequisite": {
-      "text": "a member of The Tyia",
+      "text": "a member of The Tyia, and Tyia Adept talent",
       "nodes": {
-        "text": "a member of The Tyia",
-        "requirement": "The Tyia",
-        "type": "TRADITION"
+        "text": "a member of The Tyia, and Tyia Adept talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Tyia",
+            "requirement": "The Tyia",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Tyia Adept talent",
+            "requirement": "Tyia Adept",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

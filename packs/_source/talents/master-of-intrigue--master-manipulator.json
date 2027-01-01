@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/master-of-intrigue.webp",
   "system": {
-    "description": "You are a master of making things happen the way you want them to. You can use each of the following Actions once per encounter as a Swift Action on your turn:",
+    "description": "You are a master of making things happen the way you want them to. You can use each of the following Actions once per encounter as a Swift Action on your turn:<ul><li><b>Demand Recovery:</b> Select one ally within 5 squares and in your line of sight. That ally moves +5 steps on the Condition Track and gains a +2 morale bonus to attack rolls and skill checks until the end of your next turn.</li><li><b>Exceptional Control:</b> Roll a d20 and note the result. Once before the end of the encounter, as a Reaction you can replace the result of any enemy's or ally's d20 roll with the result you rolled for this ability. The enemy or ally must be within your line of sight.</li><li><b>Word of Warning:</b> Select one ally within 5 squares and in your line of sight. Once before the end of the encounter, as a Reaction to that ally having any defense score targeted by a Skill Check or an attack, you can replace that ally's defense score with your same defense score until the attack or Skill Check is resolved.</li></ul>",
     "tree": "Master of Intrigue",
     "prerequisite": {
       "text": "Advanced Planning talent, and Get Into Position (Master of Intrigue Talent Tree) talent",

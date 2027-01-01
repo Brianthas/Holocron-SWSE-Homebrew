@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
-    "description": "Select one target in line of sight within 6 squares. You can spend two Swift Actions on the same turn to make a Deception check; if the check result equals or exceeds the target's Will Defense, the target is denied its Dexterity bonus to Reflex Defense against your attacks until the beginning of your next turn.",
+    "description": "Select one target in line of sight within 6 squares. You can spend two Swift Actions on the same turn to make a Deception check; if the check result equals or exceeds the target's Will Defense, the target is denied its Dexterity bonus to Reflex Defense against your attacks until the beginning of your next turn. This Talent may only be used with pistols and rifles.",
     "tree": "Gunslinger",
     "prerequisite": {
       "text": "",

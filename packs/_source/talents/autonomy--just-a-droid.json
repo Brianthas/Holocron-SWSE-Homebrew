@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/autonomy.webp",
   "system": {
-    "description": "You are adept at passing yourself off as an ordinary Droid. You can use each of the following Actions once per encounter.",
+    "description": "You are adept at passing yourself off as an ordinary Droid. You can use each of the following Actions once per encounter.<ul><li><b>Just Another Droid:</b> You are skilled at using Stealth to sneak past unwary enemies when moving in plain sight. You can use the Sneak application of the Stealth skill when in plain sight of an enemy, if the enemy has no reason to doubt that you are just another droid. You are considered trained in Stealth for this action.</li><li><b>Just a Normal Droid:</b> You can reroll Deception checks for deceptive appearance to make observers believe that you are carrying out a standard function when attempting to do something atypical for your droid model or function. You may keep either result.</li></ul>",
     "tree": "Autonomy",
     "prerequisite": {
       "text": "",

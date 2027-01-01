@@ -8,8 +8,10 @@
     "description": "You can use the <b>Tripwire</b> Talent as a Move Action instead of a Standard Action.",
     "tree": "Master Scout",
     "prerequisite": {
-      "text": "Jury-Rigger talent, and Tripwire talent",
+      "text": "Jury-Rigger talent, and Tripwire talent, and Trained in Mechanics",
       "nodes": {
+        "text": "Jury-Rigger talent, and Tripwire talent, and Trained in Mechanics",
+        "type": "AND",
         "children": [
           {
             "text": "Jury-Rigger talent",
@@ -20,10 +22,13 @@
             "text": "Tripwire talent",
             "requirement": "Tripwire",
             "type": "TALENT"
+          },
+          {
+            "text": "Trained in Mechanics",
+            "requirement": "Mechanics",
+            "type": "TRAINED SKILL"
           }
-        ],
-        "text": "Jury-Rigger talent, and Tripwire talent",
-        "type": "AND"
+        ]
       }
     },
     "repeatable": false,

@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
-    "description": "You can Disarm an opponent using a ranged attack. If your ranged Disarm attack fails, your opponent doesn't get to make a free attack against you.",
+    "description": "You can Disarm an opponent using a ranged attack. If your ranged Disarm attack fails, your opponent doesn't get to make a free attack against you. This Talent may only be used with pistols and rifles.",
     "tree": "Gunslinger",
     "prerequisite": {
       "text": "",

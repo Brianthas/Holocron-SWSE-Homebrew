@@ -8,11 +8,22 @@
     "description": "You can spend a Force Point as a Swift Action to designate one ally within 12 squares of you and in your line of sight that is currently Grabbed, Grappled, or Immobilized; that target automatically escapes from the Grab or Grapple (or the Immobilization effect is removed), and the target can move up to half its Speed immediately as a Reaction.<br><br>This movement does not provoke Attacks of Opportunity.",
     "tree": "Aing-Tii Monk",
     "prerequisite": {
-      "text": "a member of The Aing-Tii Monks",
+      "text": "a member of The Aing-Tii Monks, and Aura of Freedom talent",
       "nodes": {
-        "text": "a member of The Aing-Tii Monks",
-        "requirement": "The Aing-Tii Monks",
-        "type": "TRADITION"
+        "text": "a member of The Aing-Tii Monks, and Aura of Freedom talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Aing-Tii Monks",
+            "requirement": "The Aing-Tii Monks",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Aura of Freedom talent",
+            "requirement": "Aura of Freedom",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

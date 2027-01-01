@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/gambling-leader.webp",
   "system": {
-    "description": "Once per encounter, as a Swift Action, you can designate one ally and one target that does not have Cover from you. Until the start of your next turn, the ally you designate ignores the target's Cover bonuses to Reflex Defense.",
+    "description": "Once per turn, as a Swift Action, you can designate one ally and one target that does not have Cover from you. Until the start of your next turn, the ally you designate ignores the target's Cover bonuses to Reflex Defense.",
     "tree": "Gambling Leader",
     "prerequisite": {
       "text": "Assault Gambit talent",

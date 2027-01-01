@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/ideologue.webp",
   "system": {
-    "description": "You are well versed in the strengths and weaknesses of the enemies of your cause. As a Swift Action, you can select a single enemy within line of sight and make a Knowledge (Galactic Lore) check against a DC equal to 15 + the target's CL. If the check is successful, you immediately learn any two (your choice) of the following pieces of information:",
+    "description": "You are well versed in the strengths and weaknesses of the enemies of your cause. As a Swift Action, you can select a single enemy within line of sight and make a Knowledge (Galactic Lore) check against a DC equal to 15 + the target's CL. If the check is successful, you immediately learn any two (your choice) of the following pieces of information:<ul><li>The target's base attack bonus, or its attack bonus with a particular weapon.</li><li>Any one Defense score.</li><li>Any one skill modifier.</li><li>The presence of any one Talent or feat. You choose the Talent or feat, and the Gamemaster reveals whether or not it is present.</li></ul>",
     "tree": "Ideologue",
     "prerequisite": {
       "text": "",

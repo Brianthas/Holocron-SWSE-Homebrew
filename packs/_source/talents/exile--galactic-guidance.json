@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/exile.webp",
   "system": {
-    "description": "You share your considerable galactic knowledge to inform others' actions and decisions. Once per encounter, as a Reaction, if you succeed on a DC 25 Knowledge (Galactic Lore) check, you enable one ally within 6 squares of you to reroll a failed Intelligence or Wisdom based Skill Check (other than Perception).",
+    "description": "You share your considerable galactic knowledge to inform others' actions and decisions. Once per encounter, as a Reaction, if you succeed on a DC 25 Knowledge (Galactic Lore) check, you enable one ally within 6 squares of you and within your line of sight to reroll a failed Intelligence or Wisdom based Skill Check (other than Perception).",
     "tree": "Exile",
     "prerequisite": {
       "text": "Trained in Knowledge (Galactic Lore)",

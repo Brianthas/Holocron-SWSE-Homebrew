@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/squad-leader.webp",
   "system": {
-    "description": "You and your squad have learned to work together as a team, and have an established set of tactics that you have practiced to perfection. You can use any of the following Actions on your turn.",
+    "description": "You and your squad have learned to work together as a team, and have an established set of tactics that you have practiced to perfection. You can use any of the following Actions on your turn.<ul><li><b>Autofire Barrage:</b> As a Standard Action, you can make an autofire attack against legal target spaces. For each of your followers who is armed with a ranged weapon set on autofire and has line of sight to the area targeted by your autofire, you can designate one additional square as targeted by your autofire (that square must be adjacent to your original target area).</li><li><b>Open Fire:</b> As a Standard Action, make a ranged attack against a single target. For each of your followers who is armed with a ranged weapon and has line of sight to the target, add +2 to your damage roll on a successful hit.</li><li><b>Painted Target:</b> As a Standard Action, make a ranged attack against a single target. You gain a competence bonus on your attack roll equal to the number of your followers who are armed with a ranged weapon and have line of sight to the target. Thus, if you have three armed followers with line of sight to the target, you gain a +3 competence bonus on your attack roll.</li></ul>",
     "tree": "Squad Leader",
     "prerequisite": {
       "text": "Commanding Officer talent",
@@ -19,7 +19,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": ""
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

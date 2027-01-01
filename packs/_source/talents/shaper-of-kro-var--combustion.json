@@ -8,11 +8,22 @@
     "description": "You can spend a Force Point as a Swift Action to add 1d6 points of Fire damage to any Force Power that causes damage to a single target. A target that takes Fire damage also catches on Fire.",
     "tree": "Shaper of Kro Var",
     "prerequisite": {
-      "text": "a member of The Shapers of Kro Var",
+      "text": "a member of The Shapers of Kro Var, and Force Training feat",
       "nodes": {
-        "text": "a member of The Shapers of Kro Var",
-        "requirement": "The Shapers of Kro Var",
-        "type": "TRADITION"
+        "text": "a member of The Shapers of Kro Var, and Force Training feat",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Shapers of Kro Var",
+            "requirement": "The Shapers of Kro Var",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Training feat",
+            "requirement": "Force Training",
+            "type": "FEAT"
+          }
+        ]
       }
     },
     "repeatable": false,

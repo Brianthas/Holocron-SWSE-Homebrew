@@ -8,11 +8,27 @@
     "description": "You can use the Sneak application of the Stealth skill to hide from electronic surveillance and sensors. Any opponent attempting to detect you with sensors or electronic surveillance must beat your Stealth check with a Use Computer check.<br><br>You need only roll a single Stealth check to avoid both electronic notice and notice by conventional means, using the same result as the DC for both Perception checks and Use Computer checks made to detect you.",
     "tree": "White Current Adept",
     "prerequisite": {
-      "text": "a member of The Fallanassi",
+      "text": "a member of The Fallanassi, and White Current Adept talent, and Trained in Stealth",
       "nodes": {
-        "text": "a member of The Fallanassi",
-        "requirement": "The Fallanassi",
-        "type": "TRADITION"
+        "text": "a member of The Fallanassi, and White Current Adept talent, and Trained in Stealth",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Fallanassi",
+            "requirement": "The Fallanassi",
+            "type": "TRADITION"
+          },
+          {
+            "text": "White Current Adept talent",
+            "requirement": "White Current Adept",
+            "type": "TALENT"
+          },
+          {
+            "text": "Trained in Stealth",
+            "requirement": "Stealth",
+            "type": "TRAINED SKILL"
+          }
+        ]
       }
     },
     "repeatable": false,

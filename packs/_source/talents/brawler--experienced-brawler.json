@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/brawler.webp",
   "system": {
-    "description": "You know how to fight when the odds are against you. You can use each of the following actions as a Standard Action once per encounter:",
+    "description": "You know how to fight when the odds are against you. You can use each of the following actions as a Standard Action once per encounter:<ul><li><b>Avoid Attack:</b> Make a single melee attack against an opponent within your reach. Until the beginning of your next turn, you gain a +5 dodge bonus to Reflex Defense against a single attack as a Reaction.</li><li><b>Fortified Mind:</b> Make a single melee attack against an opponent within your reach. Until the beginning of your next turn, you gain a +5 bonus to Fortitude or Will Defense against a single attack as a Reaction.</li><li><b>Focused Stance:</b> Make a single melee attack against an opponent within your reach. At any time until the beginning of your next turn, as a Reaction, you can move up to 2 squares. This movement does not provoke Attacks of Opportunity.</li></ul>",
     "tree": "Brawler",
     "prerequisite": {
       "text": "Melee Smash talent, and Stunning Strike talent",

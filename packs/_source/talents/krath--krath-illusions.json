@@ -8,11 +8,22 @@
     "description": "As a Swift Action, you can reduce the penalty for large <b>Illusion</b> by one half (rounded down, minimum -1).",
     "tree": "Krath",
     "prerequisite": {
-      "text": "a member of The Krath",
+      "text": "a member of The Krath, and Illusion talent",
       "nodes": {
-        "text": "a member of The Krath",
-        "requirement": "The Krath",
-        "type": "TRADITION"
+        "text": "a member of The Krath, and Illusion talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Krath",
+            "requirement": "The Krath",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Illusion talent",
+            "requirement": "Illusion",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

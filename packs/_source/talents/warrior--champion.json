@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/warrior.webp",
   "system": {
-    "description": "You fight for protection, honor, or glory for yourself and others. You can use each of the following Actions once per encounter:",
+    "description": "You fight for protection, honor, or glory for yourself and others. You can use each of the following Actions once per encounter:<ul><li><b>Champion's Pride:</b> Your pride and dedication drives you on in the most difficult moments. When you use your Second Wind, you move +1 step on the Condition Track and remove one fear effect or Mind-Affecting effect in addition to the normal benefit of Second Wind.</li><li><b>Disarming Hit:</b> When you hit and damage a creature and that damage equals or exceeds the target's Damage Threshold, you can make a Disarm attack against that target as a Free Action. If using a ranged weapon, you must also have the Ranged Disarm feat.</li><li><b>Masterful Strike:</b> You land an impressive blow against your enemy. When making a successful unarmed or melee attack (except when using a lightsaber), increase your damage by 2 for every 5 points by which your attack roll exceeds your target's Reflex Defense.</li></ul>",
     "tree": "Warrior",
     "prerequisite": {
       "text": "Warrior's Awareness talent, and Warrior's Determination talent",

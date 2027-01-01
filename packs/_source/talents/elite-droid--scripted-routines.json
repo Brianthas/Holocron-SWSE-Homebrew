@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/elite-droid.webp",
   "system": {
-    "description": "Your extensive experience allows you to preset specific routines that give you an advantage in some situations. Once per encounter you can use each of the following Actions:",
+    "description": "Your extensive experience allows you to preset specific routines that give you an advantage in some situations. Once per encounter you can use each of the following Actions:<ul><li><b>Attack Script:</b> You can use a feat or a talent that modifies your attack roll as one action less (for example, a Full-Round Action becomes a Standard Action, a Standard Action becomes a Move Action, a Move Action becomes a Swift Action, a Swift Action becomes a Free Action).</li><li><b>Defense Script:</b> You can apply your Independent Spirit bonus a second time during a single encounter.</li><li><b>Skill Script:</b> While in combat, you can apply a bonus equal to one-half of your class level to any single skill that requires a Standard Action or less to use. You must be trained in the skill.</li></ul>",
     "tree": "Elite Droid",
     "prerequisite": {
       "text": "Base Attack Bonus 5",

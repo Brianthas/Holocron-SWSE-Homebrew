@@ -8,11 +8,22 @@
     "description": "Jal Shey verbally startle opponents with a little help from The Force. Once per encounter, you can make a Persuasion check against the Will Defense of a target with an Intelligence score of 3 or higher, that can understand you, as a Reaction. If successful, the target loses its Move Action on its next turn. If you choose to spend a Force Point, the target instead loses its Standard Action.",
     "tree": "Jal Shey",
     "prerequisite": {
-      "text": "a member of The Jal Shey",
+      "text": "a member of The Jal Shey, and Trained in Persuasion",
       "nodes": {
-        "text": "a member of The Jal Shey",
-        "requirement": "The Jal Shey",
-        "type": "TRADITION"
+        "text": "a member of The Jal Shey, and Trained in Persuasion",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Jal Shey",
+            "requirement": "The Jal Shey",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Trained in Persuasion",
+            "requirement": "Persuasion",
+            "type": "TRAINED SKILL"
+          }
+        ]
       }
     },
     "repeatable": false,

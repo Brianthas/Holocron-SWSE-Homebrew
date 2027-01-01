@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/bothan-spynet.webp",
   "system": {
-    "description": "You have mastered the basic Bothan philosophy of Six Questions to glean more information from contacts through fewer questions. As a Swift Action, you can designate a single target within line of sight and make a Knowledge (Galactic Lore) check against a DC equal to 15 + the target's CL.<br><br>If the check is successful, you learn a target's Character Level, Classes, Ability Scores, and the target's available Force Points and Destiny Points.",
+    "description": "You have mastered the basic Bothan philosophy of Six Questions to glean more information from contacts through fewer questions. As a Swift Action, you can make a Knowledge (Galactic Lore) check against a DC equal to 15 + the target's CL.<br><br>If the check is successful, you learn a target's Character Level, Classes, Ability Scores, and the target's available Force Points and Destiny Points.",
     "tree": "Bothan SpyNet",
     "prerequisite": {
       "text": "SpyNet Agent talent",

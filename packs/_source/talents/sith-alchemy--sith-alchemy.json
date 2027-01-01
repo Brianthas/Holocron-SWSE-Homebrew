@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/sith-alchemy.webp",
   "system": {
-    "description": "Your knowledge of <b>Sith Alchemy</b> allows you to imbue certain objects with the power of the Dark Side. You can perform any of the following Alchemical Transformations, though each time you do so, increase your Dark Side Score by 1.",
+    "description": "Your knowledge of <b>Sith Alchemy</b> allows you to imbue certain objects with the power of the Dark Side. You can perform any of the following Alchemical Transformations, though each time you do so, increase your Dark Side Score by 1.<ul><li><b>Create Sith Amulet:</b> You can create a Sith amulet. The creation of a Sith amulet requires 25,000 credits' worth of gems and other raw materials, and the creation process takes 1 week (this work can be spread out over several sessions and need not be consecutive). At the end of the process, you must spend a Force Point to complete the Sith amulet.</li><li><b>Create Sith Armor:</b> You can transform a suit of normal battle armor into the dark armor worn by Sith Lords. You must have a suit of battle armor to transform into the dark armor (light battle armor becomes light dark armor, medium battle armor becomes medium dark armor, and heavy battle armor becomes heavy dark armor). The transformation process takes 1 day for light dark armor, 2 days for medium dark armor, and 3 days for heavy dark armor. You must spend a Force Point at the end of the creation process to complete the armor's transformation.</li><li><b>Create Sith Talisman:</b> You can spend 1 Force Point to imbue a portable object with the Dark Side, creating a Sith talisman that provides offensive strength to a Force Power. Creating the talisman takes a Full-Round Action. While you wear or carry the talisman on your person, you add 1d6 to your damage with Force Powers. You increase your Dark Side Score by 1 when you first wear or carry a Sith talisman. You can have only one Sith talisman active at any given time, and if it is destroyed, you cannot create another one for 24 hours.</li><li><b>Create Sith Weapon:</b> You can alchemically treat a simple melee weapon or an advanced melee weapon, turning it into a Sith weapon. You must spend a Force Point and spend 1 hour imbuing the weapon with the properties of a Sith alchemical weapon. A Lightsaber does not ignore the Sith weapon's DR, and characters who are proficient in the weapon's use can treat it as a Lightsaber for the purposes of the Block, Deflect, and Redirect Shot Talents (and any Talents that have those Jedi Talents as a prerequisite). Additionally, as a Swift Action, the wielder of a Sith weapon can spend a Force Point to gain a bonus equal to their Dark Side Score to the damage of their next attack made with the weapon before the end of the encounter. This increases the wielder's Dark Side Score by 1.</li></ul>",
     "tree": "Sith Alchemy",
     "prerequisite": {
       "text": "",
@@ -15,7 +15,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": ""
+    "action": "Full-Round Action"
   },
   "effects": [],
   "folder": null,

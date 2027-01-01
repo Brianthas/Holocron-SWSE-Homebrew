@@ -8,15 +8,26 @@
     "description": "You use The Force to bend light around yourself, wrapping you in shadows and making it difficult for enemies to tell where you end and the shadows begin. As a Swift Action, you grant yourself a +1 Force bonus to your Reflex Defense until the start of your next turn.<br><br>You may select this Talent multiple times. Each time you select it, the Force bonus it provides increases by +1 (to a maximum of +4).",
     "tree": "Disciple of Twilight",
     "prerequisite": {
-      "text": "a member of The Disciples of Twilight",
+      "text": "a member of The Disciples of Twilight, and Cloak of Shadows talent",
       "nodes": {
-        "text": "a member of The Disciples of Twilight",
-        "requirement": "The Disciples of Twilight",
-        "type": "TRADITION"
+        "text": "a member of The Disciples of Twilight, and Cloak of Shadows talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Disciples of Twilight",
+            "requirement": "The Disciples of Twilight",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Cloak of Shadows talent",
+            "requirement": "Cloak of Shadows",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": true,
-    "maxTimes": 0,
+    "maxTimes": 4,
     "choice": "",
     "choiceList": "",
     "action": "Swift Action"

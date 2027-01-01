@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/spacer.webp",
   "system": {
-    "description": "Whether you are taking on military targets on behalf of a resistance movement or you are out for personal gain, you are experienced at raiding Starships and similar targets. You can use each if the following Actions once per encounter:",
+    "description": "Whether you are taking on military targets on behalf of a resistance movement or you are out for personal gain, you are experienced at raiding Starships and similar targets. You can use each of the following Actions once per encounter:<ul><li><b>Clear a Path:</b> Your attack forces an enemy to alter course or move out of your way. You must be fighting aboard a starship to use this Action. As a Standard Action, make a ranged attack. If the attack hits, on its next turn your target must move its speed to a square that is not adjacent to you. If the target is an enemy starfighter engaged in a dogfight, the target instead must attempt to disengage from the dogfight.</li><li><b>Covering Fire:</b> You squeeze off several shots as you escape pursuing enemies. As a Full-Round Action, if you are the Pilot of a Vehicle, you may move the Vehicle up to twice its speed and make a single ranged attack with one of the pilot-controlled weapons at any point during that movement. If you hit and deal damage to a Vehicle with this attack, the target Vehicle takes a -2 penalty to attack rolls against your Vehicle until the end of your next turn.</li><li><b>Disabling Fire:</b> Make a ranged attack with a Vehicle weapon. If you make this attack against a Vehicle and hit and deal damage, you can choose one of the following to take effect until the end of your next turn: one of the target's weapons ceases to function, the target's SR is reduced to 0, the target's hyperdrive is disabled, or the target's speed is reduced to 2 squares.</li></ul>",
     "tree": "Spacer",
     "prerequisite": {
       "text": "Spacehound talent, and Starship Raider talent",
@@ -30,7 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

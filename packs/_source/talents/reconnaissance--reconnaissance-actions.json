@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/reconnaissance.webp",
   "system": {
-    "description": "You and your reconnaissance team have learned to work together as a cohesive unit and have an established set of tactics, which you have practiced to perfection. You can use any of the following actions on your turn:",
+    "description": "You and your reconnaissance team have learned to work together as a cohesive unit and have an established set of tactics, which you have practiced to perfection. You can use any of the following actions on your turn:<ul><li><b>Forward Scouting:</b> As a Standard Action, you can make a melee or ranged attack against a target in range. For each of your followers armed with a ranged weapon who has line of sight to your target, you can grant one ally a +2 insight bonus on attack rolls against your target until the beginning of your next turn. Thus, if you have multiple armed followers with line of sight to the target, you can grant the +2 bonus to multiple allies.</li><li><b>Group Sniping:</b> As a Standard Action, you can make a melee or ranged attack against a target in range. For each of your followers armed with a ranged weapon who has line of sight to your target, you and each of your followers gains a +1 circumstance bonus to Stealth checks until the end of your next turn.</li><li><b>Sweep the Area:</b> As a Standard Action, you can make a melee or ranged attack against a target in range. For each of your followers armed with a ranged weapon who has line of sight to your target, you and each of your followers gains a +1 circumstance on Perception checks until the end of your next turn.</li></ul>",
     "tree": "Reconnaissance",
     "prerequisite": {
       "text": "Reconnaissance Team Leader talent",
@@ -19,7 +19,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": ""
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

@@ -8,11 +8,22 @@
     "description": "Whenever you roll the damage for an Unarmed attack, you reroll any dice that come up with a result of 1.",
     "tree": "Warden of the Sky",
     "prerequisite": {
-      "text": "a member of The Wardens of the Sky",
+      "text": "a member of The Wardens of the Sky, and Telekinetic Strike talent",
       "nodes": {
-        "text": "a member of The Wardens of the Sky",
-        "requirement": "The Wardens of the Sky",
-        "type": "TRADITION"
+        "text": "a member of The Wardens of the Sky, and Telekinetic Strike talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Wardens of the Sky",
+            "requirement": "The Wardens of the Sky",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Telekinetic Strike talent",
+            "requirement": "Telekinetic Strike",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

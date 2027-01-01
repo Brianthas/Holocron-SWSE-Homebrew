@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
-    "description": "Once per encounter, when you use a non-attack pattern Starship Maneuver, you grant all ships in your squadron the ability to use the same Starship Maneuver once on their next turn. The Pilot of each ship that chooses to use the Starship Maneuver must make any Pilot checks or attack rolls the Starship Maneuver requires- your success or failure with the Starship Maneuver has no bearing on the success of other units in your squadron.",
+    "description": "Once per encounter, when you use a non-attack pattern Starship Maneuver, you grant all ships in your squadron the ability to use the same Starship Maneuver once on their next turn. The Pilot of each ship that chooses to use the Starship Maneuver must make any Pilot checks or attack rolls the Starship Maneuver requires- your success or failure with the Starship Maneuver has no bearing on the success of other units in your squadron.<br><br>A squadron includes any airspeeder, starfighter, or space transport you pilot, plus a maximum number of Vehicles equal to your Ace Pilot Class Level plus your Charisma modifier (minimum one other ship). Only airspeeders, starfighters, and space transports count. Vehicles must be able to communicate with you to gain the benefit, and you designate which Vehicles are in your squadron at the beginning of your first turn as a Free Action. Each squadron can benefit from the Talents of only a single squadron leader.",
     "tree": "Squadron Leader",
     "prerequisite": {
       "text": "Charisma 13, Wisdom 13, Starship Tactics feat, and Squadron Maneuvers talent",

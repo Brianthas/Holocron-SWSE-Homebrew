@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/military-tactics.webp",
   "system": {
-    "description": "If you have already used a Talent in an encounter before granting the same Talent to an ally with your Share Talent special quality in the same encounter, any character who benefits from Share Talent gains one of the following bonuses when using that talent (if the Talent can be affected by more than one effect, the character using the Talent selects the desired effect):",
+    "description": "If you have already used a Talent in an encounter before granting the same Talent to an ally with your Share Talent special quality in the same encounter, any character who benefits from Share Talent gains one of the following bonuses when using that talent (if the Talent can be affected by more than one effect, the character using the Talent selects the desired effect):<ul><li>Reduce the Talent's DC by 5.</li><li>Gain an additional +2 bonus to any bonus to attack, Defense, or damage used by the Talent.</li><li>Reduce the amount of damage taken by the character through the use of the Talent by 10 points.</li></ul>",
     "tree": "Military Tactics",
     "prerequisite": {
       "text": "Share Talent (Any)",

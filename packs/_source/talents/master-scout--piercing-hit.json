@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/master-scout.webp",
   "system": {
-    "description": "You are skilled at fighting armored characters, taking advantage of their weaknesses. You can use each of the following Actions once per encounter:",
+    "description": "You are skilled at fighting armored characters, taking advantage of their weaknesses. You can use each of the following Actions once per encounter:<ul><li><b>Binding Hit:</b> You dislodge an enemy's armor, causing it to hinder the wearer's defenses. Make a melee or ranged attack as a Standard Action. If you hit and damage your target, the target loses its armor bonus to Reflex Defense and is Flat-Footed. This effect remains until the target spends a Standard Action to adjust its armor.</li><li><b>Blinding Fire:</b> Make a melee or ranged attack as a Standard Action. If the attack hits and damages the target, the target takes a -2 penalty to all attacks until the end of your next turn. Additionally, all other creatures, droids, and vehicles have concealment from the target until the end of your next turn.</li><li><b>Slowing Shot:</b> Your hit damages your target's armor so that the target's movement is hindered. Make a melee or ranged attack as a Standard Action. If you hit and damage the target, the target's speed is reduced to 2 squares until the end of your next turn.</li></ul>",
     "tree": "Master Scout",
     "prerequisite": {
       "text": "Acute Senses talent, and Keen Shot talent",
@@ -30,7 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

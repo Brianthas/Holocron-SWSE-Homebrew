@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/disgrace.webp",
   "system": {
-    "description": "As a Swift Action once per turn, you can make a Persuasion check against the Will Defense of all opponents within your line of sight. If successful, a target cannot attack you if one of your allies is within 6 squares of you.<br><br>You may not gain the benefit of this Talent if another character within 6 squares of you has used this talent since the end of your last turn. You may not use this Talent in the same round as the Soldier's <b>Draw Fire</b> Talent.",
+    "description": "As a Swift Action once per turn, you can make a Persuasion check against the Will Defense of all opponents within your line of sight. If successful, a target cannot attack you if one of your allies is within 6 squares of you.<br><br>You may not gain the benefit of this Talent if another character within 6 squares of you has used this talent since the end of your last turn. You may not use this Talent in the same round as the Soldier's <b>Draw Fire</b> Talent. This effect lasts until the beginning of your next turn.",
     "tree": "Disgrace",
     "prerequisite": {
       "text": "Dirty Tactics talent",

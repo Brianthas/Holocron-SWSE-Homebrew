@@ -8,8 +8,10 @@
     "description": "Once per encounter, while making a Charge, you take no cumulative penalty to Use the Force checks for each <b>Block</b> attempt you make during the Charge. When performing <b>Slashing Charge</b>, you can apply the attack bonus granted by the Charge to all <b>Riposte</b> attacks as well. You can declare the use of this ability after you begin the Charge, but must do so before you make your first <b>Riposte</b> attack.",
     "tree": "Jedi Battlemaster",
     "prerequisite": {
-      "text": "Dueling Stance talent, and Redirection Stance talent, and Weapon Focus (Lightsabers)",
+      "text": "Dueling Stance talent, and Redirection Stance talent, and Weapon Focus (Lightsabers), and Weapon Proficiency (Lightsabers)",
       "nodes": {
+        "text": "Dueling Stance talent, and Redirection Stance talent, and Weapon Focus (Lightsabers), and Weapon Proficiency (Lightsabers)",
+        "type": "AND",
         "children": [
           {
             "text": "Dueling Stance talent",
@@ -25,10 +27,13 @@
             "text": "Weapon Focus (Lightsabers)",
             "requirement": "Weapon Focus (Lightsabers)",
             "type": "FEAT"
+          },
+          {
+            "text": "Weapon Proficiency (Lightsabers)",
+            "requirement": "Weapon Proficiency (Lightsabers)",
+            "type": "FEAT"
           }
-        ],
-        "text": "Dueling Stance talent, and Redirection Stance talent, and Weapon Focus (Lightsabers)",
-        "type": "AND"
+        ]
       }
     },
     "repeatable": false,

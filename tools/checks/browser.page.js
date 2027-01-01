@@ -395,17 +395,17 @@ const marker = (name) => {
   const row = el().querySelector(`.result-row[data-uuid="${uuidOf("talents", name)}"]`);
   return { badge: row?.querySelector(".badge.unmet")?.textContent ?? "", miss: [...(row?.querySelectorAll(".prq .miss") ?? [])].map((m) => m.textContent), line: row?.querySelector(".prq")?.textContent.trim() };
 };
-const illusion = marker("Illusion");
+const suppress = marker("Suppress Force");
 const massive = marker("Move Massive Object");
 const krathSurge = marker("Krath Surge");
-check("markers: Illusion lacks Mind Trick; Move Massive Object lacks only Telekinetic Power (Move Object is known); Krath Surge is met through the tradition",
-  illusion.badge === "Prereq not met" && JSON.stringify(illusion.miss) === '["Mind Trick force power"]'
+check("markers: Suppress Force lacks Influence Savant and Mind Trick; Move Massive Object lacks only Telekinetic Power (Move Object is known); Krath Surge is met through the tradition",
+  suppress.badge === "Prereq not met" && JSON.stringify(suppress.miss) === '["Influence Savant talent","Mind Trick force power"]'
   && massive.badge === "Prereq not met" && JSON.stringify(massive.miss) === '["Telekinetic Power talent"]'
-  && krathSurge.badge === "" && krathSurge.miss.length === 0 && krathSurge.line === "Needs: a member of The Krath", { illusion, massive, krathSurge });
+  && krathSurge.badge === "" && krathSurge.miss.length === 0 && krathSurge.line === "Needs: a member of The Krath", { suppress, massive, krathSurge });
 await tick("onlyQualified", null);
 const qualified = { count: text(".cb-count"), names: names(), stored: game.settings.get("holocron", "browserOnlyQualified") };
-check("Only talents I qualify for hides Illusion and Move Massive Object, keeps Krath Surge, and no row left is marked", qualified.count.endsWith("you qualify for")
-  && !qualified.names.includes("Illusion") && !qualified.names.includes("Move Massive Object") && qualified.names.includes("Krath Surge")
+check("Only talents I qualify for hides Suppress Force and Move Massive Object, keeps Krath Surge, and no row left is marked", qualified.count.endsWith("you qualify for")
+  && !qualified.names.includes("Suppress Force") && !qualified.names.includes("Move Massive Object") && qualified.names.includes("Krath Surge")
   && !el().querySelector(".badge.unmet") && qualified.stored === true, { count: qualified.count, stored: qualified.stored });
 await tick("onlyMine", null);
 const bothOn = ["browserOnlyMine", "browserOnlyQualified"].map((k) => game.settings.get("holocron", k));

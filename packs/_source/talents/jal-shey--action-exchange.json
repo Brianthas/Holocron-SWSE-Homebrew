@@ -8,11 +8,22 @@
     "description": "Whenever you successfully use <b>Force Delay</b>, you can grant one ally within 6 squares, and line of sight the ability to trade a Move Action for another Standard Action on their next turn.",
     "tree": "Jal Shey",
     "prerequisite": {
-      "text": "a member of The Jal Shey",
+      "text": "a member of The Jal Shey, and Force Delay talent",
       "nodes": {
-        "text": "a member of The Jal Shey",
-        "requirement": "The Jal Shey",
-        "type": "TRADITION"
+        "text": "a member of The Jal Shey, and Force Delay talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Jal Shey",
+            "requirement": "The Jal Shey",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Delay talent",
+            "requirement": "Force Delay",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

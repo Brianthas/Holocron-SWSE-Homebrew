@@ -8,11 +8,22 @@
     "description": "When you deal damage to one or more creatures by using a Force Power, you can immediately make a Persuasion check as a Free Action to Intimidate a single target you damaged.",
     "tree": "Imperial Inquisitor",
     "prerequisite": {
-      "text": "a member of The Inquisitorius",
+      "text": "a member of The Inquisitorius, and Dark Side Score 1+",
       "nodes": {
-        "text": "a member of The Inquisitorius",
-        "requirement": "The Inquisitorius",
-        "type": "TRADITION"
+        "text": "a member of The Inquisitorius, and Dark Side Score 1+",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Inquisitorius",
+            "requirement": "The Inquisitorius",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Dark Side Score 1+",
+            "requirement": "1",
+            "type": "DARK SIDE SCORE"
+          }
+        ]
       }
     },
     "repeatable": false,

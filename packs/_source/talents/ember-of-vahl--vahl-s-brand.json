@@ -8,11 +8,22 @@
     "description": "Any additional damage you deal with an <b>Empowered Weapon</b> is considered to be Fire damage.",
     "tree": "Ember of Vahl",
     "prerequisite": {
-      "text": "a member of The Ember of Vahl",
+      "text": "a member of The Ember of Vahl, and Empower Weapon talent",
       "nodes": {
-        "text": "a member of The Ember of Vahl",
-        "requirement": "The Ember of Vahl",
-        "type": "TRADITION"
+        "text": "a member of The Ember of Vahl, and Empower Weapon talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Ember of Vahl",
+            "requirement": "The Ember of Vahl",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Empower Weapon talent",
+            "requirement": "Empower Weapon",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

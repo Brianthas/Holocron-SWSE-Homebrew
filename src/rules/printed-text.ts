@@ -1,9 +1,15 @@
 // Force power, feat and talent text that differed from its book or from the house rules. The converter applies the list to the
 // compendium (tools/convert/errata.ts) and migration 18 to the copies characters have, so a note added by hand stays.
 
-interface PrintedText { type: "forcePower" | "feat" | "talent"; name: string; find: string; replace: string; source: string }
+import { TALENT_TEXT } from "./talent-text.ts";
 
-/** Each `find` is replaced wherever it stands in the item's text. No `replace` holds its own `find`, so a second pass changes nothing. */
+/** `tree`: a talent's tree, since two talents can share a name. */
+interface PrintedText { type: "forcePower" | "feat" | "talent"; name: string; tree?: string; find: string; replace: string; source: string }
+
+/**
+ * Each `find` is replaced wherever it stands in the item's text. Where `replace` holds its own `find` (words added beside it),
+ * a text that has `replace` already is left alone, so a second pass changes nothing.
+ */
 export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
   {
     type: "forcePower", name: "Combustion", source: "Legacy Era Campaign Guide, page 53",
@@ -116,10 +122,11 @@ export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
   },
   { type: "feat", name: "Zero Range", source: "Legacy Era Campaign Guide, page 37", find: "or in Vehicle Combat", replace: "or in starship combat" },
   {
-    type: "talent", name: "Extra First Aid", source: "rulings.md, The Force: Vital Transfer",
+    type: "talent", name: "Extra First Aid", tree: "Advanced Medicine", source: "rulings.md, The Force: Vital Transfer",
     find: "one additional time per day on a target that has already received First Aid for the day.",
     replace: "one additional time on a target that has already received First Aid for the same injury.",
   },
+  ...TALENT_TEXT.map((t) => ({ type: "talent" as const, ...t })),
 ];
 
 /** Feats that had no effect before migration 18, though their text gives a bonus. */
@@ -138,7 +145,7 @@ const FIELDS = ["description", "target", "bands", "prerequisite"] as const;
 
 /** `value` with `find` replaced in every string it holds. */
 function swapText<T>(value: T, find: string, replace: string): T {
-  if (typeof value === "string") return value.replaceAll(find, () => replace) as T;
+  if (typeof value === "string") return (replace.includes(find) && value.includes(replace) ? value : value.replaceAll(find, () => replace)) as T;
   if (Array.isArray(value)) return value.map((v: unknown) => swapText(v, find, replace)) as T;
   return value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, swapText(v as unknown, find, replace)])) as T : value;
 }
@@ -147,7 +154,7 @@ function swapText<T>(value: T, find: string, replace: string): T {
 export function printedText(type: string, name: string, system: object, unused?: PrintedText[]): Record<string, unknown> | null {
   const old = system as Record<string, unknown>, now: Record<string, unknown> = {};
   for (const fix of PRINTED_TEXT_FIXES) {
-    if (fix.type !== type || fix.name !== name) continue;
+    if (fix.type !== type || fix.name !== name || (fix.tree && fix.tree !== old["tree"])) continue;
     let used = false;
     for (const field of FIELDS) {
       const was = now[field] ?? old[field], is = swapText(was, fix.find, fix.replace);

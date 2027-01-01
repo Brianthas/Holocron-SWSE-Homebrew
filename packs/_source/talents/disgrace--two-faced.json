@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/disgrace.webp",
   "system": {
-    "description": "You have mastered the art of saying one thing and doing another, allowing you to deceive your enemies to keep your machinations hidden. You can use each of the following actions once per encounter as a Standard Action:",
+    "description": "You have mastered the art of saying one thing and doing another, allowing you to deceive your enemies to keep your machinations hidden. You can use each of the following actions once per encounter as a Standard Action:<ul><li><b>False Security:</b> Make a single melee or ranged attack against a target within your range. At any time before the beginning of your next turn, you can make a single attack against that target as a Reaction if that target attacks you.</li><li><b>Nonthreatening:</b> Making a single melee or ranged attack against a target within your range. Until the beginning of your next turn, that opponent cannot make any attacks against you except for Attacks of Opportunity. This is a Mind-Affecting effect.</li><li><b>Tricky Target:</b> Make a single melee or ranged attack against a target within your range that has not attacked you since the end of your last turn. You gain a +2 bonus on your attack roll and damage roll for this attack.</li></ul>",
     "tree": "Disgrace",
     "prerequisite": {
       "text": "Dirty Tactics talent, and Misplaced Loyalty talent",

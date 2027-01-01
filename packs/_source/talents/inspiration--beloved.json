@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/inspiration.webp",
   "system": {
-    "description": "Your allies hold you in such esteem that when you are threatened or injured, you can impel them to action. You can use each of the following actions once per encounter:",
+    "description": "Your allies hold you in such esteem that when you are threatened or injured, you can impel them to action. You can use each of the following actions once per encounter:<ul><li><b>Guardian:</b> Choose one ally as a Swift Action. As long as you remain within 6 squares of the ally, you gain a +2 bonus to your Reflex Defense until the start of your next turn.</li><li><b>Reprisal:</b> Make a single melee or ranged attack against any target within your range as a Standard Action. If your attack roll succeeds and if that target attacks you before the end of your next turn, one ally within 6 squares can make an attack against that target as a Reaction.</li><li><b>To Me!:</b> Spend a Swift Action. Whenever you take any damage before the beginning of your next turn, each ally within line of sight can move 2 squares as a Reaction. This movement does not provoke Attacks of Opportunity.</li></ul>",
     "tree": "Inspiration",
     "prerequisite": {
       "text": "Bolster Ally talent, and Inspire Confidence talent",
@@ -30,7 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Swift Action"
   },
   "effects": [],
   "folder": null,

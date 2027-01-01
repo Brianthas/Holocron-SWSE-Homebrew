@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/fringer.webp",
   "system": {
-    "description": "You are skilled at maneuvering on the battlefield thanks to your experience surviving in dangerous places. You can use each of the following actions once per encounter:",
+    "description": "You are skilled at maneuvering on the battlefield thanks to your experience surviving in dangerous places. You can use each of the following actions once per encounter:<ul><li><b>Blurring Burst:</b> As a Move Action move up to your speed, and gain a +2 bonus to your Reflex Defense until the end of the encounter.</li><li><b>Sudden Assault:</b> Make a charge attack against an enemy within range as a Standard Action. You take no penalty to your Reflex Defense for this attack.</li><li><b>Weaving Stride:</b> Move up to your speed as a Move Action. You gain a cumulative +2 dodge bonus to Reflex Defense for each Attack of Opportunity made against you during this movement. This bonus lasts until the beginning of your next turn.</li></ul>",
     "tree": "Fringer",
     "prerequisite": {
       "text": "Long Stride talent, and Sidestep talent",
@@ -30,7 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Move Action"
   },
   "effects": [],
   "folder": null,

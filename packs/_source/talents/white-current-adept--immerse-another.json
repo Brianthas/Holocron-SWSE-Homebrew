@@ -8,11 +8,27 @@
     "description": "Whenever you make a Stealth check to Sneak, you can use your check result in place of one adjacent ally's Stealth check to Sneak (additionally, if you have the <b>Force Immersion</b> Talent, that Talent applies to the designated ally as well).<br><br>Similarly, you can use your Use the Force check result in the place of an adjacent ally's Use the Force check result to avoid detection by the Sense Force application of the skill. You can spend a Force Point to have this ability apply to all adjacent allies instead of just one.",
     "tree": "White Current Adept",
     "prerequisite": {
-      "text": "a member of The Fallanassi",
+      "text": "a member of The Fallanassi, and White Current Adept talent, and Trained in Stealth",
       "nodes": {
-        "text": "a member of The Fallanassi",
-        "requirement": "The Fallanassi",
-        "type": "TRADITION"
+        "text": "a member of The Fallanassi, and White Current Adept talent, and Trained in Stealth",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Fallanassi",
+            "requirement": "The Fallanassi",
+            "type": "TRADITION"
+          },
+          {
+            "text": "White Current Adept talent",
+            "requirement": "White Current Adept",
+            "type": "TALENT"
+          },
+          {
+            "text": "Trained in Stealth",
+            "requirement": "Stealth",
+            "type": "TRAINED SKILL"
+          }
+        ]
       }
     },
     "repeatable": false,

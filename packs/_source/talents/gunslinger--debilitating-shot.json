@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
-    "description": "If you Aim before making a ranged attack, you move the target character -1 step along the Condition Track if the attack deals damage. This Talent can be used only against characters, not objects or Vehicles.",
+    "description": "If you Aim before making a ranged attack, you move the target character -1 step along the Condition Track if the attack deals damage. This Talent can be used only against characters, not objects or Vehicles. This Talent may only be used with pistols and rifles.",
     "tree": "Gunslinger",
     "prerequisite": {
       "text": "",

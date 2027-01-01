@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
-    "description": "As a Swift Action, you designate a single target. When using the Attack Run Action against that target, Vehicles in your squadron gain a +5 bonus on their attack rolls (instead of the normal +2). You may have only one target designated at a time.",
+    "description": "As a Swift Action, you designate a single target. When using the Attack Run Action against that target, Vehicles in your squadron gain a +5 bonus on their attack rolls (instead of the normal +2). You may have only one target designated at a time.<br><br>A squadron includes any airspeeder, starfighter, or space transport you pilot, plus a maximum number of Vehicles equal to your Ace Pilot Class Level plus your Charisma modifier (minimum one other ship). Only airspeeders, starfighters, and space transports count. Vehicles must be able to communicate with you to gain the benefit, and you designate which Vehicles are in your squadron at the beginning of your first turn as a Free Action. Each squadron can benefit from the Talents of only a single squadron leader.",
     "tree": "Squadron Leader",
     "prerequisite": {
       "text": "Charisma 13",

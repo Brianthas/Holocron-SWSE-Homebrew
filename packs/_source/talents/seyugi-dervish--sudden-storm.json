@@ -8,11 +8,22 @@
     "description": "Instead of a normal melee attack at the end of a Charge, you can spend a Force Point to make a Whirlwind Attack at the end of a Charge, provided you are not wielding any weapons (other than Combat Gloves, a Stunning Gauntlet, or Shockboxing Gloves).",
     "tree": "Seyugi Dervish",
     "prerequisite": {
-      "text": "a member of The Seyugi Dervishes",
+      "text": "a member of The Seyugi Dervishes, and Seyugi Cyclone talent",
       "nodes": {
-        "text": "a member of The Seyugi Dervishes",
-        "requirement": "The Seyugi Dervishes",
-        "type": "TRADITION"
+        "text": "a member of The Seyugi Dervishes, and Seyugi Cyclone talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Seyugi Dervishes",
+            "requirement": "The Seyugi Dervishes",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Seyugi Cyclone talent",
+            "requirement": "Seyugi Cyclone",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

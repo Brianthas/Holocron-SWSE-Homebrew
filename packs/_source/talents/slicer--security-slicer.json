@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/slicer.webp",
   "system": {
-    "description": "You are an expert in electronic security. When you make a Mechanics check to Disable Device, you can do so without the help of a Security Kit. Additionally, something goes wrong only when you fail the Mechanics check by 10 or more.",
+    "description": "You are an expert in electronic security. When you make a Mechanics check to disable a security system, you can do so without the help of a Security Kit. Additionally, something goes wrong only when you fail the Mechanics check by 10 or more.",
     "tree": "Slicer",
     "prerequisite": {
       "text": "Trained in Mechanics",

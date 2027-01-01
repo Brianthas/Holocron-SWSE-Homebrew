@@ -8,11 +8,22 @@
     "description": "As a Swift Action, you can spend a Force Point to fly. You gain a fly speed equal to your base speed, and you can ascend at half speed or descend at double speed. The flight lasts until the start of your next turn; if you're still airborne at that time, you fall.",
     "tree": "Dathomiri Witch",
     "prerequisite": {
-      "text": "a member of The Witches of Dathomir",
+      "text": "a member of The Witches of Dathomir, and Adept Spellcaster talent",
       "nodes": {
-        "text": "a member of The Witches of Dathomir",
-        "requirement": "The Witches of Dathomir",
-        "type": "TRADITION"
+        "text": "a member of The Witches of Dathomir, and Adept Spellcaster talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Witches of Dathomir",
+            "requirement": "The Witches of Dathomir",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Adept Spellcaster talent",
+            "requirement": "Adept Spellcaster",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/brigand.webp",
   "system": {
-    "description": "You quickly move about the battlefield, taking advantage of the chaos of battle. You can use each of the following Actions once per encounter as a Standard Action:",
+    "description": "You quickly move about the battlefield, taking advantage of the chaos of battle. You can use each of the following Actions once per encounter as a Standard Action:<ul><li><b>Distracting Injury:</b> Make a single melee or ranged attack against any enemy within your range. If the attack successfully hits, that enemy takes a -2 penalty to his or her attack rolls and damage rolls until the end of the encounter.</li><li><b>Make Them Bleed:</b> Make a single melee or ranged attack against any living creature within your range. If you successfully deal damage as a result of the attack, that enemy gains a Persistent Condition that can be removed only with a successful DC 25 Treat Injury check to perform surgery.</li><li><b>Strength in Numbers:</b> Make a single melee or ranged attack against an enemy who is adjacent to one or more of your allies. If you successfully hit that enemy, you gain a +2 bonus to damage for each ally that is adjacent to the target.</li></ul>",
     "tree": "Brigand",
     "prerequisite": {
       "text": "Cheap Trick talent, and Easy Prey talent",

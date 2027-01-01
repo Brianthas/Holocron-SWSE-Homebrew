@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/sith.webp",
   "system": {
-    "description": "You can spend a Force Point to heal wounds by drawing life energy from up to three targeted creatures within 12 squares of you. Once per encounter, you can make a Use the Force check. If the check result equals or exceeds a target's Fortitude Defense, the target takes 1d6 points of Force damage per every Sith Apprentice and Sith Lord Class Level you possess.<br><br>You heal half the total damage dealt (cumulative from all targets). If the attack fails, the target takes half damage, and you heal that amount.",
+    "description": "You can spend a Force Point to heal wounds by drawing life energy from up to three targeted creatures within 12 squares of you. Once per encounter, you can make a Use the Force check. If the check result equals or exceeds a target's Fortitude Defense, the target takes 1d6 points of damage per Class Level.<br><br>You heal half the total damage dealt (cumulative from all targets). If the attack fails, the target takes half damage, and you heal that amount.",
     "tree": "Sith",
     "prerequisite": {
       "text": "Dark Healing talent, and Improved Dark Healing talent",

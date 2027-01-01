@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
-    "description": "You can create opportunities to chip away at our opponents' defenses. You can use each of the following actions once per encounter as a Standard Action:",
+    "description": "You can create opportunities to chip away at our opponents' defenses. You can use each of the following actions once per encounter as a Standard Action:<ul><li><b>Create Opening:</b> Make a single melee or ranged attack against any target within your range. If you damage the target, the target takes a -5 penalty to its Reflex Defense until the start of your next turn.</li><li><b>Crippling Attack:</b> Make a single melee or ranged attack against an opponent within your range. Until the start of your next turn, the target takes a -2 penalty to its base speed.</li><li><b>Vicious Attack:</b> Make a melee or ranged attack within your range against two opponents that are within 2 squares of each other. Make a separate attack roll at a -5 penalty against each target, but roll damage once only.</li></ul>",
     "tree": "Misfortune",
     "prerequisite": {
       "text": "Disruptive talent, and Walk the Line talent",

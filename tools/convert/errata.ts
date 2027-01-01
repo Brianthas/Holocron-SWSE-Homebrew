@@ -6,6 +6,7 @@
 // weapon group is a ruling, not an erratum.
 
 import { PRINTED_TEXT_FIXES, printedText } from "../../src/rules/printed-text.ts";
+import { actionCost } from "./action-cost.ts";
 import type { OutputDoc, Report } from "./lib/pack.ts";
 
 /**
@@ -108,15 +109,16 @@ export function applyErrata(packs: Map<string, OutputDoc[]>, report: Report, err
   }
 }
 
-/** Applies the corrections migration 18 shares (src/rules/printed-text.ts); an entry that matches nothing is a problem. */
+/** Applies the corrections migration 18 shares (src/rules/printed-text.ts); an entry that matches nothing is a problem. A talent's action is read off its text again. */
 export function applyPrintedText(packs: Map<string, OutputDoc[]>, report: Report): void {
   for (const [pack, type] of [["force-powers", "forcePower"], ["feats", "feat"], ["talents", "talent"]] as const) {
-    const names = new Set(PRINTED_TEXT_FIXES.filter((f) => f.type === type).map((f) => f.name));
-    for (const name of names) {
-      const doc = packs.get(pack)?.find((d) => d.name === name), unused: { find: string }[] = [];
+    const named = new Map(PRINTED_TEXT_FIXES.filter((f) => f.type === type).map((f) => [`${f.tree}: ${f.name}`, f]));
+    for (const { name, tree } of named.values()) {
+      const doc = packs.get(pack)?.find((d) => d.name === name && (!tree || d.system["tree"] === tree)), unused: { find: string }[] = [];
       if (!doc) { report.problems.push({ pack, name, message: "printed-text.ts: no document of that name" }); continue; }
       Object.assign(doc.system, printedText(type, name, doc.system, unused as never));
       for (const { find } of unused) report.problems.push({ pack, name, message: `printed-text.ts: its text does not say "${find}"` });
+      if (type === "talent") doc.system["action"] = actionCost(name, String(doc.system["description"]));
       report.note("printed text", `${pack}/${name}`);
     }
   }

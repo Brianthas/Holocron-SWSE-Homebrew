@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/camouflage.webp",
   "system": {
-    "description": "You excel at fighting from the shadows, hitting your opponents when they least expect it. You can use each of the following actions once per encounter as a Standard Action:",
+    "description": "You excel at fighting from the shadows, hitting your opponents when they least expect it. You can use each of the following actions once per encounter as a Standard Action:<ul><li><b>Blinding Strike:</b> Make a single melee or ranged attack against an opponent within range. If you damage the target, you gain total concealment against that target until the beginning of your next turn.</li><li><b>Confusing Strike:</b> You can make a single melee or ranged attack against an opponent within range. If this opponent is denied its Dexterity bonus to Reflex Defense or if you have concealment from this opponent, a successful attack also causes the opponent to be able to take only a Swift Action on its next turn.</li><li><b>Unexpected Attack:</b> Make a melee or ranged attack within your range against an opponent from whom you have concealment. You gain a +2 bonus on this attack roll if you have concealment or a +5 bonus if you have total concealment.</li></ul>",
     "tree": "Camouflage",
     "prerequisite": {
       "text": "Hidden Movement talent, and Improved Stealth talent",

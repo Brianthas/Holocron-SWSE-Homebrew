@@ -8,11 +8,27 @@
     "description": "Your natural Force Sight is more precise than that of your fellow Miraluka. You can use the Search application of the Perception skill as a Swift Action. Additionally, you always succeed when using the Sense Surroundings application of the Use the Force skill (no roll required).",
     "tree": "Luka Sene",
     "prerequisite": {
-      "text": "a member of The Luka Sene",
+      "text": "a member of The Luka Sene, and Force Sight species trait, and Trained in Use the Force",
       "nodes": {
-        "text": "a member of The Luka Sene",
-        "requirement": "The Luka Sene",
-        "type": "TRADITION"
+        "text": "a member of The Luka Sene, and Force Sight species trait, and Trained in Use the Force",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Luka Sene",
+            "requirement": "The Luka Sene",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Force Sight species trait",
+            "requirement": "Force Sight",
+            "type": "TRAIT"
+          },
+          {
+            "text": "Trained in Use the Force",
+            "requirement": "Use the Force",
+            "type": "TRAINED SKILL"
+          }
+        ]
       }
     },
     "repeatable": false,

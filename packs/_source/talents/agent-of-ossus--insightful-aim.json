@@ -8,11 +8,34 @@
     "description": "You can spend a Force Point as a Swift Action to substitute your Use the Force modifier for your ranged attack bonus when making attacks with a ranged weapon until the beginning of your next turn.",
     "tree": "Agent of Ossus",
     "prerequisite": {
-      "text": "a member of The Agents of Ossus",
+      "text": "a member of The Agents of Ossus, and Weapon Proficiency (Pistols or Rifles)",
       "nodes": {
-        "text": "a member of The Agents of Ossus",
-        "requirement": "The Agents of Ossus",
-        "type": "TRADITION"
+        "text": "a member of The Agents of Ossus, and Weapon Proficiency (Pistols or Rifles)",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Agents of Ossus",
+            "requirement": "The Agents of Ossus",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Weapon Proficiency (Pistols or Rifles)",
+            "type": "OR",
+            "count": 1,
+            "children": [
+              {
+                "text": "Weapon Proficiency (Pistols)",
+                "requirement": "Weapon Proficiency (Pistols)",
+                "type": "FEAT"
+              },
+              {
+                "text": "Weapon Proficiency (Rifles)",
+                "requirement": "Weapon Proficiency (Rifles)",
+                "type": "FEAT"
+              }
+            ]
+          }
+        ]
       }
     },
     "repeatable": false,

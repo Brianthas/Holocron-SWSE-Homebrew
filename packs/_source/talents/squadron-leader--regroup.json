@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
-    "description": "Once per encounter as a Standard Action, you can move all Vehicles in your squadron +1 step on their Condition Tracks.",
+    "description": "Once per encounter as a Standard Action, you can move all Vehicles in your squadron +1 step on their Condition Tracks.<br><br>A squadron includes any airspeeder, starfighter, or space transport you pilot, plus a maximum number of Vehicles equal to your Ace Pilot Class Level plus your Charisma modifier (minimum one other ship). Only airspeeders, starfighters, and space transports count. Vehicles must be able to communicate with you to gain the benefit, and you designate which Vehicles are in your squadron at the beginning of your first turn as a Free Action. Each squadron can benefit from the Talents of only a single squadron leader.",
     "tree": "Squadron Leader",
     "prerequisite": {
       "text": "Charisma 13",

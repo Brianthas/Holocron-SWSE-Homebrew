@@ -8,11 +8,22 @@
     "description": "Your Akk Dog Follower gains the Powerful Charge feat.",
     "tree": "Korunnai Adept",
     "prerequisite": {
-      "text": "a member of The Korunnai",
+      "text": "a member of The Korunnai, and Akk Dog Master talent",
       "nodes": {
-        "text": "a member of The Korunnai",
-        "requirement": "The Korunnai",
-        "type": "TRADITION"
+        "text": "a member of The Korunnai, and Akk Dog Master talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Korunnai",
+            "requirement": "The Korunnai",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Akk Dog Master talent",
+            "requirement": "Akk Dog Master",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,

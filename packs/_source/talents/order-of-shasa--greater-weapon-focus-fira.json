@@ -8,11 +8,22 @@
     "description": "You have mastered the chosen weapon of The Order of Shasa. You gain a +1 bonus on melee attack rolls with a Fira. This bonus stacks with the bonus granted by the Weapon Focus (Fira) feat.",
     "tree": "Order of Shasa",
     "prerequisite": {
-      "text": "a member of The Order of Shasa",
+      "text": "a member of The Order of Shasa, and Weapon Focus (Fira)",
       "nodes": {
-        "text": "a member of The Order of Shasa",
-        "requirement": "The Order of Shasa",
-        "type": "TRADITION"
+        "text": "a member of The Order of Shasa, and Weapon Focus (Fira)",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Order of Shasa",
+            "requirement": "The Order of Shasa",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Weapon Focus (Fira)",
+            "requirement": "Weapon Focus (Fira)",
+            "type": "SPECIAL"
+          }
+        ]
       }
     },
     "repeatable": false,

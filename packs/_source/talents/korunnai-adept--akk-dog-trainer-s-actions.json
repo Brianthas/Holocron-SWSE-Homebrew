@@ -5,21 +5,32 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/korunnai-adept.webp",
   "system": {
-    "description": "You and your Akk Dog have bonded through The Force and can fight in concert. You can use any of the followers Actions on your turn:",
+    "description": "You and your Akk Dog have bonded through The Force and can fight in concert. You can use any of the following Actions on your turn:<ul><li><b>Attack in Concert:</b> As a Standard Action, you can make a melee or ranged attack against a target in range. If your Akk Dog follower is adjacent to the target and your attack hits, the target also takes piercing damage equal to 1d6 + the Akk Dog's Strength modifier. This additional damage is considered part of your attack for the purposes of resolving damage, DR, SR, and overcoming Damage Threshold.</li><li><b>Fall Upon Prey:</b> As a Standard Action, you can make a melee or ranged attack against a target in range, and your Akk Dog can take the charge action against a target within its range. However, both you and your Akk Dog take a -5 penalty on your attack rolls (this replaces the bonus to attack rolls granted by the charge action).</li><li><b>Paired Maul:</b> As a Standard Action, you can make a melee or ranged attack against a target in range. If the attack hits, your Akk Dog follower gains a +2 competence bonus on its next attack roll against that target.</li></ul>",
     "tree": "Korunnai Adept",
     "prerequisite": {
-      "text": "a member of The Korunnai",
+      "text": "a member of The Korunnai, and Akk Dog Master talent",
       "nodes": {
-        "text": "a member of The Korunnai",
-        "requirement": "The Korunnai",
-        "type": "TRADITION"
+        "text": "a member of The Korunnai, and Akk Dog Master talent",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Korunnai",
+            "requirement": "The Korunnai",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Akk Dog Master talent",
+            "requirement": "Akk Dog Master",
+            "type": "TALENT"
+          }
+        ]
       }
     },
     "repeatable": false,
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": ""
+    "action": "Standard Action"
   },
   "effects": [],
   "folder": null,

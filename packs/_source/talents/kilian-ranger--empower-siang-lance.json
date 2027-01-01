@@ -8,11 +8,27 @@
     "description": "You can spend a Force Point to empower a Siang Lance, which takes a Full-Round Action. After the Siang Lance in empowered, it deals an additional die of damage when you wield it. Others who wield the weapon do not gain the bonus damage die.",
     "tree": "Kilian Ranger",
     "prerequisite": {
-      "text": "a member of The Kilian Rangers",
+      "text": "a member of The Kilian Rangers, and Siang Lance Mastery talent, and Base Attack Bonus 7",
       "nodes": {
-        "text": "a member of The Kilian Rangers",
-        "requirement": "The Kilian Rangers",
-        "type": "TRADITION"
+        "text": "a member of The Kilian Rangers, and Siang Lance Mastery talent, and Base Attack Bonus 7",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Kilian Rangers",
+            "requirement": "The Kilian Rangers",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Siang Lance Mastery talent",
+            "requirement": "Siang Lance Mastery",
+            "type": "TALENT"
+          },
+          {
+            "text": "Base Attack Bonus 7",
+            "requirement": "7",
+            "type": "BASE ATTACK BONUS"
+          }
+        ]
       }
     },
     "repeatable": false,

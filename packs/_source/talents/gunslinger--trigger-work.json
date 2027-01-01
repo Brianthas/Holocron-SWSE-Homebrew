@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/gunslinger.webp",
   "system": {
-    "description": "You take no penalty on your attack roll when using the Rapid Shot feat.",
+    "description": "You take no penalty on your attack roll when using the Rapid Shot feat. This Talent may only be used with pistols and rifles.",
     "tree": "Gunslinger",
     "prerequisite": {
       "text": "",

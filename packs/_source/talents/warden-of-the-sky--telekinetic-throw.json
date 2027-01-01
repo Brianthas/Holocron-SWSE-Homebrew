@@ -8,11 +8,22 @@
     "description": "Whenever you successfully use the Throw feat, your opponent falls Prone in any space you desire up to 3 squares beyond your reach.",
     "tree": "Warden of the Sky",
     "prerequisite": {
-      "text": "a member of The Wardens of the Sky",
+      "text": "a member of The Wardens of the Sky, and Throw feat",
       "nodes": {
-        "text": "a member of The Wardens of the Sky",
-        "requirement": "The Wardens of the Sky",
-        "type": "TRADITION"
+        "text": "a member of The Wardens of the Sky, and Throw feat",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Wardens of the Sky",
+            "requirement": "The Wardens of the Sky",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Throw feat",
+            "requirement": "Throw",
+            "type": "FEAT"
+          }
+        ]
       }
     },
     "repeatable": false,

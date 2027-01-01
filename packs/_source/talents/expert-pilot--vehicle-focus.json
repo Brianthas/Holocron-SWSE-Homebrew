@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/expert-pilot.webp",
   "system": {
-    "description": "Choose a single type of Vehicle from the following list:<br><br>When you are the Pilot or Gunner of that type of Vehicle, you gain a +2 bonus to all attack rolls with its Vehicle Weapons, and may Take 10 on any Pilot checks made while piloting that type of Vehicle, even when you are otherwise unable to.",
+    "description": "Choose a single type of Vehicle from the following list: airspeeder, capital ship, space transport, speeder, starfighter, or walker.<br><br>When you are the Pilot or Gunner of that type of Vehicle, you gain a +2 bonus to all attack rolls with its Vehicle Weapons, and may Take 10 on any Pilot checks made while piloting that type of Vehicle, even when you are otherwise unable to.",
     "tree": "Expert Pilot",
     "prerequisite": {
       "text": "Wisdom 13",

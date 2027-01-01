@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/commando.webp",
   "system": {
-    "description": "You can use each of the following Actions once per encounter:",
+    "description": "You can use each of the following Actions once per encounter:<ul><li><b>Blast Shield:</b> Spend a Swift Action. Until the end of your next turn, the ally who is under the effects of your Dedicated Protector talent is treated as having the Evasion talent for the purposes of determining damage from an area attack. If the ally already has Evasion, the damage from a successful area attack is reduced by 1 die.</li><li><b>Take the Pain:</b> Whenever your Dedicated Protector target would move down the Condition Track, you can, as a Reaction, choose to move the same number of steps down the Condition Track instead (preventing the ally from moving down the track).</li><li><b>Team Effort:</b> Spend a Swift Action. Until the end of your next turn, while you are adjacent to your Dedicated Protector target, any enemy that is adjacent to you and to that ally is considered flanked.</li></ul>",
     "tree": "Commando",
     "prerequisite": {
       "text": "Dedicated Protector talent, and Harm's Way talent",
@@ -30,7 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "Swift Action"
   },
   "effects": [],
   "folder": null,

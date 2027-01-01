@@ -12,7 +12,7 @@
       "nodes": null
     },
     "repeatable": true,
-    "maxTimes": 0,
+    "maxTimes": 5,
     "choice": "",
     "choiceList": "",
     "action": "Standard Action"

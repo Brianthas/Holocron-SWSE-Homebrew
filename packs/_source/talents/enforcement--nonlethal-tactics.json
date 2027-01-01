@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/enforcement.webp",
   "system": {
-    "description": "When you are using a ranged weapon set to Stun, Stun Grenades, Nets, Riot Shields, or Stun Batons, you gain a +1 bonus on your attack roll and deal +1 die of Stun Damage.",
+    "description": "When you are using a ranged weapon set to Stun, Stun Grenades, Nets, or Stun Batons, you gain a +1 bonus on your attack roll and deal +1 die of Stun Damage.",
     "tree": "Enforcement",
     "prerequisite": {
       "text": "",

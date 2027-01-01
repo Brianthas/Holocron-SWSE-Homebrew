@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/fortune.webp",
   "system": {
-    "description": "You are possessed of incredible luck and an uncanny ability to succeed where others would fail. You can use each of the following actions once per encounter as a Standard Action:",
+    "description": "You are possessed of incredible luck and an uncanny ability to succeed where others would fail. You can use each of the following actions once per encounter as a Standard Action:<ul><li><b>Elude Enemy:</b> Make a single melee or ranged attack against any target within your range. If you damage the target, you gain a +2 bonus to your Reflex Defense against this target until the beginning of your next turn.</li><li><b>Escape:</b> Make a single melee or ranged attack against any target within your range. If that target successfully damages you before the start of your next turn, you can immediately move 2 squares as a Reaction. This movement does not provoke Attacks of Opportunity.</li><li><b>Make your Own Luck:</b> Make a single melee or ranged attack against a target within range. If you miss this target, you gain a +2 bonus on your next attack roll.</li></ul>",
     "tree": "Fortune",
     "prerequisite": {
       "text": "Knack talent, and Lucky Shot talent",

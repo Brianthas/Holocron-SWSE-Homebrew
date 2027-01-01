@@ -5,11 +5,13 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/squadron-leader.webp",
   "system": {
-    "description": "Choose one Talent that you already possess. The Talent you select must be from either the Expert Pilot Talent Tree or the Gunner Talent Tree. Once per encounter as a Standard Action, you can impart the benefits of the chosen Talent to all members of your squadron. Once gained, its benefits last until the end of the encounter.",
+    "description": "Choose one Talent that you already possess. The Talent you select must be from either the Expert Pilot Talent Tree or the Gunner Talent Tree. Once per encounter as a Standard Action, you can impart the benefits of the chosen Talent to all members of your squadron. Once gained, its benefits last until the end of the encounter.<br><br>A squadron includes any airspeeder, starfighter, or space transport you pilot, plus a maximum number of Vehicles equal to your Ace Pilot Class Level plus your Charisma modifier (minimum one other ship). Only airspeeders, starfighters, and space transports count. Vehicles must be able to communicate with you to gain the benefit, and you designate which Vehicles are in your squadron at the beginning of your first turn as a Free Action. Each squadron can benefit from the Talents of only a single squadron leader.",
     "tree": "Squadron Leader",
     "prerequisite": {
-      "text": "Charisma 13, and (Any Talent from either the Expert Pilot Talent Tree or the Gunner Talent Tree)",
+      "text": "Charisma 13, and Any other Ace Pilot Talent",
       "nodes": {
+        "text": "Charisma 13, and Any other Ace Pilot Talent",
+        "type": "AND",
         "children": [
           {
             "text": "Charisma 13",
@@ -17,7 +19,15 @@
             "type": "ATTRIBUTE"
           },
           {
+            "text": "Any other Ace Pilot Talent",
+            "type": "OR",
+            "count": 1,
             "children": [
+              {
+                "text": "Talent from the Blockade Runner Talent Tree",
+                "requirement": "Blockade Runner Talent Tree",
+                "type": "TALENT"
+              },
               {
                 "text": "Talent from the Expert Pilot Talent Tree",
                 "requirement": "Expert Pilot Talent Tree",
@@ -27,15 +37,25 @@
                 "text": "Talent from the Gunner Talent Tree",
                 "requirement": "Gunner Talent Tree",
                 "type": "TALENT"
+              },
+              {
+                "text": "Talent from the Spacer Talent Tree",
+                "requirement": "Spacer Talent Tree",
+                "type": "TALENT"
+              },
+              {
+                "text": "Talent from the Squadron Leader Talent Tree",
+                "requirement": "Squadron Leader Talent Tree",
+                "type": "TALENT"
+              },
+              {
+                "text": "Talent from the Wingman Talent Tree",
+                "requirement": "Wingman Talent Tree",
+                "type": "TALENT"
               }
-            ],
-            "count": 1,
-            "text": "Any Talent from either the Expert Pilot Talent Tree or the Gunner Talent Tree",
-            "type": "OR"
+            ]
           }
-        ],
-        "text": "Charisma 13, and (Any Talent from either the Expert Pilot Talent Tree or the Gunner Talent Tree)",
-        "type": "AND"
+        ]
       }
     },
     "repeatable": false,

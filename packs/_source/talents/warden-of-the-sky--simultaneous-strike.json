@@ -8,11 +8,22 @@
     "description": "As a Standard Action, you can make two Unarmed attacks, each against different targets.",
     "tree": "Warden of the Sky",
     "prerequisite": {
-      "text": "a member of The Wardens of the Sky",
+      "text": "a member of The Wardens of the Sky, and Base Attack Bonus 5",
       "nodes": {
-        "text": "a member of The Wardens of the Sky",
-        "requirement": "The Wardens of the Sky",
-        "type": "TRADITION"
+        "text": "a member of The Wardens of the Sky, and Base Attack Bonus 5",
+        "type": "AND",
+        "children": [
+          {
+            "text": "a member of The Wardens of the Sky",
+            "requirement": "The Wardens of the Sky",
+            "type": "TRADITION"
+          },
+          {
+            "text": "Base Attack Bonus 5",
+            "requirement": "5",
+            "type": "BASE ATTACK BONUS"
+          }
+        ]
       }
     },
     "repeatable": false,

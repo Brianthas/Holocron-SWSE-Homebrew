@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/misfortune.webp",
   "system": {
-    "description": "Once per encounter as a Move Action, you can attempt to seize a held, carried, or worn object from an adjacent target by making a Disarm attack, with a +10 bonus on your attack roll.<br><br>If the attack succeeds, you are now holding the object, and you cannot use this Talent in place of the Disarm Action. You cannot conceal the use of this Talent from the target.",
+    "description": "Once per encounter as a Move Action, you can attempt to seize a held, carried, or worn object from an adjacent target by making a Disarm attack, with a +10 bonus on your attack roll.<br><br>If the attack succeeds, you are now holding the object. You must have a free hand with which to grab the object, and you cannot use this Talent in place of the Disarm Action. You cannot conceal the use of this Talent from the target.",
     "tree": "Misfortune",
     "prerequisite": {
       "text": "",

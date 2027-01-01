@@ -32,7 +32,7 @@
   "folder": null,
   "sort": 0,
   "system": {
-    "description": "<p>When you attack a target that is unaware of you or otherwise Flat-Footed, you gain a bonus on your first attack roll in a round against that target equal to one-half your Operative level.</p>",
+    "description": "<p>When you attack a target that is unaware of you or otherwise denied its Dexterity bonus to Reflex Defense, you gain a bonus on your first attack roll in a round against that target equal to one-half your Operative level.</p>",
     "tree": "Operative Abilities",
     "prerequisite": {
       "text": "",
