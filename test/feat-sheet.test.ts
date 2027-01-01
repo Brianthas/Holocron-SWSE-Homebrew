@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { AUTOMATED, doesNothing } from "../src/config/automated.ts";
+import { AUTOMATED, doesNothing, ignoreNote, systemNote } from "../src/config/automated.ts";
 import { describeChange } from "../src/effects/describe.ts";
 import { isChoiceSelector, isSelector, isSwap } from "../src/effects/selectors.ts";
 import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, swapOptions, targetGroups, targetIsValue, type ChangeKind } from "../src/effects/targets.ts";
@@ -161,6 +161,29 @@ describe("what the system does", () => {
     const said = types.flatMap((type) => packs[type].filter((d) => AUTOMATED[type][d.name]?.includes("Condition Track")));
     expect(said.length).toBeGreaterThan(60);
     expect(said.filter((d) => d.effects.length || !(about.test(d.system.description ?? "") || bases.test(d.system.description ?? ""))).map((d) => d.name)).toEqual([]);
+  });
+  it("every text that names the Condition Track or a Persistent Condition has a note, and no other text has one", () => {
+    const TYPES = ["feats", "talents", "force-powers", "force-techniques", "force-secrets", "force-regimens", "droid-systems", "equipment", "armor", "weapons", "classes"];
+    const texts = [
+      ...TYPES.flatMap((p) => read(p) as unknown as { name: string; type: string; system: { description?: string } }[]).map((d) => ({ type: d.type, name: d.name, text: d.system.description ?? "" })),
+      ...(read("species") as unknown as { system: { traits: { name: string; description: string }[] } }[]).flatMap((d) => d.system.traits.map((t) => ({ type: "trait", name: t.name, text: t.description }))),
+    ];
+    const about = texts.filter((t) => /Condition Track|Persistent Condition/i.test(t.text));
+    const notes = about.map((t) => ignoreNote(t.type, t.name, t.text));
+    expect(notes.filter((n) => !n)).toEqual([]);
+    expect(notes.filter((n) => n.startsWith("There is no")).length).toBeGreaterThan(55);
+    expect(texts.filter((t) => !about.includes(t) && /^There (?:is|are) no/.test(ignoreNote(t.type, t.name, t.text)))).toEqual([]);
+    expect(about.filter((t) => t.type === "trait" && doesNothing("trait", t.name)).map((t) => t.name).sort()).toEqual(Object.keys(AUTOMATED.trait).sort());
+    expect(about.filter((t) => t.type === "droidSystem" && doesNothing("droidSystem", t.name)).map((t) => t.name)).toEqual(Object.keys(AUTOMATED.droidSystem));
+  });
+  it("words each note once", () => {
+    const track = "<p>moves -1 step along the Condition Track and gains a Persistent Condition.</p>";
+    expect(systemNote("talent", "Bolster Ally", track)).toBe("There is no Condition Track: ignore that part.");
+    expect(systemNote("feat", "Slammer", "<p>it has a Persistent Condition</p>")).toBe("There are no Persistent Conditions: ignore that part.");
+    expect(systemNote("forcePower", "Morichro", track)).toBe("Does nothing: there is no Condition Track.");
+    expect(systemNote("feat", "Skill Training", "<p>One skill.</p>")).toBe("Adds one trained skill to mark, each time you take it.");
+    expect(systemNote("feat", "Skill Training", track)).toBe("Adds one trained skill to mark, each time you take it. There is no Condition Track: ignore that part.");
+    expect(systemNote("feat", "Toughness", "<p>Hit points.</p>")).toBe("");
   });
   it("does not say it of what still works without the track", () => {
     const works: [string, string][] = [["forcePower", "Force Lightning"], ["forcePower", "Vital Transfer"], ["talent", "Weakening Strike"], ["talent", "Jedi Healer"], ["talent", "Bolster Ally"], ["talent", "Ruthless"], ["talent", "Power Surge"], ["feat", "Burst of Speed"], ["feat", "Stay Up"]];

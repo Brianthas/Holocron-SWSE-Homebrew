@@ -80,6 +80,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   it impacted condition track, its a useless ability"). The compendium browser marks these and their windows say so
   (src/config/automated.ts). My reading: an item with another effect keeps that effect, such as Force Lightning's damage, and
   the Recover action goes with the track, since moving on it is all it does.
+- **A text that names the Condition Track says to ignore that part** (Bryan, 2026-12-31: "yes"), in its window and on its chat card: "There
+  is no Condition Track: ignore that part." The book's text stays. Audio-Radial Stunner, Morichro, Dark Dream and the traits
+  Pacifism, Pheromones, Poison (Species), Resilience and Unsettling have nothing left and say so.
 - **What used the Condition Track only as its cost is cut** (Bryan, 2026-12-30: "all cut, including channel vitality"): Adrenaline
   Surge, Burst of Speed, Channel Anger, Channel Vitality, Force Exertion, Hotwired Processor, Mercenary's Grit, Power Boost, Power
   Surge, Stay Up and Weapons Power Surge are not in the packs (tools/convert/rules.ts). A prerequisite that named one loses that
@@ -360,6 +363,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Immunity (Yuuzhan Vong) keeps its immunity to Force effects against Will, which no house rule changes.
 - **A Republic Clone is built with point buy.** Clone Wars page 91 gives it a set array; episode-vii has "Characters must be built
   with 25 point buy", and house rules come first. Its trait Disable Attribute Modification does nothing.
+- **Ithorian Bellow** costs nothing and has no extra dice (Bryan, 2026-12-31: "ignore the bonuses and penalties for ithorian bellow. so
+  no -1 ct per use, no -1 ct to do an extra d6"). It is 3d6, half on a miss, as often as the Standard Action allows. My reading: the
+  extra d6 goes with the step that paid for it.
 - **Ten species traits are removed** (Bryan, 2026-12-31: "yes, remove all ten"), from the compendium and from characters: Mrlssi's and
   Shard's free Bonus Trained Skill, Krevaaki's Natural Armor (+1), Codru-Ji's second Extra Arms, Jawa's and Squib's Bonus Class
   Skill, and the traits of Advozse, Amani, Sorcerer of Rhand and Umbaran (Alternate Species Traits) that repeat the description.

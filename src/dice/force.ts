@@ -1,6 +1,7 @@
 import { dialogWindow } from "../apps/window.ts";
 import { ABILITY_LABELS } from "../config/abilities.ts";
 import { actionTag } from "../config/actions.ts";
+import { ignoreNote } from "../config/automated.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { POWER_DAMAGE, type PowerDefense } from "../config/power-damage.ts";
 import { SKILL_KEYS, type SkillKey } from "../config/skills.ts";
@@ -233,7 +234,8 @@ export function powerBands(power: Item.Implementation, total: number, line?: { t
   const data = power.system as unknown as PowerData;
   const reached = bandsReached(data.bands, total);
   const html = bandsHtml(data.bands, line?.target ?? data.target, line?.notes ?? [], (b, i) => (reached.includes(i) ? "reached" : total >= b.dc ? "cleared" : "dim"));
-  return { html, reached };
+  const note = ignoreNote(power.type, power.name, data.bands.map((b) => b.text).join(" "));
+  return { html: note ? `${html}<p class="hint">${note}</p>` : html, reached };
 }
 
 function bandsHtml(bands: readonly Band[], target: string, notes: readonly string[], mark: (band: Band, index: number) => string): string {

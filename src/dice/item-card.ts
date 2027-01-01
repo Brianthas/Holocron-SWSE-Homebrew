@@ -1,3 +1,4 @@
+import { ignoreNote } from "../config/automated.ts";
 import { LIGHTSABER_DEFENSE, useLightsaberDefense } from "../effects/lightsaber-defense.ts";
 import { armorPost } from "../sheets/armor-info.ts";
 import { nameWithChoice } from "../sheets/choice.ts";
@@ -23,10 +24,11 @@ export async function useAbility(actor: Actor.Implementation, item: Item.Impleme
 /** Send to chat, and the card of a Use: posts an item's name, action and text to chat, spoken by the character. */
 export async function postItem(actor: Actor.Implementation, item: Item.Implementation): Promise<ChatMessage.Implementation | null> {
   const data = item.system as { description?: string; action?: string };
+  const note = ignoreNote(item.type, item.name, data.description ?? "");
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     flavor: `${escape(nameWithChoice(item))}${data.action ? ` (${escape(data.action)})` : ""}`,
-    content: `<div class="card-title"><h4>${escape(nameWithChoice(item))}</h4><div class="tags">${data.action ? tagHtml(data.action) : ""}</div></div><div class="holocron-item">${POSTS[item.type]?.(item, actor) ?? data.description ?? ""}</div>`,
+    content: `<div class="card-title"><h4>${escape(nameWithChoice(item))}</h4><div class="tags">${data.action ? tagHtml(data.action) : ""}</div></div><div class="holocron-item">${POSTS[item.type]?.(item, actor) ?? data.description ?? ""}${note ? `<p class="hint">${note}</p>` : ""}</div>`,
     flags: { holocron: { item: { uuid: item.uuid }, art: item.img } },
   } as never, chatMode());
   return (message as ChatMessage.Implementation | undefined) ?? null;

@@ -24,7 +24,7 @@
       },
       {
         "name": "Bellow",
-        "description": "<p>As a Standard Action, a being can release an incredible Bellow. The being makes a special attack roll (1d20 + its Character Level) and compares the result to the Fortitude Defense of all creatures and unattended objects in a 6-Square Cone. A successful hit deals 3d6 points of Sonic damage; if the attack misses, the target takes half damage instead.</p><p>Each use of this ability moves the being -1 step along the Condition Track.</p><p>A being can choose to add more dice (d6s) to the damage it deals with its Bellow, but each additional 1d6 of damage moves the being another -1 step along the Condition Track.</p>"
+        "description": "<p>As a Standard Action, a being can release an incredible Bellow. The being makes a special attack roll (1d20 + its Character Level) and compares the result to the Fortitude Defense of all creatures and unattended objects in a 6-Square Cone. A successful hit deals 3d6 points of Sonic damage; if the attack misses, the target takes half damage instead.</p>"
       },
       {
         "name": "Survival Instinct",

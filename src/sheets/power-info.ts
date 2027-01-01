@@ -1,4 +1,4 @@
-import { automatedFor } from "../config/automated.ts";
+import { systemNote } from "../config/automated.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { targetLine } from "../dice/force.ts";
 import type { Band } from "../rules/force.ts";
@@ -18,12 +18,13 @@ export async function powerInfo(item: Item.Implementation, owner: Actor.Implemen
   const d = item.system as unknown as PowerFields;
   const { line, used } = targetLine(item, owner);
   return {
-    uses: Boolean(d.action || line), action: d.action, target: line, techniques: used.join(", "), bands: d.bands, automated: automatedFor(item.type, item.name),
+    uses: Boolean(d.action || line), action: d.action, target: line, techniques: used.join(", "), bands: d.bands, automated: systemNote(item.type, item.name, d.description),
     text: await enrich(powerText(d.description, { ...d, descriptors: d.descriptors.map((k) => FORCE_DESCRIPTORS[k]) }), item),
   };
 }
 
 /** A technique's or secret's text, for the same template. */
 export async function featureInfo(item: Item.Implementation) {
-  return { automated: automatedFor(item.type, item.name), text: await enrich((item.system as { description?: string }).description ?? "", item) };
+  const text = (item.system as { description?: string }).description ?? "";
+  return { automated: systemNote(item.type, item.name, text), text: await enrich(text, item) };
 }

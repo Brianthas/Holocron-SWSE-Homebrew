@@ -189,6 +189,10 @@ export const PRINTED_TEXT: Record<string, { text: string; source: string }> = {
   "Givin: Vacuum Immunity": { text: "<p>Beings are immune to the effects of Vacuum, and to the effects of inhaled chemicals and Poisons.</p>", source: "Galaxy of Intrigue, page 14, Unique Physiology" },
   "Hutt: Force Resistance": { text: "<p>Beings gain a +5 Species bonus to their Will Defense against any Use the Force check.</p>", source: "Core Rulebook, page 285" },
   "Hutt: Supreme Stability": { text: "<p>A being can't be tripped or knocked Prone.</p>", source: "Core Rulebook, page 285" },
+  "Ithorian: Bellow": {
+    text: "<p>As a Standard Action, a being can release an incredible Bellow. The being makes a special attack roll (1d20 + its Character Level) and compares the result to the Fortitude Defense of all creatures and unattended objects in a 6-Square Cone. A successful hit deals 3d6 points of Sonic damage; if the attack misses, the target takes half damage instead.</p>",
+    source: "rulings.md, Character creation: no Condition Track cost and no extra dice",
+  },
   "Kaminoan: Resilient": { text: "<p>Beings gain a +2 Species bonus to their Fortitude Defense.</p>", source: "Clone Wars, page 14, Resistant" },
   "Nautolan: Pheromonal Sensor": { text: "<p>A being can reroll any Perception check made to Sense Deception or Sense Influence, but the result of the reroll must be accepted, even if it is worse. Underwater, it can take the better of the two rolls instead.</p>", source: "Clone Wars, page 15" },
   "Ryn: Connections": { text: "<p>Whenever a being makes a Gather Information check to Learn Secret Information, it can forgo the credit cost. If this check fails, the being can try again, but must spend the credits as normal.</p>", source: "Scum and Villainy, page 11" },

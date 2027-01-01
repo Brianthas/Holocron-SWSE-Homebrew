@@ -6,6 +6,7 @@
  */
 const OLD_TRAIT_TEXT: Record<string, RegExp> = {
   "Able Healers": /\bOR Once per encounter/,
+  "Bellow": /along the Condition Track/,
   "Beastly Traits": /gains two Beastly Traits/,
   "Bonus Trained Skill (Use Computer)": /chooses one additional Trained Skill/,
   "Conditional Bonus Feat (Skill Focus (Mechanics))": /as a bonus feat\.$/,

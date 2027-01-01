@@ -1,4 +1,4 @@
-/* global game, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
+/* global game, document, Actor, Event, MouseEvent, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // The window of a species, class, droid system and Force technique, secret or regimen, opened from the compendium; a droid system's row on the Inventory tab, Send to chat, and its window's edit view; and the compendium browser's rows, which open to the same lines.
 // pack-docs: droid-systems/translator-unit, droid-systems/vocabulator, species/bothan
 
@@ -176,6 +176,49 @@ check("in the compendium browser a row opens to the same lines, with nothing on 
   seen.droid.facts.Type === "Translator Units" && seen.armor.facts["Reflex Defense"] === "+4 in place of Dexterity" && seen.equipment.facts["Unarmed attacks"] === "+1 die, Energy damage" && seen.power.blocks === "using,bands,text" && seen.secret.blocks === "text"
   && seen.feat.blocks === "adds,prerequisites,text" && seen.species.blocks.startsWith("facts,") && seen.species.blocks.endsWith("traits,text") && Object.values(seen).every((s) => s.live === 0) && found === "1 Force power", { ...seen, found });
 browser().querySelector('[data-action="close"]')?.click();
+
+// A text that names the Condition Track says to ignore that part, in its window and on its card (rulings.md, Combat).
+{
+  const TRACK = "There is no Condition Track: ignore that part.", NOTHING = "Does nothing: there is no Condition Track.";
+  const documentOf = async (packName, name) => { const pack = game.packs.get(`holocron.${packName}`); return pack.getDocument(pack.index.getName(name)._id); };
+  const notes = async (packName, name) => {
+    const { sheet } = await documentOf(packName, name);
+    await sheet.render({ force: true });
+    await until(() => sheet.element?.querySelector(".feat-info"));
+    const root = sheet.element;
+    const read = { says: squash(block(root, "automated")?.querySelector(".text")) ?? "", traits: Object.fromEntries([...block(root, "traits")?.querySelectorAll(".text") ?? []].filter((t) => t.querySelector(".hint")).map((t) => [squash(t.querySelector("b")), squash(t.querySelector(".hint"))])) };
+    await sheet.close();
+    return read;
+  };
+  const items = {};
+  for (const [packName, name] of [["talents", "Bolster Ally"], ["force-powers", "Combustion"], ["force-powers", "Morichro"], ["droid-systems", "Audio-Radial Stunner"], ["equipment", "Medisensor"], ["force-techniques", "Improved Cryokinesis"], ["feats", "Slammer"], ["feats", "Toughness"]]) items[name] = (await notes(packName, name)).says;
+  check("windows: a part to ignore, nothing left, a Persistent Condition, and no note on Toughness", items["Bolster Ally"] === TRACK && items.Combustion === TRACK && items.Medisensor === TRACK && items["Improved Cryokinesis"] === TRACK
+    && items.Morichro === NOTHING && items["Audio-Radial Stunner"] === NOTHING && items.Slammer === "There are no Persistent Conditions: ignore that part." && items.Toughness === "", items);
+  const kinds = { wookiee: await notes("species", "Wookiee"), falleen: await notes("species", "Falleen"), ithorian: await notes("species", "Ithorian") };
+  check("species: the Wookiee's Rage has a part to ignore, the Falleen's Pheromones nothing left, the Ithorian's Bellow no note",
+    JSON.stringify(kinds.wookiee.traits) === JSON.stringify({ Rage: TRACK }) && JSON.stringify(kinds.falleen.traits) === JSON.stringify({ Pheromones: NOTHING }) && !Object.keys(kinds.ithorian.traits).length, kinds);
+
+  const copies = [];
+  for (const [packName, name] of [["talents", "Bolster Ally"], ["feats", "Toughness"], ["force-powers", "Force Lightning"]]) copies.push((await documentOf(packName, name)).toObject());
+  const user = await Actor.create({ name: "Record Sheet Probe Notes", type: "character", flags: { holocron: { recordSheetFixture: true } }, items: copies });
+  await user.sheet.render({ force: true });
+  const posted = async (name, action) => {
+    const made = once("createChatMessage");
+    user.sheet.element.querySelector(`[data-item-id="${user.items.getName(name).id}"] [data-action="${action}"], [data-action="${action}"][data-item-id="${user.items.getName(name).id}"]`)
+      .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: true }));
+    const message = await made;
+    const card = document.createElement("div");
+    card.innerHTML = message.content;
+    const read = [...card.querySelectorAll(".hint")].map(squash).filter((t) => /Condition/.test(t));
+    await message.delete();
+    return read.join("|");
+  };
+  const cards = { talent: await posted("Bolster Ally", "useItem"), feat: await posted("Toughness", "useItem"), sent: await posted("Force Lightning", "useItem"), rolled: await posted("Force Lightning", "rollPower") };
+  await user.sheet.close();
+  const rolledNames = /Condition Track/i.test(user.items.getName("Force Lightning").system.bands.map((b) => b.text).join(" "));
+  check("cards: Bolster Ally and Force Lightning sent to chat have the note once, Toughness none; a rolled power has it when its DC table names the track",
+    cards.talent === TRACK && cards.feat === "" && cards.sent === TRACK && cards.rolled === (rolledNames ? TRACK : ""), { ...cards, rolledNames });
+}
 
 await actor.sheet.close();
 document.activeElement?.blur();

@@ -80,6 +80,12 @@ describe("species traits", () => {
     expect(full("Republic Clone").system.traits.find((t) => t.name === "Disable Attribute Modification")?.description).toBe("<p>Does nothing: every character is built with 25 point buy.</p>");
     expect(species.filter((s) => /have set Attribute Arrays/.test(JSON.stringify(s.system))).map((s) => s.name)).toEqual([]);
   });
+  it("an Ithorian's Bellow has no cost and no extra dice, on an old copy too", () => {
+    const now = full("Ithorian").system.traits;
+    expect(now.find((t) => t.name === "Bellow")?.description).toMatch(/3d6 points of Sonic damage; if the attack misses, the target takes half damage instead\.<\/p>$/);
+    const old = now.map((t) => (t.name === "Bellow" ? { ...t, description: "<p>Each use of this ability moves the being -1 step along the Condition Track.</p>" } : t));
+    expect(printedTraits("Ithorian", old, now)).toEqual({ traits: now, changed: ["Bellow"], dropped: [] });
+  });
   it("ten traits no book gives, or that repeat another, are gone, and what the book gives in their place stays", () => {
     const names = (name: string) => full(name).system.traits.map((t) => t.name);
     expect(Object.entries(DROPPED_TRAITS).filter(([name, { trait }]) => names(name).includes(trait))).toEqual([]);

@@ -12,11 +12,13 @@ const noTrack = (...names: string[]) => Object.fromEntries(names.map((name) => [
 /**
  * What the system does for a feat or talent beyond the bonuses it carries, in words for its window
  * (mockup 4, "What the system does"). Each is code that looks for the name; the file is beside it. A
- * feat or talent missing here and carrying no bonus is played from its text. A Force power, technique or
- * secret is here only when it does nothing.
+ * feat or talent missing here and carrying no bonus is played from its text. A Force power, technique,
+ * secret, droid system or species trait is here only when it does nothing.
  */
-export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature", Record<string, string>> = {
-  forcePower: noTrack("Force Stun", "Malacia"),
+export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "droidSystem" | "trait", Record<string, string>> = {
+  forcePower: noTrack("Force Stun", "Malacia", "Morichro"),
+  droidSystem: noTrack("Audio-Radial Stunner"),
+  trait: noTrack("Pacifism", "Pheromones", "Poison (Species)", "Resilience", "Unsettling"),
   feature: {
     ...noTrack("Debilitating Power", "Improved Malacia", "Unconditional Power"),
     "Improved Ionize": "Does nothing: Ion damage is not halved.",
@@ -46,7 +48,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature", Rec
     "Weapon Proficiency": "Removes the -5 to attacks with the weapon group it was taken for.",
   },
   talent: {
-    ...noTrack("Adept Negotiator", "Bando Gora Surge", "Battlefield Remedy", "Crippling Hit", "Crushing Power", "Dark Preservation", "Dastardly Strike", "Debilitating Shot",
+    ...noTrack("Adept Negotiator", "Bando Gora Surge", "Battlefield Remedy", "Crippling Hit", "Crushing Power", "Dark Dream", "Dark Preservation", "Dastardly Strike", "Debilitating Shot",
       "Dull the Pain", "Durable", "Fear Me", "Focus Terror", "Force Crush", "Hardiness", "Hold Steady", "Hunter's Mark", "Improved Stunning Strike", "Indomitable", "Inspire Zeal",
       "Keep it Together", "Lingering Debilitation", "Maintain Focus", "Master Mender", "Master Negotiator", "Mettle", "Regroup", "Relentless", "Resilience", "Resist Enervation",
       "Retaliation", "Retribution", "Rising Panic", "Set for Stun", "Sickening Blast", "Slowing Shot", "Slowing Stun", "Soft Reset", "Soothe", "Stunning Strike", "System Hit",
@@ -91,3 +93,14 @@ export const automatedFor = (type: string, name: string): string => (AUTOMATED a
 
 /** Whether nothing is left of an item under these rules: the compendium browser marks it. */
 export const doesNothing = (type: string, name: string): boolean => automatedFor(type, name).startsWith("Does nothing");
+
+/** What to ignore in an item's or trait's text, for a chat card: all of it, its part about the Condition Track, or blank. */
+export function ignoreNote(type: string, name: string, text: string): string {
+  if (doesNothing(type, name)) return automatedFor(type, name);
+  if (/Condition Track/i.test(text)) return "There is no Condition Track: ignore that part.";
+  return /Persistent Condition/i.test(text) ? "There are no Persistent Conditions: ignore that part." : "";
+}
+
+/** What the system does for an item and what to ignore in its text, for its window. */
+export const systemNote = (type: string, name: string, text: string): string =>
+  [...new Set([automatedFor(type, name), ignoreNote(type, name, text)])].filter(Boolean).join(" ");

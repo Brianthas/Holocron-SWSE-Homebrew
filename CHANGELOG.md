@@ -26,6 +26,10 @@
 - Rakata, Ssi-Ruuk and Yuuzhan Vong can take Force Sensitivity, make Use the Force checks and gain Force Points, as anyone can.
   Force Blind does nothing. Force Immunity still makes a Yuuzhan Vong immune to Force effects against Will.
 - A Republic Clone's Disable Attribute Modification does nothing: it is built with point buy, as every character is.
+- An item or species trait whose text names the Condition Track or a Persistent Condition says to ignore that part, in its window and
+  on its chat card. Audio-Radial Stunner, Morichro, Dark Dream, and the species traits Pacifism, Pheromones, Poison, Resilience and
+  Unsettling say they do nothing.
+- The Ithorian's Bellow is 3d6 Sonic damage, half on a miss, with no cost and no extra dice.
 - Ten species traits that no book gives, or that repeat another trait, are gone, from characters too unless the text was changed by
   hand:
   - Mrlssi: Bonus Trained Skill. Scholarly Inclination, one Knowledge skill, now counts toward the trained skills in its place.

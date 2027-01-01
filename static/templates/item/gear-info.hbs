@@ -23,7 +23,7 @@
   {{#if traits.length}}
   <section class="block" data-block="traits">
     <div class="section-head"><h3>Traits</h3></div>
-    {{#each traits}}<div class="text"><b>{{name}}</b>{{{text}}}</div>{{/each}}
+    {{#each traits}}<div class="text"><b>{{name}}</b>{{{text}}}{{#if note}}<p class="hint">{{note}}</p>{{/if}}</div>{{/each}}
   </section>
   {{/if}}
   {{#if text}}
