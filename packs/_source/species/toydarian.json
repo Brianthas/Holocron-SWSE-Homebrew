@@ -16,11 +16,11 @@
     "traits": [
       {
         "name": "Force Resistance",
-        "description": "<p>Beings receive a +5 bonus to their&nbsp;Will Defense&nbsp;against any use of the&nbsp;Use the Force&nbsp;skill.</p>"
+        "description": "<p>Beings gain a +5 Species bonus to their Will Defense against any Use the Force check with the Mind-Affecting descriptor.</p>"
       },
       {
         "name": "Flight",
-        "description": "<p>Beings are capable of flight, but cannot do so if they are carrying a Heavy Load.</p>"
+        "description": "<p>Beings are capable of flight, up to 2 squares off the ground, but cannot do so if they are carrying a Heavy Load.</p>"
       },
       {
         "name": "Hovering",
@@ -52,8 +52,8 @@
             "type": "bonus",
             "value": 5,
             "phase": "derived",
-            "bonusType": "",
-            "condition": "against any use of the Use the Force skill"
+            "bonusType": "species",
+            "condition": "against any Use the Force check with the Mind-Affecting descriptor"
           }
         ]
       },

@@ -20,7 +20,7 @@
       },
       {
         "name": "Force Resistance",
-        "description": "<p>Beings receive a +5 bonus to their&nbsp;Will Defense&nbsp;against any use of the&nbsp;Use the Force&nbsp;skill.</p>"
+        "description": "<p>Beings gain a +5 Species bonus to their Fortitude Defense against any Use the Force check and a +5 Species bonus to their Will Defense against any Use the Force check.</p>"
       },
       {
         "name": "Environmental Adaptation",
@@ -40,12 +40,20 @@
       "system": {
         "changes": [
           {
+            "key": "defense.fortitude",
+            "type": "bonus",
+            "value": 5,
+            "phase": "derived",
+            "bonusType": "species",
+            "condition": "against any Use the Force check"
+          },
+          {
             "key": "defense.will",
             "type": "bonus",
             "value": 5,
             "phase": "derived",
-            "bonusType": "",
-            "condition": "against any use of the Use the Force skill"
+            "bonusType": "species",
+            "condition": "against any Use the Force check"
           }
         ]
       },

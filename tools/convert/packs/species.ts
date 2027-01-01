@@ -13,7 +13,7 @@ import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { languageOf } from "../species-languages.ts";
 import { convertDegree } from "./droid-degrees.ts";
-import { bonusFeat, conditionalFocus, FEATS_BESIDE, FOCUS_PICKS, PRINTED_NAMES, PRINTED_TEXT, traitChanges } from "./traits.ts";
+import { ADDED_TRAITS, asPrinted, bonusFeat, conditionalFocus, FEATS_BESIDE, FOCUS_PICKS, PRINTED_NAMES, PRINTED_TEXT, traitChanges } from "./traits.ts";
 
 const PACK = "species";
 
@@ -115,7 +115,10 @@ export function convertSpecies(report: Report): OutputDoc[] {
       const focus = conditionalFocus(link.name);
       const free = bonusFeat(link.name);
       if (free?.feat) feats.push(free.feat);
-      const description = PRINTED_TEXT[`${doc.name}: ${link.name}`]?.text || free?.text || (traitDoc ? traitText(link.name, cleanDescription(String(traitDoc.system["description"] ?? "")).html) : "") || focus?.text || PRINTED_TEXT[link.name]?.text || "";
+      const of = `${doc.name}: ${link.name}`;
+      const forkText = asPrinted(of, traitDoc ? traitText(link.name, cleanDescription(String(traitDoc.system["description"] ?? "")).html) : "");
+      if (forkText === null) report.problem(PACK, doc, `trait "${link.name}" no longer has the phrase the book prints otherwise`);
+      const description = PRINTED_TEXT[of]?.text || free?.text || forkText || focus?.text || PRINTED_TEXT[link.name]?.text || "";
       if (description.includes("#payload#")) report.problem(PACK, doc, `trait "${link.name}" has no value for its text`);
       if (!traitDoc) report.note("traits with no trait document (name only)", `${doc.name}: ${link.name}`);
       // A trait named for the species holds its flavour text; kept only if the description lacks it.
@@ -131,6 +134,7 @@ export function convertSpecies(report: Report): OutputDoc[] {
       const either = `<p>A being can take either ${feats.map((f) => f.name).join(" or ")} as a bonus feat.</p>`;
       for (const t of traits) if (bonusFeat(t.name)?.feat) t.description = either;
     }
+    for (const { name, description } of ADDED_TRAITS[doc.name] ?? []) traits.push({ name, description });
     const picks = FOCUS_PICKS[doc.name];
     if (picks) {
       traits.push({ name: picks.trait, description: picks.text });

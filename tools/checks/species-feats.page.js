@@ -12,6 +12,8 @@
 //   one, since the 5 counts once. Human in its place: the pick stays, 36.
 //   Draethos: Weapon Proficiency (Advanced Melee). Tof: Rapid Shot or Rapid Strike, asked; Cancel adds nothing.
 //   Arkanian Offshoot: Skill Focus in one of five skills, asked; 5 + 5 trained in it, 0 in it untrained.
+//   Vultan: the same in one of the five Knowledge skills. Stereb: 5 trained in Mechanics, its Skill Focus listed as a condition.
+//   Shard: Use Computer trained at 5, with no skill marked by hand. Kaminoan: Fortitude 2 over a Bothan's.
 //   Sorcerer of Rhand: Force Sensitivity and Force Training, both; Human takes the second away again.
 //   Skakoan on a character whose level 1 pick was Armor Proficiency: one Armor Proficiency, its pick free.
 //   Felucian then Human on a Jedi: Force Sensitivity stays, since it is the Jedi's starting feat.
@@ -117,12 +119,12 @@ const five = [...first.querySelectorAll("option")].map((o) => o.textContent.trim
 first.querySelector('button[data-action="cancel"]').click();
 await until(() => !dialog(), "the dialog to close");
 const none = speciesOf(offshoot);
-const pick = async (actor, name) => {
-  drop(actor, "Arkanian Offshoot");
-  const box = await until(dialog, "the Offshoot's dialog again");
+const pick = async (actor, name, species = "Arkanian Offshoot") => {
+  drop(actor, species);
+  const box = await until(dialog, `${species}'s dialog`);
   box.querySelector("select").value = name;
   box.querySelector('button[data-action="ok"]').click();
-  await until(() => speciesOf(actor) === "Arkanian Offshoot" && !dialog(), "the Offshoot");
+  await until(() => speciesOf(actor) === species && !dialog(), species);
   await actor.sheet.render();
 };
 await pick(offshoot, "Skill Focus (Pilot)");
@@ -132,6 +134,21 @@ const ofFocus = (a) => a.items.find((i) => i.type === "species").effects.map((e)
 check("Arkanian Offshoot asks for one of five skills; Cancel adds nothing; Pilot is 10 trained, 0 untrained, and Mechanics gets nothing",
   five.join() === "Endurance,Mechanics,Pilot,Survival,Treat Injury".split(",").map((s) => `Skill Focus (${s})`).join() && !none && ofFocus(offshoot) === "Skill Focus (Pilot)"
   && skill(offshoot, "pilot") === 10 && skill(untrained, "pilot") === 0 && skill(offshoot, "mechanics") === 0, { five, none, focus: ofFocus(offshoot), pilot: shown(offshoot, "pilot"), untrained: shown(untrained, "pilot"), mechanics: shown(offshoot, "mechanics") });
+
+const vultan = await character("Species Feat Vultan", { skills: { knowledgeTactics: true } });
+await pick(vultan, "Skill Focus (Knowledge (Tactics))", "Vultan");
+check("Vultan asks for a Knowledge skill; Tactics is 10 trained and the other four get nothing", skill(vultan, "knowledgeTactics") === 10 && skill(vultan, "knowledgeSciences") === 0 && ofFocus(vultan) === "Skill Focus (Knowledge (Tactics))", { focus: ofFocus(vultan), tactics: shown(vultan, "knowledgeTactics") });
+
+const stereb = await character("Species Feat Stereb", { skills: { mechanics: true } });
+await take(stereb, "Stereb");
+const shard = await character("Species Feat Shard");
+await take(shard, "Shard");
+const kaminoan = await character("Species Feat Kaminoan");
+await take(kaminoan, "Kaminoan");
+const fort = (a) => a.system.defenses.fortitude.total;
+check("Stereb: Mechanics 5 trained, without its Skill Focus for stone; Shard: Use Computer trained, 5, with none marked; Kaminoan: Fortitude 2 more than a Bothan",
+  skill(stereb, "mechanics") === 5 && skill(shard, "useComputer") === 5 && shard.system.trainedSkillsMarked === 0 && fort(kaminoan) - fort(plain) === 2,
+  { stereb: shown(stereb, "mechanics"), shard: shown(shard, "useComputer"), kaminoan: fort(kaminoan), bothan: fort(plain) });
 
 const rhand = await character("Species Feat Rhand");
 await take(rhand, "Sorcerer of Rhand", () => featsOf(rhand).length === 2);

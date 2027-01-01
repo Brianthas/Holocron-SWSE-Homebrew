@@ -24,7 +24,7 @@
       },
       {
         "name": "Able Healers",
-        "description": "<p>Whenever a being restores Hit Points to another character by any means, or Aids Another who is doing so, the target regains an additional 5 Hit Points.</p><p><b>OR</b></p><p>Once per encounter as a Swift Action, the being can grant an adjacent ally Bonus Hit Points equal to 10 + the being's Character Level, which last until the end of the encounter.</p>"
+        "description": "<p>Whenever a being restores Hit Points to another character by any means, or Aids Another who is doing so, the target regains an additional 5 Hit Points.</p><p>Additionally, once per encounter as a Swift Action, the being can grant an adjacent ally Bonus Hit Points equal to 10 + the being's Character Level, which last until the end of the encounter.</p>"
       },
       {
         "name": "Swimming",

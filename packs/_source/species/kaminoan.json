@@ -20,7 +20,7 @@
       },
       {
         "name": "Resilient",
-        "description": "<p>Beings gain a +1 Species bonus to their Fortitude Defense.</p>"
+        "description": "<p>Beings gain a +2 Species bonus to their Fortitude Defense.</p>"
       }
     ]
   },
@@ -61,7 +61,7 @@
           {
             "key": "defense.fortitude",
             "type": "bonus",
-            "value": 1,
+            "value": 2,
             "phase": "derived",
             "bonusType": "species",
             "condition": ""

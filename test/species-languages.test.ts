@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { printedTraits } from "../src/rules/trait-text.ts";
 import { SPECIES_LANGUAGES } from "../tools/convert/species-languages.ts";
 
 const dir = new URL("../packs/_source/species/", import.meta.url);
@@ -35,5 +36,38 @@ describe("species traits", () => {
     const { traits } = species.find((s) => s.name === "Arkanian Offshoot")!.system as unknown as { traits: { name: string; description: string }[] };
     expect(traits.find((x) => x.name === "Determination")?.description).toMatch(/reroll one failed Skill Check with a Trained Skill/);
     expect(species.filter((s) => /after rolling a natural 1\b/i.test(JSON.stringify(s.system))).map((s) => s.name)).toEqual([]);
+  });
+  type Full = { name: string; system: { traits: { name: string; description: string }[] }; effects: { name: string; system: { changes: { type: string; key: string; value: unknown; bonusType: string; condition: string }[] } }[] };
+  const full = (name: string) => species.find((s) => s.name === name) as unknown as Full;
+  const changes = (name: string) => full(name).effects.flatMap((e) => e.system.changes.map((c) => `${e.name}: ${c.key} ${c.value} ${c.bonusType}|${c.condition}`));
+  it("the book's Defense bonuses stand over the fork's", () => {
+    expect(changes("Kaminoan")).toContain("Resilient: defense.fortitude 2 species|");
+    expect(changes("Amani")).toContain("Resilient: defense.fortitude 1 species|");
+    expect(changes("Dashade").slice(0, 2)).toEqual(["fortitude", "will"].map((d) => `Force Resistance: defense.${d} 5 species|against any Use the Force check`));
+    expect(changes("Hutt")).toEqual(["Force Resistance: defense.will 5 species|against any Use the Force check"]);
+    expect(changes("Toydarian")).toContain("Force Resistance: defense.will 5 species|against any Use the Force check with the Mind-Affecting descriptor");
+  });
+  it("Stereb's Skill Focus counts only with stone, and every other species' counts always", () => {
+    expect(changes("Stereb")).toContain("Skill Focus (Mechanics): skill.mechanics 5 competence|when working with stone, if trained in it");
+    expect(changes("Talz")).toEqual(["Skill Focus (Mechanics): skill.focus mechanics |"]);
+  });
+  it("Shard is trained in Use Computer, and Vultan carries a Skill Focus for each Knowledge skill to pick from", () => {
+    expect(changes("Shard")).toEqual(["Bonus Trained Skill (Use Computer): skill.trained useComputer |"]);
+    expect(full("Vultan").effects.map((e) => e.name)).toEqual(["Bureaucracy", "Galactic Lore", "Sciences", "Tactics", "Technology"].map((k) => `Skill Focus (Knowledge (${k}))`));
+  });
+  it("no species' natural weapons name every damage type", () => {
+    const natural = species.flatMap((s) => (s as unknown as Full).system.traits.filter((t) => t.name === "Natural Weapons").map((t) => t.description));
+    expect(natural.length).toBe(13);
+    expect(natural.filter((d) => d.includes("Bludgeoning/Piercing"))).toEqual([]);
+  });
+  it("an old copy takes the book's text and a trait it lacked; one rewritten by hand, and one the book agrees with, stay", () => {
+    const was = { name: "Resilient", description: "<p>Beings gain a +1 Species bonus to their Fortitude Defense.</p>" };
+    const own = { name: "Resilient", description: "<p>Ours: +3 to Fortitude.</p>" };
+    const traits = (name: string) => full(name).system.traits;
+    expect(printedTraits("Kaminoan", [was], traits("Kaminoan"))).toEqual({ traits: [traits("Kaminoan").find((t) => t.name === "Resilient")], changed: ["Resilient"] });
+    expect(printedTraits("Kaminoan", [own], traits("Kaminoan"))).toEqual({ traits: [own], changed: [] });
+    expect(printedTraits("Amani", [was], traits("Amani"))).toEqual({ traits: [was], changed: [] });
+    expect(printedTraits("Rakata", traits("Rakata").slice(0, -1), traits("Rakata"))).toEqual({ traits: traits("Rakata"), changed: ["Conditional Bonus Feat (Weapon Focus)"] });
+    expect(printedTraits("Rakata", traits("Rakata"), traits("Rakata")).changed).toEqual([]);
   });
 });

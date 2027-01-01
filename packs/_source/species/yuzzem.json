@@ -16,11 +16,11 @@
     "traits": [
       {
         "name": "Expert Climber",
-        "description": "<p>A being may choose to&nbsp;Take 10&nbsp;on&nbsp;Climb&nbsp;checks even when distracted or threatened.</p>"
+        "description": "<p>A being can reroll Climb checks, but the result of the reroll must be accepted, even if it is worse.</p>"
       },
       {
         "name": "Natural Weapons",
-        "description": "<p>A being has Natural Weapons, in some form or another. When a being makes an Unarmed attack, it may choose to use its Natural Weapons, dealing 1d6 points of damage (Bludgeoning/Piercing/Slashing) with that attack, instead of normal Unarmed damage. Beings are always considered armed with their Natural Weapons.</p>"
+        "description": "<p>When a being makes an Unarmed attack, it may choose to use its Natural Weapons, dealing 1d8 piercing (bite) or slashing (claws) instead of normal Unarmed damage. Beings are always considered armed with their Natural Weapons.</p>"
       },
       {
         "name": "Scent",

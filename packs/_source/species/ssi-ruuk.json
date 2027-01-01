@@ -16,7 +16,7 @@
     "traits": [
       {
         "name": "Silver Tongued",
-        "description": "<p>A being may choose to reroll any&nbsp;Persuasion&nbsp;check, keeping the better of the two results.</p>"
+        "description": "<p>Within 6 squares of a target in the same room or open area, a being can reroll Persuasion checks against that target, keeping the better of the two results.</p>"
       },
       {
         "name": "Natural Armor (+2)",

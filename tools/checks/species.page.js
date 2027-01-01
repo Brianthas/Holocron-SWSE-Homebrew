@@ -71,7 +71,7 @@ check("Jawa: Small, STR 8, DEX 12, Reflex 13", expect(jawa, "small", "8", "12", 
 const hutt = await read(await character("Species Hutt", "hutt"));
 check("Hutt: Large, STR 12, DEX 8, Reflex 9", expect(hutt, "large", "12", "8", "9"), hutt);
 check("Hutt: Force Resistance is listed with its condition and not added: Will 11",
-  hutt.will === "11" && hutt.willTip.includes("Force Resistance: against any use of the Use the Force skill"), { will: hutt.will, willTip: hutt.willTip });
+  hutt.will === "11" && hutt.willTip.includes("Force Resistance: against any Use the Force check<"), { will: hutt.will, willTip: hutt.willTip });
 const unchosen = await read(await character("Species Killik Unchosen", "killik"));
 check("Killik with no size chosen: the sheet says so", unchosen.problems.some((p) => p.includes("Killik") && p.includes("no size has been chosen")), unchosen);
 const large = await read(await character("Species Killik Large", "killik", "large"));
@@ -86,7 +86,7 @@ check("Bothan: Iron Will +2 Species, Will 13, named in the tooltip; INT 16 under
 const balosar = await read(await character("Species Balosar", "balosar"));
 check("Balosar: Toxic Resistance and Mental Fortitude listed with their conditions, Fortitude and Will 11",
   balosar.fortitude === "11" && balosar.will === "11"
-  && balosar.fortitudeTip.includes("Toxic Resistance: against Poisons and Toxic Atmospheres") && balosar.willTip.includes("Mental Fortitude: against Deception and Persuasion checks"),
+  && balosar.fortitudeTip.includes("Toxic Resistance: against Poisons<") && balosar.willTip.includes("Mental Fortitude: against Deception and Persuasion checks"),
   { fortitude: balosar.fortitude, will: balosar.will, fortitudeTip: balosar.fortitudeTip, willTip: balosar.willTip });
 const taung = await read(await character("Species Taung", "taung"));
 check("Taung: Superior Defenses +1, Fortitude 12, Will 12", taung.fortitude === "12" && taung.will === "12", { fortitude: taung.fortitude, will: taung.will });

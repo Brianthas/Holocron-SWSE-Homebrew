@@ -16,7 +16,7 @@
     "traits": [
       {
         "name": "Frightening Visage",
-        "description": "<p>A being may choose to reroll any Persuasion check made to Intimidate, keeping the better of the two results.</p>"
+        "description": "<p>Clad in its traditional masks and garments, a being can reroll a failed Persuasion check made to Intimidate, keeping the better of the two results. It counts as Trained in Persuasion for that check.</p>"
       },
       {
         "name": "Bioknowledge",

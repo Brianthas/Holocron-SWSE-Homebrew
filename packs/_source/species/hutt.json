@@ -20,11 +20,11 @@
       },
       {
         "name": "Supreme Stability",
-        "description": "<p>A being is completely immune to being knocked Prone.</p>"
+        "description": "<p>A being can't be tripped or knocked Prone.</p>"
       },
       {
         "name": "Force Resistance",
-        "description": "<p>Beings receive a +5 bonus to their&nbsp;Will Defense&nbsp;against any use of the&nbsp;Use the Force&nbsp;skill.</p>"
+        "description": "<p>Beings gain a +5 Species bonus to their Will Defense against any Use the Force check.</p>"
       }
     ]
   },
@@ -44,8 +44,8 @@
             "type": "bonus",
             "value": 5,
             "phase": "derived",
-            "bonusType": "",
-            "condition": "against any use of the Use the Force skill"
+            "bonusType": "species",
+            "condition": "against any Use the Force check"
           }
         ]
       },

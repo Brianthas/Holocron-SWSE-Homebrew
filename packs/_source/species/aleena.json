@@ -20,7 +20,7 @@
       },
       {
         "name": "Energy Surge",
-        "description": "<p>Once per encounter, a being can gain a temporary boost to quickness and reflexes. When this ability is activated as a Swift Action, a being gains a +2 bonus on Dexterity-based Skill Checks, and doubles its base speed.</p><p>The Energy Surge lasts for a number of rounds equal to the being's Constitution modifier (minimum 1 round). When the energy is expended, the being moves -1 Persistent step along the Condition Track. The penalties imposed by this condition persist until the being takes at least 10 minutes to recuperate, during which time the creature can't engage in any strenuous activity.</p>"
+        "description": "<p>Once per encounter, a being can gain a temporary boost to quickness and reflexes. When this ability is activated as a Swift Action, a being gains a +2 bonus on Dexterity-based Skill Checks, and increases its speed to 8 squares.</p><p>The Energy Surge lasts for a number of rounds equal to the being's Constitution modifier (minimum 1 round). When the energy is expended, the being moves -1 Persistent step along the Condition Track. The penalties imposed by this condition persist until the being takes at least 10 minutes to recuperate, during which time the creature can't engage in any strenuous activity.</p>"
       }
     ]
   },

@@ -39,6 +39,18 @@ const HOUSE_TRAIT_CHANGES: Record<string, { changes: ChangeOut[]; source: string
   },
 };
 
+/** Changes of one species' trait that differ from what its name gives every other species, each with the line that says so. */
+const SPECIES_CHANGES: Record<string, { changes: ChangeOut[]; source: string }> = {
+  "Shard: Bonus Trained Skill (Use Computer)": {
+    changes: [grant("skill.trained", "useComputer")],
+    source: 'Jedi Academy Training Manual, page 79: "Shards gain Use Computer as a bonus trained skill, regardless of their class"',
+  },
+  "Stereb: Conditional Bonus Feat (Skill Focus (Mechanics))": {
+    changes: [bonus("skill.mechanics", 5, "competence", "when working with stone, if trained in it")],
+    source: 'Sword of the Empire, page 12: "this bonus applies only when the Stereb character is working with stone"',
+  },
+};
+
 /** Fork change keys a trait's effect does not carry, each with the reason. */
 const DROPPED: Record<string, string> = {
   skillReRoll: "rerolls are text until the roll dialog applies them",
@@ -94,14 +106,28 @@ export function bonusFeat(name: string): { feat?: { name: string; choice: string
 
 /**
  * Arkanian Offshoot's Skill Focus, "for one of the following skills in which they are trained" (Knights of the Old
- * Republic, page 11). The fork has it as a dialog that leaves out Treat Injury. The species carries an effect for
- * each, and the one the player picks stays (sheets/add-item.ts).
+ * Republic, page 11), and Vultan's, "for one Knowledge skill in which they are trained" (Jedi Academy Training Manual,
+ * page 107). The fork has the first as a dialog that leaves out Treat Injury, and the second not at all. The species
+ * carries an effect for each, and the one the player picks stays (sheets/add-item.ts).
  */
 export const FOCUS_PICKS: Record<string, { trait: string; skills: string[]; text: string }> = {
   "Arkanian Offshoot": {
     trait: "Conditional Bonus Feat (Skill Focus)", skills: ["Endurance", "Mechanics", "Pilot", "Survival", "Treat Injury"],
     text: "<p>A being gains Skill Focus as a bonus feat for one of these skills, while trained in it: Endurance, Mechanics, Pilot, Survival or Treat Injury.</p>",
   },
+  "Vultan": {
+    trait: "Conditional Bonus Feat (Skill Focus)", skills: SKILL_KEYS.filter((k) => k.startsWith("knowledge")).map((k) => SKILLS[k].label),
+    text: "<p>A being gains Skill Focus as a bonus feat for one Knowledge skill, while trained in it.</p>",
+  },
+};
+
+/** Traits a book prints that the fork's species lacks. */
+export const ADDED_TRAITS: Record<string, { name: string; description: string; source: string }[]> = {
+  Rakata: [{
+    name: "Conditional Bonus Feat (Weapon Focus)",
+    description: "<p>A being with Weapon Proficiency (Simple), or proficient in an exotic melee weapon, gains Weapon Focus as a bonus feat, for simple weapons or for that exotic melee weapon.</p>",
+    source: "Knights of the Old Republic, page 18",
+  }],
 };
 
 /** A feat a species gives beside its "Bonus Feat (...)" trait, under another trait's name: Dark-Infused (The Unknown Regions, page 143). */
@@ -115,8 +141,63 @@ export const PRINTED_NAMES: Record<string, Record<string, string>> = {
   Squib: { "Weapon Familiarity (Squib Tensor Rifle:Rifless)": "Weapon Familiarity (Squib Tensor Rifle:Rifles)" },
 };
 
-/** Printed text for traits the fork stores with none, each with its page. "Gand: Special Equipment" is that species' own, and stands over the fork's text. */
+/**
+ * Natural weapons as each book prints them. The fork's one text for all of them names every damage type:
+ * "1d6 points of damage (Bludgeoning/Piercing/Slashing)".
+ */
+const NATURAL_WEAPONS: Record<string, { damage: string; source: string }> = {
+  "Barabel": { damage: "1d6 slashing (claws), piercing (bite) or bludgeoning (tail)", source: "Galaxy at War, page 11" },
+  "Cathar": { damage: "1d6 slashing (claws)", source: "Knights of the Old Republic, page 12" },
+  "Ishi Tib": { damage: "1d6 piercing (beak)", source: "The Unknown Regions, page 12" },
+  "Killik": { damage: "1d6 slashing (claws)", source: "The Unknown Regions, page 131" },
+  "Lugubraa": { damage: "1d6 (barbed tentacles) or 1d4 (teeth)", source: "The Unknown Regions, page 135" },
+  "Mantellian Savrip": { damage: "1d6 slashing (claws)", source: "Threats of the Galaxy, page 117" },
+  "Nosaurian": { damage: "1d6 piercing (horns)", source: "The Force Unleashed, page 16" },
+  "Shistavanen": { damage: "1d6 slashing (claws)", source: "The Unknown Regions, page 14" },
+  "Talz": { damage: "1d6 slashing (claws)", source: "The Force Unleashed, page 16" },
+  "Trianii": { damage: "1d6 slashing (claws)", source: "Galaxy at War, page 15" },
+  "Whiphid": { damage: "1d6 slashing (claws)", source: "The Force Unleashed, page 18" },
+  "Yevetha": { damage: "1d6 slashing (claws)", source: "Galaxy at War, page 16" },
+  "Yuzzem": { damage: "1d8 piercing (bite) or slashing (claws)", source: "Galaxy at War, page 17" },
+};
+
+const STEALTH_REROLL = "<p>A being can choose to reroll any Stealth check, but the result of the reroll must be accepted, even if it is worse.</p>";
+const RADIATION = "<p>Beings gain a +5 Species bonus to their Fortitude Defense against Radiation.</p>";
+
+/**
+ * Printed text for traits, each with its page. One named for the trait alone is for a trait the fork stores with no
+ * text. "Gand: Special Equipment" is that species' own and stands over the fork's: the fork's trait texts are the
+ * wiki's, one for every species with that trait, and a book can give one species more, less or other than that.
+ */
 export const PRINTED_TEXT: Record<string, { text: string; source: string }> = {
+  ...Object.fromEntries(Object.entries(NATURAL_WEAPONS).map(([name, { damage, source }]) => [`${name}: Natural Weapons`, {
+    text: `<p>When a being makes an Unarmed attack, it may choose to use its Natural Weapons, dealing ${damage} instead of normal Unarmed damage. Beings are always considered armed with their Natural Weapons.</p>`, source,
+  }])),
+  "Balosar: Heightened Awareness": { text: "<p>While its antennapalps are extended, a being can reroll a Perception check involving sound, but must keep the second result. It can retract or extend them as a Free Action. Retracted, it passes as Human with no Deception check.</p>", source: "Scum and Villainy, page 154, Antennapalps" },
+  "Balosar: Toxic Resistance": { text: "<p>Beings gain a +5 Species bonus to their Fortitude Defense against Poisons.</p>", source: "Scum and Villainy, page 154, Poison Resistance" },
+  "Chagrian: Radiation Resistance": { text: RADIATION, source: "Clone Wars, page 159" },
+  "Codru-Ji: Skilled Grappler": { text: "<p>Beings gain a +5 Species bonus to Grab attacks.</p>", source: "Legacy Era, page 13" },
+  "Dashade: Force Resistance": { text: "<p>Beings gain a +5 Species bonus to their Fortitude Defense against any Use the Force check and a +5 Species bonus to their Will Defense against any Use the Force check.</p>", source: "Galaxy at War, page 12" },
+  "Ewok: Sneaky": { text: STEALTH_REROLL, source: "Core Rulebook, page 26" },
+  "Geonosian: Radiation Resistance": { text: RADIATION, source: "Clone Wars, page 181" },
+  "Givin: Vacuum Immunity": { text: "<p>Beings are immune to the effects of Vacuum, and to the effects of inhaled chemicals and Poisons.</p>", source: "Galaxy of Intrigue, page 14, Unique Physiology" },
+  "Hutt: Force Resistance": { text: "<p>Beings gain a +5 Species bonus to their Will Defense against any Use the Force check.</p>", source: "Core Rulebook, page 285" },
+  "Hutt: Supreme Stability": { text: "<p>A being can't be tripped or knocked Prone.</p>", source: "Core Rulebook, page 285" },
+  "Kaminoan: Resilient": { text: "<p>Beings gain a +2 Species bonus to their Fortitude Defense.</p>", source: "Clone Wars, page 14, Resistant" },
+  "Nautolan: Pheromonal Sensor": { text: "<p>A being can reroll any Perception check made to Sense Deception or Sense Influence, but the result of the reroll must be accepted, even if it is worse. Underwater, it can take the better of the two rolls instead.</p>", source: "Clone Wars, page 15" },
+  "Ryn: Connections": { text: "<p>Whenever a being makes a Gather Information check to Learn Secret Information, it can forgo the credit cost. If this check fails, the being can try again, but must spend the credits as normal.</p>", source: "Scum and Villainy, page 11" },
+  "Ryn: Musical Obfuscation": { text: "<p>When it uses its musical beak to imitate sounds or noises to convey Deceptive Information, a being can reroll the Deception check, keeping the better of the two results.</p><p>A being can also throw its voice or project sounds from its beak out to 10 squares. As a Swift Action, it can use this to Create a Diversion to Hide.</p>", source: "Scum and Villainy, page 11, Musical Beak" },
+  "Shard: Bonus Trained Skill (Use Computer)": { text: "<p>A being gains Use Computer as a bonus Trained Skill, regardless of its class.</p>", source: "Jedi Academy Training Manual, page 79" },
+  "Ssi-Ruuk: Silver Tongued": { text: "<p>Within 6 squares of a target in the same room or open area, a being can reroll Persuasion checks against that target, keeping the better of the two results.</p>", source: "The Unknown Regions, page 147, Keen Smell" },
+  "Stereb: Conditional Bonus Feat (Skill Focus (Mechanics))": { text: "<p>A being with Mechanics as a trained skill gains Skill Focus (Mechanics) as a bonus feat. Its +5 competence bonus applies only when the being is working with stone.</p>", source: "Sword of the Empire, page 12" },
+  "Tof: Fearless": { text: "<p>Once per encounter, a being can ignore one Fear-related or Mind-Affecting effect used against it. Beings also gain a +5 Species bonus to their Will Defense against attempts to Intimidate them.</p>", source: "The Unknown Regions, page 149" },
+  "Togruta: Sneaky": { text: "<p>A being can choose to reroll any Stealth check to Sneak, but the result of the reroll must be accepted, even if it is worse.</p>", source: "The Force Unleashed, page 18" },
+  "Toydarian: Flight": { text: "<p>Beings are capable of flight, up to 2 squares off the ground, but cannot do so if they are carrying a Heavy Load.</p>", source: "Scum and Villainy, page 12" },
+  "Toydarian: Force Resistance": { text: "<p>Beings gain a +5 Species bonus to their Will Defense against any Use the Force check with the Mind-Affecting descriptor.</p>", source: "Scum and Villainy, page 12" },
+  "Tusken Raider: Sneaky": { text: STEALTH_REROLL, source: "Saga Edition Conversion Guidelines, page 3" },
+  "Umbaran: Sneaky": { text: STEALTH_REROLL, source: "Galaxy of Intrigue, page 19" },
+  "Vagaari: Frightening Visage": { text: "<p>Clad in its traditional masks and garments, a being can reroll a failed Persuasion check made to Intimidate, keeping the better of the two results. It counts as Trained in Persuasion for that check.</p>", source: "The Unknown Regions, page 153" },
+  "Yuzzem: Expert Climber": { text: "<p>A being can reroll Climb checks, but the result of the reroll must be accepted, even if it is worse.</p>", source: "Galaxy at War, page 17" },
   "Arkanian Offshoot: Determination": { text: "<p>Arkanian Offshoots are particularly determined and driven. Once per encounter, an Arkanian Offshoot can reroll one failed Skill Check with a Trained Skill. This reroll can be declared after the success or failure of the roll is known. The Arkanian Offshoot must take the result of the reroll, even if it is worse.</p>", source: "Knights of the Old Republic, page 11, in Bryan's wording (2026-12-31); the fork had it only after a natural 1" },
   "Celegian: Special Equipment": { text: "<p>A being breathes cyanogen. Unless it is inside a special environment chamber, it suffocates.</p>", source: "Jedi Academy Training Manual, page 106" },
   "Defel: Special Equipment": { text: "<p>A being sees only ultraviolet light. Without an ultraviolet visor it is blind in normal light. A visor costs 2,000 credits. A being begins play with one at no cost.</p>", source: "Galaxy of Intrigue, page 12" },
@@ -135,6 +216,24 @@ export const PRINTED_TEXT: Record<string, { text: string; source: string }> = {
   "Conditional Bonus Feat (Tech Specialist)": { text: "<p>A being who has Mechanics as a trained skill gains Tech Specialist as a bonus feat.</p>", source: "The Unknown Regions, page 15, Sluissi" },
   "Extra Arms": { text: "<p>A being can hold up to four items or weapons at a time. This ability does not grant extra attacks; however, it does mean that a being can wield two two-handed weapons at a time.</p>", source: "Legacy Era, page 13, Codru-Ji" },
 };
+
+/** A phrase of the fork's text that the book prints otherwise, where the rest stands. */
+const PRINTED_PHRASES: Record<string, { was: string; now: string; source: string }> = {
+  "Aleena: Energy Surge": { was: "doubles its base speed", now: "increases its speed to 8 squares", source: "The Force Unleashed, page 13" },
+  "Caamasi: Pacifism": { was: "If this check is unsuccessful, the target is immune to the being's Pacifism for the remainder of the encounter. ", now: "", source: "The Force Unleashed, page 14" },
+  "Feeorin: Stronger by Age": { was: "to their Strength and Constitution scores", now: "to all Strength and Constitution checks", source: "Knights of the Old Republic, page 14" },
+  "Gen'Dai: Mental Instability": { was: "it takes a loss of -1 Wisdom", now: "it takes an additional loss of -1 Wisdom", source: "Clone Wars, page 11" },
+  "Selkath: Able Healers": { was: "<p><b>OR</b></p><p>Once per encounter", now: "<p>Additionally, once per encounter", source: "Knights of the Old Republic, page 19" },
+  "Shard: Droid Shell": { was: "immune to Poison, Radiation,", now: "immune to Poison, Disease, Radiation,", source: "Jedi Academy Training Manual, page 79" },
+  "Sorcerer of Rhand: Beastly Traits": { was: "gains two Beastly Traits; create these qualities (with approval from your Gamemaster), or select two", now: "gains one to three Beastly Traits; create these qualities (with approval from your Gamemaster), or select one or more", source: "The Unknown Regions, page 143, Special Qualities" },
+};
+
+/** The fork's text for a species' trait with the book's phrase in place of its own. Null when the fork's text lacks the phrase. */
+export function asPrinted(trait: string, html: string): string | null {
+  const phrase = PRINTED_PHRASES[trait];
+  if (!phrase) return html;
+  return html.includes(phrase.was) ? html.replace(phrase.was, phrase.now) : null;
+}
 
 const DEFENSE_KEYS: Record<string, "fortitude" | "reflex" | "will" | "dt"> = { fortitudeDefenseBonus: "fortitude", reflexDefenseBonus: "reflex", willDefenseBonus: "will", damageThresholdBonus: "dt" };
 /**
@@ -188,17 +287,22 @@ export function traitChanges(name: string, traitDoc: SourceDoc | undefined, desc
     }
   }
   // The fork stores some bonuses twice (Environmental Adaptation); the text states each once. Where
-  // the fork stores none, the text applies (Pheromone Acclimation); a stored value the text does not
-  // state fails.
+  // the fork stores none, the text applies (Pheromone Acclimation), and a species' printed text stands over
+  // what the fork stores (Kaminoan, +2 for its +1). Any other stored value the text does not state fails.
   const unique = (xs: string[]) => [...new Set(xs)].sort().join(", ");
   if (!forkDefenses.length && parsed.length) report.note("Defense bonuses from trait text the fork does not store", `${species.name}: ${name}: ${unique(parsed)}`);
+  else if (unique(parsed) !== unique(forkDefenses) && parsed.length && PRINTED_TEXT[`${species.name}: ${name}`]) report.note("Defense bonuses the book prints otherwise than the fork stores", `${species.name}: ${name}: ${unique(parsed)}, not ${unique(forkDefenses)}`);
   else if (unique(parsed) !== unique(forkDefenses)) fail(`text gives Defenses "${unique(parsed)}", the fork's changes "${unique(forkDefenses)}"`);
 
   const free = bonusFeat(name);
   if (free?.skill) out.push(grant("skill.trained", free.skill));
   else if (free && !free.feat) fail("a bonus feat that names no known skill or weapon group");
+  const own = SPECIES_CHANGES[`${species.name}: ${name}`];
   const focus = conditionalFocus(name);
-  if (focus) out.push(grant("skill.focus", focus.skill));
+  if (own) {
+    out.push(...own.changes);
+    report.note("changes of one species' trait", `${species.name}: ${name}: ${own.source}`);
+  } else if (focus) out.push(grant("skill.focus", focus.skill));
   else if (name.startsWith("Conditional Bonus Feat") && !PRINTED_TEXT[name]) fail("a conditional feat with no text");
 
   const house = HOUSE_TRAIT_CHANGES[name];

@@ -20,7 +20,7 @@
       },
       {
         "name": "Conditional Bonus Feat (Skill Focus (Mechanics))",
-        "description": "<p>A being with Mechanics as a trained skill gains Skill Focus (Mechanics) as a bonus feat.</p>"
+        "description": "<p>A being with Mechanics as a trained skill gains Skill Focus (Mechanics) as a bonus feat. Its +5 competence bonus applies only when the being is working with stone.</p>"
       },
       {
         "name": "Darkvision",
@@ -71,12 +71,12 @@
       "system": {
         "changes": [
           {
-            "key": "skill.focus",
-            "type": "grant",
-            "value": "mechanics",
+            "key": "skill.mechanics",
+            "type": "bonus",
+            "value": 5,
             "phase": "derived",
-            "bonusType": "",
-            "condition": ""
+            "bonusType": "competence",
+            "condition": "when working with stone, if trained in it"
           }
         ]
       },

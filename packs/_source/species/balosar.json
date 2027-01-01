@@ -16,11 +16,11 @@
     "traits": [
       {
         "name": "Heightened Awareness",
-        "description": "<p>A being can choose to reroll any&nbsp;Perception&nbsp;check, but the result of the reroll must be accepted, even if it is worse.</p>"
+        "description": "<p>While its antennapalps are extended, a being can reroll a Perception check involving sound, but must keep the second result. It can retract or extend them as a Free Action. Retracted, it passes as Human with no Deception check.</p>"
       },
       {
         "name": "Toxic Resistance",
-        "description": "<p>Beings receive a +5&nbsp;Species&nbsp;bonus to their&nbsp;Fortitude Defense&nbsp;against&nbsp;Poisons and Toxic Atmospheres.</p>"
+        "description": "<p>Beings gain a +5 Species bonus to their Fortitude Defense against Poisons.</p>"
       },
       {
         "name": "Mental Fortitude",
@@ -45,7 +45,7 @@
             "value": 5,
             "phase": "derived",
             "bonusType": "species",
-            "condition": "against Poisons and Toxic Atmospheres"
+            "condition": "against Poisons"
           }
         ]
       },

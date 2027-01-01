@@ -24,7 +24,7 @@
       },
       {
         "name": "Radiation Resistance",
-        "description": "<p>Beings receive a +5&nbsp;Species&nbsp;bonus to their&nbsp;Fortitude Defense against&nbsp;Radiation. In addition, beings never gain a Persistent Condition from the effects of Radiation.</p>"
+        "description": "<p>Beings gain a +5 Species bonus to their Fortitude Defense against Radiation.</p>"
       }
     ]
   },

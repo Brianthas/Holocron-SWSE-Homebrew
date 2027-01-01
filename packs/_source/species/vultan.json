@@ -17,10 +17,130 @@
       {
         "name": "Bonus Trained Skill",
         "description": "<p>A being chooses one additional Trained Skill at 1st level. The Skill must be chosen from the character's list of Class Skills.</p>"
+      },
+      {
+        "name": "Conditional Bonus Feat (Skill Focus)",
+        "description": "<p>A being gains Skill Focus as a bonus feat for one Knowledge skill, while trained in it.</p>"
       }
     ]
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "yDgcfet5QshXIu7a",
+      "_key": "!items.effects!Z1hJgx1rxlxe3Kc2.yDgcfet5QshXIu7a",
+      "name": "Skill Focus (Knowledge (Bureaucracy))",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "knowledgeBureaucracy",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "LlqaWO9F6JDG9efe",
+      "_key": "!items.effects!Z1hJgx1rxlxe3Kc2.LlqaWO9F6JDG9efe",
+      "name": "Skill Focus (Knowledge (Galactic Lore))",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "knowledgeGalacticLore",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "ikneiJt85BeKHara",
+      "_key": "!items.effects!Z1hJgx1rxlxe3Kc2.ikneiJt85BeKHara",
+      "name": "Skill Focus (Knowledge (Sciences))",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "knowledgeSciences",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "LD2zbFRINPIArlUV",
+      "_key": "!items.effects!Z1hJgx1rxlxe3Kc2.LD2zbFRINPIArlUV",
+      "name": "Skill Focus (Knowledge (Tactics))",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "knowledgeTactics",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    },
+    {
+      "_id": "UsVp2ka8fRob2GAI",
+      "_key": "!items.effects!Z1hJgx1rxlxe3Kc2.UsVp2ka8fRob2GAI",
+      "name": "Skill Focus (Knowledge (Technology))",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "transfer": true,
+      "disabled": false,
+      "system": {
+        "changes": [
+          {
+            "key": "skill.focus",
+            "type": "grant",
+            "value": "knowledgeTechnology",
+            "phase": "derived",
+            "bonusType": "",
+            "condition": ""
+          }
+        ]
+      },
+      "duration": {},
+      "flags": {}
+    }
+  ],
   "folder": null,
   "sort": 0,
   "flags": {

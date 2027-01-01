@@ -16,7 +16,7 @@
     "traits": [
       {
         "name": "Sneaky",
-        "description": "<p>A beings can choose to reroll any&nbsp;Stealth&nbsp;check to&nbsp;Sneak, but the result of the reroll must be accepted, even if it is worse.</p>"
+        "description": "<p>A being can choose to reroll any Stealth check, but the result of the reroll must be accepted, even if it is worse.</p>"
       },
       {
         "name": "Survival Instinct",

@@ -16,7 +16,7 @@
     "traits": [
       {
         "name": "Pacifism",
-        "description": "<p>As a Standard Action, a being can make a Persuasion check against the Will Defense of a single target within line of sight. If the check is successful, the target moves -1 step along the Condition Track if it makes any attacks before the start of the being's next turn.</p><p>If this check is unsuccessful, the target is immune to the being's Pacifism for the remainder of the encounter. This is a Mind-Affecting effect.</p><p>The target must be able to hear and understand the being for this ability to have any effect, and any single target can be affected only once at any given time (meaning that multiple beings may not use this ability on the same target at the same time).</p>"
+        "description": "<p>As a Standard Action, a being can make a Persuasion check against the Will Defense of a single target within line of sight. If the check is successful, the target moves -1 step along the Condition Track if it makes any attacks before the start of the being's next turn.</p><p>This is a Mind-Affecting effect.</p><p>The target must be able to hear and understand the being for this ability to have any effect, and any single target can be affected only once at any given time (meaning that multiple beings may not use this ability on the same target at the same time).</p>"
       },
       {
         "name": "Silver Tongued",

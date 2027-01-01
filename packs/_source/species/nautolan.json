@@ -36,7 +36,7 @@
       },
       {
         "name": "Pheromonal Sensor",
-        "description": "<p>A being can reroll any Perception check made to Sense Deception or Sense Influence, but the result of the reroll must be accepted, even if it is worse.</p>"
+        "description": "<p>A being can reroll any Perception check made to Sense Deception or Sense Influence, but the result of the reroll must be accepted, even if it is worse. Underwater, it can take the better of the two rolls instead.</p>"
       },
       {
         "name": "Swim Speed (4)",

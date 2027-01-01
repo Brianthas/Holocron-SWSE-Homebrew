@@ -33,6 +33,10 @@
       {
         "name": "Weapon Familiarity (Rakatan Weapon Template:Analogous Simple Weapons)",
         "description": "<p>This Species treats an Exotic Weapon as another type of weapon.</p>"
+      },
+      {
+        "name": "Conditional Bonus Feat (Weapon Focus)",
+        "description": "<p>A being with Weapon Proficiency (Simple), or proficient in an exotic melee weapon, gains Weapon Focus as a bonus feat, for simple weapons or for that exotic melee weapon.</p>"
       }
     ]
   },

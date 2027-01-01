@@ -32,7 +32,7 @@
       },
       {
         "name": "Mental Instability",
-        "description": "<p>For each Age Category a being advances past Adult, it takes a loss of -1 Wisdom.</p><p>Beings never gain increased Wisdom due to Age, though they can increase their Wisdom scores as their Character Level increases.</p>"
+        "description": "<p>For each Age Category a being advances past Adult, it takes an additional loss of -1 Wisdom.</p><p>Beings never gain increased Wisdom due to Age, though they can increase their Wisdom scores as their Character Level increases.</p>"
       }
     ]
   },

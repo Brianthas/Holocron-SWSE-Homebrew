@@ -20,7 +20,7 @@
       },
       {
         "name": "Natural Weapons",
-        "description": "<p>A being has Natural Weapons, in some form or another. When a being makes an Unarmed attack, it may choose to use its Natural Weapons, dealing 1d6 points of damage (Bludgeoning/Piercing/Slashing) with that attack, instead of normal Unarmed damage. Beings are always considered armed with their Natural Weapons.</p>"
+        "description": "<p>When a being makes an Unarmed attack, it may choose to use its Natural Weapons, dealing 1d6 piercing (horns) instead of normal Unarmed damage. Beings are always considered armed with their Natural Weapons.</p>"
       },
       {
         "name": "Survival Instinct",

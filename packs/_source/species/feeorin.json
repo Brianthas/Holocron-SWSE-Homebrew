@@ -24,7 +24,7 @@
       },
       {
         "name": "Stronger by Age",
-        "description": "<p>At Middle Age, a being adds a +1 Species bonus to their Strength and Constitution scores. At Old, this bonus increases to +2.</p><p>Beings do not increase their Intelligence, Wisdom, and Charisma; nor decrease their Strength, Dexterity, and Constitution as they Age.</p>"
+        "description": "<p>At Middle Age, a being adds a +1 Species bonus to all Strength and Constitution checks. At Old, this bonus increases to +2.</p><p>Beings do not increase their Intelligence, Wisdom, and Charisma; nor decrease their Strength, Dexterity, and Constitution as they Age.</p>"
       },
       {
         "name": "Low-Light Vision",

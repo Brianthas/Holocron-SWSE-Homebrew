@@ -13,6 +13,16 @@
 - Fixed: Force Grip reads 12 squares, not 6.
 - Fixed: the Arkanian Offshoot's Determination rerolls any failed check with a trained skill, once per encounter, not only a
   natural 1.
+- Fixed: 41 more species have their traits as their own book prints them, where they had one text shared by every species with a
+  trait of that name. Characters made before this get them, unless the text was changed by hand. The ones that move a number:
+  - Kaminoan: Fortitude +2, not +1.
+  - Dashade: the +5 against Use the Force is on Fortitude too.
+  - Toydarian: the +5 is only against mind-affecting uses of the Force.
+  - Stereb: Skill Focus (Mechanics) counts only when working with stone.
+  - Shard: trained in Use Computer, in place of one of its free picks.
+  - Vultan: Skill Focus in one Knowledge skill, asked when the species is added. A Vultan made before this adds the species again to
+    choose.
+  - Rakata: Weapon Focus with simple weapons or an exotic melee weapon, added by hand.
 
 ## 0.1.1 - 2026-12-31
 

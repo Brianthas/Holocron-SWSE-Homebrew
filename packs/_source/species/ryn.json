@@ -16,11 +16,11 @@
     "traits": [
       {
         "name": "Connections",
-        "description": "<p>Whenever a being makes a Gather Information check to Learn Secret Information, they can fogo the credit cost. If this check fails, the being can try again, but must spend the credits as normal.</p>"
+        "description": "<p>Whenever a being makes a Gather Information check to Learn Secret Information, it can forgo the credit cost. If this check fails, the being can try again, but must spend the credits as normal.</p>"
       },
       {
         "name": "Musical Obfuscation",
-        "description": "<p>A being can reroll any Deception check to convey Deceptive Information, keeping the better of the two results. A being can also project their sounds out to a range of 10 squares.</p><p>As a Swift Action, a being Create a Diversion to Hide.</p>"
+        "description": "<p>When it uses its musical beak to imitate sounds or noises to convey Deceptive Information, a being can reroll the Deception check, keeping the better of the two results.</p><p>A being can also throw its voice or project sounds from its beak out to 10 squares. As a Swift Action, it can use this to Create a Diversion to Hide.</p>"
       },
       {
         "name": "Prehensile Tail",
