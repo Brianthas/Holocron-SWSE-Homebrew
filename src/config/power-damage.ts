@@ -59,7 +59,9 @@ export const POWER_DAMAGE: Record<string, PowerDamage> = {
   // "any creature with a Dark Side Score of 1+, that begins its turn within 6 squares of you, automatically takes 1d6 points of Force damage"
   "Force Light": unjudged("Force"),
   // "deals 2d6 points of Acid damage to any creature that enters the Force Storm, or begins its turn within the area"
-  "Force Storm": unjudged("Acid"),
+  "Force Storm (Jedi Academy)": unjudged("Acid"),
+  // "a vortex of debris and dark side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn"
+  "Force Storm (Force Unleashed)": unjudged(""),
   // "any creature that starts its turn within 6 squares of you takes 1d6 points of Force damage"
   "Hatred": unjudged("Force"),
 

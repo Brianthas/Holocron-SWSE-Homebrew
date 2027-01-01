@@ -114,6 +114,8 @@ describe("talent prerequisites", () => {
     expect(unmet({ type: "ATTRIBUTE", requirement: "Wisdom 13", text: "Wisdom 13" }, { ...none, scores: { ...none.scores, Wisdom: 13 } })).toEqual([]);
     expect(unmet({ type: "TRAINED SKILL", requirement: "Use the Force", text: "Trained in Use the Force" }, { ...none, trained: new Set(["Use the Force"]) })).toEqual([]);
     expect(unmet({ type: "FORCE POWER", requirement: "Mind Trick", text: "Mind Trick" }, none)).toEqual(["Mind Trick"]);
+    const storm = { type: "FORCE POWER", requirement: "Force Storm", text: "Force Storm" };
+    expect(["Force Storm (Jedi Academy)", "Force Storm (Force Unleashed)", "Force Storm", "Force Stormer"].map((name) => unmet(storm, { ...none, powers: new Set([name]) }).length)).toEqual([0, 0, 0, 1]);
   });
   it("choice feats: a specific choice, an open one, and a defunct feat", () => {
     const wf = (choice: string) => ({ type: "FEAT", requirement: `Weapon Focus (${choice})`, text: `Weapon Focus (${choice}) feat` });

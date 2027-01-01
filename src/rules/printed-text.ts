@@ -111,6 +111,9 @@ export const GAINED_EFFECTS = [
 /** What a feat's text alone does not correct: the field the compendium has right. */
 export const FEAT_FIELDS: Record<string, string> = { "Critical Strike": "choiceList", "Deft Charge": "action", "Echani Training": "action", "Rapport": "prerequisite" };
 
+/** Force powers two books print under one name, which carry their book in it: the old name and the new one (Bryan, 2026-12-31). */
+export const RENAMED_POWERS: Readonly<Record<string, string>> = { "Force Storm": "Force Storm (Jedi Academy)" };
+
 const FIELDS = ["description", "target", "bands", "prerequisite"] as const;
 
 /** `value` with `find` replaced in every string it holds. */

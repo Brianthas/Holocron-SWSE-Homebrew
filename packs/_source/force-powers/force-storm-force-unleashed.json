@@ -1,0 +1,45 @@
+{
+  "_id": "N8RLFK93jIoJnCsB",
+  "_key": "!items!N8RLFK93jIoJnCsB",
+  "name": "Force Storm (Force Unleashed)",
+  "type": "forcePower",
+  "img": "systems/holocron/icons/force-powers/force-storm.webp",
+  "effects": [],
+  "folder": null,
+  "sort": 0,
+  "system": {
+    "description": "<p>You use The Force to create a swirling whirlwind of Dark Side energy around yourself.</p><p><b>[<i>Dark Side, Telekinetic</i>]</b></p><p><b>Time:</b> Standard Action</p><p><b>Targets:</b> Self</p><p><b>Make a Use the Force check.</b> The result of the check determines the duration of the effect, if any:</p><table><tbody><tr><th>DC</th><th>EFFECT</th></tr><tr><td>20</td><td>You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 2 rounds.</td></tr><tr><td>25</td><td>You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 4 rounds.</td></tr><tr><td>30</td><td>You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 6 rounds.</td></tr><tr><td>35</td><td>You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 8 rounds.</td></tr></tbody></table><p><b>Special:</b> You can spend a Force Point to deal an extra 2d6 points of damage with <i>Force Storm</i>.</p>",
+    "descriptors": [
+      "darkSide",
+      "telekinetic"
+    ],
+    "action": "Standard Action",
+    "target": "Self",
+    "skill": "useTheForce",
+    "bands": [
+      {
+        "dc": 20,
+        "text": "You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 2 rounds."
+      },
+      {
+        "dc": 25,
+        "text": "You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 4 rounds."
+      },
+      {
+        "dc": 30,
+        "text": "You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 6 rounds."
+      },
+      {
+        "dc": 35,
+        "text": "You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for 8 rounds."
+      }
+    ],
+    "copies": 1,
+    "ready": 1
+  },
+  "flags": {
+    "holocron": {
+      "sourceBook": "Star Wars Saga Edition Force Unleashed Campaign Guide"
+    }
+  }
+}

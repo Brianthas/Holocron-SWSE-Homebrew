@@ -5,10 +5,12 @@
 // other key or value fails the run.
 
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../../../src/config/force.ts";
+import { RENAMED_POWERS } from "../../../src/rules/printed-text.ts";
 import { shortDescriptionCarry } from "../lib/changes.ts";
 import { cleanDescription, rewriteParagraphs } from "../lib/html.ts";
-import { slugify } from "../lib/ids.ts";
+import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
+import { pictureFor } from "../lib/pictures.ts";
 import { REMOVED_POWERS } from "../rules.ts";
 
 const PACK = "force-powers";
@@ -62,6 +64,25 @@ export function houseText(pack: string, doc: SourceDoc, html: string, report: Re
 export function parseBand(value: unknown): Band | null {
   const match = /^(\d+):([\s\S]*)$/.exec(String(value));
   return match ? { dc: Number(match[1]), text: (match[2] ?? "").trim() } : null;
+}
+
+/** The Force Unleashed's Force Storm (page 86), which the fork does not have: it has the Jedi Academy one (Bryan, 2026-12-31: "Both"). */
+function forceStorm(): OutputDoc {
+  const name = "Force Storm (Force Unleashed)", id = idFor(`${PACK}:${slugify(name)}`);
+  const bands: Band[] = [[20, 2], [25, 4], [30, 6], [35, 8]].map(([dc = 0, rounds]) => ({
+    dc, text: `You create a vortex of debris and Dark Side energy around yourself that deals 2d6 points of damage to all adjacent targets at the end of your turn, for ${rounds} rounds.`,
+  }));
+  const description = [
+    "<p>You use The Force to create a swirling whirlwind of Dark Side energy around yourself.</p><p><b>[<i>Dark Side, Telekinetic</i>]</b></p>",
+    "<p><b>Time:</b> Standard Action</p><p><b>Targets:</b> Self</p><p><b>Make a Use the Force check.</b> The result of the check determines the duration of the effect, if any:</p>",
+    `<table><tbody><tr><th>DC</th><th>EFFECT</th></tr>${bands.map((b) => `<tr><td>${b.dc}</td><td>${b.text}</td></tr>`).join("")}</tbody></table>`,
+    "<p><b>Special:</b> You can spend a Force Point to deal an extra 2d6 points of damage with <i>Force Storm</i>.</p>",
+  ].join("");
+  return {
+    _id: id, _key: `!items!${id}`, name, type: "forcePower", img: pictureFor("forcePower", "Force Storm"), effects: [], folder: null, sort: 0,
+    system: { description, descriptors: ["darkSide", "telekinetic"], action: "Standard Action", target: "Self", skill: "useTheForce", bands, copies: 1, ready: 1 },
+    flags: { holocron: { sourceBook: "Star Wars Saga Edition Force Unleashed Campaign Guide" } },
+  };
 }
 
 export function convertForcePowers(report: Report): OutputDoc[] {
@@ -142,9 +163,11 @@ export function convertForcePowers(report: Report): OutputDoc[] {
     target ||= line("Targets");
     if (!action || !target) fail("no action or target in its changes or its text");
     bands.sort((a, b) => a.dc - b.dc);
-    out.push(itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "forcePower",
+    // A renamed power keeps its id, which copies link to, and its picture: both go by the fork's name.
+    const item = itemDoc(`${PACK}:${slugify(doc.name)}`, doc.name, "forcePower",
       { description: html, descriptors: [...new Set(descriptors)].sort(), action, target, skill: "useTheForce", bands, copies: 1, ready: 1 },
-      doc, { sourceBook }));
+      doc, { sourceBook });
+    out.push({ ...item, name: RENAMED_POWERS[doc.name] ?? doc.name });
   }
-  return out;
+  return [...out, forceStorm()];
 }

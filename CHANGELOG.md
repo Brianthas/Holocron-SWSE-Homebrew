@@ -43,6 +43,9 @@
   - Contentious Opportunity and Deflecting Slash: their Force Point use is not a Reaction.
   - Twin Strike adds the other Lightsaber's damage dice. Obscure, Prescience and Stagger name an enemy. Pushing Slash's push is an Area
     Effect.
+- Two Force powers are named Force Storm, so each has its book in its name. Force Storm (Jedi Academy) is the one already here, renamed
+  on characters too. Force Storm (Force Unleashed) is new: 2d6 damage to everything next to you at the end of your turn, for 2 to 8
+  rounds.
 - 17 feats read as their books or the rules print them. The ones that change play:
   - Critical Strike works with every melee weapon you have Weapon Focus in. It no longer asks for a group.
   - Extra Second Wind has no limit of one per encounter.

@@ -28,7 +28,7 @@ if (oldCombats.length) await Combat.deleteDocuments(oldCombats);
 if (oldScenes.length) await Scene.deleteDocuments(oldScenes);
 check("previous fixtures deleted", ![...oldActors.map((id) => game.actors.get(id)), ...oldScenes.map((id) => game.scenes.get(id))].some(Boolean), { actors: oldActors.length });
 
-const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object", "Force Slam", "Ballistakinesis"];
+const POWERS = ["Force Blast", "Force Grip", "Ionize", "Hatred", "Force Storm (Force Unleashed)", "Battle Strike", "Force Lightning", "Rend", "Force Thrust", "Move Object", "Force Slam", "Ballistakinesis"];
 const fromPack = async (collection, name) => {
   const p = game.packs.get(collection);
   const id = p.index.find((e) => e.name === name)?._id;
@@ -246,6 +246,14 @@ try {
   check("Hatred names no defense: the card has the DC reached and the target's name, not judged, and it takes 1d6 (4) + 2 in full",
     hated === "DC 15Powers Near" && rows(hd.el)[0]?.result === "Targeted" && hd.message?.rolls[0].total === 6 && rows(hd.el)[0]?.n === "6",
     { power: hated, damage: rows(hd.el) });
+
+  // The Force Unleashed's Force Storm names no defense either, and its bands differ in rounds only.
+  const storm = await cast("Force Storm (Force Unleashed)", 25 - utf);
+  const sd = await rollDamage(storm.el, 6, 4, 4);
+  const reached = storm.el.querySelector(".res .out")?.textContent.replace(/\s+/g, " ").trim();
+  check("Force Storm (Force Unleashed) at 25: DC 25 reached, 4 rounds, and 2d6 (8) + 2 in full",
+    reached === "DC 25Powers Near" && storm.el.textContent.includes("for 4 rounds") && sd.message?.rolls[0].total === 10 && rows(sd.el)[0]?.n === "10",
+    { power: reached, damage: rows(sd.el) });
 
   // Battle Strike adds to the caster's next attack: its card offers no damage roll.
   const strike = await cast("Battle Strike", 20 - utf);

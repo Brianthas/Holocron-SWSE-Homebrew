@@ -1,7 +1,7 @@
 // The corrections migration 18 and the converter share, against the compendium they made.
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { FEAT_FIELDS, GAINED_EFFECTS, PRINTED_TEXT_FIXES, printedText } from "../src/rules/printed-text.ts";
+import { FEAT_FIELDS, GAINED_EFFECTS, PRINTED_TEXT_FIXES, printedText, RENAMED_POWERS } from "../src/rules/printed-text.ts";
 
 interface Doc { name: string; system: Record<string, unknown>; effects: { system: { changes: { key: string; value: unknown; bonusType: string; condition: string }[] } }[] }
 const read = (pack: string) => new Map(readdirSync(`packs/_source/${pack}`).map((f) => JSON.parse(readFileSync(`packs/_source/${pack}/${f}`, "utf8")) as Doc).map((d) => [d.name, d]));
@@ -16,6 +16,14 @@ describe("printed text", () => {
       expect(f.replace.includes(f.find), f.name).toBe(false);
       expect(printedText(f.type, f.name, doc?.system ?? {}), f.name).toBeNull();
     }
+  });
+  it("no power keeps a name two books share, each has its book's, and the technique names the one it improves", () => {
+    for (const [was, now] of Object.entries(RENAMED_POWERS)) expect([packs.forcePower.has(was), packs.forcePower.has(now)], was).toEqual([false, true]);
+    const technique = read("force-techniques").get("Improved Force Storm");
+    expect(technique?.system["power"]).toBe("Force Storm (Jedi Academy)");
+    const unleashed = packs.forcePower.get("Force Storm (Force Unleashed)")?.system as { bands: { dc: number; text: string }[]; descriptors: string[] };
+    expect(unleashed.descriptors).toEqual(["darkSide", "telekinetic"]);
+    expect(unleashed.bands.map((b) => [b.dc, /2d6 points of damage .* for (\d) rounds\.$/.exec(b.text)?.[1]])).toEqual([[20, "2"], [25, "4"], [30, "6"], [35, "8"]]);
   });
   it("corrects an old copy's text, target and bands, and keeps a note", () => {
     const light = packs.forcePower.get("Force Light")!.system;

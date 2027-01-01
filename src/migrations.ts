@@ -1,7 +1,7 @@
 import { withoutAttackColumn, withoutClassSkills } from "./config/classes.ts";
 import { classAbilityTree } from "./config/talents.ts";
 import { migrateHpStates } from "./effects/hp-state.ts";
-import { FEAT_FIELDS, GAINED_EFFECTS, printedText } from "./rules/printed-text.ts";
+import { FEAT_FIELDS, GAINED_EFFECTS, printedText, RENAMED_POWERS } from "./rules/printed-text.ts";
 import { bonusFeatTraits, missingSkillEffects, traitPlan, type EffectData, type Trait } from "./rules/trait-text.ts";
 import { grantSpeciesFeat, speciesFeats } from "./sheets/add-item.ts";
 import { migrateTokens } from "./tokens.ts";
@@ -18,7 +18,7 @@ interface Migration {
   run: () => Promise<void>;
 }
 
-type Update = { _id: string | null; system?: object; img?: string };
+type Update = { _id: string | null; name?: string; system?: object; img?: string };
 
 /** Every actor holding items: the world's, then unlinked tokens' own, whose items are the only ones left once the actors they came from are done. */
 const actorsWithCopies = () => [...game.actors ?? [], ...[...game.scenes ?? []].flatMap((scene) => scene.tokens.contents).filter((t) => !t.actorLink && t.actor).map((t) => t.actor)];
@@ -241,7 +241,8 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
  * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus,
  * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
  * copies of the Burrower Drive lose their attack's Condition Track cost, copies of Attune Armor their maximum Dexterity bonus, copies of the species take the book's traits
- * (migrateTraits), and copies of Force powers and feats the corrections to their text and the bonuses they lacked (migratePrinted).
+ * (migrateTraits), copies of Force powers and feats the corrections to their text and the bonuses they lacked (migratePrinted),
+ * and copies of a Force power two books print under one name the name that says which (migrateRenamed).
  */
 async function migrateErrata(): Promise<void> {
   const [was, now] = ["One target within 6 squares and within Line of Sight.", "One target within 12 squares and within Line of Sight."];
@@ -265,6 +266,7 @@ async function migrateErrata(): Promise<void> {
   }));
   await migrateTraits();
   await migratePrinted();
+  await migrateRenamed();
   const talents = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Sniping Assassin", "Psychic Citadel", "Strong-Willed"] } as never) ?? [];
   await addEffects(new Map(talents.map((d) => [key(d as never), d as unknown as Item.Implementation] as const)));
 }
@@ -312,6 +314,22 @@ async function migratePrinted(): Promise<void> {
     return Object.keys(system).length ? [{ _id: item.id, system }] : [];
   }));
   await addEffects(new Map(GAINED_EFFECTS.flatMap((name) => { const d = now.get(name); return d ? [[key(d), d] as const] : []; })));
+}
+
+/**
+ * Copies of a renamed Force power, and of the techniques that improve it, take its new name. A copy from v0.0.1 still shows
+ * Foundry's placeholder: migration 7 looked for its picture by the old name.
+ */
+async function migrateRenamed(): Promise<void> {
+  const pictures = new Map([...await game.packs?.get("holocron.force-powers")?.getIndex() ?? []].map((e) => [e.name, (e as { img?: string }).img] as const));
+  await updateCopies((items) => [...items].flatMap((item): Update[] => {
+    if (item.type === "feature") {
+      const now = RENAMED_POWERS[(item.system as unknown as { power: string }).power];
+      return now ? [{ _id: item.id, system: { power: now } }] : [];
+    }
+    const now = item.type === "forcePower" ? RENAMED_POWERS[item.name] : undefined, img = now && pictures.get(now);
+    return now ? [{ _id: item.id, name: now, ...(img && item._source.img === foundry.documents.BaseItem.DEFAULT_ICON ? { img } : {}) }] : [];
+  }));
 }
 
 /** Append only. Never renumber or remove an entry that has shipped. */

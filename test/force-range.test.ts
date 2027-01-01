@@ -42,8 +42,9 @@ describe("range secrets", () => {
     expect(by("cone")).toEqual(["Force Slam"]);
     expect(by("radius")).toEqual(["Force Light", "Force Scream", "Hatred", "Inspire", "Thought Bomb"]);
     expect(by("range")).toHaveLength(32);
-    expect(by("range")).toEqual(expect.arrayContaining(["Ballistakinesis", "Combustion", "Force Storm", "Force Grip", "Rend"]));
+    expect(by("range")).toEqual(expect.arrayContaining(["Ballistakinesis", "Combustion", "Force Storm (Jedi Academy)", "Force Grip", "Rend"]));
     expect(shapeOf(target("Lightning Burst"))).toBeNull();
+    expect(shapeOf(target("Force Storm (Force Unleashed)"))).toBeNull();
     expect(shapeOf(target("Vital Transfer"))).toBeNull();
   });
   it("Distant Power multiplies a range by 10, or reaches the star system, and keeps line of sight; not a radius", () => {

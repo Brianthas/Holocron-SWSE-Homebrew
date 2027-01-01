@@ -123,7 +123,8 @@ export function unmet(node: PrereqNode | null | undefined, c: PrereqCharacter): 
       const score = m ? c.scores[m[1] ?? ""] : undefined;
       return score === undefined ? [] : fail(score >= Number(m?.[2]));
     }
-    case "FORCE POWER": return fail(c.powers.has(req));
+    // "Force Storm" is either book's: "Force Storm (Jedi Academy)" meets it.
+    case "FORCE POWER": return fail([...c.powers].some((name) => name === req || name.startsWith(`${req} (`)));
     case "TRADITION": {
       if (req === THE_SITH) return fail(c.sith);
       const tree = c.traditionTrees.get(req);

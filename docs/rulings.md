@@ -483,6 +483,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   melee attack"; "Additionally, you can make a single melee attack"), so it is offered on any result.
   Contentious Opportunity's dice go on the Attack of Opportunity it is used with. Used before the
   caster's turn this round, the "next turn" is this round's; used after it, the next round's.
+- **Both books' Force Storm** (Bryan, 2026-12-31: "Both- just name one Force Storm (Jedi Academy) and one Force Storm (Force
+  Unleashed)"). Improved Force Storm is the Jedi Academy one's, its own book. Dark Side Maelstrom asks for Force Storm, and
+  either one meets it (my reading, not yet confirmed).
 - **A Force power whose check misses its first DC does nothing**, its Lightsaber Form line included
   (core rulebook, page 95: "If your Use the Force check is too low to activate the Force power's
   baseline effect, nothing happens and the action is wasted."). So Makashi's "+2 Force bonus on

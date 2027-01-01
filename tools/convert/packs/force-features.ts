@@ -6,6 +6,7 @@ import { cleanDescription } from "../lib/html.ts";
 import { slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report } from "../lib/pack.ts";
 import { REMOVED_POWERS } from "../rules.ts";
+import { RENAMED_POWERS } from "../../../src/rules/printed-text.ts";
 import { houseText } from "./force-powers.ts";
 
 const PACKS = [
@@ -27,8 +28,8 @@ export function techniquePower(name: string, links: string[], powers: Iterable<s
 
 export function convertForceFeatures(powerNames: string[], report: Report): Map<string, OutputDoc[]> {
   const out = new Map<string, OutputDoc[]>();
-  // Removed powers count as names here, so a technique of one is recognised and left out.
-  const powers = [...powerNames, ...REMOVED_POWERS.keys()];
+  // Removed powers count as names here, so a technique of one is recognised and left out. A renamed one counts by its old name, which the texts use.
+  const powers = [...powerNames, ...Object.keys(RENAMED_POWERS), ...REMOVED_POWERS.keys()];
   for (const { pack, category, label } of PACKS) {
     const docs: OutputDoc[] = [];
     for (const doc of readPack(pack)) {
@@ -37,7 +38,8 @@ export function convertForceFeatures(powerNames: string[], report: Report): Map<
       report.sections(pack, doc, cleaned);
       const { sourceBook, links } = cleaned;
       const html = houseText(pack, doc, cleaned.html, report);
-      const power = category === "forceTechnique" ? techniquePower(doc.name, links, powers) : "";
+      const named = category === "forceTechnique" ? techniquePower(doc.name, links, powers) : "";
+      const power = RENAMED_POWERS[named] ?? named;
       const removed = REMOVED_POWERS.get(power);
       if (removed) {
         report.exclude(pack, doc, `improves ${power}, removed (${removed})`);
