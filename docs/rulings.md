@@ -396,7 +396,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Shard's free Bonus Trained Skill, Krevaaki's Natural Armor (+1), Codru-Ji's second Extra Arms, Jawa's and Squib's Bonus Class
   Skill, and the traits of Advozse, Amani, Sorcerer of Rhand and Umbaran (Alternate Species Traits) that repeat the description.
   No book gives them, or another trait of the species does. `DROPPED_TRAITS` in `src/rules/trait-text.ts` lists them. Mrlssi's
-  Scholarly Inclination counts as one trained skill.
+  Scholarly Inclination counts as one trained skill. The player picks a Knowledge skill for it; nothing checks (Bryan,
+  2027-01-01: "Leave as is.").
 - 25 point buy with Pathfinder costs: 8 -2, 9 -1, 10 0, 11 1, 12 2, 13 3, 14 5, 15 7, 16 10, 17 13,
   18 17. A score below 8 refunds the same as 8.
 - **Every character is level 1** (Bryan, 2026-12-30: "Everyone should be level 1 by default"), a character whose class is not
