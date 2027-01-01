@@ -1,7 +1,7 @@
-// Force power and feat text that differed from its book or from the house rules. The converter applies the list to the
+// Force power, feat and talent text that differed from its book or from the house rules. The converter applies the list to the
 // compendium (tools/convert/errata.ts) and migration 18 to the copies characters have, so a note added by hand stays.
 
-interface PrintedText { type: "forcePower" | "feat"; name: string; find: string; replace: string; source: string }
+interface PrintedText { type: "forcePower" | "feat" | "talent"; name: string; find: string; replace: string; source: string }
 
 /** Each `find` is replaced wherever it stands in the item's text. No `replace` holds its own `find`, so a second pass changes nothing. */
 export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
@@ -115,6 +115,11 @@ export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
     replace: "",
   },
   { type: "feat", name: "Zero Range", source: "Legacy Era Campaign Guide, page 37", find: "or in Vehicle Combat", replace: "or in starship combat" },
+  {
+    type: "talent", name: "Extra First Aid", source: "rulings.md, The Force: Vital Transfer",
+    find: "one additional time per day on a target that has already received First Aid for the day.",
+    replace: "one additional time on a target that has already received First Aid for the same injury.",
+  },
 ];
 
 /** Feats that had no effect before migration 18, though their text gives a bonus. */

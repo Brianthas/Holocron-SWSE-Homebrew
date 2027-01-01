@@ -241,7 +241,7 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
  * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus,
  * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
  * copies of the Burrower Drive lose their attack's Condition Track cost, copies of Attune Armor their maximum Dexterity bonus, copies of the species take the book's traits
- * (migrateTraits), copies of Force powers and feats the corrections to their text and the bonuses they lacked (migratePrinted),
+ * (migrateTraits), copies of Force powers, feats and talents the corrections to their text and the bonuses they lacked (migratePrinted),
  * and copies of a Force power two books print under one name the name that says which (migrateRenamed).
  */
 async function migrateErrata(): Promise<void> {
@@ -351,7 +351,7 @@ const MIGRATIONS: Migration[] = [
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
-  { version: 18, label: "printed text of Force powers, feats, classes and species traits, and the bonuses they lacked", run: migrateErrata },
+  { version: 18, label: "printed text of Force powers, feats, talents, classes and species traits, and the bonuses they lacked", run: migrateErrata },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

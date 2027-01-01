@@ -110,7 +110,7 @@ export function applyErrata(packs: Map<string, OutputDoc[]>, report: Report, err
 
 /** Applies the corrections migration 18 shares (src/rules/printed-text.ts); an entry that matches nothing is a problem. */
 export function applyPrintedText(packs: Map<string, OutputDoc[]>, report: Report): void {
-  for (const [pack, type] of [["force-powers", "forcePower"], ["feats", "feat"]] as const) {
+  for (const [pack, type] of [["force-powers", "forcePower"], ["feats", "feat"], ["talents", "talent"]] as const) {
     const names = new Set(PRINTED_TEXT_FIXES.filter((f) => f.type === type).map((f) => f.name));
     for (const name of names) {
       const doc = packs.get(pack)?.find((d) => d.name === name), unused: { find: string }[] = [];

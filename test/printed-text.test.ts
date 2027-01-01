@@ -5,7 +5,7 @@ import { FEAT_FIELDS, GAINED_EFFECTS, PRINTED_TEXT_FIXES, printedText, RENAMED_P
 
 interface Doc { name: string; system: Record<string, unknown>; effects: { system: { changes: { key: string; value: unknown; bonusType: string; condition: string }[] } }[] }
 const read = (pack: string) => new Map(readdirSync(`packs/_source/${pack}`).map((f) => JSON.parse(readFileSync(`packs/_source/${pack}/${f}`, "utf8")) as Doc).map((d) => [d.name, d]));
-const packs = { forcePower: read("force-powers"), feat: read("feats") };
+const packs = { forcePower: read("force-powers"), feat: read("feats"), talent: read("talents") };
 const changes = (name: string) => (packs.feat.get(name)?.effects ?? []).flatMap((e) => e.system.changes.map((c) => `${c.key} ${c.value} ${c.bonusType}|${c.condition}`));
 
 describe("printed text", () => {
@@ -32,6 +32,8 @@ describe("printed text", () => {
     old["description"] = `${String(old["description"])}<p>Mine.</p>`;
     expect(printedText("forcePower", "Force Light", old)).toEqual({ description: `${String(light["description"])}<p>Mine.</p>`, bands: light["bands"] });
     expect(printedText("forcePower", "Stagger", { description: "x", target: "One target adjacent to you." })).toEqual({ target: "One enemy adjacent to you." });
+    const aid = packs.talent.get("Extra First Aid")!.system;
+    expect(printedText("talent", "Extra First Aid", { description: `${String(aid["description"]).replace("time on a target", "time per day on a target").replace("for the same injury", "for the day")} Mine.` })).toEqual({ description: `${String(aid["description"])} Mine.` });
     expect(printedText("talent", "Stagger", { target: "One target adjacent to you." })).toBeNull();
   });
   it("corrects a prerequisite's text and its parts", () => {
