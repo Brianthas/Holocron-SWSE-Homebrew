@@ -54,6 +54,7 @@ npm run verify:lightsaber-defense # Lightsaber Defense used from Play: Makashi, 
 npm run verify:kinetic-combat # Kinetic Combat: raising, moving and attacking with floating Lightsabers, upkeep, concentration, every way it ends; crystals and Flanking
 npm run verify:speed    # speed on Play: size, armor, Long Stride, Juggernaut, a droid's locomotion systems, a bonus
 npm run verify:conditions # the token's status menu and the Effects tab's switches: what each condition does to Defenses, attacks, speed and Attacks of Opportunity
+npm run verify:does-nothing # the red "(does nothing)" beside a name on the character and NPC sheets, in windows and on chat cards
 npm run verify:full-attack # Full Attack on Play: the weapon pickers, the penalty with its feats and talents, and when it ends
 npm run verify:roll-popup # the popup of an attack and its damage: its switches, your own bonuses, the Force Point, and what the card remembers
 npm run verify:popup-options # what feats and talents add to an attack: bonuses off until ticked, linked switches, copies on one row, the critical
@@ -77,7 +78,7 @@ use another. `verify:live` needs Foundry started with `--remote-debugging-port=9
 open. The `verify:` checks in `tools/checks/` refuse any world but `holocron-testing`: each creates
 its own test documents there, marked with a `flags.holocron` fixture flag, and deletes the previous
 run's. Their characters open the debug sheet (`flags.core.sheetClass`), whose layout the engine
-checks read; `verify:sheet`, `verify:items`, `verify:feat-sheet`, `verify:power-sheet`, `verify:armor-sheet`, `verify:equipment-sheet`, `verify:record-sheet`, `verify:browser`, `verify:cards` and `verify:tokens` drive the character sheet. `verify:rest` also creates one player user, since New Day only rests player-owned
+checks read; `verify:sheet`, `verify:items`, `verify:feat-sheet`, `verify:power-sheet`, `verify:armor-sheet`, `verify:equipment-sheet`, `verify:record-sheet`, `verify:browser`, `verify:cards`, `verify:does-nothing` and `verify:tokens` drive the character sheet. `verify:rest` also creates one player user, since New Day only rests player-owned
 characters.
 
 ### Content

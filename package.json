@@ -48,6 +48,7 @@
     "verify:kinetic-combat": "node tools/checks/run.ts kinetic-combat",
     "verify:speed": "node tools/checks/run.ts speed",
     "verify:conditions": "node tools/checks/run.ts conditions",
+    "verify:does-nothing": "node tools/checks/run.ts does-nothing",
     "verify:full-attack": "node tools/checks/run.ts full-attack",
     "verify:roll-popup": "node tools/checks/run.ts roll-popup",
     "verify:criticals": "node tools/checks/run.ts criticals",

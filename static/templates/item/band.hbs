@@ -2,9 +2,9 @@
   {{#if picture}}<img src="{{picture}}" alt="">{{else}}<svg viewBox="0 0 24 24" aria-hidden="true">{{#each icon}}<path d="{{this}}"/>{{/each}}</svg>{{/if}}
   <div>
     {{#if editMode}}
-    <input class="item-name" type="text" name="name" value="{{name}}" aria-label="Name">
+    <input class="item-name" type="text" name="name" value="{{name}}" aria-label="Name">{{{idle}}}
     {{else}}
-    <h2 class="item-name">{{name}}</h2>
+    <h2 class="item-name">{{name}}{{#if idle}} {{{idle}}}{{/if}}</h2>
     {{/if}}
     <div class="tags">{{#each tags}}<span>{{this}}</span>{{/each}}</div>
   </div>

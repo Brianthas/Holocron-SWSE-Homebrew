@@ -58,6 +58,12 @@
   - Begin Attack Run, Regroup, Squadron Maneuvers and Squadron Tactics say what a squadron is.
   - Six Questions needs no line of sight, and Galactic Guidance does. Nonlethal Tactics does not count Riot Shields.
   - Illusion has no prerequisite, and a check that equals Will Defense is enough.
+- What does nothing under these rules has "(does nothing)" in red beside its name: in the Compendium Browser, on character and NPC
+  sheets, in its window and on its chat card. Before, only the browser marked it.
+- 13 more feats and talents are marked. Accelerated Strike, Blaster and Blade III, Dual Weapon Flourish II, Fast Attack Specialist,
+  Flanking Fire, Single Weapon Flourish II and Teräs Käsi Mastery only make a full attack a Standard Action, which it is for everyone.
+  Imperceptible Liar, Master Tracker, Nature Specialist, Reliable Boon, Sharp Senses and Skill Boon only change a Force Point's die on a
+  skill check, which adds none.
 - Feats and talents taken for one weapon group say so, where 25 of them offered an Exotic Weapon or named "the chosen weapon".
   Greater Weapon Specialization lists Lightsabers, which it could already be taken for.
 - 68 more talents have their printed prerequisite. Most belong to a Force tradition and asked only for the tradition.

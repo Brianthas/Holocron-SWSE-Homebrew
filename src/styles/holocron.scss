@@ -81,6 +81,12 @@
 }
 .holocron-message { @include light-card; }
 
+// Beside the name of what does nothing (config/automated.ts). A chat card's head is dark in both themes.
+.holocron .does-nothing { font: 600 12px var(--hc-font-body); color: var(--hc-failure); white-space: nowrap; }
+.holocron-message .card-title .does-nothing { color: #ff9486; }
+// The band behind an item's name is the character's accent, which can be any colour.
+.hc-item-band .does-nothing { display: inline-block; vertical-align: middle; padding: 2px 6px; border-radius: 4px; background: var(--hc-surface); }
+
 .theme-dark .holocron:not(.theme-light),
 .holocron.theme-dark { @include dark; }
 

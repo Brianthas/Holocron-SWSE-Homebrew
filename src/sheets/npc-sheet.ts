@@ -1,6 +1,7 @@
 import { accentOf, applyAccent } from "../appearance.ts";
 import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../config/abilities.ts";
 import { actionTag } from "../config/actions.ts";
+import { idleMark } from "../config/automated.ts";
 import { SIZES, type SizeKey } from "../config/sizes.ts";
 import { SKILLS, SKILL_KEYS, type SkillKey } from "../config/skills.ts";
 import type { CharacterModel, WeaponData } from "../data/actor/character.ts";
@@ -153,7 +154,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       powers: await Promise.all(items.filter((i) => i.type === "forcePower").map(async (p) => {
         const { copies, ready } = copiesOf(p), { action } = p.system as unknown as PowerFields;
         return {
-          id: p.id, name: p.name, action: actionTag(action), actionTitle: action, usable: ready > 0 || sabersUp(actor, p), last: copies === 1, info: this.#expanded.has(p.id ?? "") ? await powerInfo(p, actor) : null,
+          id: p.id, name: p.name, idle: idleMark(p.type, p.name), action: actionTag(action), actionTitle: action, usable: ready > 0 || sabersUp(actor, p), last: copies === 1, info: this.#expanded.has(p.id ?? "") ? await powerInfo(p, actor) : null,
           pips: Array.from({ length: copies }, (_, i) => ({ index: i, number: i + 1, on: i < ready })),
         };
       })),
@@ -214,7 +215,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const use = item.type === "droidSystem" ? { on: installed === true, label: installed ? "Installed" : "Removed" } : worn(item) === null ? null : { on: worn(item) === true, label: worn(item) ? "Worn" : "Not worn" };
     const kinds: Record<string, string> = { talent: tree, feat: "", armor: "Armor", equipment: quantity && quantity > 1 ? `Gear x ${quantity}` : "Gear", droidSystem: "System", feature: category === "beastQuality" ? "Quality" : "Trait" };
     return {
-      id: item.id, type: item.type, name: nameWithChoice(item), action: actionTag(action), kind: kinds[item.type] ?? "", use, feat: item.type === "talent" || item.type === "feat", does: hasUse(item),
+      id: item.id, type: item.type, name: nameWithChoice(item), idle: idleMark(item.type, item.name), action: actionTag(action), kind: kinds[item.type] ?? "", use, feat: item.type === "talent" || item.type === "feat", does: hasUse(item),
       unproficient: item.type === "armor" && !this.#npc.armorProficient, unset: Boolean(choiceListOf(item)) && !(item.system as { choice?: string }).choice,
       info: !open ? null : item.type === "talent" || item.type === "feat" ? await featInfo(item, actor) : item.type === "armor" ? await armorInfo(item, actor) : item.type === "equipment" ? await equipmentInfo(item, actor) : await recordInfo(item, actor),
     };

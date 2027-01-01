@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { AUTOMATED, doesNothing, ignoreNote, systemNote } from "../src/config/automated.ts";
+import { AUTOMATED, doesNothing, idleMark, ignoreNote, systemNote } from "../src/config/automated.ts";
 import { describeChange } from "../src/effects/describe.ts";
 import { isChoiceSelector, isSelector, isSwap } from "../src/effects/selectors.ts";
 import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, swapOptions, targetGroups, targetIsValue, type ChangeKind } from "../src/effects/targets.ts";
@@ -188,6 +188,21 @@ describe("what the system does", () => {
     expect(ignoreNote("trait", "Bonus Class Skill (Stealth)", "<p>always a Class Skill</p>")).toBe("Does nothing: there are no Class Skills.");
     expect(packs.talent.find((d) => d.name === "Attune Armor")?.system.description).toMatch(/armor bonus by \+2\. In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher\. Only you/);
     expect(systemNote("feat", "Toughness", "<p>Hit points.</p>")).toBe("");
+  });
+  it("marks what only makes a full attack a Standard Action, or only changes a Force Point's die on a skill check", () => {
+    const packs = [...read("feats"), ...read("talents")] as unknown as { name: string; type: string; system: { description: string } }[];
+    const said = (note: string) => packs.filter((d) => systemNote(d.type, d.name, "") === note);
+    const attacks = said("Does nothing: a full attack already takes only a Standard Action."), dice = said("Does nothing: a Force Point adds no die to a skill check.");
+    expect(attacks.map((d) => d.name).sort()).toEqual(["Accelerated Strike", "Blaster and Blade III", "Dual Weapon Flourish II", "Fast Attack Specialist", "Flanking Fire", "Single Weapon Flourish II", "Teräs Käsi Mastery"]);
+    expect(dice.map((d) => d.name).sort()).toEqual(["Imperceptible Liar", "Master Tracker", "Nature Specialist", "Reliable Boon", "Sharp Senses", "Skill Boon"]);
+    const plain = (d: { system: { description: string } }) => d.system.description.replace(/<[^>]+>|&nbsp;/g, " ").replace(/\s+/g, " ");
+    for (const d of attacks) expect(plain(d), d.name).toMatch(/full attack( action)? as a standard action/i);
+    for (const d of dice) expect(plain(d), d.name).toMatch(/spend a Force Point to add to (a|that) /);
+  });
+  it("marks a name in red only when nothing is left", () => {
+    const mark = '<span class="does-nothing">(does nothing)</span>';
+    expect([idleMark("feat", "Master Tracker"), idleMark("trait", "Pheromones"), idleMark("trait", "Force Blind", "<p>Does nothing: anyone can take Force Sensitivity.</p>")]).toEqual([mark, mark, mark]);
+    expect([idleMark("feat", "Skill Training"), idleMark("talent", "Master Tracker"), idleMark("trait", "Darkvision", "<p>Sees in the dark. Does nothing in light.</p>")]).toEqual(["", "", ""]);
   });
   it("does not say it of what still works without the track", () => {
     const works: [string, string][] = [["forcePower", "Force Lightning"], ["forcePower", "Vital Transfer"], ["talent", "Weakening Strike"], ["talent", "Jedi Healer"], ["talent", "Bolster Ally"], ["talent", "Ruthless"], ["talent", "Power Surge"], ["feat", "Burst of Speed"], ["feat", "Stay Up"]];

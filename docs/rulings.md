@@ -80,9 +80,15 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 
 - No Condition Track. Damage at or above Damage Threshold does nothing extra.
 - **What works only on the Condition Track does nothing** (Bryan, 2026-12-30: "nothing replaced a condition track thing, so if
-  it impacted condition track, its a useless ability"). The compendium browser marks these and their windows say so
+  it impacted condition track, its a useless ability"). They are marked and their windows say so
   (src/config/automated.ts). My reading: an item with another effect keeps that effect, such as Force Lightning's damage, and
   the Recover action goes with the track, since moving on it is all it does.
+- **What does nothing stays in the compendiums, with "(does nothing)" in red beside its name** wherever it is listed (Bryan, 2027-01-01:
+  "I still want them to exist in this case but players should know"). Besides the Condition Track's, these:
+  - A full attack for a Standard Action is everyone's (episode-vii, Combat): Accelerated Strike, Blaster and Blade III, Dual Weapon
+    Flourish II, Fast Attack Specialist, Flanking Fire, Single Weapon Flourish II, Teräs Käsi Mastery.
+  - A Force Point's die on a skill check is gone ("Do not add 1d6 to a d20 roll", episode-vii, Force Points): Imperceptible Liar, Master
+    Tracker, Nature Specialist, Reliable Boon, Sharp Senses, Skill Boon.
 - **A text that names the Condition Track says to ignore that part** (Bryan, 2026-12-31: "yes"), in its window and on its chat card: "There
   is no Condition Track: ignore that part." The book's text stays. Audio-Radial Stunner, Morichro, Dark Dream and the traits
   Pacifism, Pheromones, Poison (Species), Resilience and Unsettling have nothing left and say so.

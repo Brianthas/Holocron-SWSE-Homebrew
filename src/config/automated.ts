@@ -9,6 +9,11 @@ const trees = [...FORCE_SENSITIVITY_TREES];
  */
 const noTrack = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: there is no Condition Track."]));
 
+/** A full attack costs a Standard Action for everyone (episode-vii, Combat), which is all these give. */
+const standardFullAttack = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a full attack already takes only a Standard Action."]));
+/** These change the die a Force Point adds to a skill check: "Do not add 1d6 to a d20 roll" (episode-vii, Force Points). */
+const noForceDie = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: a Force Point adds no die to a skill check."]));
+
 /**
  * What the system does for a feat or talent beyond the bonuses it carries, in words for its window
  * (mockup 4, "What the system does"). Each is code that looks for the name; the file is beside it. A
@@ -30,6 +35,8 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     ...noTrack("Bone Crusher", "Damage Conversion", "Fortifying Recovery", "Galactic Alliance Military Training", "Ion Shielding", "Pinpoint Accuracy", "Quick Comeback",
       "Rancor Crush", "Recovering Surge", "Sadistic Strike", "Shake It Off", "Strong Bellow"),
     "Force Regimen Mastery": "Does nothing: there are no Force regimens.",
+    ...standardFullAttack("Accelerated Strike"),
+    ...noForceDie("Imperceptible Liar", "Master Tracker", "Nature Specialist", "Sharp Senses"),
     // rules/proficiency.ts armorProficient
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
@@ -58,6 +65,8 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
       "Retaliation", "Retribution", "Rising Panic", "Set for Stun", "Sickening Blast", "Slowing Shot", "Slowing Stun", "Soft Reset", "Soothe", "Stunning Strike", "System Hit",
       "Tae-Jitsu Expertise", "Tested in Battle", "Unstoppable", "Wicked Strike"),
     "Regimen Mastery": "Does nothing: there are no Force regimens.",
+    ...standardFullAttack("Blaster and Blade III", "Dual Weapon Flourish II", "Fast Attack Specialist", "Flanking Fire", "Single Weapon Flourish II", "Teräs Käsi Mastery"),
+    ...noForceDie("Reliable Boon", "Skill Boon"),
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
     // dice/buffs.ts, config/power-buffs.ts
@@ -96,8 +105,12 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
 /** The words for an item, blank with none. */
 export const automatedFor = (type: string, name: string): string => (AUTOMATED as Record<string, Record<string, string>>)[type]?.[name] ?? "";
 
-/** Whether nothing is left of an item under these rules: the compendium browser marks it. */
+/** Whether nothing is left of an item under these rules. */
 export const doesNothing = (type: string, name: string): boolean => automatedFor(type, name).startsWith("Does nothing");
+
+/** The red mark beside the name of what does nothing, wherever it is listed; blank for the rest. A trait can say so in its own text. */
+export const idleMark = (type: string, name: string, text = ""): string =>
+  doesNothing(type, name) || /^(?:<p>)?Does nothing/.test(text) ? '<span class="does-nothing">(does nothing)</span>' : "";
 
 /** What to ignore in an item's or trait's text, for a chat card: all of it, its part about a rule not in use, or blank. */
 export function ignoreNote(type: string, name: string, text: string): string {

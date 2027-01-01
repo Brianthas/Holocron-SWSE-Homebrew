@@ -15,6 +15,7 @@ import { openTextOnClick } from "./biography.ts";
 import { keyTabs, markTabs } from "./tabs.ts";
 import { giveTyping, holdTyping, reportTyping } from "./typing.ts";
 import { actionTag } from "../config/actions.ts";
+import { idleMark } from "../config/automated.ts";
 import { hasUse, useAbility } from "../dice/item-card.ts";
 import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
@@ -201,7 +202,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const abilities = (await Promise.all(actor.items.filter((i) => i.type === "talent" || i.type === "feat").map(async (i) => {
       const { tree = "", action = "" } = i.system as { tree?: string; action?: string };
       const info = this.#expanded.has(i.id ?? "") ? await featInfo(i as Item.Implementation, actor) : null;
-      return { id: i.id, type: i.type, name: nameWithChoice(i), img: ownPicture(i.img), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), does: hasUse(i), needsChoice: needsChoice(i), info };
+      return { id: i.id, type: i.type, name: nameWithChoice(i), idle: idleMark(i.type, i.name), img: ownPicture(i.img), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), does: hasUse(i), needsChoice: needsChoice(i), info };
     }))).sort((a, b) => a.name.localeCompare(b.name));
     // Build's slots are the record of when each thing was taken; the other tabs read it from them.
     const levelSlots = this.#levelSlotsContext(editMode);
@@ -526,7 +527,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         info: this.#expanded.has(i.id ?? "") ? await armorInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))),
       droidSystems: droid ? await Promise.all(of("droidSystem").map(async (i) => ({
-        id: i.id, name: i.name, img: ownPicture(i.img), installed: (i.system as { installed?: boolean }).installed === true,
+        id: i.id, name: i.name, idle: idleMark(i.type, i.name), img: ownPicture(i.img), installed: (i.system as { installed?: boolean }).installed === true,
         size: SLOT_LABELS[(i.system as { slot?: SlotSize }).slot ?? "light"], hidden: (i.system as { hidden?: boolean }).hidden === true,
         info: this.#expanded.has(i.id ?? "") ? await recordInfo(i as Item.Implementation, this.actor as Actor.Implementation) : null,
       }))) : null,
@@ -622,7 +623,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const powers = await Promise.all(items("forcePower").map(async (p) => {
       const d = p.system as unknown as PowerFields;
       return {
-        id: p.id, name: p.name, img: ownPicture(p.img), level: levelLabel(taken.get(p.id ?? "")), copies: d.copies, pinned: s.pins.includes(p.id ?? ""),
+        id: p.id, name: p.name, idle: idleMark(p.type, p.name), img: ownPicture(p.img), level: levelLabel(taken.get(p.id ?? "")), copies: d.copies, pinned: s.pins.includes(p.id ?? ""),
         pips: Array.from({ length: d.copies }, (_, i) => ({ index: i, number: i + 1, on: i < d.ready })),
         tags: d.descriptors.map((k) => FORCE_DESCRIPTORS[k]), action: actionTag(d.action), actionTitle: d.action,
         info: this.#expanded.has(p.id ?? "") ? await powerInfo(p, actor) : null,
@@ -639,7 +640,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       return {
         key, label, plural, empty, slots, count: list.length, over: list.length > slots,
         items: await Promise.all(list.map(async (f) => ({
-          id: f.id, name: f.name, img: ownPicture(f.img), level: levelLabel(taken.get(f.id ?? "")), power: (f.system as { power?: string }).power ?? "", pinned: s.pins.includes(f.id ?? ""),
+          id: f.id, name: f.name, idle: idleMark(f.type, f.name), img: ownPicture(f.img), level: levelLabel(taken.get(f.id ?? "")), power: (f.system as { power?: string }).power ?? "", pinned: s.pins.includes(f.id ?? ""),
           info: this.#expanded.has(f.id ?? "") ? await featureInfo(f) : null,
         }))),
       };
@@ -719,7 +720,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       if (skill) return [{ id, name: SKILLS[skill].label, hint: "Roll (Shift: no dialog)" }];
       const item = weaponOf(this.actor as Actor.Implementation, id);
       if (!item || !(item.type in PIN_HINTS)) return [];
-      return [{ id, name: item.name, hint: hasUse(item) ? "Use" : PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
+      return [{ id, name: item.name, idle: idleMark(item.type, item.name), hint: hasUse(item) ? "Use" : PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
     });
   }
 
@@ -809,12 +810,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         return Array.from({ length: (p.system as { copies?: number }).copies ?? 1 }, (_, i) => ({ id: p.id ?? "", name: p.name ?? "", ...(at[i] !== undefined && { level: at[i] }) }));
       });
     const slots = progressionSlots(levels.map((l) => l.info), picks, { speciesBonusFeat, powersPerTraining: forcePowersKnown(1, s.scores.int.mod), powers });
+    const idle = (id: string) => { const item = actor.items.get(id); return item ? idleMark(item.type, item.name) : ""; };
     return slots.map((row, i) => {
       const level = levels[i];
       const startingFeat = level ? granted.get(level.info.level) : undefined;
       return [
-        ...(startingFeat ? [{ label: "Starting feat", granted: true, filled: { id: startingFeat.id ?? "", name: startingFeat.name, tree: "" }, kind: "", level: i + 1, cls: "", canFill: false }] : []),
-        ...row.map((slot) => ({ ...slot, granted: false, level: i + 1, cls: level?.className ?? "", canFill: editMode && !slot.filled })),
+        ...(startingFeat ? [{ label: "Starting feat", granted: true, filled: { id: startingFeat.id ?? "", name: startingFeat.name, idle: "", tree: "" }, kind: "", level: i + 1, cls: "", canFill: false }] : []),
+        ...row.map((slot) => ({ ...slot, filled: slot.filled && { ...slot.filled, idle: idle(slot.filled.id) }, granted: false, level: i + 1, cls: level?.className ?? "", canFill: editMode && !slot.filled })),
       ];
     });
   }

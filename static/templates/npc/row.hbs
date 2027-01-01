@@ -1,6 +1,6 @@
 <div class="npc-row" data-item-id="{{id}}">
   <div class="summary">
-    <button type="button" class="open" id="{{@root.rootId}}-{{tab}}-{{id}}" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}"><i class="fa-solid {{#if info}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i> <b>{{name}}</b></button>
+    <button type="button" class="open" id="{{@root.rootId}}-{{tab}}-{{id}}" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}"><i class="fa-solid {{#if info}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i> <b>{{name}}</b>{{#if idle}} {{{idle}}}{{/if}}</button>
     {{#if unset}}<button type="button" class="link warn" data-action="expand" data-item-id="{{id}}">Choice not set</button>{{/if}}
     {{#if unproficient}}<span class="tag warn" data-tooltip="Without that feat it gives no benefit. Its penalties still apply.">Needs Armor Proficiency</span>{{/if}}
     {{#if action}}<span class="act">{{action}}</span>{{/if}}

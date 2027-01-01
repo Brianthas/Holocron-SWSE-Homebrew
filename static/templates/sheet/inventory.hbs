@@ -63,7 +63,7 @@
       {{#each inventory.droidSystems}}
       <div class="list-row" data-item-id="{{id}}">
         <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}
-          <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>
+          <button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{{idle}}}
           {{#if @root.editMode}}<button type="button" class="tag size-cycle" data-action="cycleSize" data-item-id="{{id}}" data-tooltip="Size: none, Light, Kit. An installed system uses at least one Light slot; a frame or locomotion element uses none.">{{#if size}}{{size}}{{else}}No size{{/if}}</button><button type="button" class="tag size-cycle" data-action="toggleHidden" data-item-id="{{id}}" aria-pressed="{{#if hidden}}true{{else}}false{{/if}}" data-tooltip="A hidden system uses twice the slots">{{#if hidden}}Hidden{{else}}Not hidden{{/if}}</button>
           {{else}}{{#if size}}<span class="tag">{{size}}</span>{{/if}}{{#if hidden}}<span class="tag">Hidden</span>{{/if}}{{/if}}</div>
         <div class="end">

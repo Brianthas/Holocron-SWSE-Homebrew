@@ -1,5 +1,6 @@
 import { accentOf, applyAccent } from "../appearance.ts";
 import { dialogWindow } from "../apps/window.ts";
+import { idleMark } from "../config/automated.ts";
 import { isStatted } from "../data/actor/kinds.ts";
 import { addItem } from "./add-item.ts";
 import { giveTyping, holdTyping, reportTyping } from "./typing.ts";
@@ -92,7 +93,7 @@ export abstract class HolocronItemSheet extends HandlebarsApplicationMixin(found
     const context = await super._prepareContext(options);
     const description = (this.item.system as { description?: string }).description ?? "";
     return Object.assign(context, {
-      name: this.item.name, editable: this.isEditable, editMode: this.editing, receiver: this.#receiver?.name ?? "", tags: this.tags(), picture: ownPicture(this.item.img), icon: ICONS[this.item.type] ?? [],
+      name: this.item.name, idle: idleMark(this.item.type, this.item.name), editable: this.isEditable, editMode: this.editing, receiver: this.#receiver?.name ?? "", tags: this.tags(), picture: ownPicture(this.item.img), icon: ICONS[this.item.type] ?? [],
       description: { source: description, enriched: await foundry.applications.ux.TextEditor.implementation.enrichHTML(description, { relativeTo: this.item } as never) },
     });
   }

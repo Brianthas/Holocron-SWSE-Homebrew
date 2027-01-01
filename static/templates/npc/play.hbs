@@ -91,7 +91,7 @@
         {{#each powers}}
         <div class="npc-row" data-item-id="{{id}}">
           <div class="summary power">
-            <button type="button" class="open" id="{{@root.rootId}}-w-{{id}}" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}"><i class="fa-solid {{#if info}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i> <b>{{name}}</b></button>
+            <button type="button" class="open" id="{{@root.rootId}}-w-{{id}}" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}"><i class="fa-solid {{#if info}}fa-caret-down{{else}}fa-caret-right{{/if}}" inert></i> <b>{{name}}</b>{{#if idle}} {{{idle}}}{{/if}}</button>
             <span class="pips">{{#each pips}}<button type="button" class="pip{{#if on}} on{{/if}}" data-action="powerPip" data-item-id="{{../id}}" data-index="{{index}}" aria-pressed="{{on}}" aria-label="{{../name}}, copy {{number}}, {{#if on}}ready{{else}}used{{/if}}"></button>{{/each}}</span>
             {{#if action}}<span class="act" data-tooltip="{{actionTitle}}">{{action}}</span>{{/if}}
             <button type="button" class="btn go" data-action="power" data-item-id="{{id}}" aria-label="Use {{name}}" data-tooltip="Rolls Use the Force and spends a copy (Shift: with the dialog)" {{#unless usable}}disabled{{/unless}}>Use</button>

@@ -155,7 +155,7 @@ check("Browse powers opens Force with a banner; Add twice gives Move Object 2 co
   const look = async (q) => {
     await type("q", q);
     const row = [...el().querySelectorAll(".result-row")].find((r) => r.querySelector(".rname").textContent.trim() === q);
-    return row?.querySelector(".badge.warn")?.textContent.trim() ?? "";
+    return row?.querySelector(".does-nothing")?.textContent.trim() ?? "";
   };
   const opened = async (q) => {
     await look(q);
@@ -174,8 +174,8 @@ check("Browse powers opens Force with a banner; Add twice gives Move Object 2 co
   await click('[data-action="seg"][data-key="forceSub"][data-value="powers"]');
   await type("q", "");
   const said = "What the system does Does nothing: there is no Condition Track.";
-  check("a power, secret, talent and feat with nothing left are marked 'Does nothing' and say why when opened; ones that work are not",
-    power.stun === "Does nothing" && !power.lightning && [power, secret, talent, feat].every((x) => x.says === said) && [secret, talent, feat].every((x) => x.badge === "Does nothing" && !x.other), { power, secret, talent, feat });
+  check("a power, secret, talent and feat with nothing left are marked '(does nothing)' and say why when opened; ones that work are not",
+    power.stun === "(does nothing)" && !power.lightning && [power, secret, talent, feat].every((x) => x.says === said) && [secret, talent, feat].every((x) => x.badge === "(does nothing)" && !x.other), { power, secret, talent, feat });
 }
 
 await tick("source", "Telekinetic");
