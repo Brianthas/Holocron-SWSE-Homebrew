@@ -232,13 +232,14 @@ const PRINTED_PHRASES: Record<string, { was: string; now: string; source: string
   "Aleena: Energy Surge": { was: "doubles its base speed", now: "increases its speed to 8 squares", source: "The Force Unleashed, page 13" },
   "Caamasi: Pacifism": { was: "If this check is unsuccessful, the target is immune to the being's Pacifism for the remainder of the encounter. ", now: "", source: "The Force Unleashed, page 14" },
   "Feeorin: Stronger by Age": { was: "to their Strength and Constitution scores", now: "to all Strength and Constitution checks", source: "Knights of the Old Republic, page 14" },
+  "Fosh: Healing Glands": { was: "a Medpac or Medical Kit", now: "a Medical Kit", source: "rulings.md, Hit points and healing: there are no Medpacs" },
   "Gen'Dai: Mental Instability": { was: "it takes a loss of -1 Wisdom", now: "it takes an additional loss of -1 Wisdom", source: "Clone Wars, page 11" },
   "Selkath: Able Healers": { was: "<p><b>OR</b></p><p>Once per encounter", now: "<p>Additionally, once per encounter", source: "Knights of the Old Republic, page 19" },
   "Shard: Droid Shell": { was: "immune to Poison, Radiation,", now: "immune to Poison, Disease, Radiation,", source: "Jedi Academy Training Manual, page 79" },
   "Sorcerer of Rhand: Beastly Traits": { was: "gains two Beastly Traits; create these qualities (with approval from your Gamemaster), or select two", now: "gains one to three Beastly Traits; create these qualities (with approval from your Gamemaster), or select one or more", source: "The Unknown Regions, page 143, Special Qualities" },
 };
 
-/** The fork's text for a species' trait with the book's phrase in place of its own. Null when the fork's text lacks the phrase. */
+/** The fork's text for a species' trait with the book's or the rulings' phrase in place of its own. Null when the fork's text lacks the phrase. */
 export function asPrinted(trait: string, html: string): string | null {
   const phrase = PRINTED_PHRASES[trait];
   if (!phrase) return html;

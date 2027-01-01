@@ -51,6 +51,7 @@ export const CLEANUP_MARKERS: [string, RegExp][] = [
   ["the wiki's tested fan-content notice", /Tested per the/],
   ["the notice pointing at a fan page", /You may be looking for/],
   ["a fan creator's tag", / Creations\b/],
+  ["a fan creator's credit", /\bcreated by (?:Wikia|TheSagaContinues) user\b/],
 ];
 
 type Json = Record<string, unknown>;
@@ -199,7 +200,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
     checkText(name, system, fail);
     if (REMOVED_POWERS.has(String(name)) || [...REMOVED_POWERS.keys()].some((p) => name === `Improved ${p}`)) fail("the house rules remove this power or its technique (tools/convert/rules.ts)");
 
-    if (removedItem(String(name), String(system["tree"] ?? ""))) fail("the rules remove this feat or talent (tools/convert/rules.ts)");
+    if (removedItem(String(name), String(system["tree"] ?? ""))) fail("the rules remove this feat, talent or equipment (tools/convert/rules.ts)");
 
     checkEffects(doc["effects"], `!${actor ? "actors" : "items"}.effects!${id}`, name, system, fail);
     if (actor && Array.isArray(doc["items"])) checkHeld(at, id, doc["items"]);

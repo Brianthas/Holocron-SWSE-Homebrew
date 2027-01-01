@@ -122,7 +122,6 @@ export const TALENT_BONUSES: AttackBonuses = {
   "Extended Critical Range (Heavy Weapons)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.heavyWeapons", 1)] },
   "Extended Critical Range (Rifles)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.rifles", 1)] },
   "Extended Critical Range (Simple Weapons)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.simple", 1)] },
-  "Extended Critical Range (Pistols)": { text: "you extend the weapon's critical range by 1 (for example, 19-20 instead of 20)", changes: [bonus("critical.range.group.pistols", 1)] },
   "Flurry Attack": { text: "Choose a single Weapon Group or Exotic Weapon you are proficient with.", changes: [], choiceList: "flurryAttack" },
   "Mandalorian Ferocity": { text: "when making more than one attack in a round, you can add one damage die to each successful hit with the selected weapon group", changes: [dice("damage.group.{choice}", 1, "once per encounter, in a round you make more than one attack")], choiceList: "mandalorianFerocity" },
   "Twin Attack": { text: "Choose one Exotic Weapon or one of the following weapon groups: Advanced Melee, Lightsabers, or Simple Weapons.", changes: [], choiceList: "twinAttack" },

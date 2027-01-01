@@ -25,7 +25,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   as homebrew.
 - **Talents match the SWSE fork's compendium** (Bryan, 2026-12-27: "for the talents- just match
   whatever we have in swse homebrew edition now"). A talent the fork credits to a book outside the 14
-  official ones stays. The Homebrew Content above is still left out (my reading, not yet confirmed).
+  official ones stays. The Homebrew Content above is still left out, and so are nine talents whose text credits a wiki or forum
+  user, though nothing tags them (Bryan, 2027-01-01: "yes to all 13"): Brain Surgeon, Expect the Unexpected, Extended Critical
+  Range (Pistols), Fira Mastery, Force Bond, Maho-Kai, Malicious Glitches, Skullblade Mastery and Tripzest.
 - **Wiki pages in the equipment pack** (Bryan, 2026-11-01): hazards, books, eras and places, wiki
   category pages, Darth Krayt and the Heirloom Item rules are dropped, and so is every other page
   except Holocrons and Sith Artifacts, which are kept as equipment.
@@ -234,6 +236,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Constitution modifier.
 - **A droid's healer rolls Mechanics** (episode-vii, Healing: "Droids benefit from all forms of healing as an organic
   character, however replace Medical Kit with Toolkit and Treat Injury with Mechanics check"). The DCs stay 20 and 30.
+- **There are no Medpacs, FastFlesh Medpacs or healing stims** (the GM, through Bryan, 2027-01-01: "Medpack/fastflesh/healing
+  stims don't exist, in exchange, you can heal per injury instead of per day/8 hours"). First Aid takes a Medical Kit:
+  episode-vii's "or Healing Stim" has nothing to name. A text that named a Medpac names the Medical Kit.
 - Second Wind: 1 use unless a feat adds more; heals Hit Die + Constitution modifier + level.
 - "You must be conscious and not helpless in order to Second Wind" (episode-vii, Healing).
 - **Temporary hit points absorb damage first** (Bryan, 2026-11-03); the rest comes off hit points.
@@ -487,7 +492,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   transfer doesnt do damage to the healer and can be used once per injury not 24 hours... so basically once they are hit they
   are primed for either vital transfer or a medicine check"). One or the other for each injury, not both (2027-01-01: "one per
   injury, so its either treat injury or vital transfer"). Extra First Aid: "would allow an additional first aid on the same
-  injury", with no limit per day. The limits are kept by hand, as First Aid's is.
+  injury", with no limit per day. The limits are kept by hand, as First Aid's is. Vital Synchronism lowered the healer's damage
+  and nothing else, so it is removed (2027-01-01).
 - **Both books' Force Storm** (Bryan, 2026-12-31: "Both- just name one Force Storm (Jedi Academy) and one Force Storm (Force
   Unleashed)"). Improved Force Storm is the Jedi Academy one's, its own book. Dark Side Maelstrom asks for Force Storm, and
   either one meets it (my reading, not yet confirmed).

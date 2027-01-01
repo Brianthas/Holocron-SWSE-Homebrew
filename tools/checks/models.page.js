@@ -31,7 +31,7 @@ const items = [
   { name: "Armor Proficiency", type: "feat", system: {} },
   { name: "Battle Armor", type: "armor", system: { reflex: { ability: "", flat: 4 }, damageReduction: 2, drBypass: "lightsabers" } },
   { name: "Assault Armor", type: "armor", system: { reflex: { ability: "str", flat: 0 } } },
-  { name: "Medpac", type: "equipment", system: { quantity: 3, slot: "light" } },
+  { name: "Glow Rod", type: "equipment", system: { quantity: 3, slot: "light" } },
   { name: "Vocabulator", type: "droidSystem", system: { group: "communications", cost: "1000", installed: true } },
 ];
 const actor = await Actor.create({

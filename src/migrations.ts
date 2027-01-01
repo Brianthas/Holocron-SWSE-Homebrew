@@ -194,18 +194,17 @@ async function migrateBursts(): Promise<void> {
 
 /**
  * Migration 15: copies of the classes with abilities (config/talents.ts) gain those as a talent tree, and copies of
- * the droid systems and the Healing Stimulant take their size from the compendium, by name.
+ * the droid systems take their size from the compendium, by name.
  */
 async function migrateAbilitiesAndSlots(): Promise<void> {
   const fields = async (pack: string, field: string) => new Map([...(await game.packs?.get(pack)?.getIndex({ fields: [`system.${field}`] } as never) ?? [])]
     .map((e) => [e.name, (e as unknown as { system: Record<string, unknown> }).system[field]] as const));
-  const sizes = await fields("holocron.droid-systems", "slot"), gear = await fields("holocron.equipment", "slot");
+  const sizes = await fields("holocron.droid-systems", "slot");
   await updateCopies((items) => [...items].flatMap((item): Update[] => {
     const name = item.name, tree = item.type === "class" ? classAbilityTree(name) : null;
     const trees = tree ? (item.system as unknown as { talentTrees: string[] }).talentTrees : [];
     if (tree && !trees.includes(tree)) return [{ _id: item.id, system: { talentTrees: [...trees, tree].sort() } }];
-    if (item.type === "droidSystem" && sizes.has(name)) return [{ _id: item.id, system: { slot: sizes.get(name) } }];
-    return item.type === "equipment" && name === "Healing Stimulant" && gear.has(name) ? [{ _id: item.id, system: { slot: gear.get(name) } }] : [];
+    return item.type === "droidSystem" && sizes.has(name) ? [{ _id: item.id, system: { slot: sizes.get(name) } }] : [];
   }));
 }
 
@@ -241,7 +240,7 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
  * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus,
  * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
  * copies of the Burrower Drive lose their attack's Condition Track cost, copies of Attune Armor their maximum Dexterity bonus, copies of the species take the book's traits
- * (migrateTraits), copies of Force powers, feats and talents the corrections to their text and the bonuses they lacked (migratePrinted),
+ * (migrateTraits), copies of Force powers, feats, talents and equipment the corrections to their text and the bonuses they lacked (migratePrinted),
  * and copies of a Force power two books print under one name the name that says which (migrateRenamed).
  */
 async function migrateErrata(): Promise<void> {
@@ -293,7 +292,7 @@ async function migrateTraits(): Promise<void> {
 }
 
 /**
- * Copies of Force powers, feats and talents take the corrections in rules/printed-text.ts, notes added by hand kept; feats also
+ * Copies of Force powers, feats, talents and equipment take the corrections in rules/printed-text.ts, notes added by hand kept; feats also
  * take the effects they lacked. A talent takes the compendium's prerequisite unless its own was typed by hand (text with no parts),
  * its action where its text changed, and its limit where it had none.
  */
@@ -368,7 +367,7 @@ const MIGRATIONS: Migration[] = [
   { version: 15, label: "class abilities and droid system sizes", run: migrateAbilitiesAndSlots },
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
-  { version: 18, label: "printed text of Force powers, feats, talents, classes and species traits, and the bonuses they lacked", run: migrateErrata },
+  { version: 18, label: "printed text of Force powers, feats, talents, equipment, classes and species traits, and the bonuses they lacked", run: migrateErrata },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

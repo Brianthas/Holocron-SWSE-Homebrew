@@ -614,11 +614,11 @@ check("wearing Mesh Armor takes the Power Armor off (STR 10); wearing the Power 
 // Sizes and removal are Edit mode controls.
 await ensureMode("edit");
 await showTab("inventory");
-const medpac = await drop(uuidOf("equipment", "Medpac"));
-const sizeStart = el().querySelector(`[data-action="cycleSize"][data-item-id="${medpac.id}"]`)?.textContent.trim();
-await act(`[data-action="cycleSize"][data-item-id="${medpac.id}"]`, "updateItem");
-const sized = { size: medpac.system.slot, cap: cap() };
-check("Medpac converts with no size; the size button makes it Light, adding one Light slot (3 / 12)", sizeStart === "No size" && sized.size === "light" && sized.cap.light === "3 / 12", { sizeStart, sized });
+const recharger = await drop(uuidOf("equipment", "Power Recharger"));
+const sizeStart = el().querySelector(`[data-action="cycleSize"][data-item-id="${recharger.id}"]`)?.textContent.trim();
+await act(`[data-action="cycleSize"][data-item-id="${recharger.id}"]`, "updateItem");
+const sized = { size: recharger.system.slot, cap: cap() };
+check("Power Recharger converts with no size; the size button makes it Light, adding one Light slot (3 / 12)", sizeStart === "No size" && sized.size === "light" && sized.cap.light === "3 / 12", { sizeStart, sized });
 
 const deleted = once("deleteItem");
 const dialogShown = once("renderDialogV2");

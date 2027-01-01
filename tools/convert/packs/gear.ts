@@ -10,6 +10,7 @@ import { idFor, slugify } from "../lib/ids.ts";
 import { checkKeys, itemDoc, readPack, type OutputDoc, type Report, type SourceDoc } from "../lib/pack.ts";
 import { pictureFor } from "../lib/pictures.ts";
 import { armorTable, houseLine, weaponTable } from "../lib/rules-tables.ts";
+import { removedItem } from "../rules.ts";
 
 const GROUP_BY_HEADING = new Map(Object.entries(WEAPON_GROUPS).map(([key, label]) => [label.toUpperCase(), key]));
 const SLOT_BY_SIZE: Record<string, string> = { "Light": "light", "2 Light": "twoLight", "Kit": "kit", "2 Kits": "twoKits" };
@@ -181,8 +182,6 @@ const KEPT_PAGES = new Set(["Holocrons", "Sith Artifacts"]);
 const VARIABLE_COSTS = new Set(["See Below", "100000 + bacta * 100"]);
 /** Books the fork names wrongly. Electrobinoculars: core rulebook p. 136. */
 const SOURCE_BOOKS: Record<string, string> = { Electrobinoculars: "Star Wars Saga Edition Core Rulebook" };
-/** "Light objects include: ... Medical Stims" (episode-vii, Equipment), and First Aid takes "a Medical Kit or Healing Stim". */
-const HEALING_STIM = "Healing Stimulant";
 
 /** "Vocal Modulators cost 5000 ..." (episode-vii, Equipment). The page gives it no size. */
 function vocalModulator(report: Report): OutputDoc {
@@ -203,6 +202,8 @@ export function convertEquipment(report: Report): OutputDoc[] {
     const subtype = String(doc.system["subtype"] ?? "");
     if (subtype === "Equipment" && !KEPT_PAGES.has(doc.name)) { report.exclude(PACK, doc, "a wiki page, not gear (rulings.md, Content: wiki pages in the equipment pack)"); continue; }
     if (subtype.startsWith("Droid Accessories")) { report.note("moved to droid systems", doc.name); continue; }
+    const removed = removedItem(doc.name);
+    if (removed) { report.exclude(PACK, doc, `removed (${removed})`); continue; }
     const fail = (message: string) => report.problem(PACK, doc, message);
     // weight, availability, seeAlso and specialQualities are text the description repeats or the
     // wiki's navigation; size is the item's size category.
@@ -222,7 +223,7 @@ export function convertEquipment(report: Report): OutputDoc[] {
     const light = Number(doc.system["lightSlotCost"] ?? 0);
     const kit = Number(doc.system["kitSlotCost"] ?? 0);
     if ((light && kit) || light > 1 || kit > 1) { fail(`slots: light ${light}, kit ${kit}`); continue; }
-    const slot = kit ? "kit" : light || doc.name === HEALING_STIM ? "light" : "none";
+    const slot = kit ? "kit" : light ? "light" : "none";
     const cleaned = cleanDescription(String(doc.system["description"] ?? ""));
     report.sections(PACK, doc, cleaned);
     const seed = `${PACK}:${slugify(doc.name)}`, gives = GEAR_BONUSES[doc.name];
@@ -233,7 +234,6 @@ export function convertEquipment(report: Report): OutputDoc[] {
     if (gives) attachEffect(out[out.length - 1] as OutputDoc, seed, gives.changes);
   }
   for (const name of Object.keys(GEAR_BONUSES)) if (!out.some((d) => d.name === name)) report.problems.push({ pack: PACK, name, message: "in GEAR_BONUSES and not in the pack" });
-  if (!out.some((d) => d.name === HEALING_STIM)) report.problems.push({ pack: PACK, name: HEALING_STIM, message: "not in the pack: the house rules make it a Light item" });
   out.push(vocalModulator(report));
   return out;
 }

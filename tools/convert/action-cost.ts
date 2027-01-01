@@ -25,7 +25,7 @@ const POINT = /\byou (?:can|may) (?:also )?(?:spend|expend) (?:a|one) (?:Force|D
 const PASSIVE = [
   // Make something else quicker, or change an action that is not theirs.
   "Accelerated Strike", "Adept Spellcaster", "Advanced Intel", "Aquatic Specialists", "Ascension Specialists", "Bloodthirsty", "Deft Charge", "Fast Attack Specialist", "Fatal Hit", "Force Readiness", "Gearhead",
-  "Hidden Weapons", "Improved Battle Meditation", "Improved Jury-Rig", "Improved Quick Draw (Lightsabers)", "Jet Pack Training", "Maho-Kai", "Multi-Targeting", "Quick Draw", "Rapid Reload", "Repairs on the Fly",
+  "Hidden Weapons", "Improved Battle Meditation", "Improved Jury-Rig", "Improved Quick Draw (Lightsabers)", "Jet Pack Training", "Multi-Targeting", "Quick Draw", "Rapid Reload", "Repairs on the Fly",
   "Silver Tongue", "Skilled Demolitionist", "Sniping Master", "Steel Resolve", "Surprisingly Quick",
   // Name attacks made as Reactions, or a number of uses, without being used themselves.
   "Attack Combo (Fire and Strike)", "Attack Combo (Melee)", "Attack Combo (Ranged)", "Blaster Turret III", "Rapid Reaction", "Recurring Success", "Tough as Nails",
@@ -36,7 +36,7 @@ const BY_NAME: Record<string, string> = {
   "Befuddle": "Swift Action", "Helpful": "Swift Action", "Leading Feint": "Swift Action", "Maintain Focus": "Swift Action", "Swift Shot": "Swift Action", "Visions": "Swift Action",
   "Grab Back": "Reaction", "Melee Opportunist": "Reaction", "Mounted Regiment": "Reaction", "Risk for Reward": "Reaction", "Target Visions": "Reaction", "Velocity": "Reaction",
   "Coordinate": "Standard Action", "Dark Healing": "Standard Action", "Hesitate": "Standard Action", "Trust": "Standard Action",
-  "Mind Probe": "Full-Round Action", "Flurry Attack": "No Action", "Force Bond": "No Action", "Punishing Strike": "No Action",
+  "Mind Probe": "Full-Round Action", "Flurry Attack": "No Action", "Punishing Strike": "No Action",
   // A list of options: the cost is the one most of them have. Squadron Tactics' Free Action is for naming the squadron.
   "Dedicated Guardian": "Swift Action", "Scripted Routines": "No Action", "Squadron Tactics": "No Action",
 };

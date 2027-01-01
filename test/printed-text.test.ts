@@ -9,7 +9,7 @@ import { FEAT_FIELDS, GAINED_EFFECTS, PRINTED_TEXT_FIXES, printedText, RENAMED_P
 interface Node { type: string; requirement?: string; children?: Node[] }
 interface Doc { name: string; system: Record<string, unknown>; effects: { system: { changes: { key: string; value: unknown; bonusType: string; condition: string }[] } }[] }
 const read = (pack: string) => new Map(readdirSync(`packs/_source/${pack}`).map((f) => JSON.parse(readFileSync(`packs/_source/${pack}/${f}`, "utf8")) as Doc).map((d) => [d.name, d]));
-const packs = { forcePower: read("force-powers"), feat: read("feats"), talent: read("talents") };
+const packs = { forcePower: read("force-powers"), feat: read("feats"), talent: read("talents"), equipment: read("equipment") };
 const talents = new Map(readdirSync("packs/_source/talents").map((f) => JSON.parse(readFileSync(`packs/_source/talents/${f}`, "utf8")) as Doc).map((d) => [`${String(d.system["tree"])}: ${d.name}`, d]));
 const changes = (name: string) => (packs.feat.get(name)?.effects ?? []).flatMap((e) => e.system.changes.map((c) => `${c.key} ${c.value} ${c.bonusType}|${c.condition}`));
 
@@ -38,6 +38,8 @@ describe("printed text", () => {
     expect(printedText("forcePower", "Stagger", { description: "x", target: "One target adjacent to you." })).toEqual({ target: "One enemy adjacent to you." });
     const aid = packs.talent.get("Extra First Aid")!.system;
     expect(printedText("talent", "Extra First Aid", { tree: "Advanced Medicine", description: `${String(aid["description"]).replace("time on a target", "time per day on a target").replace("for the same injury", "for the day")} Mine.` })).toEqual({ description: `${String(aid["description"])} Mine.` });
+    const kit = String(packs.equipment.get("Medical Kit")!.system["description"]);
+    expect(printedText("equipment", "Medical Kit", { description: `${kit.replace("supplies.", "supplies, such as Medpacs.").replace("perform First Aid, Revive", "Revive")}<p>Mine.</p>` })).toEqual({ description: `${kit}<p>Mine.</p>` });
     expect(printedText("talent", "Stagger", { target: "One target adjacent to you." })).toBeNull();
   });
   it("adds what a talent's text lost once, in its own tree only", () => {
@@ -51,6 +53,10 @@ describe("printed text", () => {
     }
     const alchemy = ["Sith: Sith Alchemy", "Sith Alchemy: Sith Alchemy"].map((n) => String(talents.get(n)?.system["description"]).match(/<li>/g)?.length);
     expect(alchemy).toEqual([2, 4]);
+  });
+  it("no document names a Medpac or credits a wiki user", () => {
+    const named = readdirSync("packs/_source", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".json") && /medpac|healing stim|created by \w+ user/i.test(readFileSync(`packs/_source/${f}`, "utf8")));
+    expect(named).toEqual([]);
   });
   it("no talent's text stops where a list should start", () => {
     const cut = [...talents].filter(([, d]) => /(?::|following (?:actions?|options|benefits|effects|list|pieces)[^.<]*\.|\(the \w+ [^)]*effect\):?)(?:<br>|<\/p>|\s)*$/i.test(String(d.system["description"]))).map(([n]) => n);

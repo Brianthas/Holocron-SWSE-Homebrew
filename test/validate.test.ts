@@ -65,7 +65,7 @@ describe("the validator's document checks", () => {
   });
   const keys = "_id,_key,effects,flags,folder,name,sort,system,type";
   const withImg = "_id,_key,effects,flags,folder,img,name,sort,system,type";
-  it.each(["weapons/staff.json", "force-powers/move-object.json", TOUGHNESS, "talents/fortune--dumb-luck.json", "classes/jedi.json", "equipment/medpac.json", "droid-systems/claw.json", "species/bothan.json",
+  it.each(["weapons/staff.json", "force-powers/move-object.json", TOUGHNESS, "talents/fortune--dumb-luck.json", "classes/jedi.json", "equipment/medical-kit.json", "droid-systems/claw.json", "species/bothan.json",
     "force-techniques/improved-levitate.json", "force-secrets/mentor.json", "force-regimens/oxygen-bottle.json"])("rejects %s without its picture", (at) => {
     expect(broken(at, (d) => { delete d.img; })).toEqual([`${at}: top-level keys ${keys}, expected ${withImg}`]);
   });
@@ -118,6 +118,7 @@ describe("the validator's cleanup markers", () => {
     "the wiki's tested fan-content notice": "This Homebrew Content has been Tested per the Untested guidelines.",
     "the notice pointing at a fan page": "You may be looking for the Homebrew Content Feat of the same name.",
     "a fan creator's tag": "SunsetMage001 Creations",
+    "a fan creator's credit": "Brain Surgeon Talent created by Wikia user Admire Lucas.",
   };
   it("has a sample for every marker", () => {
     expect(Object.keys(SAMPLES).sort()).toEqual(CLEANUP_MARKERS.map(([what]) => what).sort());

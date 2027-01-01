@@ -15,7 +15,7 @@ describe("what equipment is", () => {
   it("size and cost from the compendium", () => {
     expect(lines(gear("Security Kit"))).toEqual(["Size: Kit", "Cost: 750 credits"]);
     expect(lines(gear("Portable Computer"))).toEqual(["Size: Kit", "Cost: 5,000 credits"]);
-    expect(lines(gear("Medpac"))).toEqual(["Size: None set, so it uses no slots", "Cost: 100 credits"]);
+    expect(lines(gear("Power Recharger"))).toEqual(["Size: None set, so it uses no slots", "Cost: 100 credits"]);
   });
   it("a price that varies points at the text, and no price says nothing", () => {
     expect(lines(gear("Computer Spike"))).toEqual(["Size: None set, so it uses no slots", "Cost: Varies; the text gives it"]);
@@ -48,7 +48,7 @@ describe("equipment's text", () => {
     for (const name of ["Combat Gloves", "Power Gloves", "Shock Gloves"]) expect(equipmentText(gear(name))).toBe("");
     expect(equipmentText(gear("Power Gloves", { description: "<p>Scorched.</p>" }))).toBe("<p>Scorched.</p>");
     expect(equipmentText(gear("Power Gloves", { unarmed: "" }))).toContain("Adds one die");
-    expect(equipmentText(gear("Medpac"))).toBe(pack["Medpac"]!.description);
+    expect(equipmentText(gear("Medical Kit"))).toBe(pack["Medical Kit"]!.description);
   });
   it("text typed with blank lines becomes paragraphs; text that has them is left alone", () => {
     expect(cleanDescription("One.\n\nTwo.\n \nThree.\n").html).toBe("<p>One.</p><p>Two.</p><p>Three.</p>");

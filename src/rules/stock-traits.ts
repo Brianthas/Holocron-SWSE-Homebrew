@@ -24,6 +24,7 @@ export const STOCK_TRAIT_TEXT: Readonly<Record<string, string>> = {
   "Force Immunity": "Beings can't take the Force Sensitivity Feat, can't make Use the Force checks, and never gain Force Points. In addition, they are immune to any Force effect that targets their Will Defense (including Force Powers and aspects of the Use the Force skill).",
   "Force Resistance": "Beings receive a +5 bonus to their Will Defense against any use of the Use the Force skill.",
   "Frightening Visage": "A being may choose to reroll any Persuasion check made to Intimidate, keeping the better of the two results.",
+  "Healing Glands": "A being is always considered to have a Medpac or Medical Kit for the purposes of making Treat Injury checks, and can perform Trained Only applications of the Treat Injury skill even when Untrained.",
   "Heightened Awareness": "A being can choose to reroll any Perception check, but the result of the reroll must be accepted, even if it is worse.",
   "Mental Instability": "For each Age Category a being advances past Adult, it takes a loss of -1 Wisdom. Beings never gain increased Wisdom due to Age, though they can increase their Wisdom scores as their Character Level increases.",
   "Musical Obfuscation": "A being can reroll any Deception check to convey Deceptive Information, keeping the better of the two results. A being can also project their sounds out to a range of 10 squares. As a Swift Action, a being Create a Diversion to Hide.",

@@ -22,12 +22,12 @@ const none: PrereqCharacter = {
 const talents = (...list: [string, string][]) => ({ ...none, talents: list.map(([name, tree]) => ({ name, tree })) });
 
 describe("prerequisites that ask for two", () => {
-  it("one Sabotage talent does not meet 'Any two Talents from the Sabotage Talent Tree'; two do", () => {
-    const two = nodes("talent", "Malicious Glitches");
-    expect(unmet(two, none)).toEqual(["Any two Talents from the Sabotage Talent Tree"]);
-    expect(unmet(two, talents(["A", "Sabotage"])).length).toBe(1);
-    expect(unmet(two, talents(["A", "Sabotage"], ["B", "Slicer"])).length).toBe(1);
-    expect(unmet(two, talents(["A", "Sabotage"], ["B", "Sabotage"]))).toEqual([]);
+  it("one Autonomy talent does not meet 'Any two Talents from the Autonomy Talent Tree'; two do", () => {
+    const two = nodes("talent", "Swift Droid");
+    expect(unmet(two, none)).toEqual(["Any two Talents from the Autonomy Talent Tree"]);
+    expect(unmet(two, talents(["A", "Autonomy"])).length).toBe(1);
+    expect(unmet(two, talents(["A", "Autonomy"], ["B", "Slicer"])).length).toBe(1);
+    expect(unmet(two, talents(["A", "Autonomy"], ["B", "Autonomy"]))).toEqual([]);
   });
   it("Burst Transfer is one of the two for Scomp Link Slicer, and counts once", () => {
     const two = nodes("talent", "Scomp Link Slicer");
@@ -181,7 +181,7 @@ describe("what the system does", () => {
     expect(systemNote("talent", "Bolster Ally", track)).toBe("There is no Condition Track: ignore that part.");
     expect(systemNote("feat", "Slammer", "<p>it has a Persistent Condition</p>")).toBe("There are no Persistent Conditions: ignore that part.");
     expect(systemNote("forcePower", "Morichro", track)).toBe("Does nothing: there is no Condition Track.");
-    expect(systemNote("talent", "Vital Synchronism", "<p>Half.</p>")).toBe("Does nothing: Vital Transfer does not damage you.");
+    expect(systemNote("talent", "Regimen Mastery", "<p>Half.</p>")).toBe("Does nothing: there are no Force regimens.");
     expect(systemNote("feat", "Skill Training", "<p>One skill.</p>")).toBe("Adds one trained skill to mark, each time you take it.");
     expect(systemNote("feat", "Skill Training", track)).toBe("Adds one trained skill to mark, each time you take it. There is no Condition Track: ignore that part.");
     expect(ignoreNote("trait", "Bonus Trained Skill", "<p>from the character's list of Class Skills.</p>")).toBe("There are no Class Skills: any skill can be trained.");

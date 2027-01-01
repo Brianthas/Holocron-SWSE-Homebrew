@@ -2,8 +2,8 @@
 // Critical hits past a natural 20 at double damage (src/rules/criticals.ts): what widens the range, Triple Crit's
 // x3, a Dying target, and the krayt dragons, through the sheet's and the cards' own buttons. Dice are forced.
 //
-//   Sniper: Jedi 4, DEX 16, a Lightsaber, a Blaster Pistol, a Grenade and a Staff. Triple Crit (Pistols),
-//     Extended Critical Range (Pistols and Simple Weapons), Flèche, Tae-Jitsu Training. The pistol is a critical on
+//   Sniper: Jedi 4, DEX 16, a Lightsaber, a Blaster Carbine, a Grenade and a Staff. Triple Crit (Rifles),
+//     Extended Critical Range (Rifles and Simple Weapons), Flèche, Tae-Jitsu Training. The rifle is a critical on
 //     19-20 at x3, the Staff on 19-20, the Lightsaber and the Grenade on 20 at x2.
 //   Easy, Hard (DEX 60) and Down (Dying) stand on the scene.
 //
@@ -41,7 +41,7 @@ const fromPack = async (pack, name, choice) => {
 
 const human = { name: "Human", type: "species", system: { size: "medium" } };
 const classId = foundry.utils.randomID();
-const jedi = { _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } };
+const jedi = { _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "rifles", "simple"] } };
 const person = (name, abilities = {}, hp = 30) => Actor.create({ name: `Criticals ${name}`, type: "character", flags: FLAG, system: { progression: [{ class: classId, hitPoints: 0 }], abilities, hp: { value: hp } }, items: [human, jedi] });
 const held = await fromPack("weapons", "Lightsaber");
 held.system.carry = "hands";
@@ -49,11 +49,11 @@ held.system.crystal = { name: "", attack: 0, damage: 0 };
 const sniper = await Actor.create({
   name: "Criticals Sniper", type: "character", flags: FLAG,
   system: { progression: Array(4).fill({ class: classId, hitPoints: 6 }), abilities: { dex: { base: 16 } }, hp: { value: 48 }, forcePoints: { value: 1 } },
-  items: [human, jedi, held, await fromPack("weapons", "Blaster Pistol"), await fromPack("feats", "Triple Crit", "pistols"), await fromPack("talents", "Extended Critical Range (Pistols)"), await fromPack("feats", "Flèche"),
+  items: [human, jedi, held, await fromPack("weapons", "Blaster Carbine"), await fromPack("feats", "Triple Crit", "rifles"), await fromPack("talents", "Extended Critical Range (Rifles)"), await fromPack("feats", "Flèche"),
     await fromPack("talents", "Extended Critical Range (Simple Weapons)"), await fromPack("feats", "Tae-Jitsu Training"), await fromPack("weapons", "Grenade"), await fromPack("weapons", "Staff")],
 });
 const [easy, hard, down] = [await person("Easy"), await person("Hard", { dex: { base: 60 } }), await person("Down", {}, -5)];
-const saber = sniper.items.getName("Lightsaber"), pistol = sniper.items.getName("Blaster Pistol");
+const saber = sniper.items.getName("Lightsaber"), rifle = sniper.items.getName("Blaster Carbine");
 
 const force = (natural) => { const queue = [1 - (natural - 0.5) / 20]; CONFIG.Dice.randomUniform = () => (queue.length ? queue.shift() : realUniform()); };
 const live = (m) => document.querySelector(`.chat-message[data-message-id="${m.id}"] .hc-live`);
@@ -93,17 +93,17 @@ try {
   await sniper.sheet.render({ force: true });
   await settle();
 
-  const nineteen = await swing(pistol, 19, easy);
-  check("Extended Critical Range: a 19 that hits with a pistol is a critical, and Triple Crit makes its damage x3, with the damage before it on the card",
+  const nineteen = await swing(rifle, 19, easy);
+  check("Extended Critical Range: a 19 that hits with a rifle is a critical, and Triple Crit makes its damage x3, with the damage before it on the card",
     nineteen.natural === 19 && nineteen.word === "Critical" && nineteen.button === "Roll critical damage" && nineteen.times === 3 && nineteen.total === nineteen.before * 3
     && nineteen.by === "Critical, Triple Crit" && nineteen.shown === `${nineteen.before} x3Critical`, nineteen);
-  const eighteen = await swing(pistol, 18, easy);
+  const eighteen = await swing(rifle, 18, easy);
   check("an 18 is only a hit", eighteen.natural === 18 && plain(eighteen), eighteen);
-  const short = await swing(pistol, 19, hard);
+  const short = await swing(rifle, 19, hard);
   check("a 19 that misses is a miss, with no critical damage", short.word === "Miss" && short.button === "Roll damage" && short.shown === null, short);
   const sabers = { nineteen: await swing(saber, 19, easy), twenty: await swing(saber, 20, easy) };
   check("neither counts for the Lightsaber: a 19 hits, a 20 is a critical at x2", plain(sabers.nineteen) && sabers.twenty.word === "Critical" && sabers.twenty.times === 2 && sabers.twenty.by === "Critical", sabers);
-  const alone = await swing(pistol, 19, null);
+  const alone = await swing(rifle, 19, null);
   check("a 19 with no target says it is a critical if it hits, and rolls that damage", alone.word === "vs Reflex" && alone.why === "Critical if it hits" && alone.times === 3, alone);
   const dying = { low: await swing(saber, 12, down), state: down.system.hpState };
   check("any hit on a Dying target is a critical", dying.state === "dying" && dying.low.natural === 12 && dying.low.word === "Critical" && dying.low.times === 2, dying);
@@ -228,13 +228,13 @@ try {
 
   // The popup: each thing that widens the range has a switch.
   target(easy);
-  click(button("attack", pistol));
+  click(button("attack", rifle));
   await until(() => popup()?.querySelector('button[type="submit"]'));
   await settle();
   const row = (name) => [...popup().querySelectorAll('[data-section="attack"] .roll-row')].find((r) => text(r.querySelector("b")) === name);
-  const read = () => ({ hint: text(popup().querySelector(".hint:has(+ *), .roll-foot .hint") ?? popup().querySelector(".hint")), range: /A critical on ([\d-]+)\./.exec(text(popup()))?.[1] ?? null, on: ["Extended Critical Range (Pistols)", "Flèche"].map((n) => row(n)?.querySelector("input").checked ?? null) });
+  const read = () => ({ hint: text(popup().querySelector(".hint:has(+ *), .roll-foot .hint") ?? popup().querySelector(".hint")), range: /A critical on ([\d-]+)\./.exec(text(popup()))?.[1] ?? null, on: ["Extended Critical Range (Rifles)", "Flèche"].map((n) => row(n)?.querySelector("input").checked ?? null) });
   const steps = [read()];
-  for (const name of ["Flèche", "Extended Critical Range (Pistols)", "Flèche"]) {
+  for (const name of ["Flèche", "Extended Critical Range (Rifles)", "Flèche"]) {
     const was = steps.at(-1).range;
     row(name).querySelector("input").click();
     await until(() => read().range !== was, 1500);
@@ -267,7 +267,7 @@ try {
   await sniper.createEmbeddedDocuments("Item", [await fromPack("feats", "Weapon Focus", "lightsabers")]);
   await settle();
   const offers = { triple: await offered(sniper, "feats", "Triple Crit"), brutal: await offered(sniper, "talents", "Brutal Attack"), accurate: await offered(sniper, "talents", "Accurate Blow") };
-  check("dropped on the sheet, Triple Crit offers the proficient groups but Pistols, which it has; Brutal Attack the one with Weapon Focus; Accurate Blow the melee ones",
+  check("dropped on the sheet, Triple Crit offers the proficient groups but Rifles, which it has; Brutal Attack the one with Weapon Focus; Accurate Blow the melee ones",
     same(offers, { triple: ["Simple Weapons", "Advanced Melee Weapons", "Lightsabers"], brutal: ["Lightsabers"], accurate: ["Simple Weapons", "Advanced Melee Weapons", "Lightsabers"] }), offers);
 } finally {
   CONFIG.Dice.randomUniform = realUniform;

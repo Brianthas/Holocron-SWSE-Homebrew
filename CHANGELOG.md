@@ -44,7 +44,12 @@
   - Twin Strike adds the other Lightsaber's damage dice. Obscure, Prescience and Stagger name an enemy. Pushing Slash's push is an Area
     Effect.
 - Vital Transfer does not damage the healer, and each injury can be healed once, by it or by First Aid. Its two optional 24-hour rules
-  are gone. Vital Synchronism, which lowered that damage, says it does nothing.
+  are gone, and so is the talent Vital Synchronism, which lowered that damage.
+- There are no Medpacs, FastFlesh Medpacs or Healing Stimulants. First Aid takes a Medical Kit, and what named a Medpac names the
+  Medical Kit: Medical Kit, Utility Belt, Wilderness First Aid, Medical Droid, Force Treatment, Healing Mastery and the Fosh's Healing
+  Glands.
+- Nine talents made by wiki and forum users are gone: Brain Surgeon, Expect the Unexpected, Extended Critical Range (Pistols), Fira
+  Mastery, Force Bond, Maho-Kai, Malicious Glitches, Skullblade Mastery and Tripzest. A character that has a removed item keeps it.
 - Extra First Aid gives one more First Aid on the same injury, not one more per day.
 - 75 talents read as their books print them. 38 of them had lost a list or a table: what each option does is there now, such as the
   three actions of Commanding Presence and the traits of Sith Alchemy Specialist. Others that change play:

@@ -1,6 +1,6 @@
 /* global game, foundry, ui, document, Actor, Event, MessageChannel, getComputedStyle, __PACK_DOCS__, __ONCE__ */
 // Talents and feats: the row a name opens on the character sheet, and the window (mockup 4) its pencil opens in Edit mode, driven through their own controls.
-// pack-docs: feats/weapon-focus, feats/toughness, feats/skill-focus, feats/dual-weapon-mastery-iii, feats/advantageous-attack, talents/lightsaber-combat--dueling-stance, talents/jedi-consular--adept-negotiator, talents/jedi-consular--aggressive-negotiator, talents/bothan-spynet--spynet-agent, talents/weapon-master--greater-weapon-focus, talents/sabotage--malicious-glitches, weapons/lightsaber
+// pack-docs: feats/weapon-focus, feats/toughness, feats/skill-focus, feats/dual-weapon-mastery-iii, feats/advantageous-attack, talents/lightsaber-combat--dueling-stance, talents/jedi-consular--adept-negotiator, talents/jedi-consular--aggressive-negotiator, talents/bothan-spynet--spynet-agent, talents/weapon-master--greater-weapon-focus, talents/autonomy--swift-droid, weapons/lightsaber
 //
 //   Feat Probe: Jedi 3, STR 14 (+2), every other ability 10, so BAB 3.
 //   Lightsaber: attack 3 + 2 = +5, and +6 with Weapon Focus (Lightsabers).
@@ -24,12 +24,12 @@ check("previous fixtures deleted", old.every((id) => !game.actors.get(id)), { de
 const withoutKey = (doc) => Object.fromEntries(Object.entries(doc).filter(([key]) => key !== "_key"));
 const embed = (path) => ({ ...withoutKey(DOCS[path]), effects: DOCS[path].effects.map(withoutKey) });
 const jedi = foundry.utils.randomID();
-const LATER = "talents/jedi-consular--adept-negotiator";
+const LATER = "talents/jedi-consular--adept-negotiator", SWIFT = "talents/autonomy--swift-droid";
 const actor = await Actor.create({
   name: "Feat Probe", type: "character", flags: { holocron: { featSheetFixture: true } },
   system: { abilities: { str: { base: 14 } }, progression: [{ class: jedi }, { class: jedi }, { class: jedi }] },
   items: [{ _id: jedi, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["lightsabers", "pistols", "simple"] } },
-    ...Object.keys(DOCS).filter((path) => path !== LATER).map(embed)],
+    ...Object.keys(DOCS).filter((path) => path !== LATER && path !== SWIFT).map(embed)],
 });
 const item = (name) => actor.items.getName(name);
 const will = () => actor.system.defenses.will.total;
@@ -100,7 +100,7 @@ const row = (n) => `.change:nth-child(${n + 1})`;
 const saberAttack = () => actor.system.attackFor(item("Lightsaber").system).total;
 
 const nameStyles = [...actor.sheet.element.querySelectorAll('[data-tab="talents"] button.nm:not(.unset), [data-list="usable"] button.nm')].map((b) => getComputedStyle(b).textDecorationLine);
-check("every talent's and feat's name is underlined without the mouse over it", nameStyles.length >= Object.keys(DOCS).length - 1 && nameStyles.every((s) => s === "underline"), nameStyles);
+check("every talent's and feat's name is underlined without the mouse over it", nameStyles.length >= Object.keys(DOCS).length - 2 && nameStyles.every((s) => s === "underline"), nameStyles);
 check("the pencil that opens the window is there in Edit mode only", noPencil && Boolean(rowOf("Toughness").querySelector('[data-action="openItem"]')), { noPencil });
 
 const unset = (name) => rowOf(name).querySelector("button.unset");
@@ -192,17 +192,21 @@ check("Aggressive Negotiator's prerequisite is crossed with a warning, ticked on
   before.lines[0]?.mark === "✗" && before.lines[0].text === "Adept Negotiator talent" && before.warn === "Feat Probe does not meet every prerequisite." && after.lines[0]?.mark === "✓" && after.warn === null
   && lines(negotiator, "prerequisites")[0]?.state === "unmet", { before, after });
 await negotiator.close();
-const glitches = await open("Malicious Glitches");
-const sabotage = (name) => ({ name, type: "talent", system: { tree: "Sabotage" } });
+// Here for this check only: it is a Reaction, which Play would list below.
+const [swiftDroid] = await actor.createEmbeddedDocuments("Item", [embed(SWIFT)]);
+await until(() => rowOf("Swift Droid"));
+const swift = await open("Swift Droid");
+const autonomy = (name) => ({ name, type: "talent", system: { tree: "Autonomy" } });
 const states = [];
-for (const name of ["Probe Sabotage 1", "Probe Sabotage 2"]) {
-  await actor.createEmbeddedDocuments("Item", [sabotage(name)]);
-  await until(() => lines(glitches, "prerequisites")[0]?.state === "met" || name.endsWith("1"));
-  await glitches.render();
-  states.push(lines(glitches, "prerequisites")[0]?.state);
+for (const name of ["Probe Autonomy 1", "Probe Autonomy 2"]) {
+  await actor.createEmbeddedDocuments("Item", [autonomy(name)]);
+  await until(() => lines(swift, "prerequisites")[0]?.state === "met" || name.endsWith("1"));
+  await swift.render();
+  states.push(lines(swift, "prerequisites")[0]?.state);
 }
-check("Malicious Glitches, any two Sabotage talents, does not count itself: unmet with one other, met with two", states.join() === "unmet,met", states);
-await glitches.close();
+check("Swift Droid, any two Autonomy talents, does not count itself: unmet with one other, met with two", states.join() === "unmet,met", states);
+await swift.close();
+await swiftDroid.delete();
 const agent = await open("SpyNet Agent");
 check("SpyNet Agent, \"Bothan, or two talents\", is not met by a character that is neither",
   lines(agent, "prerequisites")[0]?.state === "unmet", lines(agent, "prerequisites"));

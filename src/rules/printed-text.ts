@@ -1,10 +1,10 @@
-// Force power, feat and talent text that differed from its book or from the house rules. The converter applies the list to the
+// Force power, feat, talent and equipment text that differed from its book or from the house rules. The converter applies the list to the
 // compendium (tools/convert/errata.ts) and migration 18 to the copies characters have, so a note added by hand stays.
 
 import { TALENT_TEXT } from "./talent-text.ts";
 
 /** `tree`: a talent's tree, since two talents can share a name. */
-interface PrintedText { type: "forcePower" | "feat" | "talent"; name: string; tree?: string; find: string; replace: string; source: string }
+interface PrintedText { type: "forcePower" | "feat" | "talent" | "equipment"; name: string; tree?: string; find: string; replace: string; source: string }
 
 /**
  * Each `find` is replaced wherever it stands in the item's text. Where `replace` holds its own `find` (words added beside it),
@@ -125,6 +125,17 @@ export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
     type: "talent", name: "Extra First Aid", tree: "Advanced Medicine", source: "rulings.md, The Force: Vital Transfer",
     find: "one additional time per day on a target that has already received First Aid for the day.",
     replace: "one additional time on a target that has already received First Aid for the same injury.",
+  },
+  // What named a Medpac names the Medical Kit, which First Aid takes (episode-vii, Healing).
+  { type: "feat", name: "Wilderness First Aid", source: "rulings.md, Hit points and healing: there are no Medpacs", find: "considered to have a Medpac", replace: "considered to have a Medical Kit" },
+  { type: "talent", name: "Medical Droid", tree: "1st-Degree Droid", source: "rulings.md, Hit points and healing: there are no Medpacs", find: "When you use a Medpac to", replace: "When you use a Medical Kit to" },
+  { type: "talent", name: "Force Treatment", tree: "Force Adept", source: "rulings.md, Hit points and healing: there are no Medpacs", find: "Medical Kit or Medpac", replace: "Medical Kit" },
+  { type: "talent", name: "Healing Mastery", tree: "Jedi Consular", source: "rulings.md, Hit points and healing: there are no Medpacs", find: "Medical Kit or Medpac", replace: "Medical Kit" },
+  { type: "equipment", name: "Medical Kit", source: "rulings.md, Hit points and healing: there are no Medpacs", find: "expendable medical supplies, such as Medpacs.", replace: "expendable medical supplies." },
+  { type: "equipment", name: "Medical Kit", source: 'episode-vii, Healing: First Aid "requires a Medical Kit"', find: "You need a Medical Kit to Revive", replace: "You need a Medical Kit to perform First Aid, Revive" },
+  {
+    type: "equipment", name: "Utility Belt", source: "rulings.md, Hit points and healing: there are no Medpacs",
+    find: "<td>Medpac </td> \n   <td>100 </td> \n   <td>1 kg </td>", replace: "<td>Medical Kit </td> \n   <td>600 </td> \n   <td>20 kg </td>",
   },
   ...TALENT_TEXT.map((t) => ({ type: "talent" as const, ...t })),
 ];

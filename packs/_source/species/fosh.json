@@ -20,7 +20,7 @@
       },
       {
         "name": "Healing Glands",
-        "description": "<p>A being is always considered to have a Medpac or Medical Kit for the purposes of making Treat Injury checks, and can perform Trained Only applications of the Treat Injury skill even when Untrained.</p>"
+        "description": "<p>A being is always considered to have a Medical Kit for the purposes of making Treat Injury checks, and can perform Trained Only applications of the Treat Injury skill even when Untrained.</p>"
       }
     ]
   },

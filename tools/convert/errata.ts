@@ -111,7 +111,7 @@ export function applyErrata(packs: Map<string, OutputDoc[]>, report: Report, err
 
 /** Applies the corrections migration 18 shares (src/rules/printed-text.ts); an entry that matches nothing is a problem. A talent's action is read off its text again. */
 export function applyPrintedText(packs: Map<string, OutputDoc[]>, report: Report): void {
-  for (const [pack, type] of [["force-powers", "forcePower"], ["feats", "feat"], ["talents", "talent"]] as const) {
+  for (const [pack, type] of [["force-powers", "forcePower"], ["feats", "feat"], ["talents", "talent"], ["equipment", "equipment"]] as const) {
     const named = new Map(PRINTED_TEXT_FIXES.filter((f) => f.type === type).map((f) => [`${f.tree}: ${f.name}`, f]));
     for (const { name, tree } of named.values()) {
       const doc = packs.get(pack)?.find((d) => d.name === name && (!tree || d.system["tree"] === tree)), unused: { find: string }[] = [];
