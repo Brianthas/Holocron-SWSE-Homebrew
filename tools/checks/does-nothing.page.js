@@ -1,4 +1,4 @@
-/* global game, document, foundry, Actor, MessageChannel, getComputedStyle, __PACK_DOCS__ */
+/* global game, document, foundry, Actor, MessageChannel, MouseEvent, getComputedStyle, __PACK_DOCS__ */
 // "(does nothing)" in red beside the name of what has no effect (src/config/automated.ts), everywhere a name is listed: each place
 // shows one that does nothing and, where there is one, one that works. The compendium browser's is checked by the browser suite.
 // pack-docs: feats/master-tracker, feats/toughness, talents/superior-skills--skill-boon, talents/squadron-leader--regroup, talents/jedi-guardian--battle-meditation, force-powers/force-stun, force-powers/force-lightning, force-secrets/debilitating-power, force-secrets/distant-power, droid-systems/audio-radial-stunner, droid-systems/vocabulator, species/3rd-degree-droid, species/falleen, species/republic-clone
@@ -68,18 +68,18 @@ const slot = (name) => [...sheet().querySelectorAll('[data-card="progression"] .
 const build = { tracker: markIn(slot("Master Tracker")), boon: markIn(slot("Skill Boon")), meditation: markIn(slot("Battle Meditation")) };
 check("Build's Progression marks a feat and a talent with no effect, and not one that works", build.tracker === "red" && build.boon === "red" && build.meditation === "", build);
 
-// Sent to chat from its row.
-const sent = async (name) => {
+// Sent to chat from its row, or rolled there.
+const sent = async (name, tab = "talents", action = "useItem") => {
   const before = new Set(game.messages.map((m) => m.id));
-  await show("talents");
-  row("talents", name).querySelector('[data-action="useItem"]').click();
+  await show(tab);
+  row(tab, name).querySelector(`[data-action="${action}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: action !== "useItem" }));
   await until(() => game.messages.some((m) => !before.has(m.id)));
   const message = game.messages.find((m) => !before.has(m.id)), selector = `#chat .chat-message[data-message-id="${message?.id}"]`;
   await until(() => document.querySelector(selector));
   const drawn = document.querySelector(selector) ?? (await message.renderHTML());
   const outside = !drawn.isConnected;
   if (outside) document.body.append(drawn);
-  const seen = { mark: markIn(drawn.querySelector(".card-title")), title: squash(drawn.querySelector(".card-title h4")), note: squash(drawn.querySelector(".holocron-item > p.hint")) };
+  const seen = { mark: markIn(drawn.querySelector(".card-title")), title: squash(drawn.querySelector(".card-title h4")), note: squash(drawn.querySelector(".holocron-item > p.hint, .hc-extra > p.hint")) };
   if (outside) drawn.remove();
   await message.delete();
   return seen;
@@ -87,6 +87,10 @@ const sent = async (name) => {
 const cards = { boon: await sent("Skill Boon"), works: await sent("Toughness") };
 check("its chat card has the mark in its title and the reason under its text; one that works has neither",
   cards.boon.mark === "red" && cards.boon.title === `Skill Boon (Stealth) ${SAYS}` && cards.boon.note === "Does nothing: a Force Point adds no die to a skill check." && cards.works.mark === "" && !cards.works.note, cards);
+
+const rolled = { stun: await sent("Force Stun", "force", "rollPower"), lightning: await sent("Force Lightning", "force", "rollPower"), posted: await sent("Force Stun", "force") };
+check("a power with no effect has the mark and the reason on the card of its roll, as on the one sent to chat; one that works has neither",
+  [rolled.stun, rolled.posted].every((c) => c.mark === "red" && c.title === `Force Stun ${SAYS}` && c.note === "Does nothing: there is no Condition Track.") && rolled.lightning.mark === "" && !rolled.lightning.note, rolled);
 
 // Its own window, locked and unlocked.
 const band = async (name) => {

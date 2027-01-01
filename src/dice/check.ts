@@ -17,7 +17,7 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 export interface CheckFlag { skill: SkillKey; advantage: boolean; other: number; total: number; formula: string; modifier: number }
 
 /** What a check card shows besides the roll: a Force power's title, tags and bands (force.ts). */
-export interface CheckCard { title: string; tags: string[]; extra: string; flavor: string; flags: Record<string, unknown> }
+export interface CheckCard { title: string; mark?: string; tags: string[]; extra: string; flavor: string; flags: Record<string, unknown> }
 
 /** Sets the character's initiative in every active combat it is in, not only the one on the scene being viewed. */
 export async function setInitiative(actor: Actor.Implementation, total: number): Promise<void> {
@@ -61,7 +61,7 @@ export async function rollCheck(
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
     rolls: [roll],
     flavor: `${custom?.flavor ?? `${escape(SKILLS[key].label)} check`}${spend ? " (Force Point: 2d20, keep the higher)" : ""}`,
-    content: await cardHtml(custom?.title ?? SKILLS[key].label, tags, roll, custom?.extra ?? ""),
+    content: await cardHtml(custom?.title ?? SKILLS[key].label, tags, roll, custom?.extra ?? "", custom?.mark),
     // Core's own initiative rolls carry this flag; Dice So Nice reads it to hide the tracker's number until the dice land.
     flags: { ...(key === "initiative" && { core: { initiativeRoll: true } }), holocron: { check: flag, ...custom?.flags } },
   } as never, chatMode());

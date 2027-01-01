@@ -1,7 +1,7 @@
 import { dialogWindow } from "../apps/window.ts";
 import { ABILITY_LABELS } from "../config/abilities.ts";
 import { actionTag } from "../config/actions.ts";
-import { ignoreNote } from "../config/automated.ts";
+import { idleMark, ignoreNote } from "../config/automated.ts";
 import { FORCE_DESCRIPTORS, type ForceDescriptorKey } from "../config/force.ts";
 import { POWER_DAMAGE, type PowerDefense } from "../config/power-damage.ts";
 import { SKILL_KEYS, type SkillKey } from "../config/skills.ts";
@@ -51,7 +51,7 @@ export async function rollPower(actor: Actor.Implementation, power: Item.Impleme
     const aimed = POWER_BUFFS[power.name ?? ""]?.against ? userTarget(actor) : null;
     const flag: PowerFlag = { itemId: power.id ?? "", name: power.name ?? "", reached, target, notes, ...(targets ? { targets } : {}), ...(aimed ? { against: [aimed] } : {}), ...(kinetic ? { kinetic } : {}) };
     return {
-      title: power.name ?? "",
+      title: power.name ?? "", mark: idleMark(power.type, power.name),
       tags: [...data.descriptors.map((d) => FORCE_DESCRIPTORS[d]), actionTag(data.action)].filter(Boolean),
       extra: html,
       flavor: `Use the Force (${escape(power.name ?? "")})`,

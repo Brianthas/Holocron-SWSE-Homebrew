@@ -128,13 +128,14 @@ export const chatMode = (): never => {
 };
 
 /**
- * The card's stored part: title, tags, the roll, and `extra` drawn from the total (a power's bands).
+ * The card's stored part: title, tags, the roll, and `extra` drawn from the total (a power's bands). `mark` goes beside the
+ * title (config/automated.ts idleMark).
  * The live part (targets, buttons) is drawn per viewer (cards.ts); a Force Point reroll replaces the
  * roll and the extra in place.
  */
-export const cardHtml = async (title: string, tags: string[], roll: Roll, extra = "") => `
+export const cardHtml = async (title: string, tags: string[], roll: Roll, extra = "", mark = "") => `
   <div class="holocron holocron-card">
-    <div class="card-title"><h4>${escape(title)}</h4><div class="tags">${tags.map(tagHtml).join("")}</div></div>
+    <div class="card-title"><h4>${escape(title)}${mark && ` ${mark}`}</h4><div class="tags">${tags.map(tagHtml).join("")}</div></div>
     ${await roll.render()}
     <div class="hc-extra">${extra}</div>
     <div class="hc-live"></div>
