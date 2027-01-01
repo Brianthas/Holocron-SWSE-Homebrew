@@ -2,6 +2,7 @@
 // compendium (tools/convert/errata.ts) and migration 18 to the copies characters have, so a note added by hand stays.
 
 import { TALENT_TEXT } from "./talent-text.ts";
+import { WEAPON_GROUP_TEXT } from "./weapon-group-text.ts";
 
 /** `tree`: a talent's tree, since two talents can share a name. */
 interface PrintedText { type: "forcePower" | "feat" | "talent" | "equipment"; name: string; tree?: string; find: string; replace: string; source: string }
@@ -138,6 +139,7 @@ export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
     find: "<td>Medpac </td> \n   <td>100 </td> \n   <td>1 kg </td>", replace: "<td>Medical Kit </td> \n   <td>600 </td> \n   <td>20 kg </td>",
   },
   ...TALENT_TEXT.map((t) => ({ type: "talent" as const, ...t })),
+  ...WEAPON_GROUP_TEXT,
 ];
 
 /** Feats that had no effect before migration 18, though their text gives a bonus. */

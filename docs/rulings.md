@@ -348,7 +348,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   etc now target groups- so like lightsabers, pistols, rifles etc based on the grouping in the homebrew rules"). The
   groups are episode-vii's weapon tables: Simple, Advanced Melee, Lightsabers, Pistols, Rifles, Heavy Weapons. So Triple
   Crit takes a group the character is proficient with, and Brutal Attack one it has Weapon Focus in. A krayt dragon's
-  printed Triple Crit (bite) is Simple Weapons, which its other natural weapon is too.
+  printed Triple Crit (bite) is Simple Weapons, which its other natural weapon is too. Their texts name weapon groups, and no
+  exotic weapon (2027-01-01: "its for weapon groups, not weapon").
+- **Greater Weapon Specialization can be taken for Lightsabers** (Bryan, 2027-01-01: "yes"), which the Weapon Master's printed
+  list leaves out (Core Rulebook, page 212). It asks for Weapon Specialization with that group (episode-vii, Feats).
 - **Critical Strike takes no group.** It works with every melee weapon the character is proficient with and has Weapon Focus in (Knights
   of the Old Republic, page 32).
 - **Unarmed attacks are light Simple melee weapons** (Core errata, p. 120: "Unarmed attacks and

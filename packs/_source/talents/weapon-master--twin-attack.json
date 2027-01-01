@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/weapon-master.webp",
   "system": {
-    "description": "Choose one Exotic Weapon or one of the following weapon groups: Advanced Melee, Lightsabers, or Simple Weapons. You take no penalty on your attack roll when using the Rapid Strike feat with such weapons.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different Exotic Weapon or weapon group.",
+    "description": "Choose one of the following weapon groups: Advanced Melee, Lightsabers, or Simple Weapons. You take no penalty on your attack roll when using the Rapid Strike feat with such weapons.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different weapon group.",
     "tree": "Weapon Master",
     "prerequisite": {
       "text": "Weapon Focus (#payload#)",

@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/weapon-master.webp",
   "system": {
-    "description": "Choose a single Exotic Weapon or weapon group with which you're proficient. Whenever you make a successful attack against a target using the chosen Exotic Weapon or weapon from the chosen group, you treat your target's Damage Reduction as if it were 10 points lower when determining the results of your attack.<br><br>This replaces the effects of the <b>Penetrating Attack</b> Talent.",
+    "description": "Choose a single weapon group with which you're proficient. Whenever you make a successful attack against a target using a weapon from the chosen group, you treat your target's Damage Reduction as if it were 10 points lower when determining the results of your attack.<br><br>This replaces the effects of the <b>Penetrating Attack</b> Talent.",
     "tree": "Weapon Master",
     "prerequisite": {
       "text": "Greater Weapon Focus (#payload#), and Penetrating Attack (#payload#)",

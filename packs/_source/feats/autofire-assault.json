@@ -5,7 +5,7 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/autofire-assault.webp",
   "system": {
-    "description": "<p>Your Autofire attacks are devastating when focused in a single area for multiple rounds.</p><p><b>Prerequisite:</b> Weapon Focus (Chosen Weapon)</p><p><b>Effect:</b> When wielding a weapon for which you possess the Weapon Focus Feat, and you target the same area with an Autofire attack that you made an Autofire attack against on your last turn, the penalty on the Autofire attack is reduced to -2 (-1 if using a Braced Autofire-only weapon or the <b>Controlled Burst</b> Talent) and you deal +1 die of damage on a hit.</p><p><b>Normal:</b> A -5 penalty applies to Autofire attack rolls, and there are no bonuses for consecutive rounds of fire in the same squares.</p><p><b>Special:</b> This Feat cannot be used with the Autofire Sweep Feat or the Burst Fire Feat.</p>",
+    "description": "<p>Your Autofire attacks are devastating when focused in a single area for multiple rounds.</p><p><b>Prerequisite:</b> Weapon Focus (Chosen Weapon Group)</p><p><b>Effect:</b> When wielding a weapon for which you possess the Weapon Focus Feat, and you target the same area with an Autofire attack that you made an Autofire attack against on your last turn, the penalty on the Autofire attack is reduced to -2 (-1 if using a Braced Autofire-only weapon or the <b>Controlled Burst</b> Talent) and you deal +1 die of damage on a hit.</p><p><b>Normal:</b> A -5 penalty applies to Autofire attack rolls, and there are no bonuses for consecutive rounds of fire in the same squares.</p><p><b>Special:</b> This Feat cannot be used with the Autofire Sweep Feat or the Burst Fire Feat.</p>",
     "prerequisite": {
       "text": "Weapon Focus (#payload#)",
       "nodes": {

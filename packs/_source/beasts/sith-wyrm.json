@@ -385,7 +385,7 @@
       "type": "feat",
       "img": "systems/holocron/icons/feats/weapon-focus.webp",
       "system": {
-        "description": "<p>You are especially good at using particular weapons.</p><p><b>Prerequisite:</b> Proficient with&nbsp;Chosen Weapon</p><p><b>Effect:</b> Choose a single Exotic Weapon or weapon group, you gain a +1 bonus on all attack rolls you make using the selected Exotic Weapon or weapon group.</p><p><b>Special:</b> You can gain this Feat multiple times. Its effects do not stack. Each time you take the Feat, it applies to a new Exotic Weapon or weapon group.</p><h2>Additional Weapon Focus Effects</h2><p><b>Combined Feat (Weapon Finesse):</b>&nbsp;When you are wielding a single one-handed weapon for which you have&nbsp;Weapon Focus, you can treat that weapon as a Light Weapon.</p>",
+        "description": "<p>You are especially good at using particular weapons.</p><p><b>Prerequisite:</b> Proficient with&nbsp;Chosen Weapon Group</p><p><b>Effect:</b> Choose a single weapon group, you gain a +1 bonus on all attack rolls you make using a weapon from the selected group.</p><p><b>Special:</b> You can gain this Feat multiple times. Its effects do not stack. Each time you take the Feat, it applies to a new weapon group.</p><h2>Additional Weapon Focus Effects</h2><p><b>Combined Feat (Weapon Finesse):</b>&nbsp;When you are wielding a single one-handed weapon for which you have&nbsp;Weapon Focus, you can treat that weapon as a Light Weapon.</p>",
         "prerequisite": {
           "text": "Proficient with #payload#",
           "nodes": {

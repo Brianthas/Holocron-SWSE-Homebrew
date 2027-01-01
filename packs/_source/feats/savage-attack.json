@@ -5,7 +5,7 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/savage-attack.webp",
   "system": {
-    "description": "<p>You are well trained in attacking multiple times in a round.</p><p><b>Prerequisite:</b> Double Attack (Chosen Weapon)</p><p><b>Effect:</b> Choose one weapon groups or Exotic Weapon you have selected for the Double Attack Feat. When you use a Full Attack Action and successfully hit the target with your first attack, you deal +1 die of damage on each successful attack remaining in the Full Attack made against that target.</p>",
+    "description": "<p>You are well trained in attacking multiple times in a round.</p><p><b>Prerequisite:</b> Double Attack (Chosen Weapon Group)</p><p><b>Effect:</b> Choose one weapon group you have selected for the Double Attack Feat. When you use a Full Attack Action and successfully hit the target with your first attack, you deal +1 die of damage on each successful attack remaining in the Full Attack made against that target.</p>",
     "prerequisite": {
       "text": "Double Attack (#payload#)",
       "nodes": {

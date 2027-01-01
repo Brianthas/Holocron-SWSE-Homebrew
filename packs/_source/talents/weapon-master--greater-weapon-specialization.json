@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/weapon-master.webp",
   "system": {
-    "description": "Choose one Exotic Weapon or one of the following weapon groups: Advanced Melee, Heavy Weapons, Pistols, Rifles, or Simple Weapons. You gain a +2 bonus on damage rolls with the chosen Exotic Weapon or a weapon from the chosen group. This bonus stacks with the bonus granted by the <b>Weapon Specialization</b> Talent.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different Exotic Weapon or weapon group.",
+    "description": "Choose one of the following weapon groups: Advanced Melee, Heavy Weapons, Lightsabers, Pistols, Rifles, or Simple Weapons. You gain a +2 bonus on damage rolls with a weapon from the chosen group. This bonus stacks with the bonus granted by the <b>Weapon Specialization</b> Talent.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different weapon group.",
     "tree": "Weapon Master",
     "prerequisite": {
       "text": "Weapon Specialization (#payload#)",

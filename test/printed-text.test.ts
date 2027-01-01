@@ -58,6 +58,14 @@ describe("printed text", () => {
     const named = readdirSync("packs/_source", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".json") && /medpac|healing stim|created by \w+ user/i.test(readFileSync(`packs/_source/${f}`, "utf8")));
     expect(named).toEqual([]);
   });
+  it("what is taken for a weapon group names no exotic or single weapon, and Greater Weapon Specialization names all six groups", () => {
+    const groups = [...packs.feat.values(), ...talents.values()].filter((d) => d.system["choiceList"] && !/^(?:skill|exceptional|lightsaberForms|exotic|weaponProficiency)/.test(String(d.system["choiceList"])));
+    expect(groups.length).toBeGreaterThan(25);
+    expect(groups.filter((d) => /Exotic Weapon|chosen weapon(?! group)|same weapon(?! group)/i.test(JSON.stringify([d.system["description"], d.system["prerequisite"]]))).map((d) => d.name)).toEqual([]);
+    for (const d of [packs.feat.get("Greater Weapon Specialization"), talents.get("Weapon Master: Greater Weapon Specialization")]) {
+      expect(String(d?.system["description"])).toContain("weapon groups: Advanced Melee, Heavy Weapons, Lightsabers, Pistols, Rifles, or Simple Weapons.");
+    }
+  });
   it("no talent's text stops where a list should start", () => {
     const cut = [...talents].filter(([, d]) => /(?::|following (?:actions?|options|benefits|effects|list|pieces)[^.<]*\.|\(the \w+ [^)]*effect\):?)(?:<br>|<\/p>|\s)*$/i.test(String(d.system["description"]))).map(([n]) => n);
     expect(cut).toEqual([]);

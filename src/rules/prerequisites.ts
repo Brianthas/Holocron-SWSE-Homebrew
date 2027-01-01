@@ -184,7 +184,7 @@ export function prereqDisplay(text: string): string {
   return Object.entries(SKILL_RENAMES).reduce((t, [was, now]) => t.split(was).join(now), plainName(text))
     .replaceAll("(#payload#)", "(any)")
     .replaceAll("Trained in #payload#", "Trained in the chosen skill")
-    .replaceAll("Proficient with #payload#", "Proficient with the chosen weapon");
+    .replaceAll("Proficient with #payload#", "Proficient with the chosen weapon group");
 }
 
 /**

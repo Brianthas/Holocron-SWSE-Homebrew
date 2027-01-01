@@ -5,7 +5,7 @@
   "type": "feat",
   "img": "systems/holocron/icons/feats/withdrawal-strike.webp",
   "system": {
-    "description": "<p>Your enemies do not escape easily.</p><p><b>Prerequisite:</b> Base Attack Bonus +5</p><p><b>Effect:</b> When taking this Feat, select a single Exotic Weapon (Melee) or melee weapon group with which you are proficient. When wielding that chosen Exotic Weapon (Melee) or melee weapon from the chosen group, adjacent opponents may not Withdraw from squares you threaten. They may still make Acrobatics checks to Tumble as normal.</p>",
+    "description": "<p>Your enemies do not escape easily.</p><p><b>Prerequisite:</b> Base Attack Bonus +5</p><p><b>Effect:</b> When taking this Feat, select a single melee weapon group with which you are proficient. When wielding a melee weapon from the chosen group, adjacent opponents may not Withdraw from squares you threaten. They may still make Acrobatics checks to Tumble as normal.</p>",
     "prerequisite": {
       "text": "Base Attack Bonus 5",
       "nodes": {

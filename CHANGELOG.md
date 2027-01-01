@@ -58,6 +58,8 @@
   - Begin Attack Run, Regroup, Squadron Maneuvers and Squadron Tactics say what a squadron is.
   - Six Questions needs no line of sight, and Galactic Guidance does. Nonlethal Tactics does not count Riot Shields.
   - Illusion has no prerequisite, and a check that equals Will Defense is enough.
+- Feats and talents taken for one weapon group say so, where 25 of them offered an Exotic Weapon or named "the chosen weapon".
+  Greater Weapon Specialization lists Lightsabers, which it could already be taken for.
 - 68 more talents have their printed prerequisite. Most belong to a Force tradition and asked only for the tradition.
 - Coordinate can be taken 5 times, Shadow Armor 4 and Wan-Shen Defense 3.
 - Characters made before this get the talents' changes, unless the text or the prerequisite was changed by hand.

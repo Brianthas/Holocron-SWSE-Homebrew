@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/weapon-specialist.webp",
   "system": {
-    "description": "Choose a single Exotic Weapon or weapon group with which you are proficient. You gain a +2 bonus on damage rolls with such weapons. If you select Heavy Weapons as the weapon group this Talent applies to, you may also use the Talent with Vehicle Weapon attacks.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different Exotic Weapon or weapon group.",
+    "description": "Choose a single weapon group with which you are proficient. You gain a +2 bonus on damage rolls with such weapons. If you select Heavy Weapons as the weapon group this Talent applies to, you may also use the Talent with Vehicle Weapon attacks.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different weapon group.",
     "tree": "Weapon Specialist",
     "prerequisite": {
       "text": "Weapon Focus (#payload#)",

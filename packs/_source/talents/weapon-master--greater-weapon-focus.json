@@ -5,7 +5,7 @@
   "type": "talent",
   "img": "systems/holocron/icons/talents/weapon-master.webp",
   "system": {
-    "description": "Choose one Exotic Weapon or weapon group with which you're proficient. You gain a +1 bonus on attack rolls with the chosen Exotic Weapon or weapon from the chosen group. This bonus stacks with the bonus granted by the Weapon Focus feat.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different Exotic Weapon or weapon group.",
+    "description": "Choose one weapon group with which you're proficient. You gain a +1 bonus on attack rolls with a weapon from the chosen group. This bonus stacks with the bonus granted by the Weapon Focus feat.<br><br>You may select this Talent multiple times. Each time you select this Talent, it applies to a different weapon group.",
     "tree": "Weapon Master",
     "prerequisite": {
       "text": "Weapon Focus (#payload#)",
