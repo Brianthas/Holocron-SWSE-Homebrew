@@ -70,6 +70,16 @@ describe("species traits", () => {
     expect(printedTraits("Rakata", traits("Rakata").slice(0, -1), traits("Rakata"))).toEqual({ traits: traits("Rakata"), changed: ["Conditional Bonus Feat (Weapon Focus)"], dropped: [] });
     expect(printedTraits("Rakata", traits("Rakata"), traits("Rakata")).changed).toEqual([]);
   });
+  it("no species is barred from Force Sensitivity, Use the Force or Force Points, and a Yuuzhan Vong stays immune", () => {
+    const said = (name: string, trait: string) => full(name).system.traits.find((t) => t.name === trait)?.description;
+    expect(species.filter((s) => /(?:cannot|can't) take the Force Sensitivity|never gain Force Points/i.test(JSON.stringify(s.system))).map((s) => s.name)).toEqual([]);
+    expect(["Rakata", "Ssi-Ruuk"].map((name) => said(name, "Force Blind"))).toEqual(Array(2).fill("<p>Does nothing: anyone can take Force Sensitivity.</p>"));
+    expect(said("Yuuzhan Vong", "Force Immunity")).toMatch(/^<p>Beings are immune to any Force effect that targets their Will Defense/);
+  });
+  it("a Republic Clone is built with point buy, not a set array", () => {
+    expect(full("Republic Clone").system.traits.find((t) => t.name === "Disable Attribute Modification")?.description).toBe("<p>Does nothing: every character is built with 25 point buy.</p>");
+    expect(species.filter((s) => /have set Attribute Arrays/.test(JSON.stringify(s.system))).map((s) => s.name)).toEqual([]);
+  });
   it("ten traits no book gives, or that repeat another, are gone, and what the book gives in their place stays", () => {
     const names = (name: string) => full(name).system.traits.map((t) => t.name);
     expect(Object.entries(DROPPED_TRAITS).filter(([name, { trait }]) => names(name).includes(trait))).toEqual([]);

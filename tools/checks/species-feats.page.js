@@ -16,6 +16,8 @@
 //   Shard: Use Computer trained at 5, with no skill marked by hand. Kaminoan: Fortitude 2 over a Bothan's.
 //   Trained skills allowed: Bothan 4 (Jedi), Mrlssi 5 with Scholarly Inclination, Shard 4. Krevaaki: Reflex and
 //   Fortitude 1 over a Bothan's, from Carapace.
+//   Yuuzhan Vong, Rakata and Ssi-Ruuk with Force Sensitivity: 2 Force Points a day (level 1 + the feat), and Use the
+//   Force trained at 5 on the sheet.
 //   Sorcerer of Rhand: Force Sensitivity and Force Training, both; Human takes the second away again.
 //   Skakoan on a character whose level 1 pick was Armor Proficiency: one Armor Proficiency, its pick free.
 //   Felucian then Human on a Jedi: Force Sensitivity stays, since it is the Jedi's starting feat.
@@ -154,6 +156,14 @@ const over = (key) => krevaaki.system.defenses[key].total - plain.system.defense
 check("Trained skills allowed: Bothan 4, Mrlssi 5, Shard 4; Krevaaki: Reflex and Fortitude 1 more than a Bothan",
   allowed(plain) === 4 && allowed(mrlssi) === 5 && allowed(shard) === 4 && over("reflex") === 1 && over("fortitude") === 1,
   { bothan: allowed(plain), mrlssi: allowed(mrlssi), shard: allowed(shard), reflex: over("reflex"), fortitude: over("fortitude") });
+const users = [];
+for (const name of ["Yuuzhan Vong", "Rakata", "Ssi-Ruuk"]) {
+  const actor = await character(`Species Feat Force ${name}`, { skills: { useTheForce: true }, feats: [await copy("feats", "Force Sensitivity")] });
+  await take(actor, name);
+  users.push({ name, points: actor.system.forcePointsPerDay.total, check: skill(actor, "useTheForce"), shown: shown(actor, "useTheForce"), feat: featsOf(actor).includes("Force Sensitivity"), problems: actor.system.problems });
+}
+check("Yuuzhan Vong, Rakata and Ssi-Ruuk with Force Sensitivity: 2 Force Points a day, Use the Force 5 on the sheet, no problem reported",
+  users.every((f) => f.points === 2 && f.check === 5 && f.shown?.includes("5") && f.feat && !f.problems.some((p) => /force/i.test(p))), users);
 const kaminoan = await character("Species Feat Kaminoan");
 await take(kaminoan, "Kaminoan");
 const fort = (a) => a.system.defenses.fortitude.total;

@@ -23,6 +23,9 @@
   - Vultan: Skill Focus in one Knowledge skill, asked when the species is added. A Vultan made before this adds the species again to
     choose.
   - Rakata: Weapon Focus with simple weapons or an exotic melee weapon, added by hand.
+- Rakata, Ssi-Ruuk and Yuuzhan Vong can take Force Sensitivity, make Use the Force checks and gain Force Points, as anyone can.
+  Force Blind does nothing. Force Immunity still makes a Yuuzhan Vong immune to Force effects against Will.
+- A Republic Clone's Disable Attribute Modification does nothing: it is built with point buy, as every character is.
 - Ten species traits that no book gives, or that repeat another trait, are gone, from characters too unless the text was changed by
   hand:
   - Mrlssi: Bonus Trained Skill. Scholarly Inclination, one Knowledge skill, now counts toward the trained skills in its place.

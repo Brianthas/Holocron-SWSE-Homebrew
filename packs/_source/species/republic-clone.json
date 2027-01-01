@@ -20,7 +20,7 @@
       },
       {
         "name": "Disable Attribute Modification",
-        "description": "<p>Some Species have set Attribute Arrays</p>"
+        "description": "<p>Does nothing: every character is built with 25 point buy.</p>"
       },
       {
         "name": "Bonus Feat",

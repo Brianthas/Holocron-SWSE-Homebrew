@@ -354,6 +354,12 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   2026-12-31, and `PRINTED_TEXT` in `tools/convert/packs/traits.ts` names the page of each one that differed. Where two books print a
   species the later one counts (Neimoidian, Barabel). No printed trait box was found for Amani, Arcona, Nazren, O'reenian, Pau'an,
   Phindian, Polis Massan and Skakoan, so theirs are the wiki's.
+- **No species is barred from the Force** (Bryan, 2026-12-31: "house rules trump all, so no not barred"; of Use the Force checks and
+  Force Points, "they still get them"). Episode-vii: "Anyone can take it, including non-force sensitives and Droids" and "All
+  characters gain a number of Force Points per day". Force Blind (Rakata, Ssi-Ruuk) was only that ban and does nothing. Force
+  Immunity (Yuuzhan Vong) keeps its immunity to Force effects against Will, which no house rule changes.
+- **A Republic Clone is built with point buy.** Clone Wars page 91 gives it a set array; episode-vii has "Characters must be built
+  with 25 point buy", and house rules come first. Its trait Disable Attribute Modification does nothing.
 - **Ten species traits are removed** (Bryan, 2026-12-31: "yes, remove all ten"), from the compendium and from characters: Mrlssi's and
   Shard's free Bonus Trained Skill, Krevaaki's Natural Armor (+1), Codru-Ji's second Extra Arms, Jawa's and Squib's Bonus Class
   Skill, and the traits of Advozse, Amani, Sorcerer of Rhand and Umbaran (Alternate Species Traits) that repeat the description.

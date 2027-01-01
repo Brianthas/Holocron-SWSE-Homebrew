@@ -20,7 +20,7 @@
       },
       {
         "name": "Force Immunity",
-        "description": "<p>Beings can't take the Force Sensitivity Feat, can't make Use the Force checks, and never gain Force Points. In addition, they are immune to any Force effect that targets their Will Defense (including Force Powers and aspects of the Use the Force skill).</p>"
+        "description": "<p>Beings are immune to any Force effect that targets their Will Defense (including Force Powers and aspects of the Use the Force skill). They can take Force Sensitivity, make Use the Force checks and gain Force Points as anyone can.</p>"
       },
       {
         "name": "Biotech Proficiency",

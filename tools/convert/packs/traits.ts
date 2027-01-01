@@ -162,6 +162,8 @@ const NATURAL_WEAPONS: Record<string, { damage: string; source: string }> = {
 };
 
 const STEALTH_REROLL = "<p>A being can choose to reroll any Stealth check, but the result of the reroll must be accepted, even if it is worse.</p>";
+const FORCE_BLIND = "<p>Does nothing: anyone can take Force Sensitivity.</p>";
+const FORCE_FOR_ALL = 'rulings.md, Character creation; episode-vii, Feats: "Anyone can take it, including non-force sensitives and Droids."';
 const RADIATION = "<p>Beings gain a +5 Species bonus to their Fortitude Defense against Radiation.</p>";
 
 /**
@@ -170,6 +172,10 @@ const RADIATION = "<p>Beings gain a +5 Species bonus to their Fortitude Defense 
  * wiki's, one for every species with that trait, and a book can give one species more, less or other than that.
  */
 export const PRINTED_TEXT: Record<string, { text: string; source: string }> = {
+  "Rakata: Force Blind": { text: FORCE_BLIND, source: FORCE_FOR_ALL },
+  "Ssi-Ruuk: Force Blind": { text: FORCE_BLIND, source: FORCE_FOR_ALL },
+  "Republic Clone: Disable Attribute Modification": { text: "<p>Does nothing: every character is built with 25 point buy.</p>", source: 'episode-vii: "Characters must be built with 25 point buy"; the array is Clone Wars, page 91' },
+  "Yuuzhan Vong: Force Immunity": { text: "<p>Beings are immune to any Force effect that targets their Will Defense (including Force Powers and aspects of the Use the Force skill). They can take Force Sensitivity, make Use the Force checks and gain Force Points as anyone can.</p>", source: FORCE_FOR_ALL },
   ...Object.fromEntries(Object.entries(NATURAL_WEAPONS).map(([name, { damage, source }]) => [`${name}: Natural Weapons`, {
     text: `<p>When a being makes an Unarmed attack, it may choose to use its Natural Weapons, dealing ${damage} instead of normal Unarmed damage. Beings are always considered armed with their Natural Weapons.</p>`, source,
   }])),

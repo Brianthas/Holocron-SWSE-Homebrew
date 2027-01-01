@@ -28,7 +28,7 @@
       },
       {
         "name": "Force Blind",
-        "description": "<p>Beings cannot take the Force Sensitivity feat. They can still increase their Dark Side Score and are still affected by Force Powers, Force Talents, and the Use the Force skill as normal.</p>"
+        "description": "<p>Does nothing: anyone can take Force Sensitivity.</p>"
       }
     ]
   },
