@@ -210,6 +210,9 @@ describe("what the system does", () => {
     for (const d of idle) expect(d.system.description, d.name).toMatch(/autofire/i);
     const part = packs.filter((d) => ignoreNote(d.type, d.name, d.system.description) === "There is no Autofire: ignore that part.").map((d) => d.name);
     expect(part).toEqual(expect.arrayContaining(["Improved Suppression Fire", "Squad Actions", "Tech Specialist"]));
+    const powers = (read("force-powers") as unknown as { name: string; type: string; system: { description: string } }[]).filter((d) => /autofire/i.test(d.system.description));
+    expect(powers.map((d) => d.name).sort()).toEqual(["Barrier of Blades", "Intercept"]);
+    for (const d of powers) expect(ignoreNote(d.type, d.name, d.system.description), d.name).toBe("There is no Autofire: spend the Force Point against a Repeating Cannon's burst instead.");
   });
   it("marks what only acts on Biotech weapons, armor, devices or ships, and not what works on an implant", () => {
     const packs = [...read("feats"), ...read("talents")] as unknown as { name: string; type: string; system: { description: string; tree?: string } }[];

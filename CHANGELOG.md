@@ -10,6 +10,8 @@
   - A target with Evasion takes nothing from a miss.
   - A Repeating Cannon's burst can be deflected. Grenades and flamethrowers still cannot.
   - Dueling Stance asks on a miss that still deals half damage, not only on a hit.
+  - The Force Point of Barrier of Blades and of Intercept, written for Autofire, counts against a Repeating Cannon's burst. Their
+    cards say so.
 - Feats, talents, species traits and class abilities with limited uses show them: a dot for each use per encounter, a triangle for
   each per day. Use takes one; clicking a mark takes one or gives one back. The end of a combat brings back the ones per
   encounter, and a rest brings back all of them. Counts that follow a level, Dexterity or another feat do so by themselves.

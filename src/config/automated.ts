@@ -144,6 +144,8 @@ export function ignoreNote(type: string, name: string, text: string): string {
   if (doesNothing(type, name)) return automatedFor(type, name);
   if (PART_FORCE_DIE[type]?.includes(name)) return "A Force Point does not roll a die to add: ignore that part.";
   if (/Condition Track/i.test(text)) return "There is no Condition Track: ignore that part.";
+  // "you have to use barrier of blades then", of a burst (rulings.md, Combat).
+  if (type === "forcePower" && ["Barrier of Blades", "Intercept"].includes(name)) return "There is no Autofire: spend the Force Point against a Repeating Cannon's burst instead.";
   if (/autofire/i.test(text)) return "There is no Autofire: ignore that part.";
   if (/Persistent Condition/i.test(text)) return "There are no Persistent Conditions: ignore that part.";
   return /Class Skill/i.test(text) ? "There are no Class Skills: any skill can be trained." : "";

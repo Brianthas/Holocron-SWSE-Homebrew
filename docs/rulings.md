@@ -187,8 +187,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   - A miss deals nothing to a creature with Evasion. Whether Evasion also halves a hit is open; its text says so of an area attack.
   - A Block or Deflect that works negates all of it, a Repeating Cannon's burst included. "grenades and flamethrowers cannot be blocked
     and deflected still" (the same day).
-  - My readings: a miss that still deals half can be deflected as a hit can, and Redirect Shot does not send a burst back, since it is
-    for "single blaster bolts".
+  - Redirect Shot does not send a burst back, with a Force Point or without: "nah you have to use barrier of blades then" (the same day).
+    So Barrier of Blades's Force Point, written for Autofire, counts against a Repeating Cannon's burst (my reading): half damage on
+    a hit, none on a miss. Intercept's is worded the same and counts the same. By hand.
+  - My reading: a miss that still deals half can be deflected as a hit can.
 - "Aiming provides no benefit when making an area attack" (errata, page 154).
 - **Cover against an area attack:** "A target with cover or improved cover takes no damage from area attacks if the attack
   roll is less than the target's Reflex Defense" (errata, page 157). Cover is judged from the center of a burst. By hand: the system does not know who has cover.
