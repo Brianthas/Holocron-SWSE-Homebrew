@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { duelingPenalty, isAreaAttack, negates, reactionFor } from "../src/rules/dueling.ts";
 
@@ -9,6 +10,13 @@ describe("Dueling Stance (talent text; rulings.md, Combat)", () => {
     expect(reactionFor(ranged)).toBe("Deflect");
     expect(reactionFor({ ...ranged, halfOnMiss: true })).toBe("Deflect");
     expect(reactionFor({ ...ranged, type: "Physical" })).toBe("Deflect");
+  });
+  it("each house weapon with half on a miss: the Carbine and both cannons are deflected, the Flamethrower and Grenade are not (rulings.md, Combat)", () => {
+    const of = (file: string) => {
+      const { category, damageTypes, area, thrown, halfOnMiss } = (JSON.parse(readFileSync(new URL(`../packs/_source/weapons/${file}.json`, import.meta.url), "utf8")) as { system: { category: string; damageTypes: string[]; area: boolean; thrown: boolean; halfOnMiss: boolean } }).system;
+      return reactionFor({ category, type: damageTypes[0] ?? "", area, thrown, halfOnMiss });
+    };
+    expect(["blaster-carbine", "repeating-cannon", "assault-cannon", "flamethrower", "grenade"].map(of)).toEqual(["Deflect", "Deflect", "Deflect", null, null]);
   });
   it("no Deflect against the Flamethrower, the Grenade or Sonic damage", () => {
     expect(reactionFor({ ...ranged, area: true, halfOnMiss: true, type: "Burn" })).toBeNull();

@@ -32,10 +32,11 @@ const character = (name, { abilities = {}, items = [], system = {} } = {}) => {
   return Actor.create({
     name, type: "character", flags: FLAG,
     system: { abilities: { str: { base: 10 }, dex: { base: 10 }, con: { base: 10 }, int: { base: 10 }, wis: { base: 10 }, cha: { base: 10 }, ...abilities }, progression: [{ class: classId }], ...system },
-    items: [{ _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "lightsabers", "pistols", "simple"] } }, ...items],
+    items: [{ _id: classId, name: "Jedi", type: "class", system: { heroic: true, hitDie: 10, hpFirstLevel: 30, weaponProficiencies: ["advancedMelee", "heavyWeapons", "lightsabers", "pistols", "rifles", "simple"] } }, ...items],
   });
 };
 const human = { name: "Human", type: "species", system: { size: "medium" } };
+const packWeapons = await game.packs.get("holocron.weapons").getDocuments();
 const attacker = await character("Cards Attacker", {
   abilities: { dex: { base: 14 } },
   system: { forcePoints: { value: 3 } },
@@ -45,7 +46,8 @@ const attacker = await character("Cards Attacker", {
     { name: "Lightsaber", type: "weapon", system: { category: "melee", group: "lightsabers", damage: "3d8", damageTypes: ["Energy"] } },
     { name: "Blaster Pistol", type: "weapon", system: { category: "ranged", group: "pistols", damage: "3d6", damageTypes: ["Energy", "Stun"] } },
     { name: "Frag Grenade", type: "weapon", system: { category: "ranged", group: "simple", damage: "4d6", damageTypes: ["Stun"], halfOnMiss: true, thrown: true } },
-    { name: "Bow", type: "weapon", system: { category: "ranged", group: "simple", damage: "2d8", damageTypes: ["Physical"] } }],
+    { name: "Bow", type: "weapon", system: { category: "ranged", group: "simple", damage: "2d8", damageTypes: ["Physical"] } },
+    ...["Blaster Carbine", "Repeating Cannon", "Grenade", "Flamethrower"].map((n) => packWeapons.find((w) => w.name === n).toObject())],
 });
 // Battle Armor as the house table has it: Reflex 4 in place of DEX, DR 2/Lightsabers.
 const trooper = await character("Cards Trooper", {
@@ -860,6 +862,52 @@ try {
   const k9 = await duelAttack("Bow", 1);
   const re9 = await answer(k9.prompt, "react", 20);
   check("a deflected arrow offers no Redirect Shot", re9?.getFlag("holocron", "reaction")?.success && counterButton(await shown(re9)) === null, { button: counterButton(await shown(re9)) });
+
+  // Half damage on a miss (rulings.md, Combat): what misses can still be deflected, Grenades and Flamethrowers never, and Evasion takes none of it.
+  const dealtTo = async (message) => {
+    const posted = await press(await shown(message), 'button[data-hc="damage"]', "createChatMessage");
+    return { row: rows(await shown(posted)).find((r) => r.text.includes("Cards Jedi")) ?? rows(await shown(posted))[0], total: posted.rolls[0].total };
+  };
+  await jedi.unsetFlag("holocron", "dueling");
+  const letThrough = await duelAttack("Blaster Carbine", -1), letThroughText = promptText(letThrough.prompt);
+  const letThroughCard = await answer(letThrough.prompt, "no"), letThroughDealt = await dealtTo(letThrough.message);
+  const deflected = await duelAttack("Blaster Carbine", -1);
+  const deflectCard = await answer(deflected.prompt, "react", 20), deflectDealt = await dealtTo(deflected.message);
+  check("a Blaster Carbine that misses prompts Deflect, for it still deals half: half when let through, none when deflected",
+    letThrough.message.getFlag("holocron", "attack").targets[0].outcome === "miss" && /It missed, and still deals half damage\./.test(letThroughText ?? "") && !letThroughCard
+    && letThroughDealt.row?.n === String(Math.floor(letThroughDealt.total / 2)) && letThroughDealt.total > 1 && deflectCard?.getFlag("holocron", "reaction")?.success && deflectDealt.row?.n === "0" && deflectDealt.row.chips.includes("Dueling Stance: negated"),
+    { text: letThroughText, letThroughDealt, deflectDealt });
+  const pistolMiss = await duelAttack("Blaster Pistol", -1);
+  check("a Blaster Pistol that misses deals nothing and prompts nothing", !pistolMiss.prompt, { prompted: Boolean(pistolMiss.prompt) });
+
+  // A Repeating Cannon's burst is made at two targets or more: -5, and nothing to send back.
+  await jedi.unsetFlag("holocron", "dueling");
+  target(jedi, scout);
+  const burstPrompt = waitHook("renderDialogV2", isPrompt, 3000);
+  const burst = await attack("Repeating Cannon", jediReflex - (bonusOf("Repeating Cannon") - 5) + 1);
+  const burstCard = await answer(await burstPrompt, "react", 20), burstFlag = burst.message.getFlag("holocron", "attack");
+  check("a Repeating Cannon's burst can be deflected, and offers no Redirect Shot", burstFlag.square === true && burstFlag.targets[0].outcome === "hit" && burstCard?.getFlag("holocron", "reaction")?.success && counterButton(await shown(burstCard)) === null,
+    { flag: { square: burstFlag.square, targets: burstFlag.targets.map((t) => t.outcome) }, reaction: burstCard?.getFlag("holocron", "reaction"), button: burstCard && counterButton(await shown(burstCard)) });
+
+  const barred = {};
+  for (const name of ["Grenade", "Flamethrower"]) for (const over of [1, -1]) {
+    const thrown = await duelAttack(name, over);
+    barred[`${name} ${over}`] = [thrown.message.getFlag("holocron", "attack").targets[0].outcome, Boolean(thrown.prompt)];
+  }
+  check("a Grenade and a Flamethrower prompt nothing, hit or miss", JSON.stringify(barred) === JSON.stringify({ "Grenade 1": ["hit", false], "Grenade -1": ["miss", false], "Flamethrower 1": ["hit", false], "Flamethrower -1": ["miss", false] }), barred);
+
+  const [evasion] = await jedi.createEmbeddedDocuments("Item", [{ name: "Evasion", type: "talent", system: {} }]);
+  const evaded = {};
+  for (const name of ["Blaster Carbine", "Grenade", "Flamethrower"]) {
+    const missed = await duelAttack(name, -1), { row } = await dealtTo(missed.message);
+    evaded[name] = [Boolean(missed.prompt), row?.n, row?.chips];
+  }
+  const struckBy = await duelAttack("Blaster Carbine", 1);
+  await answer(struckBy.prompt, "no");
+  const full = await dealtTo(struckBy.message);
+  await evasion.delete();
+  check("with Evasion each deals nothing on a miss and prompts nothing; a hit prompts and deals in full",
+    Object.values(evaded).every((e) => JSON.stringify(e) === JSON.stringify([false, "0", ["Evasion: no damage"]])) && Boolean(struckBy.prompt) && full.row?.n === String(full.total), { evaded, hit: full });
 
   // 11c. First Aid from someone else ("Healed by someone", mockup 1): the scout's own sidebar card.
   const scoutSheet = scout.sheet;

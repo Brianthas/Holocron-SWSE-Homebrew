@@ -1,4 +1,4 @@
-import { systemNote } from "../config/automated.ts";
+import { doesNothing, systemNote } from "../config/automated.ts";
 import { describeChange } from "../effects/describe.ts";
 import { fillChoice } from "../effects/selectors.ts";
 import { prereqHtml, requirements, requirementState, withChoice, type PrereqNode } from "../rules/prerequisites.ts";
@@ -54,7 +54,7 @@ export function addsContext(item: Item.Implementation, owner: Actor.Implementati
   const { choice } = fieldsOf(item);
   return changesOf(item).map(({ effect, change }) => {
     const key = fillChoice(change.key, choice);
-    const why = effect.disabled ? "Switched off" : idle ? idle : key === null ? "Waits for the choice above" : !change.condition ? "" : /^(attack|damage|critical)\./.test(change.key) ? "Off in the roll popup until you tick it" : change.type === "bonus" ? "Listed with the total, not added to it" : "Offered when you roll the skill";
+    const why = effect.disabled ? "Switched off" : doesNothing(item.type, item.name) ? "Does nothing" : idle ? idle : key === null ? "Waits for the choice above" : !change.condition ? "" : /^(attack|damage|critical)\./.test(change.key) ? "Off in the roll popup until you tick it" : change.type === "bonus" ? "Listed with the total, not added to it" : "Offered when you roll the skill";
     return { text: capital(describeChange({ ...change, key: key ?? change.key })), why: owner ? why : "", counts: Boolean(owner) && !why };
   });
 }

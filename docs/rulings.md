@@ -146,8 +146,7 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   square, with the one -5 (Bryan, 2026-12-29: "-5 because to get the 2 square burst you have to target an intersection, so
   you cant do both"): it must hit DC 10, a natural 20 hits everyone, and nothing is a critical, on a Dying creature either
   (Bryan, the same day, choosing between two columns of these: "right hand column"). Both weapons work this way. A Grenade thrown at one creature takes no -5 and
-  can be a critical. Targeting a second creature turns the burst on. A burst cannot be deflected; the Repeating Cannon's
-  single shot can.
+  can be a critical. Targeting a second creature turns the burst on. What can be deflected: Half damage on a miss, below.
 - **Assault Cannon:** "May deal half damage on a miss at -5", chosen for each attack.
 - One attack against several targets can be a critical against some of them. Its damage is rolled once, and the others
   take the damage before the multiplier.
@@ -176,25 +175,28 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   damage reduction value most benefits the character, based on the type of damage" (core rulebook, page 158). An Elite
   Trooper's own, and any other a feature gives, is ignored by lightsabers: "Lightsaber ignore damage reduction unless
   specifically noted otherwise" (the same page).
-- **Autofire** follows the core rulebook, page 156 (Bryan, 2026-09-24; the house rules do not
-  mention it): an area attack against a 2x2-square area, one attack roll at -5 compared to each
-  creature's Reflex Defense; a hit deals full damage and a miss half. Bracing an autofire-only
-  weapon (two swift actions in the same round immediately before the attack; heavy weapons,
-  rifles, and pistols with an extended stock) makes the penalty -2 for an autofire attack or
-  Burst Fire. Burst Fire targets one creature at -5 for +2 dice and is not an area attack.
-  Evasion against Autofire: half damage on a hit, none on a miss.
-  The errata apply to it (Source order). It is aimed at squares, so what Area attacks and squares says holds, with the one -5:
-  a total under 10 does nothing, a natural 20 hits everyone in the area, and nothing is a critical. Burst Fire is at -10
-  without STR 13 (errata, page 82), and "Aiming provides no benefit when making an area attack" (errata, page 154).
+- **There is no Autofire** (Bryan, 2027-01-01: "scrap the baseline autofire property and look at the special properties in the
+  table"). This replaces following the core rulebook's page 156 (2026-09-24). Brace goes with it, as it is for Autofire (my reading).
+  What only works with it does nothing and stays in the compendiums, as with the Condition Track: the feats Autofire Assault, Autofire
+  Sweep, Blaster Barrage, Burst Fire, Flood of Fire, Spray Shot and Strafe, and the talents Autofire Assault, Controlled Burst, Cover
+  Bracing, Ferocious Assault, Hailfire and Heavy Gunner. What has another effect keeps it: Improved Suppression Fire, Riflemaster, Squad
+  Actions, Tech Specialist.
+- **Half damage on a miss** (Bryan, 2027-01-01, of episode-vii's weapon tables: "any that say half damage on a miss are impacted by
+  evasion, if they have evasion they take no damage. you can also block and deflect it"). It is on the Blaster Carbine, Flamethrower,
+  Grenade and Repeating Cannon, and the Assault Cannon at -5.
+  - A miss deals nothing to a creature with Evasion. Whether Evasion also halves a hit is open; its text says so of an area attack.
+  - A Block or Deflect that works negates all of it, a Repeating Cannon's burst included. "grenades and flamethrowers cannot be blocked
+    and deflected still" (the same day).
+  - My readings: a miss that still deals half can be deflected as a hit can, and Redirect Shot does not send a burst back, since it is
+    for "single blaster bolts".
+- "Aiming provides no benefit when making an area attack" (errata, page 154).
 - **Cover against an area attack:** "A target with cover or improved cover takes no damage from area attacks if the attack
-  roll is less than the target's Reflex Defense" (errata, page 157). Cover is judged from the center of a burst, and from
-  the attacker for Autofire. By hand: the system does not know who has cover.
+  roll is less than the target's Reflex Defense" (errata, page 157). Cover is judged from the center of a burst. By hand: the system does not know who has cover.
 - **Ammunition is not tracked** (Bryan, 2026-09-24): no shots, slugs or reloads.
 - **Dueling Stance** (Bryan, 2026-09-24): a successful Block negates a melee attack and a successful
   Deflect negates a ranged attack, for no damage. Half damage on a hit and none on a miss applies
-  only to Block against a melee area attack (such as Whirlwind Attack) and to Deflect against an
-  autofire area attack or Force Lightning. Burst Fire attacks one creature, so Deflect negates it.
-  Deflect has no effect on other area attacks (grenades, missiles, flamethrowers). Sonic damage
+  only to Block against a melee area attack (such as Whirlwind Attack) and to Deflect against
+  Force Lightning. Deflect has no effect on grenades, missiles and flamethrowers. Sonic damage
   cannot be deflected (weapon table, Sonic Pistol). A wielded lightsaber is an ignited one (Bryan,
   2026-11-03): Dueling Stance's "ignited lightsaber" is a lightsaber in hands.
 - **Redirection Stance** (Bryan, 2026-09-24): Redirect Shot's attack roll is the defender's own

@@ -197,8 +197,8 @@ try {
   check("with nobody targeted the card says whether the burst reached DC 10",
     same(Object.values(empty).map((e) => e.word), ["Hit", "Miss", "Hit"]) && /DC 10/.test(empty.hit.under) && empty.twenty.press === "Roll damage", empty);
   const bolts = { one: await asked(cannon, 12, [], easy), burst: await asked(cannon, 20, [], easy, hard), assault: await asked(assault, 5, [], hard), chosen: await asked(assault, 5, ["Half damage on a miss"], hard) };
-  check("a Repeating Cannon's shot can be deflected and its burst cannot; a 20 with the burst hits both and is no critical",
-    bolts.one.reaction === "Deflect" && bolts.burst.reaction === null && bolts.burst.opened.bonus === bolts.one.opened.bonus - 5 && same(bolts.burst.targets, ["hit", "hit"]), bolts);
+  check("a Repeating Cannon's shot and its burst can both be deflected; a 20 with the burst hits both and is no critical",
+    bolts.one.reaction === "Deflect" && bolts.burst.reaction === "Deflect" && bolts.burst.opened.bonus === bolts.one.opened.bonus - 5 && same(bolts.burst.targets, ["hit", "hit"]), bolts);
   check("an Assault Cannon deals nothing on a miss, or half with its choice, for -5",
     same(bolts.assault.opened.rows, { "Half damage on a miss": false }) && same(bolts.assault.lines, [["Miss", 0]]) && bolts.chosen.set.bonus === bolts.assault.opened.bonus - 5 && same(bolts.chosen.lines, [["Miss", half(bolts.chosen)]]), bolts);
   // Shift, with no popup: the burst counts on two targets, as in the popup.

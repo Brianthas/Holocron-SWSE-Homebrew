@@ -79,6 +79,14 @@ describe("damage per target (mockup 2; rulings.md, Combat)", () => {
     expect(damageFor(trooper, "miss", saber)).toEqual({ n: 0, chips: [{ text: "Miss: no damage" }] });
     expect(damageFor(trooper, "miss", grenade)).toEqual({ n: 8, chips: [{ text: "Miss: half (21 to 10)" }, { text: "Battle Armor DR 2 (10 to 8)" }] });
   });
+  it("Evasion takes away a weapon's half on a miss, and nothing from a hit or from a half that is no weapon's", () => {
+    const nimble = { ...trooper, evasion: true }, carbine = { ...grenade, evadable: true };
+    expect(damageFor(nimble, "miss", carbine)).toEqual({ n: 0, chips: [{ text: "Evasion: no damage" }] });
+    expect(damageFor(trooper, "miss", carbine).n).toBe(8);
+    expect(damageFor(nimble, "hit", carbine).n).toBe(19);
+    expect(damageFor(nimble, "miss", grenade).n).toBe(8);
+    expect(damageFor(nimble, "miss", { ...carbine, halfOnMiss: false }).chips[0]?.text).toMatch(/no damage/);
+  });
   it("on critical damage, a target only hit takes the damage before the multiplier, and a half is of that", () => {
     const crit = { ...saber, total: 46, before: 23 };
     expect(damageFor(unknown, "crit", crit)).toEqual({ n: 46, chips: [] });

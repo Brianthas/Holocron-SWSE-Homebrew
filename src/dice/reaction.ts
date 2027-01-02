@@ -9,8 +9,8 @@ import { soresuReroll } from "./reroll.ts";
 
 /**
  * Dueling Stance as a reaction (mockup 2, item 4; rulings.md, Combat). When an attack card is
- * created, every client checks the targets it hit, and those with no Reflex Defense set (no
- * verdict): one whose actor has Dueling Stance and a lightsaber
+ * created, every client checks the targets it hit, those a miss still deals half damage, and those with
+ * no Reflex Defense set (no verdict): one whose actor has Dueling Stance and a lightsaber
  * in hands (a wielded lightsaber is an ignited one, rulings.md) gets a prompt on the clients that
  * own it, its player's and the GM's. The first answer closes the others. The Block or Deflect
  * card records its success; the attack and damage cards read it when they are drawn, so the
@@ -33,7 +33,8 @@ interface DuelingState { uses?: number; counter?: boolean }
 
 const stateOf = (actor: Actor.Implementation): DuelingState | undefined => actor.getFlag("holocron", "dueling") as DuelingState | undefined;
 
-const hasTalent = (actor: Actor.Implementation, name: string) => actor.items.some((i) => i.type === "talent" && i.name === name);
+export const EVASION = "Evasion";
+export const hasTalent = (actor: Actor.Implementation, name: string) => actor.items.some((i) => i.type === "talent" && i.name === name);
 
 const lightsaber = (actor: Actor.Implementation, ...carried: string[]) => actor.items.find((i) => {
   const s = i.system as { group?: string; carry?: string };
@@ -67,13 +68,15 @@ export const outcomeAfterReaction = <T extends string>(attackId: string, target:
 /** Whether its conditions leave a creature its reactions. */
 const canReact = (actor: Actor.Implementation): boolean => !actor.statuses.has(FLAT_FOOTED) && !cannotReact(conditionsOf(actor.statuses));
 
-/** The targets of an attack that may react: hit, with no condition against it, with Dueling Stance and a lightsaber in hands. */
+/** The targets of an attack that may react: hit, or missed and still dealt half, with no condition against it, with Dueling Stance and a lightsaber in hands. */
 export function reactors(flag: AttackFlag): { target: AttackTarget; actor: Actor.Implementation }[] {
   if (!flag.reaction) return [];
   return flag.targets.flatMap((target) => {
-    if (target.outcome !== "hit" && target.outcome !== "crit" && target.outcome !== "nodefense") return [];
     const actor = actorOf(target.uuid);
-    return actor && hasTalent(actor, "Dueling Stance") && wieldsLightsaber(actor) && canReact(actor) ? [{ target, actor }] : [];
+    if (!actor) return [];
+    const half = target.outcome === "miss" && (flag.strike?.halfOnMiss === true || (flag.halfOnMiss === true && !hasTalent(actor, EVASION)));
+    if (!half && target.outcome !== "hit" && target.outcome !== "crit" && target.outcome !== "nodefense") return [];
+    return hasTalent(actor, "Dueling Stance") && wieldsLightsaber(actor) && canReact(actor) ? [{ target, actor }] : [];
   });
 }
 
@@ -114,7 +117,7 @@ async function prompt(message: ChatMessage.Implementation, flag: AttackFlag, tar
   const escape = (s: string) => foundry.utils.escapeHTML(s);
   const content = `
     <div class="hc-reaction">
-      <p>${escape(attacker)}'s ${escape(flag.weapon)}: attack <b>${dc}</b> against ${escape(target.name)}.</p>
+      <p>${escape(attacker)}'s ${escape(flag.weapon)}: attack <b>${dc}</b> against ${escape(target.name)}.${target.outcome === "miss" ? " It missed, and still deals half damage." : ""}</p>
       <p>${kind}: Use the Force <b>${signed(utf)}</b>${penalty ? ` <span class="penalty">-${penalty}</span>` : ""} against DC <b>${dc}</b>.</p>
       <p class="hint">Uses since your last turn: ${uses}${shiiCho ? " (Shii-Cho: -2 each)" : ""}. Success negates the attack: no damage.${hasTalent(actor, "Soresu") ? " Soresu: a failed check is rerolled." : ""}</p>
       <p class="hint">Only ${escape(actor.name)}'s owners and the GM see this.</p>
@@ -177,7 +180,7 @@ export type Counter = "redirect" | "riposte";
 /**
  * The counter-attack a successful reaction allows (Redirection Stance: "one free counter-attack per
  * turn, assuming you manage to negate the attack"): Redirect Shot after deflecting a single blaster
- * bolt, Riposte after blocking a non-area melee attack, with a Lightsaber in hands. Null once this turn's is used.
+ * bolt, which a burst is not, Riposte after blocking a non-area melee attack, with a Lightsaber in hands. Null once this turn's is used.
  */
 export function counterFor(reaction: ReactionFlag): Counter | null {
   if (!reaction.success) return null;
@@ -185,7 +188,7 @@ export function counterFor(reaction: ReactionFlag): Counter | null {
   if (!actor || !hasTalent(actor, "Redirection Stance") || stateOf(actor)?.counter) return null;
   const attack = game.messages?.get(reaction.attackId)?.getFlag("holocron", "attack") as AttackFlag | undefined;
   if (!attack) return null;
-  if (reaction.kind === "Deflect") return attack.category === "ranged" && BOLT_TYPES.includes(attack.type) ? "redirect" : null;
+  if (reaction.kind === "Deflect") return attack.category === "ranged" && !attack.square && BOLT_TYPES.includes(attack.type) ? "redirect" : null;
   return lightsaber(actor, "hands") ? "riposte" : null;
 }
 

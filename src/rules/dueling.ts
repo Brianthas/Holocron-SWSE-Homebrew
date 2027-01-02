@@ -5,7 +5,7 @@
 
 export type ReactionKind = "Block" | "Deflect";
 
-/** What the defender's reaction is judged on: the attack's weapon and damage type. */
+/** What the defender's reaction is judged on: the attack's weapon and damage type. `area`: the weapon always attacks an area. */
 export interface AttackForReaction { category: string; type: string; area: boolean; thrown: boolean; halfOnMiss: boolean }
 
 /**
@@ -16,8 +16,8 @@ export const isAreaAttack = (weapon: { area?: boolean; thrown?: boolean; halfOnM
   weapon.area === true || (weapon.thrown === true && weapon.halfOnMiss === true);
 
 /**
- * Block answers a melee attack, Deflect a ranged one. Deflect has no effect on area attacks other than
- * autofire, and Sonic damage cannot be deflected (rulings.md, Dueling Stance).
+ * Block answers a melee attack, Deflect a ranged one, a Repeating Cannon's burst included. A Grenade, a Flamethrower
+ * and Sonic damage cannot be deflected (rulings.md, Combat).
  */
 export function reactionFor(attack: AttackForReaction): ReactionKind | null {
   if (attack.type === "Sonic") return null;

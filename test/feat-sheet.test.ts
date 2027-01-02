@@ -162,13 +162,13 @@ describe("what the system does", () => {
     expect(said.length).toBeGreaterThan(60);
     expect(said.filter((d) => d.effects.length || !(about.test(d.system.description ?? "") || bases.test(d.system.description ?? ""))).map((d) => d.name)).toEqual([]);
   });
-  it("every text that names the Condition Track, a Persistent Condition or a Class Skill has a note, and no other text has one", () => {
+  it("every text that names the Condition Track, a Persistent Condition, a Class Skill or Autofire has a note, and no other text has one", () => {
     const TYPES = ["feats", "talents", "force-powers", "force-techniques", "force-secrets", "force-regimens", "droid-systems", "equipment", "armor", "weapons", "classes"];
     const texts = [
       ...TYPES.flatMap((p) => read(p) as unknown as { name: string; type: string; system: { description?: string } }[]).map((d) => ({ type: d.type, name: d.name, text: d.system.description ?? "" })),
       ...(read("species") as unknown as { system: { traits: { name: string; description: string }[] } }[]).flatMap((d) => d.system.traits.map((t) => ({ type: "trait", name: t.name, text: t.description }))),
     ];
-    const about = texts.filter((t) => /Condition Track|Persistent Condition|Class Skill/i.test(t.text));
+    const about = texts.filter((t) => /Condition Track|Persistent Condition|Class Skill|Autofire/i.test(t.text));
     const notes = about.map((t) => ignoreNote(t.type, t.name, t.text));
     expect(notes.filter((n) => !n)).toEqual([]);
     expect(notes.filter((n) => n.startsWith("There is no")).length).toBeGreaterThan(55);
@@ -202,6 +202,14 @@ describe("what the system does", () => {
     const part = said("A Force Point does not roll a die to add: ignore that part.");
     expect(part.map((d) => d.name).sort()).toEqual(["Apprentice Boon", "Infuse Weapon", "Instinctive Attack", "Risk Taker"]);
     expect(part.map((d) => idleMark(d.type, d.name))).toEqual(["", "", "", ""]);
+  });
+  it("marks what only acts on Autofire, and not what does something without it", () => {
+    const packs = [...read("feats"), ...read("talents")] as unknown as { name: string; type: string; system: { description: string } }[];
+    const idle = packs.filter((d) => systemNote(d.type, d.name, "") === "Does nothing: there is no Autofire.");
+    expect([...new Set(idle.map((d) => d.name))].sort()).toEqual(["Autofire Assault", "Autofire Sweep", "Blaster Barrage", "Burst Fire", "Controlled Burst", "Cover Bracing", "Ferocious Assault", "Flood of Fire", "Hailfire", "Heavy Gunner", "Spray Shot", "Strafe"]);
+    for (const d of idle) expect(d.system.description, d.name).toMatch(/autofire/i);
+    const part = packs.filter((d) => ignoreNote(d.type, d.name, d.system.description) === "There is no Autofire: ignore that part.").map((d) => d.name);
+    expect(part).toEqual(expect.arrayContaining(["Improved Suppression Fire", "Squad Actions", "Tech Specialist"]));
   });
   it("marks what only acts on Biotech weapons, armor, devices or ships, and not what works on an implant", () => {
     const packs = [...read("feats"), ...read("talents")] as unknown as { name: string; type: string; system: { description: string; tree?: string } }[];

@@ -48,14 +48,14 @@ export function marginText(reflex: number | null, total: number, natural: number
   return total >= reflex ? `vs Reflex ${reflex}, by ${total - reflex}` : `vs Reflex ${reflex}, missed by ${reflex - total}`;
 }
 
-/** What a damage roll carries into each target's row. `group` is the weapon group key; `before`, a critical's damage before its multiplier. */
-export interface DamageRoll { total: number; before?: number | undefined; type: string; group: string; groupLabel: string; halfOnMiss: boolean }
+/** What a damage roll carries into each target's row. `group` is the weapon group key; `before`, a critical's damage before its multiplier; `evadable`, its half on a miss is a weapon's, which Evasion takes away. */
+export interface DamageRoll { total: number; before?: number | undefined; type: string; group: string; groupLabel: string; halfOnMiss: boolean; evadable?: boolean | undefined }
 
 /**
  * What the card knows about a target. `organic` is null when the target has no statblock to say;
- * `reductions` is each Damage Reduction it has: worn armor's, a class's, a creature's own.
+ * `reductions` is each Damage Reduction it has: worn armor's, a class's, a creature's own. `evasion`: it has that talent.
  */
-export interface DamageTarget { organic: boolean | null; reductions: readonly Reduction[] }
+export interface DamageTarget { organic: boolean | null; reductions: readonly Reduction[]; evasion?: boolean }
 
 /** A Damage Reduction and what gives it. `bypass` is the weapon group that ignores it, blank when none does (a DR written /-). */
 export interface Reduction { name: string; dr: number; bypass: string }
@@ -69,7 +69,7 @@ const halve = (n: number) => Math.floor(n / 2);
 
 /**
  * One target's damage, with a chip for each step that changed it, in this order: a miss (none, or
- * half for a half-on-a-miss weapon) or a half chosen by hand, of the damage before the multiplier where a
+ * half for a half-on-a-miss weapon, which a target with Evasion does not take) or a half chosen by hand, of the damage before the multiplier where a
  * critical was another target's, immunity by type ("Droids and all
  * other non-organic targets are immune to Stun Damage. Organic targets are immune to Ion Damage.",
  * episode-vii), then Damage Reduction unless the weapon's group bypasses it: "When a character with multiple types of
@@ -85,6 +85,8 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
   if (outcome === "willing") return { n: 0, chips: [{ text: "Willing: no damage" }] };
   if (outcome === "wide") return { n: 0, chips: [{ text: "Missed the area: no damage" }] };
   if (outcome === "miss" && !roll.halfOnMiss) return { n: 0, chips: [{ text: "Miss: no damage" }] };
+  // "if they have evasion they take no damage" (rulings.md, Combat).
+  if (outcome === "miss" && roll.evadable && target.evasion) return { n: 0, chips: [{ text: "Evasion: no damage" }] };
   if (outcome === "hit" && n !== roll.total) chips.push({ text: `No critical (${roll.total} to ${n})` });
   if (outcome === "miss" || outcome === "half") {
     chips.push({ text: `${outcome === "miss" ? "Miss: half" : "Half"} (${n} to ${halve(n)})` });

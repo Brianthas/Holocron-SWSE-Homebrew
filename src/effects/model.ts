@@ -1,3 +1,4 @@
+import { doesNothing } from "../config/automated.ts";
 import { equipmentIdle, type EquipmentFields } from "../rules/equipment.ts";
 import { armorProficient } from "../rules/proficiency.ts";
 
@@ -41,13 +42,15 @@ export class HolocronEffectModel extends foundry.abstract.TypeDataModel<ReturnTy
   /**
    * Armor applies its effects only while worn by a character with Armor Proficiency (Power Armor's +2
    * Strength; rulings.md, Equipment), a droid system only while installed (a Translator Unit's +4 INT
-   * for languages), equipment while it is on the character (rules/equipment.ts). Core reads
+   * for languages), equipment while it is on the character (rules/equipment.ts). What does nothing
+   * under these rules keeps its effects, unused (config/automated.ts). Core reads
    * `system.isSuppressed ?? duration.expired` (ActiveEffect#isSuppressed), so this returns
    * undefined, not false, whenever it has nothing to suppress: false would hide an expired duration.
    */
   get isSuppressed(): true | undefined {
     const item = this.parent?.parent;
     if (item?.documentName !== "Item") return undefined;
+    if (doesNothing(item.type, item.name)) return true;
     if (item.type === "armor" && ((item.system as { worn?: boolean }).worn !== true || !armorProficient(item.actor?.items ?? []))) return true;
     if (item.type === "droidSystem" && (item.system as { installed?: boolean }).installed !== true) return true;
     if (item.type === "equipment" && equipmentIdle(item.system as unknown as EquipmentFields)) return true;

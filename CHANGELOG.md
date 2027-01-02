@@ -4,6 +4,12 @@
 
 - Armor has a Material: Standard or Beskar'gam. Beskar'gam gives Damage Reduction 5 for Battle Armor and 2 for the others, against all
   damage, lightsabers included. It takes the place of the armor's own. Set it in the armor's window, in Edit mode.
+- There is no Autofire. The 13 feats and talents that only work with it have the red "(does nothing)", and Autofire Assault, Burst Fire
+  and Heavy Gunner no longer offer their bonus in the roll popup. A text that names it among other things says to ignore that part.
+- Weapons with half damage on a miss (Blaster Carbine, Flamethrower, Grenade, Repeating Cannon, and the Assault Cannon at -5):
+  - A target with Evasion takes nothing from a miss.
+  - A Repeating Cannon's burst can be deflected. Grenades and flamethrowers still cannot.
+  - Dueling Stance asks on a miss that still deals half damage, not only on a hit.
 - Feats, talents, species traits and class abilities with limited uses show them: a dot for each use per encounter, a triangle for
   each per day. Use takes one; clicking a mark takes one or gives one back. The end of a combat brings back the ones per
   encounter, and a rest brings back all of them. Counts that follow a level, Dexterity or another feat do so by themselves.

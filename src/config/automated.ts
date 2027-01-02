@@ -19,6 +19,8 @@ const noBiotech = (...names: string[]) => Object.fromEntries(names.map((name) =>
 const CLOAK = "Does nothing: the Cloak power is banned.";
 /** These keep someone from being seen at all (rulings.md, The Force). One that only gives Concealment, or hides in a crowd, is not here. */
 const noInvisibility = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: there is no invisibility."]));
+/** All these do is make, improve or brace an Autofire attack (rulings.md, Combat). One with another effect is not here: its text gets a note. */
+const noAutofire = (...names: string[]) => Object.fromEntries(names.map((name) => [name, "Does nothing: there is no Autofire."]));
 /** One sentence of these is about that die; the rest counts. */
 const PART_FORCE_DIE: Record<string, readonly string[]> = { feat: ["Instinctive Attack", "Risk Taker"], talent: ["Apprentice Boon", "Infuse Weapon"] };
 
@@ -50,6 +52,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     ...standardFullAttack("Accelerated Strike"),
     ...noForceDie("Bowcaster Marksman", "Gungan Weapon Master", "Imperceptible Liar", "Master Tracker", "Nature Specialist", "Sharp Senses", "Strong in the Force"),
     ...noBiotech("Biotech Specialist", "Returning Bug"),
+    ...noAutofire("Autofire Assault", "Autofire Sweep", "Blaster Barrage", "Burst Fire", "Flood of Fire", "Spray Shot", "Strafe"),
     // rules/proficiency.ts armorProficient
     "Armor Proficiency": "Armor you wear gives its Reflex number, Damage Reduction and special properties. Without this feat you only take its penalties.",
     // rules/opportunity.ts
@@ -86,6 +89,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     ...noForceDie("Dark Side Manipulation", "Defensive Protection", "Force Direction", "Force Fighter", "Force Momentum", "Perfect Attunement", "Power of the Dark Side", "Reliable Boon",
       "Skill Boon", "Tactical Savvy", "Telekinetic Strike"),
     ...noBiotech("Biotech Adept", "Biotech Mastery", "Bugbite", "Curved Throw", "Expedient Mending", "Expert Shaper", "Surprising Weapons"),
+    ...noAutofire("Autofire Assault", "Controlled Burst", "Cover Bracing", "Ferocious Assault", "Hailfire", "Heavy Gunner"),
     ...noInvisibility("Force Haze", "Persistent Haze", "Unseen Eyes", "Vanish"),
     // data/actor/character.ts weaponModifiers
     "Advantageous Strike": "The bonus counts only with a melee weapon you are proficient with; everyone is proficient with unarmed attacks.",
@@ -115,7 +119,9 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     "Long Stride": "Your speed is 10 feet higher in Mesh Armor or no armor.",
     "Sokan": "After High Ground Defense, your Attacks of Opportunity deal one more die of damage until the start of your next turn.",
     // dice/reaction.ts
-    "Dueling Stance": "While you hold a Lightsaber, an attack that hits you asks whether to Block or Deflect it, unless you are flat-footed, helpless, pinned or in Defensive Stance. The system rolls Use the Force, takes off the penalty for each use, and turns the hit into a miss when it works.",
+    "Dueling Stance": "While you hold a Lightsaber, an attack that hits you, or misses and still deals half damage, asks whether to Block or Deflect it, unless you are flat-footed, helpless, pinned or in Defensive Stance. The system rolls Use the Force, takes off the penalty for each use, and you take no damage when it works. A Grenade, a Flamethrower and Sonic damage cannot be deflected.",
+    // rules/damage.ts damageFor
+    "Evasion": "A weapon that deals half damage on a miss deals you none when it misses. Half damage from an area attack that hits is by hand: the damage card has a Half button for a selected token.",
     "Shii-Cho": "Each Block or Deflect since your last turn costs -2 instead of -5.",
     "Redirection Stance": "After a Block or Deflect that works, its card offers one free counter-attack each turn: Riposte or Redirect Shot.",
     // dice/reroll.ts soresuReroll
@@ -138,6 +144,7 @@ export function ignoreNote(type: string, name: string, text: string): string {
   if (doesNothing(type, name)) return automatedFor(type, name);
   if (PART_FORCE_DIE[type]?.includes(name)) return "A Force Point does not roll a die to add: ignore that part.";
   if (/Condition Track/i.test(text)) return "There is no Condition Track: ignore that part.";
+  if (/autofire/i.test(text)) return "There is no Autofire: ignore that part.";
   if (/Persistent Condition/i.test(text)) return "There are no Persistent Conditions: ignore that part.";
   return /Class Skill/i.test(text) ? "There are no Class Skills: any skill can be trained." : "";
 }

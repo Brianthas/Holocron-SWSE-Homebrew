@@ -62,7 +62,7 @@ export interface AttackFlag {
   buffDice?: BuffDice[];
   /** Made at a square, not at a creature: a burst too (rules/area.ts). */
   square?: true;
-  /** Half damage on a miss was chosen for this attack. */
+  /** The weapon deals half damage on a miss, or that was chosen for this attack (the Assault Cannon). */
   halfOnMiss?: true;
   /** The damage half of the attack's popup as it was left, which the damage card rolls (apps/roll-popup.ts). */
   damage?: DamageRows;
@@ -93,6 +93,8 @@ export interface DamageFlag {
   type: string;
   group: string;
   halfOnMiss: boolean;
+  /** That half is a weapon's, so Evasion takes it away. */
+  evadable?: true;
   total: number;
   crit: boolean;
   /** A critical's damage before its multiplier. */
@@ -213,12 +215,12 @@ export async function rollAttack(
   const buffs = [...used.map((e) => (e.getFlag("holocron", "powerBuff") as BuffFlag).name), ...lasting.map((b) => b.label), ...denials.map((d) => d.flag.name)];
   const buffDice = [...diceOf(used), ...lasting];
   const type = damageTypeOf(data);
-  const reaction = reactionFor({ category: data.category, type, area: w.area === true || area.square, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
+  const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: isCritical(natural, from, targets.map((t) => t.outcome), area.square), targets, formula, reaction,
     critical: { from, times: critical.times, ...(strike?.critical ? { margin: strike.critical } : {}), ...(critical.by ? { by: critical.by } : {}) },
     category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}), ...(opportunity ? { opportunity } : {}),
-    ...(area.square ? { square: true } : {}), ...(area.half ? { halfOnMiss: true } : {}), ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
+    ...(area.square ? { square: true } : {}), ...(area.half || w.halfOnMiss === true ? { halfOnMiss: true } : {}), ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
   };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
@@ -283,10 +285,11 @@ export async function rollDamage(
   const all = rows ?? damageRowsFor(actor, system, data, weapon.name, { attack: attackFlag, opportunity });
   const { dice, flat } = crit && data.unarmed && system.hasFlag("taeJitsu") ? largerRows(all) : all;
   const critical = attackFlag ? attackFlag.critical ?? { times: CRITICAL_TIMES } : system.criticalFor(data);
+  const weaponHalf = data.halfOnMiss === true || attackFlag?.halfOnMiss === true;
   return postDamage(actor, {
     name: strike ? attackFlag.weapon : weapon.name,
     dice: dice.filter((d) => d.on), flat: damageOf({ dice, flat }).flat, critical: crit ? critical : null, type: damageTypeOf(data), group: data.group, art: weapon.img ?? "",
-    halfOnMiss: data.halfOnMiss === true || strike?.halfOnMiss === true || attackFlag?.halfOnMiss === true, attackId: attack?.id ?? null,
+    halfOnMiss: weaponHalf || strike?.halfOnMiss === true, evadable: weaponHalf, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
   });
 }
@@ -298,7 +301,7 @@ export async function rollDamage(
  * result.
  */
 export async function postDamage(actor: Actor.Implementation, spec: {
-  name: string; dice: { label: string; dice: string }[]; flat: Breakdown; critical: { times: number; by?: string } | null; type: string; group: string; halfOnMiss: boolean;
+  name: string; dice: { label: string; dice: string }[]; flat: Breakdown; critical: { times: number; by?: string } | null; type: string; group: string; halfOnMiss: boolean; evadable?: boolean;
   attackId: string | null; targets?: DamageTarget[] | undefined; art: string;
 }): Promise<ChatMessage.Implementation | null> {
   let formula = labelledDice(spec.dice);
@@ -324,7 +327,7 @@ export async function postDamage(actor: Actor.Implementation, spec: {
   const targets: DamageTarget[] = spec.targets
     ?? userTargets().flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.uuid ?? "", outcome: "untargeted" as const }] : []));
   const flag: DamageFlag = {
-    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, total, crit: critical !== null, ...(critical ? { before: Math.round(total / critical.times) } : {}),
+    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, ...(spec.evadable ? { evadable: true } : {}), total, crit: critical !== null, ...(critical ? { before: Math.round(total / critical.times) } : {}),
     attackId: spec.attackId, targets, applied: [], selected: null,
   };
   const tags = [critical ? "Critical damage" : "Damage", ...(spec.type ? [spec.type] : []), ...(spec.halfOnMiss ? ["Half damage on a miss"] : []), ...(entered ? [TABLE_TAG] : [])];

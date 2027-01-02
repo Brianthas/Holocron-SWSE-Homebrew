@@ -30,16 +30,7 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action",
-    "uses": [
-      {
-        "name": "",
-        "max": "1",
-        "per": "encounter",
-        "action": "",
-        "spent": 0
-      }
-    ]
+    "action": "No Action"
   },
   "effects": [],
   "folder": null,

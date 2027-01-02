@@ -173,6 +173,11 @@ try {
   check(`all ${all.length} feats and talents with an effect, on a character and an NPC, give no error; the popup lists every row and scrolls`,
     all.length > 180 && !reported.length && npc.items.size === all.length + 2 && list.length > 80 && !broken.length && body.scrollHeight > body.clientHeight, { rows: list.length, reported, broken, ticked });
   await shut();
+  await open(() => click(button(everything, "attack", everything.items.getName("Blaster Pistol"))));
+  const shots = Object.keys({ ...rows("attack"), ...rows("damage") }), idle = ["Burst Fire", "Autofire Assault", "Heavy Gunner"];
+  check("the feats and talents for Autofire are on the character and offer nothing on a pistol; Rapid Shot does",
+    idle.every((n) => everything.items.getName(n)?.effects.size) && !shots.some((s) => idle.some((n) => s.startsWith(n))) && shots.includes("Rapid Shot"), { shots });
+  await shut();
   await everything.sheet.close({ animate: false });
 } catch (error) {
   check("the suite ran to its end", false, { error: String(error?.stack ?? error).slice(0, 700) });

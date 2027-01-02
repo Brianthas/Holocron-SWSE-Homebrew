@@ -5,7 +5,7 @@ import { hitsSquare, SQUARE_DC } from "../rules/area.ts";
 import { damageFor, knocksOut, marginText, takeDamage, type Chip, type DamageTarget as TargetInfo, type Outcome } from "../rules/damage.ts";
 import { denialExtends, denialOffer, denyDexterity, extendDenial } from "./against.ts";
 import { groupLabel, rollDamage, totalAgainst, type Applied, type AttackFlag, type DamageFlag } from "./attack.ts";
-import { counterActor, counterAttack, counterFor, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
+import { counterActor, counterAttack, counterFor, EVASION, hasTalent, outcomeAfterReaction, reactionTo, type ReactionFlag } from "./reaction.ts";
 import { dyingVerdict } from "./dying.ts";
 import { canReroll, forcePointReroll, REROLL_LABEL, toggleWilling } from "./reroll.ts";
 import { POWER_BUFFS } from "../config/power-buffs.ts";
@@ -56,13 +56,13 @@ function actorOf(uuid: string): Actor.Implementation | null {
 function targetInfo(actor: Actor.Implementation | null): TargetInfo {
   if (!isStatted(actor)) return { organic: null, reductions: [] };
   const { droid, damageReductions } = actor.system as CharacterModel;
-  return { organic: !droid, reductions: damageReductions };
+  return { organic: !droid, reductions: damageReductions, evasion: hasTalent(actor, EVASION) };
 }
 
 const chipsHtml = (chips: Chip[]) => chips.map((c) => `<span class="dchip${c.immune ? " immune" : ""}">${escape(c.text)}</span>`).join("");
 const chipsLine = (chips: string) => (chips ? `<div class="chips-line">${chips}</div>` : "");
 const tookHtml = (a: Applied) => `<span class="dchip took">Took ${a.fromHp + a.fromTemp}${game.user.isGM ? `<span class="gm-only"> (HP ${a.hpBefore} to ${a.hpAfter})</span>` : ""}</span>${a.out ? '<span class="dchip">Knocked out</span>' : ""}`;
-const rollOf = (flag: DamageFlag) => ({ total: flag.total, before: flag.before, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss });
+const rollOf = (flag: DamageFlag) => ({ total: flag.total, before: flag.before, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss, evadable: flag.evadable });
 
 const targetHtml = (t: Judged, button = "") =>
   `<div class="target"><span>${escape(t.name)}${t.why ? ` <span class="why">${escape(t.why)}</span>` : ""}${t.gm && game.user.isGM ? ` <span class="gm-only">${escape(t.gm)}</span>` : ""}${button}</span><span class="result ${t.tone}">${escape(t.word)}</span></div>`;
