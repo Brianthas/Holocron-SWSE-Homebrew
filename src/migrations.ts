@@ -29,6 +29,14 @@ function* itemCollections(): Generator<Item.Implementation[]> {
   for (const actor of actorsWithCopies()) yield [...actor?.items as unknown as Iterable<Item.Implementation>];
 }
 
+/** A character at its Dark Side maximum has fallen, and stays so when the maximum goes up. */
+async function migrateFallen(): Promise<void> {
+  for (const actor of actorsWithCopies()) {
+    const s = actor?.system as unknown as { fallen?: boolean; darkSide?: { fallen: boolean } } | undefined;
+    if (s?.fallen && !s.darkSide?.fallen) await actor?.update({ "system.darkSide.fallen": true } as never);
+  }
+}
+
 /** Applies `updates` to the world's items, then to every character's, unlinked tokens' own characters included. */
 async function updateCopies(updates: (items: Iterable<Item.Implementation>) => Update[]): Promise<void> {
   await Item.updateDocuments(updates(game.items as unknown as Iterable<Item.Implementation>) as never);
@@ -241,7 +249,8 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
  * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
  * copies of the Burrower Drive lose their attack's Condition Track cost, copies of the species take the book's traits
  * (migrateTraits), copies of Force powers, feats, talents and equipment the corrections to their text and the bonuses they lacked (migratePrinted),
- * and copies of a Force power two books print under one name the name that says which (migrateRenamed).
+ * copies of a Force power two books print under one name the name that says which (migrateRenamed), and a character at the Dark Side
+ * maximum the mark that it has fallen (migrateFallen).
  */
 async function migrateErrata(): Promise<void> {
   const [was, now] = ["One target within 6 squares and within Line of Sight.", "One target within 12 squares and within Line of Sight."];
@@ -263,6 +272,7 @@ async function migrateErrata(): Promise<void> {
     return cut === description ? [] : [{ _id: item.id, system: { description: cut } }];
   }));
   await migrateTraits();
+  await migrateFallen();
   await migratePrinted();
   await migrateRenamed();
   const talents = await game.packs?.get("holocron.talents")?.getDocuments({ name__in: ["Sniping Assassin", "Psychic Citadel", "Strong-Willed"] } as never) ?? [];

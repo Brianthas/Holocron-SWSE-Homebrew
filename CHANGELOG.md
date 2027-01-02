@@ -30,6 +30,8 @@
   on its chat card. Audio-Radial Stunner, Morichro, Dark Dream, and the species traits Pacifism, Pheromones, Poison, Resilience and
   Unsettling say they do nothing.
 - A text that names Class Skills says there are none and any skill can be trained. Bonus Class Skill traits say they do nothing.
+- Fixed: lowering the Dark Side score brought a fallen character back. Fallen now stays until the Gamemaster clicks it off. Characters at
+  their maximum are marked by the update.
 - What raised an armor's maximum Dexterity bonus raises the Dexterity bonus the armor gives, or the Strength modifier Assault Armor uses:
   - Attune Armor: +2 in total. Mesh Armor goes from +5 to +7.
   - Agile Armor (Tech Specialist): +1. Superior Agile Armor (Superior Tech): +2.

@@ -19,7 +19,7 @@ import { fullAttack, MULTIATTACK, pickedWeapons, shotoPair, type FullAttackWeapo
 import { DEFENSES, DEFENSE_ABILITY, DEFENSE_LABELS, defense, maneuverDefense, reflexAbilityTerm, type DefenseKey } from "../../rules/defenses.ts";
 import { total, untyped, type Breakdown, type Modifier } from "../../rules/modifiers.ts";
 import {
-  POOLED_FORCE_MAX, carrySlots, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
+  POOLED_FORCE_MAX, carrySlots, darkSideChange, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
 import { reductionsOf, type Reduction } from "../../rules/damage.ts";
 import { EXCEPTIONAL, skill } from "../../rules/skills.ts";
@@ -88,7 +88,7 @@ export function characterSchema() {
     destiny: pool(),
     /** Force Points pooled from a Destiny Point, at most 3 (episode-vii, Destiny Points). */
     pooledForce: pool(),
-    darkSide: pool(),
+    darkSide: new fields.SchemaField({ value: int(0, 0), fallen: new fields.BooleanField({ initial: false }) }),
     languages: new fields.SchemaField({
       /** One of Galactic Basic, Huttese or Ryl, spoken besides the species language (INT 10+); blank until picked. */
       alsoSpeaks: new fields.StringField({ required: true, blank: true, initial: "" }),
@@ -192,6 +192,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare damageReductions: Reduction[];
   declare pooledForceMax: number;
   declare darkSideMax: number;
+  /** Fallen to the Dark Side: kept since the score reached its maximum, or there now. */
+  declare fallen: boolean;
   declare languageTier: ReturnType<typeof languages>;
   declare slots: ReturnType<typeof carrySlots>;
   /** Light and Kit slots the carried weapons and equipment use (src/rules/inventory.ts). */
@@ -213,6 +215,13 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   declare opportunities: Breakdown;
   /** Problems derivation found in the data, e.g. a progression entry naming a class item that is gone. */
   declare problems: string[];
+
+  /** Every way of changing the Dark Side score passes here (rules/resources.ts darkSideChange). */
+  override async _preUpdate(...[changed, options, user]: Parameters<foundry.abstract.TypeDataModel<foundry.data.fields.DataSchema, Actor.Implementation>["_preUpdate"]>): Promise<boolean | void> {
+    const change = foundry.utils.getProperty(changed, "system.darkSide") as { value?: number; fallen?: boolean } | undefined;
+    if (change) foundry.utils.setProperty(changed, "system.darkSide", darkSideChange(change, { fallen: this.fallen, max: this.darkSideMax }, game.user.isGM));
+    return super._preUpdate(changed, options, user);
+  }
 
   override prepareBaseData(): void {
     this.modifiers = {};
@@ -715,6 +724,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     Object.assign(this.forcePoints, { max: this.forcePointsPerDay.total });
     this.pooledForceMax = POOLED_FORCE_MAX;
     this.darkSideMax = darkSideMax(this.scores.wis.value);
+    this.fallen = this.darkSide.fallen || (this.darkSideMax > 0 && this.darkSide.value >= this.darkSideMax);
     this.languageTier = languages(this.scores.int.value, this.modifiers["languages.int"] ?? [], this.hasSystem("Vocabulator"));
     this.slots = carrySlots({
       strScore: this.scores.str.value,

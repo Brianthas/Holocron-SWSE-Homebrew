@@ -5,7 +5,7 @@
         <button type="button" class="roll-btn" data-action="rollSkill" data-skill="useTheForce" aria-label="Roll Use the Force"><i class="fa-solid fa-dice-d20" inert></i></button></div>
     </div>
     <div class="card">
-      <div class="ds-head"><span class="label">Dark Side</span><b class="ds-score" data-tooltip-html="{{force.darkSide.tooltip}}">{{force.darkSide.value}} / {{force.darkSide.max}}</b>{{#if force.darkSide.fallen}}<span class="fallen-badge">Fallen</span>{{/if}}</div>
+      <div class="ds-head"><span class="label">Dark Side</span><b class="ds-score" data-tooltip-html="{{force.darkSide.tooltip}}">{{force.darkSide.value}} / {{force.darkSide.max}}</b>{{#if force.darkSide.fallen}}{{#if force.darkSide.gm}}<button type="button" class="fallen-badge" data-action="removeFallen" aria-label="Remove Fallen" data-tooltip="Stays when the score goes down. Click to remove it; a score at the maximum goes down by 1.">Fallen <i class="fa-solid fa-xmark" inert></i></button>{{else}}<span class="fallen-badge" data-tooltip="Stays when the score goes down, until the Gamemaster removes it">Fallen</span>{{/if}}{{/if}}</div>
       <div class="ds-track" role="radiogroup" aria-label="Dark Side Score">
         {{#each force.darkSide.pips}}
         <button type="button" class="ds-pip{{#if on}} on{{/if}}" data-action="darkSide" data-value="{{value}}" role="radio" aria-checked="{{current}}" aria-label="Dark Side {{value}}" style="--pip-shade: {{shade}}" {{#unless @root.editable}}disabled{{/unless}}><i></i>{{value}}</button>

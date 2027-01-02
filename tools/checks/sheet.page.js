@@ -840,8 +840,27 @@ await act(`.ds-pip[data-value="${dsMax}"]`);
 const dsFull = ds();
 await act(`.ds-pip[data-value="${dsMax - 1}"]`);
 const dsBelow = ds();
-check(`Dark Side: ${dsMax + 1} pips (0 to half WIS rounded up); 3 is not Fallen, ${dsMax} is, ${dsMax - 1} is not`, dsMax === actor.system.darkSideMax
-  && dsThree.pips === dsMax + 1 && dsThree.score === `3 / ${dsMax}` && dsThree.on === 4 && !dsThree.fallen && dsFull.fallen && dsFull.on === dsMax + 1 && !dsBelow.fallen, { dsMax, dsThree, dsFull, dsBelow });
+// As a player sees it: the badge is no button, and the score going down or an update of their own does not take it off.
+const asPlayer = {};
+Object.defineProperty(game.user, "isGM", { get: () => false, configurable: true });
+try {
+  await act('.ds-pip[data-value="2"]');
+  await actor.update({ "system.darkSide.fallen": false });
+  await sheet.render();
+  Object.assign(asPlayer, ds(), { button: Boolean(el().querySelector("button.fallen-badge")) });
+} finally {
+  delete game.user.isGM;
+}
+await sheet.render();
+await act("button.fallen-badge");
+const dsBack = ds();
+await act(`.ds-pip[data-value="${dsMax}"]`);
+await act("button.fallen-badge");
+const dsFromTop = ds();
+check("Fallen stays when a player lowers the score or tries to clear it; the Gamemaster's click removes it, and takes a score at the maximum down by 1",
+  asPlayer.fallen && !asPlayer.button && asPlayer.score === `2 / ${dsMax}` && !dsBack.fallen && dsBack.score === `2 / ${dsMax}` && !dsFromTop.fallen && dsFromTop.score === `${dsMax - 1} / ${dsMax}`, { asPlayer, dsBack, dsFromTop });
+check(`Dark Side: ${dsMax + 1} pips (0 to half WIS rounded up); 3 is not Fallen, ${dsMax} is, and ${dsMax - 1} after it still is`, dsMax === actor.system.darkSideMax
+  && dsThree.pips === dsMax + 1 && dsThree.score === `3 / ${dsMax}` && dsThree.on === 4 && !dsThree.fallen && dsFull.fallen && dsFull.on === dsMax + 1 && dsBelow.fallen && dsBelow.score === `${dsMax - 1} / ${dsMax}`, { dsMax, dsThree, dsFull, dsBelow });
 
 // Edit mode: the minus removes a copy; the last copy asks Foundry's confirmation and removes the power.
 await ensureMode("edit");

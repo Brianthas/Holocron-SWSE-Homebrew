@@ -19,6 +19,16 @@ export const POOLED_FORCE_MAX = 3;
 /** "The maximum Dark Side Score a character can possess is equal to half their Wisdom score (rounded up)." */
 export const darkSideMax = (wisdomScore: number): number => Math.ceil(wisdomScore / 2);
 
+/**
+ * A change to the Dark Side score as it is saved. Reaching the maximum is a fall, and it stays while the score goes down,
+ * until the Gamemaster removes it (rulings.md, The Force). `now`: the character before the change.
+ */
+export function darkSideChange(change: { value?: number; fallen?: boolean }, now: { fallen: boolean; max: number }, gm: boolean): { value?: number; fallen?: boolean } {
+  const { fallen, ...rest } = change;
+  if (fallen !== undefined && (fallen || gm)) return change;
+  return now.fallen || (now.max > 0 && (rest.value ?? 0) >= now.max) ? { ...rest, fallen: true } : rest;
+}
+
 /** Taking the average instead of rolling a level's hit die: floor(die / 2) + 1 (rulings.md, Hit points). */
 export const averageHitDie = (die: number): number => Math.floor(die / 2) + 1;
 

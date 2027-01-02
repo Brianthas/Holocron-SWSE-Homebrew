@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { untyped } from "../src/rules/modifiers.ts";
 import {
-  averageHitDie, carrySlots, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healingSkill, healTo, hitDieEntry, hitPointMax, hpEntry, hpState, languages, speciesLanguages, spokenLanguages, tradeLanguage,
+  averageHitDie, carrySlots, darkSideChange, darkSideMax, destinyMax, firstAidDc, firstAidTo, forcePointsPerDay, healing, healingSkill, healTo, hitDieEntry, hitPointMax, hpEntry, hpState, languages, speciesLanguages, spokenLanguages, tradeLanguage,
 } from "../src/rules/resources.ts";
 
 describe("Force Points per day (episode-vii)", () => {
@@ -18,6 +18,15 @@ describe("Force Points per day (episode-vii)", () => {
 describe("Dark Side maximum: half WIS, rounded up", () => {
   it("rounds up on odd scores", () => {
     expect([18, 19, 15, 10].map(darkSideMax)).toEqual([9, 10, 8, 5]);
+  });
+  it("is a fall that only the Gamemaster undoes (rulings.md, The Force)", () => {
+    const light = { fallen: false, max: 5 }, fell = { fallen: true, max: 5 };
+    expect(darkSideChange({ value: 4 }, light, false)).toEqual({ value: 4 });
+    expect(darkSideChange({ value: 5 }, light, false)).toEqual({ value: 5, fallen: true });
+    for (const gm of [false, true]) expect(darkSideChange({ value: 1 }, fell, gm)).toEqual({ value: 1, fallen: true });
+    expect(darkSideChange({ value: 1, fallen: false }, fell, false)).toEqual({ value: 1, fallen: true });
+    expect(darkSideChange({ value: 4, fallen: false }, fell, true)).toEqual({ value: 4, fallen: false });
+    expect(darkSideChange({ value: 0 }, { fallen: false, max: 0 }, false)).toEqual({ value: 0 });
   });
 });
 

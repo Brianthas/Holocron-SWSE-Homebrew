@@ -473,6 +473,9 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Charismatic Force. Half level is not added. Powers that deal half damage on a failed check add
   it too; the modifier is part of the damage that is halved (see Damage order). The GM plans to
   add this to the house rules page.
+- **A fallen character stays fallen until the Gamemaster removes it** (Bryan, 2027-01-01: "Fallen stays until the DM removes it, you cant
+  bring yourself back without DM approval"). Reaching the highest Dark Side Score is the fall, and lowering the score does not undo it
+  (episode-vii, Destiny Points: "This cannot return you to the light if you have completely fallen").
 - **"Force Cloak is removed"** means the Cloak Force power (Bryan, 2026-09-25; 2027-01-01: "its actually the "cloak" power that is
   banned"), and "anything that gives invisibility is removed". Since 2027-01-01 these are in the compendiums and do nothing. Cloak and its
   technique Improved Cloak say the Cloak power is banned. The Jensaarai Defender talents Force Cloak and Force Cloak Mastery (Core

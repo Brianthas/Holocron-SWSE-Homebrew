@@ -103,7 +103,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       increaseSave: CharacterSheet.#increaseSave, cycleCarry: CharacterSheet.#cycleCarry, toggleWorn: CharacterSheet.#toggleWorn,
       toggleInstalled: CharacterSheet.#toggleInstalled, toggleHidden: CharacterSheet.#toggleHidden, deleteItem: CharacterSheet.#deleteItem, cycleSize: CharacterSheet.#cycleSize,
       rollSkill: CharacterSheet.#rollSkill, rest: CharacterSheet.#rest, secondWind: CharacterSheet.#secondWind, rollDying: CharacterSheet.#rollDying, treatDying: CharacterSheet.#treatDying, setDying: CharacterSheet.#setDying, firstAid: CharacterSheet.#firstAid,
-      darkSide: CharacterSheet.#darkSide, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
+      darkSide: CharacterSheet.#darkSide, removeFallen: CharacterSheet.#removeFallen, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
       toggleCondition: CharacterSheet.#toggleCondition, toggleFullAttack: CharacterSheet.#toggleFullAttack, deleteEffect: CharacterSheet.#deleteEffect,
       togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
@@ -609,7 +609,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /**
-   * The Force tab: Use the Force, the Dark Side track (set by hand; Fallen at the maximum), powers
+   * The Force tab: Use the Force, the Dark Side track (set by hand; Fallen from the maximum on), powers
    * with their ready copies, and techniques and secrets against the slots the class levels give.
    */
   async #forceContext(taken: Map<string, number[]>) {
@@ -662,7 +662,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     return {
       utf: { total: signed(s.skillTotals.useTheForce.total), tooltip: breakdownHtml("Use the Force", s.skillTotals.useTheForce) },
       darkSide: {
-        value, max, fallen: max > 0 && value >= max,
+        value, max, fallen: s.fallen, gm: game.user.isGM,
         tooltip: `<div class="tip-title">Dark Side maximum ${max}</div><div class="tip-foot">Half of WIS ${s.scores.wis.value}, rounded up.</div>`,
         // Shade per pip from its position on the track (Bryan's fork design, mockup 1).
         pips: Array.from({ length: max + 1 }, (_, i) => {
@@ -1272,6 +1272,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const value = Number(target.dataset["value"]);
     const s = this.actor.system as CharacterModel;
     if (this.isEditable && Number.isInteger(value) && value >= 0 && value <= s.darkSideMax && value !== s.darkSide.value) await this.actor.update({ "system.darkSide.value": value } as never);
+  }
+
+  /** The Gamemaster brings a fallen character back: a score at the maximum goes one below it. */
+  static async #removeFallen(this: CharacterSheet): Promise<void> {
+    const s = this.actor.system as CharacterModel;
+    if (game.user.isGM) await this.actor.update({ "system.darkSide": { fallen: false, value: Math.min(s.darkSide.value, Math.max(0, s.darkSideMax - 1)) } } as never);
   }
 
   /** A power's ready copies, one lit pip each: clicking a lit one marks it used, an empty one ready. */
