@@ -51,6 +51,11 @@ describe("Lightsaber crystals", () => {
   it("being attuned is +1 to attack beside the crystal's own", () => {
     const both = saber("ilum", { attuned: true });
     expect(total([...attunedTerm(both), ...crystalTerms(both, "attack")]).total).toBe(2);
+    for (const [key, { attack, damage }] of entries) {
+      const own = saber(key), with1 = saber(key, { attuned: true }), sum = (w: CrystalWeapon) => total([...attunedTerm(w), ...crystalTerms(w, "attack")].map(({ label, value, type }) => ({ label, value, type }))).total;
+      expect([key, sum(own), sum(with1)]).toEqual([key, attack?.value ?? 0, (attack?.value ?? 0) + 1]);
+      expect(total(crystalTerms(with1, "damage")).total).toBe(damage?.value ?? 0);
+    }
     expect(attunedTerm(saber("bondar", { attuned: true }))).toEqual([{ label: "Attuned", value: 1, type: null }]);
     expect(attunedTerm(saber("ilum"))).toEqual([]);
   });

@@ -726,7 +726,8 @@ to 3/4 your level minus 1 (minimum difference of your level - 2)." Bryan confirm
     Force Point has no die. They stay in the list.
   - **Attuned** is +1 to attack: "if attuned, there is a +1 to hit. This is separate from the crystal button" (the same day). It adds to
     the crystal's own bonus: an attuned Lightsaber with an Ilum, Mephite, Kathracite or standard synthetic crystal is "+2 to hit" (the
-    same day), where the book has one +1. A crystal works whether the Lightsaber is attuned or not (my reading).
+    same day), where the book has one +1. So is every other crystal's: "all of the extra saber crystal bonuses are in addition" (the same
+    day). A crystal works whether the Lightsaber is attuned or not (my reading).
   - What a crystal gives to a Defense, a skill, Block, Deflect or a Force power counts while its Lightsaber is in hands or floating, once
     for two of the same crystal (my reading).
 - **A weapon or armor has one modification** from Tech Specialist or Superior Tech, picked in its window (Bryan, 2027-01-01: "can we add a
