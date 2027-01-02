@@ -121,7 +121,7 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     // dice/reaction.ts
     "Dueling Stance": "While you hold a Lightsaber, an attack that hits you, or misses and still deals half damage, asks whether to Block or Deflect it, unless you are flat-footed, helpless, pinned or in Defensive Stance. The system rolls Use the Force, takes off the penalty for each use, and you take no damage when it works. A Grenade, a Flamethrower and Sonic damage cannot be deflected.",
     // rules/damage.ts damageFor
-    "Evasion": "A weapon that deals half damage on a miss deals you none when it misses. Half damage from an area attack that hits is by hand: the damage card has a Half button for a selected token.",
+    "Evasion": "An area attack deals you half damage on a hit and none on a miss: a Flamethrower, a Grenade, a burst, a beast's area attack, and a Force power whose text says it is one. A weapon that deals half damage on a miss deals you none when it misses. By hand: Whirlwind Attack, and a Vehicle you pilot.",
     "Shii-Cho": "Each Block or Deflect since your last turn costs -2 instead of -5.",
     "Redirection Stance": "After a Block or Deflect that works, its card offers one free counter-attack each turn: Riposte or Redirect Shot.",
     // dice/reroll.ts soresuReroll

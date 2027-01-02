@@ -20,6 +20,8 @@ export interface PowerDamage {
   sizeBonus: boolean;
   /** A target whose defense the check does not meet takes half (Force Grip) or nothing. */
   halfOnMiss: boolean;
+  /** "This is an Area Attack": Evasion takes half of a hit and all of a miss. */
+  area?: boolean;
   /** The damage type the text names; blank for plain "damage". */
   type: string;
   /** For a power with no DC bands: the dice its text gives, at any result. */
@@ -74,13 +76,13 @@ export const POWER_DAMAGE: Record<string, PowerDamage> = {
   // "If the check result equals or exceeds a target's Reflex Defense, the target takes 3d8 points of
   // Bludgeoning, Piercing, or Slashing damage (your choice)". Half on a miss only for a Force Point
   // spent on activation, which the card does not offer yet.
-  "Ballistakinesis": judged("reflex", "", false, false, "3d8"),
+  "Ballistakinesis": { ...judged("reflex", "", false, false, "3d8"), area: true },
   // "If the check result equals or exceeds a target's Fortitude Defense, the target takes 4d6 points of Fire damage ... If the attack misses, the target takes half damage"
-  "Combustion": judged("fortitude", "Fire", false, true, "4d6"),
+  "Combustion": { ...judged("fortitude", "Fire", false, true, "4d6"), area: true },
   // "If your Use the Force check equals or exceeds the target's Reflex Defense, the target takes 8d6 points of Force damage ... Otherwise, the target takes half damage"
   "Force Lightning": judged("reflex", "Force", false, true, "8d6"),
   // "If the result equals or exceeds a target's Fortitude Defense, it takes 4d6 points of Force damage ... If the result is less ... it takes half damage"; "Targets larger than Medium add a size modifier"
-  "Force Slam": judged("fortitude", "Force", true, true, "4d6"),
+  "Force Slam": { ...judged("fortitude", "Force", true, true, "4d6"), area: true },
   // "Compare the result to each target's Reflex Defense. If the attack hits, the target takes 3d6 points of Force damage ... If the attack misses, the target takes half damage"
   "Lightning Burst": judged("reflex", "Force", false, true, "3d6"),
   // "If the check equals or exceeds the target's Reflex Defense, the target takes 3d6 points of damage. If your Use the Force check is a Natural 20 ... double damage."

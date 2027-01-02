@@ -8,6 +8,8 @@
   and Heavy Gunner no longer offer their bonus in the roll popup. A text that names it among other things says to ignore that part.
 - Weapons with half damage on a miss (Blaster Carbine, Flamethrower, Grenade, Repeating Cannon, and the Assault Cannon at -5):
   - A target with Evasion takes nothing from a miss.
+  - Evasion halves an area attack that hits: a Flamethrower, a Grenade, a burst, a beast's area attack, and the Force powers
+    Ballistakinesis, Combustion and Force Slam, whose misses deal nothing.
   - A Repeating Cannon's burst can be deflected. Grenades and flamethrowers still cannot.
   - Dueling Stance asks on a miss that still deals half damage, not only on a hit.
   - The Force Point of Barrier of Blades and of Intercept, written for Autofire, counts against a Repeating Cannon's burst. Their

@@ -48,8 +48,8 @@ export function marginText(reflex: number | null, total: number, natural: number
   return total >= reflex ? `vs Reflex ${reflex}, by ${total - reflex}` : `vs Reflex ${reflex}, missed by ${reflex - total}`;
 }
 
-/** What a damage roll carries into each target's row. `group` is the weapon group key; `before`, a critical's damage before its multiplier; `evadable`, its half on a miss is a weapon's, which Evasion takes away. */
-export interface DamageRoll { total: number; before?: number | undefined; type: string; group: string; groupLabel: string; halfOnMiss: boolean; evadable?: boolean | undefined }
+/** What a damage roll carries into each target's row. `group` is the weapon group key; `before`, a critical's damage before its multiplier; `evadable`, its half on a miss is a weapon's, which Evasion takes away; `area`, an area attack, which Evasion halves on a hit too. */
+export interface DamageRoll { total: number; before?: number | undefined; type: string; group: string; groupLabel: string; halfOnMiss: boolean; evadable?: boolean | undefined; area?: boolean | undefined }
 
 /**
  * What the card knows about a target. `organic` is null when the target has no statblock to say;
@@ -69,7 +69,7 @@ const halve = (n: number) => Math.floor(n / 2);
 
 /**
  * One target's damage, with a chip for each step that changed it, in this order: a miss (none, or
- * half for a half-on-a-miss weapon, which a target with Evasion does not take) or a half chosen by hand, of the damage before the multiplier where a
+ * half for a half-on-a-miss weapon, which a target with Evasion does not take) or a half, chosen by hand or Evasion's of an area attack that hit, of the damage before the multiplier where a
  * critical was another target's, immunity by type ("Droids and all
  * other non-organic targets are immune to Stun Damage. Organic targets are immune to Ion Damage.",
  * episode-vii), then Damage Reduction unless the weapon's group bypasses it: "When a character with multiple types of
@@ -86,10 +86,14 @@ export function damageFor(target: DamageTarget, outcome: Outcome, roll: DamageRo
   if (outcome === "wide") return { n: 0, chips: [{ text: "Missed the area: no damage" }] };
   if (outcome === "miss" && !roll.halfOnMiss) return { n: 0, chips: [{ text: "Miss: no damage" }] };
   // "if they have evasion they take no damage" (rulings.md, Combat).
-  if (outcome === "miss" && roll.evadable && target.evasion) return { n: 0, chips: [{ text: "Evasion: no damage" }] };
+  if (outcome === "miss" && (roll.evadable || roll.area) && target.evasion) return { n: 0, chips: [{ text: "Evasion: no damage" }] };
   if (outcome === "hit" && n !== roll.total) chips.push({ text: `No critical (${roll.total} to ${n})` });
   if (outcome === "miss" || outcome === "half") {
     chips.push({ text: `${outcome === "miss" ? "Miss: half" : "Half"} (${n} to ${halve(n)})` });
+    n = halve(n);
+  } else if (roll.area && target.evasion) {
+    // Evasion: "If you are hit by an Area Attack, you take half damage if the attack hit you."
+    chips.push({ text: `Evasion: half (${n} to ${halve(n)})` });
     n = halve(n);
   }
   if (roll.type === "Stun" && target.organic === false) return { n: 0, chips: [...chips, { text: "Droid: immune to Stun", immune: true }] };

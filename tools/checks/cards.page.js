@@ -902,12 +902,23 @@ try {
     const missed = await duelAttack(name, -1), { row } = await dealtTo(missed.message);
     evaded[name] = [Boolean(missed.prompt), row?.n, row?.chips];
   }
-  const struckBy = await duelAttack("Blaster Carbine", 1);
-  await answer(struckBy.prompt, "no");
-  const full = await dealtTo(struckBy.message);
+  const landed = {};
+  for (const name of ["Blaster Carbine", "Repeating Cannon", "Grenade", "Flamethrower"]) {
+    const hit = await duelAttack(name, 1);
+    if (hit.prompt) await answer(hit.prompt, "no");
+    const { row, total } = await dealtTo(hit.message), half = Math.floor(total / 2);
+    landed[name] = [Boolean(hit.prompt), row?.n === String(total) ? "full" : row?.n === String(half) && row.chips.includes(`Evasion: half (${total} to ${half})`) ? "half" : row];
+  }
+  target(jedi, scout);
+  const burstAsked = waitHook("renderDialogV2", isPrompt, 3000), second = await attack("Repeating Cannon", jediReflex - (bonusOf("Repeating Cannon") - 5) + 1);
+  await answer(await burstAsked, "no");
+  const spray = await press(await shown(second.message), 'button[data-hc="damage"]', "createChatMessage"), sprayRows = rows(await shown(spray)), sprayed = spray.rolls[0].total;
   await evasion.delete();
-  check("with Evasion each deals nothing on a miss and prompts nothing; a hit prompts and deals in full",
-    Object.values(evaded).every((e) => JSON.stringify(e) === JSON.stringify([false, "0", ["Evasion: no damage"]])) && Boolean(struckBy.prompt) && full.row?.n === String(full.total), { evaded, hit: full });
+  check("with Evasion each deals nothing on a miss and prompts nothing",
+    Object.values(evaded).every((e) => JSON.stringify(e) === JSON.stringify([false, "0", ["Evasion: no damage"]])), { evaded });
+  check("with Evasion a Carbine's and a Repeating Cannon's shot that hit deal in full; a Grenade, a Flamethrower and a burst deal half, and the scout beside takes it all",
+    JSON.stringify(landed) === JSON.stringify({ "Blaster Carbine": [true, "full"], "Repeating Cannon": [true, "full"], "Grenade": [false, "half"], "Flamethrower": [false, "half"] })
+    && sprayRows[0]?.n === String(Math.floor(sprayed / 2)) && sprayRows[1]?.n === String(sprayed), { landed, sprayed, sprayRows });
 
   // 11c. First Aid from someone else ("Healed by someone", mockup 1): the scout's own sidebar card.
   const scoutSheet = scout.sheet;

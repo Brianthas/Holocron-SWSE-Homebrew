@@ -62,7 +62,7 @@ function targetInfo(actor: Actor.Implementation | null): TargetInfo {
 const chipsHtml = (chips: Chip[]) => chips.map((c) => `<span class="dchip${c.immune ? " immune" : ""}">${escape(c.text)}</span>`).join("");
 const chipsLine = (chips: string) => (chips ? `<div class="chips-line">${chips}</div>` : "");
 const tookHtml = (a: Applied) => `<span class="dchip took">Took ${a.fromHp + a.fromTemp}${game.user.isGM ? `<span class="gm-only"> (HP ${a.hpBefore} to ${a.hpAfter})</span>` : ""}</span>${a.out ? '<span class="dchip">Knocked out</span>' : ""}`;
-const rollOf = (flag: DamageFlag) => ({ total: flag.total, before: flag.before, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss, evadable: flag.evadable });
+const rollOf = (flag: DamageFlag) => ({ total: flag.total, before: flag.before, type: flag.type, group: flag.group, groupLabel: groupLabel(flag.group), halfOnMiss: flag.halfOnMiss, evadable: flag.evadable, area: flag.area });
 
 const targetHtml = (t: Judged, button = "") =>
   `<div class="target"><span>${escape(t.name)}${t.why ? ` <span class="why">${escape(t.why)}</span>` : ""}${t.gm && game.user.isGM ? ` <span class="gm-only">${escape(t.gm)}</span>` : ""}${button}</span><span class="result ${t.tone}">${escape(t.word)}</span></div>`;
@@ -107,7 +107,7 @@ function selectedRow(flag: DamageFlag, canEdit: boolean): string {
   const full = damageFor(info, "selected", roll), half = damageFor(info, "half", roll);
   const btns = [
     full.n > 0 ? `<button type="button" class="btn primary" data-hc="apply-selected" data-how="selected">Apply ${full.n}</button>` : "",
-    half.n > 0 ? `<button type="button" class="btn" data-hc="apply-selected" data-how="half">Half ${half.n}</button>` : "",
+    half.n > 0 && half.n !== full.n ? `<button type="button" class="btn" data-hc="apply-selected" data-how="half">Half ${half.n}</button>` : "",
   ].join("");
   return `<div class="dmg-row sel-row"><div><div>${escape(token.name ?? actor.name)} <span class="result">Selected</span></div>${chipsLine(chipsHtml(full.chips))}</div><span class="dmg-final">${full.n}</span><span class="btns">${btns}</span></div>`;
 }

@@ -79,12 +79,17 @@ describe("damage per target (mockup 2; rulings.md, Combat)", () => {
     expect(damageFor(trooper, "miss", saber)).toEqual({ n: 0, chips: [{ text: "Miss: no damage" }] });
     expect(damageFor(trooper, "miss", grenade)).toEqual({ n: 8, chips: [{ text: "Miss: half (21 to 10)" }, { text: "Battle Armor DR 2 (10 to 8)" }] });
   });
-  it("Evasion takes away a weapon's half on a miss, and nothing from a hit or from a half that is no weapon's", () => {
+  it("Evasion takes away a weapon's half on a miss and halves an area attack's hit, and takes nothing from another hit or from a half that is no weapon's", () => {
     const nimble = { ...trooper, evasion: true }, carbine = { ...grenade, evadable: true };
     expect(damageFor(nimble, "miss", carbine)).toEqual({ n: 0, chips: [{ text: "Evasion: no damage" }] });
     expect(damageFor(trooper, "miss", carbine).n).toBe(8);
     expect(damageFor(nimble, "hit", carbine).n).toBe(19);
     expect(damageFor(nimble, "miss", grenade).n).toBe(8);
+    const frag = { ...carbine, area: true };
+    expect(damageFor(nimble, "hit", frag)).toEqual({ n: 8, chips: [{ text: "Evasion: half (21 to 10)" }, { text: "Battle Armor DR 2 (10 to 8)" }] });
+    expect(["crit", "selected", "nodefense", "half"].map((o) => damageFor(nimble, o as "crit", frag).n)).toEqual([8, 8, 8, 8]);
+    expect(damageFor(nimble, "miss", { ...grenade, area: true }).n).toBe(0);
+    expect(damageFor(trooper, "hit", frag).n).toBe(19);
     expect(damageFor(nimble, "miss", { ...carbine, halfOnMiss: false }).chips[0]?.text).toMatch(/no damage/);
   });
   it("on critical damage, a target only hit takes the damage before the multiplier, and a half is of that", () => {

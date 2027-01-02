@@ -396,6 +396,10 @@ try {
     bk[0]?.result === "Hit" && bk[1]?.result === "Miss" && damageButton(ballista.el)?.textContent.trim() === "Roll damage (3d8 + casting modifier)"
     && formulaOf(bkd.message) === "3d8 + 2[WIS]" && bkdRows[0]?.n === "11" && bkdRows[1]?.n === "0",
     { rows: bk, formula: formulaOf(bkd.message), damage: bkdRows });
+  const [nimble] = await near.createEmbeddedDocuments("Item", [{ name: "Evasion", type: "talent", system: {} }]);
+  const evaded = rows((await rollDamage(ballista.el, 8, 2, 3, 4)).el);
+  await nimble.delete();
+  check("an area power on one with Evasion: half of Ballistakinesis's 11 to Near", evaded[0]?.n === "5" && evaded[0].chips.includes("Evasion: half (11 to 5)"), { evaded });
 
   // Range (rulings.md, The Force): techniques always on; secrets spent from the card, no limit per round.
   // Its own block: the names below are reused from the steps above.

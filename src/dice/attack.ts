@@ -95,6 +95,8 @@ export interface DamageFlag {
   halfOnMiss: boolean;
   /** That half is a weapon's, so Evasion takes it away. */
   evadable?: true;
+  /** An area attack, which Evasion halves on a hit. */
+  area?: true;
   total: number;
   crit: boolean;
   /** A critical's damage before its multiplier. */
@@ -286,10 +288,11 @@ export async function rollDamage(
   const { dice, flat } = crit && data.unarmed && system.hasFlag("taeJitsu") ? largerRows(all) : all;
   const critical = attackFlag ? attackFlag.critical ?? { times: CRITICAL_TIMES } : system.criticalFor(data);
   const weaponHalf = data.halfOnMiss === true || attackFlag?.halfOnMiss === true;
+  const area = !damageFrom && reachesArea(data as AreaWeapon, { square: attackFlag?.square === true, half: false });
   return postDamage(actor, {
     name: strike ? attackFlag.weapon : weapon.name,
     dice: dice.filter((d) => d.on), flat: damageOf({ dice, flat }).flat, critical: crit ? critical : null, type: damageTypeOf(data), group: data.group, art: weapon.img ?? "",
-    halfOnMiss: weaponHalf || strike?.halfOnMiss === true, evadable: weaponHalf, attackId: attack?.id ?? null,
+    halfOnMiss: weaponHalf || strike?.halfOnMiss === true, evadable: weaponHalf, area, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
   });
 }
@@ -301,7 +304,7 @@ export async function rollDamage(
  * result.
  */
 export async function postDamage(actor: Actor.Implementation, spec: {
-  name: string; dice: { label: string; dice: string }[]; flat: Breakdown; critical: { times: number; by?: string } | null; type: string; group: string; halfOnMiss: boolean; evadable?: boolean;
+  name: string; dice: { label: string; dice: string }[]; flat: Breakdown; critical: { times: number; by?: string } | null; type: string; group: string; halfOnMiss: boolean; evadable?: boolean; area?: boolean;
   attackId: string | null; targets?: DamageTarget[] | undefined; art: string;
 }): Promise<ChatMessage.Implementation | null> {
   let formula = labelledDice(spec.dice);
@@ -327,7 +330,7 @@ export async function postDamage(actor: Actor.Implementation, spec: {
   const targets: DamageTarget[] = spec.targets
     ?? userTargets().flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.uuid ?? "", outcome: "untargeted" as const }] : []));
   const flag: DamageFlag = {
-    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, ...(spec.evadable ? { evadable: true } : {}), total, crit: critical !== null, ...(critical ? { before: Math.round(total / critical.times) } : {}),
+    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, ...(spec.evadable ? { evadable: true } : {}), ...(spec.area ? { area: true } : {}), total, crit: critical !== null, ...(critical ? { before: Math.round(total / critical.times) } : {}),
     attackId: spec.attackId, targets, applied: [], selected: null,
   };
   const tags = [critical ? "Critical damage" : "Damage", ...(spec.type ? [spec.type] : []), ...(spec.halfOnMiss ? ["Half damage on a miss"] : []), ...(entered ? [TABLE_TAG] : [])];

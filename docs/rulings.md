@@ -184,7 +184,10 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Half damage on a miss** (Bryan, 2027-01-01, of episode-vii's weapon tables: "any that say half damage on a miss are impacted by
   evasion, if they have evasion they take no damage. you can also block and deflect it"). It is on the Blaster Carbine, Flamethrower,
   Grenade and Repeating Cannon, and the Assault Cannon at -5.
-  - A miss deals nothing to a creature with Evasion. Whether Evasion also halves a hit is open; its text says so of an area attack.
+  - Evasion takes all of a miss, and half of a hit by an area attack alone: "its only for area attacks and the half damage that misses,
+    so blaster carbines do normal damage on a hit"; of the grenade, flamethrower and repeating cannon, "They are area attacks" (the same
+    day). The Repeating Cannon's burst is one; its shot at one creature is not (my reading). A Force power is one when its text says
+    "This is an Area Attack": Ballistakinesis, Combustion and Force Slam.
   - A Block or Deflect that works negates all of it, a Repeating Cannon's burst included. "grenades and flamethrowers cannot be blocked
     and deflected still" (the same day).
   - Redirect Shot does not send a burst back, with a Force Point or without: "nah you have to use barrier of blades then" (the same day).

@@ -216,7 +216,7 @@ export async function rollPowerDamage(actor: Actor.Implementation, power: Item.I
   const mod = scores[ability].mod;
   const crit = spec.critOnNatural20 === true && message.rolls[0]?.dice[0]?.total === 20;
   return postDamage(actor, {
-    name: flag.name, dice: [{ label: flag.name, dice }], flat: totalOf([untyped(ABILITY_LABELS[ability], mod)]), critical: crit ? { times: CRITICAL_TIMES } : null, art: power.img ?? "", type: spec.type, group: "", halfOnMiss: spec.halfOnMiss, attackId: message.id ?? null,
+    name: flag.name, dice: [{ label: flag.name, dice }], flat: totalOf([untyped(ABILITY_LABELS[ability], mod)]), critical: crit ? { times: CRITICAL_TIMES } : null, art: power.img ?? "", type: spec.type, group: "", halfOnMiss: spec.halfOnMiss, area: spec.area === true, attackId: message.id ?? null,
     ...(flag.targets ? { targets: flag.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: crit && t.outcome === "hit" ? "crit" as const : t.outcome })) } : {}),
   });
 }

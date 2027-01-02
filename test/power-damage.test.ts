@@ -33,6 +33,9 @@ describe("Force power damage table, against the converted powers", () => {
     const half = Object.entries(POWER_DAMAGE).filter(([, d]) => d.halfOnMiss).map(([n]) => n);
     expect(half).toEqual(["Force Grip", "Combustion", "Force Lightning", "Force Slam", "Lightning Burst"]);
     for (const name of half) expect(plain(powers.find((p) => p.name === name)!.system.description), name).toContain("half damage");
+    const area = Object.entries(POWER_DAMAGE).filter(([, d]) => d.area).map(([n]) => n).sort();
+    expect(area).toEqual(powers.filter((p) => /is an Area Attack/i.test(plain(p.system.description))).map((p) => p.name).sort());
+    expect(area).toEqual(["Ballistakinesis", "Combustion", "Force Slam"]);
     expect(Object.entries(POWER_DAMAGE).filter(([, d]) => d.critOnNatural20).map(([n]) => n)).toEqual(["Rend"]);
   });
   it("Move Object's bands each name the size they lift, Medium to Colossal, with 2d6 to 10d6", () => {
