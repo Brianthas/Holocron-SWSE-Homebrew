@@ -65,6 +65,8 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     // src/uses.ts, tools/convert/uses.ts
     "Channel Rage": "Using it takes one of your uses of Rage too.",
     "Extra Rage": "Adds a use of Rage per day, each time you take it.",
+    "Tech Specialist": "Pick what it gave a weapon or armor in that item's window, under Modification. Devices, droids and vehicles are by hand.",
+    "Superior Tech": "Pick what it gave a weapon or armor in that item's window, under Modification. Devices, droids and vehicles are by hand.",
     "Recurring Success": "By hand: in the window of the feat or talent you chose, in Edit mode, raise its limited uses by 1.",
     // rules/talent-access.ts
     "Force Sensitivity": `Opens the general Force talent trees: ${trees.slice(0, -1).join(", ")} and ${trees.at(-1)}.`,

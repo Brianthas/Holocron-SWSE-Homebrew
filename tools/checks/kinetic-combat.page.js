@@ -111,8 +111,10 @@ try {
   const weaponSheet = item("Spare").sheet;
   await weaponSheet.render({ force: true });
   const field = (name) => weaponSheet.element.querySelector(`[data-field="system.crystal.${name}"]`);
+  change(field("key"), "custom");
+  await until(() => field("name"));
   for (const [name, value] of [["name", "Test crystal"], ["attack", "2"], ["damage", "3"]]) { change(field(name), value); await until(() => String(item("Spare").system.crystal[name]) === value); }
-  check("the weapon's window saves a crystal's name, attack and damage, and the attack takes them", same({ ...item("Spare").system.crystal }, { name: "Test crystal", attack: 2, damage: 3 })
+  check("the weapon's window saves a crystal's name, attack and damage, and the attack takes them", same({ ...item("Spare").system.crystal }, { key: "custom", name: "Test crystal", attack: 2, damage: 3 })
     && adept.system.attackFor(item("Spare").system).applied.some((m) => m.label === "Test crystal" && m.value === 2) && adept.system.damageFor(item("Spare").system).formula === "3d8 + 2 + 3", { crystal: item("Spare").system.crystal, row: row("Spare"), damage: adept.system.damageFor(item("Spare").system).formula });
   await weaponSheet.close({ animate: false });
 
@@ -167,6 +169,27 @@ try {
   const text = (name) => win()?.querySelector(`.saber[data-saber="${token(name).id}"]`)?.textContent.replace(/\s+/g, " ").trim();
   check("the window gives the distance and offers the enemy beside the saber; out of combat no movement is counted", part("Blue", "select").selectedOptions[0].textContent === "Kinetic Foe" && /5 of 12 squares from Kinetic Adept/.test(text("Blue")) && !part("Blue", ".moves") && /up to 12 squares/.test(win().innerText) && /Nobody next to it/.test(text("Green")), { blue: text("Blue"), green: text("Green") });
   const bold = (name) => [...win().querySelectorAll(`.saber[data-saber="${token(name).id}"] .line b`)].map((b) => b.textContent);
+
+  // Each saber has its own crystal, Attuned and modification, which count while it floats.
+  const outfit = async (system) => { const was = bold("Blue").join(); await item("Blue").update({ system }); await until(() => bold("Blue").join() !== was); return bold("Blue"); };
+  const fitted = { lowered: await outfit({ attuned: true, modification: "superiorDamage", crystal: { key: "kathracite" } }), armored: await outfit({ modification: "superiorAccuracy", crystal: { key: "hurikane" } }) };
+  change(part("Blue", '[data-pick="met"]'), true);
+  await until(() => bold("Blue")[0] !== fitted.armored[0]);
+  fitted.met = bold("Blue");
+  face(15);
+  fitted.bonus = (await card(() => press(win(), "attack"), (m) => m.flags.holocron?.attack)).flags.holocron.attack.bonus;
+  check("a floating saber's own crystal, Attuned and modification count: 8 + 1 Force Point + 1 Attuned, then + 1 Kathracite with its smaller die and + 5 damage, or + 2 Superior Accuracy, and Hurikane's 2 once its box is ticked",
+    same(fitted, { lowered: ["1d20 + 11", "3d6 + 3 + 2 + 5"], armored: ["1d20 + 12", "3d8 + 3 + 2"], met: ["1d20 + 14", "3d8 + 3 + 2"], bonus: 14 }), fitted);
+  await outfit({ attuned: false, modification: "", crystal: { key: "opila" } });
+  await until(() => part("Blue", '[data-pick="met"]') === null);
+  face(20);
+  const twenty = await card(() => press(win(), "attack"), (m) => m.flags.holocron?.attack);
+  await until(() => live(twenty)?.querySelector('[data-hc="damage"]'));
+  const crit = await card(() => click(live(twenty).querySelector('[data-hc="damage"]')), (m) => m.flags.holocron?.damage);
+  const critical = { formula: crit.rolls[0].formula.replace(/\[[^\]]*\]|\s/g, ""), last: crit.rolls[0].dice.at(-1).total, total: crit.rolls[0].total, before: crit.flags.holocron.damage.before };
+  check("its Opila crystal adds a die to a critical after the multiplier", critical.formula === "(3d8+3+2)*2+1d8" && critical.total === critical.before * 2 + critical.last, critical);
+  await outfit({ crystal: { key: "ilum" } });
+
   const plain = bold("Blue");
   change(part("Blue", '[data-pick="flanks"]'), true);
   await until(() => bold("Blue")[0] !== plain[0]);

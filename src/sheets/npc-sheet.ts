@@ -20,6 +20,7 @@ import { giveTyping, holdTyping, reportTyping } from "./typing.ts";
 import { pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
 import { isHpState } from "../effects/hp-state.ts";
 import { longRest } from "../rest.ts";
+import { crystalType } from "../rules/crystals.ts";
 import { DEFENSES, DEFENSE_LABELS } from "../rules/defenses.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { damageEntry, maxLevel, NATURAL_WEAPONS, NPC_KINDS, npcPointBuy, npcPointsSpent, numberEntry, stepClass, type NpcKind } from "../rules/npc.ts";
@@ -194,7 +195,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       const typed = s.npc.typedDamage[id] ?? null, back = damageText(s.standingDamage[id] ?? damage), shown = typed ?? back, types = data.damageTypes ?? [];
       const own = id === UNARMED_ID ? null : naturalOf(actor.items.get(id) as Item_);
       return {
-        id, name, unarmed: id === UNARMED_ID, count: own?.natural ? own.count : 0, last: own?.count === 1, floating: (data as WeaponData).carry === "floating", type: damageTypeOf(data), switchable: id !== UNARMED_ID && types.length > 1,
+        id, name, unarmed: id === UNARMED_ID, count: own?.natural ? own.count : 0, last: own?.count === 1, floating: (data as WeaponData).carry === "floating", type: damageTypeOf(data), switchable: id !== UNARMED_ID && types.length > 1 && crystalType(data) === null,
         unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0,
         attack: s.standing[attackKey(id)] ? this.#box(attackKey(id), `${name} attack bonus`, attack, true) : null,
         damage: { id, value: shown, typed: typed !== null, back, now: damageText(damage) === shown ? "" : damageText(damage) },

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- A Lightsaber's crystal is picked from a list of the 28 in the Jedi Academy Training Manual, and does what it says by itself: bonuses to
+  attack and damage, the damage type, a smaller or an extra die, Will, Treat Injury, Block, Deflect, powers on yourself, Vital Transfer.
+  - A bonus against some targets, such as Hurikane's against armor, starts switched off in the roll window.
+  - Phond, Dantari, Lambent and the Kaiburr Crystal shard have the red "(does nothing)".
+  - Custom keeps the name and the two numbers. A crystal typed in before this is Custom.
+  - What is left by hand is written under the list: catching fire (Barab), the reroll (Rubat), going out on a natural 1 (Unstable).
+- A Lightsaber has an Attuned box: +1 to attack, beside the crystal's own bonus.
+- Weapons and armor have a Modification, for what Tech Specialist or Superior Tech did to them. The bonus is added by name. On armor it
+  is set in Edit mode. Take out a number you added by hand for one before you pick it.
+- A Lightsaber floating with Kinetic Combat uses its own crystal, Attuned and Modification.
 - Armor has a Material: Standard or Beskar'gam. Beskar'gam gives Damage Reduction 5 for Battle Armor and 2 for the others, against all
   damage, lightsabers included. It takes the place of the armor's own. Set it in the armor's window, in Edit mode.
 - There is no Autofire. The 13 feats and talents that only work with it have the red "(does nothing)", and Autofire Assault, Burst Fire

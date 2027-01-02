@@ -16,6 +16,7 @@ import { forceLeft, spendForce } from "./points.ts";
 import { areaChoice, areaRows, reachesArea, type AreaChoice, type AreaWeapon } from "../rules/area.ts";
 import { untyped, type Breakdown } from "../rules/modifiers.ts";
 import { withDice } from "../rules/attacks.ts";
+import { blockPenalty, crystalDice, crystalType, type CrystalWeapon } from "../rules/crystals.ts";
 import { askCheckEntry, askTable, enteredD20, enteredDice, rollsAtTable, TABLE_TAG, tableDice } from "./table.ts";
 
 /**
@@ -62,6 +63,8 @@ export interface AttackFlag {
   buffDice?: BuffDice[];
   /** Made at a square, not at a creature: a burst too (rules/area.ts). */
   square?: true;
+  /** What the weapon's crystal takes off its target's Block (rules/crystals.ts). */
+  block?: { label: string; value: number };
   /** The weapon deals half damage on a miss, or that was chosen for this attack (the Assault Cannon). */
   halfOnMiss?: true;
   /** The damage half of the attack's popup as it was left, which the damage card rolls (apps/roll-popup.ts). */
@@ -113,9 +116,9 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 export const labelledFormula = (die: string, parts: Breakdown) =>
   [die, ...parts.applied.filter((m) => m.value !== 0).map((m) => `${m.value < 0 ? "-" : "+"} ${Math.abs(m.value)}[${rollLabel(m.label)}]`)].join(" ");
 
-/** The weapon's damage type: the one picked, which can be one the weapon does not list, else its first. */
-export const damageTypeOf = (data: { damageTypes?: string[]; damageType?: string }): string =>
-  data.damageType || data.damageTypes?.[0] || "";
+/** The weapon's damage type: its crystal's, else the one picked, which can be one the weapon does not list, else its first. */
+export const damageTypeOf = (data: CrystalWeapon & { damageTypes?: string[]; damageType?: string }): string =>
+  crystalType(data) ?? (data.damageType || data.damageTypes?.[0] || "");
 
 export const groupLabel = (group: string): string => WEAPON_GROUPS[group as WeaponGroupKey] ?? "";
 
@@ -159,15 +162,15 @@ export const userTargets = (): TokenDocument.Implementation[] => [...game.user.t
  * damage card adds recorded on the card. `opportunity` makes it an Attack of Opportunity: its own
  * bonuses apply, the card is tagged, and in combat it counts against the round (dice/opportunity.ts).
  * `floating` makes it the attack of a saber up with Kinetic Combat (kinetic/direct-sabers.ts): its own few
- * bonuses, no Force power waiting for the character's next attack, and `twice` spends a Force Point for
- * 2d20. Any other melee attack takes the Flanking switch (dice/flanking.ts). A weapon with a burst uses it on more than one target. `choices` are what the
+ * bonuses, no Force power waiting for the character's next attack, `met` counts its crystal's bonus against some
+ * targets, and `twice` spends a Force Point for 2d20. Any other melee attack takes the Flanking switch (dice/flanking.ts). A weapon with a burst uses it on more than one target. `choices` are what the
  * attack's popup was left at, in place of the switches and the bonus worked out here.
  */
 export async function rollAttack(
   actor: Actor.Implementation, weapon: Item.Implementation,
   { targets: chosen, redirectFrom, strike, opportunity: switched = false, floating, choices }: {
     targets?: TokenDocument.Implementation[]; redirectFrom?: Actor.Implementation; strike?: StrikeFlag; opportunity?: boolean;
-    floating?: { flanks: boolean; twice: boolean }; choices?: AttackChoices;
+    floating?: { flanks: boolean; twice: boolean; met?: boolean }; choices?: AttackChoices;
   } = {},
 ): Promise<ChatMessage.Implementation | null> {
   const system = actor.system as CharacterModel, opportunity = choices?.opportunity ?? switched;
@@ -178,7 +181,7 @@ export async function rollAttack(
   const spread = plain ? [] : areaRows(w, attacked.length).filter((r) => r.on), area = choices?.area ?? areaChoice(spread);
   const extra = [...spread.map((r) => untyped(r.label, r.value)), ...(strike?.attack ? [{ label: strike.power, value: strike.attack, type: strike.attackType }] : []), ...flanking];
   const flanked = choices ? choices.flanking : flanking.length > 0;
-  const parts = choices ? choices.parts : floating ? system.floatingAttackFor(data, [...flanking, ...kineticPoint(kineticOf(actor)?.point === true)]) : redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
+  const parts = choices ? choices.parts : floating ? system.floatingAttackFor(data, [...flanking, ...kineticPoint(kineticOf(actor)?.point === true)], floating.met) : redirectFrom ? system.attackFor({ category: "ranged", group: "", damage: data.damage, slot: "light" }) : system.attackFor(data, extra, opportunity);
   const title = redirectFrom ? `Redirected ${weapon.name} bolt` : strike ? `${strike.power}: ${weapon.name}` : weapon.name;
   const twice = (floating ?? choices)?.twice === true && forceLeft(actor) > 0;
   const keepHigher = strike?.keepHigher === true || twice;
@@ -218,11 +221,12 @@ export async function rollAttack(
   const buffDice = [...diceOf(used), ...lasting];
   const type = damageTypeOf(data);
   const reaction = reactionFor({ category: data.category, type, area: w.area === true, thrown: w.thrown === true, halfOnMiss: w.halfOnMiss === true });
+  const block = reaction === "Block" ? blockPenalty(data) : null;
   const flag: AttackFlag = {
     weapon: title, weaponId: weapon.id ?? "", bonus: parts.total, natural, total, crit: isCritical(natural, from, targets.map((t) => t.outcome), area.square), targets, formula, reaction,
     critical: { from, times: critical.times, ...(strike?.critical ? { margin: strike.critical } : {}), ...(critical.by ? { by: critical.by } : {}) },
     category: data.category, type, ...(redirectFrom ? { redirectFrom: redirectFrom.uuid ?? "" } : {}), ...(strike ? { strike } : {}), ...(opportunity ? { opportunity } : {}),
-    ...(area.square ? { square: true } : {}), ...(area.half || w.halfOnMiss === true ? { halfOnMiss: true } : {}), ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
+    ...(block ? { block } : {}), ...(area.square ? { square: true } : {}), ...(area.half || w.halfOnMiss === true ? { halfOnMiss: true } : {}), ...(floating ? { floating: true } : {}), ...(twice ? { twice } : {}), ...(buffs.length ? { buffs, buffDice } : {}), ...(choices ? { damage: choices.damage } : {}),
   };
   const message = await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
@@ -256,13 +260,13 @@ export function damageRowsFor(
   actor: Actor.Implementation, system: CharacterModel, data: WeaponData, name: string, { attack, opportunity = false, next = false }: { attack?: AttackFlag | undefined; opportunity?: boolean; next?: boolean } = {},
 ): DamageRows {
   if (attack?.damage) return attack.damage;
-  if (attack?.floating) return damageRows(system.floatingDamageFor(data), name);
+  if (attack?.floating) return damageRows(system.floatingDamageFor(data), name, crystalDice(data));
   const strike = attack?.strike, seizes = attack ? attack.opportunity === true : opportunity;
   const damage = system.damageFor(data, {
     opportunity: seizes, ...(strike ? { bonuses: strike.damage ? [untyped(strike.power, strike.damage)] : [], dice: strike.dice } : {}),
   });
   const more = attack ? attack.buffDice ?? [] : [...(next ? diceOf(nextAttackBuffs(actor, data.category)) : []), ...unarmedBuffs(actor, data)];
-  return damageRows(damage, name, [...system.weaponExtraDice(data, seizes), ...(strike?.dice ? [{ label: strike.power, value: strike.dice }] : [])],
+  return damageRows(damage, name, [...system.weaponExtraDice(data, seizes), ...crystalDice(data), ...(strike?.dice ? [{ label: strike.power, value: strike.dice }] : [])],
     [...(strike?.otherDice ? [{ label: strike.power, dice: strike.otherDice }] : []), ...more]);
 }
 
@@ -291,7 +295,7 @@ export async function rollDamage(
   const area = !damageFrom && reachesArea(data as AreaWeapon, { square: attackFlag?.square === true, half: false });
   return postDamage(actor, {
     name: strike ? attackFlag.weapon : weapon.name,
-    dice: dice.filter((d) => d.on), flat: damageOf({ dice, flat }).flat, critical: crit ? critical : null, type: damageTypeOf(data), group: data.group, art: weapon.img ?? "",
+    dice: dice.filter((d) => d.on && !d.critical), after: crit ? dice.filter((d) => d.on && d.critical) : [], flat: damageOf({ dice, flat }).flat, critical: crit ? critical : null, type: damageTypeOf(data), group: data.group, art: weapon.img ?? "",
     halfOnMiss: weaponHalf || strike?.halfOnMiss === true, evadable: weaponHalf, area, attackId: attack?.id ?? null,
     targets: attackFlag?.targets.map((t) => ({ name: t.name, uuid: t.uuid, outcome: t.outcome })),
   });
@@ -301,10 +305,10 @@ export async function rollDamage(
  * Rolls damage and posts its card. At the table one total is entered for all its dice (a
  * Lightsaber's 3d8 and Battle Strike's 2d6 together) and the modifiers added; closing the entry rolls
  * nothing. Rows are `targets`, or the current targets at full damage. A critical multiplies the whole
- * result.
+ * result; `after` are the dice a crystal adds to it then, entered by themselves at the table.
  */
 export async function postDamage(actor: Actor.Implementation, spec: {
-  name: string; dice: { label: string; dice: string }[]; flat: Breakdown; critical: { times: number; by?: string } | null; type: string; group: string; halfOnMiss: boolean; evadable?: boolean; area?: boolean;
+  name: string; dice: { label: string; dice: string }[]; after?: { label: string; dice: string }[]; flat: Breakdown; critical: { times: number; by?: string } | null; type: string; group: string; halfOnMiss: boolean; evadable?: boolean; area?: boolean;
   attackId: string | null; targets?: DamageTarget[] | undefined; art: string;
 }): Promise<ChatMessage.Implementation | null> {
   let formula = labelledDice(spec.dice);
@@ -324,13 +328,21 @@ export async function postDamage(actor: Actor.Implementation, spec: {
     }
   }
   formula = labelledFormula(formula, spec.flat);
+  const after = spec.after ?? [], lateDice = after.map((d) => d.dice).join(" + ");
+  let late = labelledDice(after);
+  if (late && entered) {
+    const [count = 0, faces = 0] = lateDice.split("d").map(Number);
+    const entry = await askTable({ title: `${spec.name}: damage`, what: `${lateDice} more from ${after.map((d) => d.label).join(", ")}, added after the multiplier`, faceLabel: `Your ${lateDice}`, faces: count * faces, modifier: 0, allowTotal: false });
+    if (!entry) return null;
+    if (entry !== "foundry") late = enteredDice(lateDice, entry.face ?? 0);
+  }
   const critical = spec.critical;
-  const roll = await new Roll(critical ? `(${formula}) * ${critical.times}[${rollLabel(["Critical", ...(critical.by ? [critical.by] : [])].join(", "))}]` : formula).evaluate();
+  const roll = await new Roll(critical ? `(${formula}) * ${critical.times}[${rollLabel(["Critical", ...(critical.by ? [critical.by] : [])].join(", "))}]${late ? ` + ${late}` : ""}` : formula).evaluate();
   const total = roll.total ?? 0;
   const targets: DamageTarget[] = spec.targets
     ?? userTargets().flatMap((token) => (token.actor ? [{ name: token.name ?? token.actor.name, uuid: token.uuid ?? "", outcome: "untargeted" as const }] : []));
   const flag: DamageFlag = {
-    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, ...(spec.evadable ? { evadable: true } : {}), ...(spec.area ? { area: true } : {}), total, crit: critical !== null, ...(critical ? { before: Math.round(total / critical.times) } : {}),
+    weapon: spec.name, type: spec.type, group: spec.group, halfOnMiss: spec.halfOnMiss, ...(spec.evadable ? { evadable: true } : {}), ...(spec.area ? { area: true } : {}), total, crit: critical !== null, ...(critical ? { before: Number(roll.terms[0]?.total) } : {}),
     attackId: spec.attackId, targets, applied: [], selected: null,
   };
   const tags = [critical ? "Critical damage" : "Damage", ...(spec.type ? [spec.type] : []), ...(spec.halfOnMiss ? ["Half damage on a miss"] : []), ...(entered ? [TABLE_TAG] : [])];

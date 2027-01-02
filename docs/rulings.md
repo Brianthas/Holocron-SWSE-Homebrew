@@ -60,7 +60,8 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **A higher maximum Dexterity bonus** adds to the number the armor gives in place of Dexterity (episode-vii's armor table calls it
   "Dexterity Bonus"), or to the Strength modifier Assault Armor uses (Bryan, 2027-01-01: "yes").
   - Attune Armor: +2 in total, in place of the book's +2 armor bonus and +1 maximum Dexterity ("mesh went from +5 to +7. thats two
-    higher"). Agile Armor (Tech Specialist): +1. Superior Agile Armor (Superior Tech): +2. All three by hand, in the armor's window.
+    higher"), by hand in the armor's window. Agile Armor (Tech Specialist): +1. Superior Agile Armor (Superior Tech): +2. Those two are
+    picked there under Modification.
   - The Taung's Armor Training: +1, counted by itself, in armor the character is proficient with. It is part of the Dexterity term, so
     it is lost with it.
 - **Force Sensitivity** grants the general Force talent trees: Alter, Control, Dark Side, Guardian
@@ -605,7 +606,8 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Later, one Swift Action maintains them all and one Standard Action moves each up to 6 squares and attacks once
   with each. A saber with nobody next to it makes no attack.
   - Attack: base attack bonus and the Use the Force ability. Damage: the weapon's dice, half heroic level and
-    that ability. The Lightsaber's crystal counts. Of feats and talents only Weapon Focus and Combat Reflexes do.
+    that ability. Each Lightsaber's own crystal, Attuned and Modification count (Bryan, 2027-01-01: "make sure these
+    apply to things like kinetic combat, its per lightsaber"). Of feats and talents only Weapon Focus and Combat Reflexes do.
     Penalties on the character apply.
   - "The +1 force point covers all attacks, its used when you start the ability. The 2d20 roll replacement is ONLY
     for one attack". The +1 is spent once the check succeeds.
@@ -718,6 +720,19 @@ to 3/4 your level minus 1 (minimum difference of your level - 2)." Bryan confirm
   when the hands are full (my reading).
 - **A Lightsaber's crystal is its own attack and damage bonus, apart from the blade's colour** (Bryan, 2026-12-26:
   "Don't tie the crystal bonuses to specific colors though- we should be able to customize that in each saber").
+  - It is picked from a list, each Lightsaber's own (Bryan, 2027-01-01: "can we add a choice menu in there for them? Same with the
+    lightsaber crystals?"): the 28 of the Jedi Academy Training Manual (pages 55 to 59), or Custom, with a name and two numbers.
+  - "lambent does nothing, dantari does nothing, phond does nothing" (the same day). The Kaiburr Crystal shard does nothing either, as a
+    Force Point has no die. They stay in the list.
+  - **Attuned** is +1 to attack: "if attuned, there is a +1 to hit. This is separate from the crystal button" (the same day). It adds to
+    the crystal's own bonus, and a crystal works whether the Lightsaber is attuned or not (my reading).
+  - What a crystal gives to a Defense, a skill, Block, Deflect or a Force power counts while its Lightsaber is in hands or floating, once
+    for two of the same crystal (my reading).
+- **A weapon or armor has one modification** from Tech Specialist or Superior Tech, picked in its window (Bryan, 2027-01-01: "can we add a
+  choice menu in there for them?"). The numbers are the two feats' tables; Superior Protective Armor is +2, by the errata. Whoever holds
+  or wears it gets it.
+  - Superior Capacity is left out, as shots are not counted, and so is Selective Fire, as there is no Autofire.
+  - Reinforced Armor's Damage Reduction 2 is the armor's own: it does not add to Battle Armor's 2 (my reading).
 - **Gloves are worn, not held** (Bryan, 2026-12-10: "gloves don't count as in hands while equipped.
   you can hold things while you have gloves on. thats the part that matters."). Combat, Power and
   Shock Gloves give "+1 Die Unarmed" Physical, Energy and Stun (episode-vii weapon table): worn,

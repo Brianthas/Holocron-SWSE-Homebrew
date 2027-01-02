@@ -27,8 +27,3 @@ export const kineticPoint = (spent: boolean): Modifier[] => (spent ? [untyped("K
 
 /** The check to keep a power going when damaged: "a DC 10 + damage taken (after DR and SR)" (episode-vii, Force Power Changes). */
 export const concentrationDc = (damage: number): number => 10 + damage;
-
-/** A weapon's own bonus from its crystal, on one roll. The name labels it. */
-export interface Crystal { name: string; attack: number; damage: number }
-export const crystalTerms = (crystal: Crystal | undefined, roll: "attack" | "damage"): Modifier[] =>
-  (crystal?.[roll] ? [untyped(crystal.name || "Crystal", crystal[roll])] : []);

@@ -21,6 +21,7 @@ import { abilitiesOf, abilityOf, abilityRow, clickMark, marksOf, usesOf } from "
 import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
+import { crystalType } from "../rules/crystals.ts";
 import { UNARMED_ID } from "../rules/unarmed.ts";
 import { cannotWind } from "../rules/conditions.ts";
 import { pickFullAttack, toggleFullAttack } from "../effects/full-attack.ts";
@@ -283,7 +284,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
         const gloves = id === UNARMED_ID && Boolean(s.unarmed?.gloveId);
         return {
           id, name, img, unproficient: s.proficiencyPenalty(data)[0]?.value ?? 0, attack: signed(attack.total), attackTooltip: breakdownHtml("Attack", attack), damage: damage.formula, damageTooltip: breakdownHtml("Damage", damage.flat, damageRowsFor(actor, s, data, name, { opportunity: opportunity.on }).dice),
-          type, typeClass: type.toLowerCase(), opens: id !== UNARMED_ID, switchable: gloves || types.length > 1 || (types.length === 1 && !types.includes(type)), pinned: pins.has(id),
+          type, typeClass: type.toLowerCase(), opens: id !== UNARMED_ID, switchable: gloves || (crystalType(data) === null && (types.length > 1 || (types.length === 1 && !types.includes(type)))), pinned: pins.has(id),
           switchTooltip: gloves ? "Gloves: click to switch them on or off" : `Damage type: click to switch (${types.join(", ")})`,
         };
       }),

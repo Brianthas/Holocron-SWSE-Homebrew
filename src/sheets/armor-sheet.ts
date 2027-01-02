@@ -1,6 +1,7 @@
 import { ABILITIES, ABILITY_NAMES } from "../config/abilities.ts";
 import { WEAPON_GROUPS } from "../config/weapons.ts";
 import { BESKAR, type ArmorFields } from "../rules/armor.ts";
+import { ARMOR_MODIFICATIONS, armorModification, modificationGroups, notForArmor } from "../rules/modifications.ts";
 import { armorInfo } from "./armor-info.ts";
 import { ChangesSheet } from "./changes-sheet.ts";
 import { ITEM_TEMPLATES } from "./item-sheet.ts";
@@ -27,12 +28,14 @@ export class ArmorSheet extends ChangesSheet {
 
   override async _prepareContext(options: never) {
     const context = await super._prepareContext(options);
-    const { reflex, damageReduction, drBypass, material, beskarReduction, speedPenalty, armorCheckPenalty } = this.#armor;
+    const { reflex, damageReduction, drBypass, material, beskarReduction, modification = "", speedPenalty, armorCheckPenalty } = this.#armor;
     return Object.assign(context, this.editing ? {
       edit: {
         flat: reflex.ability ? null : { value: reflex.flat }, damageReduction, speedPenalty, armorCheckPenalty, changes: this.changesContext(null),
         abilities: ABILITIES.map((a) => ({ value: a, label: `${ABILITY_NAMES[a]} modifier`, selected: reflex.ability === a })),
         materials: [["", "Standard"], ["beskar", BESKAR]].map(([value, label]) => ({ value, label, selected: material === value })),
+        modifications: modificationGroups(ARMOR_MODIFICATIONS, modification, (key) => notForArmor(key, this.#armor)),
+        modified: { reflex: armorModification(this.#armor)?.reflex },
         beskar: material === "beskar" ? { value: beskarReduction } : null,
         groups: Object.entries(WEAPON_GROUPS).map(([value, label]) => ({ value, label, selected: drBypass === value })),
       },

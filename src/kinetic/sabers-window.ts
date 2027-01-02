@@ -5,6 +5,7 @@ import { flankingUsed, saberFlanking } from "../dice/flanking.ts";
 import { opportunities } from "../dice/opportunity.ts";
 import { forceLeft } from "../dice/points.ts";
 import { unlessBusy } from "../sheets/in-turn.ts";
+import { crystalTerms } from "../rules/crystals.ts";
 import { KINETIC_REACH, kineticPoint } from "../rules/kinetic-combat.ts";
 import { redrawAttacks } from "../sheets/attack-buttons.ts";
 import { breakdownHtml, signed } from "../sheets/breakdown.ts";
@@ -15,12 +16,12 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 type Token = TokenDocument.Implementation;
 type Owner = Actor.Implementation;
 
-/** What is picked for a character's sabers on this client. `twice` is the one saber whose attack rolls 2d20 for a Force Point. */
-interface Picks { target: Map<string, string>; flanks: Set<string>; twice: string | null }
+/** What is picked for a character's sabers on this client. `met`: the target is one the saber's crystal is against. `twice` is the one saber whose attack rolls 2d20 for a Force Point. */
+interface Picks { target: Map<string, string>; flanks: Set<string>; met: Set<string>; twice: string | null }
 const picks = new Map<string, Picks>();
 const picksOf = (actor: Owner): Picks => {
   const key = actor.uuid ?? "";
-  if (!picks.has(key)) picks.set(key, { target: new Map(), flanks: new Set(), twice: null });
+  if (!picks.has(key)) picks.set(key, { target: new Map(), flanks: new Set(), met: new Set(), twice: null });
   return picks.get(key)!;
 };
 const NOBODY = "none";
@@ -84,7 +85,8 @@ class SabersWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       const id = token.id ?? "";
       const data = item.system as unknown as WeaponData;
       const flanks = p.flanks.has(id);
-      const attack = s.floatingAttackFor(data, [...saberFlanking(flanks), ...kineticPoint(point)]);
+      const against = crystalTerms(data, "attack").find((m) => m.condition), met = p.met.has(id);
+      const attack = s.floatingAttackFor(data, [...saberFlanking(flanks), ...kineticPoint(point)], met);
       const damage = s.floatingDamageFor(data);
       const squares = movesLeft(token);
       const moves = squares === null ? null : leftText(squares);
@@ -93,7 +95,7 @@ class SabersWindow extends HandlebarsApplicationMixin(ApplicationV2) {
         id, name: item.name, img: item.img, colour: bladeColour(item), away, moves: moves && `${moves.total} ${moves.units}`, tooFar: squares !== null && squares < 0,
         targets: near.map((t) => ({ id: t.id, name: t.name, selected: t === target })), nobody: !target, attacks: target !== null,
         attack: `1d20 ${signed(attack.total).replace(/^([+-])/, "$1 ")}`, attackTooltip: breakdownHtml("Attack", attack), damage: damage.formula, damageTooltip: breakdownHtml("Damage", damage.flat),
-        flanks, twice: p.twice === id,
+        flanks, twice: p.twice === id, against: against ? { label: against.label, value: signed(against.value), condition: against.condition, on: met } : null,
       };
     });
     return {
@@ -109,7 +111,7 @@ class SabersWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       const { saber = "", pick } = dataset;
       const p = picksOf(this.actor);
       if (pick === "target") p.target.set(saber, value);
-      else if (pick === "flanks") p.flanks[checked ? "add" : "delete"](saber);
+      else if (pick === "flanks" || pick === "met") p[pick][checked ? "add" : "delete"](saber);
       else if (pick === "twice") p.twice = checked ? saber : null;
       else return;
       void this.render();
@@ -135,7 +137,7 @@ class SabersWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       const p = picksOf(this.actor);
       for (const { token, item, target } of this.#sabers()) {
         const id = token.id ?? "";
-        if (target) await rollAttack(this.actor, item, { targets: [target], floating: { flanks: p.flanks.has(id), twice: p.twice === id } });
+        if (target) await rollAttack(this.actor, item, { targets: [target], floating: { flanks: p.flanks.has(id), met: p.met.has(id), twice: p.twice === id } });
       }
       picks.delete(this.actor.uuid ?? "");
       redrawAttacks();
@@ -148,9 +150,10 @@ class SabersWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       const it = this.#sabers().find(({ token }) => token.id === id);
       if (!it?.target) return;
       const p = picksOf(this.actor);
-      const made = await rollAttack(this.actor, it.item, { targets: [it.target], opportunity: true, floating: { flanks: p.flanks.has(id ?? ""), twice: p.twice === id } });
+      const made = await rollAttack(this.actor, it.item, { targets: [it.target], opportunity: true, floating: { flanks: p.flanks.has(id ?? ""), met: p.met.has(id ?? ""), twice: p.twice === id } });
       if (made) {
         p.flanks.delete(id ?? "");
+        p.met.delete(id ?? "");
         if (p.twice === id) p.twice = null;
       }
       redrawAttacks();

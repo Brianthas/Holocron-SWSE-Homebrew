@@ -34,8 +34,12 @@
     <div class="field"><label for="{{rootId}}-damage-ability">Damage ability</label>
       <select id="{{rootId}}-damage-ability" data-field="system.damageAbility">{{> abilityOptions play.damageAbility}}</select></div>
     {{#if play.grips}}<div class="field"><span class="l">Hands</span>{{> segment label="Hands" key="grip" action="setGrip" options=play.grips}}</div>{{/if}}
+    {{#if play.blade}}
+    <div class="field"><span class="l">Damage type</span><span>{{play.blade}}, from its crystal</span></div>
+    {{else}}
     <div class="field"><label for="{{rootId}}-damage-type">Damage type</label>
       <select id="{{rootId}}-damage-type" data-field="system.damageType">{{> typeOptions label="This weapon" options=play.types.own}}{{> typeOptions label="Variants" options=play.types.variants}}{{> typeOptions label="Other" options=play.types.other}}</select></div>
+    {{/if}}
     {{#with play.colour}}
     <div class="field"><span class="l">{{label}}</span>
       <span class="swatches">
@@ -47,10 +51,24 @@
     <div class="blade" style="--blade:{{shown}}"></div>
     {{/with}}
     {{#with play.crystal}}
-    <div class="field"><label for="{{@root.rootId}}-crystal">Crystal</label><input id="{{@root.rootId}}-crystal" type="text" data-field="system.crystal.name" value="{{name}}" placeholder="None"></div>
+    <div class="field"><label for="{{@root.rootId}}-attuned">Attuned</label>
+      <div class="checks"><label><input type="checkbox" id="{{@root.rootId}}-attuned" data-field="system.attuned" {{#if @root.play.attuned}}checked{{/if}}> +1 to attack, with any crystal</label></div></div>
+    <div class="field"><label for="{{@root.rootId}}-crystal">Crystal</label>
+      <select id="{{@root.rootId}}-crystal" data-field="system.crystal.key"><option value="{{none}}">None</option>
+        {{#each groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if nothing}}class="nothing"{{/if}} {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+        <optgroup label="Your own"><option value="{{custom.value}}" {{#if custom.selected}}selected{{/if}}>Custom: name it, set its attack and damage</option></optgroup></select>
+      {{#if nothing}}<span class="hint"><span class="does-nothing">(does nothing)</span></span>{{else if hint}}<span class="hint">{{hint}}</span>{{/if}}</div>
+    {{#with own}}
+    <div class="field"><label for="{{@root.rootId}}-crystal-name">Its name</label><input id="{{@root.rootId}}-crystal-name" type="text" data-field="system.crystal.name" value="{{name}}"></div>
     <div class="field"><span class="l">Its bonus</span>
-      <span class="crystal"><label>Attack <input type="number" step="1" id="{{@root.rootId}}-crystal-attack" data-field="system.crystal.attack" value="{{attack}}"></label><label>Damage <input type="number" step="1" id="{{@root.rootId}}-crystal-damage" data-field="system.crystal.damage" value="{{damage}}"></label></span>
-      <span class="hint">Any crystal goes with any blade colour.</span></div>
+      <span class="crystal"><label>Attack <input type="number" step="1" id="{{@root.rootId}}-crystal-attack" data-field="system.crystal.attack" value="{{attack}}"></label><label>Damage <input type="number" step="1" id="{{@root.rootId}}-crystal-damage" data-field="system.crystal.damage" value="{{damage}}"></label></span></div>
+    {{/with}}
+    {{/with}}
+    {{#with play.modification}}
+    <div class="field"><label for="{{@root.rootId}}-modification">Modification</label>
+      <select id="{{@root.rootId}}-modification" data-field="system.modification"><option value="">None</option>
+        {{#each groups}}<optgroup label="{{feat}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}</select>
+      {{#if hint}}<span class="hint">{{hint}}</span>{{/if}}</div>
     {{/with}}
     <div class="field"><span class="l">Carried</span>{{#if play.floating}}<span>Floating, with Kinetic Combat</span>{{else}}{{> segment label="Carried" key="carry" action="setCarry" options=play.carry}}{{/if}}</div>
   </section>
@@ -89,7 +107,7 @@
     <div class="section-head"><h3>The weapon</h3></div>
     <div class="field"><span class="l">Damage</span><span>{{facts.damage}}</span></div>
     <div class="field"><span class="l">Hands</span><span>{{facts.hands}}</span></div>
-    <span class="hint">Ability, damage type, hands and colour are set once a character has it.</span>
+    <span class="hint">Ability, damage type, hands, colour, crystal and modification are set once a character has it.</span>
   </section>
   {{/if}}
 

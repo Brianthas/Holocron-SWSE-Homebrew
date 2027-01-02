@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { canFloat, concentrationDc, crystalTerms, floatingModifiers, kineticPoint, sabersAllowed } from "../src/rules/kinetic-combat.ts";
+import { canFloat, concentrationDc, floatingModifiers, kineticPoint, sabersAllowed } from "../src/rules/kinetic-combat.ts";
 import { handsFree, nextCarry, slotsUsed, type CarriedItem } from "../src/rules/inventory.ts";
 import { untyped } from "../src/rules/modifiers.ts";
 
@@ -21,14 +21,6 @@ describe("Kinetic Combat", () => {
     const focus = pack("feats/weapon-focus").effects[0]!.name;
     const all = [untyped(focus, 1), untyped("Greater Weapon Focus", 1), untyped("Battle Strike", 2), untyped("Full Attack", -5)];
     expect(floatingModifiers(all).map((m) => m.label)).toEqual(["Weapon Focus", "Full Attack"]);
-  });
-
-  it("a crystal adds to the roll it names, under its own name", () => {
-    const crystal = { name: "Ilum crystal", attack: 1, damage: 0 };
-    expect(crystalTerms(crystal, "attack")).toEqual([{ label: "Ilum crystal", value: 1, type: null }]);
-    expect(crystalTerms(crystal, "damage")).toEqual([]);
-    expect(crystalTerms({ name: "", attack: 0, damage: 2 }, "damage")[0]?.label).toBe("Crystal");
-    expect(crystalTerms(undefined, "attack")).toEqual([]);
   });
 
   it("the power's Force Point is +1, and the check to keep it is 10 + the damage", () => {

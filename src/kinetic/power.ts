@@ -5,7 +5,9 @@ import type { Verdict } from "../dice/card-face.ts";
 import { rollPower, type PowerFlag } from "../dice/force.ts";
 import { forceLeft, spendForce } from "../dice/points.ts";
 import { CARRY_LABELS, type Carry } from "../rules/inventory.ts";
-import { concentrationDc, FIRST_MOVE, KINETIC_DC, type Crystal } from "../rules/kinetic-combat.ts";
+import { concentrationDc, FIRST_MOVE, KINETIC_DC } from "../rules/kinetic-combat.ts";
+import { crystalName, crystalOf, type CrystalWeapon } from "../rules/crystals.ts";
+import { weaponModification } from "../rules/modifications.ts";
 import { openSabers } from "./sabers-window.ts";
 import { endKinetic, floatable, kineticOf, raiseSabers, renewMoves, saberLimit, tokenOf } from "./sabers.ts";
 
@@ -25,10 +27,12 @@ const escape = (s: string) => foundry.utils.escapeHTML(s);
 const statsOf = (actor: Owner) => actor.system as CharacterModel;
 const signed = (n: number) => (n < 0 ? `- ${-n}` : `+ ${n}`);
 
-/** "Ilum crystal, +1 attack": what a Lightsaber's crystal adds. */
-export function crystalText(item: Item.Implementation): string {
-  const { name, attack, damage } = (item.system as unknown as { crystal: Crystal }).crystal;
-  return [name || (attack || damage ? "Crystal" : ""), attack && `${signed(attack)} attack`, damage && `${signed(damage)} damage`].filter(Boolean).join(", ");
+/** "Attuned, Ilum crystal, +1 to attack, Superior Damage": what a Lightsaber adds of its own. */
+export function saberText(item: Item.Implementation): string {
+  const weapon = item.system as unknown as CrystalWeapon & { modification: string };
+  const name = crystalName(weapon), listed = crystalOf(weapon), { attack = 0, damage = 0 } = weapon.crystal ?? {};
+  const effect = listed ? [listed.effect || "does nothing"] : name ? [attack && `${signed(attack)} attack`, damage && `${signed(damage)} damage`] : [];
+  return [weapon.attuned && "Attuned", name, ...effect, weaponModification(weapon.modification)?.label].filter(Boolean).join(", ");
 }
 
 /** Kinetic Combat's use with no saber up: the choice of which to raise, then the check. Whether a check was rolled. */
@@ -58,7 +62,7 @@ async function askSabers(actor: Owner): Promise<{ items: string[]; point: boolea
   const sabers = floatable(actor).sort((a, b) => Number(carryOf(b) === "hands") - Number(carryOf(a) === "hands") || a.name.localeCompare(b.name));
   const points = forceLeft(actor);
   const use = statsOf(actor).skillTotals.useTheForce.total;
-  const rows = sabers.map((s, i) => `<label class="pick"><input type="${limit > 1 ? "checkbox" : "radio"}" name="saber" value="${s.id}" ${i < limit ? "checked" : ""}><img src="${escape(s.img ?? "")}" alt=""><span>${escape(s.name)} <span class="hint">${escape([CARRY_LABELS[carryOf(s)], crystalText(s)].filter(Boolean).join(", "))}</span></span></label>`).join("");
+  const rows = sabers.map((s, i) => `<label class="pick"><input type="${limit > 1 ? "checkbox" : "radio"}" name="saber" value="${s.id}" ${i < limit ? "checked" : ""}><img src="${escape(s.img ?? "")}" alt=""><span>${escape(s.name)} <span class="hint">${escape([CARRY_LABELS[carryOf(s)], saberText(s)].filter(Boolean).join(", "))}</span></span></label>`).join("");
   const result = await foundry.applications.api.DialogV2.wait({
     renderOptions: dialogWindow(),
     classes: ["holocron", "hc-table"],

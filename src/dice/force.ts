@@ -18,7 +18,7 @@ import { defenseAgainst } from "./against.ts";
 import { syncBuff, userTarget } from "./buffs.ts";
 import { CRITICAL_TIMES } from "../rules/criticals.ts";
 import { bandDice, bandSize, fortitudeSizeBonus, powerOutcome } from "../rules/power-damage.ts";
-import { total as totalOf, untyped } from "../rules/modifiers.ts";
+import { total as totalOf, untyped, withBonuses, type Breakdown } from "../rules/modifiers.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 import { payPoint } from "./points.ts";
@@ -36,17 +36,22 @@ export function targetLine(power: Item.Implementation, caster: Actor.Implementat
   return applyTechniques((power.system as unknown as PowerData).target, power.name ?? "", techniques);
 }
 
+/** A power with "you as the sole target" (Mantle of the Force, rules/crystals.ts). */
+const ON_SELF = /^self\.?$/i;
+
 /**
  * A Force power's check: the skill the power names (Use the Force for every converted power), with
- * the check dialog's choices. The card lists the DC bands with the highest one the result
+ * the check dialog's choices, and what the character's Lightsaber crystals add to it. The card lists the DC bands with the highest one the result
  * reaches highlighted.
  * Ready copies are marked by hand on the sheet (mockup 1).
  */
-export async function rollPower(actor: Actor.Implementation, power: Item.Implementation, { kinetic, ...options }: { advantage: boolean; other: number; kinetic?: KineticUse }): Promise<ChatMessage.Implementation | null> {
-  const data = power.system as unknown as PowerData;
+export async function rollPower(actor: Actor.Implementation, power: Item.Implementation, { kinetic, ...options }: { advantage: boolean; other: number; using?: Breakdown | undefined; kinetic?: KineticUse }): Promise<ChatMessage.Implementation | null> {
+  const data = power.system as unknown as PowerData, system = actor.system as CharacterModel;
   const skill = (SKILL_KEYS as readonly string[]).includes(data.skill) ? (data.skill as SkillKey) : "useTheForce";
+  const crystals = [...(ON_SELF.test(data.target.trim()) ? system.wieldedBonuses("selfPower") : []), ...(power.name === "Vital Transfer" ? system.wieldedBonuses("vitalTransfer") : [])];
+  const using = withBonuses(options.using ?? system.skillTotals[skill], crystals);
   const { line: target, used: notes } = targetLine(power, actor);
-  const message = await rollCheck(actor, skill, options, (total) => {
+  const message = await rollCheck(actor, skill, { ...options, using }, (total) => {
     const { html, reached } = powerBands(power, total, { target, notes });
     const targets = judgeTargets(power.name ?? "", total, actor);
     const aimed = POWER_BUFFS[power.name ?? ""]?.against ? userTarget(actor) : null;

@@ -28,7 +28,9 @@ import { CRITICAL_TIMES, criticalTimes, type Critical } from "../../rules/critic
 import { attackPenalties, cannotReact, conditionsOf, dexterityDenied, SCORE_ZERO, stopped } from "../../rules/conditions.ts";
 import { speeds, type Speed } from "../../rules/speed.ts";
 import { bestTerm, highest, reflexTerm, standIn, type ScopedSwap, type Term } from "../../rules/swaps.ts";
-import { crystalTerms, floatingModifiers, type Crystal } from "../../rules/kinetic-combat.ts";
+import { attunedTerm, crystalDamage, crystalTerms, wieldedBonuses, type Crystal, type WieldedUse } from "../../rules/crystals.ts";
+import { floatingModifiers } from "../../rules/kinetic-combat.ts";
+import { armorModification, armorModifiers, modificationTerms } from "../../rules/modifications.ts";
 import { UNARMED_ID, unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
 
 /**
@@ -36,7 +38,11 @@ import { UNARMED_ID, unarmedDie, unarmedWeapon } from "../../rules/unarmed.ts";
  * `unarmed`: the unarmed attack, which takes `*.unarmed` changes too. `natural`: a bite, a claw or
  * another natural weapon (rules/npc.ts).
  */
-export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; natural?: string; slot?: SlotSize; carry?: Carry; double?: boolean; reducesDual?: boolean; crystal?: Crystal }
+export interface WeaponData extends WieldedWeapon { damage: string; damageTwoHanded?: string; unarmed?: boolean; natural?: string; slot?: SlotSize; carry?: Carry; double?: boolean; reducesDual?: boolean; crystal?: Crystal; attuned?: boolean; modification?: string }
+
+/** What a weapon adds to its own attack or damage: its modification, being attuned to it, and its crystal. A floating saber's count too. */
+const ownTerms = (weapon: WeaponData, roll: "attack" | "damage"): Modifier[] =>
+  [...modificationTerms(weapon.modification, roll), ...(roll === "attack" ? attunedTerm(weapon) : []), ...crystalTerms(weapon, roll)];
 
 const fields = foundry.data.fields;
 const int = (initial: number, min?: number) =>
@@ -448,21 +454,22 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   /** With what the character's own conditions take off. `extra`: terms the attack adds for itself, a Force power's band (dice/strike.ts). `opportunity`: an Attack of Opportunity. */
   attackFor(weapon: WeaponData, extra: readonly Modifier[] = [], opportunity = false): Breakdown {
     if (weapon.carry === "floating") return this.floatingAttackFor(weapon);
-    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon.category, handsFor(weapon)), ...this.shotoFocus(weapon), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.abilitiesFor(weapon).attack), bonuses: [...this.proficiencyPenalty(weapon), ...this.weaponModifiers("attack", weapon, opportunity), ...attackPenalties(this.conditions, weapon.category, handsFor(weapon)), ...this.shotoFocus(weapon), ...ownTerms(weapon, "attack"), ...extra] });
   }
 
   /**
    * The attack of a Lightsaber floating with Kinetic Combat: base attack bonus and the ability Use the Force
-   * uses, with the saber's own bonus, the few modifiers that count (rules/kinetic-combat.ts) and the
-   * character's penalties. `extra`: Flanking, and the power's Force Point.
+   * uses, with the saber's own bonuses, the few modifiers that count (rules/kinetic-combat.ts) and the
+   * character's penalties. `extra`: Flanking, and the power's Force Point. `met`: the target is one its crystal's bonus is against.
    */
-  floatingAttackFor(weapon: WeaponData, extra: readonly Modifier[] = []): Breakdown {
-    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.skillAbilities.useTheForce), bonuses: [...this.proficiencyPenalty(weapon), ...floatingModifiers(this.weaponModifiers("attack", weapon)), ...attackPenalties(this.conditions, weapon.category, 0), ...crystalTerms(weapon.crystal, "attack"), ...extra] });
+  floatingAttackFor(weapon: WeaponData, extra: readonly Modifier[] = [], met = false): Breakdown {
+    const own = ownTerms(weapon, "attack").map((m) => (met ? { ...m, condition: null } : m));
+    return weaponAttack({ bab: this.bab, ability: this.abilityTerm(this.skillAbilities.useTheForce), bonuses: [...this.proficiencyPenalty(weapon), ...floatingModifiers(this.weaponModifiers("attack", weapon)), ...attackPenalties(this.conditions, weapon.category, 0), ...own, ...extra] });
   }
 
-  /** Its damage: the weapon's dice, half heroic level, the same ability and the saber's own bonus. */
+  /** Its damage: the weapon's dice, half heroic level, the same ability and the saber's own bonuses. */
   floatingDamageFor(weapon: WeaponData): Damage {
-    return weaponDamage({ dice: weapon.damage, ability: this.abilityTerm(this.skillAbilities.useTheForce), heroicLevel: this.heroicLevel, bonuses: crystalTerms(weapon.crystal, "damage") });
+    return weaponDamage({ dice: crystalDamage(weapon, weapon.damage), ability: this.abilityTerm(this.skillAbilities.useTheForce), heroicLevel: this.heroicLevel, bonuses: ownTerms(weapon, "damage") });
   }
 
   /** The level half of which goes on this weapon's damage, and what the term is called. */
@@ -478,11 +485,11 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const { level, label } = this.damageLevel(weapon);
     const always = this.weaponExtraDice(weapon, extra.opportunity).filter((d) => !d.condition).map((d) => d.value);
     return weaponDamage({
-      dice: (twoHanded && weapon.hands === "either" && weapon.damageTwoHanded) || weapon.damage,
+      dice: crystalDamage(weapon, (twoHanded && weapon.hands === "either" && weapon.damageTwoHanded) || weapon.damage),
       ability: this.abilityTerm(damage),
       heroicLevel: level,
       levelLabel: label,
-      bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...crystalTerms(weapon.crystal, "damage"), ...(extra.bonuses ?? [])],
+      bonuses: [...this.weaponModifiers("damage", weapon, extra.opportunity), ...ownTerms(weapon, "damage"), ...(extra.bonuses ?? [])],
       extraDice: always.reduce<number>((n, v) => (typeof v === "number" ? n + v : n), extra.dice ?? 0),
       fixedDice: always.filter((v) => typeof v === "string"),
       doubled,
@@ -494,7 +501,29 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.prepareBuild();
     // Effects in the "derived" phase read the scores and levels above and add labelled bonuses.
     this.parent.applyActiveEffects("derived");
+    this.addGear();
     this.prepareStatistics();
+  }
+
+  /** What the crystals of the Lightsabers this character wields give one use of them (rules/crystals.ts). */
+  wieldedBonuses(use: WieldedUse): Modifier[] {
+    const weapons = this.parent.items.filter((i) => i.type === "weapon").map((i) => i.system as unknown as WeaponData);
+    return wieldedBonuses(weapons, use, this.darkSide.value === 0 && !this.darkSide.fallen);
+  }
+
+  /** The suit of armor that counts, when several are worn. */
+  private get wornArmor(): Item.Implementation | undefined {
+    return this.parent.items.find((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true) as Item.Implementation | undefined;
+  }
+
+  /** Adds what crystals and worn armor's modification give a Defense, a skill or speed. Armor's needs Armor Proficiency, as its effects do. */
+  private addGear(): void {
+    const worn = this.armorProficient ? this.wornArmor : undefined;
+    const given: [string, Modifier][] = [
+      ...(["defense.will", "skill.treatInjury"] as const).flatMap((key) => this.wieldedBonuses(key).map((m): [string, Modifier] => [key, m])),
+      ...(worn ? armorModifiers(worn.system as unknown as ArmorFields) : []),
+    ];
+    for (const [key, modifier] of given) (this.modifiers[key] ??= []).push(modifier);
   }
 
   /** A statistic's finished total. An NPC's typed number stands over it (data/actor/npc.ts). */
@@ -634,7 +663,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
     // One suit of armor counts. The sheet's Worn button takes the others off; two can still arrive worn.
     const suits = items.filter((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
-    const worn = suits[0];
+    const worn = this.wornArmor;
     if (suits.length > 1) this.problems.push(`${suits.map((s) => s.name).join(", ")} are all worn; one suit of armor counts (${worn?.name}).`);
     const traitNames = ((items.find((i) => i.type === "species")?.system as { traits?: { name: string }[] } | undefined)?.traits ?? []).map((t) => t.name);
     // The Taung's trait, 1 more on what the armor gives (rulings.md, Talent trees), and lost with it while denied the Dexterity bonus.
@@ -643,7 +672,9 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const armor = worn && this.armorProficient ? (() => {
       const r = (worn.system as { reflex: { ability: string; flat: number } }).reflex;
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
-      return { name: training ? `${worn.name} and Armor Training` : worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod + training } : null, flat: r.flat + training };
+      const given = armorModification(worn.system as unknown as ArmorFields), more = training + (given?.reflex ?? 0);
+      const name = new Intl.ListFormat("en", { type: "conjunction" }).format([worn.name, ...(given?.reflex ? [given.label] : []), ...(training ? ["Armor Training"] : [])]);
+      return { name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod + more } : null, flat: r.flat + more };
     })() : null;
     this.damageReductions = reductionsOf([
       ...(worn && this.armorProficient ? armorReductions(worn.name ?? "Armor", worn.system as unknown as ArmorFields) : []),

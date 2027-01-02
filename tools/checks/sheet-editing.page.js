@@ -55,7 +55,9 @@ try {
 
   const saber = actor.items.getName("Lightsaber").sheet;
   await saber.render({ force: true });
-  if (!saber.element.querySelector('[id$="-crystal-attack"]')) { saber.element.querySelector('[data-action="toggleMode"]')?.click(); await until(() => saber.element.querySelector('[id$="-crystal-attack"]')); }
+  if (!saber.element.querySelector('[id$="-crystal"]')) { saber.element.querySelector('[data-action="toggleMode"]')?.click(); await until(() => saber.element.querySelector('[id$="-crystal"]')); }
+  await actor.items.getName("Lightsaber").update({ "system.crystal.key": "custom" });
+  await until(() => saber.element.querySelector('[id$="-crystal-attack"]'));
   const crystal = await typeThrough(() => saber.element.querySelector('[id$="-crystal-attack"]'), "2", () => actor.items.getName("Lightsaber").update({ "system.crystal.name": "Probe" }), () => actor.items.getName("Lightsaber")._source.system.crystal.attack);
   check("item window: a crystal's attack half typed is too", kept(crystal, "2"), crystal);
   await saber.close({ animate: false });

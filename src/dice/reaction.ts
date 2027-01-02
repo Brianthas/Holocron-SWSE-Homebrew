@@ -2,6 +2,7 @@ import type { CharacterModel } from "../data/actor/character.ts";
 import { FLAT_FOOTED } from "../config/conditions.ts";
 import { cannotReact, conditionsOf } from "../rules/conditions.ts";
 import { duelingPenalty, negates, type ReactionKind } from "../rules/dueling.ts";
+import { withBonuses, type Breakdown } from "../rules/modifiers.ts";
 import { rollAttack, totalAgainst, type AttackFlag, type AttackTarget } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 import { landed } from "./dice3d.ts";
@@ -104,6 +105,12 @@ export async function onReactionMessage(message: ChatMessage.Implementation): Pr
   }
 }
 
+/** Use the Force to Block or Deflect, with what the crystals of this character's Lightsabers add (rules/crystals.ts). */
+function reactionSkill(actor: Actor.Implementation, kind: ReactionKind): Breakdown {
+  const system = actor.system as CharacterModel;
+  return withBonuses(system.skillTotals.useTheForce, system.wieldedBonuses(kind === "Block" ? "block" : "deflect"));
+}
+
 async function prompt(message: ChatMessage.Implementation, flag: AttackFlag, target: AttackTarget, actor: Actor.Implementation): Promise<void> {
   const kind = flag.reaction!;
   const key = promptKey(message.id ?? "", target.uuid);
@@ -111,14 +118,14 @@ async function prompt(message: ChatMessage.Implementation, flag: AttackFlag, tar
   const uses = usesOf(actor);
   const penalty = duelingPenalty(uses, shiiCho);
   const dc = totalAgainst(flag, target);
-  const utf = (actor.system as CharacterModel).skillTotals.useTheForce.total;
+  const utf = reactionSkill(actor, kind).total;
   const attacker = message.speakerActor?.name ?? message.speaker.alias ?? "Attacker";
   const signed = (n: number) => (n < 0 ? `${n}` : `+${n}`);
   const escape = (s: string) => foundry.utils.escapeHTML(s);
   const content = `
     <div class="hc-reaction">
       <p>${escape(attacker)}'s ${escape(flag.weapon)}: attack <b>${dc}</b> against ${escape(target.name)}.${target.outcome === "miss" ? " It missed, and still deals half damage." : ""}</p>
-      <p>${kind}: Use the Force <b>${signed(utf)}</b>${penalty ? ` <span class="penalty">-${penalty}</span>` : ""} against DC <b>${dc}</b>.</p>
+      <p>${kind}: Use the Force <b>${signed(utf)}</b>${penalty ? ` <span class="penalty">-${penalty}</span>` : ""}${flag.block ? ` <span class="penalty">${flag.block.value}</span> (${escape(flag.block.label)})` : ""} against DC <b>${dc}</b>.</p>
       <p class="hint">Uses since your last turn: ${uses}${shiiCho ? " (Shii-Cho: -2 each)" : ""}. Success negates the attack: no damage.${hasTalent(actor, "Soresu") ? " Soresu: a failed check is rerolled." : ""}</p>
       <p class="hint">Only ${escape(actor.name)}'s owners and the GM see this.</p>
     </div>`;
@@ -150,7 +157,8 @@ export async function react(message: ChatMessage.Implementation, flag: AttackFla
   const penalty = duelingPenalty(uses, shiiCho);
   const dc = totalAgainst(flag, target);
   const card = await rollCheck(actor, "useTheForce", {
-    terms: penalty ? [{ label: `Dueling Stance, used ${uses} ${uses === 1 ? "time" : "times"}${shiiCho ? " (Shii-Cho)" : ""}`, value: -penalty }] : [],
+    using: reactionSkill(actor, kind),
+    terms: [...(penalty ? [{ label: `Dueling Stance, used ${uses} ${uses === 1 ? "time" : "times"}${shiiCho ? " (Shii-Cho)" : ""}`, value: -penalty }] : []), ...(flag.block ? [flag.block] : [])],
   }, (total) => ({
     title: `Dueling Stance: ${kind}`, tags: ["Reaction"], extra: "", flavor: `Dueling Stance: ${kind}`,
     flags: { reaction: { attackId, target: target.uuid, kind, dc, success: negates(total, dc), soresuUsed: false } satisfies ReactionFlag },

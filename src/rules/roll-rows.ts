@@ -11,9 +11,9 @@ import { total, type Breakdown, type Modifier } from "./modifiers.ts";
 export interface RollRow extends Modifier { id: string; on: boolean; added?: true }
 /**
  * Dice of a damage roll. `base` are the weapon's own, which cannot be switched off; `sized` are more of their size. `copies`: how many times the
- * talent that gives them was taken, all on one row.
+ * talent that gives them was taken, all on one row. `critical`: rolled on a critical alone and added after the multiplier, a crystal's (rules/crystals.ts).
  */
-export interface DiceRow { id: string; label: string; dice: string; on: boolean; condition?: string; copies?: number; base?: true; sized?: true; added?: true }
+export interface DiceRow { id: string; label: string; dice: string; on: boolean; condition?: string; copies?: number; base?: true; sized?: true; added?: true; critical?: true }
 export interface DamageRows { dice: DiceRow[]; flat: RollRow[] }
 
 const numbered = () => {
@@ -52,24 +52,24 @@ export function beaten(rows: readonly RollRow[]): Set<string> {
 /**
  * A weapon's damage as rows: its own dice, then `extra` dice by what gives them, of the weapon's size or
  * their own, then `more`: a power's or another weapon's dice. `damage` already counts the extra dice with no
- * condition; one with a condition starts off, for the player to judge. A talent taken more than once is one
+ * condition; one with a condition starts off, for the player to judge, unless that is a critical, which the card knows. A talent taken more than once is one
  * row (rulings.md, Attacks).
  */
 export function damageRows(
-  damage: Damage, weapon: string, extra: readonly { label: string; value: number | string; condition?: string }[] = [], more: readonly { label: string; dice: string }[] = [],
+  damage: Damage, weapon: string, extra: readonly { label: string; value: number | string; condition?: string; critical?: true }[] = [], more: readonly { label: string; dice: string }[] = [],
 ): DamageRows {
   const id = numbered();
   const faces = /\d+d(\d+)/.exec(damage.dice)?.[1] ?? damage.faces ?? "1";
   // Damage typed over is one set of dice, whatever it was made of (rules/npc.ts, typedDamage).
   const given = damage.own === undefined ? extra.filter((e) => e.condition) : extra;
   const fewer = given.reduce((n, e) => (typeof e.value === "number" && e.value < 0 ? n + e.value : n), 0);
-  const joined = new Map<string, { label: string; condition?: string | undefined; n: number; faces: string; copies: number; sized: boolean }>();
-  for (const { label, value, condition } of given) {
+  const joined = new Map<string, { label: string; condition?: string | undefined; n: number; faces: string; copies: number; sized: boolean; critical: boolean }>();
+  for (const { label, value, condition, critical = false } of given) {
     const [n, size] = typeof value === "number" ? [value, null] : value.split("d");
     if (Number(n) < 0) continue;
     const key = [label, condition, size].join("|"), row = joined.get(key);
     if (row) Object.assign(row, { n: row.n + Number(n), copies: row.copies + 1 });
-    else joined.set(key, { label, condition, n: Number(n), faces: size ?? faces, copies: 1, sized: !size });
+    else joined.set(key, { label, condition, n: Number(n), faces: size ?? faces, copies: 1, sized: !size, critical });
   }
   // Typed damage with no dice has its number in the place of the dice, and a flat total of 0.
   const flat = damage.flat.total === total(damage.flat.applied).total ? rowsOf(damage.flat) : [];
@@ -77,7 +77,7 @@ export function damageRows(
     dice: [
       { id: id(weapon), label: weapon, dice: damage.own === undefined ? damage.dice : addDice(damage.own, fewer), on: true, base: true },
       ...[...joined.values()].map((e): DiceRow => ({
-        id: id(e.label), label: e.label, dice: `${e.n}d${e.faces}`, on: !e.condition, ...(e.condition ? { condition: e.condition } : {}), ...(e.copies > 1 ? { copies: e.copies } : {}), ...(e.sized ? { sized: true } : {}),
+        id: id(e.label), label: e.label, dice: `${e.n}d${e.faces}`, on: !e.condition || e.critical, ...(e.condition ? { condition: e.condition } : {}), ...(e.copies > 1 ? { copies: e.copies } : {}), ...(e.sized ? { sized: true } : {}), ...(e.critical ? { critical: true } : {}),
       })),
       ...more.map((m): DiceRow => ({ id: id(m.label), label: m.label, dice: m.dice, on: true })),
     ],
@@ -85,12 +85,12 @@ export function damageRows(
   };
 }
 
-/** The damage roll of the rows that are on: its formula, and the flat part. */
+/** The damage roll of the rows that are on: its formula, without the dice only a critical adds, and the flat part. */
 export function damageOf({ dice, flat }: DamageRows): { formula: string; flat: Breakdown } {
   const sum = rowTotal(flat);
   const numbers = sum.applied.filter((m) => m.value !== 0).map((m) => (m.value > 0 ? ` + ${m.value}` : ` - ${-m.value}`)).join("");
   const base = dice.find((d) => d.base)?.dice ?? "0";
-  return { formula: dice.filter((d) => d.on && !d.base).map((d) => d.dice).reduce(withDice, `${base}${numbers}`), flat: sum };
+  return { formula: dice.filter((d) => d.on && !d.base && !d.critical).map((d) => d.dice).reduce(withDice, `${base}${numbers}`), flat: sum };
 }
 
 /** The rows of an unarmed critical with Tae-Jitsu Training: the attack's own dice one step larger. */

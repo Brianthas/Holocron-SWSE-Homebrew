@@ -6,7 +6,8 @@
       <select id="{{rootId}}-reflex" data-field="system.reflex.ability"><option value="">A number</option>{{#each edit.abilities}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
       <span class="hint">Takes the place of the Dexterity modifier while worn.</span></div>
     {{#if edit.flat}}
-    <div class="field"><label for="{{rootId}}-flat">Number</label><input id="{{rootId}}-flat" type="text" inputmode="numeric" data-field="system.reflex.flat" value="{{edit.flat.value}}"></div>
+    <div class="field"><label for="{{rootId}}-flat">Number</label><input id="{{rootId}}-flat" type="text" inputmode="numeric" data-field="system.reflex.flat" value="{{edit.flat.value}}">
+      {{#if edit.modified.reflex}}<span class="hint">Its modification adds {{edit.modified.reflex}} to this.</span>{{/if}}</div>
     {{/if}}
     <div class="field"><label for="{{rootId}}-dr">Damage Reduction</label><input id="{{rootId}}-dr" type="text" inputmode="numeric" data-field="system.damageReduction" value="{{edit.damageReduction}}"></div>
     <div class="field"><label for="{{rootId}}-bypass">Not against</label>
@@ -18,6 +19,9 @@
     <div class="field"><label for="{{rootId}}-beskar">Beskar'gam DR</label><input id="{{rootId}}-beskar" type="text" inputmode="numeric" data-field="system.beskarReduction" value="{{edit.beskar.value}}">
       <span class="hint">Against all damage, lightsabers included.</span></div>
     {{/if}}
+    <div class="field"><label for="{{rootId}}-modification">Modification</label>
+      <select id="{{rootId}}-modification" data-field="system.modification"><option value="">None</option>
+        {{#each edit.modifications}}<optgroup label="{{feat}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}</select></div>
     <div class="field"><label for="{{rootId}}-speed">Speed penalty</label><input id="{{rootId}}-speed" type="text" inputmode="numeric" data-field="system.speedPenalty" value="{{edit.speedPenalty}}">
       <span class="hint">In feet.</span></div>
     <div class="field"><label for="{{rootId}}-check">Check penalty</label><input id="{{rootId}}-check" type="text" inputmode="numeric" data-field="system.armorCheckPenalty" value="{{edit.armorCheckPenalty}}"></div>

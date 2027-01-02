@@ -9,7 +9,8 @@ import { OTHER_ABILITIES } from "../rules/attacks.ts";
 import { FX_PRESETS, pictureColour } from "../rules/blades.ts";
 import { NATURAL_WEAPONS, naturalDice } from "../rules/npc.ts";
 import { CARRY_LABELS, CARRY_STATES, handsFor, handsFree, SLOT_LABELS, type Carry, type CarriedItem, type Grip, type SlotSize, type WeaponHands } from "../rules/inventory.ts";
-import type { Crystal } from "../rules/kinetic-combat.ts";
+import { CRYSTAL_GROUPS, CRYSTAL_KEYS, CRYSTALS, CUSTOM, crystalKey, crystalOf, crystalType, NO_CRYSTAL, type Crystal, type CrystalEntry } from "../rules/crystals.ts";
+import { modificationGroups, WEAPON_MODIFICATIONS, weaponModification } from "../rules/modifications.ts";
 import type { Breakdown } from "../rules/modifiers.ts";
 import { attackButton, damageButton } from "./attack-buttons.ts";
 import { breakdownHtml, signed } from "./breakdown.ts";
@@ -23,10 +24,24 @@ const HANDS_LABELS: Record<WeaponHands, string> = { one: "One", two: "Two", eith
 interface WeaponFields extends WeaponData, CarriedItem {
   description: string; category: "melee" | "ranged"; damageTwoHanded: string; damageTypes: string[]; damageType: string;
   slot: SlotSize; carry: Carry; hands: WeaponHands; grip: Grip; thrown: boolean; halfOnMiss: boolean; halfAtFive: boolean; burst: number; area: boolean; double: boolean; reducesDual: boolean; attackAbility: string; damageAbility: string;
-  fx: { color: string | null }; crystal: Crystal; natural: string; count: number;
+  fx: { color: string | null }; crystal: Crystal; attuned: boolean; modification: string; natural: string; count: number;
 }
 
-interface Option { value: string; label: string; selected: boolean; disabled?: boolean }
+interface Option { value: string; label: string; selected: boolean; disabled?: boolean; nothing?: boolean }
+
+/** A Lightsaber's Crystal control: the list, what the one it has does, and a Custom one's own boxes. */
+function crystalContext(w: WeaponFields) {
+  const key = crystalKey(w), entry = crystalOf(w);
+  const option = (k: keyof typeof CRYSTALS): Option => {
+    const e: CrystalEntry = CRYSTALS[k];
+    return { value: k, label: `${e.label}${e.nothing ? " (does nothing)" : `: ${e.effect}`}`, selected: k === key, nothing: e.nothing === true };
+  };
+  return {
+    none: NO_CRYSTAL, custom: { value: CUSTOM, selected: key === CUSTOM }, own: key === CUSTOM ? w.crystal : null,
+    groups: Object.entries(CRYSTAL_GROUPS).map(([group, label]) => ({ label, options: CRYSTAL_KEYS.filter((k) => CRYSTALS[k].group === group).map(option) })),
+    nothing: entry?.nothing === true, hint: entry && !entry.nothing ? [`${entry.effect.replace(/^./, (c) => c.toUpperCase())}.`, entry.note].filter(Boolean).join(" ") : "",
+  };
+}
 
 /** A total's terms on one line, each value before its source: "+7 (Base attack bonus), +4 (STR x2 (2))". */
 const termsLine = (b: Breakdown): string => b.applied.filter((m) => m.value !== 0).map((m) => `${signed(m.value)} (${m.label})`).join(", ");
@@ -120,7 +135,9 @@ export class WeaponSheet extends HolocronItemSheet {
         label: kind === "saberColor" ? "Blade colour" : "Bolt colour", hint: kind === "saberColor" ? "The colour of its picture." : "For attack animations, which are not built yet.", inherited, shown: colour || inherited, own: Boolean(colour),
         presets: FX_PRESETS.map(([hex, name]) => ({ hex, name, on: hex === colour })),
       } : null,
-      crystal: w.group === "lightsabers" ? w.crystal : null,
+      crystal: w.group === "lightsabers" ? crystalContext(w) : null, attuned: w.attuned, blade: crystalType(w),
+      // A natural weapon is no device.
+      modification: w.natural ? null : { groups: modificationGroups(WEAPON_MODIFICATIONS, w.modification), hint: weaponModification(w.modification)?.note ?? "" },
       floating: w.carry === "floating",
       carry: CARRY_STATES.map((value) => ({ value, label: CARRY_LABELS[value], on: w.carry === value })),
     };

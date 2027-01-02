@@ -6,7 +6,9 @@ import { SIZES, type SizeKey } from "../../config/sizes.ts";
 import { WEAPON_GROUP_KEYS } from "../../config/weapons.ts";
 import { OTHER_ABILITIES } from "../../rules/attacks.ts";
 import { bladePicture } from "../../rules/blades.ts";
+import { CRYSTAL_KEYS, CUSTOM, NO_CRYSTAL } from "../../rules/crystals.ts";
 import { CARRY_STATES, SLOT_SIZES, WEAPON_HANDS } from "../../rules/inventory.ts";
+import { ARMOR_MODIFICATIONS, WEAPON_MODIFICATIONS } from "../../rules/modifications.ts";
 import { NATURAL_KEYS, naturalDice } from "../../rules/npc.ts";
 import { PERS } from "../../rules/uses.ts";
 
@@ -221,8 +223,17 @@ function weaponSchema() {
     reducesDual: new fields.BooleanField({ initial: false }),
     /** Its own blade or bolt colour, one per weapon ("No dual/multi-colour lightsaber crystals", episode-vii). Unset: the character's. */
     fx: new fields.SchemaField({ color: new fields.ColorField({ nullable: true, initial: null }) }),
-    /** A Lightsaber's crystal: its name and what it adds, whatever the blade's colour. */
-    crystal: new fields.SchemaField({ name: text(), attack: whole(), damage: whole() }),
+    /**
+     * A Lightsaber's crystal, whatever the blade's colour (rules/crystals.ts). The name and the two numbers are a Custom one's; `key`
+     * blank is a weapon from before the list, which is Custom when it has them.
+     */
+    crystal: new fields.SchemaField({
+      key: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", NO_CRYSTAL, CUSTOM, ...CRYSTAL_KEYS] }), name: text(), attack: whole(), damage: whole(),
+    }),
+    /** Its wielder is attuned to this Lightsaber: +1 to attack, whatever its crystal (rulings.md, Equipment). */
+    attuned: new fields.BooleanField({ initial: false }),
+    /** What Tech Specialist or Superior Tech did to it (rules/modifications.ts). */
+    modification: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(WEAPON_MODIFICATIONS)] }),
     /** The character's unarmed attack, which the sheet builds and never stores (src/dice/unarmed.ts). */
     unarmed: new fields.BooleanField({ initial: false }),
     /** A beast's natural weapon (rules/npc.ts), whose dice go by its size; "other" for one with dice of its own, blank for a made weapon. */
@@ -275,6 +286,8 @@ function armorSchema() {
     /** "beskar" for Beskar'gam, which gives `beskarReduction` against all damage (episode-vii, Armor: the Beskar Upgrade column). */
     material: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", "beskar"] }),
     beskarReduction: int(2, 0),
+    /** What Tech Specialist or Superior Tech did to it (rules/modifications.ts). */
+    modification: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...Object.keys(ARMOR_MODIFICATIONS)] }),
     speedPenalty: int(5, 0),
     armorCheckPenalty: int(2, 0),
     worn: new fields.BooleanField({ initial: false }),

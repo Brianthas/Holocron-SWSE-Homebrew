@@ -1,4 +1,6 @@
 import { POWER_STRIKES, strikeBand } from "../config/power-strikes.ts";
+import type { WeaponData } from "../data/actor/character.ts";
+import { crystalDamage } from "../rules/crystals.ts";
 import type { Band } from "../rules/force.ts";
 import { rollAttack, type StrikeFlag } from "./attack.ts";
 import type { PowerFlag } from "./force.ts";
@@ -65,7 +67,7 @@ export async function strikeFromPower(message: ChatMessage.Implementation, weapo
   const other = strike.otherSaber ? sabersInHands(actor).find((i) => i.id !== weapon.id) ?? weapon : undefined;
   const spec: StrikeFlag = {
     power: flag.name, keepHigher: strike.keepHigher === true, attack: band.attack ?? 0, attackType: strike.attackType ?? null,
-    damage: band.damage ?? 0, dice: band.dice ?? 0, otherDice: other ? (other.system as { damage?: string }).damage ?? null : null,
+    damage: band.damage ?? 0, dice: band.dice ?? 0, otherDice: other ? crystalDamage(other.system as WeaponData, (other.system as WeaponData).damage) : null,
     halfOnMiss: strike.halfOnMiss === true, ...(band.critical ? { critical: band.critical } : {}),
   };
   const attack = await rollAttack(actor, weapon, { strike: spec, opportunity: strike.opportunity === true });

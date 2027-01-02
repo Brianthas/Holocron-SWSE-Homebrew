@@ -58,4 +58,8 @@ export function versus(b: Breakdown, creature: string): Breakdown {
   return total([...b.applied, ...b.suppressed, ...b.situational].map((m) => (m.against?.includes(creature) ? { ...m, condition: null } : m)));
 }
 
+/** A breakdown with more bonuses in it, stacked by type with the ones it has. */
+export const withBonuses = (b: Breakdown, more: readonly Modifier[]): Breakdown =>
+  (more.length ? { ...b, ...total([...b.applied, ...b.suppressed, ...b.situational, ...more]) } : b);
+
 export const untyped = (label: string, value: number): Modifier => ({ label, value, type: null });
