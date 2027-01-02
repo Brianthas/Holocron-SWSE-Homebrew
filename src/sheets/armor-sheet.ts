@@ -1,13 +1,13 @@
 import { ABILITIES, ABILITY_NAMES } from "../config/abilities.ts";
 import { WEAPON_GROUPS } from "../config/weapons.ts";
-import type { ArmorFields } from "../rules/armor.ts";
+import { BESKAR, type ArmorFields } from "../rules/armor.ts";
 import { armorInfo } from "./armor-info.ts";
 import { ChangesSheet } from "./changes-sheet.ts";
 import { ITEM_TEMPLATES } from "./item-sheet.ts";
 
 /** The fields that hold a whole number, by the name a warning gives them. */
 const NUMBERS: Record<string, string> = {
-  "system.reflex.flat": "The Reflex number", "system.damageReduction": "Damage Reduction", "system.speedPenalty": "The speed penalty", "system.armorCheckPenalty": "The check penalty",
+  "system.reflex.flat": "The Reflex number", "system.damageReduction": "Damage Reduction", "system.beskarReduction": "Beskar'gam's Damage Reduction", "system.speedPenalty": "The speed penalty", "system.armorCheckPenalty": "The check penalty",
 };
 
 /** Armor's window (mockup 4): what its row on the Inventory tab shows, and an edit view of its fields and bonuses. */
@@ -22,16 +22,18 @@ export class ArmorSheet extends ChangesSheet {
   }
 
   protected override tags(): string[] {
-    return ["Armor", ...(this.owner ? [this.#armor.worn ? "Worn" : "Not worn"] : [])];
+    return ["Armor", ...(this.#armor.material === "beskar" ? [BESKAR] : []), ...(this.owner ? [this.#armor.worn ? "Worn" : "Not worn"] : [])];
   }
 
   override async _prepareContext(options: never) {
     const context = await super._prepareContext(options);
-    const { reflex, damageReduction, drBypass, speedPenalty, armorCheckPenalty } = this.#armor;
+    const { reflex, damageReduction, drBypass, material, beskarReduction, speedPenalty, armorCheckPenalty } = this.#armor;
     return Object.assign(context, this.editing ? {
       edit: {
         flat: reflex.ability ? null : { value: reflex.flat }, damageReduction, speedPenalty, armorCheckPenalty, changes: this.changesContext(null),
         abilities: ABILITIES.map((a) => ({ value: a, label: `${ABILITY_NAMES[a]} modifier`, selected: reflex.ability === a })),
+        materials: [["", "Standard"], ["beskar", BESKAR]].map(([value, label]) => ({ value, label, selected: material === value })),
+        beskar: material === "beskar" ? { value: beskarReduction } : null,
         groups: Object.entries(WEAPON_GROUPS).map(([value, label]) => ({ value, label, selected: drBypass === value })),
       },
     } : { info: await armorInfo(this.item as Item.Implementation, this.owner) });

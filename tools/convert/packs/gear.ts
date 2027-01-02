@@ -271,11 +271,12 @@ export function convertArmor(report: Report): OutputDoc[] {
     const strength = /\+(\d+) Strength Score/.exec(row.special);
     if (strength) changes.push(bonus("ability.str", Number(strength[1])));
     if (Number(doc.system["strengthBonus"] ?? 0) !== Number(strength?.[1] ?? 0)) fail(`strength: fork ${String(doc.system["strengthBonus"])}, table "${row.special}"`);
-    report.note("Beskar upgrade not modelled (Mandalorians only, episode-vii, Armor)", `${doc.name}: ${row.beskar}`);
+    const beskar = /^Damage Reduction ([0-9]+)[/]-$/.exec(row.beskar);
+    if (!beskar) fail(`Beskar upgrade "${row.beskar}" is not a Damage Reduction against everything`);
 
     const { html, sourceBook } = describe(doc, "", report, PACK);
     const seed = `${PACK}:${slugify(doc.name)}`;
-    const item = itemDoc(seed, doc.name, "armor", { description: html, reflex, damageReduction, drBypass, speedPenalty, armorCheckPenalty, worn: false }, doc, { sourceBook });
+    const item = itemDoc(seed, doc.name, "armor", { description: html, reflex, damageReduction, drBypass, material: "", beskarReduction: Number(beskar?.[1]), speedPenalty, armorCheckPenalty, worn: false }, doc, { sourceBook });
     attachEffect(item, seed, changes);
     out.push(item);
   }

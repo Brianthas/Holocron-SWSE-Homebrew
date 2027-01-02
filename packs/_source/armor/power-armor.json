@@ -12,6 +12,8 @@
     },
     "damageReduction": 0,
     "drBypass": "",
+    "material": "",
+    "beskarReduction": 2,
     "speedPenalty": 5,
     "armorCheckPenalty": 2,
     "worn": false

@@ -164,6 +164,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **DR applies to every damage type, Stun included**, except what the armor names (Bryan,
   2026-09-24). Battle Armor's DR 2/Lightsabers stops everything but lightsabers. A DR written /-
   (every Beskar upgrade in the armor table) stops everything, lightsabers included.
+- **Beskar'gam is a material set on the armor** (Bryan, 2027-01-01: "either a switch or a "materials" section in armor to mark
+  it as beskar works"). Its Damage Reduction takes the place of the armor's own, as two kinds do not add. Who may have it is
+  the table's to say: "The only way you are getting Beskar'gam is if you are a Mandalorian" (episode-vii, Armor).
 - **Two kinds of DR do not add.** "When a character with multiple types of damage reduction takes damage, use whichever
   damage reduction value most benefits the character, based on the type of damage" (core rulebook, page 158). An Elite
   Trooper's own, and any other a feature gives, is ignored by lightsabers: "Lightsaber ignore damage reduction unless

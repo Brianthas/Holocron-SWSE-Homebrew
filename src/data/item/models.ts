@@ -260,6 +260,9 @@ function armorSchema() {
     damageReduction: int(0, 0),
     /** What gets through the DR: blank for nothing (2/-), or a weapon group ("lightsabers"). */
     drBypass: text(),
+    /** "beskar" for Beskar'gam, which gives `beskarReduction` against all damage (episode-vii, Armor: the Beskar Upgrade column). */
+    material: new fields.StringField({ required: true, blank: true, initial: "", choices: ["", "beskar"] }),
+    beskarReduction: int(2, 0),
     speedPenalty: int(5, 0),
     armorCheckPenalty: int(2, 0),
     worn: new fields.BooleanField({ initial: false }),

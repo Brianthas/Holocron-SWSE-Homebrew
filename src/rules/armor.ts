@@ -1,12 +1,15 @@
 import { ABILITY_NAMES, type AbilityKey } from "../config/abilities.ts";
 import { SKILLS } from "../config/skills.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
+import type { Reduction } from "./damage.ts";
 import { CHECK_PENALTY_SKILLS } from "./proficiency.ts";
+
+export const BESKAR = "Beskar'gam";
 
 /** Armor's stored fields (src/data/item/models.ts). */
 export interface ArmorFields {
   description: string; reflex: { ability: AbilityKey | ""; flat: number }; damageReduction: number; drBypass: string;
-  speedPenalty: number; armorCheckPenalty: number; worn: boolean;
+  material: string; beskarReduction: number; speedPenalty: number; armorCheckPenalty: number; worn: boolean;
 }
 /** One line about an item: armor's here, equipment's in rules/equipment.ts. */
 export interface ItemFact { label: string; text: string; hint?: string }
@@ -15,12 +18,23 @@ const signed = (n: number) => (n < 0 ? String(n) : `+${n}`);
 const groupName = (key: string) => WEAPON_GROUPS[key as WeaponGroupKey] ?? key;
 const penaltySkills = new Intl.ListFormat("en-GB", { type: "conjunction" }).format(CHECK_PENALTY_SKILLS.map((k) => SKILLS[k].label));
 
+/**
+ * The Damage Reductions armor gives while worn. Beskar'gam's stops everything, lightsabers included (rulings.md, Combat).
+ * It does not add to the armor's own, which is left out when it is no higher.
+ */
+export function armorReductions(name: string, armor: Pick<ArmorFields, "damageReduction" | "drBypass" | "material" | "beskarReduction">): Reduction[] {
+  const own = { name, dr: armor.damageReduction, bypass: armor.drBypass };
+  if (armor.material !== "beskar") return [own];
+  return [{ name: `${name} (${BESKAR})`, dr: armor.beskarReduction, bypass: "" }, ...(own.dr > armor.beskarReduction ? [own] : [])];
+}
+
 /** What armor does while worn, a line for each field. `mods`: the ability modifiers of the character that has it, or null. */
 export function armorFacts(armor: ArmorFields, mods: Readonly<Record<AbilityKey, number>> | null): ItemFact[] {
   const { ability, flat } = armor.reflex;
   const named = (a: AbilityKey) => `${ABILITY_NAMES[a]}${mods ? ` (${signed(mods[a])})` : ""}`;
   const facts: ItemFact[] = [{ label: "Reflex Defense", text: `${ability ? named(ability) : signed(flat)} in place of ${named("dex")}` }];
-  if (armor.damageReduction) facts.push({ label: "Damage Reduction", text: `${armor.damageReduction}${armor.drBypass ? `, not against ${groupName(armor.drBypass)}` : ""}` });
+  const reductions = armorReductions("", armor).filter((r) => r.dr > 0);
+  if (reductions.length) facts.push({ label: "Damage Reduction", text: reductions.map((r) => `${r.dr}${r.bypass ? `, not against ${groupName(r.bypass)}` : ""}`).join("; "), ...(armor.material === "beskar" ? { hint: BESKAR } : {}) });
   if (armor.speedPenalty) facts.push({ label: "Speed", text: `${armor.speedPenalty} feet slower` });
   if (armor.armorCheckPenalty) facts.push({ label: "Check penalty", text: `-${armor.armorCheckPenalty} to ${penaltySkills}` });
   if (!armor.speedPenalty && !armor.armorCheckPenalty) facts.push({ label: "Penalties", text: "None" });

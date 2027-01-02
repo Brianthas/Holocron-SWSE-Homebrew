@@ -11,6 +11,13 @@
     <div class="field"><label for="{{rootId}}-dr">Damage Reduction</label><input id="{{rootId}}-dr" type="text" inputmode="numeric" data-field="system.damageReduction" value="{{edit.damageReduction}}"></div>
     <div class="field"><label for="{{rootId}}-bypass">Not against</label>
       <select id="{{rootId}}-bypass" data-field="system.drBypass"><option value="">Reduces all damage</option>{{#each edit.groups}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <div class="field"><label for="{{rootId}}-material">Material</label>
+      <select id="{{rootId}}-material" data-field="system.material">{{#each edit.materials}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      <span class="hint">Beskar'gam is for Mandalorians.</span></div>
+    {{#if edit.beskar}}
+    <div class="field"><label for="{{rootId}}-beskar">Beskar'gam DR</label><input id="{{rootId}}-beskar" type="text" inputmode="numeric" data-field="system.beskarReduction" value="{{edit.beskar.value}}">
+      <span class="hint">Against all damage, lightsabers included.</span></div>
+    {{/if}}
     <div class="field"><label for="{{rootId}}-speed">Speed penalty</label><input id="{{rootId}}-speed" type="text" inputmode="numeric" data-field="system.speedPenalty" value="{{edit.speedPenalty}}">
       <span class="hint">In feet.</span></div>
     <div class="field"><label for="{{rootId}}-check">Check penalty</label><input id="{{rootId}}-check" type="text" inputmode="numeric" data-field="system.armorCheckPenalty" value="{{edit.armorCheckPenalty}}"></div>

@@ -126,10 +126,10 @@ const enter = (selector, value) => {
 const field = (name) => `[data-field="system.${name}"]`;
 at('[data-action="toggleMode"]').click();
 await until(() => at(field("damageReduction")));
-const held = ["reflex.ability", "reflex.flat", "damageReduction", "drBypass", "speedPenalty", "armorCheckPenalty"].map((name) => at(field(name))?.value);
-check("its edit view holds every field and its bonus", held.join() === ",4,0,,5,2" && sheet.element.querySelectorAll(".change").length === 1 && at('[data-part="target"]').value === "ability.str" && Boolean(at("prose-mirror")), { held });
+const held = ["reflex.ability", "reflex.flat", "damageReduction", "drBypass", "material", "beskarReduction", "speedPenalty", "armorCheckPenalty"].map((name) => at(field(name))?.value);
+check("its edit view holds every field and its bonus", held.join() === ",4,0,,,,5,2" && sheet.element.querySelectorAll(".change").length === 1 && at('[data-part="target"]').value === "ability.str" && Boolean(at("prose-mirror")), { held });
 
-// The Beskar'gam upgrade, by hand: Damage Reduction 2. Then a bypass, the penalties and the number.
+// Damage Reduction 2. Then a bypass, the penalties and the number.
 enter(field("damageReduction"), "2");
 await until(() => power.system.damageReduction === 2);
 enter(field("drBypass"), "rifles");
@@ -154,6 +154,21 @@ try {
   }
 } finally { ui.notifications.warn = real; }
 check("a number that is not a whole number is refused in words, and the old one comes back", texts.length === 3 && texts[1] === 'Damage Reduction is a whole number, like 2; "two" is not.' && power.system.damageReduction === 2 && at(field("damageReduction")).value === "2", { texts });
+
+// Beskar'gam: its number takes the place of the 2, and nothing gets through it. The sheet's sidebar and its tags say so.
+const worn = () => actor.system.damageReductions.map((r) => [r.name, r.dr, r.bypass].join(":")).join("|");
+const plain = { worn: worn(), field: Boolean(at(field("beskarReduction"))), tags: squash(at(".hc-item-band .tags")) };
+enter(field("material"), "beskar");
+await until(() => power.system.material === "beskar" && at(field("beskarReduction")) && facts(detail("Power Armor"))["Damage Reduction"] !== edited["Damage Reduction"]);
+const beskar = { worn: worn(), line: facts(detail("Power Armor"))["Damage Reduction"], given: at(field("beskarReduction")).value, tags: [...at(".hc-item-band .tags").children].map(squash).join(), sidebar: squash(own('[data-defense="dr"]')) };
+enter(field("beskarReduction"), "5");
+await until(() => power.system.beskarReduction === 5);
+beskar.raised = worn();
+enter(field("material"), "");
+await until(() => power.system.material === "" && !at(field("beskarReduction")));
+check("Beskar'gam gives its own Damage Reduction against everything in place of the armor's, by a field that shows with it, and Standard puts the armor's own back",
+  plain.worn === "Power Armor:2:rifles" && !plain.field && beskar.worn === "Power Armor (Beskar'gam):2:" && beskar.line === "2 Beskar'gam" && beskar.given === "2" && beskar.tags === "Armor,Beskar'gam,Worn" && beskar.sidebar === "Damage Reduction2"
+  && beskar.raised === "Power Armor (Beskar'gam):5:" && worn() === plain.worn, { plain, beskar });
 
 enter(field("reflex.ability"), "wis");
 await until(() => power.system.reflex.ability === "wis" && !at(field("reflex.flat")));

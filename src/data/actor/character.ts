@@ -21,6 +21,7 @@ import { total, untyped, type Breakdown, type Modifier } from "../../rules/modif
 import {
   POOLED_FORCE_MAX, carrySlots, darkSideChange, darkSideMax, destinyMax, forcePointsPerDay, healing, hitPointMax, hpState, languages, type HpState,
 } from "../../rules/resources.ts";
+import { armorReductions, type ArmorFields } from "../../rules/armor.ts";
 import { reductionsOf, type Reduction } from "../../rules/damage.ts";
 import { EXCEPTIONAL, skill } from "../../rules/skills.ts";
 import { CRITICAL_TIMES, criticalTimes, type Critical } from "../../rules/criticals.ts";
@@ -644,9 +645,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
       return { name: training ? `${worn.name} and Armor Training` : worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod + training } : null, flat: r.flat + training };
     })() : null;
-    const suit = worn?.system as { damageReduction?: number; drBypass?: string } | undefined;
     this.damageReductions = reductionsOf([
-      ...(worn && this.armorProficient ? [{ name: worn.name ?? "Armor", dr: suit?.damageReduction ?? 0, bypass: suit?.drBypass ?? "" }] : []),
+      ...(worn && this.armorProficient ? armorReductions(worn.name ?? "Armor", worn.system as unknown as ArmorFields) : []),
       // "Lightsaber ignore damage reduction unless specifically noted otherwise" (core rulebook, page 158).
       ...(this.modifiers["dr"] ?? []).filter((m) => !m.condition).map((m) => ({ name: m.label, dr: m.value, bypass: "lightsabers" })),
     ]);

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Armor has a Material: Standard or Beskar'gam. Beskar'gam gives Damage Reduction 5 for Battle Armor and 2 for the others, against all
+  damage, lightsabers included. It takes the place of the armor's own. Set it in the armor's window, in Edit mode.
+
 ## 0.1.2 - 2027-01-01
 
 - "Your Class Level" in a talent that names no class means the levels in every class with that talent's tree, added together

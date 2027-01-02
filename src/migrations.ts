@@ -357,6 +357,16 @@ async function migrateRenamed(): Promise<void> {
   }));
 }
 
+/** Migration 19: copies of an armor from the compendium take what it gives as Beskar'gam, which is 2 in the model and 5 for Battle Armor. */
+async function migrateBeskar(): Promise<void> {
+  const pack = game.packs?.get("holocron.armor"), given = (item: unknown) => (item as { system: { beskarReduction: number } }).system.beskarReduction;
+  const now = new Map((await pack?.getDocuments() ?? []).map((d) => [d.name, given(d)] as const));
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const beskarReduction = item.type === "armor" ? now.get(item.name) : undefined;
+    return beskarReduction !== undefined && beskarReduction !== given(item) ? [{ _id: item.id, system: { beskarReduction } }] : [];
+  }));
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -377,6 +387,7 @@ const MIGRATIONS: Migration[] = [
   { version: 16, label: "NPCs without a heroic class dead below 0 hit points", run: migrateHpStates },
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
   { version: 18, label: "printed text of Force powers, feats, talents, equipment, classes and species traits, and the bonuses they lacked", run: migrateErrata },
+  { version: 19, label: "what armor gives as Beskar'gam", run: migrateBeskar },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

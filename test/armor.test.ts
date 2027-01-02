@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { phaseOf } from "../src/effects/selectors.ts";
-import { armorFacts, armorText, type ArmorFields } from "../src/rules/armor.ts";
+import { armorFacts, armorReductions, armorText, type ArmorFields } from "../src/rules/armor.ts";
 
 const DIR = "packs/_source/armor";
 const pack = Object.fromEntries(readdirSync(DIR).map((f) => {
@@ -27,6 +27,20 @@ describe("what armor does while worn", () => {
   });
   it("Damage Reduction with nothing that gets through is the number alone", () => {
     expect(lines({ ...armor("Battle Armor"), damageReduction: 5, drBypass: "" })[1]).toBe("Damage Reduction: 5");
+  });
+});
+
+describe("Beskar'gam", () => {
+  const made = (name: string, more: Partial<ArmorFields> = {}) => armorReductions(name, { ...armor(name), material: "beskar", ...more });
+  it("gives each armor the Damage Reduction of the house table, against everything", () => {
+    expect(Object.keys(pack).sort().map((name) => made(name))).toEqual([["Assault Armor", 2], ["Battle Armor", 5], ["Mesh Armor", 2], ["Power Armor", 2]].map(([name, dr]) => [{ name: `${name} (Beskar'gam)`, dr, bypass: "" }]));
+  });
+  it("armor of another material keeps its own alone", () => {
+    expect(armorReductions("Battle Armor", armor("Battle Armor"))).toEqual([{ name: "Battle Armor", dr: 2, bypass: "lightsabers" }]);
+  });
+  it("its line is one number, and the armor's own stays beside it only when higher", () => {
+    expect(armorFacts({ ...armor("Battle Armor"), material: "beskar" }, null)[1]).toEqual({ label: "Damage Reduction", text: "5", hint: "Beskar'gam" });
+    expect(made("Battle Armor", { damageReduction: 8 }).map((r) => [r.dr, r.bypass])).toEqual([[5, ""], [8, "lightsabers"]]);
   });
 });
 

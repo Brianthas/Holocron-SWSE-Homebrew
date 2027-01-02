@@ -12,6 +12,8 @@
     },
     "damageReduction": 2,
     "drBypass": "lightsabers",
+    "material": "",
+    "beskarReduction": 5,
     "speedPenalty": 5,
     "armorCheckPenalty": 2,
     "worn": false
