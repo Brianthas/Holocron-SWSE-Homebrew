@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ABILITIES } from "../src/config/abilities.ts";
 import { abilityMod, abilityScore } from "../src/rules/abilities.ts";
 import { weaponAbilities, weaponAttack, weaponDamage } from "../src/rules/attacks.ts";
 
@@ -28,6 +29,14 @@ describe("ability scores (episode-vii species table)", () => {
     expect(dex("small", "wis")).toBe(16);
     expect(dex("large", "wis")).toBe(12);
     expect(abilityScore("str", { base: 12, size: "small", speciesChoice: null, increases: 1 })).toBe(11);
+  });
+  it("gives a Hutt its own in place of Large's, and the +2 choice beside them, on any ability (rulings.md, Content)", () => {
+    const hutt = (choice: "dex" | "con" | null) => ABILITIES.map((a) => abilityScore(a, { base: 10, species: "Hutt", size: "large", speciesChoice: choice, increases: 0 }));
+    expect(ABILITIES).toEqual(["str", "dex", "con", "int", "wis", "cha"]);
+    expect(hutt(null)).toEqual([12, 4, 12, 12, 10, 10]);
+    expect(hutt("dex")).toEqual([12, 6, 12, 12, 10, 10]);
+    expect(hutt("con")).toEqual([12, 4, 14, 12, 10, 10]);
+    expect(abilityScore("dex", { base: 10, species: "Herglic", size: "large", speciesChoice: null, increases: 0 })).toBe(8);
   });
 });
 

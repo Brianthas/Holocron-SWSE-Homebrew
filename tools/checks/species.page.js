@@ -7,10 +7,11 @@
 //   (episode-vii, Species) and Reflex (Reflex = 10 + level 1 + DEX mod + size modifier):
 //   Human (Medium): STR 10, DEX 10, Reflex 11.
 //   Jawa (Small): STR 8, DEX 12, Reflex 10 + 1 + 1 + 1 = 13.
-//   Hutt (Large): STR 12, DEX 8, Reflex 10 + 1 - 1 - 1 = 9. Force Resistance (+5 Will against any
+//   Hutt (Large): its own scores and speed (rulings.md, Content): STR 12, CON 12, INT 12, DEX 4,
+//   Reflex 10 + 1 - 3 - 1 = 7, 10 ft. Force Resistance (+5 Will against any
 //   use of Use the Force) is conditional: Will stays 11 and the tooltip lists it.
 //   Killik with no size chosen: the sheet reports the missing choice.
-//   Killik, Large chosen: as Hutt, plus Natural Armor (+1): Reflex 10. Killik, Small chosen: as Jawa,
+//   Killik, Large chosen: STR 12, DEX 8, and Natural Armor (+1): Reflex 10. Killik, Small chosen: as Jawa,
 //   plus Natural Armor: Reflex 14 (rulings.md, Content: Killik size).
 //   Traits (each species' own trait text): Bothan, Iron Will +2 Species: Will 13. Balosar, Toxic
 //   Resistance and Mental Fortitude are conditional: Fortitude and Will stay 11. Taung, Superior
@@ -69,7 +70,8 @@ check("Human: Medium, STR 10, DEX 10, Reflex 11", expect(human, "medium", "10", 
 const jawa = await read(await character("Species Jawa", "jawa"));
 check("Jawa: Small, STR 8, DEX 12, Reflex 13", expect(jawa, "small", "8", "12", "13"), jawa);
 const hutt = await read(await character("Species Hutt", "hutt"));
-check("Hutt: Large, STR 12, DEX 8, Reflex 9", expect(hutt, "large", "12", "8", "9"), hutt);
+const huttSystem = game.actors.getName("Species Hutt").system, huttHas = [huttSystem.scores.con.value, huttSystem.scores.int.value, huttSystem.scores.wis.value, huttSystem.scores.cha.value, huttSystem.speeds[0].breakdown.total];
+check("Hutt: Large, STR 12, DEX 4, CON and INT 12, Reflex 7, speed 10", expect(hutt, "large", "12", "4", "7") && huttHas.join() === "12,12,10,10,10", { hutt, huttHas });
 check("Hutt: Force Resistance is listed with its condition and not added: Will 11",
   hutt.will === "11" && hutt.willTip.includes("Force Resistance: against any Use the Force check<"), { will: hutt.will, willTip: hutt.willTip });
 const unchosen = await read(await character("Species Killik Unchosen", "killik"));

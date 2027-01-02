@@ -80,7 +80,7 @@ check("Jawa: a Small species is trained in Stealth, 6, and in nothing else, Acro
   { jawa: shown(jawa, "stealth"), acrobatics: shown(jawa, "acrobatics"), bothan: shown(plain, "stealth") });
 const hutt = await character("Species Feat Hutt");
 await take(hutt, "Hutt");
-check("Hutt: Large takes -5 on Stealth only, -6 with DEX 8, Acrobatics -1", skill(hutt, "stealth") === -6 && skill(hutt, "acrobatics") === -1, { stealth: shown(hutt, "stealth"), acrobatics: shown(hutt, "acrobatics") });
+check("Hutt: Large takes -5 on Stealth only, -8 with DEX 4, Acrobatics -3", skill(hutt, "stealth") === -8 && skill(hutt, "acrobatics") === -3, { stealth: shown(hutt, "stealth"), acrobatics: shown(hutt, "acrobatics") });
 
 const phindian = await character("Species Feat Phindian");
 await take(phindian, "Phindian");

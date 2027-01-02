@@ -10,6 +10,7 @@ const suit = { name: "Battle Armor", penalty: 5 };
 describe("speed in feet", () => {
   it("comes from size (episode-vii, Species)", () => {
     expect((["small", "medium", "large"] as const).map((size) => feet({ size }))).toEqual([[25], [30], [30]]);
+    expect([feet({ size: "large", species: "Hutt" }), feet({ size: "large", species: "Hutt", armor: suit }), feet({ size: "large", species: "Herglic" })]).toEqual([[10], [5], [30]]);
     expect(feet({ size: "huge" })).toEqual([]);
   });
   it("loses 5 to armor, none with Juggernaut or in Mesh Armor", () => {

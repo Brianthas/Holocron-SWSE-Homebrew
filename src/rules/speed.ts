@@ -1,7 +1,7 @@
-import type { SizeKey } from "../config/sizes.ts";
+import { SPECIES_ADJUSTMENTS, type SizeKey } from "../config/sizes.ts";
 import { total, untyped, type Breakdown, type Modifier } from "./modifiers.ts";
 
-/** Speed in feet by size (episode-vii, Species). No species has another size. */
+/** Speed in feet by size (episode-vii, Species). No species has another size; the Hutt has a speed of its own. */
 const SIZE_SPEED: Partial<Record<SizeKey, number>> = { small: 25, medium: 30, large: 30 };
 /** A flying droid's: 9 squares, 12 from Medium up (core rulebook, page 188, table 11-3); the droid rules give no other. */
 const FLYING_SPEED: Partial<Record<SizeKey, number>> = { small: 45, medium: 60, large: 60 };
@@ -15,6 +15,8 @@ const LOCOMOTION: Record<string, number> = { Walking: 0, Tracked: 0, Hovering: -
 
 export interface SpeedInput {
   size: SizeKey;
+  /** The species' name, for one with a speed of its own. */
+  species?: string | undefined;
   /** The worn armor and what it takes off, proficient or not (rulings.md, Equipment). */
   armor: { name: string; penalty: number } | null;
   /** A droid's installed systems; it "can have more than one locomotion system" (core rulebook, page 188). */
@@ -43,10 +45,11 @@ export function speeds(input: SpeedInput): Speed[] {
   return (locomotion.length ? locomotion : [""]).flatMap((name) => {
     if (name === "Stationary") return [{ name, breakdown: total([untyped(name, 0)]) }];
     if (input.stopped) return [{ name, breakdown: total([untyped(input.stopped, 0)]) }];
-    const base = (name === "Flying" ? FLYING_SPEED : SIZE_SPEED)[input.size];
+    const own = name ? undefined : SPECIES_ADJUSTMENTS[input.species ?? ""]?.speed;
+    const base = own ?? (name === "Flying" ? FLYING_SPEED : SIZE_SPEED)[input.size];
     if (base === undefined) return [];
     const change = LOCOMOTION[name];
-    const breakdown = total([untyped(name === "Flying" ? name : "Size", base), ...(change ? [untyped(name, change)] : []), ...changes]);
+    const breakdown = total([untyped(name === "Flying" ? name : own ? input.species ?? "" : "Size", base), ...(change ? [untyped(name, change)] : []), ...changes]);
     return [{ name, breakdown: { ...breakdown, total: Math.max(0, breakdown.total) } }];
   });
 }

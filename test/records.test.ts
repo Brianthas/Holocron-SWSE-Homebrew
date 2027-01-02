@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { BASE_CLASS_LINES } from "../src/config/classes.ts";
 import { DROID_DEGREES } from "../src/config/droids.ts";
+import { SPECIES_ADJUSTMENTS } from "../src/config/sizes.ts";
 import { classFacts, droidSystemFacts, featureFacts, speciesFacts, type ClassFields, type DroidSystemFields, type FeatureFields, type SpeciesFields } from "../src/rules/records.ts";
 import type { ItemFact } from "../src/rules/armor.ts";
 
@@ -19,6 +20,8 @@ it("a species' size, language and rarity", () => {
   expect(lines(speciesFacts("Bothan", species["Bothan"]!))).toEqual(["Size: Medium", `Speaks: ${species["Bothan"]!.language || "Bothan"}`, "Rarity: Common"]);
   expect(lines(speciesFacts("Killik", species["Killik"]!))[0]).toBe("Size: Small, medium or large, chosen when the character is made");
   expect(lines(speciesFacts("Ewok", species["Ewok"]!))).toContain("Rarity: Denied: only if the GM allows it");
+  expect(lines(speciesFacts("Hutt", species["Hutt"]!)).slice(0, 3)).toEqual(["Size: Large", "Abilities: +2 STR, +2 CON, +2 INT, -6 DEX, and +2 to one of your choice", "Speed: 10 feet"]);
+  for (const name of Object.keys(SPECIES_ADJUSTMENTS)) expect(species[name], name).toBeDefined();
   const unlisted = Object.entries(species).filter(([, s]) => !s.rarity && !s.droid);
   expect(unlisted.map(([name, s]) => lines(speciesFacts(name, s)).some((l) => l.startsWith("Rarity")))).toEqual([false]);
 });

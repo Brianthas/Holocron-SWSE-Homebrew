@@ -1,5 +1,6 @@
 import { DROID_DEGREES, DROID_SYSTEM_GROUPS, type DroidSystemGroupKey } from "../config/droids.ts";
-import type { SizeKey } from "../config/sizes.ts";
+import { ABILITY_LABELS, type AbilityKey } from "../config/abilities.ts";
+import { SPECIES_ADJUSTMENTS, type SizeKey } from "../config/sizes.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
 import type { ItemFact } from "./armor.ts";
 import { SLOT_LABELS, type SlotSize } from "./inventory.ts";
@@ -24,9 +25,18 @@ const FEATURE_LABELS: Record<string, string> = {
 };
 export const featureLabel = (category: string): string => FEATURE_LABELS[category] ?? "Feature";
 
+/** The scores and speed of a species whose own stand in for its size's. */
+function ownAdjustments(name: string): ItemFact[] {
+  const own = SPECIES_ADJUSTMENTS[name];
+  if (!own) return [];
+  const scores = Object.entries(own.abilities).map(([a, n]) => `${n > 0 ? "+" : ""}${n} ${ABILITY_LABELS[a as AbilityKey]}`);
+  return [{ label: "Abilities", text: `${scores.join(", ")}, and +2 to one of your choice` }, { label: "Speed", text: `${own.speed} feet` }];
+}
+
 export const speciesFacts = (name: string, s: SpeciesFields): ItemFact[] => only([
   name in DROID_DEGREES && { label: DROID_DEGREES[name]?.job ?? "", text: DROID_DEGREES[name]?.line ?? "" },
   { label: "Size", text: s.sizeChoices.length ? `${capital(list(s.sizeChoices, "disjunction"))}, chosen when the character is made` : capital(s.size) },
+  ...ownAdjustments(name),
   { label: "Speaks", text: speciesLanguage({ name, language: s.language, droid: s.droid }) },
   Boolean(s.rarity) && { label: "Rarity", text: s.rarity === "denied" ? "Denied: only if the GM allows it" : capital(s.rarity) },
 ]);

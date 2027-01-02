@@ -34,6 +34,9 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **Killik size** (Bryan, 2026-11-01): Small, Medium or Large, chosen at character creation, with
   that size's adjustments from the species table (episode-vii, Species). The Killik's own size table
   (Tiny to Gargantuan) and ability adjustments are not used.
+- **The Hutt has its own adjustments** (Bryan, 2027-01-01: "10 ft speed, and their ability scores are +2 STR, +2 CON, +2 INT, -6 DEX and
+  +2 ANY (choice)"), in place of Large's. They are the only species with "additional adjustments" (episode-vii, Species): "this is just
+  them". The rest of Large (Reflex, Stealth, unarmed damage) stays.
 - **Denied species stay in the packs** (the Species Rarity page's Denied list), in case the GM
   allows one. Felucian Shamans stays a tradition for the same reason.
 - **Shield Expansion Module** (droid system) is left out: no personal shields.

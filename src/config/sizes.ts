@@ -43,3 +43,12 @@ export const SIZE_ABILITY_ADJUSTMENTS: Partial<Record<SizeKey, Partial<Record<Ab
   medium: {},
   large: { str: 2, dex: -2 },
 };
+
+/** "Some species will have additional adjustments, such as Hutts" (episode-vii, Species): these stand in for its size's (rulings.md, Content). Speed in feet. */
+export const SPECIES_ADJUSTMENTS: Partial<Record<string, { abilities: Partial<Record<AbilityKey, number>>; speed: number }>> = {
+  Hutt: { abilities: { str: 2, con: 2, int: 2, dex: -6 }, speed: 10 },
+};
+
+/** The fixed adjustments of a species, its own or its size's. */
+export const fixedAdjustments = (species: string | undefined, size: SizeKey): Partial<Record<AbilityKey, number>> =>
+  SPECIES_ADJUSTMENTS[species ?? ""]?.abilities ?? SIZE_ABILITY_ADJUSTMENTS[size] ?? {};

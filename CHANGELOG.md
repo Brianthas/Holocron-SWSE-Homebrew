@@ -30,6 +30,8 @@
   on its chat card. Audio-Radial Stunner, Morichro, Dark Dream, and the species traits Pacifism, Pheromones, Poison, Resilience and
   Unsettling say they do nothing.
 - A text that names Class Skills says there are none and any skill can be trained. Bonus Class Skill traits say they do nothing.
+- The Hutt has its own numbers in place of a Large species': speed 10 feet, +2 STR, +2 CON, +2 INT, -6 DEX, and +2 to one ability of
+  your choice. Characters made before this change with it.
 - Fixed: lowering the Dark Side score brought a fallen character back. Fallen now stays until the Gamemaster clicks it off. Characters at
   their maximum are marked by the update.
 - What raised an armor's maximum Dexterity bonus raises the Dexterity bonus the armor gives, or the Strength modifier Assault Armor uses:

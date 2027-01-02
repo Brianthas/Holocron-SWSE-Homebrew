@@ -150,6 +150,8 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   }
 
   declare size: SizeKey;
+  /** Its species' name; an NPC has no species. */
+  declare speciesName: string | undefined;
   /** A droid by its species, or an NPC built as one. */
   declare droid: boolean;
   declare level: number;
@@ -508,6 +510,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
   protected prepareBuild(): void {
     const species = this.parent.items.find((i) => i.type === "species");
     const speciesData = species?.system as { size?: string; sizeChoices?: string[]; droid?: boolean } | undefined;
+    this.speciesName = species?.name;
     this.droid = speciesData?.droid === true;
     // A species with size choices takes the one picked at creation (rulings.md, Content: Killik).
     let size = String(speciesData?.size ?? "medium");
@@ -519,10 +522,10 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
 
     this.prepareLevels();
 
-    // Ability scores: base, the size's fixed adjustments, the +2 choice and level increases.
+    // Ability scores: base, the species' or its size's fixed adjustments, the +2 choice and level increases.
     const choice = this.speciesChoice === "" ? null : (this.speciesChoice as AbilityKey);
     const increases = this.progression.flatMap((entry) => entry.increases);
-    this.prepareScores((a) => abilityScore(a, { base: this.abilities[a].base, size: this.size, speciesChoice: choice, increases: increases.filter((x) => x === a).length }));
+    this.prepareScores((a) => abilityScore(a, { base: this.abilities[a].base, species: this.speciesName, size: this.size, speciesChoice: choice, increases: increases.filter((x) => x === a).length }));
   }
 
   /** Each score before effects, then "ability.*" bonuses, which are authored in the "initial" phase so they apply before this runs. */
@@ -680,7 +683,7 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     this.prepareSkills(checkPenalty ? [untyped(`${worn?.name} check penalty`, -checkPenalty)] : []);
 
     this.speeds = speeds({
-      size: this.size,
+      size: this.size, species: this.speciesName,
       armor: worn ? { name: worn.name, penalty: (worn.system as { speedPenalty?: number }).speedPenalty ?? 0 } : null,
       systems: items.filter((i) => this.droid && i.type === "droidSystem" && (i.system as { installed?: boolean }).installed === true).map((i) => i.name),
       juggernaut, longStride: talent("Long Stride"),

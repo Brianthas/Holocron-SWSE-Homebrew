@@ -1,5 +1,5 @@
 import { ABILITIES, ABILITY_LABELS, type AbilityKey } from "../config/abilities.ts";
-import { SIZE_ABILITY_ADJUSTMENTS } from "../config/sizes.ts";
+import { fixedAdjustments } from "../config/sizes.ts";
 import { BASE_CLASS_LINES } from "../config/classes.ts";
 import { DROID_DEGREES } from "../config/droids.ts";
 import { WEAPON_GROUPS, type WeaponGroupKey } from "../config/weapons.ts";
@@ -288,7 +288,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       pointBuy: { spent: spent ?? "-", budget: POINT_BUY_BUDGET, over: spent === null || spent > POINT_BUY_BUDGET, percent: spent === null ? 100 : Math.max(0, Math.min(100, (spent / POINT_BUY_BUDGET) * 100)) },
       abilities: ABILITIES.map((a) => {
         const base = s.abilities[a].base;
-        const fixed = SIZE_ABILITY_ADJUSTMENTS[s.size]?.[a] ?? 0;
+        const fixed = fixedAdjustments(s.speciesName, s.size)[a] ?? 0;
         const chosen = s.speciesChoice === a;
         const nextCost = base >= POINT_BUY_MAX ? null : (pointBuyCost(base + 1) ?? 0) - (pointBuyCost(base) ?? 0);
         const ups = increases.filter((x) => x === a).length;
