@@ -1,4 +1,4 @@
-/* global game, document, foundry, Actor, MessageChannel, MouseEvent, getComputedStyle, __PACK_DOCS__ */
+/* global game, ui, document, foundry, Actor, MessageChannel, MouseEvent, getComputedStyle, __PACK_DOCS__ */
 // "(does nothing)" in red beside the name of what has no effect (src/config/automated.ts), everywhere a name is listed: each place
 // shows one that does nothing and, where there is one, one that works. The compendium browser's is checked by the browser suite.
 // pack-docs: feats/master-tracker, feats/toughness, talents/superior-skills--skill-boon, talents/squadron-leader--regroup, talents/jedi-guardian--battle-meditation, force-powers/force-stun, force-powers/force-lightning, force-secrets/debilitating-power, force-secrets/distant-power, droid-systems/audio-radial-stunner, droid-systems/vocabulator, species/3rd-degree-droid, species/falleen, species/republic-clone, feats/biotech-specialist, feats/biotech-surgery, equipment/spy-bug, equipment/biotech-tool-kit, force-powers/cloak, force-techniques/improved-cloak, talents/jensaarai-defender--force-cloak
@@ -69,7 +69,8 @@ const slot = (name) => [...sheet().querySelectorAll('[data-card="progression"] .
 const build = { tracker: markIn(slot("Master Tracker")), boon: markIn(slot("Skill Boon")), meditation: markIn(slot("Battle Meditation")) };
 check("Build's Progression marks a feat and a talent with no effect, and not one that works", build.tracker === "red" && build.boon === "red" && build.meditation === "", build);
 
-// Sent to chat from its row, or rolled there.
+// Sent to chat from its row, or rolled there. A suite before this one can leave another sidebar tab open, where a card has no width.
+ui.sidebar.changeTab("chat", "primary");
 const sent = async (name, tab = "talents", action = "useItem") => {
   const before = new Set(game.messages.map((m) => m.id));
   await show(tab);
