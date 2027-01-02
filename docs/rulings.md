@@ -178,6 +178,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   rifles, and pistols with an extended stock) makes the penalty -2 for an autofire attack or
   Burst Fire. Burst Fire targets one creature at -5 for +2 dice and is not an area attack.
   Evasion against Autofire: half damage on a hit, none on a miss.
+  The errata apply to it (Source order). It is aimed at squares, so what Area attacks and squares says holds, with the one -5:
+  a total under 10 does nothing, a natural 20 hits everyone in the area, and nothing is a critical. Burst Fire is at -10
+  without STR 13 (errata, page 82), and "Aiming provides no benefit when making an area attack" (errata, page 154).
+- **Cover against an area attack:** "A target with cover or improved cover takes no damage from area attacks if the attack
+  roll is less than the target's Reflex Defense" (errata, page 157). Cover is judged from the center of a burst, and from
+  the attacker for Autofire. By hand: the system does not know who has cover.
 - **Ammunition is not tracked** (Bryan, 2026-09-24): no shots, slugs or reloads.
 - **Dueling Stance** (Bryan, 2026-09-24): a successful Block negates a melee attack and a successful
   Deflect negates a ranged attack, for no damage. Half damage on a hit and none on a miss applies
