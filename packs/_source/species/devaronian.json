@@ -22,6 +22,15 @@
         "name": "Conditional Bonus Feat (Skill Focus (Deception))",
         "description": "<p>A being with Deception as a trained skill gains Skill Focus (Deception) as a bonus feat.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Natural Curiosity",
+        "max": "1",
+        "per": "encounter",
+        "action": "Standard Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

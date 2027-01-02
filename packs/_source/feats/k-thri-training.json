@@ -28,7 +28,23 @@
     "repeatable": false,
     "choice": "",
     "choiceList": "",
-    "action": "Swift Action"
+    "action": "Swift Action",
+    "uses": [
+      {
+        "name": "K'thri Training",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "K'thri Expertise",
+        "max": "min(1, @has.kthriExpertise)",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

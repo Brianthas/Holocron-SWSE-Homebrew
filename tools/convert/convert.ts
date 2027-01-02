@@ -20,6 +20,7 @@ import { convertForceFeatures } from "./packs/force-features.ts";
 import { convertForcePowers } from "./packs/force-powers.ts";
 import { convertSpecies } from "./packs/species.ts";
 import { convertTalents } from "./packs/talents.ts";
+import { applyUses } from "./uses.ts";
 
 const OUT = fileURLToPath(new URL("../../packs/_source", import.meta.url));
 const REPORT = fileURLToPath(new URL("./out/report.json", import.meta.url));
@@ -37,6 +38,7 @@ applyErrata(packs, report);
 applyPrintedText(packs, report);
 applyAttackBonuses(packs, report);
 packs.set("beasts", convertBeasts(packs, report));
+applyUses(packs, report);
 
 const stale: { pack: string; file: string }[] = [];
 const written: Record<string, number> = {};

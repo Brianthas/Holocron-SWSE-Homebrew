@@ -35,7 +35,30 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Standard Action"
+    "action": "Standard Action",
+    "uses": [
+      {
+        "name": "Covered Attack",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Reduce Profile",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Swift Attack Mount",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

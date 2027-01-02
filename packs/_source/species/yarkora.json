@@ -26,6 +26,15 @@
         "name": "Bonus Class Skill (Gather Information)",
         "description": "<p>A particular Skill is always a Class Skill for beings.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Confusion",
+        "max": "1",
+        "per": "encounter",
+        "action": "Standard Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [],

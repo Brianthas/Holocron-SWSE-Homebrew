@@ -33,6 +33,7 @@ import { choiceListOf, nameWithChoice } from "./choice.ts";
 import { equipmentInfo } from "./equipment-info.ts";
 import { capital, featInfo } from "./feat-info.ts";
 import { fullAttackContext } from "./full-attack-row.ts";
+import { abilitiesOf, abilityOf, abilityRow, clickMark, marksOf } from "../uses.ts";
 import { inTurn } from "./in-turn.ts";
 import { HolocronItemSheet, ITEM_TEMPLATES } from "./item-sheet.ts";
 import { powerInfo, type PowerFields } from "./power-info.ts";
@@ -70,7 +71,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       rollSkill: NpcSheet.#rollSkill, attack: NpcSheet.#attack, damage: NpcSheet.#damage, everything: NpcSheet.#everything, addAttack: NpcSheet.#addAttack, count: NpcSheet.#count,
       damageType: NpcSheet.#damageType, opportunity: NpcSheet.#opportunity, flanking: NpcSheet.#flanking, toggleFullAttack: NpcSheet.#fullAttack,
       powerPip: NpcSheet.#powerPip, power: NpcSheet.#power, moreCopies: NpcSheet.#moreCopies, fewerCopies: NpcSheet.#fewerCopies,
-      secondWind: NpcSheet.#secondWind, rollDying: NpcSheet.#rollDying, treatDying: NpcSheet.#treatDying, setDying: NpcSheet.#setDying, rest: NpcSheet.#rest, addTrait: NpcSheet.#addTrait, useItem: NpcSheet.#useItem, openItem: NpcSheet.#openItem, expand: NpcSheet.#expand,
+      secondWind: NpcSheet.#secondWind, rollDying: NpcSheet.#rollDying, treatDying: NpcSheet.#treatDying, setDying: NpcSheet.#setDying, rest: NpcSheet.#rest, addTrait: NpcSheet.#addTrait, useItem: NpcSheet.#useItem, useMark: NpcSheet.#useMark, openItem: NpcSheet.#openItem, expand: NpcSheet.#expand,
       remove: NpcSheet.#remove, inUse: NpcSheet.#inUse, drAll: NpcSheet.#drAll, endEffect: NpcSheet.#endEffect, undo: NpcSheet.#undo,
     },
   };
@@ -78,8 +79,8 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
   static override PARTS = {
     band: { template: `${TEMPLATES}/band.hbs` },
     tabs: { template: "systems/holocron/templates/sheet/tabs.hbs" },
-    play: { template: `${TEMPLATES}/play.hbs`, templates: [`${TEMPLATES}/row.hbs`, "systems/holocron/templates/sheet/dying.hbs", `${ITEM_TEMPLATES}/feat-info.hbs`, `${ITEM_TEMPLATES}/power-info.hbs`, `${ITEM_TEMPLATES}/gear-info.hbs`], scrollable: [""] },
-    talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${TEMPLATES}/row.hbs`, `${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
+    play: { template: `${TEMPLATES}/play.hbs`, templates: [`${TEMPLATES}/row.hbs`, "systems/holocron/templates/sheet/uses.hbs", "systems/holocron/templates/sheet/dying.hbs", `${ITEM_TEMPLATES}/feat-info.hbs`, `${ITEM_TEMPLATES}/power-info.hbs`, `${ITEM_TEMPLATES}/gear-info.hbs`], scrollable: [""] },
+    talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${TEMPLATES}/row.hbs`, "systems/holocron/templates/sheet/uses.hbs", `${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
   };
 
   static override TABS = { primary: { tabs: [{ id: "play" }, { id: "talents" }], initial: "play", labelPrefix: "HOLOCRON.Sheet.Tab" } };
@@ -112,6 +113,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const actor = this.#actor, s = this.#npc, { npc } = s;
     const items = (actor.items.contents as Item_[]).toSorted(byName);
     const rows = await Promise.all(items.filter((i) => !["weapon", "class", "forcePower", "species"].includes(i.type)).map((i) => this.#row(i)));
+    const abilities = await Promise.all(abilitiesOf(actor).map((a) => abilityRow(actor, a, this.#expanded.has(a.id))));
     const of = (type: string) => rows.filter((r) => r.type === type);
     const max = s.hpMax.total, owner = s.owner, given = s.companionLevel;
     const spent = npcPointsSpent(npc.kind, Object.fromEntries(ABILITIES.map((a) => [a, s.abilities[a].base])) as Record<AbilityKey, number>), budget = npcPointBuy(npc.kind, Boolean(owner));
@@ -160,7 +162,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
       })),
       useTheForce: signed(s.skillTotals.useTheForce.total),
       // Play has what costs something to use, and everything that is neither a talent nor a feat.
-      playRows: rows.filter((r) => !["talent", "feat"].includes(r.type) || r.action),
+      playRows: [...rows.filter((r) => !["talent", "feat"].includes(r.type) || r.action || r.uses.length), ...abilities],
       talents: of("talent"), feats: of("feat"),
       skills: SKILL_KEYS.filter((k) => this.#allSkillsShown || s.isTrained(k) || s.isTyped(`skill_${k}`) || ALWAYS_SHOWN.includes(k)).map((k) => ({
         ...this.#box(`skill_${k}`, SKILLS[k].label, s.skillTotals[k], true), skill: k, trained: s.isTrained(k), free: s.isTrained(k) && !s.skills[k].trained,
@@ -215,7 +217,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
     const use = item.type === "droidSystem" ? { on: installed === true, label: installed ? "Installed" : "Removed" } : worn(item) === null ? null : { on: worn(item) === true, label: worn(item) ? "Worn" : "Not worn" };
     const kinds: Record<string, string> = { talent: tree, feat: "", armor: "Armor", equipment: quantity && quantity > 1 ? `Gear x ${quantity}` : "Gear", droidSystem: "System", feature: category === "beastQuality" ? "Quality" : "Trait" };
     return {
-      id: item.id, type: item.type, name: nameWithChoice(item), idle: idleMark(item.type, item.name), action: actionTag(action), kind: kinds[item.type] ?? "", use, feat: item.type === "talent" || item.type === "feat", does: hasUse(item),
+      id: item.id, type: item.type, name: nameWithChoice(item), idle: idleMark(item.type, item.name), action: actionTag(action), kind: kinds[item.type] ?? "", use, feat: item.type === "talent" || item.type === "feat", does: hasUse(actor, item), uses: marksOf(actor, item),
       unproficient: item.type === "armor" && !this.#npc.armorProficient, unset: Boolean(choiceListOf(item)) && !(item.system as { choice?: string }).choice,
       info: !open ? null : item.type === "talent" || item.type === "feat" ? await featInfo(item, actor) : item.type === "armor" ? await armorInfo(item, actor) : item.type === "equipment" ? await equipmentInfo(item, actor) : await recordInfo(item, actor),
     };
@@ -528,7 +530,7 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
 
   static async #rest(this: NpcSheet): Promise<void> {
     await longRest(this.#actor, { chat: false });
-    this.#say("Rested: hit points, Force Points, powers and Second Wind are back.");
+    this.#say("Rested: hit points, Force Points, powers, Second Wind and limited uses are back.");
   }
 
   /** An effect on the creature: a condition or a Force power's. */
@@ -663,8 +665,13 @@ export class NpcSheet extends HandlebarsApplicationMixin(foundry.applications.sh
   }
 
   static async #useItem(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    const item = this.#item(target);
+    const item = this.#item(target), ability = item ? undefined : abilityOf(this.#actor, target.dataset["itemId"] ?? "");
     if (item) await useAbility(this.#actor, item);
+    else if (ability) await useAbility(this.#actor, ability.item, [ability.use]);
+  }
+
+  static async #useMark(this: NpcSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    if (this.isEditable) await clickMark(this.#actor, target);
   }
 
   static async #addTrait(this: NpcSheet): Promise<void> {

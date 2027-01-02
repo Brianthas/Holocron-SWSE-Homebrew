@@ -30,7 +30,30 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Standard Action"
+    "action": "Standard Action",
+    "uses": [
+      {
+        "name": "Binding Hit",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Blinding Fire",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Slowing Shot",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

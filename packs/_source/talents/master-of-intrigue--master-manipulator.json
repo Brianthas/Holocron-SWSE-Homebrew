@@ -30,7 +30,30 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Swift Action"
+    "action": "Swift Action",
+    "uses": [
+      {
+        "name": "Demand Recovery",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Exceptional Control",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Word of Warning",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

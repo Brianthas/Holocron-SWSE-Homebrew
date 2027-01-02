@@ -30,7 +30,30 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Standard Action"
+    "action": "Standard Action",
+    "uses": [
+      {
+        "name": "Distracting Injury",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Make Them Bleed",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Strength in Numbers",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

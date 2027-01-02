@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { LEVEL_CLASSES } from "../../../src/config/classes.ts";
 import { SKILL_KEYS } from "../../../src/config/skills.ts";
 import { CHOICE_TOKEN, extraDiceValue, GRANT_FLAGS, isChoiceSelector, isGrantKind, isSelector, isSwap, phaseOf } from "../../../src/effects/selectors.ts";
+import { abilityText, PERS, USE_ITEMS } from "../../../src/rules/uses.ts";
 import { BANNED_TREES, REMOVED_POWERS, removedItem } from "../rules.ts";
 import { fileName } from "./pack.ts";
 import { BEAST_PICTURE } from "./pictures.ts";
@@ -34,6 +35,8 @@ const EFFECT_KEYS = "_id,_key,disabled,duration,flags,img,name,system,transfer,t
 const CHANGE_KEYS = "bonusType,condition,key,phase,type,value";
 /** A bonus worked out from the character's level, its levels in one class, and its ability scores. Whether it gives a whole number is a test's business (convert.test.ts). */
 const FORMULA = new RegExp(String.raw`^(?=.*@)(?:[\d\s+\-*/().,?:>=]|floor|max|min|@level\b|@levelIn\.(?:${Object.keys(LEVEL_CLASSES).join("|")})\b|@scores\.(?:str|dex|con|int|wis|cha)\.(?:mod|value)\b)+$`);
+/** How many limited uses: a number, or a formula (src/rules/uses.ts, useTotal). */
+const USE_MAX = new RegExp(String.raw`^(?:[1-9]\d*|(?=.*@)(?:[\d\s+\-*/(),]|floor|max|min|@level\b|@dex\b|@levelIn\.(?:${Object.keys(LEVEL_CLASSES).join("|")})\b|@has\.(?:${Object.keys(USE_ITEMS).join("|")})\b)+)$`);
 /** The effect type src/holocron.ts registers HolocronEffectModel for. */
 const EFFECT_TYPE = "base";
 
@@ -82,6 +85,21 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
     if (typeof name !== "string" || !name || name !== name.trim()) fail(`name ${JSON.stringify(name)}`);
     for (const text of strings(system)) {
       for (const [what, marker] of CLEANUP_MARKERS) if (marker.test(text)) fail(`${what} is left in the text`);
+    }
+  };
+
+  const checkUses = (type: unknown, name: unknown, system: Json, fail: (message: string) => void) => {
+    const uses = system["uses"];
+    if (uses === undefined) return;
+    if (!Array.isArray(uses) || !uses.length) { fail("uses is not a list with something in it"); return; }
+    const titles = type === "species" ? list((system["traits"] as { name: string }[]).map((t) => t.name)) : null;
+    for (const use of uses as Json[]) {
+      const at = `use ${JSON.stringify(use["name"])}`;
+      if (keys(use) !== "action,max,name,per,spent") fail(`${at}: keys ${keys(use)}`);
+      if (!(PERS as readonly unknown[]).includes(use["per"]) || use["spent"] !== 0) fail(`${at}: per ${JSON.stringify(use["per"])}, spent ${JSON.stringify(use["spent"])}`);
+      if (!USE_MAX.test(String(use["max"]))) fail(`${at}: max ${JSON.stringify(use["max"])} is neither a number nor a formula over @level, @levelIn, @dex and @has`);
+      if (titles && !titles.includes(String(use["name"]))) fail(`${at}: ${String(name)} has no trait of that name`);
+      if (type === "class" && !abilityText(String(system["description"]), String(use["name"]))) fail(`${at}: no heading of that name in the description`);
     }
   };
 
@@ -158,6 +176,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
       if (item["img"] !== BEAST_PICTURE && !PICTURES.has(String(item["img"]))) fail(`no picture ${JSON.stringify(item["img"])} in static/icons`);
       if (typeof system["description"] !== "string") fail("system.description is not a string");
       checkText(item["name"], system, fail);
+      checkUses(item["type"], item["name"], system, fail);
       checkEffects(item["effects"], `!actors.items.effects!${actorId}.${id}`, item["name"], system, fail);
       held.push({ at: where, item, system });
     }
@@ -198,6 +217,7 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
     }
 
     checkText(name, system, fail);
+    checkUses(doc["type"], name, system, fail);
     if (REMOVED_POWERS.has(String(name)) || [...REMOVED_POWERS.keys()].some((p) => name === `Improved ${p}`)) fail("the house rules remove this power or its technique (tools/convert/rules.ts)");
 
     if (removedItem(String(name), String(system["tree"] ?? ""))) fail("the rules remove this feat, talent or equipment (tools/convert/rules.ts)");
@@ -231,11 +251,13 @@ export function validatePacks(files: PackFile[], manifest: SystemManifest = SYST
   }
   for (const type of new Set(docs.map((d) => String(d.doc["type"])))) {
     const ofType = docs.filter((d) => d.doc["type"] === type);
-    const shape = mostCommon(ofType.map((d) => keys(d.system))) ?? "";
+    // Only what has limited uses carries the list; checkUses reads it.
+    const shared = (system: Json) => keys(Object.fromEntries(Object.entries(system).filter(([k]) => k !== "uses")));
+    const shape = mostCommon(ofType.map((d) => shared(d.system))) ?? "";
     for (const d of ofType) {
-      const have = Object.keys(d.system);
+      const have = shared(d.system).split(",");
       const want = shape.split(",");
-      if (keys(d.system) !== shape) problems.push(`${d.at}: system keys differ from the other ${type} ${actorPacks.has(d.pack) ? "actors" : "items"} (missing ${want.filter((k) => !have.includes(k)).join(", ") || "none"}; extra ${have.filter((k) => !want.includes(k)).join(", ") || "none"})`);
+      if (shared(d.system) !== shape) problems.push(`${d.at}: system keys differ from the other ${type} ${actorPacks.has(d.pack) ? "actors" : "items"} (missing ${want.filter((k) => !have.includes(k)).join(", ") || "none"}; extra ${have.filter((k) => !want.includes(k)).join(", ") || "none"})`);
     }
   }
 

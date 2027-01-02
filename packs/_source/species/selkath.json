@@ -34,6 +34,15 @@
         "name": "Swim Speed (4)",
         "description": "<p>A being has a swim speed of 4.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Able Healers",
+        "max": "1",
+        "per": "encounter",
+        "action": "Swift Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [],

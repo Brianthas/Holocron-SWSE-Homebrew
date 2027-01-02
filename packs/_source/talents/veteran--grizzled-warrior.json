@@ -30,7 +30,30 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Standard Action"
+    "action": "Standard Action",
+    "uses": [
+      {
+        "name": "Defy the Odds",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Double the Pain",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Guarded Assault",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

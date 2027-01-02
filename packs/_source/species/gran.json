@@ -30,6 +30,15 @@
         "name": "Darkvision",
         "description": "<p>Beings ignore&nbsp;Concealment&nbsp;(including&nbsp;Total Concealment) from darkness. However, they cannot perceive colors in total darkness.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Innate Accuracy",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [],

@@ -26,6 +26,15 @@
         "name": "Self-Sustaining",
         "description": "<p>Beings do not suffer the effect of Starvation, except in sterile environments.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Dependable Worker",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [],

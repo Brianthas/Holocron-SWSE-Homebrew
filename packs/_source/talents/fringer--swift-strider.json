@@ -30,7 +30,30 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Move Action"
+    "action": "Move Action",
+    "uses": [
+      {
+        "name": "Blurring Burst",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Sudden Assault",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Weaving Stride",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

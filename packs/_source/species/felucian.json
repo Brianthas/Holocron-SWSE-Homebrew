@@ -47,6 +47,15 @@
         "name": "Weapon Familiarity (Felucian Skullblade:Simple Melee Weapons)",
         "description": "<p>This Species treats an Exotic Weapon as another type of weapon.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Force Blast",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

@@ -150,7 +150,7 @@ await expand("Dueling Stance", "play");
   await item("Weapon Focus").update({ "system.choice": "pistols" });
   await until(() => squash(rowOf("Weapon Focus").querySelector(".nm")) === "Weapon Focus (Pistols)");
   const posted = once("createChatMessage");
-  rowOf("Weapon Focus").querySelector('[data-action="useItem"][aria-label^="Send"]').click();
+  rowOf("Weapon Focus").querySelector('[data-action="sendItem"][aria-label^="Send"]').click();
   const message = await posted;
   const html = await message.renderHTML();
   check("Send to chat posts the feat with its choice and its text, from the character", squash(html.querySelector(".flavor-text")) === "Weapon Focus (Pistols)" && message.speaker.actor === actor.id

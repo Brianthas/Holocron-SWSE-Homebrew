@@ -10,13 +10,14 @@ import { askRest, longRest } from "../rest.ts";
 import { canPool, poolDestiny } from "../dice/points.ts";
 import { checkDialog, firstAid, rollCheck, useSecondWind } from "../dice/check.ts";
 import { dyingContext, rollDying, setDying } from "../dice/dying.ts";
-import { readyAllPowers } from "../dice/force.ts";
+import { endOfCombat } from "../dice/force.ts";
 import { openTextOnClick } from "./biography.ts";
 import { keyTabs, markTabs } from "./tabs.ts";
 import { giveTyping, holdTyping, reportTyping } from "./typing.ts";
 import { actionTag } from "../config/actions.ts";
 import { idleMark } from "../config/automated.ts";
-import { hasUse, useAbility } from "../dice/item-card.ts";
+import { hasUse, postItem, useAbility } from "../dice/item-card.ts";
+import { abilitiesOf, abilityOf, abilityRow, clickMark, marksOf, usesOf } from "../uses.ts";
 import { clickFlanking, flankingSwitch, flankingTerms, flankingUsed } from "../dice/flanking.ts";
 import { clickOpportunity, opportunitySwitch } from "../dice/opportunity.ts";
 import { UNARMED_PICTURE, unarmedName, weaponOf } from "../dice/unarmed.ts";
@@ -81,6 +82,8 @@ const QUICK_ROLLS: SkillKey[] = ["perception", "useTheForce", "initiative"];
 const CLASS_PACK = "holocron.classes";
 /** What can be pinned, and what its chip does (mockup 1: "Pin anything from Play or Force"). */
 const PIN_HINTS = { weapon: "Attack", forcePower: "Roll Use the Force", talent: "Send to chat", feat: "Send to chat", feature: "Send to chat" } as const;
+/** A pin's hint for what has a Use: how many of its limited uses are left, if it has any. */
+const useHint = (uses: { left: number; total: number }[]) => (uses.length ? `Use (${uses.reduce((n, u) => n + u.left, 0)} of ${uses.reduce((n, u) => n + u.total, 0)} left)` : "Use");
 /** A pinned skill's id is "skill." and its key. */
 const pinnedSkill = (id: string) => SKILL_KEYS.find((k) => id === `skill.${k}`);
 /** The class a new level goes to: one the character has (item id) or one from the Classes compendium (uuid). */
@@ -106,7 +109,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       darkSide: CharacterSheet.#darkSide, removeFallen: CharacterSheet.#removeFallen, powerPip: CharacterSheet.#powerPip, readyPowers: CharacterSheet.#readyPowers,
       removeCopy: CharacterSheet.#removeCopy, rollPower: CharacterSheet.#rollPower, expand: CharacterSheet.#expand, browse: CharacterSheet.#browse,
       toggleCondition: CharacterSheet.#toggleCondition, toggleFullAttack: CharacterSheet.#toggleFullAttack, deleteEffect: CharacterSheet.#deleteEffect,
-      togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem,
+      togglePin: CharacterSheet.#togglePin, usePin: CharacterSheet.#usePin, useItem: CharacterSheet.#useItem, sendItem: CharacterSheet.#sendItem, useMark: CharacterSheet.#useMark,
       toggleTree: CharacterSheet.#toggleTree, unaddTree: CharacterSheet.#unaddTree, addTree: CharacterSheet.#addTree,
       fillSlot: CharacterSheet.#fillSlot, setLevelHp: CharacterSheet.#setLevelHp, stepQuantity: CharacterSheet.#stepQuantity, pickLanguage: CharacterSheet.#pickLanguage, sheetSettings: CharacterSheet.#sheetSettings,
     },
@@ -116,9 +119,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     sidebar: { template: `${TEMPLATES}/sidebar.hbs`, templates: [`${TEMPLATES}/dying.hbs`], scrollable: [""] },
     band: { template: `${TEMPLATES}/band.hbs` },
     tabs: { template: `${TEMPLATES}/tabs.hbs` },
-    play: { template: `${TEMPLATES}/play.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
+    play: { template: `${TEMPLATES}/play.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`, `${TEMPLATES}/uses.hbs`], scrollable: [""] },
     force: { template: `${TEMPLATES}/force.hbs`, templates: [`${ITEM_TEMPLATES}/power-info.hbs`], scrollable: [""] },
-    talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`], scrollable: [""] },
+    talents: { template: `${TEMPLATES}/talents.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`, `${TEMPLATES}/uses.hbs`], scrollable: [""] },
     build: { template: `${TEMPLATES}/build.hbs`, scrollable: [""] },
     inventory: { template: `${TEMPLATES}/inventory.hbs`, templates: [`${ITEM_TEMPLATES}/gear-info.hbs`], scrollable: [""] },
     effects: { template: `${TEMPLATES}/effects.hbs`, scrollable: [""] },
@@ -202,8 +205,9 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     const abilities = (await Promise.all(actor.items.filter((i) => i.type === "talent" || i.type === "feat").map(async (i) => {
       const { tree = "", action = "" } = i.system as { tree?: string; action?: string };
       const info = this.#expanded.has(i.id ?? "") ? await featInfo(i as Item.Implementation, actor) : null;
-      return { id: i.id, type: i.type, name: nameWithChoice(i), idle: idleMark(i.type, i.name), img: ownPicture(i.img), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), does: hasUse(i), needsChoice: needsChoice(i), info };
+      return { id: i.id, type: i.type, name: nameWithChoice(i), idle: idleMark(i.type, i.name), img: ownPicture(i.img), tree, action: actionTag(action), pinned: pins.has(i.id ?? ""), does: hasUse(actor, i as Item.Implementation), uses: marksOf(actor, i as Item.Implementation), needsChoice: needsChoice(i), info };
     }))).sort((a, b) => a.name.localeCompare(b.name));
+    const limited = await Promise.all(abilitiesOf(actor).map(async (a) => ({ ...await abilityRow(actor, a, this.#expanded.has(a.id)), pinned: pins.has(a.id) })));
     // Build's slots are the record of when each thing was taken; the other tabs read it from them.
     const levelSlots = this.#levelSlotsContext(editMode);
     const taken = levelsTaken(levelSlots);
@@ -347,8 +351,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       pins: this.#pinsContext(),
       stancePinned: pins.has("stance"),
       fullAttack: { ...fullAttackContext(actor), pinned: pins.has("fullAttack") },
-      // Play lists what costs something to use; the Talents & Feats tab lists them all.
-      usable: abilities.filter((a) => a.action),
+      // Play lists what costs something to use or has limited uses, species traits and class abilities with them; the Talents & Feats tab lists every talent and feat.
+      usable: [...abilities.filter((a) => a.action || a.uses.length), ...limited].sort((a, b) => a.name.localeCompare(b.name)),
       abilityLists: [
         { key: "talents", label: "Talents", rows: byLevel("talent"), empty: "No talents. Take one from a level on Build, or drag one from the Talents compendium." },
         { key: "feats", label: "Feats", rows: byLevel("feat"), empty: "No feats. Take one from a level on Build, or drag one from the Feats compendium." },
@@ -718,9 +722,11 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
       if (id === "fullAttack") return [{ id, name: "Full Attack", hint: "Start or end a full attack" }];
       const skill = pinnedSkill(id);
       if (skill) return [{ id, name: SKILLS[skill].label, hint: "Roll (Shift: no dialog)" }];
-      const item = weaponOf(this.actor as Actor.Implementation, id);
+      const actor = this.actor as Actor.Implementation, item = weaponOf(actor, id);
+      const ability = item ? undefined : abilityOf(actor, id);
+      if (ability) return [{ id, name: ability.use.name, hint: useHint([ability.use]) }];
       if (!item || !(item.type in PIN_HINTS)) return [];
-      return [{ id, name: item.name, idle: idleMark(item.type, item.name), hint: hasUse(item) ? "Use" : PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
+      return [{ id, name: item.name, idle: idleMark(item.type, item.name), hint: hasUse(actor, item) ? useHint(usesOf(actor, item)) : PIN_HINTS[item.type as keyof typeof PIN_HINTS] }];
     });
   }
 
@@ -1238,17 +1244,33 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
     }
     const skill = pinnedSkill(id);
     if (skill) return this.#skillRoll(skill, event.shiftKey);
-    const item = weaponOf(this.actor as Actor.Implementation, id);
-    if (!item) return;
-    const actor = this.actor as Actor.Implementation;
+    const actor = this.actor as Actor.Implementation, item = weaponOf(actor, id);
+    if (!item) return void await this.#useAbilityRow(id);
     if (item.type === "weapon") await attackButton(actor, item as Item.Implementation, event.shiftKey);
     else if (item.type === "forcePower") await usePower(actor, item as Item.Implementation, !event.shiftKey);
     else await useAbility(actor, item as Item.Implementation);
   }
 
   static async #useItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
-    const item = this.actor.items.get(target.dataset["itemId"] ?? "");
+    const id = target.dataset["itemId"] ?? "", item = this.actor.items.get(id);
     if (item) await useAbility(this.actor as Actor.Implementation, item as Item.Implementation);
+    else await this.#useAbilityRow(id);
+  }
+
+  /** The Use of a species trait or class ability, by its row's id. */
+  async #useAbilityRow(id: string): Promise<void> {
+    const actor = this.actor as Actor.Implementation, ability = abilityOf(actor, id);
+    if (ability) await useAbility(actor, ability.item, [ability.use]);
+  }
+
+  /** Talents & Feats' Send to chat: the text alone, with no use taken. */
+  static async #sendItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    const item = this.actor.items.get(target.dataset["itemId"] ?? "");
+    if (item) await postItem(this.actor as Actor.Implementation, item as Item.Implementation);
+  }
+
+  static async #useMark(this: CharacterSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    if (this.isEditable) await clickMark(this.actor as Actor.Implementation, target);
   }
 
   /** A condition's switch: the same effect the token's status menu makes. */
@@ -1293,7 +1315,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   static async #readyPowers(this: CharacterSheet): Promise<void> {
-    if (this.isEditable) await readyAllPowers(this.actor as Actor.Implementation);
+    if (this.isEditable) await endOfCombat(this.actor as Actor.Implementation);
   }
 
   /** Edit mode: one copy fewer; the last copy removes the power, after Foundry's confirmation. */

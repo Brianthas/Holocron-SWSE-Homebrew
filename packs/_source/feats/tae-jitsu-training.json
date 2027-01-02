@@ -33,7 +33,16 @@
     "repeatable": false,
     "choice": "",
     "choiceList": "",
-    "action": "Swift Action"
+    "action": "Swift Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [
     {

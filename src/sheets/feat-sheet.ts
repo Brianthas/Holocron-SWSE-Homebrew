@@ -19,7 +19,7 @@ const words = (key: string) => capital(key.replace(/([A-Z])/g, " $1"));
 export class FeatSheet extends ChangesSheet {
   static override PARTS = {
     band: { template: `${ITEM_TEMPLATES}/band.hbs` },
-    body: { template: `${ITEM_TEMPLATES}/feat.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`, `${ITEM_TEMPLATES}/changes.hbs`], scrollable: [""] },
+    body: { template: `${ITEM_TEMPLATES}/feat.hbs`, templates: [`${ITEM_TEMPLATES}/feat-info.hbs`, `${ITEM_TEMPLATES}/changes.hbs`, `${ITEM_TEMPLATES}/uses.hbs`], scrollable: [""] },
   };
 
   /** With several open, the title says which Weapon Focus this is. */
@@ -59,7 +59,7 @@ export class FeatSheet extends ChangesSheet {
       talent: this.item.type === "talent", tree: s.tree ?? "", prerequisite: s.prerequisite.text.replaceAll(STORED_CHOICE, CHOICE_TOKEN), repeatable: s.repeatable,
       actions: actions.map((a) => option(a, a, s.action)),
       choiceLists: CHOICE_LIST_KEYS.map((key) => option(key, words(key), s.choiceList)),
-      changes: this.changesContext(picks),
+      changes: this.changesContext(picks), uses: this.usesContext(),
     };
   }
 

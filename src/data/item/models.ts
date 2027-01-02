@@ -8,6 +8,7 @@ import { OTHER_ABILITIES } from "../../rules/attacks.ts";
 import { bladePicture } from "../../rules/blades.ts";
 import { CARRY_STATES, SLOT_SIZES, WEAPON_HANDS } from "../../rules/inventory.ts";
 import { NATURAL_KEYS, naturalDice } from "../../rules/npc.ts";
+import { PERS } from "../../rules/uses.ts";
 
 // Item models. The converter fills them from the fork's packs; fields hold what the house tables and
 // the fork's data carry, and the character's derivation reads them.
@@ -17,6 +18,10 @@ const int = (initial: number, min?: number) =>
   new fields.NumberField({ required: true, nullable: false, integer: true, initial, ...(min === undefined ? {} : { min }) });
 const text = (initial = "") => new fields.StringField({ required: true, blank: true, initial });
 const strings = () => new fields.ArrayField(new fields.StringField({ required: true, blank: false }));
+/** Limited uses, each with how many are spent (rules/uses.ts). */
+const uses = () => new fields.ArrayField(new fields.SchemaField({
+  name: text(), max: text("1"), per: new fields.StringField({ required: true, blank: false, initial: "encounter", choices: [...PERS] }), action: text(), spent: int(0, 0),
+}));
 const choiceList = () => new fields.StringField({ required: true, blank: true, initial: "", choices: ["", ...CHOICE_LIST_KEYS] });
 
 /** A prerequisite as the fork stores it: the printed text, and the parsed tree the checker walks. */
@@ -47,6 +52,8 @@ function speciesSchema() {
     bonusFeatAll: new fields.BooleanField({ initial: false }),
     /** The species' traits as text; their mechanics are effects on the species item. */
     traits: new fields.ArrayField(new fields.SchemaField({ name: text(), description: text() })),
+    /** The traits with limited uses, each under its trait's name. */
+    uses: uses(),
   };
 }
 export class SpeciesModel extends foundry.abstract.TypeDataModel<ReturnType<typeof speciesSchema>, Item.Implementation> {
@@ -77,6 +84,8 @@ function classSchema() {
     /** Class levels that give a Force technique or secret (core rulebook Tables 12-6 to 12-13; Legacy Era 3-3). */
     techniqueLevels: new fields.ArrayField(new fields.NumberField({ required: true, nullable: false, integer: true, min: 1 })),
     secretLevels: new fields.ArrayField(new fields.NumberField({ required: true, nullable: false, integer: true, min: 1 })),
+    /** The abilities with limited uses, each under its heading in the description. */
+    uses: uses(),
   };
 }
 export class ClassModel extends foundry.abstract.TypeDataModel<ReturnType<typeof classSchema>, Item.Implementation> {
@@ -102,6 +111,7 @@ function featSchema() {
     /** The list its choice offers (config/choices.ts); blank for a feat with no choice. */
     choiceList: choiceList(),
     action: action(),
+    uses: uses(),
   };
 }
 export class FeatModel extends foundry.abstract.TypeDataModel<ReturnType<typeof featSchema>, Item.Implementation> {
@@ -122,6 +132,7 @@ function talentSchema() {
     choice: text(),
     choiceList: choiceList(),
     action: action(),
+    uses: uses(),
   };
 }
 export class TalentModel extends foundry.abstract.TypeDataModel<ReturnType<typeof talentSchema>, Item.Implementation> {
@@ -161,6 +172,7 @@ function featureSchema() {
     /** A technique's power ("Move Object" for Extended Move Object); blank when it improves none. */
     power: text(),
     repeatable: new fields.BooleanField({ initial: false }),
+    uses: uses(),
   };
 }
 export class FeatureModel extends foundry.abstract.TypeDataModel<ReturnType<typeof featureSchema>, Item.Implementation> {

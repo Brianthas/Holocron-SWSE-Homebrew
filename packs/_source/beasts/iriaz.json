@@ -90,7 +90,16 @@
         "description": "<p>Once per encounter, as a Free Action an Iriaz can double its Speed for 1 round. The Iriaz moves -1 step along the Condition Track at the end of the turn on which it uses this ability.</p>",
         "category": "beastQuality",
         "power": "",
-        "repeatable": false
+        "repeatable": false,
+        "uses": [
+          {
+            "name": "",
+            "max": "1",
+            "per": "encounter",
+            "action": "",
+            "spent": 0
+          }
+        ]
       },
       "effects": [],
       "flags": {

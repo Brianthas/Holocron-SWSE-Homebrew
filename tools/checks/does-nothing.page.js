@@ -71,10 +71,10 @@ check("Build's Progression marks a feat and a talent with no effect, and not one
 
 // Sent to chat from its row, or rolled there. A suite before this one can leave another sidebar tab open, where a card has no width.
 ui.sidebar.changeTab("chat", "primary");
-const sent = async (name, tab = "talents", action = "useItem") => {
+const sent = async (name, tab = "talents", action = tab === "talents" ? "sendItem" : "useItem") => {
   const before = new Set(game.messages.map((m) => m.id));
   await show(tab);
-  row(tab, name).querySelector(`[data-action="${action}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: action !== "useItem" }));
+  row(tab, name).querySelector(`[data-action="${action}"]`).dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: action === "rollPower" }));
   await until(() => game.messages.some((m) => !before.has(m.id)));
   const message = game.messages.find((m) => !before.has(m.id)), selector = `#chat .chat-message[data-message-id="${message?.id}"]`;
   await until(() => document.querySelector(selector));

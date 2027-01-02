@@ -13,7 +13,7 @@
       <select id="{{rootId}}-bypass" data-field="system.drBypass"><option value="">Reduces all damage</option>{{#each edit.groups}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
     <div class="field"><label for="{{rootId}}-material">Material</label>
       <select id="{{rootId}}-material" data-field="system.material">{{#each edit.materials}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
-      <span class="hint">Beskar'gam is for Mandalorians.</span></div>
+      <span class="hint">Beskar'gam is given out in play, to Mandalorians.</span></div>
     {{#if edit.beskar}}
     <div class="field"><label for="{{rootId}}-beskar">Beskar'gam DR</label><input id="{{rootId}}-beskar" type="text" inputmode="numeric" data-field="system.beskarReduction" value="{{edit.beskar.value}}">
       <span class="hint">Against all damage, lightsabers included.</span></div>

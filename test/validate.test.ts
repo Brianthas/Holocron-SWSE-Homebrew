@@ -204,6 +204,21 @@ describe("the validator's effect and change checks", () => {
   });
 });
 
+describe("the validator's limited uses", () => {
+  const KNACK = "talents/fortune--knack.json", WOOKIEE = "species/wookiee.json";
+  it("rejects a count that is no number or formula, a period it does not know, and one already spent", () => {
+    expect(broken(KNACK, (d) => { d.system.uses[0].max = "floor(@levels / 2)"; })).toEqual([`${KNACK}: use "": max "floor(@levels / 2)" is neither a number nor a formula over @level, @levelIn, @dex and @has`]);
+    expect(broken(KNACK, (d) => { d.system.uses[0].max = "0"; })).toHaveLength(1);
+    expect(broken(KNACK, (d) => { d.system.uses[0].max = "floor(@level / 2)"; })).toEqual([]);
+    expect(broken(KNACK, (d) => { d.system.uses[0].per = "week"; })).toEqual([`${KNACK}: use "": per "week", spent 0`]);
+    expect(broken(KNACK, (d) => { d.system.uses[0].spent = 1; })).toEqual([`${KNACK}: use "": per "day", spent 1`]);
+  });
+  it("rejects a species' use with no trait of its name, and a class's with no heading", () => {
+    expect(broken(WOOKIEE, (d) => { d.system.uses[0].name = "Fury"; })).toEqual([`${WOOKIEE}: use "Fury": Wookiee has no trait of that name`]);
+    expect(broken("classes/officer.json", (d) => { d.system.uses[0].name = "Lend Talent"; })).toEqual(['classes/officer.json: use "Lend Talent": no heading of that name in the description']);
+  });
+});
+
 describe("the validator's pack list", () => {
   it("rejects a pack folder system.json does not declare, and a declared pack left empty", () => {
     const armor = PACKS.filter((f) => f.pack === "armor");

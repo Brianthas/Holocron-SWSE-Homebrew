@@ -30,7 +30,16 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Full-Round Action"
+    "action": "Full-Round Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

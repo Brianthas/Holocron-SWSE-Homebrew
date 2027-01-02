@@ -33,7 +33,7 @@ const PASSIVE = [
 const BY_NAME: Record<string, string> = {
   ...Object.fromEntries(PASSIVE.map((name) => [name, ""])),
   "Bantha Herder": "Free Action", "Bantha Rush": "Free Action", "Demoralizing Strike": "Free Action", "Echani Training": "Free Action", "Forceful Blast": "Free Action", "Knockback": "Free Action", "Tempest Tossed": "Free Action",
-  "Befuddle": "Swift Action", "Helpful": "Swift Action", "Leading Feint": "Swift Action", "Maintain Focus": "Swift Action", "Swift Shot": "Swift Action", "Visions": "Swift Action",
+  "Befuddle": "Swift Action", "Helpful": "Swift Action", "Impose Order": "Swift Action", "Leading Feint": "Swift Action", "Maintain Focus": "Swift Action", "Swift Shot": "Swift Action", "Visions": "Swift Action",
   "Grab Back": "Reaction", "Melee Opportunist": "Reaction", "Mounted Regiment": "Reaction", "Risk for Reward": "Reaction", "Target Visions": "Reaction", "Velocity": "Reaction",
   "Coordinate": "Standard Action", "Dark Healing": "Standard Action", "Hesitate": "Standard Action", "Trust": "Standard Action",
   "Mind Probe": "Full-Round Action", "Flurry Attack": "No Action", "Punishing Strike": "No Action",

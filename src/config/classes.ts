@@ -1,6 +1,7 @@
 /** The classes whose level an effect can count, by the key it names ("@levelIn.bountyHunter"). */
 export const LEVEL_CLASSES = {
-  agent: "Agent", bountyHunter: "Bounty Hunter", eliteTrooper: "Elite Trooper", engineer: "Engineer", forceAdept: "Force Adept", gunslinger: "Gunslinger", operative: "Operative",
+  agent: "Agent", bountyHunter: "Bounty Hunter", eliteTrooper: "Elite Trooper", engineer: "Engineer", forceAdept: "Force Adept", gunslinger: "Gunslinger", meleeDuelist: "Melee Duelist",
+  officer: "Officer", operative: "Operative",
 } as const;
 
 const cellText = (cell: string): string => cell.replace(/<[^>]+>|&nbsp;/g, " ").trim();

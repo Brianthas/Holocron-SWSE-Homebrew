@@ -19,7 +19,16 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Free Action"
+    "action": "Free Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "max(1, min(1, @has.combatReflexes) * @dex)",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

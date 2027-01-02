@@ -34,6 +34,22 @@
         "name": "Weapon Familiarity (Massassi Lanvarok:Simple Ranged Weapons)",
         "description": "<p>This Species treats an Exotic Weapon as another type of weapon.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Warrior's Awareness",
+        "max": "1",
+        "per": "encounter",
+        "action": "Reaction",
+        "spent": 0
+      },
+      {
+        "name": "Duty Bound",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

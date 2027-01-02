@@ -22,6 +22,15 @@
         "name": "Bonus Feat",
         "description": "<p>Beings gain one bonus&nbsp;Feat&nbsp;at 1st level.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Strength Surge",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [],

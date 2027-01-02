@@ -35,6 +35,15 @@
         "name": "Bonus Feat (Armor Proficiency (Light))",
         "description": "<p>A being gains Armor Proficiency as a bonus feat.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Mechanical Savant",
+        "max": "1",
+        "per": "encounter",
+        "action": "Swift Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

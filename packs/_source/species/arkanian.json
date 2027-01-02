@@ -26,6 +26,15 @@
         "name": "Logical Reasoning",
         "description": "<p>A being can use their Intelligence modifier in place of their Charisma modifier on Persuasion checks.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Flash of Genius",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

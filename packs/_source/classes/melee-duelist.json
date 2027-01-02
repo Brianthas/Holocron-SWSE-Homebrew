@@ -24,7 +24,16 @@
     "talents": [],
     "traditionApproval": false,
     "techniqueLevels": [],
-    "secretLevels": []
+    "secretLevels": [],
+    "uses": [
+      {
+        "name": "Master of Movement",
+        "max": "floor(@levelIn.meleeDuelist / 2)",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

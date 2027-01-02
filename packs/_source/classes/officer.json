@@ -24,7 +24,16 @@
     "talents": [],
     "traditionApproval": false,
     "techniqueLevels": [],
-    "secretLevels": []
+    "secretLevels": [],
+    "uses": [
+      {
+        "name": "Share Talent",
+        "max": "floor(@levelIn.officer / 2)",
+        "per": "day",
+        "action": "Standard Action",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

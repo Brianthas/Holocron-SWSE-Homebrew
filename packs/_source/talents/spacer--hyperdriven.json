@@ -15,7 +15,16 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "No Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "day",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

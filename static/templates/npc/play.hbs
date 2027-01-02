@@ -28,7 +28,7 @@
         <label>Force Points <input type="text" class="box own" id="{{@root.rootId}}-fp" data-pool="forcePoints" value="{{points}}" autocomplete="off">/ {{pointsMax}}</label>
         <label>Destiny <input type="text" class="box own" id="{{@root.rootId}}-dp" data-pool="destiny" value="{{destiny}}" autocomplete="off">/ {{destinyMax}}</label>
         <button type="button" class="btn" data-action="secondWind" {{#unless wind}}disabled{{/unless}}>{{windLabel}}</button>
-        <button type="button" class="btn" data-action="rest" data-tooltip="Hit points, Force Points, powers and Second Wind">Rest</button>
+        <button type="button" class="btn" data-action="rest" data-tooltip="Hit points, Force Points, powers, Second Wind and limited uses">Rest</button>
       </div>
       {{#with dying}}{{> "systems/holocron/templates/sheet/dying.hbs" this}}{{/with}}
       {{/with}}

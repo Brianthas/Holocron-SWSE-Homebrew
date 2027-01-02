@@ -38,7 +38,16 @@
     "repeatable": false,
     "choice": "",
     "choiceList": "",
-    "action": "Reaction"
+    "action": "Reaction",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

@@ -1,5 +1,6 @@
 <section class="hc-item-body">
   {{#if edit}}
+  {{#if edit.uses}}{{> "systems/holocron/templates/item/uses.hbs" uses=edit.uses}}{{/if}}
   {{> "systems/holocron/templates/item/changes.hbs"}}
   <section class="block" data-block="text">
     <div class="section-head"><h3>Text</h3></div>

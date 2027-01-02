@@ -40,7 +40,30 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Swift Action"
+    "action": "Swift Action",
+    "uses": [
+      {
+        "name": "Directed Attack",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Strength in Numbers",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Temporary Allies",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

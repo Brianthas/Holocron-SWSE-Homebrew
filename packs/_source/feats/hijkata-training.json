@@ -28,7 +28,23 @@
     "repeatable": false,
     "choice": "",
     "choiceList": "",
-    "action": "Full-Round Action"
+    "action": "Full-Round Action",
+    "uses": [
+      {
+        "name": "Hijkata Training",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Hijkata Expertise",
+        "max": "min(1, @has.hijkataExpertise)",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [
     {

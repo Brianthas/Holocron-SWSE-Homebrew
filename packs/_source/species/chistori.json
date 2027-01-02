@@ -26,6 +26,15 @@
         "name": "Rage",
         "description": "<p>Once per day, a being can fly into a Rage as a Swift Action. While Raging, the being temporarily gains a +2 Rage bonus on melee attack rolls and melee damage rolls, but cannot use Skills that require patience and concentration, such as Mechanics, Stealth, or Use the Force. A fit of Rage lasts for a number of rounds equal to 5 + the being's Constitution modifier.</p><p>At the end of its Rage, the being moves -1 Persistent step along the Condition Track. The penalties imposed by this Persistent Condition persist until the being takes at least 10 minutes to recuperate, during which time the being can't engage in any strenuous activity.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Rage",
+        "max": "1 + @has.extraRage",
+        "per": "day",
+        "action": "Swift Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

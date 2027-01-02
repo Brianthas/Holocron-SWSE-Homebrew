@@ -64,7 +64,10 @@ const hold = async (states) => {
 const active = () => guard.effects.filter((e) => e.getFlag("holocron", "lightsaberDefense") && e.active);
 const press = () => sheet.element.querySelector(`[data-list="usable"] [data-action="useItem"][data-item-id="${guard.items.getName("Lightsaber Defense").id}"]`)
   ?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-const use = async () => { const posted = once("createChatMessage"); press(); await posted; await until(() => active().length === 1); };
+const use = async () => { const posted = once("createChatMessage"); press(); await posted; await until(() => active().length === 1);
+  // A click while the last Use is still being saved does nothing, as for a double click: one turn of the event loop lets it finish.
+  await tick();
+};
 
 try {
   await hold({ "Lightsaber": { carry: "carried", grip: "one" }, "Shotosaber": { carry: "carried" }, "Lightsaber Staff": { carry: "carried" } });

@@ -2,12 +2,13 @@ import type { CharacterModel } from "./data/actor/character.ts";
 import type { NpcModel } from "./data/actor/npc.ts";
 import { isStatted } from "./data/actor/kinds.ts";
 import { dialogWindow } from "./apps/window.ts";
+import { PERS } from "./rules/uses.ts";
+import { restoreUses } from "./uses.ts";
 
 /**
  * A long rest (rulings.md, Hit points and healing: Rest): hit points to full, temporary ones gone, Force Points to their
- * per-day number, every Force power ready, Second Wind restored. The sheet's Rest runs it for one
+ * per-day number, every Force power and limited use ready, Second Wind restored. The sheet's Rest runs it for one
  * character; the GM's New Day runs it for every character a player owns. Each posts what it changed.
- * Per-day talent uses join when talents track uses.
  */
 export async function longRest(actor: Actor.Implementation, { chat = true }: { chat?: boolean } = {}): Promise<string[]> {
   const s = actor.system as CharacterModel;
@@ -31,6 +32,9 @@ export async function longRest(actor: Actor.Implementation, { chat = true }: { c
     await actor.updateEmbeddedDocuments("Item", powers.map(({ item, sys }) => ({ _id: item.id, "system.ready": sys.copies })));
     changed.push(`Force powers ready: ${powers.map(({ item }) => item.name).join(", ")}`);
   }
+
+  const uses = await restoreUses(actor, PERS);
+  if (uses.length) changed.push(`Uses back: ${uses.join(", ")}`);
 
   // Effects that last until a rest end now. Core expires effects only on the active GM's client
   // (ActiveEffectRegistry#refresh); a player's Rest reaches the GM through its chat message instead.
@@ -78,7 +82,7 @@ function isPlayers(actor: Actor.Implementation): boolean {
 const party = () => game.actors.filter((a) => isStatted(a as Actor.Implementation) && isPlayers(a as Actor.Implementation) && (a.system as unknown as CharacterModel).hpState !== "dead");
 
 /** What a rest brings back, as the questions before one say it. */
-const RESTORES = "Hit points, Force Points, Second Wind and Force powers come back in full. Temporary hit points end.";
+const RESTORES = "Hit points, Force Points, Second Wind, Force powers and limited uses come back in full. Temporary hit points end.";
 
 const ask = (title: string, text: string, yes: string) => foundry.applications.api.DialogV2.confirm({
   renderOptions: dialogWindow(), window: { title }, content: `<p>${foundry.utils.escapeHTML(text)}</p>`, yes: { label: yes }, no: { label: "Cancel" }, rejectClose: false,

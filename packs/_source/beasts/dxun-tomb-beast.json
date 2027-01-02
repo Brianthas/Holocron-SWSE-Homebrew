@@ -147,7 +147,16 @@
         "description": "<p>Once per encounter as a Free Action, a Dxun Tomb Beast can infect a target that it has just damaged with The Dark Side. Treat this as Sith Poison.</p>",
         "category": "beastQuality",
         "power": "",
-        "repeatable": false
+        "repeatable": false,
+        "uses": [
+          {
+            "name": "",
+            "max": "1",
+            "per": "encounter",
+            "action": "",
+            "spent": 0
+          }
+        ]
       },
       "effects": [],
       "flags": {
@@ -166,7 +175,16 @@
         "description": "<p>Once per encounter as a Swift Action, a Dxun Tomb Beast can enter a Mutant Rage, gaining a +4 Rage bonus on melee attack rolls and melee damage rolls until the end of its turn.</p>",
         "category": "beastQuality",
         "power": "",
-        "repeatable": false
+        "repeatable": false,
+        "uses": [
+          {
+            "name": "",
+            "max": "1",
+            "per": "encounter",
+            "action": "",
+            "spent": 0
+          }
+        ]
       },
       "effects": [],
       "flags": {

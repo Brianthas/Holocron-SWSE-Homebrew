@@ -4,6 +4,14 @@
 
 - Armor has a Material: Standard or Beskar'gam. Beskar'gam gives Damage Reduction 5 for Battle Armor and 2 for the others, against all
   damage, lightsabers included. It takes the place of the armor's own. Set it in the armor's window, in Edit mode.
+- Feats, talents, species traits and class abilities with limited uses show them: a dot for each use per encounter, a triangle for
+  each per day. Use takes one; clicking a mark takes one or gives one back. The end of a combat brings back the ones per
+  encounter, and a rest brings back all of them. Counts that follow a level, Dexterity or another feat do so by themselves.
+  - Species traits and class abilities with limited uses, such as Rage, are on Play.
+  - A talent with one use for each of several actions asks which one you use.
+  - A feat's, talent's or NPC trait's window sets its limited uses, in Edit mode.
+  - Send to chat on Talents & Feats posts the text and takes no use.
+  - Characters made before this get the marks.
 
 ## 0.1.2 - 2027-01-01
 

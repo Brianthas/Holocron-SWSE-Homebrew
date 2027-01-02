@@ -47,14 +47,15 @@
         <div class="empty-note">No weapons.</div>
         {{/each}}
       </div>
-      <div class="section-head talents-head"><h3>Talents, feats, stances</h3></div>
+      <div class="section-head talents-head"><h3>Talents, feats, stances</h3><button type="button" class="btn" data-action="readyPowers" data-tooltip="Force powers and uses per encounter are ready again. Ending the combat in the tracker does this by itself.">End of combat</button></div>
       <div class="list" data-list="usable">
         {{#each usable}}
         <div class="list-row" data-item-id="{{id}}" data-pin-id="{{id}}">
-          <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if info}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if info}}&#9662;{{else}}&#9656;{{/if}}</button>{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}<button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{{idle}}}<span class="cost-tag">{{action}}</span></div>
+          <div class="main"><button type="button" class="expander" data-action="expand" data-item-id="{{id}}" aria-expanded="{{#if (or info text)}}true{{else}}false{{/if}}" aria-label="Show {{name}}">{{#if (or info text)}}&#9662;{{else}}&#9656;{{/if}}</button>{{#if img}}<img class="item-img" src="{{img}}" alt="">{{/if}}<button type="button" class="nm" data-action="expand" data-item-id="{{id}}">{{name}}</button>{{{idle}}}{{#if action}}<span class="cost-tag">{{action}}</span>{{/if}}{{> "systems/holocron/templates/sheet/uses.hbs" uses}}</div>
           <div class="end"><button type="button" class="btn" data-action="useItem" data-item-id="{{id}}">{{#if does}}Use{{else}}Send to chat{{/if}}</button>
             <button type="button" class="pin-toggle" data-action="togglePin" data-pin-id="{{id}}" aria-pressed="{{pinned}}" aria-label="Pin {{name}}"><i class="fa-solid fa-thumbtack" inert></i></button></div>
           {{#if info}}<div class="detail">{{> "systems/holocron/templates/item/feat-info.hbs" info}}</div>{{/if}}
+          {{#if text}}<div class="detail">{{{text}}}</div>{{/if}}
         </div>
         {{/each}}
         <div class="list-row" data-pin-id="fullAttack">

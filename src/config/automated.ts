@@ -59,6 +59,10 @@ export const AUTOMATED: Record<"feat" | "talent" | "forcePower" | "feature" | "d
     "Dual Weapon Mastery I": "A full attack with two weapons you are proficient with, or both ends of a double weapon, starts at -5 instead of -10.",
     "Dual Weapon Mastery II": "A full attack with two weapons you are proficient with, or both ends of a double weapon, starts at -2 instead of -10.",
     "Dual Weapon Mastery III": "A full attack with two weapons you are proficient with, or both ends of a double weapon, has no two-weapon penalty.",
+    // src/uses.ts, tools/convert/uses.ts
+    "Channel Rage": "Using it takes one of your uses of Rage too.",
+    "Extra Rage": "Adds a use of Rage per day, each time you take it.",
+    "Recurring Success": "By hand: in the window of the feat or talent you chose, in Edit mode, raise its limited uses by 1.",
     // rules/talent-access.ts
     "Force Sensitivity": `Opens the general Force talent trees: ${trees.slice(0, -1).join(", ")} and ${trees.at(-1)}.`,
     // rules/force.ts forcePowersKnown, rules/slots.ts

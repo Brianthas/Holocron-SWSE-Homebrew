@@ -26,6 +26,15 @@
         "name": "Xenophobia",
         "description": "<p>Beings&nbsp;gain a +2&nbsp;Species&nbsp;bonus to their&nbsp;Will Defense&nbsp;against&nbsp;Persuasion&nbsp;checks made to improve their&nbsp;Attitude&nbsp;by any creature of a different&nbsp;Species.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Mechanical Aptitude",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

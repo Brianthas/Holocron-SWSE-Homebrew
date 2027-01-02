@@ -31,7 +31,23 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Reaction"
+    "action": "Reaction",
+    "uses": [
+      {
+        "name": "Lockout",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      },
+      {
+        "name": "Untraceable",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

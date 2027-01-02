@@ -22,6 +22,7 @@ import { total as totalOf, untyped } from "../rules/modifiers.ts";
 import { postDamage } from "./attack.ts";
 import { rollCheck } from "./check.ts";
 import { payPoint } from "./points.ts";
+import { restoreUses } from "../uses.ts";
 
 const escape = (s: string) => foundry.utils.escapeHTML(s);
 
@@ -292,18 +293,23 @@ export async function spendSecret(message: ChatMessage.Implementation, secret: s
 }
 
 /**
- * Ending a combat deletes it; the active GM's client then readies the powers of every character in
- * it, as the sheet's End of combat button does. One writer, so two clients never update the same item.
+ * Ending a combat deletes it; the active GM's client then does for every character in it what the
+ * sheet's End of combat button does. One writer, so two clients never update the same item.
  */
 export async function onCombatEnd(combat: Combat.Implementation): Promise<void> {
   if (!game.users.activeGM?.isSelf) return;
   const actors = new Set<Actor.Implementation>();
   for (const combatant of combat.combatants) if (isStatted(combatant.actor as Actor.Implementation | null)) actors.add(combatant.actor as Actor.Implementation);
-  for (const actor of actors) await readyAllPowers(actor);
+  for (const actor of actors) await endOfCombat(actor);
 }
 
-/** End of combat: every Force power's copies ready again (the power model's ready field). */
-export async function readyAllPowers(actor: Actor.Implementation): Promise<void> {
+/** End of combat: every Force power's copies are ready again, and every use limited by the encounter. */
+export async function endOfCombat(actor: Actor.Implementation): Promise<void> {
+  await readyAllPowers(actor);
+  await restoreUses(actor, ["encounter"]);
+}
+
+async function readyAllPowers(actor: Actor.Implementation): Promise<void> {
   const updates = actor.items.filter((i) => i.type === "forcePower")
     .filter((i) => (i.system as unknown as PowerData).ready !== (i.system as unknown as PowerData).copies)
     .map((i) => ({ _id: i.id, "system.ready": (i.system as unknown as PowerData).copies }));

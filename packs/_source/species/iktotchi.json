@@ -26,6 +26,15 @@
         "name": "Limited Precognition",
         "description": "<p>Once per encounter, as a Reaction, a being can grant themself or any Vehicle the being Pilots a +2 Species bonus to Reflex Defense against any single attack.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Limited Precognition",
+        "max": "1",
+        "per": "encounter",
+        "action": "Reaction",
+        "spent": 0
+      }
     ]
   },
   "effects": [

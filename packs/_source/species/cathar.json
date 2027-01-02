@@ -30,6 +30,15 @@
         "name": "Bonus Class Skill (Climb)",
         "description": "<p>A particular Skill is always a Class Skill for beings.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Reactive Claw",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [],

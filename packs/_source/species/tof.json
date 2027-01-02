@@ -39,6 +39,15 @@
         "name": "Fearless",
         "description": "<p>Once per encounter, a being can ignore one Fear-related or Mind-Affecting effect used against it. Beings also gain a +5 Species bonus to their Will Defense against attempts to Intimidate them.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Fearless",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

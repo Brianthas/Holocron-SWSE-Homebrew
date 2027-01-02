@@ -22,6 +22,15 @@
         "name": "Impose Order",
         "description": "<p>Once per encounter, a being can spend a&nbsp;Swift Action&nbsp;to allow each ally within 12 squares to move up to half that ally's Speed as a&nbsp;Reaction. This movement does not provoke&nbsp;Attacks of Opportunity.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Impose Order",
+        "max": "1",
+        "per": "encounter",
+        "action": "Swift Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

@@ -125,7 +125,16 @@
         "description": "<p>Once per day, a Nadir Spider can spew a jet of highly corrosive acid. The Acid Spray affects a single target within 5 squares of the Nadir Spider. If the Nadir Spider hits with its Acid Spray, the target takes 2d4 points of Acid damage plus an additional 2d4 points of Acid damage at the start of the target's turn every round until the acid is washed off or treated (Requiring a DC 15 Treat Injury check and a Medical Kit).</p>",
         "category": "beastQuality",
         "power": "",
-        "repeatable": false
+        "repeatable": false,
+        "uses": [
+          {
+            "name": "",
+            "max": "1",
+            "per": "day",
+            "action": "",
+            "spent": 0
+          }
+        ]
       },
       "effects": [],
       "flags": {

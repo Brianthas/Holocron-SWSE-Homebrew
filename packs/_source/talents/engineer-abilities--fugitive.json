@@ -18,7 +18,16 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "No Action"
+    "action": "No Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "flags": {
     "holocron": {

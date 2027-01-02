@@ -18,7 +18,16 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "",
-    "action": "Swift Action"
+    "action": "Swift Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "floor(@levelIn.agent / 2)",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "flags": {
     "holocron": {

@@ -19,7 +19,16 @@
     "maxTimes": 0,
     "choice": "",
     "choiceList": "mandalorianFerocity",
-    "action": "No Action"
+    "action": "No Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [
     {

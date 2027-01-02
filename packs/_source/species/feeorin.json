@@ -34,6 +34,15 @@
         "name": "Inborn Resilience",
         "description": "<p>A being can catch a Second Wind even when unconscious (no Action required, but the Second Wind can only be taken when the being would normally get a turn).</p><p>Catching a Second Wind while unconscious also moves the being +3 steps on the Condition Track.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Brutal",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

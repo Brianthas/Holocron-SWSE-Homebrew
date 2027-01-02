@@ -28,7 +28,16 @@
     "talents": [],
     "traditionApproval": false,
     "techniqueLevels": [],
-    "secretLevels": []
+    "secretLevels": [],
+    "uses": [
+      {
+        "name": "Delay Damage",
+        "max": "1",
+        "per": "encounter",
+        "action": "Reaction",
+        "spent": 0
+      }
+    ]
   },
   "effects": [
     {

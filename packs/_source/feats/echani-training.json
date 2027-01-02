@@ -28,7 +28,16 @@
     "repeatable": false,
     "choice": "",
     "choiceList": "",
-    "action": "Free Action"
+    "action": "Free Action",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

@@ -2,6 +2,7 @@ import { withoutAttackColumn, withoutClassSkills } from "./config/classes.ts";
 import { classAbilityTree } from "./config/talents.ts";
 import { migrateHpStates } from "./effects/hp-state.ts";
 import { FEAT_FIELDS, GAINED_EFFECTS, printedText, RENAMED_POWERS } from "./rules/printed-text.ts";
+import type { Use } from "./rules/uses.ts";
 import { bonusFeatTraits, missingSkillEffects, traitPlan, type EffectData, type Trait } from "./rules/trait-text.ts";
 import { grantSpeciesFeat, speciesFeats } from "./sheets/add-item.ts";
 import { migrateTokens } from "./tokens.ts";
@@ -367,6 +368,23 @@ async function migrateBeskar(): Promise<void> {
   }));
 }
 
+/**
+ * Migration 20: copies take their limited uses from the compendium, by name and tree; a beast's own traits from the beasts.
+ * A species copy takes those of the traits it still has.
+ */
+async function migrateUses(): Promise<void> {
+  const usesOf = (item: unknown) => (item as { system: { uses?: Use[] } }).system.uses ?? [];
+  const given = new Map<string, Use[]>();
+  const take = (item: Item.Implementation) => { if (usesOf(item).length) given.set(key(item as never), usesOf(item)); };
+  for (const pack of ["feats", "talents", "species", "classes"]) (await game.packs?.get(`holocron.${pack}`)?.getDocuments() ?? []).forEach((d) => take(d as Item.Implementation));
+  for (const beast of await game.packs?.get("holocron.beasts")?.getDocuments() ?? []) for (const item of (beast as unknown as Actor.Implementation).items) if (item.type === "feature") take(item as Item.Implementation);
+  await updateCopies((items) => [...items].flatMap((item) => {
+    const traits = item.type === "species" ? (item.system as unknown as { traits: Trait[] }).traits.map((t) => t.name) : null;
+    const uses = (given.get(key(item as never)) ?? []).filter((u) => !traits || traits.includes(u.name));
+    return uses.length && !usesOf(item).length ? [{ _id: item.id, system: { uses: uses.map((u) => ({ ...u })) } }] : [];
+  }));
+}
+
 /** Append only. Never renumber or remove an entry that has shipped. */
 const MIGRATIONS: Migration[] = [
   { version: 1, label: "token bars and sizes", run: migrateTokens },
@@ -388,6 +406,7 @@ const MIGRATIONS: Migration[] = [
   { version: 17, label: "bonuses of class features", run: migrateClassFeatures },
   { version: 18, label: "printed text of Force powers, feats, talents, equipment, classes and species traits, and the bonuses they lacked", run: migrateErrata },
   { version: 19, label: "what armor gives as Beskar'gam", run: migrateBeskar },
+  { version: 20, label: "uses per encounter and per day", run: migrateUses },
 ];
 
 export const LATEST_MIGRATION = MIGRATIONS.at(-1)?.version ?? 0;

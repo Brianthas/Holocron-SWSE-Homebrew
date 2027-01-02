@@ -34,6 +34,15 @@
         "name": "Poison (Species)",
         "description": "<p>If the Natural Weapons of a being can deal damage to a living target, the target is also Poisoned. If the Poison succeeds on an attack roll (1d20 + the being's Character Level) against the target's Fortitude Defense, the target moves -1 step along the Condition Track.</p><p>A target moved to the end of the Condition Track by the Poison is Immobilized, but not Unconscious.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Rage",
+        "max": "1 + @has.extraRage",
+        "per": "day",
+        "action": "Swift Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

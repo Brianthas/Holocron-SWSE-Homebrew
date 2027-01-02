@@ -830,3 +830,15 @@
 .holocron.hc-table .hc-first-aid label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .holocron.hc-table .hc-first-aid input[type="number"] { width: 90px; }
 .holocron.hc-table .warn { margin: 0; color: var(--hc-failure); font-weight: 600; }
+
+// Limited uses, on a character's sheet and an NPC's: a dot for each one per encounter, a triangle for each one per day.
+.holocron:is(.hc-sheet, .hc-npc) {
+  .uses { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; .meta { margin-left: 2px; font: 12px var(--hc-font-body); color: var(--hc-muted); white-space: nowrap; } }
+  button.use-mark {
+    flex: none; width: 17px; height: 17px; min-height: 0; padding: 0; border: 0; background: none; cursor: pointer;
+
+    svg { display: block; width: 100%; height: 100%; fill: transparent; stroke: var(--hc-accent-line); stroke-width: 1.6; stroke-linejoin: round; }
+    &.on svg { fill: var(--hc-accent); stroke: var(--hc-accent-text); }
+    &:hover:not(:disabled) svg { stroke: var(--hc-text); }
+  }
+}

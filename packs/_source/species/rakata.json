@@ -38,6 +38,22 @@
         "name": "Conditional Bonus Feat (Weapon Focus)",
         "description": "<p>A being with Weapon Proficiency (Simple), or proficient in an exotic melee weapon, gains Weapon Focus as a bonus feat, for simple weapons or for that exotic melee weapon.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Rage",
+        "max": "1 + @has.extraRage",
+        "per": "day",
+        "action": "Swift Action",
+        "spent": 0
+      },
+      {
+        "name": "Ancient Knowledge",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

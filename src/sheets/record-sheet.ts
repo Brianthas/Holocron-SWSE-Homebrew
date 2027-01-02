@@ -11,7 +11,7 @@ import { recordInfo } from "./record-info.ts";
 export class RecordSheet extends ChangesSheet {
   static override PARTS = {
     band: { template: `${ITEM_TEMPLATES}/band.hbs` },
-    body: { template: `${ITEM_TEMPLATES}/record.hbs`, templates: [`${ITEM_TEMPLATES}/gear-info.hbs`, `${ITEM_TEMPLATES}/changes.hbs`], scrollable: [""] },
+    body: { template: `${ITEM_TEMPLATES}/record.hbs`, templates: [`${ITEM_TEMPLATES}/gear-info.hbs`, `${ITEM_TEMPLATES}/changes.hbs`, `${ITEM_TEMPLATES}/uses.hbs`], scrollable: [""] },
   };
 
   /** A class joins a character by Level up, which records the level with it. */
@@ -32,6 +32,6 @@ export class RecordSheet extends ChangesSheet {
 
   override async _prepareContext(options: never) {
     const context = await super._prepareContext(options);
-    return Object.assign(context, this.editing ? { edit: { changes: this.changesContext(null) } } : { info: await recordInfo(this.item as Item.Implementation, this.owner) });
+    return Object.assign(context, this.editing ? { edit: { changes: this.changesContext(null), uses: this.item.type === "feature" ? this.usesContext() : null } } : { info: await recordInfo(this.item as Item.Implementation, this.owner) });
   }
 }

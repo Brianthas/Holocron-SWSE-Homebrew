@@ -13,6 +13,11 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   website"): where `episode-vii` and another snapshot (`droids`) disagree, `episode-vii` applies.
 - **Round down** (Bryan, 2026-09-24): any fraction or division rounds down unless a specific rule
   says otherwise (the Dark Side maximum, half Wisdom rounded up, is one that does).
+- **Uses per encounter are dots and uses per day are triangles** (Bryan, 2027-01-01: "Can we do dots for encounter and triangles
+  for day? that way there is a visual difference"). My readings:
+  - **Use** takes one. Send to chat on Talents & Feats posts the text and takes none. A click on a mark takes one or gives it back.
+  - The end of a combat gives back the uses per encounter, and a rest gives back both.
+  - What is once for each target, or once a turn, has no mark.
 - **Meeting a defense or DC beats it** (Bryan, 2026-09-24), including where a power or talent
   says "exceed".
 
@@ -165,7 +170,7 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   2026-09-24). Battle Armor's DR 2/Lightsabers stops everything but lightsabers. A DR written /-
   (every Beskar upgrade in the armor table) stops everything, lightsabers included.
 - **Beskar'gam is a material set on the armor** (Bryan, 2027-01-01: "either a switch or a "materials" section in armor to mark
-  it as beskar works"). Its Damage Reduction takes the place of the armor's own, as two kinds do not add. Who may have it is
+  it as beskar works"). "its only given out rp wise to mandalorians". Its Damage Reduction takes the place of the armor's own, as two kinds do not add. Who may have it is
   the table's to say: "The only way you are getting Beskar'gam is if you are a Mandalorian" (episode-vii, Armor).
 - **Two kinds of DR do not add.** "When a character with multiple types of damage reduction takes damage, use whichever
   damage reduction value most benefits the character, based on the type of damage" (core rulebook, page 158). An Elite

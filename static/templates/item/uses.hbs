@@ -1,0 +1,12 @@
+<section class="block" data-block="uses">
+  <div class="section-head"><h3>Limited uses</h3></div>
+  {{#each uses}}
+  <div class="change" data-use="{{index}}">
+    <input type="text" class="amount" id="{{@root.rootId}}-use-{{index}}-max" data-use-part="max" value="{{max}}" aria-label="How many" data-tooltip="A whole number, or a formula with @level that gives one at every level, like floor(@level / 2).">
+    <select class="kind" id="{{@root.rootId}}-use-{{index}}-per" data-use-part="per" aria-label="How often"><option value="encounter" {{#if (eq per "encounter")}}selected{{/if}}>per encounter</option><option value="day" {{#if (eq per "day")}}selected{{/if}}>per day</option></select>
+    <input type="text" class="target" id="{{@root.rootId}}-use-{{index}}-name" data-use-part="name" value="{{name}}" placeholder="For which action (blank: all of it)" aria-label="For which action">
+    <button type="button" class="x" data-action="removeUse" aria-label="Remove" data-tooltip="Remove"><i class="fa-solid fa-xmark" inert></i></button>
+  </div>
+  {{/each}}
+  <button type="button" class="add" data-action="addUse"><i class="fa-solid fa-plus" inert></i> Add a limited use</button>
+</section>

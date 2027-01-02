@@ -22,6 +22,15 @@
         "name": "Conditional Bonus Feat (Skill Focus)",
         "description": "<p>A being gains Skill Focus as a bonus feat for one of these skills, while trained in it: Endurance, Mechanics, Pilot, Survival or Treat Injury.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Determination",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

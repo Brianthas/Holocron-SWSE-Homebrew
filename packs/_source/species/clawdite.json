@@ -22,6 +22,15 @@
         "name": "Startle",
         "description": "<p>Once per encounter, as a Reaction to being attacked, a being can make a Deception check against the target's Will Defense. If successful, the attacker takes a -5 penalty on their attack roll.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Startle",
+        "max": "1",
+        "per": "encounter",
+        "action": "Reaction",
+        "spent": 0
+      }
     ]
   },
   "effects": [],

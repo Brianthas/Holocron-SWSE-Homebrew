@@ -213,7 +213,7 @@ browser().querySelector('[data-action="close"]')?.click();
     await message.delete();
     return read.join("|");
   };
-  const cards = { talent: await posted("Bolster Ally", "useItem"), feat: await posted("Toughness", "useItem"), sent: await posted("Force Lightning", "useItem"), rolled: await posted("Force Lightning", "rollPower") };
+  const cards = { talent: await posted("Bolster Ally", "sendItem"), feat: await posted("Toughness", "sendItem"), sent: await posted("Force Lightning", "useItem"), rolled: await posted("Force Lightning", "rollPower") };
   await user.sheet.close();
   const rolledNames = /Condition Track/i.test(user.items.getName("Force Lightning").system.bands.map((b) => b.text).join(" "));
   check("cards: Bolster Ally and Force Lightning sent to chat have the note once, Toughness none; a rolled power has it when its DC table names the track",

@@ -22,6 +22,15 @@
         "name": "Observant",
         "description": "<p>Once per encounter, a being can use their Perception skill modifier in place of their Deception or Persuasion skill modifier.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Observant",
+        "max": "1",
+        "per": "encounter",
+        "action": "No Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

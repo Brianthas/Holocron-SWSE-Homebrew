@@ -28,7 +28,16 @@
     "repeatable": false,
     "choice": "",
     "choiceList": "",
-    "action": "2 Swift Actions"
+    "action": "2 Swift Actions",
+    "uses": [
+      {
+        "name": "",
+        "max": "1",
+        "per": "encounter",
+        "action": "",
+        "spent": 0
+      }
+    ]
   },
   "effects": [],
   "folder": null,

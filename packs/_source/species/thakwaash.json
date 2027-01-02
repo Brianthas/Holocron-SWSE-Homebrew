@@ -22,6 +22,15 @@
         "name": "Irrepressible Mind",
         "description": "<p>Once per encounter, as a Free Action at the start of his or her turn, a being can negate or remove any Mind-Affecting effects.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Irrepressible Mind",
+        "max": "1",
+        "per": "encounter",
+        "action": "Free Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [

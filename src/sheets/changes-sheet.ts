@@ -1,16 +1,20 @@
 import { describeChange, targetText } from "../effects/describe.ts";
 import { isSwap, phaseOf } from "../effects/selectors.ts";
 import { CHANGE_KINDS, kindOf, NEW_CHANGE, readAmount, swapOptions, targetGroups, targetIsValue, type ChangeKind } from "../effects/targets.ts";
+import { useTotal, type Use } from "../rules/uses.ts";
 import { capital, changesOf, type StoredChange } from "./feat-info.ts";
 import { inTurn } from "./in-turn.ts";
 import { HolocronItemSheet } from "./item-sheet.ts";
 
 export const option = (value: string, label: string, current: string) => ({ value, label, selected: value === current });
 
-/** An item window whose edit view holds the bonus editor (templates/item/changes.hbs), which writes the item's own effects. */
+/**
+ * An item window whose edit view holds the bonus editor (templates/item/changes.hbs), which writes the item's own effects,
+ * and for a feat, talent or trait the limited uses (templates/item/uses.hbs).
+ */
 export abstract class ChangesSheet extends HolocronItemSheet {
   static override DEFAULT_OPTIONS: typeof HolocronItemSheet.DEFAULT_OPTIONS = {
-    actions: { addChange: ChangesSheet.#addChange, removeChange: ChangesSheet.#removeChange },
+    actions: { addChange: ChangesSheet.#addChange, removeChange: ChangesSheet.#removeChange, addUse: ChangesSheet.#addUse, removeUse: ChangesSheet.#removeUse },
   };
 
   /** The editor's rows. `picks`: what the item's own choice picks, if it has one. */
@@ -52,9 +56,30 @@ export abstract class ChangesSheet extends HolocronItemSheet {
     });
   }
 
+  /** The editor's rows for limited uses. */
+  protected usesContext() {
+    return (this.item.system as unknown as { uses: Use[] }).uses.map((u, index) => ({ ...u, index }));
+  }
+
+  async #writeUses(change: (uses: Use[]) => Use[]): Promise<void> {
+    await inTurn(this.item, () => this.item.update({ "system.uses": change((this.item.toObject().system as unknown as { uses: Use[] }).uses) } as never));
+  }
+
+  async #saveUse(index: number, part: string, value: string): Promise<void> {
+    // A formula is tried at level 20, where each of those the packs have gives at least one.
+    const all = { level: 20, levelIn: new Proxy({}, { get: () => 20 }), dex: 5, has: new Proxy({}, { get: () => 1 }) };
+    if (part === "max" && useTotal(value, all, (expression) => Roll.safeEval(expression)) < 1) {
+      ui.notifications?.warn(`How many uses is a whole number, or a formula with @level like floor(@level / 2); "${value}" is neither.`);
+      await this.render();
+      return;
+    }
+    await this.#writeUses((uses) => uses.map((u, i) => (i === index ? { ...u, [part]: value } : u)));
+  }
+
   protected override async saveField(input: HTMLInputElement): Promise<void> {
-    const { part } = input.dataset;
-    if (part) await this.#saveChange(input.closest<HTMLElement>("[data-change]")?.dataset["change"] ?? "", part, input.value.trim());
+    const { part, usePart } = input.dataset;
+    if (usePart) await this.#saveUse(Number(input.closest<HTMLElement>("[data-use]")?.dataset["use"]), usePart, input.value.trim());
+    else if (part) await this.#saveChange(input.closest<HTMLElement>("[data-change]")?.dataset["change"] ?? "", part, input.value.trim());
     else await super.saveField(input);
   }
 
@@ -98,6 +123,15 @@ export abstract class ChangesSheet extends HolocronItemSheet {
       if (effect) await effect.update({ "system.changes": [...(effect.toObject().system as unknown as { changes: StoredChange[] }).changes, change] } as never);
       else await this.item.createEmbeddedDocuments("ActiveEffect", [{ name: this.item.name, img: "icons/svg/aura.svg", transfer: true, system: { changes: [change] } }] as never);
     });
+  }
+
+  static async #addUse(this: ChangesSheet): Promise<void> {
+    await this.#writeUses((uses) => [...uses, { name: "", max: "1", per: "encounter", action: "", spent: 0 }]);
+  }
+
+  static async #removeUse(this: ChangesSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {
+    const index = Number(target.closest<HTMLElement>("[data-use]")?.dataset["use"]);
+    await this.#writeUses((uses) => uses.filter((_u, i) => i !== index));
   }
 
   static async #removeChange(this: ChangesSheet, _event: PointerEvent, target: HTMLElement): Promise<void> {

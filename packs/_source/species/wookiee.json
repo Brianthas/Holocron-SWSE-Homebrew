@@ -38,6 +38,15 @@
         "name": "Weapon Familiarity (Bowcaster:Rifles)",
         "description": "<p>This Species treats an Exotic Weapon as another type of weapon.</p>"
       }
+    ],
+    "uses": [
+      {
+        "name": "Rage",
+        "max": "1 + @has.extraRage",
+        "per": "day",
+        "action": "Swift Action",
+        "spent": 0
+      }
     ]
   },
   "effects": [],
