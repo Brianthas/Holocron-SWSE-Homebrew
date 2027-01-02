@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 - 2027-01-01
 
 - A Lightsaber's crystal is picked from a list of the 28 in the Jedi Academy Training Manual, and does what it says by itself: bonuses to
   attack and damage, the damage type, a smaller or an extra die, Will, Treat Injury, Block, Deflect, powers on yourself, Vital Transfer.

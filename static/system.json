@@ -2,7 +2,7 @@
   "id": "holocron",
   "title": "Holocron: Saga Edition",
   "description": "Star Wars Saga Edition for Foundry VTT v14, built on the Episode VII house rules.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "compatibility": {
     "minimum": "14.368",
     "verified": "14.371",
@@ -16,7 +16,7 @@
   ],
   "url": "https://github.com/Brianthas/Holocron-SWSE-Homebrew",
   "manifest": "https://github.com/Brianthas/Holocron-SWSE-Homebrew/releases/latest/download/system.json",
-  "download": "https://github.com/Brianthas/Holocron-SWSE-Homebrew/releases/download/v0.1.2/holocron-v0.1.2.zip",
+  "download": "https://github.com/Brianthas/Holocron-SWSE-Homebrew/releases/download/v0.1.3/holocron-v0.1.3.zip",
   "esmodules": ["holocron.mjs"],
   "styles": ["holocron.css"],
   "languages": [
