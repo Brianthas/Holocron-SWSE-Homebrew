@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.2 - 2027-01-01
 
 - "Your Class Level" in a talent that names no class means the levels in every class with that talent's tree, added together
   (official errata, core rulebook p. 36). Sniping Assassin, Psychic Citadel and Strong-Willed add their bonus. Characters made
