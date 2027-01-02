@@ -183,7 +183,7 @@ export const HOUSE_TALENTS: { name: string; tree: string; cls?: string; descript
     description: "<p>As a Swift Action, you can surround yourself with an invisible bubble of Force power that shields you and anything you're carrying from electronic surveillance. The bubble also blocks all electronic sensors and communications. The Force Cloak lasts for as long as you concentrate (a Standard Action) or until the start of your next turn.</p>",
     prerequisite: { text: "a member of The Jensaarai", nodes: { text: "a member of The Jensaarai", requirement: "The Jensaarai", type: "TRADITION" } },
     sourceBook: "Star Wars Saga Edition Core Rulebook",
-    source: "Core Rulebook, page 107; rulings.md, The Force: kept, and marked as doing nothing (Bryan, 2027-01-01)",
+    source: "Core Rulebook, page 107; rulings.md, The Force: it works (Bryan, 2027-01-01)",
   },
   ...CLASS_ABILITIES.map(({ cls, name, book, page, text }) => ({
     name, tree: CLASS_ABILITY_TREES[cls], cls, description: text.map((t) => `<p>${t}</p>`).join(""),
@@ -249,7 +249,6 @@ export function talentTreeGroups(): Map<string, Set<string>> {
 /** Text of the fork's put in the words of rulings.md (Attacks). */
 const REWORDED: Record<string, [string, string]> = {
   "Armor Mastery (Armor Specialist Talent Tree)": ["The maximum Dexterity bonus of your Armor improves by +1.", "You gain a +1 bonus to your Reflex Defense while wearing Armor."],
-  "Attune Armor": ["In addition, the maximum Dexterity bonus of the attuned armor permanently improves by +1.", "In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher."],
   "Juggernaut": ["the distance you can move while Running.", "the distance you can move while Running, and you ignore its Armor Check Penalty."],
   "Noble Fencing Style": [
     "<p>This talent now applies to both attack AND damage rolls (not attack-only), and is selected as a per-attack toggle rather than automatic. It works only on a weapon wielded single-handed.</p>",

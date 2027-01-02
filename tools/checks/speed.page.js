@@ -3,11 +3,13 @@
 //   Medium 30; Battle Armor 25; Long Stride 40 with no armor or in Mesh Armor and 25 in Battle Armor; Juggernaut 30 there with Armor Proficiency.
 //   Juggernaut also takes away the check penalty; Second Skin adds 1 to Reflex and Fortitude, Armor Mastery 1 to Reflex. None counts without the feat.
 //   The Armor Mastery of the Knight's Armor tree, which a character may still hold, adds nothing.
+//   The Taung's Armor Training adds 1 to what the armor gives, Mesh Armor's 5 or Assault Armor's Strength, and goes with it while flat-footed.
+//   Attune Armor by hand: Mesh Armor's Number at 7 is 2 more Reflex.
 //   A Small character 25. A droid: Magnetic Feet alone 30; Wheeled 40; Flying beside it, both named;
 //   the same systems on a species that is no droid, 30.
 //   A +10 speed bonus from an effect counts.
 // Refuses any world but holocron-testing. Documents it creates carry flags.holocron.speedFixture.
-// pack-docs: armor/battle-armor, droid-systems/wheeled, droid-systems/flying, droid-systems/magnetic-feet
+// pack-docs: armor/battle-armor, armor/mesh-armor, armor/assault-armor, droid-systems/wheeled, droid-systems/flying, droid-systems/magnetic-feet
 
 (async () => {
 if (game.world.id !== "holocron-testing" || game.system.id !== "holocron") {
@@ -28,7 +30,7 @@ const talent = async (name) => {
 };
 const actor = await Actor.create({
   name: "Speed Probe", type: "character", flags: { holocron: { speedFixture: true } },
-  items: [{ name: "Probe Species", type: "species", system: { size: "medium" } }, ...Object.keys(DOCS).map(embed)],
+  items: [{ name: "Probe Species", type: "species", system: { size: "medium" } }, ...Object.keys(DOCS).filter((path) => !/mesh|assault/.test(path)).map(embed)],
 });
 const item = (name) => actor.items.getName(name);
 const tick = () => new Promise((resolve) => { const c = new MessageChannel(); c.port1.onmessage = () => resolve(); c.port2.postMessage(0); });
@@ -79,8 +81,7 @@ try {
     { bareSkill, proficient, otherMastery, noMastery, noSkin, noJuggernaut });
   await click("toggleWorn", "Battle Armor");
   stride.push(await reads("Speed 40 ft."));
-  const meshPack = game.packs.get("holocron.armor");
-  await actor.createEmbeddedDocuments("Item", [(await meshPack.getDocument(meshPack.index.getName("Mesh Armor")._id)).toObject()]);
+  await actor.createEmbeddedDocuments("Item", [embed("armor/mesh-armor"), embed("armor/assault-armor")]);
   await until(() => actor.sheet.element.querySelector(`[data-action="toggleWorn"][data-item-id="${item("Mesh Armor").id}"]`));
   await click("toggleWorn", "Mesh Armor");
   stride.push(await reads("Speed 40 ft."), item("Mesh Armor").system.worn);
@@ -88,6 +89,32 @@ try {
   check("Long Stride gives nothing in Battle Armor (25, and 30 with Juggernaut and Armor Proficiency), and 40 with no armor and in Mesh Armor",
     JSON.stringify(stride) === JSON.stringify(["Speed 25 ft.", false, "Speed 30 ft.", "Speed 40 ft.", "Speed 40 ft.", true]), { stride });
   await actor.deleteEmbeddedDocuments("Item", [item("Long Stride").id, item("Juggernaut").id]);
+
+  const speciesPack = game.packs.get("holocron.species"), taung = await speciesPack.getDocument(speciesPack.index.getName("Taung")._id);
+  const shown = () => { const b = actor.system.defenses.reflex; return [b.total, b.applied.map((m) => `${m.label} ${m.value}`).find((l) => /Armor/.test(l)) ?? ""]; };
+  await actor.update({ "system.abilities.str.base": 14 });
+  const suits = { none: [shown()], mesh: [], assault: [] };
+  const wear = async (name) => { await click("toggleWorn", name); return shown(); };
+  suits.mesh.push(await wear("Mesh Armor"));
+  suits.assault.push(await wear("Assault Armor"));
+  await item("Probe Species").update({ "system.traits": taung.toObject().system.traits });
+  suits.assault.push(shown());
+  suits.mesh.push(await wear("Mesh Armor"));
+  await actor.toggleStatusEffect("flatFooted", { active: true });
+  const flat = shown()[0];
+  await actor.toggleStatusEffect("flatFooted", { active: false });
+  await item("Mesh Armor").update({ "system.reflex.flat": 7 });
+  suits.mesh.push(shown());
+  await click("toggleWorn", "Mesh Armor");
+  suits.none.push(shown());
+  await item("Probe Species").update({ "system.traits": [] });
+  const base = suits.none[0][0];
+  check("a Taung's Armor Training adds 1 to Mesh Armor's 5 and to Assault Armor's Strength, nothing without armor, and none of it counts flat-footed; Mesh Armor's Number at 7 gives 2 more",
+    JSON.stringify([suits, flat]) === JSON.stringify([{
+      none: [[base, ""], [base, ""]],
+      mesh: [[base + 5, "Mesh Armor 5"], [base + 6, "Mesh Armor and Armor Training 6"], [base + 8, "Mesh Armor and Armor Training 8"]],
+      assault: [[base + 2, "Assault Armor (STR) 2"], [base + 3, "Assault Armor and Armor Training (STR) 3"]],
+    }, base]), { suits, flat });
 
   await actor.items.getName("Probe Species").update({ "system.size": "small" });
   const small = await reads("Speed 25 ft.");

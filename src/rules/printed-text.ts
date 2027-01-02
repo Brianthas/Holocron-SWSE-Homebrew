@@ -126,6 +126,19 @@ export const PRINTED_TEXT_FIXES: readonly PrintedText[] = [
     find: "<h2>Additional Variant Rules</h2><p>You might scale back the benefits of <i>Vital Transfer</i> so that groups with multiple Force-users aren't quite so far ahead of the rest. You might want to use either or both of the following variant rules: </p><h3>Vital Sacrifice</h3><p>A character that uses the <i><strong>Vital Transfer</strong></i> Force Power to heal another character cannot benefit from the use of <i><strong>Vital Transfer</strong></i> in the same 24- hour period. </p><h3>Vital Limits</h3><p>A character can benefit from <i><strong>Vital Transfer</strong></i> only once in a 24-hour period, but you can use a Force Point to overcome this restriction when you activate <i><strong>Vital Transfer</strong></i>. (Since you can spend only one Force Point per round, you cannot also spend a Force Point to avoid taking damage from the use of <i><strong>Vital Transfer</strong></i>.) </p>",
     replace: "",
   },
+  {
+    type: "talent", name: "Attune Armor", tree: "Jensaarai Defender", source: "rulings.md, Talent trees: a higher maximum Dexterity bonus",
+    find: "permanently increasing its armor bonus by +2. In addition, the maximum Dexterity bonus of the attuned armor permanently improves by +1.",
+    replace: "permanently increasing the Dexterity bonus it gives by +2 (the Strength modifier, for Assault Armor).",
+  },
+  {
+    type: "feat", name: "Tech Specialist", source: "rulings.md, Talent trees: a higher maximum Dexterity bonus",
+    find: "The Armor's Maximum Dexterity Bonus increases by 1.", replace: "The Dexterity bonus the Armor gives increases by 1 (the Strength modifier, for Assault Armor).",
+  },
+  {
+    type: "feat", name: "Superior Tech", source: "rulings.md, Talent trees: a higher maximum Dexterity bonus",
+    find: "The Armor's maximum Dexterity bonus increases by +2.", replace: "The Dexterity bonus the Armor gives increases by +2 (the Strength modifier, for Assault Armor).",
+  },
   { type: "feat", name: "Zero Range", source: "Legacy Era Campaign Guide, page 37", find: "or in Vehicle Combat", replace: "or in starship combat" },
   {
     type: "talent", name: "Extra First Aid", tree: "Advanced Medicine", source: "rulings.md, The Force: Vital Transfer",

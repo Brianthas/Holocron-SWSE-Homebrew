@@ -20,7 +20,7 @@
       },
       {
         "name": "Armor Training",
-        "description": "<p>Beings increase their Maximum&nbsp;Dexterity&nbsp;bonus from worn Armor by +1.</p>"
+        "description": "<p>Beings increase the Dexterity bonus worn Armor gives by +1 (the Strength modifier, for Assault Armor).</p>"
       },
       {
         "name": "Warrior Culture",

@@ -49,6 +49,12 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
   reading). "Juggernaut lets you negate speed and armor check penalties for all armor you are proficient in." "Second Skin: +1 to
   reflex and fortitude defense, so no changes." Armor Mastery adds 1 to Reflex, since no armor here has a maximum Dexterity bonus. The Knight's Armor tree's
   talent of that name was Armored Defense and Improved Armored Defense in one, and is gone with them (Bryan agreed to both).
+- **A higher maximum Dexterity bonus** adds to the number the armor gives in place of Dexterity (episode-vii's armor table calls it
+  "Dexterity Bonus"), or to the Strength modifier Assault Armor uses (Bryan, 2027-01-01: "yes").
+  - Attune Armor: +2 in total, in place of the book's +2 armor bonus and +1 maximum Dexterity ("mesh went from +5 to +7. thats two
+    higher"). Agile Armor (Tech Specialist): +1. Superior Agile Armor (Superior Tech): +2. All three by hand, in the armor's window.
+  - The Taung's Armor Training: +1, counted by itself, in armor the character is proficient with. It is part of the Dexterity term, so
+    it is lost with it.
 - **Force Sensitivity** grants the general Force talent trees: Alter, Control, Dark Side, Guardian
   Spirit, Light Side, Sense. (The packs' "Force Talent Trees" minus "Force Tradition Talent Trees",
   minus Homebrew Content.) Anyone may take Force Sensitivity.
@@ -101,8 +107,6 @@ and a snapshot differ, the ruling wins. Code and tests cite the ruling by its he
 - **A text that names the Condition Track says to ignore that part** (Bryan, 2026-12-31: "yes"), in its window and on its chat card: "There
   is no Condition Track: ignore that part." The book's text stays. Audio-Radial Stunner, Morichro, Dark Dream and the traits
   Pacifism, Pheromones, Poison (Species), Resilience and Unsettling have nothing left and say so.
-- **Attune Armor** (Bryan, 2026-12-31: "it would be treat its str or dex as 2 higher for attune armor"): this takes the place of the higher
-  maximum Dexterity bonus, which no armor has. Its +2 armor bonus stays (my reading). By hand.
 - **The Burrower Drive's attack** stays, with no cost in place of its Condition Track step (Bryan, 2026-12-31: "leave as is and remove
   the CT stuff, we arent balancing that yet").
 - **What used the Condition Track only as its cost is cut** (Bryan, 2026-12-30: "all cut, including channel vitality"): Adrenaline
@@ -469,10 +473,10 @@ Defense for the Damage Threshold), Force Stealth (Use the Force for Stealth) and
   Charismatic Force. Half level is not added. Powers that deal half damage on a failed check add
   it too; the modifier is part of the damage that is halved (see Damage order). The GM plans to
   add this to the house rules page.
-- **"Force Cloak is removed"** means the Cloak Force power (Bryan, 2026-09-25), and "anything that gives invisibility is removed". Since
-  2027-01-01 they are in the compendiums and do nothing: "I would add force cloak back in though, just have the red text that it does
-  nothing". Cloak, its technique Improved Cloak, and the Jensaarai Defender talents Force Cloak and Force Cloak Mastery (Core Rulebook,
-  page 107) say Force Cloak is removed.
+- **"Force Cloak is removed"** means the Cloak Force power (Bryan, 2026-09-25; 2027-01-01: "its actually the "cloak" power that is
+  banned"), and "anything that gives invisibility is removed". Since 2027-01-01 these are in the compendiums and do nothing. Cloak and its
+  technique Improved Cloak say the Cloak power is banned. The Jensaarai Defender talents Force Cloak and Force Cloak Mastery (Core
+  Rulebook, page 107) block surveillance and sensors, and work ("force cloak exists").
   - Marked for invisibility (Bryan, 2027-01-01: "yes" to the list): Force Haze, Persistent Haze, Unseen Eyes, Vanish and the Defel's
     Partial Invisibility. Conceal Other still works with Buried Presence.
   - Not invisibility, and they work: Stealth Field Generator and Cloak of Shadows give only Concealment; Ride the Current dodges and

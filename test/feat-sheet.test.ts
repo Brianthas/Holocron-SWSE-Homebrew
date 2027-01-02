@@ -186,7 +186,7 @@ describe("what the system does", () => {
     expect(systemNote("feat", "Skill Training", track)).toBe("Adds one trained skill to mark, each time you take it. There is no Condition Track: ignore that part.");
     expect(ignoreNote("trait", "Bonus Trained Skill", "<p>from the character's list of Class Skills.</p>")).toBe("There are no Class Skills: any skill can be trained.");
     expect(ignoreNote("trait", "Bonus Class Skill (Stealth)", "<p>always a Class Skill</p>")).toBe("Does nothing: there are no Class Skills.");
-    expect(packs.talent.find((d) => d.name === "Attune Armor")?.system.description).toMatch(/armor bonus by \+2\. In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher\. Only you/);
+    expect(packs.talent.find((d) => d.name === "Attune Armor")?.system.description).toMatch(/increasing the Dexterity bonus it gives by \+2 \(the Strength modifier, for Assault Armor\)\. Only you/);
     expect(systemNote("feat", "Toughness", "<p>Hit points.</p>")).toBe("");
   });
   it("marks what only makes a full attack a Standard Action, or only uses a Force Point's die", () => {
@@ -215,14 +215,14 @@ describe("what the system does", () => {
     expect(gear.map((d) => d.name).sort()).toEqual(Object.keys(AUTOMATED.equipment).sort());
     expect(gear.map((d) => systemNote(d.type, d.name, d.system.description))).toEqual([note, note]);
   });
-  it("keeps Force Cloak and what makes someone invisible, marked, and leaves Concealment alone", () => {
+  it("marks the Cloak power, not the talent Force Cloak, and what makes someone invisible, not Concealment", () => {
     const every = ["feats", "talents", "force-powers", "force-techniques", "force-secrets"].flatMap((p) => read(p) as unknown as { name: string; type: string; system: { description: string; prerequisite?: { text: string } } }[]);
     const said = (note: string) => every.filter((d) => systemNote(d.type, d.name, "") === note).map((d) => d.name).sort();
-    expect(said("Does nothing: Force Cloak is removed.")).toEqual(["Cloak", "Force Cloak", "Force Cloak Mastery", "Improved Cloak"]);
+    expect(said("Does nothing: the Cloak power is banned.")).toEqual(["Cloak", "Improved Cloak"]);
     expect(said("Does nothing: there is no invisibility.")).toEqual(["Force Haze", "Persistent Haze", "Unseen Eyes", "Vanish"]);
     expect(ignoreNote("trait", "Partial Invisibility", "<p>Total Concealment.</p>")).toBe("Does nothing: there is no invisibility.");
     expect(every.find((d) => d.name === "Force Cloak Mastery")?.system.prerequisite?.text).toBe("a member of The Jensaarai, and Force Cloak talent");
-    for (const [type, name] of [["talent", "Cloak of Shadows"], ["talent", "Ride the Current"], ["talent", "Blend In"], ["talent", "Invisible Attacker"], ["talent", "Aversion"], ["equipment", "Stealth Field Generator"]] as const) expect(doesNothing(type, name), name).toBe(false);
+    for (const [type, name] of [["talent", "Force Cloak"], ["talent", "Force Cloak Mastery"], ["talent", "Cloak of Shadows"], ["talent", "Ride the Current"], ["talent", "Blend In"], ["talent", "Invisible Attacker"], ["talent", "Aversion"], ["equipment", "Stealth Field Generator"]] as const) expect(doesNothing(type, name), name).toBe(false);
   });
   it("marks a name in red only when nothing is left", () => {
     const mark = '<span class="does-nothing">(does nothing)</span>';

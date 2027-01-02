@@ -52,8 +52,8 @@ const row = (tab, name) => sheet().querySelector(`[data-tab="${tab}"].tab .list-
 
 await show("talents");
 const talents = Object.fromEntries(["Master Tracker", "Skill Boon", "Regroup", "Toughness", "Battle Meditation", "Biotech Specialist", "Biotech Surgery", "Force Cloak"].map((n) => [n, markIn(row("talents", n))]));
-check("Talents & Feats marks two feats and three talents with no effect, one of them named with its choice, and not three that work",
-  talents["Master Tracker"] === "red" && talents["Skill Boon"] === "red" && talents.Regroup === "red" && talents.Toughness === "" && talents["Battle Meditation"] === "" && talents["Biotech Specialist"] === "red" && talents["Biotech Surgery"] === "" && talents["Force Cloak"] === "red" && squash(row("talents", "Skill Boon").querySelector("button.nm")) === "Skill Boon (Stealth)", talents);
+check("Talents & Feats marks two feats and two talents with no effect, one of them named with its choice, and not four that work, the talent Force Cloak among them",
+  talents["Master Tracker"] === "red" && talents["Skill Boon"] === "red" && talents.Regroup === "red" && talents.Toughness === "" && talents["Battle Meditation"] === "" && talents["Biotech Specialist"] === "red" && talents["Biotech Surgery"] === "" && talents["Force Cloak"] === "" && squash(row("talents", "Skill Boon").querySelector("button.nm")) === "Skill Boon (Stealth)", talents);
 await show("force");
 const force = Object.fromEntries(["Force Stun", "Debilitating Power", "Force Lightning", "Distant Power"].map((n) => [n, markIn(row("force", n))]));
 check("Force marks a power and a secret with no effect, and not two that work", force["Force Stun"] === "red" && force["Debilitating Power"] === "red" && force["Force Lightning"] === "" && force["Distant Power"] === "", force);
@@ -91,7 +91,7 @@ check("its chat card has the mark in its title and the reason under its text; on
 
 const cloaked = { rolled: await sent("Cloak", "force", "rollPower"), technique: markIn(row("force", "Improved Cloak")) };
 check("Cloak rolls with the mark and the reason on its card, and its technique is marked on the Force tab",
-  cloaked.rolled.mark === "red" && cloaked.rolled.note === "Does nothing: Force Cloak is removed." && cloaked.technique === "red", cloaked);
+  cloaked.rolled.mark === "red" && cloaked.rolled.note === "Does nothing: the Cloak power is banned." && cloaked.technique === "red", cloaked);
 
 const rolled = { stun: await sent("Force Stun", "force", "rollPower"), lightning: await sent("Force Lightning", "force", "rollPower"), posted: await sent("Force Stun", "force") };
 check("a power with no effect has the mark and the reason on the card of its roll, as on the one sent to chat; one that works has neither",

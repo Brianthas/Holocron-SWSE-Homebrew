@@ -30,8 +30,10 @@
   on its chat card. Audio-Radial Stunner, Morichro, Dark Dream, and the species traits Pacifism, Pheromones, Poison, Resilience and
   Unsettling say they do nothing.
 - A text that names Class Skills says there are none and any skill can be trained. Bonus Class Skill traits say they do nothing.
-- Attune Armor treats the Strength or Dexterity the armor uses for Reflex Defense as 2 higher, in place of a higher maximum Dexterity
-  bonus.
+- What raised an armor's maximum Dexterity bonus raises the Dexterity bonus the armor gives, or the Strength modifier Assault Armor uses:
+  - Attune Armor: +2 in total. Mesh Armor goes from +5 to +7.
+  - Agile Armor (Tech Specialist): +1. Superior Agile Armor (Superior Tech): +2.
+  - The Taung's Armor Training: +1, counted by itself in armor you are proficient with.
 - The Burrower Drive's attack has no Condition Track cost in its text.
 - The Ithorian's Bellow is 3d6 Sonic damage, half on a miss, with no cost and no extra dice.
 - 13 Force powers read as their books print them. The ones that change play:
@@ -71,8 +73,8 @@
   Specialist, Bugbite, Curved Throw, Expedient Mending, Expert Shaper, Returning Bug, Surprising Weapons, the Yuuzhan Vong's
   Biotech Proficiency, and the equipment Ooglith Masquer and Spy Bug. Biotech Surgery still installs a prosthesis.
 - There is no invisibility: Force Haze, Persistent Haze, Unseen Eyes, Vanish and the Defel's Partial Invisibility are marked.
-- Added, and marked, as Force Cloak is removed: the Force power Cloak, the technique Improved Cloak and the Jensaarai Defender talent
-  Force Cloak. Force Cloak Mastery is marked too, and has Force Cloak as its prerequisite, as the book prints it.
+- Added, and marked, as the Cloak power is banned: the Force power Cloak and the technique Improved Cloak.
+- Added: the Jensaarai Defender talent Force Cloak, which Force Cloak Mastery has as its prerequisite, as the book prints it.
 - Starship Designer's Improve Hyperdrive has the book's two notes on hyperdrive classes.
 - Feats and talents taken for one weapon group say so, where 25 of them offered an Exotic Weapon or named "the chosen weapon".
   Greater Weapon Specialization lists Lightsabers, which it could already be taken for.

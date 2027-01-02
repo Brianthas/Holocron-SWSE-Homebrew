@@ -623,11 +623,14 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     const suits = items.filter((i) => i.type === "armor" && (i.system as { worn?: boolean }).worn === true);
     const worn = suits[0];
     if (suits.length > 1) this.problems.push(`${suits.map((s) => s.name).join(", ")} are all worn; one suit of armor counts (${worn?.name}).`);
+    const traitNames = ((items.find((i) => i.type === "species")?.system as { traits?: { name: string }[] } | undefined)?.traits ?? []).map((t) => t.name);
+    // The Taung's trait, 1 more on what the armor gives (rulings.md, Talent trees), and lost with it while denied the Dexterity bonus.
+    const training = traitNames.includes("Armor Training") ? 1 : 0;
     // Without Armor Proficiency its number does not count; its penalties do.
     const armor = worn && this.armorProficient ? (() => {
       const r = (worn.system as { reflex: { ability: string; flat: number } }).reflex;
       const a = (ABILITIES as readonly string[]).includes(r.ability) ? (r.ability as AbilityKey) : null;
-      return { name: worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod } : null, flat: r.flat };
+      return { name: training ? `${worn.name} and Armor Training` : worn.name, ability: a ? { label: ABILITY_LABELS[a], mod: this.scores[a].mod + training } : null, flat: r.flat + training };
     })() : null;
     const suit = worn?.system as { damageReduction?: number; drBypass?: string } | undefined;
     this.damageReductions = reductionsOf([
@@ -677,8 +680,6 @@ export class CharacterModel extends foundry.abstract.TypeDataModel<ReturnType<ty
     });
 
     // Trained skills: a skill an effect grants is free; the ones marked by hand count against this.
-    const speciesData = items.find((i) => i.type === "species")?.system;
-    const traitNames = ((speciesData as { traits?: { name: string }[] } | undefined)?.traits ?? []).map((t) => t.name);
     this.trainedSkillsAllowed = trainedSkillsAllowed({
       firstClass: first ? { name: first.name ?? "Class", skills: (first.system as { trainedSkills?: number }).trainedSkills ?? 0 } : null,
       intMod: this.scores.int.mod,

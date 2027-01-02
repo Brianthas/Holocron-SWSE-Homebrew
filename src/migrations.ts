@@ -239,7 +239,7 @@ async function addEffects(now: ReadonlyMap<string, Item.Implementation>): Promis
 /**
  * Migration 18: copies of Force Grip read 12 squares again, copies of three talents gain their Class Level bonus,
  * copies of the classes lose their Class Skills section and attack column (the rest of a class's text stays, notes included),
- * copies of the Burrower Drive lose their attack's Condition Track cost, copies of Attune Armor their maximum Dexterity bonus, copies of the species take the book's traits
+ * copies of the Burrower Drive lose their attack's Condition Track cost, copies of the species take the book's traits
  * (migrateTraits), copies of Force powers, feats, talents and equipment the corrections to their text and the bonuses they lacked (migratePrinted),
  * and copies of a Force power two books print under one name the name that says which (migrateRenamed).
  */
@@ -253,7 +253,6 @@ async function migrateErrata(): Promise<void> {
   await updateCopies((items) => [...items].flatMap((item) => {
     const { description = "" } = item.system as unknown as { description?: string };
     const cut = item.type === "droidSystem" && item.name === "Burrower Drive" ? description.replace(/ However, each successful attack moves the Droid -1 step on the Condition Track[^<]*/, "")
-      : item.type === "talent" && item.name === "Attune Armor" ? description.replace("In addition, the maximum Dexterity bonus of the attuned armor permanently improves by +1.", "In addition, treat the Strength or Dexterity it uses for your Reflex Defense as 2 higher.")
       : description;
     return cut === description ? [] : [{ _id: item.id, system: { description: cut } }];
   }));
